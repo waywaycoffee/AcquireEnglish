@@ -1,3 +1,5 @@
+from app.routers import reading_speech
+from app.routers import reading_source
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -177,3 +179,7 @@ async def health() -> dict[str, str]:
         "openlist": "configured" if settings.openlist_configured else "unset",
         "netdisk": "/api/netdisk",
     }
+
+app.include_router(reading_source.router, prefix="/api")
+
+app.include_router(reading_speech.router, prefix="/api")

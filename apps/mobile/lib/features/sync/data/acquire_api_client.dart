@@ -2030,6 +2030,16 @@ class AcquireApiClient {
     return result;
   }
 
+  Future<Map<String,dynamic>> readingVoices() async {
+    final response = await _dio.get<dynamic>('api/reading/voices',options:_noCache);
+    return response.data as Map<String,dynamic>;
+  }
+
+  Future<String> readingSpeech(String text, String voice) async {
+    final response = await _dio.post<dynamic>('api/reading/speech', data: {'text':text,'voice':voice}, options: Options(receiveTimeout: const Duration(seconds:90)));
+    return (response.data as Map<String,dynamic>)['audio_url'] as String;
+  }
+
   Future<Map<String,dynamic>> assessmentStatus() async {
     final response = await _dio.get<dynamic>('api/pronunciation/status', options: _noCache);
     return response.data as Map<String,dynamic>;

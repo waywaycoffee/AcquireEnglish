@@ -1,3 +1,4 @@
+import '../../../constants/endpoints.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -35,54 +36,54 @@ class ReadingCatalogSource {
   final bool downloadable;
 }
 
-const List<ReadingCatalogSource> kReadingCatalogSources =
-    <ReadingCatalogSource>[
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.onestop,
-        title: 'OneStopEnglish',
-        subtitle: '新闻分级短文 · 初/中/高三档对齐',
-        licenseNote: 'CC BY-SA 4.0 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
-      ),
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.cefr,
-        title: 'CEFR Levelled Texts',
-        subtitle: '约 1500 篇 A1–C2 短文（导入 Kaggle CSV 或加载缓存）',
-        licenseNote:
-            '数据集标 CC0；请从 Kaggle 下载 cefr_leveled_texts.csv 后导入。仅供个人学习。',
-        externalUrl:
-            'https://www.kaggle.com/datasets/amontgomerie/cefr-levelled-english-texts',
-      ),
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.magic,
-        title: 'Magic English Buddy',
-        subtitle: '儿童分级故事 L1–L7（按需下载）',
-        licenseNote: 'CC BY-NC-SA 4.0 · 非商用；署名分享一致。仅个人学习。',
-        externalUrl: 'https://github.com/xckevin/magic-english-buddy',
-      ),
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.standardebooks,
-        title: 'Standard Ebooks',
-        subtitle: '公版精排 EPUB · 新书 + 经典精选',
-        licenseNote: '文本公版；排版 CC0 · standardebooks.org',
-        externalUrl: 'https://standardebooks.org/ebooks',
-      ),
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.readseasy,
-        title: 'Readseasy',
-        subtitle: 'A2/B1/B2 简易分级读物站（外链打开）',
-        licenseNote: '第三方网站；请在站内按其条款下载 EPUB，再用「导入」加入书架。',
-        externalUrl: 'https://readseasy.com/library/english',
-        downloadable: false,
-      ),
-      ReadingCatalogSource(
-        kind: ReadingCatalogKind.clickbook,
-        title: 'ClickBook',
-        subtitle: '按 CEFR 词覆盖度整理的公版书目录（外链）',
-        licenseNote: '第三方目录（多为 Standard Ebooks）；外链浏览后可回 App 导入 EPUB。',
-        externalUrl: 'https://clickbook-ai.com/library/english.html',
-        downloadable: false,
-      ),
-    ];
+const List<ReadingCatalogSource>
+kReadingCatalogSources = <ReadingCatalogSource>[
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.onestop,
+    title: 'OneStopEnglish',
+    subtitle: '新闻分级短文 · 初/中/高三档对齐',
+    licenseNote:
+        'CC BY-SA 4.0 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.cefr,
+    title: 'CEFR Levelled Texts',
+    subtitle: '约 1500 篇 A1–C2 短文（导入 Kaggle CSV 或加载缓存）',
+    licenseNote: '数据集标 CC0；请从 Kaggle 下载 cefr_leveled_texts.csv 后导入。仅供个人学习。',
+    externalUrl:
+        'https://www.kaggle.com/datasets/amontgomerie/cefr-levelled-english-texts',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.magic,
+    title: 'Magic English Buddy',
+    subtitle: '儿童分级故事 L1–L7（按需下载）',
+    licenseNote: 'CC BY-NC-SA 4.0 · 非商用；署名分享一致。仅个人学习。',
+    externalUrl: 'https://github.com/xckevin/magic-english-buddy',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.standardebooks,
+    title: 'Standard Ebooks',
+    subtitle: '公版精排 EPUB · 新书 + 经典精选',
+    licenseNote: '文本公版；排版 CC0 · standardebooks.org',
+    externalUrl: 'https://standardebooks.org/ebooks',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.readseasy,
+    title: 'Readseasy',
+    subtitle: 'A2/B1/B2 简易分级读物站（外链打开）',
+    licenseNote: '第三方网站；请在站内按其条款下载 EPUB，再用「导入」加入书架。',
+    externalUrl: 'https://readseasy.com/library/english',
+    downloadable: false,
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.clickbook,
+    title: 'ClickBook',
+    subtitle: '按 CEFR 词覆盖度整理的公版书目录（外链）',
+    licenseNote: '第三方目录（多为 Standard Ebooks）；外链浏览后可回 App 导入 EPUB。',
+    externalUrl: 'https://clickbook-ai.com/library/english.html',
+    downloadable: false,
+  ),
+];
 
 enum ReadingCatalogEntryKind { folder, article, ebook, external }
 
@@ -128,11 +129,7 @@ kStandardEbooksFeatured = <({String path, String title, String author})>[
     title: 'Frankenstein',
     author: 'Mary Shelley',
   ),
-  (
-    path: 'bram-stoker/dracula',
-    title: 'Dracula',
-    author: 'Bram Stoker',
-  ),
+  (path: 'bram-stoker/dracula', title: 'Dracula', author: 'Bram Stoker'),
   (
     path: 'lewis-carroll/alices-adventures-in-wonderland',
     title: 'Alice’s Adventures in Wonderland',
@@ -171,8 +168,11 @@ kStandardEbooksFeatured = <({String path, String title, String author})>[
 ];
 
 class ReadingCatalogClient {
-  ReadingCatalogClient({Dio? dio})
-    : _dio = dio ??
+  ReadingCatalogClient({Dio? dio, String apiBaseUrl = Endpoints.baseUrl})
+    : _apiBaseUrl = apiBaseUrl,
+      _useEcs = dio == null,
+      _dio =
+          dio ??
           Dio(
             BaseOptions(
               connectTimeout: const Duration(seconds: 20),
@@ -191,6 +191,24 @@ class ReadingCatalogClient {
       'https://api.github.com/repos/xckevin/magic-english-buddy/contents';
   static const String _seAtom =
       'https://standardebooks.org/feeds/atom/new-releases';
+
+  final String _apiBaseUrl;
+  final bool _useEcs;
+  String _sourceUrl(String url) {
+    final uri = Uri.parse(url);
+    if (_useEcs &&
+        const [
+          'raw.githubusercontent.com',
+          'api.github.com',
+          'standardebooks.org',
+        ].contains(uri.host)) {
+      return Uri.parse(Endpoints.normalizeBaseUrl(_apiBaseUrl))
+          .resolve('api/reading/source')
+          .replace(queryParameters: {'url': url})
+          .toString();
+    }
+    return url;
+  }
 
   final Dio _dio;
   final Map<String, List<ReadingCatalogEntry>> _cache =
@@ -258,8 +276,7 @@ class ReadingCatalogClient {
         return _downloadPlainText(
           entry: entry,
           sourceLabel: 'OneStopEnglish',
-          disclaimer:
-              '来自 OneStopEnglishCorpus（CC BY-SA 4.0），仅供个人学习。',
+          disclaimer: '来自 OneStopEnglishCorpus（CC BY-SA 4.0），仅供个人学习。',
         );
       case ReadingCatalogKind.magic:
         return _downloadMagicStory(entry);
@@ -402,7 +419,7 @@ class ReadingCatalogClient {
     final String url =
         '$apiBase/${path.split('/').map(Uri.encodeComponent).join('/')}';
     final Response<dynamic> response = await _dio.get<dynamic>(
-      url,
+      _sourceUrl(url),
       options: Options(
         headers: const <String, String>{
           'Accept': 'application/vnd.github+json',
@@ -420,7 +437,10 @@ class ReadingCatalogClient {
       final String itemPath = '${map['path'] ?? ''}';
       final String type = '${map['type'] ?? ''}';
       if (type != 'file' || !name.toLowerCase().endsWith('.txt')) continue;
-      final String title = name.replaceAll(RegExp(r'\.txt$', caseSensitive: false), '');
+      final String title = name.replaceAll(
+        RegExp(r'\.txt$', caseSensitive: false),
+        '',
+      );
       out.add(
         ReadingCatalogEntry(
           id: '$idPrefix:$itemPath',
@@ -435,8 +455,10 @@ class ReadingCatalogClient {
         ),
       );
     }
-    out.sort((ReadingCatalogEntry a, ReadingCatalogEntry b) =>
-        a.title.compareTo(b.title));
+    out.sort(
+      (ReadingCatalogEntry a, ReadingCatalogEntry b) =>
+          a.title.compareTo(b.title),
+    );
     return out;
   }
 
@@ -444,7 +466,7 @@ class ReadingCatalogClient {
     final String url =
         '$_magicApi/${path.split('/').map(Uri.encodeComponent).join('/')}';
     final Response<dynamic> response = await _dio.get<dynamic>(
-      url,
+      _sourceUrl(url),
       options: Options(
         headers: const <String, String>{
           'Accept': 'application/vnd.github+json',
@@ -551,7 +573,8 @@ class ReadingCatalogClient {
     required String sourceLabel,
     required String disclaimer,
   }) async {
-    final String url = entry.downloadUrl ??
+    final String url =
+        entry.downloadUrl ??
         'https://raw.githubusercontent.com/nishkalavallabhi/OneStopEnglishCorpus/master/${entry.path.split('/').map(Uri.encodeComponent).join('/')}';
     final String text = (await _getString(url)).trim();
     if (text.isEmpty) throw StateError('正文为空');
@@ -600,10 +623,12 @@ class ReadingCatalogClient {
 
   Future<ReadingDoc> _downloadCefrCached(ReadingCatalogEntry entry) async {
     final List<Map<String, String>> items = _loadCefrCache();
-    final Map<String, String>? hit = items.cast<Map<String, String>?>().firstWhere(
-      (Map<String, String>? m) => m?['id'] == entry.id,
-      orElse: () => null,
-    );
+    final Map<String, String>? hit = items
+        .cast<Map<String, String>?>()
+        .firstWhere(
+          (Map<String, String>? m) => m?['id'] == entry.id,
+          orElse: () => null,
+        );
     if (hit == null || (hit['text'] ?? '').trim().isEmpty) {
       throw StateError('请先导入 cefr_leveled_texts.csv');
     }
@@ -627,7 +652,7 @@ class ReadingCatalogClient {
     final String url = entry.downloadUrl ?? '';
     if (url.isEmpty) throw StateError('缺少 EPUB 下载地址');
     final Response<List<int>> response = await _dio.get<List<int>>(
-      url,
+      _sourceUrl(url),
       options: Options(responseType: ResponseType.bytes),
     );
     final List<int>? data = response.data;
@@ -660,11 +685,12 @@ class ReadingCatalogClient {
           'https://github.com/standardebooks/$slug/archive/refs/heads/master.zip';
       try {
         final Response<List<int>> response = await _dio.get<List<int>>(
-          url,
+          _sourceUrl(url),
           options: Options(
             responseType: ResponseType.bytes,
             followRedirects: true,
-            validateStatus: (int? code) => code != null && code >= 200 && code < 400,
+            validateStatus: (int? code) =>
+                code != null && code >= 200 && code < 400,
           ),
         );
         final List<int>? data = response.data;
@@ -734,7 +760,7 @@ class ReadingCatalogClient {
 
   Future<String> _getString(String url) async {
     final Response<String> response = await _dio.get<String>(
-      url,
+      _sourceUrl(url),
       options: Options(responseType: ResponseType.plain),
     );
     return response.data ?? '';
@@ -767,9 +793,7 @@ class ReadingCatalogClient {
   }
 
   static String _cefrTitle(String text, String label, int index) {
-    final String preview = text
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
+    final String preview = text.replaceAll(RegExp(r'\s+'), ' ').trim();
     final String head = preview.length <= 42
         ? preview
         : '${preview.substring(0, 42)}…';
@@ -871,11 +895,8 @@ List<ReadingCatalogEntry> parseMagicStoriesIndex(
   String raw, {
   required String path,
 }) {
-  final String level = RegExp(
-        r'/l(\d+)',
-        caseSensitive: false,
-      ).firstMatch(path)?.group(1) ??
-      '';
+  final String level =
+      RegExp(r'/l(\d+)', caseSensitive: false).firstMatch(path)?.group(1) ?? '';
   final List<ReadingCatalogEntry> out = <ReadingCatalogEntry>[];
   // Stories have `level: N` right after id; quiz items use `type:` instead.
   // Without that anchor, `id: '…_q1' … title:` would skip into the next story.
@@ -916,7 +937,7 @@ List<ReadingCatalogEntry> parseMagicStoriesIndex(
 String _extractBalancedBracketBlock(String source, int openIndex) {
   if (openIndex < 0 ||
       openIndex >= source.length ||
-      source.codeUnitAt(openIndex) != 0x5B /* [ */) {
+      source.codeUnitAt(openIndex) != 0x5B /* [ */ ) {
     return '';
   }
   int depth = 0;

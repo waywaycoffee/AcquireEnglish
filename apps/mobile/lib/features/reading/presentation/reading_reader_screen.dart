@@ -1,3 +1,4 @@
+import 'reading_karaoke.dart';
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
@@ -53,16 +54,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (url == null || url.isEmpty || _playingRemote) return;
     setState(() => _playingRemote = true);
     try {
-      await ref.read(wordPronunciationServiceProvider).speak(
-            item.key,
-            recordedUrl: url,
-            allowSynthesisFallback: false,
-          );
+      await ref
+          .read(wordPronunciationServiceProvider)
+          .speak(item.key, recordedUrl: url, allowSynthesisFallback: false);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('朗读音频暂不可用（需已上传到服务器）')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('朗读音频暂不可用（需已上传到服务器）')));
       }
     } finally {
       if (mounted) setState(() => _playingRemote = false);
@@ -77,16 +76,22 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       final double offset = _scroll.offset;
       final double percent = max <= 0 ? 1.0 : (offset / max).clamp(0.0, 1.0);
       unawaited(
-        ref.read(readingLibraryProvider.notifier).updateProgress(
-          docId: doc.id,
-          offsetChars: (percent * doc.plainText.length).round(),
-          percent: percent,
-        ),
+        ref
+            .read(readingLibraryProvider.notifier)
+            .updateProgress(
+              docId: doc.id,
+              offsetChars: (percent * doc.plainText.length).round(),
+              percent: percent,
+            ),
       );
     });
   }
 
-  Future<void> _onWordTap(ReadingDoc doc, String rawWord, String sentence) async {
+  Future<void> _onWordTap(
+    ReadingDoc doc,
+    String rawWord,
+    String sentence,
+  ) async {
     final String word = rawWord.toLowerCase().replaceAll(
       RegExp(r"[^a-z'-]"),
       '',
@@ -136,7 +141,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             children: <Widget>[
               Text(
                 word,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                ),
               ),
               if (contexts != null)
                 Text('语境再遇 $contexts/${WordEncounterStore.contextGoal}'),
@@ -170,9 +178,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       );
                   Navigator.pop(ctx);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(ok ? '已加入词书：$word' : '无法加入：$word'),
-                    ),
+                    SnackBar(content: Text(ok ? '已加入词书：$word' : '无法加入：$word')),
                   );
                 },
                 icon: const Icon(Icons.bookmark_add_outlined),
@@ -188,7 +194,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     );
   }
 
-  List<InlineSpan> _buildSpans(ReadingDoc doc, Color textColor, Set<String> learnedWords) {
+  List<InlineSpan> _buildSpans(
+    ReadingDoc doc,
+    Color textColor,
+    Set<String> learnedWords,
+  ) {
     final String text = doc.plainText;
     final List<InlineSpan> spans = <InlineSpan>[];
     final RegExp token = RegExp(r"[A-Za-z]+(?:['-][A-Za-z]+)*|[^A-Za-z]+");
@@ -223,9 +233,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               fontWeight: FontWeight.w500,
             ),
             recognizer: TapGestureRecognizer()
-              ..onTap = () => unawaited(
-                _onWordTap(doc, part, sentenceAround(start, end)),
-              ),
+              ..onTap = () =>
+                  unawaited(_onWordTap(doc, part, sentenceAround(start, end))),
           ),
         );
       } else {
@@ -272,9 +281,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
 
     final Color bg = _dark ? const Color(0xFF1C1C1E) : AppDesignTokens.appWhite;
-    final Color fg = _dark ? const Color(0xFFF2F2F7) : AppDesignTokens.textPrimary;
-    final AsyncValue<FoundationMediaManifest> mediaAsync =
-        ref.watch(readingContentMediaProvider);
+    final Color fg = _dark
+        ? const Color(0xFFF2F2F7)
+        : AppDesignTokens.textPrimary;
+    final AsyncValue<FoundationMediaManifest> mediaAsync = ref.watch(
+      readingContentMediaProvider,
+    );
     final FoundationMediaItem? remoteMedia = mediaAsync.maybeWhen(
       data: (FoundationMediaManifest m) =>
           readingMediaForDoc(m, doc.id) ??
@@ -292,8 +304,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         description: doc.sourceType == ReadingSourceType.video
             ? '来自视频字幕 · 点词可加入词书'
             : (remoteMedia?.hasAudio ?? false)
-                ? '点词查义 · 服务器朗读'
-                : '点词查义 · 加入词书',
+            ? '点词查义 · 服务器朗读'
+            : '点词查义 · 加入词书',
         leading: PadBackButton(onPressed: () => context.pop()),
         actions: <Widget>[
           if (remoteMedia?.hasAudio ?? false)
@@ -311,8 +323,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           if (doc.sourceType == ReadingSourceType.video &&
               (doc.episodeId ?? '').isNotEmpty)
             TextButton(
-              onPressed: () =>
-                  context.push('/episodes/${Uri.encodeComponent(doc.episodeId!)}'),
+              onPressed: () => context.push(
+                '/episodes/${Uri.encodeComponent(doc.episodeId!)}',
+              ),
               child: const Text('打开原集'),
             ),
           IconButton(
@@ -327,7 +340,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           IconButton(
             tooltip: _dark ? '浅色' : '深色',
             onPressed: () => setState(() => _dark = !_dark),
-            icon: Icon(_dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+            icon: Icon(
+              _dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            ),
           ),
         ],
       ),
@@ -343,8 +358,21 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           child: SingleChildScrollView(
             controller: _scroll,
             padding: const EdgeInsets.fromLTRB(22, 12, 22, 40),
-            child: Text.rich(
-              TextSpan(children: _buildSpans(doc, fg, ref.watch(learnedVocabularyProvider))),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ReadingKaraoke(key: ValueKey(doc.id), text: doc.plainText),
+                const SizedBox(height: 20),
+                Text.rich(
+                  TextSpan(
+                    children: _buildSpans(
+                      doc,
+                      fg,
+                      ref.watch(learnedVocabularyProvider),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

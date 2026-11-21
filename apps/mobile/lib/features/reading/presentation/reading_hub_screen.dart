@@ -1,3 +1,4 @@
+import 'reading_cold_start.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -24,10 +25,7 @@ class ReadingHubScreen extends ConsumerWidget {
   Future<void> _importFile(BuildContext context, WidgetRef ref) async {
     final XFile? file = await openFile(
       acceptedTypeGroups: const <XTypeGroup>[
-        XTypeGroup(
-          label: 'reading',
-          extensions: <String>['txt', 'epub'],
-        ),
+        XTypeGroup(label: 'reading', extensions: <String>['txt', 'epub']),
       ],
       confirmButtonText: '导入读物',
     );
@@ -40,9 +38,9 @@ class ReadingHubScreen extends ConsumerWidget {
           : parseTxtImport(bytes, filename: file.name);
       if (text.trim().isEmpty) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('未能从文件中提取正文')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('未能从文件中提取正文')));
         }
         return;
       }
@@ -61,9 +59,9 @@ class ReadingHubScreen extends ConsumerWidget {
       unawaited(context.push('/reading/${Uri.encodeComponent(doc.id)}'));
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('导入失败：$e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('导入失败：$e')));
     }
   }
 
@@ -77,9 +75,9 @@ class ReadingHubScreen extends ConsumerWidget {
             (course: course, episode: episode),
     ];
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('没有带英文字幕的课集，请先在学习页导入课程')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('没有带英文字幕的课集，请先在学习页导入课程')));
       return;
     }
     final ({LibraryCourseData course, LibraryEpisodeItem episode})? picked =
@@ -96,7 +94,10 @@ class ReadingHubScreen extends ConsumerWidget {
                 child: ListView.builder(
                   itemCount: candidates.length,
                   itemBuilder: (BuildContext context, int index) {
-                    final ({LibraryCourseData course, LibraryEpisodeItem episode})
+                    final ({
+                      LibraryCourseData course,
+                      LibraryEpisodeItem episode,
+                    })
                     item = candidates[index];
                     return ListTile(
                       title: Text(item.course.title),
@@ -133,29 +134,30 @@ class ReadingHubScreen extends ConsumerWidget {
       if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
       if (!context.mounted) return;
       if (saved.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('字幕几乎没有英文内容，未生成短文')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('字幕几乎没有英文内容，未生成短文')));
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('已生成 ${saved.length} 篇短文')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('已生成 ${saved.length} 篇短文')));
       unawaited(
         context.push('/reading/${Uri.encodeComponent(saved.first.id)}'),
       );
     } catch (e) {
       if (context.mounted) {
         Navigator.of(context, rootNavigator: true).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('生成失败：$e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('生成失败：$e')));
       }
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final starter = ref.watch(readingColdStartProvider);
     final ReadingLibraryState state = ref.watch(readingLibraryProvider);
     final ReadingDoc? cont = state.continueDoc;
     return PadScaffold(
@@ -188,6 +190,30 @@ class ReadingHubScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: <Widget>[
+                const _SectionTitle('在线书库推荐'),
+                const Text('先读 A1–A2 入门短文，再选择分级文章或原版书。推荐短文下载后可离线阅读。'),
+                if (starter.isLoading) const LinearProgressIndicator(),
+                if (starter.hasError)
+                  TextButton(
+                    onPressed: () => ref.invalidate(readingColdStartProvider),
+                    child: const Text('入门短文下载失败，点击重试'),
+                  ),
+                for (final doc
+                    in state.all
+                        .where((d) => d.id.startsWith('starter-'))
+                        .take(3))
+                  _DocTile(
+                    doc: doc,
+                    progress: state.progressFor(doc.id),
+                    onOpen: () =>
+                        context.push('/reading/${Uri.encodeComponent(doc.id)}'),
+                  ),
+                TextButton.icon(
+                  onPressed: () => context.push('/reading/catalog'),
+                  icon: const Icon(Icons.auto_stories_outlined),
+                  label: const Text('探索分级文章与在线书库'),
+                ),
+                const SizedBox(height: 16),
                 if (cont != null) ...<Widget>[
                   const _SectionTitle('继续阅读'),
                   _DocTile(
@@ -227,16 +253,16 @@ class ReadingHubScreen extends ConsumerWidget {
                   _DocTile(
                     doc: doc,
                     progress: state.progressFor(doc.id),
-                    onOpen: () => context.push(
-                      '/reading/${Uri.encodeComponent(doc.id)}',
-                    ),
+                    onOpen: () =>
+                        context.push('/reading/${Uri.encodeComponent(doc.id)}'),
                   ),
                   const SizedBox(height: 8),
                 ],
                 if (state.userDocs.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 12),
                   const _SectionTitle('我的书架'),
-                  for (final ReadingDoc doc in state.userDocs.reversed) ...<Widget>[
+                  for (final ReadingDoc doc
+                      in state.userDocs.reversed) ...<Widget>[
                     _DocTile(
                       doc: doc,
                       progress: state.progressFor(doc.id),
