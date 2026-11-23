@@ -254,6 +254,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
   bool _duplexLearnerSpeaking = false;
   bool _duplexAgentSpeaking = false;
+  bool _duplexThinking = false;
   bool _podcastPlaying = false;
   bool _podcastSingleHost = true;
   bool _podcastPausedForQuestion = false;
@@ -1480,6 +1481,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() {
           _duplexLearnerSpeaking = learner;
           _duplexAgentSpeaking = agent;
+          if (agent || learner) _duplexThinking = false;
         });
       }
       ..onUnavailable = () {
@@ -1487,6 +1489,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() {
           _duplexLive = false;
           _liveKitStatus = '语音连接已中断';
+          _duplexThinking = false;
           _status = '实时语音暂无回应，请按住麦克风继续';
         });
         unawaited(_liveKit.disconnect());
@@ -1496,6 +1499,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() {
           _bubbles.add(_ChatBubble(role: 'user', text: text));
           _status = '外教正在回答…';
+          _duplexThinking = true;
         });
         _encourageLearner();
         _scrollChatToEnd();
@@ -1515,6 +1519,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() {
           _bubbles.add(_ChatBubble(role: 'coach', text: text.trim()));
           _status = '外教实时回复中';
+          _duplexThinking = false;
         });
         _scrollChatToEnd();
       };
@@ -3421,6 +3426,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               imageAsset: persona.assetPath,
               spriteAsset: spriteAsset,
               encouraging: _coachEncouraging,
+              thinking: _busy || (_duplexLive && _duplexThinking),
               liveVideo: liveVideo,
               selfCamOn: _selfCallCamOn || _liveSceneOn,
               selfPreview: _buildSelfCallPreview(),
@@ -3444,8 +3450,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                 listening: avatarListening,
                 label: stageLabel,
                 imageAsset: persona.assetPath,
-              spriteAsset: spriteAsset,
-              encouraging: _coachEncouraging,
+                spriteAsset: spriteAsset,
+                encouraging: _coachEncouraging,
+                thinking: _busy || (_duplexLive && _duplexThinking),
                 displayName: persona.displayName,
                 liveVideo: liveVideo,
               ),
