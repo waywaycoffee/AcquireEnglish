@@ -25,6 +25,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlparse
 
 from app.config import settings
 from app.services import oss_storage
@@ -144,6 +145,27 @@ def rebuild_manifest(namespace: str) -> dict[str, Any]:
     return payload
 
 
+def _refresh_oss_urls(payload: dict[str, Any]) -> dict[str, Any]:
+    """Replace stale private-OSS signatures whenever a manifest is read."""
+    if not oss_storage.oss_configured() or settings.oss_public_read:
+        return payload
+    prefix = f"/{(settings.oss_key_prefix or 'media').strip().strip('/')}/"
+    for item in payload.get("items", []):
+        if not isinstance(item, dict):
+            continue
+        for field in ("audio_url", "video_url"):
+            raw = str(item.get(field) or "").strip()
+            if not raw:
+                continue
+            path = unquote(urlparse(raw).path)
+            marker = path.find(prefix)
+            if marker < 0:
+                continue
+            relative = path[marker + len(prefix) :]
+            item[field] = oss_storage.public_url_for_relative(relative)
+    return payload
+
+
 def load_manifest(namespace: str) -> dict[str, Any]:
     path = manifest_path(namespace)
     if not path.is_file():
@@ -152,7 +174,7 @@ def load_manifest(namespace: str) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("items"), list):
             data.setdefault("namespace", assert_namespace(namespace))
-            return data
+            return _refresh_oss_urls(data)
     except (OSError, json.JSONDecodeError):
         pass
     return rebuild_manifest(namespace)

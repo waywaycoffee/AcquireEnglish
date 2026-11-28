@@ -20,6 +20,8 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
+_IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable"
+
 # Do not migrate volatile job DBs / lock files onto object storage.
 _SKIP_NAME_SUFFIXES = (".sqlite3", ".sqlite3-journal", ".sqlite3-wal", ".sqlite3-shm")
 _SKIP_NAME_EXACT = frozenset({".ds_store", "thumbs.db"})
@@ -52,7 +54,7 @@ def object_key_for_relative(relative: str) -> str:
 
 
 def public_url_for_relative(relative: str) -> str | None:
-    """Absolute HTTPS URL on OSS/CDN, or None when OSS public base unset."""
+    """Absolute playback URL (public/CDN or short-lived V4 signed URL)."""
     if not oss_configured():
         return None
     base = (settings.oss_public_base or "").rstrip("/")
@@ -62,25 +64,67 @@ def public_url_for_relative(relative: str) -> str | None:
         endpoint = endpoint.removeprefix("https://").removeprefix("http://")
         base = f"https://{settings.oss_bucket.strip()}.{endpoint}"
     key = object_key_for_relative(relative)
-    return f"{base}/{key}"
+    if settings.oss_public_read:
+        return f"{base}/{key}"
+    ttl = max(300, int(settings.oss_signed_url_ttl_seconds or 21600))
+    return _public_bucket().sign_url("GET", key, ttl, slash_safe=True)
+
+
+def _normalized_endpoint(value: str) -> str:
+    endpoint = value.strip()
+    if not endpoint.startswith("http://") and not endpoint.startswith("https://"):
+        endpoint = f"https://{endpoint}"
+    return endpoint
+
+
+def _auth_and_region():
+    import oss2
+
+    auth = oss2.AuthV4(
+        settings.oss_access_key_id.strip(),
+        settings.oss_access_key_secret.strip(),
+    )
+    region = (settings.oss_region or "").strip()
+    if not region:
+        # oss-cn-guangzhou.aliyuncs.com -> cn-guangzhou
+        host = settings.oss_endpoint.strip()
+        host = host.removeprefix("https://").removeprefix("http://")
+        region = host.split(".", 1)[0].removeprefix("oss-")
+    return auth, region
 
 
 @lru_cache(maxsize=1)
 def _bucket():
     import oss2
 
-    endpoint = settings.oss_endpoint.strip()
-    if not endpoint.startswith("http://") and not endpoint.startswith("https://"):
-        endpoint = f"https://{endpoint}"
-    auth = oss2.Auth(
-        settings.oss_access_key_id.strip(),
-        settings.oss_access_key_secret.strip(),
+    auth, region = _auth_and_region()
+    endpoint = _normalized_endpoint(
+        settings.oss_internal_endpoint or settings.oss_endpoint
     )
-    return oss2.Bucket(auth, endpoint, settings.oss_bucket.strip())
+    return oss2.Bucket(auth, endpoint, settings.oss_bucket.strip(), region=region)
+
+
+@lru_cache(maxsize=1)
+def _public_bucket():
+    import oss2
+
+    auth, region = _auth_and_region()
+    endpoint = _normalized_endpoint(settings.oss_endpoint)
+    return oss2.Bucket(auth, endpoint, settings.oss_bucket.strip(), region=region)
+
+
+def object_headers(relative: str, content_type: str | None = None) -> dict[str, str]:
+    """Metadata shared by uploads and migration for direct stream playback."""
+    headers = {"Cache-Control": _IMMUTABLE_CACHE_CONTROL}
+    ctype = content_type or mimetypes.guess_type(relative)[0]
+    if ctype:
+        headers["Content-Type"] = ctype
+    return headers
 
 
 def clear_bucket_cache() -> None:
     _bucket.cache_clear()
+    _public_bucket.cache_clear()
 
 
 def put_bytes(relative: str, data: bytes, *, content_type: str | None = None) -> str:
@@ -88,11 +132,8 @@ def put_bytes(relative: str, data: bytes, *, content_type: str | None = None) ->
     if not oss_configured():
         raise RuntimeError("OSS is not configured")
     key = object_key_for_relative(relative)
-    headers: dict[str, str] = {}
-    ctype = content_type or mimetypes.guess_type(relative)[0]
-    if ctype:
-        headers["Content-Type"] = ctype
-    _bucket().put_object(key, data, headers=headers or None)
+    headers = object_headers(relative, content_type)
+    _bucket().put_object(key, data, headers=headers)
     return key
 
 
@@ -100,11 +141,23 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
     if not oss_configured():
         raise RuntimeError("OSS is not configured")
     key = object_key_for_relative(relative)
-    headers: dict[str, str] = {}
-    ctype = content_type or mimetypes.guess_type(local_path.name)[0]
-    if ctype:
-        headers["Content-Type"] = ctype
-    _bucket().put_object_from_file(key, str(local_path), headers=headers or None)
+    headers = object_headers(relative, content_type)
+    if local_path.stat().st_size >= 8 * 1024 * 1024:
+        # Saturate the ECS public uplink and retain multipart checkpoints when
+        # a multi-GB migration is interrupted.
+        import oss2
+
+        oss2.resumable_upload(
+            _bucket(),
+            key,
+            str(local_path),
+            headers=headers,
+            multipart_threshold=8 * 1024 * 1024,
+            part_size=4 * 1024 * 1024,
+            num_threads=4,
+        )
+    else:
+        _bucket().put_object_from_file(key, str(local_path), headers=headers)
     return key
 
 
