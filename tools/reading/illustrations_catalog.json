@@ -1,0 +1,48 @@
+{
+  "books": [
+    {
+      "doc_id": "se:l-frank-baum/the-wonderful-wizard-of-oz",
+      "title": "The Wonderful Wizard of Oz",
+      "license": "Public domain (US). Illustrations W.W. Denslow (1900), via Wikimedia Commons.",
+      "source": "wikimedia_commons",
+      "gutenberg_html": "https://www.gutenberg.org/cache/epub/55/pg55-images.html",
+      "gutenberg_base": "https://www.gutenberg.org/cache/epub/55/",
+      "wikimedia_chapters": [
+        "File:The Wonderful Wizard of Oz Book - p4.png",
+        "File:The Wonderful Wizard of Oz, 008.png",
+        "File:The Wonderful Wizard of Oz Book - p48.jpg",
+        "File:The Wonderful Wizard of Oz Book - p97.jpg",
+        "File:The Wonderful Wizard of Oz Book - p107.jpg",
+        "File:The Wonderful Wizard of Oz Book - p89.jpg",
+        "File:The Wonderful Wizard of Oz, 016.png",
+        "File:The Wonderful Wizard of Oz Book - p211.jpg",
+        "File:The Wonderful Wizard of Oz Book - p225.jpg",
+        "File:The Wonderful Wizard of Oz Book - p234.jpg",
+        "File:The Wonderful Wizard of Oz Book - p239.jpg",
+        "File:The Wonderful Wizard of Oz Book - p304.jpg"
+      ]
+    },
+    {
+      "doc_id": "se:lewis-carroll/alices-adventures-in-wonderland",
+      "title": "Alice's Adventures in Wonderland",
+      "license": "Public domain (US). Illustrations John Tenniel (1865), via Wikimedia Commons.",
+      "source": "wikimedia_commons",
+      "gutenberg_html": "https://www.gutenberg.org/cache/epub/11/pg11-images.html",
+      "gutenberg_base": "https://www.gutenberg.org/cache/epub/11/",
+      "wikimedia_chapters": [
+        "File:Alice par John Tenniel 04.png",
+        "File:Alice par John Tenniel 06.png",
+        "File:Alice par John Tenniel 07.png",
+        "File:Alice par John Tenniel 08.png",
+        "File:Alice par John Tenniel 10.png",
+        "File:Alice par John Tenniel 11.png",
+        "File:Alice par John Tenniel 14.png",
+        "File:Alice par John Tenniel 25.png",
+        "File:Alice par John Tenniel 29.png",
+        "File:Alice par John Tenniel 30.png",
+        "File:Alice par John Tenniel 35.png",
+        "File:Alice par John Tenniel 41.png"
+      ]
+    }
+  ]
+}

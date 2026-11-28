@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from app.config import settings
 from app.services import content_media as cm
 from app.services import reading_book_covers as covers_svc
+from app.services import reading_chapter_illustrations as ill_svc
 router=APIRouter(prefix='/reading',tags=['reading'])
 
 
@@ -152,6 +153,21 @@ async def seed_classic_covers():
     """Fill featured Standard Ebooks classics into ECS cover cache."""
     result = await covers_svc.ensure_covers(list(covers_svc.FEATURED_CLASSICS))
     return {'message': 'seeded', **result}
+
+
+@router.get('/illustrations/manifest')
+async def illustrations_manifest(doc_id: str = Query(..., min_length=1, max_length=220)):
+    """Chapter illustration manifest for a reading doc (ECS cache)."""
+    manifest = ill_svc.load_manifest(doc_id)
+    if manifest is None:
+        raise HTTPException(404, 'Chapter illustrations not available for this book')
+    return manifest
+
+
+@router.get('/illustrations/index')
+async def illustrations_index():
+    """List books with chapter illustration packs (ops / App prefetch)."""
+    return {'count': len(ill_svc.list_manifests()), 'books': ill_svc.list_manifests()}
 
 
 @router.get('/covers/index')
