@@ -53,6 +53,7 @@ import '../features/guide/presentation/guide_screen.dart';
 import '../features/home/presentation/learning_home_screen.dart';
 import '../features/import_course/presentation/import_course_screen.dart';
 import '../features/import_course/presentation/local_files_import_screen.dart';
+import '../features/library/presentation/local_files_hub_screen.dart';
 import '../features/player/presentation/pdf_export_preview_screen.dart';
 import '../features/player/presentation/script_book_screen.dart';
 import '../features/learner_model/domain/learner_skill_profile.dart';
@@ -853,6 +854,11 @@ GoRouter goRouter(Ref ref) {
       path: LocalFilesImportScreen.route,
       builder: (BuildContext context, GoRouterState state) =>
           const LocalFilesImportScreen(),
+    ).fade(),
+    GoRoute(
+      path: LocalFilesHubScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const LocalFilesHubScreen(),
     ).fade(),
     GoRoute(
       path: ScriptBookScreen.route,
