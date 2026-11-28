@@ -373,7 +373,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   Widget _buildChapterIllustration(
     AsyncValue<ReadingChapterIllustrationManifest?> illAsync,
   ) {
-    final ReadingChapterIllustrationManifest? manifest = illAsync.valueOrNull;
+    final ReadingChapterIllustrationManifest? manifest = illAsync.asData?.value;
     if (manifest == null || _chapterIndexByPage.isEmpty) {
       return const SizedBox.shrink();
     }

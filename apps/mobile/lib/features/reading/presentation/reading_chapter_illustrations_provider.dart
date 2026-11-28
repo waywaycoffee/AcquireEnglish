@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/reading_chapter_illustrations.dart';
 
-final FutureProviderFamily<ReadingChapterIllustrationManifest?, String>
-    readingChapterIllustrationsProvider =
+/// Do not annotate as FutureProviderFamily — only exported from riverpod/misc.dart.
+final readingChapterIllustrationsProvider =
     FutureProvider.family<ReadingChapterIllustrationManifest?, String>(
   (Ref ref, String docId) async {
     final String key = docId.trim();
