@@ -129,7 +129,7 @@ curl -X POST "$API/api/content/media/upload" \
 
 ## 阅读页 TTS 预生成（手机不扛合成）
 
-打开读物后，App 调用 `POST /api/reading/speech/pregen`，把**当前页**排队。ECS 后台或 5060 Ti worker（`tools/reading/tts_worker.py`）逐句合成，写入：
+打开读物后，App 调用 `POST /api/reading/speech/pregen`，把**当前页**排队。5060 Ti worker（`tools/reading/tts_worker.py`，默认 **Qwen3-TTS**）逐句合成并上传 ECS；全站用户共享同一套 pack，勿在 API 上开启 `READING_ALLOW_ECS_TTS_DRAIN` 除非 GPU worker 停机。写入：
 
 | 位置 | 用途 |
 |---|---|

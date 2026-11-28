@@ -1,12 +1,13 @@
 """RTX 5060 Ti worker: claim reading TTS jobs from ECS and fill shared packs.
 
 Flow mirrors tools/subtitle/gpu_worker.py:
-  SSH RPC claim → synthesize each sentence (DashScope on this host, or ECS
-  synthesize RPC) → upload/cache on ECS → complete → shared + personal packs.
+  SSH RPC claim → synthesize each sentence (Qwen3-TTS on 5060 Ti by default, or
+  DashScope CosyVoice when READING_TTS_PROVIDER=dashscope) → upload/cache on
+  ECS → complete → shared + personal packs.
 
 Env:
-  DASHSCOPE_API_KEY       optional local key; if missing, synthesize via ECS RPC
-  READING_TTS_PROVIDER    dashscope (default) | qwen3_local (tools/qwen3_tts GPU)
+  READING_TTS_PROVIDER    qwen3_local (default) | dashscope (DashScope CosyVoice)
+  DASHSCOPE_API_KEY       only when provider=dashscope; optional local key
   READING_TTS_SSH         default acquireenglish
   READING_TTS_POLL        seconds between empty claims (default 5)
 """
@@ -24,7 +25,7 @@ from pathlib import Path
 
 SSH_HOST = os.environ.get("READING_TTS_SSH", "acquireenglish")
 POLL = float(os.environ.get("READING_TTS_POLL", "5"))
-TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "dashscope").strip().lower()
+TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
 
 
 def rpc(payload: dict) -> dict | None:
@@ -56,6 +57,9 @@ def rpc(payload: dict) -> dict | None:
         return None
     data = json.loads(raw)
     if isinstance(data, dict) and data.get("error"):
+        # Claimed jobs include prior attempt `error` text — not an RPC failure.
+        if data.get("id") and data.get("lease") is not None:
+            return data
         raise RuntimeError(str(data["error"]))
     return data
 
@@ -124,8 +128,8 @@ def fill_job(job: dict) -> None:
                 continue
             if item.get("ready") and item.get("audio_url"):
                 continue
-            # Prefer local Aliyun CosyVoice (longanfengyue / longze_v3.1) when this
-            # PC has DASHSCOPE_API_KEY — ECS RPC may refuse cloud spend unless
+            # Default: Qwen3-TTS (longanfengyue→Serena, longze_v3.1→Ryan). DashScope
+            # when READING_TTS_PROVIDER=dashscope. ECS RPC fallback needs
             # READING_ALLOW_CLOUD_TTS=1. Always upload/cache onto ECS packs.
             saved = None
             with tempfile.TemporaryDirectory(prefix="reading-tts-") as folder:

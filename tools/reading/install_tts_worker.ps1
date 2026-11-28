@@ -1,5 +1,6 @@
-﻿# Register + start reading TTS worker on 5060 Ti (queue from ECS, CosyVoice via
-# local DASHSCOPE_API_KEY or ECS RPC). CosyVoice is cloud API — no local weights.
+﻿# Register + start reading TTS worker on 5060 Ti (queue from ECS).
+# Production default: Qwen3-TTS on GPU (tools/qwen3_tts). DashScope CosyVoice is
+# opt-in via READING_TTS_PROVIDER=dashscope.
 #
 #   powershell -ExecutionPolicy Bypass -File .\tools\reading\install_tts_worker.ps1
 param(
@@ -29,6 +30,15 @@ if ($Unregister) {
 
 if (-not (Test-Path -LiteralPath $Starter)) { throw "Missing $Starter" }
 
+# Persist production provider for logon / scheduled task child processes.
+$currentProvider = [Environment]::GetEnvironmentVariable("READING_TTS_PROVIDER", "User")
+if (-not ($currentProvider -as [string]).Trim()) {
+  [Environment]::SetEnvironmentVariable("READING_TTS_PROVIDER", "qwen3_local", "User")
+  Write-Host "Set user env READING_TTS_PROVIDER=qwen3_local"
+}
+$env:READING_TTS_PROVIDER = (($env:READING_TTS_PROVIDER -as [string]).Trim())
+if (-not $env:READING_TTS_PROVIDER) { $env:READING_TTS_PROVIDER = "qwen3_local" }
+
 # Remove legacy blind-start shortcuts (LiveTalking venv spawned a second claimer).
 foreach ($legacy in @(
     "$StartupCmd.disabled",
@@ -41,6 +51,7 @@ New-Item -ItemType Directory -Force -Path $StartupDir | Out-Null
 @"
 @echo off
 REM Single-instance guard - see tools\reading\start_tts_worker_once.ps1
+REM Default: READING_TTS_PROVIDER=qwen3_local (user env). DashScope: set dashscope.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "$Starter"
 "@ | Set-Content -Encoding ASCII $StartupCmd
 
@@ -65,5 +76,5 @@ try {
 & $Starter
 Write-Host "Startup shortcut: $StartupCmd"
 Write-Host "Worker claims ECS reading TTS jobs; audio lands under media/reading/tts/"
-Write-Host "Optional: set user/machine DASHSCOPE_API_KEY for local CosyVoice synth."
+Write-Host "Provider: READING_TTS_PROVIDER=$($env:READING_TTS_PROVIDER) (DashScope: set dashscope + DASHSCOPE_API_KEY)"
 Write-Host "Manual start: powershell -ExecutionPolicy Bypass -File $Starter [-Foreground]"

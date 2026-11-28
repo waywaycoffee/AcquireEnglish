@@ -39,19 +39,21 @@ Proof books today: `se:l-frank-baum/the-wonderful-wizard-of-oz`,
 ## Long novels (绿野仙踪 class)
 
 App shelves the book → `POST /api/reading/speech/book-pregen` splits the whole
-text into pages and queues **both emotional CosyVoice packs** (女声
-`longanfengyue` + 男声 `longze_v3.1`) for the 5060 Ti worker / ECS. The tile
-shows combined progress; **opening is blocked until both voices are `ready`**.
+text into pages and queues **both emotional packs** (女声 `longanfengyue` + 男声
+`longze_v3.1`) for the 5060 Ti worker. App voice ids are unchanged; production
+synthesis uses **Qwen3-TTS** on GPU (Serena / Ryan mapping). The tile shows
+combined progress; **opening is blocked until both voices are `ready`**.
 
-- Prefer GPU worker only (`process_on_ecs: false`, App never kicks ECS drain)
-- ECS DashScope drain is **off by default** — set `READING_ALLOW_ECS_TTS_DRAIN=1`
-  on the API box only when the 5060 Ti worker is down and cloud spend is OK
+- GPU worker only (`process_on_ecs: false`, App never kicks ECS drain)
+- ECS DashScope drain is **off by default** — do **not** set
+  `READING_ALLOW_ECS_TTS_DRAIN=1` unless the 5060 Ti worker is down and cloud
+  spend is OK
 - Status: `GET /api/reading/speech/book-pregen?doc_id=&voice=` (aggregates pair)
 - Voice catalog: `GET /api/reading/voices` → `default_female` / `default_male` / `book_pair`
 
-**Cost note:** CosyVoice itself is still DashScope (cloud). The 5060 Ti only runs
-the queue worker; it does not replace CosyVoice weights. Saving money means
-stopping **duplicate** ECS drains and keeping one worker claiming jobs.
+**Ops note:** Shared packs on ECS (`media/reading/tts/` + `packs/`) are the same
+for every user — one worker fills the queue; new sentences use whichever provider
+the worker runs (default `qwen3_local`).
 
 ## Single page (short articles / while reading)
 
@@ -70,14 +72,21 @@ PDF → word hotspots + local TTS → `media/reading/tapbooks/`. See **[TAPBOOK.
 
 ## On the 5060 Ti box
 
-默认 CosyVoice 走 **DashScope 云端 API**。可选本机 **Qwen3-TTS**（权重在 `tools/qwen3_tts/models/`，见该目录 README）：
+**Production default:** `READING_TTS_PROVIDER=qwen3_local` — local **Qwen3-TTS**
+（权重 `tools/qwen3_tts/models/`，见该目录 README）。`install_tts_worker.ps1` 会写入用户环境变量并自启 worker。
 
 ```powershell
-$env:READING_TTS_PROVIDER = "qwen3_local"
-python tools\reading\tts_worker.py
+powershell -ExecutionPolicy Bypass -File .\tools\reading\install_tts_worker.ps1
 ```
 
-否则本机跑的是 **worker 排队 + 代合成 + 写回 ECS 缓存**（云端或 `DASHSCOPE_API_KEY` 本机调 API）。
+**DashScope CosyVoice 回退**（云端 API，需 `DASHSCOPE_API_KEY`）：
+
+```powershell
+$env:READING_TTS_PROVIDER = "dashscope"
+powershell -ExecutionPolicy Bypass -File .\tools\reading\start_tts_worker_once.ps1 -Foreground
+```
+
+Worker 流程：SSH claim ECS 队列 → GPU 合成 → 上传共享 `media/reading/tts/` → 写 pack JSON。
 
 ## 单 worker（禁止双实例抢队列）
 
@@ -111,12 +120,8 @@ claimer）、`LiveTalking\.venv` 直启 `tts_worker.py` 的旧 Startup `.cmd`。
 
 卸载自启：`install_tts_worker.ps1 -Unregister`
 
-Optional local DashScope key（有则本机调 CosyVoice；无则走 ECS RPC，ECS 上已有 `DASHSCOPE_API_KEY`）：
-
-```powershell
-$env:DASHSCOPE_API_KEY="sk-..."
-python tools\reading\tts_worker.py
-```
+Only when `READING_TTS_PROVIDER=dashscope`：本机 `DASHSCOPE_API_KEY` 或 ECS RPC（需
+`READING_ALLOW_CLOUD_TTS=1`，默认关闭）。
 
 SSH host defaults to `acquireenglish`（与字幕 GPU worker 相同）。
 

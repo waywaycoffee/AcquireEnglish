@@ -47,21 +47,23 @@ Writes `samples/en_ryan.wav` and `samples/zh_serena.wav` (also gitignored).
 | `QWEN3_TTS_ATTN` | `sdpa` | Attention backend (`sdpa` on Windows; `flash_attention_2` if installed) |
 | `FFMPEG` | `ffmpeg` | Used when exporting MP3 for reading worker |
 
-## Reading worker integration
+## Reading worker integration (production default)
+
+`install_tts_worker.ps1` / `start_tts_worker_once.ps1` set `READING_TTS_PROVIDER=qwen3_local`
+and run the worker with this folder's `.venv` (CUDA + `qwen-tts`).
 
 ```powershell
-$env:READING_TTS_PROVIDER = "qwen3_local"
-python D:\AcquireEnglish\tools\reading\tts_worker.py
+powershell -ExecutionPolicy Bypass -File D:\AcquireEnglish\tools\reading\install_tts_worker.ps1
 ```
 
-Maps DashScope reading voices to Qwen3 speakers:
+Maps App reading voice ids (unchanged in the App) to Qwen3 speakers:
 
 | Reading voice | Qwen3 speaker |
 |---------------|---------------|
 | `longanfengyue` | Serena (warm female) |
 | `longze_v3.1` | Ryan (English male) |
 
-Default provider remains **DashScope** (`READING_TTS_PROVIDER=dashscope` or unset).
+**DashScope fallback:** `READING_TTS_PROVIDER=dashscope` + `DASHSCOPE_API_KEY` (see `tools/reading/README.md`).
 
 ## Python API (scripts)
 

@@ -41,7 +41,7 @@
 
 1. 精选 3–5 本 Standard Ebooks / 分级文（含已有 Wizard of Oz）  
 2. 封面：`tools/reading/seed_book_covers.py` → ECS  
-3. TTS 预生成：本机 5060 Ti / CosyVoice worker → `reading/tts/`（`PREGEN_CACHE` §2）  
+3. TTS 预生成：本机 5060 Ti Qwen3-TTS worker（回退 DashScope）→ `reading/tts/`（`PREGEN_CACHE` §2）  
 4. 免费种子 `reading` 模块与书库入口对齐
 
 **验收**：阅读精选点进去能播句级朗读，不每次冷启动全量合成。
