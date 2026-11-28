@@ -10,6 +10,7 @@ import '../domain/reading_doc.dart';
 import '../domain/reading_title_zh.dart';
 import 'reading_cover_cache.dart';
 import 'reading_ingest.dart';
+import 'reading_china_copyright.dart';
 import 'reading_licensed_sources.dart';
 import 'reading_open_sources.dart';
 
@@ -42,6 +43,7 @@ class ReadingCatalogSource {
     required this.licenseNote,
     this.externalUrl,
     this.downloadable = true,
+    this.listedInMemberCatalog = true,
   });
 
   final ReadingCatalogKind kind;
@@ -49,39 +51,55 @@ class ReadingCatalogSource {
   final String subtitle;
   final String licenseNote;
   final String? externalUrl;
+
+  /// When false, App only opens [externalUrl] — never scrape/ingest.
   final bool downloadable;
+
+  /// When false, hidden from the member 「在线书库」list (kept for code paths).
+  final bool listedInMemberCatalog;
 }
+
+/// Sources shown in the member catalog UI (excludes informal / NC-only dumps).
+List<ReadingCatalogSource> get kMemberReadingCatalogSources =>
+    kReadingCatalogSources
+        .where((ReadingCatalogSource s) => s.listedInMemberCatalog)
+        .toList(growable: false);
 
 const List<ReadingCatalogSource>
 kReadingCatalogSources = <ReadingCatalogSource>[
   ReadingCatalogSource(
+    kind: ReadingCatalogKind.standardebooks,
+    title: 'Standard Ebooks',
+    subtitle: '名著主库 · 已按中国著作权过滤',
+    licenseNote:
+        '文本按美国公版，排版 CC0 · standardebooks.org · 会员库已过滤中国仍在保护期作品',
+    externalUrl: 'https://standardebooks.org/ebooks',
+  ),
+  ReadingCatalogSource(
     kind: ReadingCatalogKind.onestop,
     title: 'OneStopEnglish',
-    subtitle: '新闻分级短文 · 初/中/高三档对齐',
+    subtitle: '分级新闻静态库 · 初/中/高三档',
     licenseNote:
-        'CC BY-SA 4.0 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
+        'CC BY-SA 4.0 · 改编须同样开源并署名 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.cefr,
     title: 'CEFR Levelled Texts',
-    subtitle: '约 1500 篇 A1–C2 短文（导入 Kaggle CSV 或加载缓存）',
-    licenseNote: '数据集标 CC0；请从 Kaggle 下载 cefr_leveled_texts.csv 后导入。仅供个人学习。',
+    subtitle: '非正式语料 · 暂不进入会员库',
+    licenseNote: '数据集自称 CC0，正文来源杂；先不要当正式语料。',
     externalUrl:
         'https://www.kaggle.com/datasets/amontgomerie/cefr-levelled-english-texts',
+    downloadable: false,
+    listedInMemberCatalog: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.magic,
     title: 'Magic English Buddy',
-    subtitle: '儿童分级故事 L1–L7（按需下载）',
-    licenseNote: 'CC BY-NC-SA 4.0 · 非商用；署名分享一致。仅个人学习。',
+    subtitle: 'CC BY-NC-SA · 已从可下载目录移除',
+    licenseNote: 'CC BY-NC-SA 4.0 · 非商用；不进入会员可下载书库。',
     externalUrl: 'https://github.com/xckevin/magic-english-buddy',
-  ),
-  ReadingCatalogSource(
-    kind: ReadingCatalogKind.standardebooks,
-    title: 'Standard Ebooks',
-    subtitle: '公版名著 · 精选、新书与全部书目',
-    licenseNote: '文本公版；排版 CC0 · standardebooks.org',
-    externalUrl: 'https://standardebooks.org/ebooks',
+    downloadable: false,
+    listedInMemberCatalog: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.bookdash,
@@ -169,16 +187,16 @@ kReadingCatalogSources = <ReadingCatalogSource>[
   ReadingCatalogSource(
     kind: ReadingCatalogKind.readseasy,
     title: 'Readseasy',
-    subtitle: 'A2/B1/B2 简易分级读物站（外链打开）',
-    licenseNote: '第三方网站；请在站内按其条款下载 EPUB，再用「导入」加入书架。',
+    subtitle: '外链浏览 · 不抓进库',
+    licenseNote: '仅外链打开；不抓取入库。可自行下载后用「导入」加入书架。',
     externalUrl: 'https://readseasy.com/library/english',
     downloadable: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.clickbook,
     title: 'ClickBook',
-    subtitle: '按 CEFR 词覆盖度整理的公版书目录（外链）',
-    licenseNote: '第三方目录（多为 Standard Ebooks）；外链浏览后可回 App 导入 EPUB。',
+    subtitle: '外链浏览 · 不抓进库',
+    licenseNote: '仅外链打开；不抓取入库。可自行浏览后用「导入」加入书架。',
     externalUrl: 'https://clickbook-ai.com/library/english.html',
     downloadable: false,
   ),
@@ -578,13 +596,21 @@ class ReadingCatalogClient {
         return _downloadPlainText(
           entry: entry,
           sourceLabel: 'OneStopEnglish',
-          disclaimer: '来自 OneStopEnglishCorpus（CC BY-SA 4.0），仅供个人学习。',
+          disclaimer:
+              'OneStopEnglishCorpus · CC BY-SA 4.0 · 改编须同样开源并署名。',
         );
       case ReadingCatalogKind.magic:
-        return _downloadMagicStory(entry);
+        throw StateError('Magic English Buddy 为非商用许可，已从会员可下载目录移除');
       case ReadingCatalogKind.cefr:
-        return _downloadCefrCached(entry);
+        throw StateError('CEFR 数据集暂不作为正式语料入库');
       case ReadingCatalogKind.standardebooks:
+        if (!isChinaPublicDomainStandardEbook(
+          path: entry.path,
+          author: entry.subtitle,
+          title: entry.title,
+        )) {
+          throw StateError('该书在中国仍可能受著作权保护，未加入会员库');
+        }
         return _downloadStandardEbook(entry);
       case ReadingCatalogKind.bookdash:
         return _downloadBookDash(entry);
@@ -914,17 +940,22 @@ class ReadingCatalogClient {
       for (final ({String path, String title, String titleZh, String author})
           book
           in kStandardEbooksFeatured)
-        ReadingCatalogEntry(
-          id: 'se:${book.path}',
-          title: book.title,
-          titleZh: book.titleZh,
-          kind: ReadingCatalogEntryKind.ebook,
-          subtitle: book.author,
+        if (isChinaPublicDomainStandardEbook(
           path: book.path,
-          level: 'B1',
-          downloadUrl: _standardEbooksEpubUrl(book.path),
-          externalUrl: 'https://standardebooks.org/ebooks/${book.path}',
-        ),
+          author: book.author,
+          title: book.title,
+        ))
+          ReadingCatalogEntry(
+            id: 'se:${book.path}',
+            title: book.title,
+            titleZh: book.titleZh,
+            kind: ReadingCatalogEntryKind.ebook,
+            subtitle: book.author,
+            path: book.path,
+            level: 'B1',
+            downloadUrl: _standardEbooksEpubUrl(book.path),
+            externalUrl: 'https://standardebooks.org/ebooks/${book.path}',
+          ),
     ];
   }
 
@@ -943,6 +974,9 @@ class ReadingCatalogClient {
       if (title.isEmpty || epub == null) continue;
       if (epub.contains('_advanced') || epub.contains('kepub')) continue;
       final String path = _pathFromSeEpub(epub);
+      if (!isChinaPublicDomainStandardEbook(path: path, title: title)) {
+        continue;
+      }
       out.add(
         ReadingCatalogEntry(
           id: 'se-new:$path',
@@ -980,6 +1014,13 @@ class ReadingCatalogClient {
       );
     }
     for (final StandardEbookRef book in parsed.books) {
+      if (!isChinaPublicDomainStandardEbook(
+        path: book.path,
+        author: book.author,
+        title: book.title,
+      )) {
+        continue;
+      }
       out.add(
         ReadingCatalogEntry(
           id: 'se:${book.path}',

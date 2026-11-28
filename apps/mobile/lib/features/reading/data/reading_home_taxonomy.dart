@@ -1,4 +1,5 @@
 import 'reading_catalog.dart';
+import 'reading_china_copyright.dart';
 
 /// Doc ids that already have substantial ECS TTS packs (有声书).
 const Set<String> kReadingAudioReadyDocIds = <String>{
@@ -69,7 +70,13 @@ List<ReadingCatalogEntry> featuredEntriesForGenre(String genre) {
     for (final ({String path, String title, String titleZh, String author})
         book
         in allFeaturedStandardEbooks())
-      if (paths.contains(book.path)) featuredEntryFromSpec(book),
+      if (paths.contains(book.path) &&
+          isChinaPublicDomainStandardEbook(
+            path: book.path,
+            author: book.author,
+            title: book.title,
+          ))
+        featuredEntryFromSpec(book),
   ];
 }
 
