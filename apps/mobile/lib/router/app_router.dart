@@ -730,9 +730,12 @@ GoRouter goRouter(Ref ref) {
             break;
           }
         }
+        final bool openStarters =
+            state.uri.queryParameters['starters'] == '1';
         return ReadingCatalogScreen(
           initialKind: kind,
           initialPath: path.isEmpty ? null : path,
+          openStarters: openStarters,
         );
       },
     ).fade(),

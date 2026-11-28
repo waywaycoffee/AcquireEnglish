@@ -443,14 +443,13 @@ class ReadingCatalogClient {
     if (dio == null) {
       _dio.interceptors.add(
         InterceptorsWrapper(
-          onRequest: (options, handler) {
-            final source = options.uri;
+          onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+            final Uri source = options.uri;
             if (_shouldProxyReadingSource(source.host)) {
-              options.path = Uri.parse(_apiBaseUrl)
-                  .resolve('api/reading/source')
-                  .replace(queryParameters: {'url': source.toString()})
-                  .toString();
-              options.queryParameters = {};
+              options
+                ..baseUrl = _apiBaseUrl
+                ..path = 'api/reading/source'
+                ..queryParameters = <String, dynamic>{'url': source.toString()};
             }
             handler.next(options);
           },
