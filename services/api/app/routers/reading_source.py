@@ -54,6 +54,31 @@ def allowed(url):
         if u.path=='/ebooks':
             return set(parse_qs(u.query))<= {'page','per-page','view','query','sort'}
         return u.path.startswith(('/ebooks/','/feeds/'))
+    # User-authorized licensed reading sources (plain text / catalog only).
+    if u.hostname=='etc.usf.edu':
+        return u.path.startswith('/lit2go/')
+    if u.hostname in ('freekidsbooks.org','www.freekidsbooks.org'):
+        if u.path.startswith('/wp-json/wp/v2/posts'):
+            return set(parse_qs(u.query))<= {'per_page','_fields','page','categories','search'}
+        return True
+    if u.hostname in ('newsinlevels.com','www.newsinlevels.com'):
+        if u.path in ('/feed','/feed/'):
+            return True
+        return u.path.startswith('/products/')
+    if u.hostname in ('bbc.co.uk','www.bbc.co.uk'):
+        return u.path.startswith('/learningenglish/')
+    if u.hostname=='openstax.org':
+        if u.path.startswith('/apps/cms/api/'):
+            return True
+        return u.path.startswith('/details/books/')
+    if u.hostname=='libretexts.org' or (u.hostname and u.hostname.endswith('.libretexts.org')):
+        return True
+    if u.hostname in ('childrenslibrary.org','www.childrenslibrary.org'):
+        return True
+    if u.hostname in ('eslreading.org','www.eslreading.org','eslfast.com','www.eslfast.com'):
+        return True
+    if u.hostname in ('commonlit.org','www.commonlit.org'):
+        return u.path.startswith('/en/') or u.path in ('/','')
     return False
 
 @router.get('/source')
