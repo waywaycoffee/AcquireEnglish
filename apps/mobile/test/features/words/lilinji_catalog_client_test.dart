@@ -96,8 +96,37 @@ void main() {
       examTag: 'ZK',
     );
     expect(result.words.length, 2);
-    expect(result.book.disclaimer, isEmpty);
+    expect(result.book.disclaimer, contains('lilinji/English'));
     expect(result.book.examTag, 'ZK');
     expect(result.book.title, 'demo');
+  });
+
+  test('curated Cambridge category lists without GitHub API', () async {
+    final Dio dio = Dio();
+    dio.httpClientAdapter = _ScriptedAdapter(<ResponseBody Function(RequestOptions)>[]);
+    final LilinjiCatalogClient client = LilinjiCatalogClient(dio: dio);
+    final List<LilinjiCatalogEntry> entries =
+        await client.listPath('__curated__/cambridge');
+    expect(entries.length, kCambridgeCuratedBooks.length);
+    expect(entries.first.displayTitle, contains('KET'));
+    expect(dio.httpClientAdapter, isA<_ScriptedAdapter>());
+    expect((dio.httpClientAdapter as _ScriptedAdapter).calls, 0);
+  });
+
+  test('inferLilinjiExamTag covers Cambridge and NCE', () {
+    expect(
+      inferLilinjiExamTag(
+        path: '9.其他（更多）/KET核心词 巧记速练.xlsx',
+        name: 'KET核心词 巧记速练.xlsx',
+      ),
+      'KET',
+    );
+    expect(
+      inferLilinjiExamTag(
+        path: '8.新概念英语/新概念英语第二册（新版）.xlsx',
+        name: '新概念英语第二册（新版）.xlsx',
+      ),
+      'NCE2',
+    );
   });
 }
