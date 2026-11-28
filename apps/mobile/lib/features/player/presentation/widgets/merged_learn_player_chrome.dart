@@ -40,6 +40,8 @@ class MergedLearnPlayerChrome extends StatelessWidget {
     required this.onToggleRepeat,
     required this.onToggleAbLoop,
     required this.onToggleHardsubMosaic,
+    this.dictationPracticeOn = false,
+    this.onToggleDictationPractice,
     this.onSeek,
     this.onSpeedSelected,
     this.searchController,
@@ -59,6 +61,9 @@ class MergedLearnPlayerChrome extends StatelessWidget {
   final bool skipSilenceOn;
   final bool earPolishOn;
   final bool hardsubMosaicEnabled;
+  /// Toolbar 听写练习开关 — when off, parent collapses dictation UI.
+  final bool dictationPracticeOn;
+  final VoidCallback? onToggleDictationPractice;
   final Duration position;
   final Duration duration;
   final ValueChanged<String> onSelectSubtitleMode;
@@ -126,12 +131,14 @@ class MergedLearnPlayerChrome extends StatelessWidget {
               autoSegmentOn: autoSegmentOn,
               skipSilenceOn: skipSilenceOn,
               earPolishOn: earPolishOn,
+              dictationPracticeOn: dictationPracticeOn,
               isVip: isVip,
               onOpenScriptBook: onOpenScriptBook,
               onToggleFavoritesOnly: onToggleFavoritesOnly,
               onToggleAutoSegment: onToggleAutoSegment,
               onToggleSkipSilence: onToggleSkipSilence,
               onToggleEarPolish: onToggleEarPolish,
+              onToggleDictationPractice: onToggleDictationPractice,
               onOpenVip: onOpenVip,
             ),
             const SizedBox(height: 8),
@@ -234,6 +241,7 @@ class _ToolChipRow extends StatelessWidget {
     required this.autoSegmentOn,
     required this.skipSilenceOn,
     required this.earPolishOn,
+    required this.dictationPracticeOn,
     required this.isVip,
     required this.onOpenScriptBook,
     required this.onToggleFavoritesOnly,
@@ -241,6 +249,7 @@ class _ToolChipRow extends StatelessWidget {
     required this.onToggleSkipSilence,
     required this.onToggleEarPolish,
     required this.onOpenVip,
+    this.onToggleDictationPractice,
   });
 
   final StudyShellColors colors;
@@ -248,6 +257,7 @@ class _ToolChipRow extends StatelessWidget {
   final bool autoSegmentOn;
   final bool skipSilenceOn;
   final bool earPolishOn;
+  final bool dictationPracticeOn;
   final bool isVip;
   final VoidCallback onOpenScriptBook;
   final VoidCallback onToggleFavoritesOnly;
@@ -255,6 +265,7 @@ class _ToolChipRow extends StatelessWidget {
   final VoidCallback onToggleSkipSilence;
   final VoidCallback onToggleEarPolish;
   final VoidCallback onOpenVip;
+  final VoidCallback? onToggleDictationPractice;
 
   @override
   Widget build(BuildContext context) {
@@ -275,6 +286,14 @@ class _ToolChipRow extends StatelessWidget {
             active: favoritesOnly,
             onTap: onToggleFavoritesOnly,
           ),
+          if (onToggleDictationPractice != null)
+            _Chip(
+              colors: colors,
+              icon: Icons.edit_note_rounded,
+              label: dictationPracticeOn ? '听写·开' : '听写·关',
+              active: dictationPracticeOn,
+              onTap: onToggleDictationPractice!,
+            ),
           _Chip(
             colors: colors,
             icon: Icons.auto_awesome_motion_rounded,

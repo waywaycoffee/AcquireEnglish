@@ -23,6 +23,8 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
   bool _looping = true;
   bool _ab = false;
   bool _mosaic = false;
+  /// 听写练习 section visibility (user-requested clear ON/OFF 开关).
+  bool _dictationPracticeOn = true;
   String _subtitleMode = '双语';
   String _speed = '1.0×';
   final TextEditingController _search = TextEditingController();
@@ -239,69 +241,128 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                 children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Text(
-                        '听写 练习',
-                        style: TextStyle(
-                          color: colors.accent,
-                          fontWeight: FontWeight.w800,
-                        ),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+                    decoration: BoxDecoration(
+                      color: colors.card,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: _dictationPracticeOn
+                            ? colors.accent.withValues(alpha: 0.55)
+                            : colors.border,
                       ),
-                      const Spacer(),
-                      Icon(Icons.refresh_rounded, size: 16, color: colors.accent),
-                      const SizedBox(width: 4),
-                      Text(
-                        '重新开始',
-                        style: TextStyle(
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.edit_note_rounded,
                           color: colors.accent,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '听写练习',
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          _dictationPracticeOn ? '开' : '关',
+                          style: TextStyle(
+                            color: _dictationPracticeOn
+                                ? colors.accent
+                                : colors.textMuted,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const Spacer(),
+                        if (_dictationPracticeOn) ...<Widget>[
+                          Icon(
+                            Icons.refresh_rounded,
+                            size: 16,
+                            color: colors.accent,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '重新开始',
+                            style: TextStyle(
+                              color: colors.accent,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Switch.adaptive(
+                          value: _dictationPracticeOn,
+                          activeThumbColor: colors.accentOn,
+                          activeTrackColor: colors.accent,
+                          inactiveThumbColor: colors.textSecondary,
+                          inactiveTrackColor: colors.surfaceRaised,
+                          onChanged: (bool v) =>
+                              setState(() => _dictationPracticeOn = v),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_dictationPracticeOn) ...<Widget>[
+                    const SizedBox(height: 8),
+                    for (int i = 0; i < _lines.length; i++) ...<Widget>[
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(color: colors.border),
+                          ),
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            SizedBox(
+                              width: 22,
+                              child: Text(
+                                '${i + 1}',
+                                style: TextStyle(
+                                  color: colors.textMuted,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                _lines[i].hidden ? '…………' : _lines[i].english,
+                                style: TextStyle(
+                                  color: i == _active
+                                      ? colors.accent
+                                      : colors.textPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.hearing_rounded,
+                              size: 18,
+                              color: colors.accent,
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 6),
-                  for (int i = 0; i < _lines.length; i++) ...<Widget>[
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: colors.border),
+                  ] else
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+                      child: Text(
+                        '听写练习已关闭 · 打开开关后显示练习行',
+                        style: TextStyle(
+                          color: colors.textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      child: Row(
-                        children: <Widget>[
-                          SizedBox(
-                            width: 22,
-                            child: Text(
-                              '${i + 1}',
-                              style: TextStyle(
-                                color: colors.textMuted,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              _lines[i].hidden ? '…………' : _lines[i].english,
-                              style: TextStyle(
-                                color: i == _active
-                                    ? colors.accent
-                                    : colors.textPrimary,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          Icon(
-                            Icons.hearing_rounded,
-                            size: 18,
-                            color: colors.accent,
-                          ),
-                        ],
-                      ),
                     ),
-                  ],
                 ],
               ),
             ),
@@ -315,10 +376,13 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
               autoSegmentOn: _autoSegment,
               skipSilenceOn: _skipSilence,
               earPolishOn: _earPolish,
+              dictationPracticeOn: _dictationPracticeOn,
               hardsubMosaicEnabled: _mosaic,
               position: const Duration(minutes: 1, seconds: 23),
               duration: const Duration(minutes: 5, seconds: 48),
               searchController: _search,
+              onToggleDictationPractice: () =>
+                  setState(() => _dictationPracticeOn = !_dictationPracticeOn),
               onSelectSubtitleMode: (String m) =>
                   setState(() => _subtitleMode = m),
               onCycleSpeed: () {},

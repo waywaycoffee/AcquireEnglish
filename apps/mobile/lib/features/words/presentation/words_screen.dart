@@ -572,7 +572,7 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
                                     ),
                                     child: Text(
                                       tag,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.w900,
                                         color: AppDesignTokens.navAccent,

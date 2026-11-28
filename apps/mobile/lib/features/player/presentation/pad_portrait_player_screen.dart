@@ -335,6 +335,7 @@ class PadPortraitPlayerScreenState
   bool _autoSegmentOn = false;
   bool _skipSilenceOn = false;
   bool _earPolishOn = false;
+  bool _dictationPracticeOn = true;
   final TextEditingController _transcriptSearchController =
       TextEditingController();
 
@@ -4076,6 +4077,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
               autoSegmentOn: _autoSegmentOn,
               skipSilenceOn: _skipSilenceOn,
               earPolishOn: _earPolishOn,
+              dictationPracticeOn: _dictationPracticeOn,
               hardsubMosaicEnabled: _hardsubMosaicEnabled,
               position: _videoPosition,
               duration: _videoDuration,
@@ -4136,6 +4138,19 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                 setState(() => _earPolishOn = !_earPolishOn);
                 _showMessage(
                   _earPolishOn ? '磨耳朵已开启（VIP）' : '磨耳朵已关闭',
+                );
+              },
+              onToggleDictationPractice: () {
+                setState(() {
+                  _dictationPracticeOn = !_dictationPracticeOn;
+                  if (_dictationPracticeOn) {
+                    _studyTab = StudyModeTab.dictation;
+                  } else if (_studyTab == StudyModeTab.dictation) {
+                    _studyTab = StudyModeTab.subtitles;
+                  }
+                });
+                _showMessage(
+                  _dictationPracticeOn ? '听写练习已开启' : '听写练习已关闭',
                 );
               },
               onOpenVip: () => context.push(SGRoute.membership.route),
@@ -4725,6 +4740,47 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       case StudyModeTab.coach:
         return const SizedBox.shrink();
       case StudyModeTab.dictation:
+        if (!_dictationPracticeOn) {
+          final StudyShellColors colors = StudyShellColors.of(context);
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(Icons.edit_note_rounded, color: colors.accent, size: 36),
+                  const SizedBox(height: 10),
+                  Text(
+                    '听写练习已关闭',
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '点底部工具条「听写·关」开关即可重新打开',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: colors.accent,
+                      foregroundColor: colors.accentOn,
+                    ),
+                    onPressed: () => setState(() => _dictationPracticeOn = true),
+                    child: const Text('打开听写练习'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         final List<DictationQueueItem> queue = ref.watch(
           dictationQueueProvider,
         );
