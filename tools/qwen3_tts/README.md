@@ -14,18 +14,21 @@ If the **~2.8 GB** `cu128` torch wheel times out, rerun only PyTorch (uses pip c
 ```powershell
 $env:PIP_DEFAULT_TIMEOUT = "1800"
 .\.venv\Scripts\python.exe -m pip install --retries 20 --default-timeout 1800 `
-  torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+  torch==2.9.1+cu128 torchaudio==2.9.1+cu128 torchvision==0.24.1+cu128 `
+  --index-url https://download.pytorch.org/whl/cu128
 .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-Validated on this box: `torch 2.11.0+cu128`, **RTX 5060 Ti**, `torch.cuda.is_available() == True`.
+Validated on this box: `torch 2.9.1+cu128`, **RTX 5060 Ti**, `torch.cuda.is_available() == True` (same stack as `D:\cosyvoice`).
 
 Downloads:
 
 - Isolated `.venv/` with CUDA PyTorch (`cu128` wheel on RTX 50-series) + `qwen-tts` PyPI package
 - Weights → `models/Qwen3-TTS-12Hz-0.6B-CustomVoice/` (gitignored)
 
-Disk: ~4–6 GB (torch + 0.6B model). VRAM: typically **4–8 GB** at bf16 for 0.6B (check `nvidia-smi` during first run).
+Disk: ~6–8 GB (torch cu128 wheel + 0.6B model). VRAM: **~8 GB** loaded for 0.6B bf16 on this box (smoke test reported **8066 / 16311 MiB** after first synthesis). `flash-attn` is optional on Windows; default `sdpa`.
+
+SoX (`sox` on PATH) is optional — librosa may warn if missing; synthesis still works.
 
 ## Smoke test
 
