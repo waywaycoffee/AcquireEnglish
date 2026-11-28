@@ -79,19 +79,37 @@ python tools\reading\tts_worker.py
 
 否则本机跑的是 **worker 排队 + 代合成 + 写回 ECS 缓存**（云端或 `DASHSCOPE_API_KEY` 本机调 API）。
 
-一次性注册登录自启：
+## 单 worker（禁止双实例抢队列）
+
+只保留 **一个** `tools/reading/tts_worker.py` 进程 claim ECS 队列。登录自启和计划任务都走
+`start_tts_worker_once.ps1`（已运行则不再 `start` 第二个）。
+
+**正式安装（登录自启 + 单实例）：**
 
 ```powershell
 cd D:\AcquireEnglish
 powershell -ExecutionPolicy Bypass -File .\tools\reading\install_tts_worker.ps1
 ```
 
-前台调试：
+**手动启动（同样单实例，最小化 + 日志到 `tmp/reading_tts_worker*.log`）：**
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\reading\start_tts_worker_once.ps1
+```
+
+**前台调试（会再起一个进程，先关掉自启 worker）：**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\reading\start_tts_worker_once.ps1 -Foreground
+# 或
 cd D:\AcquireEnglish
 python tools\reading\tts_worker.py
 ```
+
+**已弃用（勿用于自启）：** `tmp/run_tts_worker.py`（DashScope 包装器，易与官方 worker 叠成两个
+claimer）、`LiveTalking\.venv` 直启 `tts_worker.py` 的旧 Startup `.cmd`。
+
+卸载自启：`install_tts_worker.ps1 -Unregister`
 
 Optional local DashScope key（有则本机调 CosyVoice；无则走 ECS RPC，ECS 上已有 `DASHSCOPE_API_KEY`）：
 
