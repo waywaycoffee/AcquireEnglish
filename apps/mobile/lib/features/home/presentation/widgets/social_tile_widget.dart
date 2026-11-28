@@ -29,7 +29,7 @@ class SocialTile extends StatelessWidget {
         ),
         contentPadding: const EdgeInsets.all(4),
         trailing: Icon(
-          Ionicons.arrow_forward,
+          Ionicons.arrowForward,
           color: context.colorScheme.primary,
         ),
         tileColor: context.colorScheme.surface,
