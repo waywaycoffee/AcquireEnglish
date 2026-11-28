@@ -366,7 +366,7 @@ const List<ReadingCatalogEntry> kContemporaryNovelEntries =
         titleZh: '哈利·波特与魔法石',
         kind: ReadingCatalogEntryKind.ebook,
         subtitle: 'J. K. Rowling · 当代长篇',
-        level: 'B2',
+        level: 'B1',
         path: 'harry-potter/01',
       ),
       ReadingCatalogEntry(
@@ -375,7 +375,7 @@ const List<ReadingCatalogEntry> kContemporaryNovelEntries =
         titleZh: '哈利·波特与密室',
         kind: ReadingCatalogEntryKind.ebook,
         subtitle: 'J. K. Rowling · 当代长篇',
-        level: 'B2',
+        level: 'B1',
         path: 'harry-potter/02',
       ),
       ReadingCatalogEntry(
@@ -411,7 +411,7 @@ const List<ReadingCatalogEntry> kContemporaryNovelEntries =
         titleZh: '哈利·波特与混血王子',
         kind: ReadingCatalogEntryKind.ebook,
         subtitle: 'J. K. Rowling · 当代长篇',
-        level: 'B2',
+        level: 'C1',
         path: 'harry-potter/06',
       ),
       ReadingCatalogEntry(
@@ -420,7 +420,7 @@ const List<ReadingCatalogEntry> kContemporaryNovelEntries =
         titleZh: '哈利·波特与死亡圣器',
         kind: ReadingCatalogEntryKind.ebook,
         subtitle: 'J. K. Rowling · 当代长篇',
-        level: 'B2',
+        level: 'C1',
         path: 'harry-potter/07',
       ),
     ];

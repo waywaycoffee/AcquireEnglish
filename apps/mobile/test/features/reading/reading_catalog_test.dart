@@ -294,6 +294,17 @@ I’m sleepy! I need a good branch for a bed!
       expect(kContemporaryNovelEntries.first.id, startsWith('ebook-'));
     });
 
+    test('Harry Potter novels use progressive CEFR levels', () {
+      final Map<String, String> levels = <String, String>{
+        for (final ReadingCatalogEntry e in kContemporaryNovelEntries)
+          e.id: e.level,
+      };
+      expect(levels['ebook-harry-potter-01'], 'B1');
+      expect(levels['ebook-harry-potter-02'], 'B1');
+      expect(levels['ebook-harry-potter-03'], 'B2');
+      expect(levels['ebook-harry-potter-07'], 'C1');
+    });
+
     test('parses Lit2Go book index and chapter text', () {
       const String html = '''
 <a href="https://etc.usf.edu/lit2go/74/alices-adventures-in-wonderland/">Alice’s Adventures in Wonderland</a>
