@@ -170,7 +170,7 @@ class _SegTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? Colors.white : Colors.transparent,
+      color: selected ? AppDesignTokens.navAccent : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -184,7 +184,7 @@ class _SegTab extends StatelessWidget {
               fontWeight: FontWeight.w800,
               fontSize: 13,
               color: selected
-                  ? const Color(0xFF17212F)
+                  ? AppDesignTokens.onAccent
                   : AppDesignTokens.textSecondary,
             ),
           ),

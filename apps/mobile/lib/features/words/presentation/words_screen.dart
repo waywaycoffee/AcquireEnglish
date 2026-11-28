@@ -575,7 +575,7 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
                                       style: const TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.w900,
-                                        color: AppDesignTokens.brandGreenDark,
+                                        color: AppDesignTokens.navAccent,
                                       ),
                                     ),
                                   ),
@@ -594,7 +594,7 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
                                       color:
                                           state ==
                                               AlphabetScrollbarItemState.active
-                                          ? AppDesignTokens.brandGreenDark
+                                          ? AppDesignTokens.navAccent
                                           : AppDesignTokens.textSecondary
                                                 .withValues(alpha: 0.68),
                                       fontSize: 12,
@@ -730,10 +730,10 @@ class _BookTypeCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF5E5),
+                  color: AppDesignTokens.navAccentSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: AppDesignTokens.brandGreenDark),
+                child: Icon(icon, color: AppDesignTokens.navAccent),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -831,7 +831,7 @@ class _TodayPlanCard extends StatelessWidget {
                   child: Text(
                     '连续 $streak 天',
                     style: TextStyle(
-                      color: AppDesignTokens.brandGreenDark,
+                      color: AppDesignTokens.navAccent,
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
                     ),
@@ -860,7 +860,7 @@ class _TodayPlanCard extends StatelessWidget {
                   ? '当前词书「$activeBookTitle」· 今日队列含 $syllabusToday 词'
                   : '当前词书「$activeBookTitle」· 与收藏同一套复习计划',
               style: TextStyle(
-                color: AppDesignTokens.brandGreenDark,
+                color: AppDesignTokens.navAccent,
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
               ),
@@ -881,7 +881,7 @@ class _TodayPlanCard extends StatelessWidget {
               ),
               label: Text(cleared ? '再看一眼今日计划' : '一键开始（$remaining）'),
               style: FilledButton.styleFrom(
-                backgroundColor: AppDesignTokens.brandGreenDark,
+                backgroundColor: AppDesignTokens.navAccent,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
@@ -1055,7 +1055,7 @@ class _WeekStatsCard extends StatelessWidget {
     final double t = (total / maxTotal).clamp(0.2, 1.0);
     return Color.lerp(
       const Color(0xFFB7E38C),
-      AppDesignTokens.brandGreenDark,
+      AppDesignTokens.navAccent,
       t,
     )!;
   }
@@ -1077,7 +1077,7 @@ class _Summary extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
-      color: AppDesignTokens.brandGreen,
+      color: AppDesignTokens.navAccent,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Row(
@@ -1395,7 +1395,7 @@ class _WordCard extends ConsumerWidget {
                     showVocabPreviewSheet(context, word: entry.word),
                   ),
                   visualDensity: VisualDensity.compact,
-                  color: AppDesignTokens.brandGreenDark,
+                  color: AppDesignTokens.navAccent,
                   icon: const Icon(Icons.playlist_add_check_rounded),
                 ),
               LexiconPronounceButton(

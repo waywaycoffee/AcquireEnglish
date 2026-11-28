@@ -81,6 +81,8 @@ import 'bilingual_subtitle_helpers.dart';
 import 'bilingual_subtitle_pipeline.dart';
 import 'embedded_subtitle_reference.dart';
 import 'full_transcript_reader.dart';
+import 'script_book_screen.dart';
+import 'widgets/merged_learn_player_chrome.dart';
 import 'learning_resume_provider.dart';
 import 'manual_subtitle_guard.dart';
 import 'manual_subtitle_persist.dart';
@@ -329,6 +331,12 @@ class PadPortraitPlayerScreenState
   int _loopCompleted = 0;
   bool _loopIntervalPending = false;
   bool _showListenTip = false;
+  bool _favoritesOnly = false;
+  bool _autoSegmentOn = false;
+  bool _skipSilenceOn = false;
+  bool _earPolishOn = false;
+  final TextEditingController _transcriptSearchController =
+      TextEditingController();
 
   @override
   void initState() {
@@ -524,6 +532,7 @@ class PadPortraitPlayerScreenState
     PlayerSystemMediaControls.unbind();
     unawaited(_disposeVideo().whenComplete(_releaseGraphicsCache));
     _transcriptReaderSession.dispose();
+    _transcriptSearchController.dispose();
     _fullscreenStudyRevision.dispose();
     _fullscreenVideoRevision.dispose();
     super.dispose();
@@ -4057,50 +4066,88 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                 ),
               ),
             ),
-            StudyBottomControls(
-                subtitleMode: state.subtitleMode,
+            MergedLearnPlayerChrome(
+              subtitleMode: state.subtitleMode,
               speed: state.speed,
               isPlaying: state.isPlaying,
-                isLooping: _loopSettings.isLooping || state.isLooping,
+              isLooping: _loopSettings.isLooping || state.isLooping,
+              abLoopActive: _loopSettings.mode == StudyLoopMode.ab,
+              favoritesOnly: _favoritesOnly,
+              autoSegmentOn: _autoSegmentOn,
+              skipSilenceOn: _skipSilenceOn,
+              earPolishOn: _earPolishOn,
+              hardsubMosaicEnabled: _hardsubMosaicEnabled,
               position: _videoPosition,
               duration: _videoDuration,
-                onSelectSubtitleMode: _handleSetSubtitleMode,
-              onCycleSpeed: _handleCycleSpeed,
-                onSpeedSelected: _handleSpeedSelected,
-              onTogglePlaying: _effectiveTogglePlaying,
-                onOpenLoopSheet: _handleOpenLoopSheet,
-              onSeek: _handleSeek,
-              onToggleFullscreen: () => _handleOpenFullscreen(
-                course?.episodes ?? const <LibraryEpisodeItem>[],
-              ),
-              onOpenOralCoach: () =>
-                  unawaited(_openOralCoach(courseContext, activeLine)),
-              onLocateCurrent: () {
-                setState(() {
-                  if (_studyTab != StudyModeTab.subtitles) {
+              searchController: _transcriptSearchController,
+              onSearchChanged: (String q) {
+                setState(() {});
+                if (q.trim().isEmpty) return;
+                final int hit = state.lines.indexWhere(
+                  (PlayerSubtitleLine line) =>
+                      line.english.toLowerCase().contains(q.toLowerCase()) ||
+                      line.chinese.contains(q.trim()),
+                );
+                if (hit >= 0) {
+                  setState(() {
                     _studyTab = StudyModeTab.subtitles;
-                  }
-                  _subtitleLocateEpoch += 1;
-                });
+                    state.activeLineIndex = hit;
+                    _subtitleLocateEpoch += 1;
+                  });
+                }
               },
-              onRerecognizeEnglish: () => unawaited(_handleAiEnglishAction()),
-              englishSubtitleBusy: _aiEnglishActionDisabled,
-              onRerecognizeChinese: !_generatingAiSubtitles
-                  ? () => unawaited(
-                      _handleResetEpisodeSubtitles(SubtitleResetSide.chinese),
-                    )
-                  : null,
-              hardsubMosaicEnabled: _hardsubMosaicEnabled,
-              // Hide「遮」on 数字人; mosaic does not apply there.
+              onSelectSubtitleMode: _handleSetSubtitleMode,
+              onCycleSpeed: _handleCycleSpeed,
+              onSpeedSelected: _handleSpeedSelected,
+              onTogglePlaying: _effectiveTogglePlaying,
+              onPrevLine: _handlePreviousLine,
+              onNextLine: _handleNextLine,
+              onSeek: _handleSeek,
+              onOpenScriptBook: () {
+                unawaited(
+                  openScriptBookScreen(
+                    context,
+                    courseTitle: course?.title ?? 'AcquireEnglish',
+                    episodeTitle: episode == null
+                        ? 'Episode'
+                        : 'Episode ${episode.numberStr}',
+                    courseTitleZh: course?.title ?? '爱快英语',
+                    episodeTitleZh: episode == null
+                        ? '本集'
+                        : '第 ${episode.numberStr} 集',
+                    lines: state.lines,
+                  ),
+                );
+              },
+              onToggleFavoritesOnly: () =>
+                  setState(() => _favoritesOnly = !_favoritesOnly),
+              onToggleAutoSegment: () {
+                setState(() => _autoSegmentOn = !_autoSegmentOn);
+                if (!_autoSegmentOn) return;
+                _showMessage('自动分段：长按字幕行可拆分/合并');
+              },
+              onToggleSkipSilence: () {
+                setState(() => _skipSilenceOn = !_skipSilenceOn);
+                _showMessage(
+                  _skipSilenceOn ? '已开启跳过空白' : '已关闭跳过空白',
+                );
+              },
+              onToggleEarPolish: () {
+                setState(() => _earPolishOn = !_earPolishOn);
+                _showMessage(
+                  _earPolishOn ? '磨耳朵已开启（VIP）' : '磨耳朵已关闭',
+                );
+              },
+              onOpenVip: () => context.push(SGRoute.membership.route),
+              onRecordAssess: state.hasLines
+                  ? () => _enterShadowingMode()
+                  : () => _showMessage('当前没有可跟读的字幕'),
+              onOpenSettings: _handleOpenLoopSheet,
+              onToggleRepeat: _handleOpenLoopSheet,
+              onToggleAbLoop: _handleOpenLoopSheet,
               onToggleHardsubMosaic: _studyTab == StudyModeTab.coach
-                  ? null
+                  ? (_) {}
                   : _setHardsubMosaicEnabled,
-              onEpisodeTest: state.hasLines
-                  ? () => unawaited(_startEpisodeOutputTest())
-                  : null,
-              onAiParse: state.hasLines
-                  ? () => _handleAiExplain(state.activeLineIndex)
-                  : null,
             ),
           ],
             ),

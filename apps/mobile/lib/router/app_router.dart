@@ -52,6 +52,9 @@ import '../features/growth/presentation/growth_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
 import '../features/home/presentation/learning_home_screen.dart';
 import '../features/import_course/presentation/import_course_screen.dart';
+import '../features/import_course/presentation/local_files_import_screen.dart';
+import '../features/player/presentation/pdf_export_preview_screen.dart';
+import '../features/player/presentation/script_book_screen.dart';
 import '../features/learner_model/domain/learner_skill_profile.dart';
 import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
@@ -830,6 +833,21 @@ GoRouter goRouter(Ref ref) {
       path: SGRoute.importCourse.route,
       builder: (BuildContext context, GoRouterState state) =>
           const ImportCourseScreen(),
+    ).fade(),
+    GoRoute(
+      path: LocalFilesImportScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const LocalFilesImportScreen(),
+    ).fade(),
+    GoRoute(
+      path: ScriptBookScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const ScriptBookScreen(),
+    ).fade(),
+    GoRoute(
+      path: PdfExportPreviewScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const PdfExportPreviewScreen(),
     ).fade(),
     GoRoute(
       path: TvHomeScreen.route,

@@ -23,15 +23,16 @@ class _FavoriteColors {
   const _FavoriteColors({required this.dark});
 
   final bool dark;
+  /// Coral AE shell — aligned with home / AppDesignTokens.
   Color get background =>
-      dark ? const Color(0xFF111318) : const Color(0xFFF7F8F4);
-  Color get surface => dark ? const Color(0xFF242832) : Colors.white;
+      dark ? const Color(0xFF1A1C20) : const Color(0xFFF5F7F9);
+  Color get surface => dark ? const Color(0xFF22252E) : const Color(0xFFFFFFFF);
   Color get accentSurface =>
-      dark ? const Color(0xFF202A24) : const Color(0xFFE9F3E2);
-  Color get accent => dark ? const Color(0xFFB8F174) : const Color(0xFF397A2B);
-  Color get text => dark ? Colors.white : const Color(0xFF203026);
+      dark ? const Color(0xFF3D2A28) : const Color(0xFFCCFBF1);
+  Color get accent => dark ? const Color(0xFFF26D5B) : const Color(0xFF0D9488);
+  Color get text => dark ? const Color(0xFFF3F4F6) : const Color(0xFF12141A);
   Color get secondary =>
-      dark ? const Color(0xFFAAB0BB) : const Color(0xFF657267);
+      dark ? const Color(0xFF9AA0AE) : const Color(0xFF667085);
 }
 
 /// The saved word book contains exactly the words the learner bookmarked.

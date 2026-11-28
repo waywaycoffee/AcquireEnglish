@@ -63,7 +63,7 @@ class ShellTopChrome extends StatelessWidget {
           _ChromeIconButton(
             icon: Icons.folder_outlined,
             tooltip: '本地文件',
-            onTap: () => context.push('/importCourse'),
+            onTap: () => context.push('/local-files'),
           ),
           _ChromeIconButton(
             icon: Icons.notifications_none_rounded,
