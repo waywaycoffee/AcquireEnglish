@@ -53,7 +53,6 @@ class _ReadingHomeCategoriesViewState
   List<ReadingCatalogEntry> _voa = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _starters = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _onestop = const <ReadingCatalogEntry>[];
-  List<ReadingCatalogEntry> _magic = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _lit2go = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _newsLevels = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _freeKids = const <ReadingCatalogEntry>[];
@@ -83,9 +82,6 @@ class _ReadingHomeCategoriesViewState
       final List<ReadingCatalogEntry> onestop = await client.listRoot(
         ReadingCatalogKind.onestop,
       );
-      final List<ReadingCatalogEntry> magic = await client.listRoot(
-        ReadingCatalogKind.magic,
-      );
       List<ReadingCatalogEntry> starters = const <ReadingCatalogEntry>[];
       try {
         starters = await client.listStarterEntries();
@@ -103,7 +99,6 @@ class _ReadingHomeCategoriesViewState
           _featured = featured;
           _voa = voa;
           _onestop = onestop;
-          _magic = magic;
           _starters = starters;
           _newsLevels = nil;
           _bbc = bbc;
@@ -427,23 +422,6 @@ class _ReadingHomeCategoriesViewState
                 const ReadingCatalogEntry(
                   id: 'bd:root',
                   title: 'Book Dash',
-                  kind: ReadingCatalogEntryKind.folder,
-                ),
-              );
-            },
-          ),
-          _catalogSection(
-            title: '儿童分级',
-            entries: _magic,
-            kind: ReadingCatalogKind.magic,
-            badge: '分级',
-            loading: _loadingCatalog && _magic.isEmpty,
-            onMore: () {
-              widget.onOpenCatalog(
-                ReadingCatalogKind.magic,
-                const ReadingCatalogEntry(
-                  id: 'magic:root',
-                  title: 'Magic English Buddy',
                   kind: ReadingCatalogEntryKind.folder,
                 ),
               );

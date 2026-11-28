@@ -1,4 +1,5 @@
 import 'package:common_learn_english/features/reading/data/reading_catalog.dart';
+import 'package:common_learn_english/features/reading/data/reading_china_copyright.dart';
 import 'package:common_learn_english/features/reading/data/reading_licensed_sources.dart';
 import 'package:common_learn_english/features/reading/data/reading_open_sources.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -234,9 +235,49 @@ I’m sleepy! I need a good branch for a bed!
     });
   });
 
+  group('member catalog license policy', () {
+    test('keeps SE/OneStop, hides Magic/CEFR, external-only Readseasy/ClickBook', () {
+      final Map<ReadingCatalogKind, ReadingCatalogSource> byKind =
+          <ReadingCatalogKind, ReadingCatalogSource>{
+            for (final ReadingCatalogSource s in kReadingCatalogSources)
+              s.kind: s,
+          };
+      expect(byKind[ReadingCatalogKind.standardebooks]!.listedInMemberCatalog, isTrue);
+      expect(byKind[ReadingCatalogKind.onestop]!.listedInMemberCatalog, isTrue);
+      expect(byKind[ReadingCatalogKind.magic]!.listedInMemberCatalog, isFalse);
+      expect(byKind[ReadingCatalogKind.magic]!.downloadable, isFalse);
+      expect(byKind[ReadingCatalogKind.cefr]!.listedInMemberCatalog, isFalse);
+      expect(byKind[ReadingCatalogKind.readseasy]!.downloadable, isFalse);
+      expect(byKind[ReadingCatalogKind.clickbook]!.downloadable, isFalse);
+      final Set<ReadingCatalogKind> member = kMemberReadingCatalogSources
+          .map((ReadingCatalogSource s) => s.kind)
+          .toSet();
+      expect(member.contains(ReadingCatalogKind.magic), isFalse);
+      expect(member.contains(ReadingCatalogKind.cefr), isFalse);
+      expect(member.contains(ReadingCatalogKind.standardebooks), isTrue);
+    });
+
+    test('filters China-protected Standard Ebooks authors', () {
+      expect(
+        isChinaPublicDomainStandardEbook(
+          path: 'l-frank-baum/the-wonderful-wizard-of-oz',
+          author: 'L. Frank Baum',
+        ),
+        isTrue,
+      );
+      expect(
+        isChinaPublicDomainStandardEbook(
+          path: 'agatha-christie/the-mysterious-affair-at-styles',
+          author: 'Agatha Christie',
+        ),
+        isFalse,
+      );
+    });
+  });
+
   group('licensed sources', () {
     test('catalog lists authorized source kinds', () {
-      final Set<ReadingCatalogKind> kinds = kReadingCatalogSources
+      final Set<ReadingCatalogKind> kinds = kMemberReadingCatalogSources
           .map((ReadingCatalogSource s) => s.kind)
           .toSet();
       expect(kinds.contains(ReadingCatalogKind.lit2go), isTrue);

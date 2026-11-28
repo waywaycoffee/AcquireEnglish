@@ -67,7 +67,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
         break;
       }
     }
-    if (source == null) return;
+    if (source == null || !source.listedInMemberCatalog) return;
     await _openSource(source);
     final String wanted = (path ?? '').trim();
     if (wanted.isEmpty || !mounted) return;
@@ -298,7 +298,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
             ? '在线书库'
             : (_stack.isEmpty ? _source!.title : _stack.last.title),
         description: atRoot
-            ? '名著 · 绘本 · VOA · Lit2Go · News in Levels · BBC · OpenStax'
+            ? '名著主库（中国著作权过滤）· 分级新闻 · 已授权源 · 外链不入库'
             : _source!.licenseNote,
         leading: PadBackButton(onPressed: _pop),
         actions: <Widget>[
@@ -323,20 +323,21 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
       body: atRoot
           ? ListView.separated(
               padding: const EdgeInsets.all(20),
-              itemCount: kReadingCatalogSources.length + 1,
+              itemCount: kMemberReadingCatalogSources.length + 1,
               separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (BuildContext context, int index) {
                 if (index == 0) {
                   return Text(
-                    '按需下载到本机书架。已授权源可直接入库阅读。',
+                    'Standard Ebooks 作名著主库（已过滤中国保护期）；OneStop 作分级新闻静态库；Readseasy / ClickBook 仅外链。',
                     style: TextStyle(
                       height: 1.45,
                       color: AppDesignTokens.textSecondary,
                     ),
                   );
                 }
-                final ReadingCatalogSource source =
-                    kReadingCatalogSources[index - 1];
+                final List<ReadingCatalogSource> sources =
+                    kMemberReadingCatalogSources;
+                final ReadingCatalogSource source = sources[index - 1];
                 return Material(
                   color: AppDesignTokens.appWhite,
                   borderRadius: BorderRadius.circular(16),
