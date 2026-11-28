@@ -62,6 +62,17 @@ HP_TITLES: dict[int, tuple[str, str]] = {
     7: ("Harry Potter and the Deathly Hallows", "哈利·波特与死亡圣器"),
 }
 
+# Progressive CEFR bands for Chinese extensive-reading UX (Lexile ~880L→1030L).
+HP_CEFR_LEVELS: dict[int, str] = {
+    1: "B1",
+    2: "B1",
+    3: "B2",
+    4: "B2",
+    5: "B2",
+    6: "C1",
+    7: "C1",
+}
+
 
 class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -195,6 +206,11 @@ class BookSpec:
     def content_hash(self) -> str:
         return hashlib.sha256(self.plain_text.encode("utf-8")).hexdigest()
 
+    def cefr_level(self, *, series_id: str) -> str:
+        if series_id == "harry-potter":
+            return HP_CEFR_LEVELS.get(self.index, "B2")
+        return "B2"
+
     def reading_doc(self, *, series_id: str, series_title: str) -> dict:
         now = datetime.now(timezone.utc).isoformat()
         return {
@@ -202,7 +218,7 @@ class BookSpec:
             "title": self.display_title,
             "titleZh": self.title_zh,
             "sourceType": "import",
-            "level": "B2",
+            "level": self.cefr_level(series_id=series_id),
             "plainText": self.plain_text,
             "segments": [],
             "courseId": series_id,
@@ -228,6 +244,7 @@ class BookSpec:
             "author": "J. K. Rowling",
             "series_id": series_id,
             "series_title": series_title,
+            "level": self.cefr_level(series_id=series_id),
             "word_count": word_count(self.plain_text),
             "content_hash": self.content_hash,
             "source_epub": self.epub_path.name,

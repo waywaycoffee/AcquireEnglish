@@ -68,7 +68,21 @@ python tools\reading\tts_worker.py
 
 SSH host defaults to `acquireenglish`（与字幕 GPU worker 相同）。
 
+## Authorized open sources → shared ECS ebooks
+
+Fetch Lit2Go / News in Levels / Free Kids Books / OneStop / SE classics on this
+PC (China copyright filter applied for SE), write `series.json` + `book.txt`,
+upload to `media/reading/ebooks/`. Logged-in App cold-start syncs them via
+`/api/reading/ebooks`.
+
+```powershell
+python tools/reading/ingest_authorized_sources.py --upload
+```
+
 ## Local EPUB → shelf + book TTS
+
+Harry Potter CEFR bands in `import_local_epubs.py` follow Lexile progression
+(~880L→1030L): books 1–2 **B1**, 3–5 **B2**, 6–7 **C1** (Chinese extensive-reading UX).
 
 Import personal novels (e.g. Harry Potter series) without putting EPUB binaries in git:
 
