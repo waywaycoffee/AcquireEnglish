@@ -69,13 +69,13 @@ class ShellTopChrome extends StatelessWidget {
           const SizedBox(width: 4),
           if (filesLabeled)
             _LabeledFilesButton(
-              onTap: onFilesTap ?? () => context.push('/library/local-files'),
+              onTap: onFilesTap ?? () => context.push('/local-files'),
             )
           else
             _ChromeIconButton(
               icon: Icons.folder_outlined,
               tooltip: '本地文件',
-              onTap: onFilesTap ?? () => context.push('/library/local-files'),
+              onTap: onFilesTap ?? () => context.push('/local-files'),
             ),
           if (showNotifications)
             _ChromeIconButton(

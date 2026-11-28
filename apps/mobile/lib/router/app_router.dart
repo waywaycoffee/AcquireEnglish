@@ -52,7 +52,10 @@ import '../features/growth/presentation/growth_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
 import '../features/home/presentation/learning_home_screen.dart';
 import '../features/import_course/presentation/import_course_screen.dart';
+import '../features/import_course/presentation/local_files_import_screen.dart';
 import '../features/library/presentation/local_files_hub_screen.dart';
+import '../features/player/presentation/pdf_export_preview_screen.dart';
+import '../features/player/presentation/script_book_screen.dart';
 import '../features/learner_model/domain/learner_skill_profile.dart';
 import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
@@ -63,6 +66,7 @@ import '../features/course_decompose/presentation/material_course_edit_screen.da
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
+import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
 import '../features/reading/presentation/reading_hub_screen.dart';
 import '../features/reading/presentation/reading_library_provider.dart';
@@ -714,8 +718,22 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: '/reading/catalog',
-      builder: (BuildContext context, GoRouterState state) =>
-          const ReadingCatalogScreen(),
+      builder: (BuildContext context, GoRouterState state) {
+        final String sourceName =
+            (state.uri.queryParameters['source'] ?? '').trim();
+        final String path = (state.uri.queryParameters['path'] ?? '').trim();
+        ReadingCatalogKind? kind;
+        for (final ReadingCatalogKind value in ReadingCatalogKind.values) {
+          if (value.name == sourceName) {
+            kind = value;
+            break;
+          }
+        }
+        return ReadingCatalogScreen(
+          initialKind: kind,
+          initialPath: path.isEmpty ? null : path,
+        );
+      },
     ).fade(),
     GoRoute(
       path: '/reading/textbooks',
@@ -833,9 +851,24 @@ GoRouter goRouter(Ref ref) {
           const ImportCourseScreen(),
     ).fade(),
     GoRoute(
+      path: LocalFilesImportScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const LocalFilesImportScreen(),
+    ).fade(),
+    GoRoute(
       path: LocalFilesHubScreen.route,
       builder: (BuildContext context, GoRouterState state) =>
           const LocalFilesHubScreen(),
+    ).fade(),
+    GoRoute(
+      path: ScriptBookScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const ScriptBookScreen(),
+    ).fade(),
+    GoRoute(
+      path: PdfExportPreviewScreen.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const PdfExportPreviewScreen(),
     ).fade(),
     GoRoute(
       path: TvHomeScreen.route,

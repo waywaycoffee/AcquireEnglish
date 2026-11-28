@@ -37,8 +37,8 @@ enum AppNavDestination {
   reading(
     route: '/reading',
     label: '阅读',
-    title: '我的书架',
-    subtitle: '木纹书架：导入、续读；发现栏目与日更切片为二级。',
+    title: '阅读',
+    subtitle: '我的书 · 名著 · 绘本 · VOA，按栏目横滑选书。',
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),

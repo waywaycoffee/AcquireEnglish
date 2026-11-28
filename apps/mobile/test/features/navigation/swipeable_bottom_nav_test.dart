@@ -20,7 +20,7 @@ void main() {
       ],
     );
     expect(AppNavDestination.settings.label, '我的');
-    expect(AppNavDestination.reading.title, '我的书架');
+    expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
     expect(AppNavDestination.discover.showInNav, isFalse);
     expect(AppNavDestination.battle.showInNav, isFalse);

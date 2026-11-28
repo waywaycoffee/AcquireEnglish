@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -55,16 +58,123 @@ Future<void> suppressPlayerSoftSubtitles(Player player) async {
   }
 }
 
+enum StudyPlaybackPlatform { android, ios, harmony, desktop }
+
+class StudyPlaybackTuning {
+  const StudyPlaybackTuning({
+    required this.localBufferBytes,
+    required this.networkBufferBytes,
+    required this.networkReadaheadSeconds,
+    required this.backBufferSeconds,
+    required this.hardwareAcceleration,
+  });
+
+  final int localBufferBytes;
+  final int networkBufferBytes;
+  final int networkReadaheadSeconds;
+  final int backBufferSeconds;
+  final bool hardwareAcceleration;
+
+  int bufferBytes({required bool network}) =>
+      network ? networkBufferBytes : localBufferBytes;
+}
+
+StudyPlaybackPlatform resolveStudyPlaybackPlatform({
+  TargetPlatform? targetPlatform,
+  String? operatingSystem,
+}) {
+  final String os = (operatingSystem ?? Platform.operatingSystem).toLowerCase();
+  if (os == 'ohos' || os == 'harmonyos') {
+    return StudyPlaybackPlatform.harmony;
+  }
+  switch (targetPlatform ?? defaultTargetPlatform) {
+    case TargetPlatform.android:
+      return StudyPlaybackPlatform.android;
+    case TargetPlatform.iOS:
+      return StudyPlaybackPlatform.ios;
+    default:
+      return StudyPlaybackPlatform.desktop;
+  }
+}
+
+StudyPlaybackTuning studyPlaybackTuning(StudyPlaybackPlatform platform) {
+  const int mb = 1024 * 1024;
+  return switch (platform) {
+    StudyPlaybackPlatform.android => const StudyPlaybackTuning(
+      localBufferBytes: 24 * mb,
+      networkBufferBytes: 48 * mb,
+      networkReadaheadSeconds: 5,
+      backBufferSeconds: 2,
+      hardwareAcceleration: true,
+    ),
+    StudyPlaybackPlatform.ios => const StudyPlaybackTuning(
+      localBufferBytes: 16 * mb,
+      networkBufferBytes: 32 * mb,
+      networkReadaheadSeconds: 4,
+      backBufferSeconds: 1,
+      hardwareAcceleration: true,
+    ),
+    StudyPlaybackPlatform.harmony => const StudyPlaybackTuning(
+      localBufferBytes: 12 * mb,
+      networkBufferBytes: 24 * mb,
+      networkReadaheadSeconds: 3,
+      backBufferSeconds: 1,
+      hardwareAcceleration: true,
+    ),
+    StudyPlaybackPlatform.desktop => const StudyPlaybackTuning(
+      localBufferBytes: 24 * mb,
+      networkBufferBytes: 32 * mb,
+      networkReadaheadSeconds: 5,
+      backBufferSeconds: 2,
+      hardwareAcceleration: false,
+    ),
+  };
+}
+
+/// Apply seek/cache behavior after [Player.open]. Unsupported native
+/// properties are ignored so older devices still play instead of failing.
+Future<void> applyStudyPlaybackTuning(
+  Player player, {
+  required bool network,
+  StudyPlaybackPlatform? platform,
+}) async {
+  final PlatformPlayer? playerPlatform = player.platform;
+  if (playerPlatform is! NativePlayer) return;
+  final StudyPlaybackTuning tuning = studyPlaybackTuning(
+    platform ?? resolveStudyPlaybackPlatform(),
+  );
+  final List<(String, String)> properties = <(String, String)>[
+    ('hr-seek', 'yes'),
+    ('video-sync', 'audio'),
+    if (network) ...<(String, String)>[
+      ('cache', 'yes'),
+      ('demuxer-readahead-secs', '${tuning.networkReadaheadSeconds}'),
+      ('cache-secs', '${tuning.networkReadaheadSeconds}'),
+    ],
+  ];
+  for (final (String name, String value) in properties) {
+    try {
+      await playerPlatform.setProperty(name, value);
+    } catch (_) {}
+  }
+}
+
 /// Shared [Player] factory for study screens — libass off from the start.
 ///
 /// [largeNetworkBuffer] helps Baidu/OpenList MKV progressive streams where
 /// audio often starts before the first video keyframe arrives.
-Player createStudyVideoPlayer({bool largeNetworkBuffer = false}) {
+Player createStudyVideoPlayer({
+  bool largeNetworkBuffer = false,
+  StudyPlaybackPlatform? platform,
+}) {
+  final StudyPlaybackTuning tuning = studyPlaybackTuning(
+    platform ?? resolveStudyPlaybackPlatform(),
+  );
   return Player(
     configuration: PlayerConfiguration(
       // Cap demuxer cache: 2h+ MKV (e.g. Harry Potter) + 96MB buffer OOM'd
       // mid-film. Netdisk/B站 still get a larger progressive window than local.
-      bufferSize: largeNetworkBuffer ? 48 * 1024 * 1024 : 24 * 1024 * 1024,
+      bufferSize: tuning.bufferBytes(network: largeNetworkBuffer),
     ),
   );
 }

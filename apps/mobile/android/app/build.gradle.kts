@@ -283,6 +283,9 @@ android {
     // mlkit-google-ocr-models are fetched on first use from ECS CDN.
     packaging {
         jniLibs {
+            // Android 15+ refuses to mmap misaligned .so straight from the APK
+            // ("found but could not be loaded" → black screen before UI).
+            useLegacyPackaging = true
             excludes += setOf(
                 "**/armeabi/**",
                 "**/armeabi-v7a/**",

@@ -45,10 +45,13 @@ import '../data/livetalking_client.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../data/scene_word_recognizer.dart';
 import '../domain/coach_animation_timeline.dart';
+import '../domain/coach_explain_style.dart';
 import '../domain/learning_scenario.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/scene_word_label.dart';
 import '../domain/tutor_lesson_steps.dart';
+import 'coach_explain_style_provider.dart';
+import 'coach_explain_style_switch.dart';
 import 'digital_human_picker.dart';
 import 'widgets/coach_avatar_stage.dart';
 import 'widgets/oral_diagnosis_card.dart';
@@ -694,7 +697,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       );
       unawaited(lineStore.remember(oralLineKey(pick)));
       unawaited(lineStore.remember(opening.trim().toLowerCase()));
-      return opening;
+      return _frameOpening(opening);
     }
     final String firstTopic = _talkTopics.isNotEmpty
         ? _talkTopics.first
@@ -703,18 +706,24 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               : 'What happened in the video?');
     final bool lowBand =
         learnerBandIndex(speaking.band) <= learnerBandIndex('A2');
-    final String opening = lowBand
-        ? 'Hi, I\'m $coachName. Short question about “$_topicLabel”: $firstTopic '
-            'Stay near ${speaking.band}. '
-            '(Say “用中文” anytime.)'
-        : 'Hi, I\'m $coachName! I already read the subtitles for “$_topicLabel” '
-            'and prepared ${_talkTopics.isEmpty ? 'some' : '${_talkTopics.length}'} '
-            'oral practice questions. '
-            'I\'ll correct grammar as we go. First: $firstTopic '
-            'Stay near ${speaking.band}. '
-            '(Say “用中文” anytime if you want Chinese.)';
+    final bool zh = ref.read(coachExplainStyleProvider).speaksChinese;
+    final String opening = zh
+        ? '我是$coachName。我们练「$_topicLabel」。我用中文讲，你用英文回答。第一问：$firstTopic'
+        : (lowBand
+            ? 'Hi, I\'m $coachName. Short question about “$_topicLabel”: $firstTopic '
+                'Stay near ${speaking.band}.'
+            : 'Hi, I\'m $coachName! I already read the subtitles for “$_topicLabel” '
+                'and prepared ${_talkTopics.isEmpty ? 'some' : '${_talkTopics.length}'} '
+                'oral practice questions. '
+                'I\'ll correct grammar as we go. First: $firstTopic '
+                'Stay near ${speaking.band}.');
     unawaited(lineStore.remember(opening.trim().toLowerCase()));
     return opening;
+  }
+
+  String _frameOpening(String opening) {
+    if (!ref.read(coachExplainStyleProvider).speaksChinese) return opening;
+    return '我用中文讲，你用英文回答。$opening';
   }
 
   LearningScenario _pickScenarioForLevel(List<LearningScenario> pool) {
@@ -831,6 +840,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       digitalHumanId: persona.id,
       ttsVoice: _coachVoice(persona),
       replyLanguage: _preferChineseReply ? 'zh' : 'en',
+      explainStyle: ref.read(coachExplainStyleProvider).storageValue,
       scenarioTaskId: scenario?.id ?? '',
       scenarioTitle: scenario?.title ?? '',
       scenarioGoal: scenario?.goal ?? '',
@@ -1822,7 +1832,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   void _startTopicConversation() {
     if (_busy || _historyLoading || _started) return;
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
-    _preferChineseReply = false;
+    _preferChineseReply = ref.read(coachExplainStyleProvider).speaksChinese;
     if (_isGuidedTutorLesson &&
         !_podcastPausedForQuestion &&
         !_podcastPlaying) {
@@ -2386,10 +2396,20 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   void _updateReplyLanguageFromLearner(String transcript) {
     if (learnerRequestsChineseReply(transcript)) {
       _preferChineseReply = true;
+      unawaited(
+        ref
+            .read(coachExplainStyleProvider.notifier)
+            .setStyle(CoachExplainStyle.zhTeacher),
+      );
       return;
     }
     if (learnerRequestsEnglishReply(transcript)) {
       _preferChineseReply = false;
+      unawaited(
+        ref
+            .read(coachExplainStyleProvider.notifier)
+            .setStyle(CoachExplainStyle.enTeacher),
+      );
     }
   }
 
@@ -3831,6 +3851,21 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<CoachExplainStyle>(coachExplainStyleProvider, (
+      CoachExplainStyle? prev,
+      CoachExplainStyle next,
+    ) {
+      _preferChineseReply = next.speaksChinese;
+      final OralCoachSession? session = _session;
+      if (session == null || prev == next) return;
+      unawaited(
+        _pipelineClient.updateContext(
+          session: session,
+          context: _videoContext(),
+        ),
+      );
+    });
+    _preferChineseReply = ref.read(coachExplainStyleProvider).speaksChinese;
     final LearningSettingsState settings = ref.watch(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final String orbHint = _recordingActive
@@ -3933,6 +3968,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                 ? null
                 : () => unawaited(_chooseCoach()),
           ),
+        ),
+        const Positioned(
+          left: 12,
+          top: 52,
+          child: CoachExplainStyleSwitch(),
         ),
         if (_liveSceneOn ||
             (_sceneImagePath != null && File(_sceneImagePath!).existsSync()))

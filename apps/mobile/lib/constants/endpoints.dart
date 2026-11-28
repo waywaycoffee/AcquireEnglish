@@ -177,6 +177,11 @@ class Endpoints {
   static String syllabusBook(String bookId) =>
       'api/syllabus/books/${Uri.encodeComponent(bookId)}';
 
+  /// Curated ECS ebooks (e.g. Harry Potter text corpus). Not bundled in APK.
+  static const String readingEbooksSeries = 'api/reading/ebooks/series';
+  static String readingEbookBook(String docId) =>
+      'api/reading/ebooks/books/${Uri.encodeComponent(docId)}';
+
   /// Licensed K12 textbooks on ECS (PDF + lesson MP3).
   static const String readingTextbooks = 'api/reading/textbooks';
   static String readingTextbook(String bookId) =>

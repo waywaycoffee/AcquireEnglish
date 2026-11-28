@@ -1,0 +1,822 @@
+import 'package:flutter/material.dart';
+
+import '../../player/presentation/widgets/study_shell_tokens.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+
+enum HomeInpageTab { study, recommend, settings }
+
+/// Coral AE in-page tabs under sidebar 首页 (never a bottom app tab bar).
+class HomeInpageTabBar extends StatelessWidget {
+  const HomeInpageTabBar({
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  final HomeInpageTab value;
+  final ValueChanged<HomeInpageTab> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final StudyShellColors colors = StudyShellColors.of(context);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: colors.surfaceRaised,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          for (final HomeInpageTab tab in HomeInpageTab.values)
+            Expanded(
+              child: _TabPill(
+                label: switch (tab) {
+                  HomeInpageTab.study => '学习',
+                  HomeInpageTab.recommend => '推荐',
+                  HomeInpageTab.settings => '配置',
+                },
+                selected: value == tab,
+                colors: colors,
+                onTap: () => onChanged(tab),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TabPill extends StatelessWidget {
+  const _TabPill({
+    required this.label,
+    required this.selected,
+    required this.colors,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final StudyShellColors colors;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? colors.accent : Colors.transparent,
+      borderRadius: BorderRadius.circular(11),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(11),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: selected ? colors.accentOn : colors.textSecondary,
+              fontWeight: FontWeight.w800,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Confirm / design twin for the three home tabs (no Riverpod).
+class HomeTabConfirmPreview extends StatelessWidget {
+  const HomeTabConfirmPreview({required this.tab, super.key});
+
+  final HomeInpageTab tab;
+
+  @override
+  Widget build(BuildContext context) {
+    AppDesignTokens.brightness = Brightness.dark;
+    final StudyShellColors colors = StudyShellColors.dark;
+    return Scaffold(
+      backgroundColor: colors.background,
+      body: SafeArea(
+        child: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+              child: Row(
+                children: <Widget>[
+                  Text(
+                    'AE',
+                    style: TextStyle(
+                      color: colors.accent,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 18,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'AcquireEnglish',
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const Spacer(),
+                  Icon(Icons.notifications_none_rounded, color: colors.accent),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Good morning!',
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ),
+            HomeInpageTabBar(value: tab, onChanged: (_) {}),
+            Expanded(
+              child: switch (tab) {
+                HomeInpageTab.study => const _StudyTabPreview(),
+                HomeInpageTab.recommend => const _RecommendTabPreview(),
+                HomeInpageTab.settings => const _SettingsTabPreview(),
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StudyTabPreview extends StatelessWidget {
+  const _StudyTabPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final StudyShellColors colors = StudyShellColors.dark;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      children: <Widget>[
+        _SectionHeader(
+          colors: colors,
+          title: '今日学习',
+          action: '调整顺序',
+        ),
+        const SizedBox(height: 8),
+        _VideoStudyRow(colors: colors),
+        const SizedBox(height: 10),
+        _VocabCountsCard(colors: colors),
+        const SizedBox(height: 10),
+        _ReadingCoversCard(colors: colors),
+        const SizedBox(height: 18),
+        _SectionHeader(
+          colors: colors,
+          title: '今日复习',
+          action: '稍后设计',
+        ),
+        const SizedBox(height: 8),
+        _ReviewPlaceholder(colors: colors),
+        const SizedBox(height: 18),
+        _SectionHeader(colors: colors, title: '最近看过', action: '全部'),
+        const SizedBox(height: 8),
+        _RecentStrip(colors: colors),
+        const SizedBox(height: 12),
+        _SectionHeader(colors: colors, title: '今日学习日志', action: null),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: colors.card,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: colors.border),
+          ),
+          child: Text(
+            '已学视频 1 集 · 词汇 42 · 阅读 1 章 · 12 分钟',
+            style: TextStyle(
+              color: colors.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _RecommendTabPreview extends StatelessWidget {
+  const _RecommendTabPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final StudyShellColors colors = StudyShellColors.dark;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      children: <Widget>[
+        _SectionHeader(colors: colors, title: 'i+1 视频', action: '按水平'),
+        const SizedBox(height: 8),
+        _CoverGrid(
+          colors: colors,
+          titles: const <String>['Friends S01E01', 'TED Daily', 'VOA Slow'],
+        ),
+        const SizedBox(height: 16),
+        _SectionHeader(colors: colors, title: 'i+1 书籍', action: '按水平'),
+        const SizedBox(height: 8),
+        _CoverGrid(
+          colors: colors,
+          titles: const <String>['Magic Tree House', 'Charlotte\'s Web', '时文精选'],
+          books: true,
+        ),
+        const SizedBox(height: 16),
+        _SectionHeader(colors: colors, title: '课程', action: null),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: <Widget>[
+            for (final String name in <String>[
+              '国际音标',
+              '美式音标',
+              '自然拼读',
+              '应用语块',
+              '场景对话',
+              '核心口语9000',
+            ])
+              SizedBox(
+                width: (MediaQuery.sizeOf(context).width - 42) / 2,
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: colors.card,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: colors.border),
+                  ),
+                  child: Text(
+                    name,
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SettingsTabPreview extends StatelessWidget {
+  const _SettingsTabPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final StudyShellColors colors = StudyShellColors.dark;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      children: <Widget>[
+        _ConfigTile(
+          colors: colors,
+          icon: Icons.menu_book_rounded,
+          title: '设置词书',
+          subtitle: '单词 / 短语 / 句型词书',
+        ),
+        const SizedBox(height: 10),
+        _ConfigTile(
+          colors: colors,
+          icon: Icons.insights_rounded,
+          title: '水平测试',
+          subtitle: '词汇量 · CEFR 估级',
+          cta: '去测试',
+        ),
+        const SizedBox(height: 10),
+        _ConfigTile(
+          colors: colors,
+          icon: Icons.face_retouching_natural_rounded,
+          title: '选定数字人',
+          subtitle: '学习伙伴形象与音色',
+          cta: '管理',
+        ),
+        const SizedBox(height: 16),
+        Text(
+          '当前伙伴',
+          style: TextStyle(
+            color: colors.textPrimary,
+            fontWeight: FontWeight.w800,
+            fontSize: 15,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: <Widget>[
+            for (int i = 0; i < 4; i++)
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: i == 0 ? colors.accent : colors.border,
+                      width: i == 0 ? 2.5 : 1,
+                    ),
+                    color: colors.surfaceRaised,
+                  ),
+                  child: Icon(
+                    Icons.person_rounded,
+                    color: i == 0 ? colors.accent : colors.textMuted,
+                  ),
+                ),
+              ),
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: colors.accent, style: BorderStyle.solid),
+              ),
+              child: Icon(Icons.add, color: colors.accent),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.colors,
+    required this.title,
+    required this.action,
+  });
+
+  final StudyShellColors colors;
+  final String title;
+  final String? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Text(
+          title,
+          style: TextStyle(
+            color: colors.textPrimary,
+            fontWeight: FontWeight.w800,
+            fontSize: 16,
+          ),
+        ),
+        const Spacer(),
+        if (action != null)
+          Text(
+            action!,
+            style: TextStyle(
+              color: colors.accent,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _VideoStudyRow extends StatelessWidget {
+  const _VideoStudyRow({required this.colors});
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 148,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: <Widget>[
+          for (final (String, String) item in <(String, String)>[
+            ('Friends S01E01', '精听 18 分'),
+            ('TED Learning', '跟读 12 分'),
+            ('VOA News', '追剧 10 分'),
+          ])
+            Container(
+              width: 120,
+              margin: const EdgeInsets.only(right: 10),
+              decoration: BoxDecoration(
+                color: colors.card,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: colors.border),
+              ),
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: colors.accentSoft,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.play_circle_fill_rounded,
+                          color: colors.accent,
+                          size: 34,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    item.$1,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  ),
+                  Text(
+                    item.$2,
+                    style: TextStyle(
+                      color: colors.accent,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 11,
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      '换一部',
+                      style: TextStyle(
+                        color: colors.textMuted,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VocabCountsCard extends StatelessWidget {
+  const _VocabCountsCard({required this.colors});
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          for (final (String, String) item in <(String, String)>[
+            ('单词', '28'),
+            ('短语', '9'),
+            ('句子', '5'),
+          ])
+            Expanded(
+              child: Column(
+                children: <Widget>[
+                  Text(
+                    item.$2,
+                    style: TextStyle(
+                      color: colors.accent,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 20,
+                    ),
+                  ),
+                  Text(
+                    item.$1,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReadingCoversCard extends StatelessWidget {
+  const _ReadingCoversCard({required this.colors});
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '今日阅读',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: <Widget>[
+              for (final (String, String) book in <(String, String)>[
+                ('Tree House 01', '生词 14'),
+                ('时文 · 太空', '生词 22'),
+              ])
+                Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceRaised,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Icon(Icons.menu_book_rounded, color: colors.accent),
+                        const SizedBox(height: 6),
+                        Text(
+                          book.$1,
+                          style: TextStyle(
+                            color: colors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                        Text(
+                          book.$2,
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReviewPlaceholder extends StatelessWidget {
+  const _ReviewPlaceholder({required this.colors});
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '词汇复习 · 到期 36 词 / 12 短语 / 4 句',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '视频场景练习掌握度 · 占位（复习模块稍后单独设计）',
+            style: TextStyle(color: colors.textSecondary, fontSize: 12),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            height: 10,
+            decoration: BoxDecoration(
+              color: colors.surfaceRaised,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: FractionallySizedBox(
+              widthFactor: 0.42,
+              alignment: Alignment.centerLeft,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: colors.accent,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RecentStrip extends StatelessWidget {
+  const _RecentStrip({required this.colors});
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 72,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: <Widget>[
+          for (final String title in <String>['Friends', 'TED', 'Tree House'])
+            Container(
+              width: 150,
+              margin: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: colors.card,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: colors.border),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Icon(Icons.history_rounded, color: colors.accent),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoverGrid extends StatelessWidget {
+  const _CoverGrid({
+    required this.colors,
+    required this.titles,
+    this.books = false,
+  });
+
+  final StudyShellColors colors;
+  final List<String> titles;
+  final bool books;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 110,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: <Widget>[
+          for (final String title in titles)
+            Container(
+              width: 120,
+              margin: const EdgeInsets.only(right: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: colors.card,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: colors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Icon(
+                    books ? Icons.menu_book_rounded : Icons.ondemand_video_rounded,
+                    color: colors.accent,
+                  ),
+                  const Spacer(),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ConfigTile extends StatelessWidget {
+  const _ConfigTile({
+    required this.colors,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.cta,
+  });
+
+  final StudyShellColors colors;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String? cta;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: colors.accentSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: colors.accent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: colors.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (cta != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: colors.accent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                cta!,
+                style: TextStyle(
+                  color: colors.accentOn,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

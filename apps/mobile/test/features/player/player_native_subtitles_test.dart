@@ -1,4 +1,5 @@
 import 'package:common_learn_english/features/player/presentation/player_native_subtitles.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:media_kit/media_kit.dart';
 
@@ -18,6 +19,34 @@ void main() {
     expect(
       embeddedSubtitleTrackLabel(const SubtitleTrack('2', 'Simplified', 'chi')),
       '中文 · Simplified',
+    );
+  });
+
+  test('uses distinct mobile playback profiles', () {
+    final StudyPlaybackTuning android = studyPlaybackTuning(
+      StudyPlaybackPlatform.android,
+    );
+    final StudyPlaybackTuning ios = studyPlaybackTuning(
+      StudyPlaybackPlatform.ios,
+    );
+    final StudyPlaybackTuning harmony = studyPlaybackTuning(
+      StudyPlaybackPlatform.harmony,
+    );
+
+    expect(android.networkBufferBytes, greaterThan(ios.networkBufferBytes));
+    expect(ios.networkBufferBytes, greaterThan(harmony.networkBufferBytes));
+    expect(android.networkReadaheadSeconds, 5);
+    expect(ios.backBufferSeconds, 1);
+    expect(harmony.hardwareAcceleration, isTrue);
+  });
+
+  test('detects Harmony independently from Android target platform', () {
+    expect(
+      resolveStudyPlaybackPlatform(
+        targetPlatform: TargetPlatform.android,
+        operatingSystem: 'ohos',
+      ),
+      StudyPlaybackPlatform.harmony,
     );
   });
 }

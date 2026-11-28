@@ -12,6 +12,7 @@ import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_plan_materials.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../player/presentation/player_mock_state.dart';
@@ -19,6 +20,7 @@ import '../../player/presentation/player_subtitle_loader.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
+import '../data/reading_catalog.dart';
 import '../data/reading_fingerprint.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_ingest.dart';
@@ -26,9 +28,8 @@ import '../data/reading_netdisk_import.dart';
 import '../data/reading_pdf_import.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
-import 'reading_bookshelf.dart';
-import 'reading_bookshelf_theme.dart';
-import 'reading_bookshelf_view.dart';
+import 'reading_catalog_screen.dart';
+import 'reading_home_categories_view.dart';
 import 'reading_book_prep_provider.dart';
 import 'reading_cold_start.dart';
 import 'reading_cover_provider.dart';
@@ -49,8 +50,8 @@ class ReadingHubScreen extends ConsumerStatefulWidget {
 
 class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   int _filter = 0;
-  bool _searching = false;
-  final TextEditingController _searchController = TextEditingController();
+  String? _downloadingId;
+  String _searchQuery = '';
 
   @override
   void initState() {
@@ -61,12 +62,6 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
       unawaited(ref.read(readingFrequencyLexiconProvider.future));
       unawaited(_syncNetdiskShelf());
     });
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
   }
 
   Future<void> _syncNetdiskShelf() async {
@@ -177,8 +172,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   }
 
   List<ReadingDoc> _filteredBooks(ReadingLibraryState state) {
-    final String query = _searchController.text.trim().toLowerCase();
-    // Personal shelf = user library only (no bundled A1 demo builtins).
+    final String query = _searchQuery.trim().toLowerCase();
+    // Personal books only (no bundled A1 demo builtins).
     return <ReadingDoc>[
       ...state.userDocs.reversed,
     ].where((ReadingDoc doc) {
@@ -192,6 +187,191 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
           doc.title.toLowerCase().contains(query) ||
           doc.level.toLowerCase().contains(query);
     }).toList(growable: false);
+  }
+
+  Future<void> _promptSearch() async {
+    final TextEditingController controller = TextEditingController(
+      text: _searchQuery,
+    );
+    final String? next = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialog) => AlertDialog(
+        backgroundColor: AppDesignTokens.appWhite,
+        title: Text(
+          '搜索阅读',
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+          decoration: InputDecoration(
+            hintText: '书名 / 级别',
+            hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
+          ),
+          onSubmitted: (String value) => Navigator.pop(dialog, value),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, ''),
+            child: const Text('清空'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('取消'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, controller.text),
+            child: const Text('搜索'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (!mounted || next == null) return;
+    setState(() => _searchQuery = next.trim());
+  }
+
+  Future<void> _showMoreActions() async {
+    final ReadingVocabLists lists = ref.read(readingVocabListsProvider);
+    final String? action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppDesignTokens.appWhite,
+      builder: (BuildContext sheetContext) => SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            ListTile(
+              leading: const Icon(Icons.file_upload_outlined),
+              title: const Text('导入本地文件'),
+              onTap: () => Navigator.pop(sheetContext, 'import'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.cloud_outlined),
+              title: const Text('百度网盘导入'),
+              onTap: () => Navigator.pop(sheetContext, 'netdisk'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: const Text('在线书库'),
+              onTap: () => Navigator.pop(sheetContext, 'catalog'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.school_outlined),
+              title: const Text('K12 教材'),
+              onTap: () => Navigator.pop(sheetContext, 'textbooks'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.collections_bookmark_outlined),
+              title: const Text('我的教材课'),
+              onTap: () => Navigator.pop(sheetContext, 'materials'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.movie_filter_outlined),
+              title: const Text('从视频生成短文'),
+              onTap: () => Navigator.pop(sheetContext, 'video'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.playlist_add_check_rounded),
+              title: Text(
+                lists.knownCount + lists.focusCount > 0
+                    ? '黑白名单（${lists.knownCount + lists.focusCount}）'
+                    : '黑白名单',
+              ),
+              onTap: () => Navigator.pop(sheetContext, 'vocab'),
+            ),
+            const Divider(height: 1),
+            ListTile(
+              title: Text(
+                _filter == 0
+                    ? '筛选：全部'
+                    : (_filter == 1 ? '筛选：在读' : '筛选：已读'),
+                style: TextStyle(color: AppDesignTokens.textSecondary),
+              ),
+              trailing: TextButton(
+                onPressed: () => Navigator.pop(
+                  sheetContext,
+                  'filter${(_filter + 1) % 3}',
+                ),
+                child: const Text('切换'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    switch (action) {
+      case 'import':
+        unawaited(_importFile(context, ref));
+      case 'netdisk':
+        unawaited(showReadingNetdiskImportSheet(context, ref));
+      case 'catalog':
+        unawaited(context.push('/reading/catalog'));
+      case 'textbooks':
+        unawaited(context.push('/reading/textbooks'));
+      case 'materials':
+        unawaited(context.push('/material-courses'));
+      case 'video':
+        unawaited(_generateFromVideo(context, ref));
+      case 'vocab':
+        unawaited(showReadingVocabListsSheet(context, ref));
+      case 'filter0':
+        setState(() => _filter = 0);
+      case 'filter1':
+        setState(() => _filter = 1);
+      case 'filter2':
+        setState(() => _filter = 2);
+    }
+  }
+
+  Future<void> _openCatalogEntry(
+    ReadingCatalogKind kind,
+    ReadingCatalogEntry entry,
+  ) async {
+    if (entry.kind == ReadingCatalogEntryKind.folder ||
+        entry.kind == ReadingCatalogEntryKind.external) {
+      final String path = entry.path.trim();
+      final String target = path.isEmpty
+          ? '/reading/catalog?source=${kind.name}'
+          : '/reading/catalog?source=${kind.name}&path=${Uri.encodeComponent(path)}';
+      unawaited(context.push(target));
+      return;
+    }
+    final ReadingDoc? existing = ref
+        .read(readingLibraryProvider)
+        .docById(entry.stableDocId);
+    if (existing != null) {
+      await _openBook(context, existing);
+      return;
+    }
+    final bool unlocked = await resolveModuleUnlocked(ref, 'reading');
+    if (!unlocked) {
+      if (mounted) {
+        await showModulePaywall(context, moduleCode: 'reading');
+      }
+      return;
+    }
+    setState(() => _downloadingId = entry.id);
+    try {
+      final ReadingDoc doc = await ref
+          .read(readingCatalogClientProvider)
+          .downloadEntry(kind: kind, entry: entry);
+      await ref
+          .read(readingLibraryProvider.notifier)
+          .addDoc(doc, checkQuota: false);
+      if (!mounted) return;
+      await _openBook(context, doc);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('下载失败：$error')));
+    } finally {
+      if (mounted) setState(() => _downloadingId = null);
+    }
   }
 
   Future<void> _openBook(BuildContext context, ReadingDoc doc) async {
@@ -667,144 +847,39 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     ref.watch(readingCoverSyncProvider);
     ref.watch(readingColdStartProvider);
     final ReadingLibraryState state = ref.watch(readingLibraryProvider);
-    final ReadingNetdiskShelfState shelf = ref.watch(
-      readingNetdiskShelfProvider,
-    );
-    final ReadingVocabLists lists = ref.watch(readingVocabListsProvider);
-    final ReadingBookshelfTheme shelfTheme = ReadingBookshelfTheme.of(context);
+    ref.watch(readingNetdiskShelfProvider);
     final List<ReadingDoc> books = _filteredBooks(state);
-    final int totalWords = state.all.fold<int>(
-      0,
-      (int sum, ReadingDoc doc) => sum + doc.wordCount,
-    );
 
     return PadScaffold(
       currentDestination: AppNavDestination.reading,
       showContinueLearning: false,
       body: !state.ready
-          ? ColoredBox(
-              color: shelfTheme.canvas,
-              child: Center(
-                child: CircularProgressIndicator(color: shelfTheme.action),
+          ? Center(
+              child: CircularProgressIndicator(
+                color: AppDesignTokens.brandGreenDark,
               ),
             )
-          : ReadingBookshelfHubLayout(
+          : ReadingHomeCategoriesView(
               books: books,
-              bookCount: state.all.length,
-              totalWords: totalWords,
-              searching: _searching,
-              searchController: _searchController,
-              searchQuery: _searchController.text.trim(),
-              onSearchChanged: (_) => setState(() {}),
-              onCloseSearch: () {
-                setState(() {
-                  _searching = false;
-                  _searchController.clear();
-                });
-              },
-              onSearch: () => setState(() => _searching = true),
-              subtitle: widget.selectForStudy
-                  ? '点一本书加入今日计划 · 长按可打开或移除'
-                  : shelf.subtitle,
-              onImport: () => unawaited(_importFile(context, ref)),
-              onBack: () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go(AppNavDestination.home.route);
-                }
-              },
-              onOpen: (ReadingDoc doc) {
+              progress: state.progress,
+              selectForStudy: widget.selectForStudy,
+              downloadingId: _downloadingId,
+              onOpenBook: (ReadingDoc doc) {
                 if (widget.selectForStudy) {
                   unawaited(_addDocToTodayPlan(doc));
                   return;
                 }
                 unawaited(_openBook(context, doc));
               },
-              onLongPress: (ReadingDoc doc) {
+              onLongPressBook: (ReadingDoc doc) {
                 unawaited(_showBookActions(context, doc));
               },
-              actions: <Widget>[
-                PopupMenuButton<String>(
-                  tooltip: '导入与更多',
-                  icon: BookshelfGlyph.docDownload(color: shelfTheme.action),
-                  onSelected: (String value) {
-                    switch (value) {
-                      case 'import':
-                        unawaited(_importFile(context, ref));
-                      case 'netdisk':
-                        unawaited(showReadingNetdiskImportSheet(context, ref));
-                      case 'catalog':
-                        context.push('/reading/catalog');
-                      case 'textbooks':
-                        context.push('/reading/textbooks');
-                      case 'materials':
-                        context.push('/material-courses');
-                      case 'video':
-                        unawaited(_generateFromVideo(context, ref));
-                      case 'vocab':
-                        unawaited(showReadingVocabListsSheet(context, ref));
-                      case 'filter0':
-                        setState(() => _filter = 0);
-                      case 'filter1':
-                        setState(() => _filter = 1);
-                      case 'filter2':
-                        setState(() => _filter = 2);
-                    }
-                  },
-                  itemBuilder: (BuildContext context) =>
-                      <PopupMenuEntry<String>>[
-                    const PopupMenuItem<String>(
-                      value: 'import',
-                      child: Text('导入本地文件'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'netdisk',
-                      child: Text('百度网盘书架'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'catalog',
-                      child: Text('在线书库'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'textbooks',
-                      child: Text('K12 教材书架'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'materials',
-                      child: Text('我的教材课'),
-                    ),
-                    const PopupMenuItem<String>(
-                      value: 'video',
-                      child: Text('从视频生成短文'),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'vocab',
-                      child: Text(
-                        lists.knownCount + lists.focusCount > 0
-                            ? '黑白名单（${lists.knownCount + lists.focusCount}）'
-                            : '黑白名单',
-                      ),
-                    ),
-                    const PopupMenuDivider(),
-                    CheckedPopupMenuItem<String>(
-                      value: 'filter0',
-                      checked: _filter == 0,
-                      child: const Text('全部'),
-                    ),
-                    CheckedPopupMenuItem<String>(
-                      value: 'filter1',
-                      checked: _filter == 1,
-                      child: const Text('在读'),
-                    ),
-                    CheckedPopupMenuItem<String>(
-                      value: 'filter2',
-                      checked: _filter == 2,
-                      child: const Text('已读'),
-                    ),
-                  ],
-                ),
-              ],
+              onOpenCatalog: (ReadingCatalogKind kind, ReadingCatalogEntry entry) {
+                unawaited(_openCatalogEntry(kind, entry));
+              },
+              onImport: () => unawaited(_importFile(context, ref)),
+              onSearch: () => unawaited(_promptSearch()),
+              onMoreActions: () => unawaited(_showMoreActions()),
             ),
     );
   }

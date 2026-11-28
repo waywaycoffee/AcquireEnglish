@@ -25,7 +25,13 @@ final Provider<ReadingCatalogClient> readingCatalogClientProvider =
     );
 
 class ReadingCatalogScreen extends ConsumerStatefulWidget {
-  const ReadingCatalogScreen({super.key});
+  const ReadingCatalogScreen({super.key, this.initialKind, this.initialPath});
+
+  /// Open this source immediately (from the reading home columns).
+  final ReadingCatalogKind? initialKind;
+
+  /// After the source root loads, open the folder with this path.
+  final String? initialPath;
 
   @override
   ConsumerState<ReadingCatalogScreen> createState() =>
@@ -40,6 +46,39 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
   bool _loading = false;
   String? _error;
   String? _downloadingId;
+
+  @override
+  void initState() {
+    super.initState();
+    final ReadingCatalogKind? kind = widget.initialKind;
+    if (kind == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_openInitial(kind, widget.initialPath));
+    });
+  }
+
+  Future<void> _openInitial(ReadingCatalogKind kind, String? path) async {
+    ReadingCatalogSource? source;
+    for (final ReadingCatalogSource item in kReadingCatalogSources) {
+      if (item.kind == kind) {
+        source = item;
+        break;
+      }
+    }
+    if (source == null) return;
+    await _openSource(source);
+    final String wanted = (path ?? '').trim();
+    if (wanted.isEmpty || !mounted) return;
+    final List<ReadingCatalogEntry> entries =
+        _entries ?? const <ReadingCatalogEntry>[];
+    for (final ReadingCatalogEntry entry in entries) {
+      if (entry.path == wanted &&
+          entry.kind == ReadingCatalogEntryKind.folder) {
+        await _openFolder(entry);
+        return;
+      }
+    }
+  }
 
   Future<void> _openSource(ReadingCatalogSource source) async {
     if (!source.downloadable) {

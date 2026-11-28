@@ -30,7 +30,7 @@ class LinkCard extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
         trailing: Icon(
-          Ionicons.open_outline,
+          Ionicons.openOutline,
           color: Theme.of(context).textTheme.titleMedium!.color,
         ),
         title: Row(

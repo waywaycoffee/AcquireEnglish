@@ -55,6 +55,7 @@ class _FakeSharedApi extends AcquireApiClient {
     required String bvid,
     int page = 1,
     bool reportErrors = false,
+    bool reserve = false,
   }) async {
     enqueueCalls += 1;
     lastEnqueuedBvid = bvid;
