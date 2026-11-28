@@ -12,6 +12,7 @@ import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_plan_materials.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../player/presentation/player_mock_state.dart';
@@ -19,6 +20,7 @@ import '../../player/presentation/player_subtitle_loader.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
+import '../data/reading_catalog.dart';
 import '../data/reading_fingerprint.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_ingest.dart';
@@ -27,6 +29,8 @@ import '../data/reading_pdf_import.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
 import 'reading_bookshelf.dart';
+import 'reading_catalog_screen.dart';
+import 'reading_home_categories_view.dart';
 import 'reading_bookshelf_theme.dart';
 import 'reading_bookshelf_view.dart';
 import 'reading_book_prep_provider.dart';
@@ -50,6 +54,8 @@ class ReadingHubScreen extends ConsumerStatefulWidget {
 class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   int _filter = 0;
   bool _searching = false;
+  bool _showShelf = false;
+  String? _downloadingId;
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -192,6 +198,53 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
           doc.title.toLowerCase().contains(query) ||
           doc.level.toLowerCase().contains(query);
     }).toList(growable: false);
+  }
+
+  Future<void> _openCatalogEntry(
+    ReadingCatalogKind kind,
+    ReadingCatalogEntry entry,
+  ) async {
+    if (entry.kind == ReadingCatalogEntryKind.folder ||
+        entry.kind == ReadingCatalogEntryKind.external) {
+      final String path = entry.path.trim();
+      final String target = path.isEmpty
+          ? '/reading/catalog?source=${kind.name}'
+          : '/reading/catalog?source=${kind.name}&path=${Uri.encodeComponent(path)}';
+      unawaited(context.push(target));
+      return;
+    }
+    final ReadingDoc? existing = ref
+        .read(readingLibraryProvider)
+        .docById(entry.stableDocId);
+    if (existing != null) {
+      await _openBook(context, existing);
+      return;
+    }
+    final bool unlocked = await resolveModuleUnlocked(ref, 'reading');
+    if (!unlocked) {
+      if (mounted) {
+        await showModulePaywall(context, moduleCode: 'reading');
+      }
+      return;
+    }
+    setState(() => _downloadingId = entry.id);
+    try {
+      final ReadingDoc doc = await ref
+          .read(readingCatalogClientProvider)
+          .downloadEntry(kind: kind, entry: entry);
+      await ref
+          .read(readingLibraryProvider.notifier)
+          .addDoc(doc, checkQuota: false);
+      if (!mounted) return;
+      await _openBook(context, doc);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('下载失败：$error')));
+    } finally {
+      if (mounted) setState(() => _downloadingId = null);
+    }
   }
 
   Future<void> _openBook(BuildContext context, ReadingDoc doc) async {
@@ -688,7 +741,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                 child: CircularProgressIndicator(color: shelfTheme.action),
               ),
             )
-          : ReadingBookshelfHubLayout(
+          : (_showShelf || widget.selectForStudy)
+          ? ReadingBookshelfHubLayout(
               books: books,
               bookCount: state.all.length,
               totalWords: totalWords,
@@ -708,6 +762,14 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                   : shelf.subtitle,
               onImport: () => unawaited(_importFile(context, ref)),
               onBack: () {
+                if (_showShelf && !widget.selectForStudy) {
+                  setState(() {
+                    _showShelf = false;
+                    _searching = false;
+                    _searchController.clear();
+                  });
+                  return;
+                }
                 if (context.canPop()) {
                   context.pop();
                 } else {
@@ -805,6 +867,23 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                   ],
                 ),
               ],
+            )
+          : ReadingHomeCategoriesView(
+              books: books,
+              progress: state.progress,
+              downloadingId: _downloadingId,
+              onOpenBook: (ReadingDoc doc) => unawaited(_openBook(context, doc)),
+              onOpenCatalog: (ReadingCatalogKind kind, ReadingCatalogEntry entry) {
+                unawaited(_openCatalogEntry(kind, entry));
+              },
+              onShowShelf: () => setState(() => _showShelf = true),
+              onImport: () => unawaited(_importFile(context, ref)),
+              onSearch: () {
+                setState(() {
+                  _showShelf = true;
+                  _searching = true;
+                });
+              },
             ),
     );
   }
