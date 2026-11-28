@@ -260,12 +260,12 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
         SnackBar(
           content: Text(
             needsPrep
-                ? '已加入书架「${doc.displayTitle}」· ${doc.wordCount} 词 · 云端 AI 处理中，完成后打开'
-                : '已加入书架「${doc.displayTitle}」· ${doc.wordCount} 词',
+                ? '已加入我的书「${doc.displayTitle}」· ${doc.wordCount} 词 · 云端 AI 处理中，完成后打开'
+                : '已加入我的书「${doc.displayTitle}」· ${doc.wordCount} 词',
           ),
           action: needsPrep
               ? SnackBarAction(
-                  label: '回书架',
+                  label: '回阅读',
                   onPressed: () => context.go('/reading'),
                 )
               : SnackBarAction(
