@@ -579,7 +579,7 @@ class _ReadingHomeCategoriesViewState
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  '人教 / 北师大 / 译林等课次音频教材。点这里打开年级书架。',
+                  '人教 / 北师大 / 译林等课次音频教材。点这里按年级浏览。',
                   style: TextStyle(
                     color: AppDesignTokens.textPrimary,
                     fontWeight: FontWeight.w700,

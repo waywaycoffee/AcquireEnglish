@@ -130,7 +130,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                   color: AppDesignTokens.dangerText,
                 ),
                 title: Text(
-                  '从书架移除',
+                  '从我的书移除',
                   style: TextStyle(color: AppDesignTokens.dangerText),
                 ),
                 onTap: () => Navigator.pop(sheetContext, 'remove'),
@@ -266,6 +266,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
               onTap: () => Navigator.pop(sheetContext, 'textbooks'),
             ),
             ListTile(
+              leading: const Icon(Icons.touch_app_outlined),
+              title: const Text('互动点读绘本'),
+              onTap: () => Navigator.pop(sheetContext, 'tapbooks'),
+            ),
+            ListTile(
               leading: const Icon(Icons.collections_bookmark_outlined),
               title: const Text('我的教材课'),
               onTap: () => Navigator.pop(sheetContext, 'materials'),
@@ -314,6 +319,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
         unawaited(context.push('/reading/catalog'));
       case 'textbooks':
         unawaited(context.push('/reading/textbooks'));
+      case 'tapbooks':
+        unawaited(context.push('/reading/tapbooks'));
       case 'materials':
         unawaited(context.push('/material-courses'));
       case 'video':
@@ -533,7 +540,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
             ref.invalidate(readingBookPrepProvider(open.id));
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('长篇已加入云端 AI 队列，处理完后可在书架打开'),
+                content: Text('长篇已加入云端 AI 队列，处理完后可在阅读首页打开'),
               ),
             );
           } else {
@@ -609,7 +616,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                 ref.invalidate(readingBookPrepProvider(open.id));
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('长篇已加入云端 AI 队列，处理完后可在书架打开'),
+                    content: Text('长篇已加入云端 AI 队列，处理完后可在阅读首页打开'),
                   ),
                 );
               } else {
