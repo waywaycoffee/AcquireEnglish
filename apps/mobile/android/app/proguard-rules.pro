@@ -37,6 +37,12 @@
 -keepattributes RuntimeVisibleAnnotations
 -keepattributes RuntimeInvisibleAnnotations
 
+# shared_preferences native interop (libdartjni.so). R8 must keep the JNI
+# classes or the first SharedPreferences read crashes during startup.
+-keep class com.github.dart_lang.jni.** { *; }
+-keep class io.flutter.plugins.sharedpreferences.** { *; }
+-dontwarn com.github.dart_lang.jni.**
+
 # WebRTC / LiveKit / media_kit JNI
 -keep class org.webrtc.** { *; }
 -keep class io.livekit.** { *; }
