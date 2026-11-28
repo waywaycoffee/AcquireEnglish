@@ -340,6 +340,7 @@ class OralCoachVideoContext {
     this.digitalHumanId = 'mia',
     this.ttsVoice = '',
     this.replyLanguage = 'en',
+    this.explainStyle = '',
     this.scenarioTaskId = '',
     this.scenarioTitle = '',
     this.scenarioGoal = '',
@@ -368,6 +369,9 @@ class OralCoachVideoContext {
   final String ttsVoice;
   final String replyLanguage;
 
+  /// `zh_teacher` (Chinese explanations) or `en_teacher` (English only).
+  final String explainStyle;
+
   /// Optional scenario-dialogue task (restaurant / hotel / weekend / …).
   final String scenarioTaskId;
   final String scenarioTitle;
@@ -394,6 +398,7 @@ class OralCoachVideoContext {
     'digital_human_id': digitalHumanId,
     if (ttsVoice.trim().isNotEmpty) 'tts_voice': ttsVoice.trim(),
     'reply_language': replyLanguage,
+    if (explainStyle.trim().isNotEmpty) 'explain_style': explainStyle.trim(),
     if (scenarioTaskId.trim().isNotEmpty)
       'scenario_task_id': scenarioTaskId.trim(),
     if (scenarioTitle.trim().isNotEmpty) 'scenario_title': scenarioTitle.trim(),

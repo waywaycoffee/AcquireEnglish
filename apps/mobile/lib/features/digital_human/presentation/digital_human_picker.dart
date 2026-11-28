@@ -16,6 +16,7 @@ import '../data/coach_english_voices.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../data/today_learned_words.dart';
+import 'coach_explain_style_switch.dart';
 import 'digital_human_coach_screen.dart';
 
 /// Home-page row: pick a near-real digital-human coach persona.
@@ -459,6 +460,11 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
                 child: const Text('更多 ›'),
               ),
             ],
+          ),
+          const SizedBox(height: 8),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: CoachExplainStyleSwitch(),
           ),
           const SizedBox(height: 8),
           SizedBox(

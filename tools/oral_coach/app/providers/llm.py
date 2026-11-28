@@ -27,6 +27,23 @@ def _map_difficulty_level(raw: str) -> str:
     return '初中'
 
 
+def _explain_style_block(style: str) -> str:
+    if (style or '').strip() == 'zh_teacher':
+        return (
+            '\n\n讲解方式（覆盖上文「默认英语台词」）：中文老师。'
+            '对学习者说的解释、鼓励、纠错小结以中文为主。'
+            '英文只用于要跟读的单词、语块和句子，并明确说「跟我读」。'
+            '不要整段只用英文讲课。学习者的练习输出仍然是英文。'
+            '故事正文和跟读行保持英文。开场和收束跟讲解方式走。'
+        )
+    return (
+        '\n\n讲解方式：外教。对学习者只说简短英语，不说中文。'
+        '句子短，不主动引入主题以外的实义词。'
+        '屏幕可以有中文释义，但台词不要读中文。'
+        '故事正文和跟读行保持英文。'
+    )
+
+
 def _coach_system(context: VideoContext, *, stuck: bool = False) -> str:
     """AcquireEnglish 口语数字人主提示词 + 会话锚点。"""
     level = _map_difficulty_level(context.difficulty)
@@ -48,8 +65,8 @@ def _coach_system(context: VideoContext, *, stuck: bool = False) -> str:
         '有错则 literal_en 给出改正句，不可原样回显。'
     )
     if stuck:
-        return f'{base}\n\n{anchor}\n\n{silence_system_prompt()}{extra}'
-    return f'{base}\n\n{anchor}{extra}'
+        return f'{base}\n\n{anchor}\n\n{silence_system_prompt()}{extra}{_explain_style_block(context.explain_style)}'
+    return f'{base}\n\n{anchor}{extra}{_explain_style_block(context.explain_style)}'
 
 
 SYSTEM = realtime_system_prompt(light=False)

@@ -33,6 +33,7 @@ class SessionFields(BaseModel):
     digital_human_id: str = 'mia'
     tts_voice: str = ''
     reply_language: str = 'en'
+    explain_style: str = 'en_teacher'
     scenario_task_id: str = ''
     scenario_title: str = ''
     scenario_goal: str = ''
@@ -59,6 +60,7 @@ class ContextUpdate(BaseModel):
     digital_human_id: str | None = None
     tts_voice: str | None = None
     reply_language: str | None = None
+    explain_style: str | None = None
     scenario_task_id: str | None = None
     scenario_title: str | None = None
     scenario_goal: str | None = None
@@ -235,6 +237,12 @@ def create_session(body: SessionCreate) -> dict[str, Any]:
     digital_human_id = str(payload.pop('digital_human_id', 'mia') or 'mia')
     tts_voice = str(payload.pop('tts_voice', '') or '')
     reply_language = str(payload.pop('reply_language', 'en') or 'en')
+    explain_style = str(payload.get('explain_style') or 'en_teacher')
+    if 'explain_style' in body.model_fields_set:
+        if explain_style == 'zh_teacher':
+            reply_language = 'zh'
+        elif explain_style == 'en_teacher':
+            reply_language = 'en'
     session = pipeline.create_session(
         VideoContext(**payload),
         digital_human_id=digital_human_id,
@@ -260,6 +268,12 @@ def patch_context(sid: str, body: ContextUpdate) -> dict[str, Any]:
             session.tts_voice = str(value).strip()
         elif key == 'reply_language':
             session.reply_language = str(value).strip().lower() or session.reply_language
+        elif key == 'explain_style':
+            style = str(value).strip() or 'en_teacher'
+            if style not in {'zh_teacher', 'en_teacher'}:
+                style = 'en_teacher'
+            session.context.explain_style = style
+            session.reply_language = 'zh' if style == 'zh_teacher' else 'en'
         else:
             setattr(session.context, key, value)
             if key == 'difficulty':

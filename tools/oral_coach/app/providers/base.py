@@ -27,6 +27,8 @@ class VideoContext:
     scene_description: str = ''
     # When True, stuck / 卡壳 turns may return scaffold hints (not spoken for user).
     hint_enable: bool = True
+    # zh_teacher: Chinese explanations. en_teacher: spoken English only.
+    explain_style: str = 'en_teacher'
 
     def as_public_dict(self) -> dict[str, Any]:
         return {
@@ -46,6 +48,7 @@ class VideoContext:
             'scenario_prompt': self.scenario_prompt,
             'scene_description': self.scene_description,
             'hint_enable': bool(self.hint_enable),
+            'explain_style': self.explain_style or 'en_teacher',
         }
 
     def topic_blurb(self) -> str:
