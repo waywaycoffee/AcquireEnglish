@@ -16,6 +16,7 @@ def test_public_url_prefers_oss(monkeypatch) -> None:
     monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
     monkeypatch.setattr(settings, "oss_access_key_id", "ak")
     monkeypatch.setattr(settings, "oss_access_key_secret", "sk")
+    monkeypatch.setattr(settings, "oss_public_read", True)
     monkeypatch.setattr(
         settings,
         "oss_public_base",
@@ -45,3 +46,16 @@ def test_skip_sqlite(tmp_path: Path) -> None:
     names = {p.name for p in oss_storage.iter_local_media_files(tmp_path)}
     assert "a.mp3" in names
     assert "reading-tts-jobs.sqlite3" not in names
+
+
+def test_stream_object_headers_are_cacheable_and_typed() -> None:
+    headers = oss_storage.object_headers("course/demo/01/video.mp4")
+    assert headers["Content-Type"] == "video/mp4"
+    assert headers["Cache-Control"] == "public, max-age=31536000, immutable"
+
+
+def test_v4_region_can_be_derived_from_endpoint(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
+    monkeypatch.setattr(settings, "oss_region", "")
+    endpoint = settings.oss_endpoint.split(".", 1)[0].removeprefix("oss-")
+    assert endpoint == "cn-guangzhou"

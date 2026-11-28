@@ -177,12 +177,20 @@ class Settings(BaseSettings):
     oss_access_key_secret: str = ""
     # e.g. oss-cn-guangzhou.aliyuncs.com (https:// optional)
     oss_endpoint: str = ""
+    # Optional same-region ECS endpoint for uploads/HEAD; playback signatures
+    # are always generated against the public endpoint above.
+    oss_internal_endpoint: str = ""
+    # V4 signing region, e.g. cn-guangzhou. Required by buckets that disable V1.
+    oss_region: str = ""
     oss_bucket: str = ""
     # Object key prefix; files land at {prefix}/{namespace}/…
     oss_key_prefix: str = "media"
     # Public HTTPS base for clients (custom domain or
     # https://{bucket}.{endpoint}). Empty → virtual-host URL from bucket+endpoint.
     oss_public_base: str = ""
+    # Keep private by default; API responses contain short-lived V4 signed URLs.
+    oss_public_read: bool = False
+    oss_signed_url_ttl_seconds: int = 21600
     # During migration keep a local copy under media_cache_dir; set false after cutover.
     oss_keep_local_cache: bool = True
 

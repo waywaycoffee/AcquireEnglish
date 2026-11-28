@@ -94,7 +94,11 @@ def save_bytes(
     if not dest.is_file():
         from app.services import oss_storage
 
-        oss_storage.persist_bytes(f"exam/{rel}", data, local_path=dest)
+        stored = oss_storage.persist_bytes(f"exam/{rel}", data, local_path=dest)
+        # Metadata lives in the database; the binary is served by signed OSS
+        # URL, so a successful upload does not need a second ECS copy.
+        if stored.get("oss_key") and dest.is_file():
+            dest.unlink(missing_ok=True)
     return {
         "sha256": digest,
         "storage_path": rel,
