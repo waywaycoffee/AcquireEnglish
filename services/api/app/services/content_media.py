@@ -38,6 +38,9 @@ _AUDIO_EXT = {".mp3", ".m4a", ".aac", ".wav", ".ogg", ".opus"}
 _VIDEO_EXT = {".mp4", ".webm", ".mov", ".m4v"}
 _SUBTITLE_EXT = {".srt", ".vtt"}
 _SAFE = re.compile(r"[^a-zA-Z0-9_\-\u4e00-\u9fff]+")
+_READING_DEDICATED_ROOTS = frozenset(
+    {"ebooks", "k12", "packs", "personal", "source-cache", "textbooks", "tts"}
+)
 
 
 def media_cache_root() -> Path:
@@ -104,10 +107,9 @@ def _scan_items(namespace: str) -> list[dict[str, Any]]:
         parts = rel.parts
         if len(parts) < 2:
             continue
-        # Content-addressed reading TTS lives under tts/{voice}/{hash}.mp3 and
-        # is resolved via /api/reading/speech/lookup — keep it out of the
-        # book/key media manifest so scans stay fast as the TTS cache grows.
-        if parts[0] == "tts":
+        # Dedicated reading APIs own these potentially huge trees. Including
+        # them here made a manifest request sign 19k URLs on the API event loop.
+        if namespace == "reading" and parts[0] in _READING_DEDICATED_ROOTS:
             continue
         book_id = parts[0]
         key = path.stem
@@ -150,7 +152,17 @@ def _refresh_oss_urls(payload: dict[str, Any]) -> dict[str, Any]:
     if not oss_storage.oss_configured() or settings.oss_public_read:
         return payload
     prefix = f"/{(settings.oss_key_prefix or 'media').strip().strip('/')}/"
-    for item in payload.get("items", []):
+    items = payload.get("items", [])
+    if payload.get("namespace") == "reading":
+        items = [
+            item
+            for item in items
+            if not isinstance(item, dict)
+            or str(item.get("book_id") or "") not in _READING_DEDICATED_ROOTS
+        ]
+        payload["items"] = items
+        payload["count"] = len(items)
+    for item in items:
         if not isinstance(item, dict):
             continue
         for field in ("audio_url", "video_url"):

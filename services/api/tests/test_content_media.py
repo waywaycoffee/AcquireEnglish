@@ -49,6 +49,27 @@ def test_rejects_unknown_namespace(tmp_path, monkeypatch):
         )
 
 
+def test_reading_manifest_excludes_dedicated_large_trees(tmp_path, monkeypatch):
+    monkeypatch.setattr(cm, "media_cache_root", lambda: tmp_path)
+    monkeypatch.setattr(settings, "media_public_base", "https://example.test")
+    for relative in (
+        "reading/tts/voice/a.mp3",
+        "reading/k12/book/audio/01.mp3",
+        "reading/personal/1/a.mp3",
+    ):
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"ID3" + b"x" * 64)
+    regular = tmp_path / "reading" / "magic" / "story.mp3"
+    regular.parent.mkdir(parents=True, exist_ok=True)
+    regular.write_bytes(b"ID3" + b"x" * 64)
+
+    manifest = cm.rebuild_manifest("reading")
+
+    assert manifest["count"] == 1
+    assert manifest["items"][0]["book_id"] == "magic"
+
+
 @pytest.mark.asyncio
 async def test_content_manifest_endpoint(tmp_path, monkeypatch):
     monkeypatch.setattr(cm, "media_cache_root", lambda: tmp_path)
