@@ -11,17 +11,18 @@ import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
 import 'reading_catalog_screen.dart';
 
-/// Reading home in the same column layout as the video home:
-/// a title, then horizontal rows (shelf, classics, picture books, VOA).
+/// Reading home as video-style category rows: books as covers, no wood shelf.
 class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
   const ReadingHomeCategoriesView({
     required this.books,
     required this.progress,
     required this.onOpenBook,
+    required this.onLongPressBook,
     required this.onOpenCatalog,
-    required this.onShowShelf,
     required this.onImport,
     required this.onSearch,
+    required this.onMoreActions,
+    this.selectForStudy = false,
     this.downloadingId,
     super.key,
   });
@@ -29,11 +30,13 @@ class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
   final List<ReadingDoc> books;
   final Map<String, ReadingProgress> progress;
   final ValueChanged<ReadingDoc> onOpenBook;
+  final ValueChanged<ReadingDoc> onLongPressBook;
   final void Function(ReadingCatalogKind kind, ReadingCatalogEntry entry)
   onOpenCatalog;
-  final VoidCallback onShowShelf;
   final VoidCallback onImport;
   final VoidCallback onSearch;
+  final VoidCallback onMoreActions;
+  final bool selectForStudy;
   final String? downloadingId;
 
   @override
@@ -59,19 +62,23 @@ class _ReadingHomeCategoriesViewState
     final ReadingCatalogClient client = ref.read(
       readingCatalogClientProvider,
     );
-    final List<ReadingCatalogEntry> featured = await client.listPath(
-      kind: ReadingCatalogKind.standardebooks,
-      path: 'featured',
-    );
-    final List<ReadingCatalogEntry> voa = await client.listRoot(
-      ReadingCatalogKind.voa,
-    );
-    if (mounted) {
-      setState(() {
-        _featured = featured;
-        _voa = voa;
-        _loadingCatalog = false;
-      });
+    try {
+      final List<ReadingCatalogEntry> featured = await client.listPath(
+        kind: ReadingCatalogKind.standardebooks,
+        path: 'featured',
+      );
+      final List<ReadingCatalogEntry> voa = await client.listRoot(
+        ReadingCatalogKind.voa,
+      );
+      if (mounted) {
+        setState(() {
+          _featured = featured;
+          _voa = voa;
+          _loadingCatalog = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _loadingCatalog = false);
     }
     try {
       final List<ReadingCatalogEntry> books = await client.listRoot(
@@ -110,9 +117,22 @@ class _ReadingHomeCategoriesViewState
     return progress.percent > 0 && progress.percent < 1;
   }
 
+  void _openFeaturedMore() {
+    widget.onOpenCatalog(
+      ReadingCatalogKind.standardebooks,
+      const ReadingCatalogEntry(
+        id: 'se:featured',
+        title: '经典精选',
+        kind: ReadingCatalogEntryKind.folder,
+        path: 'featured',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<ReadingDoc> readingNow = _continueBooks;
+    final bool studyPick = widget.selectForStudy;
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
       children: <Widget>[
@@ -120,17 +140,33 @@ class _ReadingHomeCategoriesViewState
           searchHint: '搜索阅读',
           onSearchTap: widget.onSearch,
         ),
-        Text(
-          '阅读',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 28,
-            fontWeight: FontWeight.w900,
-          ),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                studyPick ? '选一本书' : '阅读',
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: '导入与更多',
+              onPressed: widget.onMoreActions,
+              icon: Icon(
+                Icons.more_horiz_rounded,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 4),
         Text(
-          '书架 · 名著 · 绘本 · VOA',
+          studyPick
+              ? '点封面加入今日计划'
+              : '我的书 · 名著 · 绘本 · VOA',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
@@ -138,122 +174,123 @@ class _ReadingHomeCategoriesViewState
           ),
         ),
         const SizedBox(height: 18),
-        if (readingNow.isNotEmpty) ...<Widget>[
-          _SectionHeader(title: '继续阅读', onMore: widget.onShowShelf),
+        if (!studyPick && readingNow.isNotEmpty) ...<Widget>[
+          const _SectionHeader(title: '继续阅读'),
           const SizedBox(height: 10),
           _BookRow(
             books: readingNow,
             onOpen: widget.onOpenBook,
+            onLongPress: widget.onLongPressBook,
           ),
           const SizedBox(height: 22),
         ],
-        _SectionHeader(title: '我的书架', onMore: widget.onShowShelf),
+        _SectionHeader(
+          title: '我的书',
+          onMore: widget.onImport,
+          moreLabel: '导入',
+        ),
         const SizedBox(height: 10),
         if (widget.books.isEmpty)
-          _EmptyShelfRow(onImport: widget.onImport, onCatalog: () {
-            widget.onOpenCatalog(
-              ReadingCatalogKind.standardebooks,
-              const ReadingCatalogEntry(
-                id: 'se:featured',
-                title: '经典精选',
-                kind: ReadingCatalogEntryKind.folder,
-                path: 'featured',
-              ),
-            );
-          })
-        else
-          _BookRow(books: widget.books, onOpen: widget.onOpenBook),
-        const SizedBox(height: 22),
-        _SectionHeader(
-          title: '名著',
-          onMore: () {
-            widget.onOpenCatalog(
-              ReadingCatalogKind.standardebooks,
-              const ReadingCatalogEntry(
-                id: 'se:featured',
-                title: '经典精选',
-                kind: ReadingCatalogEntryKind.folder,
-                path: 'featured',
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 10),
-        if (_loadingCatalog)
-          const _ColumnLoading()
-        else
-          _CatalogRow(
-            entries: _featured,
-            kind: ReadingCatalogKind.standardebooks,
-            badge: '名著',
-            downloadingId: widget.downloadingId,
-            onOpen: widget.onOpenCatalog,
-          ),
-        const SizedBox(height: 22),
-        _SectionHeader(
-          title: '绘本',
-          onMore: () {
-            widget.onOpenCatalog(
-              ReadingCatalogKind.bookdash,
-              const ReadingCatalogEntry(
-                id: 'bd:root',
-                title: 'Book Dash',
-                kind: ReadingCatalogEntryKind.folder,
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 10),
-        if (!_pictureBooksReady)
-          const _ColumnLoading()
-        else if (_pictureBooks.isEmpty)
-          Text(
-            '绘本目录暂时打不开，点「更多」再试。',
-            style: TextStyle(color: AppDesignTokens.textSecondary),
+          _EmptyBooksRow(
+            onImport: widget.onImport,
+            onCatalog: _openFeaturedMore,
           )
         else
-          _CatalogRow(
-            entries: _pictureBooks,
-            kind: ReadingCatalogKind.bookdash,
-            badge: 'A1',
-            downloadingId: widget.downloadingId,
-            onOpen: widget.onOpenCatalog,
+          _BookRow(
+            books: widget.books,
+            onOpen: widget.onOpenBook,
+            onLongPress: widget.onLongPressBook,
           ),
-        const SizedBox(height: 22),
-        _SectionHeader(
-          title: 'VOA 短文',
-          onMore: () {
-            widget.onOpenCatalog(
-              ReadingCatalogKind.voa,
-              const ReadingCatalogEntry(
-                id: 'voa:root',
-                title: 'VOA Learning English',
-                kind: ReadingCatalogEntryKind.folder,
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 10),
-        if (_voa.isEmpty)
-          const _ColumnLoading()
-        else
-          _CatalogRow(
-            entries: _voa,
-            kind: ReadingCatalogKind.voa,
-            badge: 'VOA',
-            downloadingId: widget.downloadingId,
-            onOpen: widget.onOpenCatalog,
+        if (!studyPick) ...<Widget>[
+          const SizedBox(height: 22),
+          _SectionHeader(title: '名著', onMore: _openFeaturedMore),
+          const SizedBox(height: 10),
+          if (_loadingCatalog)
+            const _ColumnLoading()
+          else if (_featured.isEmpty)
+            Text(
+              '名著目录暂时打不开，点「更多」再试。',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            )
+          else
+            _CatalogRow(
+              entries: _featured,
+              kind: ReadingCatalogKind.standardebooks,
+              badge: '名著',
+              downloadingId: widget.downloadingId,
+              onOpen: widget.onOpenCatalog,
+            ),
+          const SizedBox(height: 22),
+          _SectionHeader(
+            title: '绘本',
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.bookdash,
+                const ReadingCatalogEntry(
+                  id: 'bd:root',
+                  title: 'Book Dash',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
           ),
+          const SizedBox(height: 10),
+          if (!_pictureBooksReady)
+            const _ColumnLoading()
+          else if (_pictureBooks.isEmpty)
+            Text(
+              '绘本目录暂时打不开，点「更多」再试。',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            )
+          else
+            _CatalogRow(
+              entries: _pictureBooks,
+              kind: ReadingCatalogKind.bookdash,
+              badge: 'A1',
+              downloadingId: widget.downloadingId,
+              onOpen: widget.onOpenCatalog,
+            ),
+          const SizedBox(height: 22),
+          _SectionHeader(
+            title: 'VOA 短文',
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.voa,
+                const ReadingCatalogEntry(
+                  id: 'voa:root',
+                  title: 'VOA Learning English',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+          if (_voa.isEmpty)
+            const _ColumnLoading()
+          else
+            _CatalogRow(
+              entries: _voa,
+              kind: ReadingCatalogKind.voa,
+              badge: 'VOA',
+              downloadingId: widget.downloadingId,
+              onOpen: widget.onOpenCatalog,
+            ),
+        ],
       ],
     );
   }
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, required this.onMore});
+  const _SectionHeader({
+    required this.title,
+    this.onMore,
+    this.moreLabel = '更多',
+  });
 
   final String title;
-  final VoidCallback onMore;
+  final VoidCallback? onMore;
+  final String moreLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -269,49 +306,53 @@ class _SectionHeader extends StatelessWidget {
             ),
           ),
         ),
-        TextButton(
-          onPressed: onMore,
-          child: Text(
-            '更多',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontWeight: FontWeight.w700,
+        if (onMore != null)
+          TextButton(
+            onPressed: onMore,
+            child: Text(
+              moreLabel,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-        ),
       ],
     );
   }
 }
 
 class _BookRow extends StatelessWidget {
-  const _BookRow({required this.books, required this.onOpen});
+  const _BookRow({
+    required this.books,
+    required this.onOpen,
+    required this.onLongPress,
+  });
 
   final List<ReadingDoc> books;
   final ValueChanged<ReadingDoc> onOpen;
+  final ValueChanged<ReadingDoc> onLongPress;
 
   @override
   Widget build(BuildContext context) {
-    final List<ReadingDoc> slice = books.length > 12
-        ? books.sublist(0, 12)
-        : books;
     return SizedBox(
       height: 176,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: slice.length,
+        itemCount: books.length,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (BuildContext context, int index) {
-          final ReadingDoc doc = slice[index];
+          final ReadingDoc doc = books[index];
           return _PosterCard(
             title: doc.displayTitle,
-            badge: doc.level.isEmpty ? '书架' : doc.level,
+            badge: doc.level.isEmpty ? '书' : doc.level,
             cover: ReadingBookCover(
               title: doc.displayTitle,
               level: doc.level,
               coverUrl: doc.coverUrl,
             ),
             onTap: () => onOpen(doc),
+            onLongPress: () => onLongPress(doc),
           );
         },
       ),
@@ -375,6 +416,7 @@ class _PosterCard extends StatelessWidget {
     required this.badge,
     required this.cover,
     required this.onTap,
+    this.onLongPress,
     this.busy = false,
   });
 
@@ -382,6 +424,7 @@ class _PosterCard extends StatelessWidget {
   final String badge;
   final Widget cover;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final bool busy;
 
   @override
@@ -392,6 +435,7 @@ class _PosterCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
           borderRadius: BorderRadius.circular(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -460,8 +504,8 @@ class _PosterCard extends StatelessWidget {
   }
 }
 
-class _EmptyShelfRow extends StatelessWidget {
-  const _EmptyShelfRow({required this.onImport, required this.onCatalog});
+class _EmptyBooksRow extends StatelessWidget {
+  const _EmptyBooksRow({required this.onImport, required this.onCatalog});
 
   final VoidCallback onImport;
   final VoidCallback onCatalog;
