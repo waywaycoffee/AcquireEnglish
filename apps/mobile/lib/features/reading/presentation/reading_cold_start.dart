@@ -1,14 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/account_storage.dart';
+import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../data/reading_catalog.dart';
+import '../data/reading_ebooks_client.dart';
 import '../domain/reading_doc.dart';
 import 'reading_library_provider.dart';
 
-final readingColdStartProvider = FutureProvider<void>((ref) async {
-  final account = ref.watch(studyAccountProvider);
-  final base = ref.watch(learningSettingsProvider).resolvedCloudApiBaseUrl;
+final readingColdStartProvider = FutureProvider<void>((Ref ref) async {
+  final String account = ref.watch(studyAccountProvider);
+  final String base = ref.watch(learningSettingsProvider).resolvedCloudApiBaseUrl;
   ref.read(readingLibraryProvider);
   for (int i = 0; i < 40 && !ref.read(readingLibraryProvider).ready; i++) {
     await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -16,8 +18,17 @@ final readingColdStartProvider = FutureProvider<void>((ref) async {
   }
   if (!ref.mounted || !ref.read(readingLibraryProvider).ready) return;
 
-  // Personal shelf cold-start: only ensure 绿野仙踪. Do not inject starter /
-  // course-seed demo articles onto「我的书架」.
+  // Ensure 绿野仙踪 once, then pull curated ECS ebooks (哈利波特等) into 我的书.
+  await _ensureWizardOfOz(ref, account: account, base: base);
+  if (!ref.mounted || account != ref.read(studyAccountProvider)) return;
+  await _syncCuratedEbooks(ref, account: account, base: base);
+});
+
+Future<void> _ensureWizardOfOz(
+  Ref ref, {
+  required String account,
+  required String base,
+}) async {
   final bool hasWizardOfOz = ref
       .read(readingLibraryProvider)
       .userDocs
@@ -29,7 +40,7 @@ final readingColdStartProvider = FutureProvider<void>((ref) async {
       );
   if (hasWizardOfOz) return;
   try {
-    final client = ReadingCatalogClient(apiBaseUrl: base);
+    final ReadingCatalogClient client = ReadingCatalogClient(apiBaseUrl: base);
     final ReadingDoc book = await client.downloadEntry(
       kind: ReadingCatalogKind.standardebooks,
       entry: kDefaultWizardOfOzEntry,
@@ -42,4 +53,42 @@ final readingColdStartProvider = FutureProvider<void>((ref) async {
   } catch (_) {
     // Offline: shelf stays empty until catalog download succeeds.
   }
-});
+}
+
+Future<void> _syncCuratedEbooks(
+  Ref ref, {
+  required String account,
+  required String base,
+}) async {
+  final String token = ref.read(authSessionProvider).accessToken.trim();
+  if (token.isEmpty) return;
+  final ReadingEbooksClient client = ReadingEbooksClient(
+    apiBaseUrl: base,
+    accessToken: token,
+  );
+  try {
+    final List<ReadingEbookSeries> seriesList = await client.listSeries();
+    for (final ReadingEbookSeries series in seriesList) {
+      for (final ReadingEbookSeriesBook book in series.books) {
+        if (!ref.mounted || account != ref.read(studyAccountProvider)) return;
+        final ReadingDoc? existing =
+            ref.read(readingLibraryProvider).docById(book.docId);
+        if (existing != null && existing.hasBody) continue;
+        try {
+          final ReadingDoc doc = await client.downloadBook(book.docId);
+          if (!ref.mounted || account != ref.read(studyAccountProvider)) return;
+          await ref.read(readingLibraryProvider.notifier).addDoc(
+                doc,
+                checkQuota: false,
+              );
+        } catch (_) {
+          // Skip one failed book; continue the rest of the series.
+        }
+      }
+    }
+  } catch (_) {
+    // Offline / not logged in: keep whatever is already on device.
+  } finally {
+    client.close();
+  }
+}

@@ -95,6 +95,24 @@ class _ReadingHomeCategoriesViewState
     }
   }
 
+  List<ReadingDoc> get _harryPotterBooks {
+    final List<ReadingDoc> books = <ReadingDoc>[
+      for (final ReadingDoc doc in widget.books)
+        if (doc.id.startsWith('ebook-harry-potter-') ||
+            (doc.courseId ?? '') == 'harry-potter' ||
+            doc.titleZh.contains('哈利') ||
+            doc.title.toLowerCase().contains('harry potter'))
+          doc,
+    ];
+    books.sort((ReadingDoc a, ReadingDoc b) {
+      final int ai = int.tryParse(a.episodeId ?? '') ?? 0;
+      final int bi = int.tryParse(b.episodeId ?? '') ?? 0;
+      if (ai != bi) return ai.compareTo(bi);
+      return a.displayTitle.compareTo(b.displayTitle);
+    });
+    return books;
+  }
+
   List<ReadingDoc> get _continueBooks {
     final List<ReadingDoc> reading = <ReadingDoc>[
       for (final ReadingDoc doc in widget.books)
@@ -166,7 +184,7 @@ class _ReadingHomeCategoriesViewState
         Text(
           studyPick
               ? '点封面加入今日计划'
-              : '我的书 · 名著 · 绘本 · VOA',
+              : '我的书 · 哈利波特 · 名著 · 绘本 · VOA',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
@@ -202,6 +220,16 @@ class _ReadingHomeCategoriesViewState
             onLongPress: widget.onLongPressBook,
           ),
         if (!studyPick) ...<Widget>[
+          if (_harryPotterBooks.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 22),
+            const _SectionHeader(title: '哈利波特'),
+            const SizedBox(height: 10),
+            _BookRow(
+              books: _harryPotterBooks,
+              onOpen: widget.onOpenBook,
+              onLongPress: widget.onLongPressBook,
+            ),
+          ],
           const SizedBox(height: 22),
           _SectionHeader(title: '名著', onMore: _openFeaturedMore),
           const SizedBox(height: 10),
