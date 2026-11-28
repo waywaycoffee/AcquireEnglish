@@ -1,4 +1,10 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 import 'widgets/study_shell_tokens.dart';
 
@@ -10,7 +16,7 @@ class PdfExportLine {
 }
 
 /// 导出 PDF 预览 — AE rebrand of Xiaoying-style preview (ref-pdf-export-preview-approved).
-class PdfExportPreviewScreen extends StatelessWidget {
+class PdfExportPreviewScreen extends StatefulWidget {
   const PdfExportPreviewScreen({
     super.key,
     this.title = '环球资讯 · 宇航员在太空过感恩节',
@@ -26,8 +32,17 @@ class PdfExportPreviewScreen extends StatelessWidget {
   final String? heroAsset;
   final List<PdfExportLine> lines;
 
+  @override
+  State<PdfExportPreviewScreen> createState() => _PdfExportPreviewScreenState();
+}
+
+class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
+  bool _bilingual = true;
+  double _fontScale = 1.0;
+  bool _exporting = false;
+
   List<PdfExportLine> get _lines {
-    if (lines.isNotEmpty) return lines;
+    if (widget.lines.isNotEmpty) return widget.lines;
     return const <PdfExportLine>[
       PdfExportLine(
         english:
@@ -54,19 +69,165 @@ class PdfExportPreviewScreen extends StatelessWidget {
     ];
   }
 
+  Future<void> _exportPdf() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final PdfDocument document = PdfDocument();
+      PdfPage page = document.pages.add();
+      final PdfFont titleFont = PdfStandardFont(
+        PdfFontFamily.helvetica,
+        16,
+        style: PdfFontStyle.bold,
+      );
+      final PdfFont bodyFont = PdfStandardFont(
+        PdfFontFamily.helvetica,
+        11 * _fontScale,
+      );
+      final PdfFont metaFont = PdfStandardFont(PdfFontFamily.helvetica, 9);
+      double y = 0;
+      page.graphics.drawString(
+        'AcquireEnglish / AiKuai Script Book',
+        titleFont,
+        bounds: Rect.fromLTWH(0, y, page.getClientSize().width, 24),
+      );
+      y += 28;
+      page.graphics.drawString(
+        '${widget.title} · ${widget.subtitleDate}',
+        metaFont,
+        bounds: Rect.fromLTWH(0, y, page.getClientSize().width, 18),
+      );
+      y += 22;
+      for (int i = 0; i < _lines.length; i++) {
+        final PdfExportLine line = _lines[i];
+        final String text = _bilingual
+            ? '${i + 1}. ${line.english}\n    ${line.chinese}'
+            : '${i + 1}. ${line.english}';
+        final Size size = bodyFont.measureString(
+          text,
+          layoutArea: Size(page.getClientSize().width, 200),
+        );
+        if (y + size.height > page.getClientSize().height - 24) {
+          page = document.pages.add();
+          y = 0;
+        }
+        page.graphics.drawString(
+          text,
+          bodyFont,
+          bounds: Rect.fromLTWH(
+            0,
+            y,
+            page.getClientSize().width,
+            size.height + 8,
+          ),
+        );
+        y += size.height + 12;
+      }
+      final List<int> bytes = await document.save();
+      document.dispose();
+      final Directory dir = await getTemporaryDirectory();
+      final String stamp = DateTime.now().millisecondsSinceEpoch.toString();
+      final File file = File('${dir.path}/ae_script_$stamp.pdf');
+      await file.writeAsBytes(Uint8List.fromList(bytes), flush: true);
+      if (!mounted) return;
+      await SharePlus.instance.share(
+        ShareParams(
+          files: <XFile>[XFile(file.path, mimeType: 'application/pdf')],
+          text: '爱快英语台词本 · ${widget.title}',
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('导出失败：$e')),
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _openAdjust() async {
+    final StudyShellColors colors = StudyShellColors.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: colors.card,
+      showDragHandle: true,
+      builder: (BuildContext sheetContext) {
+        return StatefulBuilder(
+          builder: (BuildContext context, StateSetter refresh) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      '调整导出版式',
+                      style: TextStyle(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        '双语导出',
+                        style: TextStyle(color: colors.textPrimary),
+                      ),
+                      value: _bilingual,
+                      activeThumbColor: colors.accentOn,
+                      activeTrackColor: colors.accent,
+                      onChanged: (bool v) {
+                        refresh(() => _bilingual = v);
+                        setState(() => _bilingual = v);
+                      },
+                    ),
+                    Text(
+                      '字号 ${_fontScale.toStringAsFixed(1)}×',
+                      style: TextStyle(color: colors.textSecondary),
+                    ),
+                    Slider(
+                      value: _fontScale,
+                      min: 0.8,
+                      max: 1.4,
+                      divisions: 6,
+                      activeColor: colors.accent,
+                      onChanged: (double v) {
+                        refresh(() => _fontScale = v);
+                        setState(() => _fontScale = v);
+                      },
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: colors.accent,
+                        foregroundColor: colors.accentOn,
+                      ),
+                      onPressed: () => Navigator.pop(sheetContext),
+                      child: const Text('完成'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final List<PdfExportLine> body = _lines;
+    final String title = widget.title;
+    final String subtitleDate = widget.subtitleDate;
 
     return Scaffold(
       backgroundColor: colors.background,
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('调整导出版式（字号 / 双语 / 封面）')),
-          );
-        },
+        onPressed: _openAdjust,
         backgroundColor: colors.surfaceRaised,
         foregroundColor: colors.textPrimary,
         icon: Icon(Icons.tune_rounded, color: colors.accent),
@@ -104,13 +265,9 @@ class PdfExportPreviewScreen extends StatelessWidget {
                     ),
                   ),
                   TextButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('已开始导出 PDF（爱快英语）')),
-                      );
-                    },
+                    onPressed: _exporting ? null : _exportPdf,
                     child: Text(
-                      '导出',
+                      _exporting ? '导出中…' : '导出',
                       style: TextStyle(
                         color: colors.accent,
                         fontWeight: FontWeight.w800,
@@ -195,7 +352,7 @@ class PdfExportPreviewScreen extends StatelessWidget {
                         : '$title · $subtitleDate',
                     style: TextStyle(
                       color: colors.textPrimary,
-                      fontSize: 18,
+                      fontSize: 18 * _fontScale,
                       fontWeight: FontWeight.w800,
                       height: 1.35,
                     ),
@@ -215,7 +372,8 @@ class PdfExportPreviewScreen extends StatelessWidget {
                       colors: colors,
                       index: i + 1,
                       english: body[i].english,
-                      chinese: body[i].chinese,
+                      chinese: _bilingual ? body[i].chinese : '',
+                      fontScale: _fontScale,
                     ),
                     const SizedBox(height: 14),
                   ],
@@ -235,12 +393,14 @@ class _NumberedLine extends StatelessWidget {
     required this.index,
     required this.english,
     required this.chinese,
+    this.fontScale = 1,
   });
 
   final StudyShellColors colors;
   final int index;
   final String english;
   final String chinese;
+  final double fontScale;
 
   @override
   Widget build(BuildContext context) {
@@ -253,7 +413,7 @@ class _NumberedLine extends StatelessWidget {
             '$index',
             style: TextStyle(
               color: colors.textMuted,
-              fontSize: 12,
+              fontSize: 12 * fontScale,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -266,20 +426,22 @@ class _NumberedLine extends StatelessWidget {
                   text: english,
                   style: TextStyle(
                     color: colors.textPrimary,
-                    fontSize: 14,
+                    fontSize: 14 * fontScale,
                     height: 1.45,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const TextSpan(text: '  '),
-                TextSpan(
-                  text: chinese,
-                  style: TextStyle(
-                    color: colors.textSecondary,
-                    fontSize: 14,
-                    height: 1.45,
+                if (chinese.isNotEmpty) ...<InlineSpan>[
+                  const TextSpan(text: '  '),
+                  TextSpan(
+                    text: chinese,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 14 * fontScale,
+                      height: 1.45,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

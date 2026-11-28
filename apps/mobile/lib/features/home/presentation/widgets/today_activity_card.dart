@@ -37,6 +37,64 @@ import '../../../words/presentation/syllabus_books_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
 import '../learning_dashboard_provider.dart';
 
+/// Opens the same reorder sheet used by [TodayActivityCard] (首页「调整顺序」).
+Future<void> showTodayLearningOrderEditor(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  final String account = ref.read(studyAccountProvider);
+  final TodayJourneyStore store = TodayJourneyStore(account, DateTime.now());
+  final List<TodayLearningStep> order =
+      List<TodayLearningStep>.of(store.learningOrder);
+  final bool? saved = await showModalBottomSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    backgroundColor: AppDesignTokens.appWhite,
+    builder: (BuildContext sheetContext) => SafeArea(
+      child: StatefulBuilder(
+        builder: (BuildContext context, StateSetter refresh) => Column(
+          children: <Widget>[
+            ListTile(
+              title: Text(
+                '拖动调整今日学习顺序',
+                style: TextStyle(color: AppDesignTokens.textPrimary),
+              ),
+            ),
+            Expanded(
+              child: ReorderableListView(
+                onReorder: (int oldIndex, int newIndex) => refresh(() {
+                  if (newIndex > oldIndex) newIndex -= 1;
+                  order.insert(newIndex, order.removeAt(oldIndex));
+                }),
+                children: <Widget>[
+                  for (final TodayLearningStep step in order)
+                    ListTile(
+                      key: ValueKey<TodayLearningStep>(step),
+                      title: Text(step.label),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(sheetContext, true),
+                  child: const Text('保存顺序'),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (saved == true) {
+    await store.saveLearningOrder(order);
+  }
+}
+
 class TodayActivityCard extends ConsumerStatefulWidget {
   const TodayActivityCard({super.key});
 
@@ -401,38 +459,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   Future<void> _editLearningOrder(TodayJourneyStore store) async {
-    final List<TodayLearningStep> order =
-        List<TodayLearningStep>.of(store.learningOrder);
-    final bool? saved = await showModalBottomSheet<bool>(
-      context: context,
-      showDragHandle: true,
-      builder: (BuildContext sheetContext) => SafeArea(
-        child: StatefulBuilder(
-          builder: (BuildContext context, StateSetter refresh) => Column(
-            children: <Widget>[
-              const ListTile(title: Text('拖动调整今日学习顺序')),
-              Expanded(
-                child: ReorderableListView(
-                  onReorderItem: (int oldIndex, int newIndex) => refresh(() {
-                    order.insert(newIndex, order.removeAt(oldIndex));
-                  }),
-                  children: <Widget>[
-                    for (final TodayLearningStep step in order)
-                      ListTile(key: ValueKey(step), title: Text(step.label)),
-                  ],
-                ),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(sheetContext, true),
-                child: const Text('保存顺序'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (saved != true || !mounted) return;
-    await store.saveLearningOrder(order);
+    await showTodayLearningOrderEditor(context, ref);
     if (mounted) setState(() {});
   }
 

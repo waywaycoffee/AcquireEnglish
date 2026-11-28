@@ -1,10 +1,19 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:path/path.dart' as p;
+
+import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../player/presentation/media_container_support.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../data/bilibili_episode_prepare.dart';
 import 'import_course_screen.dart';
 
 enum _LocalFileFilter { all, video, subtitle }
@@ -15,67 +24,46 @@ class _LocalFileItem {
     required this.meta,
     required this.date,
     required this.isVideo,
+    required this.path,
+    this.courseId,
+    this.episodeId,
   });
 
   final String name;
   final String meta;
   final String date;
   final bool isVideo;
+  final String path;
+  final String? courseId;
+  final String? episodeId;
 }
 
 /// 本地文件 / 导入 — AE coral (ref-local-files-import-approved.png).
 /// Uses left phone rail via [PadScaffold]; no bottom tab bar.
-class LocalFilesImportScreen extends StatefulWidget {
+class LocalFilesImportScreen extends ConsumerStatefulWidget {
   const LocalFilesImportScreen({super.key});
 
   static const String route = '/local-files';
 
   @override
-  State<LocalFilesImportScreen> createState() => _LocalFilesImportScreenState();
+  ConsumerState<LocalFilesImportScreen> createState() =>
+      _LocalFilesImportScreenState();
 }
 
-class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
+class _LocalFilesImportScreenState
+    extends ConsumerState<LocalFilesImportScreen> {
   final TextEditingController _link = TextEditingController();
   _LocalFileFilter _filter = _LocalFileFilter.all;
+  int? _usedBytes;
+  int? _totalBytes;
 
-  static const List<_LocalFileItem> _files = <_LocalFileItem>[
-    _LocalFileItem(
-      name: '演示视频.mp4',
-      meta: '1920×1080 · 05:48 · 128 MB',
-      date: '11-28 18:20',
-      isVideo: true,
-    ),
-    _LocalFileItem(
-      name: '演示视频.srt',
-      meta: 'UTF-8 · 24 KB',
-      date: '11-28 18:21',
-      isVideo: false,
-    ),
-    _LocalFileItem(
-      name: 'Friends.S01E01.mp4',
-      meta: '1280×720 · 22:14 · 410 MB',
-      date: '11-27 21:05',
-      isVideo: true,
-    ),
-    _LocalFileItem(
-      name: 'Friends.S01E01.en.srt',
-      meta: 'UTF-8 · 38 KB',
-      date: '11-27 21:06',
-      isVideo: false,
-    ),
-    _LocalFileItem(
-      name: 'TED_Learning_Daily.mp4',
-      meta: '1920×1080 · 08:47 · 210 MB',
-      date: '11-26 09:12',
-      isVideo: true,
-    ),
-    _LocalFileItem(
-      name: 'TED_Learning_Daily.zh.srt',
-      meta: 'UTF-8 · 19 KB',
-      date: '11-26 09:13',
-      isVideo: false,
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _probeStorage();
+    });
+  }
 
   @override
   void dispose() {
@@ -83,24 +71,169 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
     super.dispose();
   }
 
-  List<_LocalFileItem> get _visible {
+  Future<void> _probeStorage() async {
+    try {
+      final Directory root = Directory('/storage/emulated/0');
+      if (!root.existsSync()) return;
+      final FileStat st = root.statSync();
+      // Best-effort: sum local media we know about for "used".
+      final List<_LocalFileItem> files = _collectFiles(
+        ref.read(libraryCatalogProvider),
+      );
+      int used = 0;
+      for (final _LocalFileItem f in files) {
+        final File file = File(f.path);
+        if (file.existsSync()) {
+          used += file.lengthSync();
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        _usedBytes = used;
+        // Android often reports free space via StatFs; without a plugin we
+        // show known media footprint vs a soft 64 GB budget so the bar moves.
+        _totalBytes = st.type == FileSystemEntityType.directory
+            ? (used < (64 * 1024 * 1024 * 1024)
+                ? 64 * 1024 * 1024 * 1024
+                : used * 2)
+            : null;
+      });
+    } catch (_) {
+      // Ignore — UI falls back to "统计本地片源".
+    }
+  }
+
+  List<_LocalFileItem> _collectFiles(List<LibraryCourseData> courses) {
+    final DateFormat fmt = DateFormat('MM-dd HH:mm');
+    final List<_LocalFileItem> out = <_LocalFileItem>[];
+    final Set<String> seen = <String>{};
+
+    void addPath({
+      required String? path,
+      required bool isVideo,
+      required String courseId,
+      required String episodeId,
+      required String fallbackName,
+    }) {
+      final String? raw = path?.trim();
+      if (raw == null || raw.isEmpty) return;
+      if (!isLocalMediaFile(raw) && !raw.startsWith('/')) return;
+      if (isVideo && !isUsableLocalVideoPath(raw)) return;
+      if (!isVideo && !isUsableSubtitlePath(raw)) return;
+      if (!seen.add(raw)) return;
+      final File file = File(raw);
+      final bool exists = file.existsSync();
+      final String name = p.basename(raw).isEmpty ? fallbackName : p.basename(raw);
+      String meta;
+      String date;
+      if (exists) {
+        final int bytes = file.lengthSync();
+        final DateTime mtime = file.lastModifiedSync();
+        meta = isVideo
+            ? '${_prettyBytes(bytes)} · 本地视频'
+            : '${_prettyBytes(bytes)} · 字幕';
+        date = fmt.format(mtime);
+      } else {
+        meta = isVideo ? '路径已记录 · 文件缺失' : '字幕路径缺失';
+        date = '—';
+      }
+      out.add(
+        _LocalFileItem(
+          name: name,
+          meta: meta,
+          date: date,
+          isVideo: isVideo,
+          path: raw,
+          courseId: courseId,
+          episodeId: episodeId,
+        ),
+      );
+    }
+
+    for (final LibraryCourseData course in courses) {
+      for (final LibraryEpisodeItem ep in course.episodes) {
+        addPath(
+          path: ep.videoAsset,
+          isVideo: true,
+          courseId: course.id,
+          episodeId: ep.id,
+          fallbackName: '${course.title} · ${ep.title}',
+        );
+        addPath(
+          path: ep.enSubtitleAsset,
+          isVideo: false,
+          courseId: course.id,
+          episodeId: ep.id,
+          fallbackName: '${ep.title}.en.srt',
+        );
+        addPath(
+          path: ep.cnSubtitleAsset,
+          isVideo: false,
+          courseId: course.id,
+          episodeId: ep.id,
+          fallbackName: '${ep.title}.zh.srt',
+        );
+        for (final LibrarySubtitleTrackItem track in ep.subtitleTracks) {
+          addPath(
+            path: track.path,
+            isVideo: false,
+            courseId: course.id,
+            episodeId: ep.id,
+            fallbackName: '${ep.title}.${track.languageCode}.srt',
+          );
+        }
+      }
+    }
+    out.sort((a, b) => b.date.compareTo(a.date));
+    return out;
+  }
+
+  List<_LocalFileItem> _visible(List<_LocalFileItem> files) {
     switch (_filter) {
       case _LocalFileFilter.video:
-        return _files.where((_LocalFileItem f) => f.isVideo).toList();
+        return files.where((_LocalFileItem f) => f.isVideo).toList();
       case _LocalFileFilter.subtitle:
-        return _files.where((_LocalFileItem f) => !f.isVideo).toList();
+        return files.where((_LocalFileItem f) => !f.isVideo).toList();
       case _LocalFileFilter.all:
-        return _files;
+        return files;
     }
+  }
+
+  void _openItem(_LocalFileItem item) {
+    if (item.courseId == null) return;
+    context.push(
+      Uri(
+        path: '/library',
+        queryParameters: <String, String>{
+          'courseId': item.courseId!,
+          if (item.episodeId != null) 'episodeId': item.episodeId!,
+        },
+      ).toString(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
-    final List<_LocalFileItem> items = _visible;
-    final int videoCount =
-        _files.where((_LocalFileItem f) => f.isVideo).length;
-    final int subCount = _files.length - videoCount;
+    final List<_LocalFileItem> files = _collectFiles(
+      ref.watch(libraryCatalogProvider),
+    );
+    final List<_LocalFileItem> items = _visible(files);
+    final int videoCount = files.where((_LocalFileItem f) => f.isVideo).length;
+    final int subCount = files.length - videoCount;
+    final String storageLabel = () {
+      if (_usedBytes == null) {
+        return '本地片源 ${files.length} 个文件';
+      }
+      final String used = _prettyBytes(_usedBytes!);
+      if (_totalBytes == null) return '已用 $used';
+      return '本地媒体  $used / ${_prettyBytes(_totalBytes!)}';
+    }();
+    final double? storageProgress = (_usedBytes != null &&
+            _totalBytes != null &&
+            _totalBytes! > 0)
+        ? (_usedBytes! / _totalBytes!).clamp(0.0, 1.0)
+        : null;
 
     return PadScaffold(
       currentDestination: AppNavDestination.library,
@@ -236,7 +369,7 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '本地存储  128.4 GB / 512 GB',
+                      storageLabel,
                       style: TextStyle(
                         color: colors.textPrimary,
                         fontWeight: FontWeight.w700,
@@ -247,7 +380,7 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(4),
                       child: LinearProgressIndicator(
-                        value: 128.4 / 512,
+                        value: storageProgress ?? 0.08,
                         minHeight: 6,
                         backgroundColor: colors.progressTrack,
                         color: colors.accent,
@@ -258,7 +391,7 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
               ),
               const SizedBox(width: 8),
               IconButton(
-                onPressed: () {},
+                onPressed: () => openImportCourseExperience(context),
                 icon: Icon(Icons.folder_open_rounded, color: colors.accent),
               ),
             ],
@@ -268,7 +401,7 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
             children: <Widget>[
               _FilterChip(
                 colors: colors,
-                label: '全部文件 (${_files.length})',
+                label: '全部文件 (${files.length})',
                 icon: Icons.folder_rounded,
                 selected: _filter == _LocalFileFilter.all,
                 onTap: () => setState(() => _filter = _LocalFileFilter.all),
@@ -291,14 +424,37 @@ class _LocalFilesImportScreenState extends State<LocalFilesImportScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          for (final _LocalFileItem item in items) ...<Widget>[
-            _FileRow(colors: colors, item: item),
-            Divider(height: 1, color: colors.border),
-          ],
+          if (items.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Text(
+                '还没有本地视频/字幕。点右上角「添加」或上方「导入」从网盘/本地导入。',
+                style: TextStyle(color: colors.textSecondary, fontSize: 13),
+              ),
+            )
+          else
+            for (final _LocalFileItem item in items) ...<Widget>[
+              InkWell(
+                onTap: () => _openItem(item),
+                child: _FileRow(colors: colors, item: item),
+              ),
+              Divider(height: 1, color: colors.border),
+            ],
         ],
       ),
     );
   }
+}
+
+String _prettyBytes(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) {
+    return '${(bytes / 1024).toStringAsFixed(0)} KB';
+  }
+  if (bytes < 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
 }
 
 class _FilterChip extends StatelessWidget {

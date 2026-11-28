@@ -6,6 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../digital_human/presentation/digital_human_picker.dart';
 import '../../drama/data/drama_cover_cache.dart';
 import '../../exam/domain/exam_profile.dart';
@@ -224,8 +227,14 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
       return '$band · 去成长页抽测';
     }();
     final readingLibrary = ref.watch(readingLibraryProvider);
+    final LearningActivityState activity = ref.watch(learningActivityProvider);
+    final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
     final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
         ref.watch(readingIPlus1MatchesProvider);
+    final int wordsToday = activity.today.savedWordCount;
+    final int phrasesToday = activity.today.savedPhraseCount;
+    final int sentencesToday = activity.today.savedSentenceCount;
+    final int dailyNewLimit = reviewState.dailyNewLimit;
     final List<ReadingDoc> articles = () {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
@@ -355,7 +364,20 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                 children: <Widget>[
                                   text('今日学习', 16, bold: true),
                                   const Spacer(),
-                                  text('调整顺序', 12, color: accent, bold: true),
+                                  InkWell(
+                                    onTap: () => unawaited(
+                                      showTodayLearningOrderEditor(
+                                        context,
+                                        ref,
+                                      ),
+                                    ),
+                                    child: text(
+                                      '调整顺序',
+                                      12,
+                                      color: accent,
+                                      bold: true,
+                                    ),
+                                  ),
                                 ],
                               ),
                               const SizedBox(height: 8),
@@ -370,19 +392,33 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                     Row(
                                       children: <Widget>[
                                         Expanded(
-                                          child: text('单词 28', 13, bold: true),
+                                          child: text(
+                                            '单词 $wordsToday',
+                                            13,
+                                            bold: true,
+                                          ),
                                         ),
                                         Expanded(
-                                          child: text('短语 9', 13, bold: true),
+                                          child: text(
+                                            '短语 $phrasesToday',
+                                            13,
+                                            bold: true,
+                                          ),
                                         ),
                                         Expanded(
-                                          child: text('句子 5', 13, bold: true),
+                                          child: text(
+                                            '句子 $sentencesToday',
+                                            13,
+                                            bold: true,
+                                          ),
                                         ),
                                       ],
                                     ),
                                     const SizedBox(height: 6),
                                     text(
-                                      '按词书统计 · 可在「配置」更换词书',
+                                      dailyNewLimit > 0
+                                          ? '今日新词额度 $dailyNewLimit · 可在「配置」更换词书'
+                                          : '按今日收藏统计 · 可在「配置」更换词书',
                                       11,
                                       color: muted,
                                     ),
@@ -394,34 +430,51 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
-                                    text('今日阅读', 14, bold: true),
+                                    Row(
+                                      children: <Widget>[
+                                        text('今日阅读', 14, bold: true),
+                                        const Spacer(),
+                                        InkWell(
+                                          onTap: () => context.push(
+                                            '/reading?selectForStudy=1',
+                                          ),
+                                          child: text(
+                                            '换一本',
+                                            12,
+                                            color: accent,
+                                            bold: true,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                     const SizedBox(height: 8),
-                                    if (readingLibrary.continueDoc != null)
-                                      ListTile(
-                                        contentPadding: EdgeInsets.zero,
-                                        leading: Icon(
-                                          Icons.menu_book_rounded,
-                                          color: accent,
-                                        ),
-                                        title: Text(
-                                          readingLibrary
-                                              .continueDoc!.displayTitle,
-                                        ),
-                                        subtitle: Text(
-                                          '待学生词 · 约 ${readingLibrary.continueDoc!.wordCount} 词量级',
-                                        ),
-                                        trailing: text(
-                                          '换一本',
-                                          12,
-                                          color: muted,
-                                          bold: true,
-                                        ),
-                                        onTap: () => context.push(
-                                          '/reading/${Uri.encodeComponent(readingLibrary.continueDoc!.id)}',
-                                        ),
-                                      )
-                                    else
-                                      text('还没有今日阅读书 · 去书架选一本', 13, color: muted),
+                                    _HomeReadingCoversRow(
+                                      docs: () {
+                                        final List<ReadingDoc> covers =
+                                            <ReadingDoc>[];
+                                        if (readingLibrary.continueDoc !=
+                                            null) {
+                                          covers.add(
+                                            readingLibrary.continueDoc!,
+                                          );
+                                        }
+                                        for (final ReadingDoc d
+                                            in readingLibrary.builtin) {
+                                          if (covers.any(
+                                            (ReadingDoc x) => x.id == d.id,
+                                          )) {
+                                            continue;
+                                          }
+                                          covers.add(d);
+                                          if (covers.length >= 3) break;
+                                        }
+                                        return covers;
+                                      }(),
+                                      accent: accent,
+                                      muted: muted,
+                                      ink: ink,
+                                      surface: surface,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -780,6 +833,84 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HomeReadingCoversRow extends StatelessWidget {
+  const _HomeReadingCoversRow({
+    required this.docs,
+    required this.accent,
+    required this.muted,
+    required this.ink,
+    required this.surface,
+  });
+
+  final List<ReadingDoc> docs;
+  final Color accent;
+  final Color muted;
+  final Color ink;
+  final Color surface;
+
+  @override
+  Widget build(BuildContext context) {
+    if (docs.isEmpty) {
+      return InkWell(
+        onTap: () => context.push('/reading'),
+        child: Text(
+          '还没有今日阅读书 · 去书架选一本',
+          style: TextStyle(color: muted, fontSize: 13),
+        ),
+      );
+    }
+    return Row(
+      children: <Widget>[
+        for (int i = 0; i < docs.length; i++) ...<Widget>[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => context.push(
+                '/reading/${Uri.encodeComponent(docs[i].id)}',
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppDesignTokens.borderGray),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Icon(Icons.menu_book_rounded, color: accent, size: 22),
+                    const SizedBox(height: 6),
+                    Text(
+                      docs[i].displayTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '待学约 ${docs[i].wordCount} 词',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

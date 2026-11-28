@@ -372,9 +372,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                           icon: Icons.translate_rounded,
                           label: '字幕词汇 / Vocabulary',
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('字幕词汇：词频 + 考级过滤')),
-                            );
+                            Navigator.of(context).pop('vocab');
                           },
                         ),
                       ),
@@ -463,9 +461,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                             ),
                           ),
                           onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('进入听写练习')),
-                            );
+                            Navigator.of(context).pop('dictation');
                           },
                           child: const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -553,7 +549,8 @@ class _ActionTile extends StatelessWidget {
   }
 }
 
-Future<void> openScriptBookScreen(
+/// Returns `dictation` / `vocab` when the user picks those actions.
+Future<String?> openScriptBookScreen(
   BuildContext context, {
   String courseTitle = 'The Crown',
   String episodeTitle = 'Episode 1',
@@ -561,8 +558,8 @@ Future<void> openScriptBookScreen(
   String episodeTitleZh = '第1集',
   List<PlayerSubtitleLine> lines = const <PlayerSubtitleLine>[],
 }) {
-  return Navigator.of(context).push(
-    MaterialPageRoute<void>(
+  return Navigator.of(context).push<String>(
+    MaterialPageRoute<String>(
       builder: (_) => ScriptBookScreen(
         courseTitle: courseTitle,
         episodeTitle: episodeTitle,
