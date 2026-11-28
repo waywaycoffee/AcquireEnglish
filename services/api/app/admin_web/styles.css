@@ -402,6 +402,48 @@ th { color: var(--muted); font-weight: 700; }
 .tts-row { cursor: pointer; }
 .tts-row:hover td { background: rgba(47, 93, 58, 0.06); }
 .tts-voices { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.voice-defaults {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+  margin: 12px 0 18px;
+}
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.voice-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+.voice-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.voice-card input { margin-top: 3px; }
+.voice-card .voice-id {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+.voice-card .voice-gender {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(28, 36, 24, 0.06);
+}
 .tts-detail-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

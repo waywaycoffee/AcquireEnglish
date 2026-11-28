@@ -1074,3 +1074,61 @@ async def admin_publish_series(
         "status": pub.status,
         "title": pub.title,
     }
+
+
+class ReadingVoicesBody(BaseModel):
+    selected: list[str] = Field(default_factory=list, max_length=40)
+    default_female: str = ""
+    default_male: str = ""
+
+
+@router.get("/reading-voices")
+async def get_reading_voices(_: None = Depends(require_admin_token)):
+    """Catalog + admin-selected voices used by all reading users."""
+    from app.routers import reading_speech as rs
+    from app.services import reading_voice_settings as rvs
+
+    cfg = rvs.load()
+    return {
+        "ok": True,
+        "catalog": [
+            {
+                "id": voice_id,
+                "label": label,
+                "gender": rs.VOICE_GENDER.get(voice_id) or rvs.KNOWN_GENDER.get(voice_id) or "",
+                "selected": voice_id in cfg["selected"],
+            }
+            for voice_id, label in rs.VOICE_LABELS.items()
+        ],
+        "selected": cfg["selected"],
+        "default_female": cfg["default_female"],
+        "default_male": cfg["default_male"],
+        "updated_at": cfg.get("updated_at"),
+        "note": "所选音色对全体用户生效：朗读预生成与 /api/reading/voices 的 book_pair。",
+    }
+
+
+@router.put("/reading-voices")
+async def put_reading_voices(
+    body: ReadingVoicesBody,
+    _: None = Depends(require_admin_token),
+):
+    from app.routers import reading_speech as rs
+    from app.services import reading_voice_settings as rvs
+
+    try:
+        saved = rvs.save(
+            selected=body.selected,
+            default_female=body.default_female,
+            default_male=body.default_male,
+            allowed=set(rs.VOICE_LABELS.keys()),
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    _audit_log.warning(
+        "admin reading voices selected=%s female=%s male=%s",
+        ",".join(saved["selected"]),
+        saved["default_female"],
+        saved["default_male"],
+    )
+    return {"ok": True, **saved}

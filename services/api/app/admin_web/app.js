@@ -50,6 +50,7 @@
     dashboard: "可视化看板",
     feedback: "软件优化建议",
     tts: "TTS 进度监控",
+    voices: "朗读音色选择",
     "exam-assets": "考试资料审核",
     commerce: "订单 / 会员",
     infra: "ECS / 云盘监控",
@@ -70,6 +71,7 @@
   const examAssetsState = { status: "pending" };
   const ttsState = { auto_refresh: false, selectedId: null };
   let ttsRefreshTimer = null;
+  const voicesState = { catalog: [], selected: new Set() };
   const commerceState = { status: "", kind: "", offset: 0, limit: 40 };
   const communityState = { offset: 0, limit: 40, total: 0, q: "", status: "" };
   const usageState = { days: 30, day: "" };
@@ -373,6 +375,7 @@
       "dashboard",
       "feedback",
       "tts",
+      "voices",
       "exam-assets",
       "commerce",
       "infra",
@@ -428,6 +431,114 @@
         return `${name} ${done}/${total}`;
       })
       .join(" · ");
+  }
+
+  function syncVoiceDefaultSelects() {
+    const female = $("voicesDefaultFemale");
+    const male = $("voicesDefaultMale");
+    if (!female || !male) return;
+    const selected = Array.from(voicesState.selected);
+    const options = (ids) =>
+      ids
+        .map((id) => {
+          const item = voicesState.catalog.find((c) => c.id === id);
+          const label = item ? item.label : id;
+          return `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+        })
+        .join("");
+    const females = selected.filter((id) => {
+      const item = voicesState.catalog.find((c) => c.id === id);
+      return !item || item.gender !== "male";
+    });
+    const males = selected.filter((id) => {
+      const item = voicesState.catalog.find((c) => c.id === id);
+      return !item || item.gender !== "female";
+    });
+    const keepFemale = female.value;
+    const keepMale = male.value;
+    female.innerHTML = options(females.length ? females : selected);
+    male.innerHTML = options(males.length ? males : selected);
+    if (selected.includes(keepFemale)) female.value = keepFemale;
+    if (selected.includes(keepMale)) male.value = keepMale;
+  }
+
+  function renderVoicesGrid() {
+    const grid = $("voicesGrid");
+    if (!grid) return;
+    grid.innerHTML = voicesState.catalog
+      .map((item) => {
+        const checked = voicesState.selected.has(item.id);
+        const gender =
+          item.gender === "female" ? "女声" : item.gender === "male" ? "男声" : "通用";
+        return `<label class="voice-card ${checked ? "selected" : ""}">
+          <input type="checkbox" data-voice-id="${escapeHtml(item.id)}" ${
+          checked ? "checked" : ""
+        } />
+          <span>
+            <strong>${escapeHtml(item.label || item.id)}</strong>
+            <span class="voice-id">${escapeHtml(item.id)}</span>
+            <span class="voice-gender">${gender}</span>
+          </span>
+        </label>`;
+      })
+      .join("");
+    grid.querySelectorAll("input[type=checkbox]").forEach((box) => {
+      box.addEventListener("change", () => {
+        const id = box.dataset.voiceId;
+        if (box.checked) voicesState.selected.add(id);
+        else voicesState.selected.delete(id);
+        renderVoicesGrid();
+        syncVoiceDefaultSelects();
+        const badge = $("voicesBadge");
+        if (badge) badge.textContent = `· 已选 ${voicesState.selected.size}`;
+      });
+    });
+  }
+
+  async function loadVoices() {
+    const data = await api("/reading-voices");
+    voicesState.catalog = Array.isArray(data.catalog) ? data.catalog : [];
+    voicesState.selected = new Set(data.selected || []);
+    const badge = $("voicesBadge");
+    if (badge) badge.textContent = `· 已选 ${voicesState.selected.size}`;
+    const note = $("voicesNote");
+    if (note && data.note) note.textContent = data.note;
+    renderVoicesGrid();
+    syncVoiceDefaultSelects();
+    const female = $("voicesDefaultFemale");
+    const male = $("voicesDefaultMale");
+    if (female && data.default_female) female.value = data.default_female;
+    if (male && data.default_male) male.value = data.default_male;
+    const status = $("voicesStatus");
+    if (status) {
+      status.textContent = data.updated_at
+        ? `上次保存：${data.updated_at}`
+        : "尚未自定义，当前为默认双声线。";
+    }
+  }
+
+  async function saveVoices() {
+    const selected = Array.from(voicesState.selected);
+    if (!selected.length) {
+      alert("请至少选择一种音色");
+      return;
+    }
+    const body = {
+      selected,
+      default_female: $("voicesDefaultFemale")?.value || "",
+      default_male: $("voicesDefaultMale")?.value || "",
+    };
+    const data = await api("/reading-voices", {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+    const status = $("voicesStatus");
+    if (status) {
+      status.textContent = `已保存并对全体用户生效 · ${data.updated_at || ""} · ${
+        (data.selected || []).length
+      } 种音色`;
+    }
+    await loadVoices();
   }
 
   async function loadTts() {
@@ -1238,6 +1349,9 @@
     }
     if (state.tab === "tts") {
       loadTts().catch((e) => console.warn(e));
+    }
+    if (state.tab === "voices") {
+      loadVoices().catch((e) => console.warn(e));
     }
     if (state.selectedId) await loadDetail(state.selectedId);
     startUserRegistrationWatch();
@@ -2743,6 +2857,10 @@
       loadTts().catch((e) => alert(e.message));
       return;
     }
+    if (state.tab === "voices") {
+      loadVoices().catch((e) => alert(e.message));
+      return;
+    }
     bootstrap().catch((e) => alert(e.message));
   });
   on("searchForm", "submit", (e) => {
@@ -2765,6 +2883,7 @@
       if (btn.dataset.tab === "dashboard") loadDashboard().catch((e) => alert(e.message));
       if (btn.dataset.tab === "feedback") loadFeedback().catch((e) => alert(e.message));
       if (btn.dataset.tab === "tts") loadTts().catch((e) => alert(e.message));
+      if (btn.dataset.tab === "voices") loadVoices().catch((e) => alert(e.message));
       if (btn.dataset.tab === "exam-assets") loadExamAssets().catch((e) => alert(e.message));
       if (btn.dataset.tab === "commerce") loadCommerce().catch((e) => alert(e.message));
       if (btn.dataset.tab === "infra") loadInfra().catch((e) => alert(e.message));
@@ -2782,6 +2901,27 @@
   on("ttsAutoRefresh", "change", () => {
     ttsState.auto_refresh = Boolean($("ttsAutoRefresh")?.checked);
     syncTtsAutoRefresh();
+  });
+  on("voicesSaveBtn", "click", () => {
+    saveVoices().catch((err) => alert(err.message));
+  });
+  on("voicesSelectAll", "click", () => {
+    voicesState.catalog.forEach((item) => voicesState.selected.add(item.id));
+    renderVoicesGrid();
+    syncVoiceDefaultSelects();
+    const badge = $("voicesBadge");
+    if (badge) badge.textContent = `· 已选 ${voicesState.selected.size}`;
+  });
+  on("voicesSelectPair", "click", () => {
+    voicesState.selected = new Set(["longanfengyue", "longze_v3.1"]);
+    renderVoicesGrid();
+    syncVoiceDefaultSelects();
+    const female = $("voicesDefaultFemale");
+    const male = $("voicesDefaultMale");
+    if (female) female.value = "longanfengyue";
+    if (male) male.value = "longze_v3.1";
+    const badge = $("voicesBadge");
+    if (badge) badge.textContent = `· 已选 ${voicesState.selected.size}`;
   });
   on("communitySearchForm", "submit", (e) => {
     e.preventDefault();
