@@ -3626,6 +3626,11 @@ class AcquireApiClient {
         'namespace': namespace,
         if (refresh) 'refresh': true,
       },
+      options: Options(
+        extra: const <String, Object>{
+          'dio_cache_interceptor_force_refresh': true,
+        },
+      ),
     );
     final Object? data = response.data;
     if (data is Map<String, dynamic>) {
@@ -3932,6 +3937,11 @@ class AcquireApiClient {
           'book_id': bookId,
           'key': key,
         },
+        options: Options(
+          extra: const <String, Object>{
+            'dio_cache_interceptor_force_refresh': true,
+          },
+        ),
       );
       final Object? data = response.data;
       if (data is Map<String, dynamic>) {
@@ -4193,6 +4203,8 @@ class AcquireApiClient {
   Future<({String title, String story, List<String> sentences})?>
   generateStoryFromWords({
     required List<String> words,
+    List<String> chunks = const <String>[],
+    List<String> sentences = const <String>[],
     String? cefr,
     int maxSentences = 8,
   }) async {
@@ -4201,12 +4213,26 @@ class AcquireApiClient {
         .where((String w) => w.length >= 2)
         .take(24)
         .toList(growable: false);
-    if (cleaned.isEmpty) return null;
+    final List<String> cleanedChunks = chunks
+        .map((String chunk) => chunk.trim())
+        .where((String chunk) => chunk.length >= 3)
+        .take(8)
+        .toList(growable: false);
+    final List<String> cleanedSentences = sentences
+        .map((String line) => line.trim())
+        .where((String line) => line.length >= 8)
+        .take(6)
+        .toList(growable: false);
+    if (cleaned.isEmpty && cleanedChunks.isEmpty && cleanedSentences.isEmpty) {
+      return null;
+    }
     try {
       final Response<dynamic> response = await _dio.post(
         Endpoints.learningStoryFromWords,
         data: <String, dynamic>{
           'words': cleaned,
+          if (cleanedChunks.isNotEmpty) 'chunks': cleanedChunks,
+          if (cleanedSentences.isNotEmpty) 'sentences': cleanedSentences,
           if (cefr != null && cefr.trim().isNotEmpty) 'cefr': cefr.trim(),
           'max_sentences': maxSentences,
         },

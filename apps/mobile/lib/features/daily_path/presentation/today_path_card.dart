@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../digital_human/data/today_learned_words.dart';
+import '../../digital_human/presentation/digital_human_coach_screen.dart';
+import '../../digital_human/presentation/today_story_launch.dart';
+import '../../phrases/presentation/phrase_book_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/presentation/word_book_provider.dart';
+import '../domain/today_pickups.dart';
 import '../domain/today_task.dart';
 import 'daily_path_runner.dart';
 import 'today_path_provider.dart';
@@ -44,7 +52,9 @@ class TodayPathCard extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              '只显示到期复习（词卡 / 剧句 / 课程逾期）。新学请走上方「今日学习」。',
+              dueWords == 0 && dueClips == 0
+                  ? '今天还没有要复习的。看一段视频、读一篇或拍一张，学到的会出现在这里。'
+                  : '到期复习在上面开始。今天从视频、阅读、拍照收回的内容列在下面。',
               style: TextStyle(fontSize: 13, color: muted, height: 1.4),
             ),
             if (path.tasks.isNotEmpty) ...<Widget>[
@@ -59,6 +69,7 @@ class TodayPathCard extends ConsumerWidget {
               _primaryButton(context, ref, path, accent, dark),
             ],
             const SizedBox(height: 8),
+            const _TodayReturnSection(),
             _reviewShortcuts(context, accent, muted),
           ],
         ),
@@ -168,6 +179,7 @@ class TodayPathCard extends ConsumerWidget {
             _taskPreview(context, ref, path, accent, ink, muted),
           ],
           const SizedBox(height: 8),
+          const _TodayReturnSection(),
           _reviewShortcuts(context, accent, muted),
         ],
       ),
@@ -283,6 +295,182 @@ class TodayPathCard extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _TodayReturnSection extends ConsumerStatefulWidget {
+  const _TodayReturnSection();
+
+  @override
+  ConsumerState<_TodayReturnSection> createState() =>
+      _TodayReturnSectionState();
+}
+
+class _TodayReturnSectionState extends ConsumerState<_TodayReturnSection> {
+  bool _storyBusy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<TodayPickup> rows = todayPickups(
+      words: ref.watch(wordBookProvider),
+      phrases: ref.watch(phraseBookProvider),
+    );
+    final bool canStory = rows.isNotEmpty ||
+        todayLearnedLemmas(
+          review: ref.watch(dailyReviewProvider),
+          favorites: ref.watch(wordBookProvider),
+        ).isNotEmpty;
+    final TodayPickup? photo = rows
+        .where((TodayPickup row) => row.kind == TodayPickupKind.photo)
+        .firstOrNull;
+    if (rows.isEmpty && !canStory) return const SizedBox.shrink();
+    final Color ink = AppDesignTokens.textPrimary;
+    final Color muted = AppDesignTokens.textSecondary;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (rows.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          Text(
+            '今天收回来',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (final TodayPickup row in rows)
+            _row(context, row, ink, muted),
+        ],
+        if (photo != null || canStory) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            '数字人巩固',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              if (photo != null)
+                OutlinedButton(
+                  onPressed: () => _teachPhoto(photo),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: ink,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  child: const Text('用词根讲拍照词'),
+                ),
+              if (canStory)
+                OutlinedButton(
+                  onPressed: _storyBusy
+                      ? null
+                      : () => openTodayWordsStory(
+                            context: context,
+                            ref: ref,
+                            onBusy: (bool busy) {
+                              if (mounted) setState(() => _storyBusy = busy);
+                            },
+                          ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: ink,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  child: Text(_storyBusy ? '正在生成故事…' : '今日故事跟读'),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _row(
+    BuildContext context,
+    TodayPickup row,
+    Color ink,
+    Color muted,
+  ) {
+    final String kind = switch (row.kind) {
+      TodayPickupKind.video => '视频',
+      TodayPickupKind.reading => '阅读',
+      TodayPickupKind.photo => '拍照',
+      TodayPickupKind.chunk => '语块',
+    };
+    return InkWell(
+      onTap: () => _open(context, row),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: <Widget>[
+            SizedBox(
+              width: 42,
+              child: Text(kind, style: TextStyle(fontSize: 13, color: muted)),
+            ),
+            Expanded(
+              child: Text(
+                row.detail,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13, color: ink),
+              ),
+            ),
+            Icon(Icons.chevron_right, size: 18, color: muted),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _open(BuildContext context, TodayPickup row) {
+    switch (row.kind) {
+      case TodayPickupKind.video:
+        final String episodeId = row.episodeId.trim();
+        if (episodeId.isEmpty) return;
+        final String time = Uri.encodeQueryComponent(row.startTime);
+        context.push(
+          '/episodes/${Uri.encodeComponent(episodeId)}'
+          '?autoplay=1&loop=sentence'
+          '${row.startTime.isEmpty ? '' : '&startTime=$time'}',
+        );
+        return;
+      case TodayPickupKind.reading:
+        if (row.docId.isEmpty) {
+          context.push('/reading');
+          return;
+        }
+        context.push('/reading/${Uri.encodeComponent(row.docId)}');
+        return;
+      case TodayPickupKind.photo:
+        _teachPhoto(row);
+        return;
+      case TodayPickupKind.chunk:
+        context.push('/learn/chunks');
+        return;
+    }
+  }
+
+  void _teachPhoto(TodayPickup photo) {
+    final String lesson = photo.teachLines.join('\n');
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DigitalHumanCoachScreen(
+          guidedLesson: true,
+          lessonTitle: '拍照词',
+          lessonText: 'Teach these photo words one by one. '
+              'Give the meaning and one short English sentence to shadow. '
+              'Do not invent a root. If a root is only a guess, label it as a guess.\n'
+              '$lesson',
+          practiceRole: 'learner',
+        ),
+      ),
     );
   }
 }
