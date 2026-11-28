@@ -2,14 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../data/reading_catalog.dart';
 import '../data/reading_cover_cache.dart';
+import '../data/reading_home_taxonomy.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
-import 'reading_catalog_screen.dart';
+import 'reading_catalog_provider.dart';
 
 /// Reading home as video-style category rows: books as covers, no wood shelf.
 class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
@@ -49,6 +51,13 @@ class _ReadingHomeCategoriesViewState
   List<ReadingCatalogEntry> _featured = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _pictureBooks = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _voa = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _starters = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _onestop = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _lit2go = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _newsLevels = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _freeKids = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _bbc = const <ReadingCatalogEntry>[];
+  List<ReadingCatalogEntry> _openStax = const <ReadingCatalogEntry>[];
   bool _loadingCatalog = true;
   bool _pictureBooksReady = false;
 
@@ -70,10 +79,29 @@ class _ReadingHomeCategoriesViewState
       final List<ReadingCatalogEntry> voa = await client.listRoot(
         ReadingCatalogKind.voa,
       );
+      final List<ReadingCatalogEntry> onestop = await client.listRoot(
+        ReadingCatalogKind.onestop,
+      );
+      List<ReadingCatalogEntry> starters = const <ReadingCatalogEntry>[];
+      try {
+        starters = await client.listStarterEntries();
+      } catch (_) {}
+      List<ReadingCatalogEntry> nil = const <ReadingCatalogEntry>[];
+      try {
+        nil = await client.listRoot(ReadingCatalogKind.newsinlevels);
+      } catch (_) {}
+      List<ReadingCatalogEntry> bbc = const <ReadingCatalogEntry>[];
+      try {
+        bbc = await client.listRoot(ReadingCatalogKind.bbc);
+      } catch (_) {}
       if (mounted) {
         setState(() {
           _featured = featured;
           _voa = voa;
+          _onestop = onestop;
+          _starters = starters;
+          _newsLevels = nil;
+          _bbc = bbc;
           _loadingCatalog = false;
         });
       }
@@ -93,6 +121,33 @@ class _ReadingHomeCategoriesViewState
       if (!mounted) return;
       setState(() => _pictureBooksReady = true);
     }
+    try {
+      final List<ReadingCatalogEntry> lit2go = await client.listRoot(
+        ReadingCatalogKind.lit2go,
+      );
+      if (!mounted) return;
+      setState(() {
+        _lit2go = lit2go.length > 12 ? lit2go.sublist(0, 12) : lit2go;
+      });
+    } catch (_) {}
+    try {
+      final List<ReadingCatalogEntry> freeKids = await client.listRoot(
+        ReadingCatalogKind.freekids,
+      );
+      if (!mounted) return;
+      setState(() {
+        _freeKids = freeKids.length > 12 ? freeKids.sublist(0, 12) : freeKids;
+      });
+    } catch (_) {}
+    try {
+      final List<ReadingCatalogEntry> openStax = await client.listRoot(
+        ReadingCatalogKind.openstax,
+      );
+      if (!mounted) return;
+      setState(() {
+        _openStax = openStax.length > 12 ? openStax.sublist(0, 12) : openStax;
+      });
+    } catch (_) {}
   }
 
   List<ReadingDoc> get _harryPotterBooks {
@@ -110,6 +165,16 @@ class _ReadingHomeCategoriesViewState
       if (ai != bi) return ai.compareTo(bi);
       return a.displayTitle.compareTo(b.displayTitle);
     });
+    return books;
+  }
+
+  List<ReadingDoc> get _audiobookDocs {
+    final List<ReadingDoc> books = <ReadingDoc>[
+      for (final ReadingDoc doc in widget.books)
+        if (readingDocHasAudiobook(doc.id)) doc,
+    ];
+    books.sort((ReadingDoc a, ReadingDoc b) =>
+        a.displayTitle.compareTo(b.displayTitle));
     return books;
   }
 
@@ -147,9 +212,52 @@ class _ReadingHomeCategoriesViewState
     );
   }
 
+  List<ReadingCatalogEntry> _genre(String genre) {
+    final List<ReadingCatalogEntry> fromTaxonomy = featuredEntriesForGenre(
+      genre,
+    );
+    if (fromTaxonomy.isNotEmpty) return fromTaxonomy;
+    return _featured;
+  }
+
+  Widget _catalogSection({
+    required String title,
+    required List<ReadingCatalogEntry> entries,
+    required ReadingCatalogKind kind,
+    required String badge,
+    VoidCallback? onMore,
+    bool loading = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        const SizedBox(height: 22),
+        _SectionHeader(title: title, onMore: onMore),
+        const SizedBox(height: 10),
+        if (loading)
+          const _ColumnLoading()
+        else if (entries.isEmpty)
+          Text(
+            '这一栏暂时没有内容，点「更多」打开书库。',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          )
+        else
+          _CatalogRow(
+            entries: entries,
+            kind: kind,
+            badge: badge,
+            downloadingId: widget.downloadingId,
+            onOpen: widget.onOpenCatalog,
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<ReadingDoc> readingNow = _continueBooks;
+    final List<ReadingDoc> audioDocs = _audiobookDocs;
+    final List<ReadingDoc> harry = _harryPotterBooks;
     final bool studyPick = widget.selectForStudy;
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
@@ -184,7 +292,7 @@ class _ReadingHomeCategoriesViewState
         Text(
           studyPick
               ? '点封面加入今日计划'
-              : '我的书 · 哈利波特 · 名著 · 绘本 · VOA',
+              : '有声 · 名著 · 绘本 · 分级新闻 · Lit2Go · BBC · 教材',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
@@ -199,6 +307,7 @@ class _ReadingHomeCategoriesViewState
             books: readingNow,
             onOpen: widget.onOpenBook,
             onLongPress: widget.onLongPressBook,
+            audioBadge: true,
           ),
           const SizedBox(height: 22),
         ],
@@ -218,39 +327,95 @@ class _ReadingHomeCategoriesViewState
             books: widget.books,
             onOpen: widget.onOpenBook,
             onLongPress: widget.onLongPressBook,
+            audioBadge: true,
           ),
         if (!studyPick) ...<Widget>[
-          if (_harryPotterBooks.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 22),
+          _SectionHeader(
+            title: '有声书',
+            onMore: _openFeaturedMore,
+          ),
+          const SizedBox(height: 10),
+          if (audioDocs.isNotEmpty)
+            _BookRow(
+              books: audioDocs,
+              onOpen: widget.onOpenBook,
+              onLongPress: widget.onLongPressBook,
+              audioBadge: true,
+            )
+          else
+            _CatalogRow(
+              entries: kAudiobookCatalogEntries,
+              kind: ReadingCatalogKind.standardebooks,
+              badge: '有声',
+              downloadingId: widget.downloadingId,
+              onOpen: widget.onOpenCatalog,
+            ),
+          if (harry.isNotEmpty) ...<Widget>[
             const SizedBox(height: 22),
             const _SectionHeader(title: '哈利波特'),
             const SizedBox(height: 10),
             _BookRow(
-              books: _harryPotterBooks,
+              books: harry,
               onOpen: widget.onOpenBook,
               onLongPress: widget.onLongPressBook,
+              audioBadge: true,
             ),
           ],
-          const SizedBox(height: 22),
-          _SectionHeader(title: '名著', onMore: _openFeaturedMore),
-          const SizedBox(height: 10),
-          if (_loadingCatalog)
-            const _ColumnLoading()
-          else if (_featured.isEmpty)
-            Text(
-              '名著目录暂时打不开，点「更多」再试。',
-              style: TextStyle(color: AppDesignTokens.textSecondary),
-            )
-          else
-            _CatalogRow(
-              entries: _featured,
-              kind: ReadingCatalogKind.standardebooks,
-              badge: '名著',
-              downloadingId: widget.downloadingId,
-              onOpen: widget.onOpenCatalog,
-            ),
-          const SizedBox(height: 22),
-          _SectionHeader(
-            title: '绘本',
+          _catalogSection(
+            title: '入门短文',
+            entries: _starters,
+            kind: ReadingCatalogKind.standardebooks,
+            badge: 'A1',
+            loading: _loadingCatalog && _starters.isEmpty,
+            onMore: () => context.push('/reading/catalog?starters=1'),
+          ),
+          _catalogSection(
+            title: '名著精选',
+            entries: _featured.isEmpty
+                ? allFeaturedStandardEbooks()
+                      .map(featuredEntryFromSpec)
+                      .toList(growable: false)
+                : _featured,
+            kind: ReadingCatalogKind.standardebooks,
+            badge: '名著',
+            loading: _loadingCatalog && _featured.isEmpty,
+            onMore: _openFeaturedMore,
+          ),
+          _catalogSection(
+            title: '奇幻冒险',
+            entries: _genre('fantasy'),
+            kind: ReadingCatalogKind.standardebooks,
+            badge: '奇幻',
+            onMore: _openFeaturedMore,
+          ),
+          _catalogSection(
+            title: '探险航海',
+            entries: _genre('adventure'),
+            kind: ReadingCatalogKind.standardebooks,
+            badge: '探险',
+            onMore: _openFeaturedMore,
+          ),
+          _catalogSection(
+            title: '侦探悬疑',
+            entries: _genre('mystery'),
+            kind: ReadingCatalogKind.standardebooks,
+            badge: '悬疑',
+            onMore: _openFeaturedMore,
+          ),
+          _catalogSection(
+            title: '人文经典',
+            entries: _genre('romance'),
+            kind: ReadingCatalogKind.standardebooks,
+            badge: '经典',
+            onMore: _openFeaturedMore,
+          ),
+          _catalogSection(
+            title: '儿童绘本',
+            entries: _pictureBooks,
+            kind: ReadingCatalogKind.bookdash,
+            badge: 'A1',
+            loading: !_pictureBooksReady,
             onMore: () {
               widget.onOpenCatalog(
                 ReadingCatalogKind.bookdash,
@@ -262,25 +427,29 @@ class _ReadingHomeCategoriesViewState
               );
             },
           ),
-          const SizedBox(height: 10),
-          if (!_pictureBooksReady)
-            const _ColumnLoading()
-          else if (_pictureBooks.isEmpty)
-            Text(
-              '绘本目录暂时打不开，点「更多」再试。',
-              style: TextStyle(color: AppDesignTokens.textSecondary),
-            )
-          else
-            _CatalogRow(
-              entries: _pictureBooks,
-              kind: ReadingCatalogKind.bookdash,
-              badge: 'A1',
-              downloadingId: widget.downloadingId,
-              onOpen: widget.onOpenCatalog,
-            ),
-          const SizedBox(height: 22),
-          _SectionHeader(
-            title: 'VOA 短文',
+          _catalogSection(
+            title: '分级新闻',
+            entries: _onestop,
+            kind: ReadingCatalogKind.onestop,
+            badge: '新闻',
+            loading: _loadingCatalog && _onestop.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.onestop,
+                const ReadingCatalogEntry(
+                  id: 'onestop:root',
+                  title: 'OneStopEnglish',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: 'VOA 慢速',
+            entries: _voa,
+            kind: ReadingCatalogKind.voa,
+            badge: 'VOA',
+            loading: _loadingCatalog && _voa.isEmpty,
             onMore: () {
               widget.onOpenCatalog(
                 ReadingCatalogKind.voa,
@@ -292,17 +461,134 @@ class _ReadingHomeCategoriesViewState
               );
             },
           ),
+          _catalogSection(
+            title: 'News in Levels',
+            entries: _newsLevels,
+            kind: ReadingCatalogKind.newsinlevels,
+            badge: '分级',
+            loading: _loadingCatalog && _newsLevels.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.newsinlevels,
+                const ReadingCatalogEntry(
+                  id: 'nil:root',
+                  title: 'News in Levels',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: 'Lit2Go 听读',
+            entries: _lit2go,
+            kind: ReadingCatalogKind.lit2go,
+            badge: '名著',
+            loading: _loadingCatalog && _lit2go.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.lit2go,
+                const ReadingCatalogEntry(
+                  id: 'lit2go:root',
+                  title: 'Lit2Go',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: 'Free Kids Books',
+            entries: _freeKids,
+            kind: ReadingCatalogKind.freekids,
+            badge: '儿童',
+            loading: _loadingCatalog && _freeKids.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.freekids,
+                const ReadingCatalogEntry(
+                  id: 'fkb:root',
+                  title: 'Free Kids Books',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: 'BBC Learning',
+            entries: _bbc,
+            kind: ReadingCatalogKind.bbc,
+            badge: 'BBC',
+            loading: _loadingCatalog && _bbc.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.bbc,
+                const ReadingCatalogEntry(
+                  id: 'bbc:root',
+                  title: 'BBC Learning English',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: 'OpenStax 教材',
+            entries: _openStax,
+            kind: ReadingCatalogKind.openstax,
+            badge: '教材',
+            loading: _loadingCatalog && _openStax.isEmpty,
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.openstax,
+                const ReadingCatalogEntry(
+                  id: 'osx:root',
+                  title: 'OpenStax',
+                  kind: ReadingCatalogEntryKind.folder,
+                ),
+              );
+            },
+          ),
+          _catalogSection(
+            title: '当代小说',
+            entries: kContemporaryNovelEntries,
+            kind: ReadingCatalogKind.contemporary,
+            badge: '当代',
+            onMore: () {
+              widget.onOpenCatalog(
+                ReadingCatalogKind.contemporary,
+                const ReadingCatalogEntry(
+                  id: 'contemp:novels',
+                  title: '当代小说',
+                  kind: ReadingCatalogEntryKind.folder,
+                  path: 'novels',
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 22),
+          _SectionHeader(
+            title: 'K12 有声教材',
+            onMore: () => context.push('/reading/textbooks'),
+            moreLabel: '全部',
+          ),
           const SizedBox(height: 10),
-          if (_voa.isEmpty)
-            const _ColumnLoading()
-          else
-            _CatalogRow(
-              entries: _voa,
-              kind: ReadingCatalogKind.voa,
-              badge: 'VOA',
-              downloadingId: widget.downloadingId,
-              onOpen: widget.onOpenCatalog,
+          Material(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(14),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => context.push('/reading/textbooks'),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  '人教 / 北师大 / 译林等课次音频教材。点这里按年级浏览。',
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    height: 1.35,
+                  ),
+                ),
+              ),
             ),
+          ),
         ],
       ],
     );
@@ -355,11 +641,13 @@ class _BookRow extends StatelessWidget {
     required this.books,
     required this.onOpen,
     required this.onLongPress,
+    this.audioBadge = false,
   });
 
   final List<ReadingDoc> books;
   final ValueChanged<ReadingDoc> onOpen;
   final ValueChanged<ReadingDoc> onLongPress;
+  final bool audioBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -371,9 +659,13 @@ class _BookRow extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (BuildContext context, int index) {
           final ReadingDoc doc = books[index];
+          final bool audio =
+              audioBadge && readingDocHasAudiobook(doc.id);
           return _PosterCard(
             title: doc.displayTitle,
-            badge: doc.level.isEmpty ? '书' : doc.level,
+            badge: audio
+                ? '有声'
+                : (doc.level.isEmpty ? '书' : doc.level),
             cover: ReadingBookCover(
               title: doc.displayTitle,
               level: doc.level,
@@ -420,9 +712,14 @@ class _CatalogRow extends StatelessWidget {
           final String cover =
               featuredReadingCoverRelativeForTitle(entry.title) ?? '';
           final bool busy = downloadingId == entry.id;
+          final bool audio = readingDocHasAudiobook(entry.id) ||
+              readingDocHasAudiobook(entry.stableDocId) ||
+              entry.level == '有声';
           return _PosterCard(
             title: entry.displayTitle,
-            badge: entry.level.isEmpty ? badge : entry.level,
+            badge: audio
+                ? '有声'
+                : (entry.level.isEmpty ? badge : entry.level),
             busy: busy,
             cover: ReadingBookCover(
               title: entry.displayTitle,
@@ -484,7 +781,9 @@ class _PosterCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: AppDesignTokens.brandGreenDark,
+                            color: badge == '有声'
+                                ? AppDesignTokens.primaryBlueDark
+                                : AppDesignTokens.brandGreenDark,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(

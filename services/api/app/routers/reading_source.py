@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from app.config import settings
 from app.services import content_media as cm
 from app.services import reading_book_covers as covers_svc
+from app.services import reading_chapter_illustrations as ill_svc
 router=APIRouter(prefix='/reading',tags=['reading'])
 
 
@@ -54,6 +55,31 @@ def allowed(url):
         if u.path=='/ebooks':
             return set(parse_qs(u.query))<= {'page','per-page','view','query','sort'}
         return u.path.startswith(('/ebooks/','/feeds/'))
+    # User-authorized licensed reading sources (plain text / catalog only).
+    if u.hostname=='etc.usf.edu':
+        return u.path.startswith('/lit2go/')
+    if u.hostname in ('freekidsbooks.org','www.freekidsbooks.org'):
+        if u.path.startswith('/wp-json/wp/v2/posts'):
+            return set(parse_qs(u.query))<= {'per_page','_fields','page','categories','search'}
+        return True
+    if u.hostname in ('newsinlevels.com','www.newsinlevels.com'):
+        if u.path in ('/feed','/feed/'):
+            return True
+        return u.path.startswith('/products/')
+    if u.hostname in ('bbc.co.uk','www.bbc.co.uk'):
+        return u.path.startswith('/learningenglish/')
+    if u.hostname=='openstax.org':
+        if u.path.startswith('/apps/cms/api/'):
+            return True
+        return u.path.startswith('/details/books/')
+    if u.hostname=='libretexts.org' or (u.hostname and u.hostname.endswith('.libretexts.org')):
+        return True
+    if u.hostname in ('childrenslibrary.org','www.childrenslibrary.org'):
+        return True
+    if u.hostname in ('eslreading.org','www.eslreading.org','eslfast.com','www.eslfast.com'):
+        return True
+    if u.hostname in ('commonlit.org','www.commonlit.org'):
+        return u.path.startswith('/en/') or u.path in ('/','')
     return False
 
 @router.get('/source')
@@ -127,6 +153,21 @@ async def seed_classic_covers():
     """Fill featured Standard Ebooks classics into ECS cover cache."""
     result = await covers_svc.ensure_covers(list(covers_svc.FEATURED_CLASSICS))
     return {'message': 'seeded', **result}
+
+
+@router.get('/illustrations/manifest')
+async def illustrations_manifest(doc_id: str = Query(..., min_length=1, max_length=220)):
+    """Chapter illustration manifest for a reading doc (ECS cache)."""
+    manifest = ill_svc.load_manifest(doc_id)
+    if manifest is None:
+        raise HTTPException(404, 'Chapter illustrations not available for this book')
+    return manifest
+
+
+@router.get('/illustrations/index')
+async def illustrations_index():
+    """List books with chapter illustration packs (ops / App prefetch)."""
+    return {'count': len(ill_svc.list_manifests()), 'books': ill_svc.list_manifests()}
 
 
 @router.get('/covers/index')

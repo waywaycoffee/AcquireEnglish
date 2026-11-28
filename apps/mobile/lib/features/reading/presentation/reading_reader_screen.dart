@@ -43,6 +43,9 @@ import '../domain/reading_doc.dart';
 import '../domain/reading_study_mode.dart';
 import 'content_media_provider.dart';
 import 'reading_book_prep_provider.dart';
+import 'reading_chapter_illustration_banner.dart';
+import 'reading_chapter_illustrations_provider.dart';
+import '../domain/reading_chapter_illustrations.dart';
 import 'reading_chunk_provider.dart';
 import 'reading_digital_human_ball.dart';
 import 'reading_library_provider.dart';
@@ -137,6 +140,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   int _pageIndex = 0;
   String? _pagedDocId;
   List<String> _pages = const <String>[];
+  List<int?> _chapterIndexByPage = const <int?>[];
   bool _loadingPageQuiz = false;
 
   @override
@@ -321,6 +325,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     _pagedDocId = doc.id;
     // Sync split is fine for short texts; long novels are paged once and cached.
     _pages = splitReadingPages(doc.plainText);
+    _chapterIndexByPage = chapterIndexByPage(_pages);
     final initialOffset = widget.initialOffset;
     if (initialOffset != null && _pages.isNotEmpty) {
       int cursor = 0;
@@ -363,6 +368,27 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   String get _pageText {
     if (_pages.isEmpty) return '';
     return _pages[_pageIndex.clamp(0, _pages.length - 1)];
+  }
+
+  Widget _buildChapterIllustration(
+    AsyncValue<ReadingChapterIllustrationManifest?> illAsync,
+  ) {
+    final ReadingChapterIllustrationManifest? manifest = illAsync.asData?.value;
+    if (manifest == null || _chapterIndexByPage.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final int idx = _pageIndex.clamp(0, _chapterIndexByPage.length - 1);
+    final int? chapterIndex = _chapterIndexByPage[idx];
+    final ReadingChapterIllustration? ill =
+        manifest.forChapterIndex(chapterIndex);
+    if (ill == null) return const SizedBox.shrink();
+    final bool showHeader = chapterIndex != null &&
+        (idx == 0 || _chapterIndexByPage[idx - 1] != chapterIndex);
+    if (!showHeader) return const SizedBox.shrink();
+    return ReadingChapterIllustrationBanner(
+      illustration: ill,
+      dark: _dark,
+    );
   }
 
   int get _pageBaseOffset {
@@ -1777,6 +1803,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final AsyncValue<FoundationMediaManifest> mediaAsync = ref.watch(
       readingContentMediaProvider,
     );
+    final AsyncValue<ReadingChapterIllustrationManifest?> illAsync = ref.watch(
+      readingChapterIllustrationsProvider(doc.id),
+    );
     final FoundationMediaItem? remoteMedia = mediaAsync.maybeWhen(
       data: (FoundationMediaManifest m) =>
           readingMediaForDoc(m, doc.id) ??
@@ -2038,6 +2067,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       ),
                     ),
                   if (_pages.length > 1) _buildPageNavigation(doc),
+                  _buildChapterIllustration(illAsync),
                   if (!useInteractive)
                     Text(
                       _pageText,

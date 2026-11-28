@@ -65,9 +65,13 @@ OSS_ENABLED=1
 OSS_ACCESS_KEY_ID=...
 OSS_ACCESS_KEY_SECRET=...
 OSS_ENDPOINT=oss-cn-guangzhou.aliyuncs.com
+OSS_INTERNAL_ENDPOINT=oss-cn-guangzhou-internal.aliyuncs.com
+OSS_REGION=cn-guangzhou
 OSS_BUCKET=your-bucket
 OSS_KEY_PREFIX=media
 OSS_PUBLIC_BASE=https://your-bucket.oss-cn-guangzhou.aliyuncs.com
+OSS_PUBLIC_READ=0
+OSS_SIGNED_URL_TTL_SECONDS=21600
 OSS_KEEP_LOCAL_CACHE=1
 ```
 

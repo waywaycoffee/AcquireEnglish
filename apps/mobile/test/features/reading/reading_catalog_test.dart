@@ -1,4 +1,6 @@
 import 'package:common_learn_english/features/reading/data/reading_catalog.dart';
+import 'package:common_learn_english/features/reading/data/reading_china_copyright.dart';
+import 'package:common_learn_english/features/reading/data/reading_licensed_sources.dart';
 import 'package:common_learn_english/features/reading/data/reading_open_sources.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -230,6 +232,129 @@ I’m sleepy! I need a good branch for a bed!
         ).wireService,
         isTrue,
       );
+    });
+  });
+
+  group('member catalog license policy', () {
+    test('keeps SE/OneStop, hides Magic/CEFR, external-only Readseasy/ClickBook', () {
+      final Map<ReadingCatalogKind, ReadingCatalogSource> byKind =
+          <ReadingCatalogKind, ReadingCatalogSource>{
+            for (final ReadingCatalogSource s in kReadingCatalogSources)
+              s.kind: s,
+          };
+      expect(byKind[ReadingCatalogKind.standardebooks]!.listedInMemberCatalog, isTrue);
+      expect(byKind[ReadingCatalogKind.onestop]!.listedInMemberCatalog, isTrue);
+      expect(byKind[ReadingCatalogKind.magic]!.listedInMemberCatalog, isFalse);
+      expect(byKind[ReadingCatalogKind.magic]!.downloadable, isFalse);
+      expect(byKind[ReadingCatalogKind.cefr]!.listedInMemberCatalog, isFalse);
+      expect(byKind[ReadingCatalogKind.readseasy]!.downloadable, isFalse);
+      expect(byKind[ReadingCatalogKind.clickbook]!.downloadable, isFalse);
+      final Set<ReadingCatalogKind> member = kMemberReadingCatalogSources
+          .map((ReadingCatalogSource s) => s.kind)
+          .toSet();
+      expect(member.contains(ReadingCatalogKind.magic), isFalse);
+      expect(member.contains(ReadingCatalogKind.cefr), isFalse);
+      expect(member.contains(ReadingCatalogKind.standardebooks), isTrue);
+    });
+
+    test('filters China-protected Standard Ebooks authors', () {
+      expect(
+        isChinaPublicDomainStandardEbook(
+          path: 'l-frank-baum/the-wonderful-wizard-of-oz',
+          author: 'L. Frank Baum',
+        ),
+        isTrue,
+      );
+      expect(
+        isChinaPublicDomainStandardEbook(
+          path: 'agatha-christie/the-mysterious-affair-at-styles',
+          author: 'Agatha Christie',
+        ),
+        isFalse,
+      );
+    });
+  });
+
+  group('licensed sources', () {
+    test('catalog lists authorized source kinds', () {
+      final Set<ReadingCatalogKind> kinds = kMemberReadingCatalogSources
+          .map((ReadingCatalogSource s) => s.kind)
+          .toSet();
+      expect(kinds.contains(ReadingCatalogKind.lit2go), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.freekids), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.newsinlevels), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.bbc), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.openstax), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.libretexts), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.icdl), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.eslreading), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.commonlit), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.contemporary), isTrue);
+      expect(kContemporaryNovelEntries, isNotEmpty);
+      expect(kContemporaryNovelEntries.first.id, startsWith('ebook-'));
+    });
+
+    test('Harry Potter novels use progressive CEFR levels', () {
+      final Map<String, String> levels = <String, String>{
+        for (final ReadingCatalogEntry e in kContemporaryNovelEntries)
+          e.id: e.level,
+      };
+      expect(levels['ebook-harry-potter-01'], 'B1');
+      expect(levels['ebook-harry-potter-02'], 'B1');
+      expect(levels['ebook-harry-potter-03'], 'B2');
+      expect(levels['ebook-harry-potter-07'], 'C1');
+    });
+
+    test('parses Lit2Go book index and chapter text', () {
+      const String html = '''
+<a href="https://etc.usf.edu/lit2go/74/alices-adventures-in-wonderland/">Alice’s Adventures in Wonderland</a>
+<a href="https://etc.usf.edu/lit2go/11/the-adventures-of-huckleberry-finn/">The Adventures of Huckleberry Finn</a>
+''';
+      final List<Lit2GoBookRef> books = parseLit2GoBooksPage(html);
+      expect(books, hasLength(2));
+      expect(books.map((Lit2GoBookRef b) => b.id).toSet(), <String>{'11', '74'});
+      expect(books.first.title.toLowerCase(), contains('alice'));
+      const String chapter = '''
+<div class="passage">
+<p>Alice was beginning to get very tired of sitting by her sister on the bank.</p>
+<p>So she was considering in her own mind whether the pleasure of making a daisy-chain.</p>
+</div>
+''';
+      expect(
+        parseLit2GoChapterText(chapter),
+        contains('Alice was beginning'),
+      );
+    });
+
+    test('parses News in Levels RSS by level', () {
+      const String xml = '''
+<rss><channel>
+<item><title>Big Storm – level 1</title><link>https://www.newsinlevels.com/products/big-storm/</link></item>
+<item><title>Big Storm – level 2</title><link>https://www.newsinlevels.com/products/big-storm-2/</link></item>
+<item><title>Markets Rise – level 3</title><link>https://www.newsinlevels.com/products/markets-rise/</link></item>
+</channel></rss>
+''';
+      expect(parseNewsInLevelsRss(xml, levelFilter: 'level-1'), hasLength(1));
+      expect(parseNewsInLevelsRss(xml, levelFilter: 'level-3').single.id, 'markets-rise');
+    });
+
+    test('parses Free Kids Books WP JSON posts', () {
+      const String raw = '''
+[{"id":12,"link":"https://freekidsbooks.org/sample-book/","title":{"rendered":"Sample Book"},"content":{"rendered":"<p>Once upon a time there was a brave little mouse who lived in a warm kitchen near the garden.</p>"},"excerpt":{"rendered":""}}]
+''';
+      final List<FreeKidsPost> posts = parseFreeKidsWpPostsJson(raw);
+      expect(posts, hasLength(1));
+      expect(posts.single.title, 'Sample Book');
+      expect(posts.single.text, contains('brave little mouse'));
+    });
+
+    test('parses OpenStax books API items', () {
+      const String raw = '''
+{"items":[{"id":99,"title":"Biology 2e","slug":"biology-2e","meta":{"search_description":"College biology"}}]}
+''';
+      final List<OpenStaxBookRef> books = parseOpenStaxBooksJson(raw);
+      expect(books, hasLength(1));
+      expect(books.single.url, contains('biology-2e'));
     });
   });
 }

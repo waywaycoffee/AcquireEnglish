@@ -50,16 +50,20 @@ def lookup_url(*, text: str, voice: str = "", language: str = "en") -> dict | No
         return None
     digest = speech_hash(spoken, voice=voice, language=language)
     path = cache_file_path(voice=voice, digest=digest)
-    if not path.is_file() or path.stat().st_size < 64:
-        return None
     rel = cache_relative_path(voice=voice, digest=digest)
+    local_size = path.stat().st_size if path.is_file() else 0
+    if local_size < 64:
+        from app.services import oss_storage
+
+        if not oss_storage.object_exists(f"reading/{rel}"):
+            return None
     return {
         "hash": digest,
         "voice": voice_segment(voice),
         "language": (language or "en").strip().lower() or "en",
         "audio_url": cm.public_url("reading", rel),
         "relative": rel,
-        "bytes": path.stat().st_size,
+        "bytes": local_size,
     }
 
 
@@ -82,7 +86,11 @@ def save_bytes(
     rel = cache_relative_path(voice=voice, digest=digest)
     from app.services import oss_storage
 
-    oss_storage.persist_bytes(f"reading/{rel}", data, local_path=path)
+    stored = oss_storage.persist_bytes(f"reading/{rel}", data, local_path=path)
+    # TTS is content-addressed and can be looked up in OSS with HEAD. Once the
+    # upload succeeded, do not consume ECS disk with a duplicate audio blob.
+    if stored.get("oss_key") and path.is_file():
+        path.unlink(missing_ok=True)
     return {
         "hash": digest,
         "voice": voice_segment(voice),

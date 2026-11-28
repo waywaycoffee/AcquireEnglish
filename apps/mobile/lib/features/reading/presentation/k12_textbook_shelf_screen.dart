@@ -340,7 +340,7 @@ class _K12TextbookShelfScreenState
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
         backgroundColor: AppDesignTokens.softWhite,
-        title: const Text('K12 英语教材书架'),
+        title: const Text('K12 英语教材'),
         actions: <Widget>[
           IconButton(
             tooltip: '刷新有声教材',
@@ -356,7 +356,7 @@ class _K12TextbookShelfScreenState
           ),
           TextButton(
             onPressed: () => context.push('/reading'),
-            child: const Text('我的书架'),
+            child: const Text('阅读首页'),
           ),
         ],
       ),

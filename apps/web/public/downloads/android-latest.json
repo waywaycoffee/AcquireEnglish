@@ -3,9 +3,9 @@
   "version_code": 307,
   "apk_name": "AcquireEnglish-android-0.2.284+307.apk",
   "apk_url": "https://acquireenglish.curlhairai.com/downloads/AcquireEnglish-android-latest.apk",
-  "sha256": "ecef31228888e4fa4bca5713bec06e786f52ffb8260e7818c91d72804f222de0",
+  "sha256": "84fe075f6f7d042e7d457f2bc0a359105eb70c8bdfed8374f02a4e89f2c98624",
   "force": false,
   "min_version_code": 293,
-  "notes": "Coral AE 确认 UI：首页学习/推荐/配置三 Tab；合并学习播放器含听写开/关；台词本/PDF/本地文件；词书与社区统一侧栏壳。",
-  "published_at": "2026-11-29T00:25:00+08:00"
+  "notes": "Coral AE confirm UI：首页学习/推荐/配置三 Tab；合并学习播放器含听写开/关；台词本/PDF/本地文件；词书与社区统一侧栏壳。arm64 prod release + AAB.",
+  "published_at": "2026-11-29T00:42:00+08:00"
 }

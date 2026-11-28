@@ -1,0 +1,5 @@
+# Pin torch separately via bootstrap.ps1 (CUDA wheel). Rest install here.
+qwen-tts>=0.1.1
+huggingface_hub>=0.26.0
+soundfile>=0.12.1
+pydub>=0.25.1

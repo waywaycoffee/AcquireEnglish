@@ -14,21 +14,22 @@ import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
+import '../../settings/presentation/settings_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
 import '../data/reading_catalog.dart';
 import '../data/reading_fingerprint.dart';
+import 'reading_catalog_download.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_ingest.dart';
 import '../data/reading_netdisk_import.dart';
 import '../data/reading_pdf_import.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
-import 'reading_catalog_screen.dart';
 import 'reading_home_categories_view.dart';
 import 'reading_book_prep_provider.dart';
 import 'reading_cold_start.dart';
@@ -128,7 +129,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                   color: AppDesignTokens.dangerText,
                 ),
                 title: Text(
-                  '从书架移除',
+                  '从我的书移除',
                   style: TextStyle(color: AppDesignTokens.dangerText),
                 ),
                 onTap: () => Navigator.pop(sheetContext, 'remove'),
@@ -264,6 +265,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
               onTap: () => Navigator.pop(sheetContext, 'textbooks'),
             ),
             ListTile(
+              leading: const Icon(Icons.touch_app_outlined),
+              title: const Text('互动点读绘本'),
+              onTap: () => Navigator.pop(sheetContext, 'tapbooks'),
+            ),
+            ListTile(
               leading: const Icon(Icons.collections_bookmark_outlined),
               title: const Text('我的教材课'),
               onTap: () => Navigator.pop(sheetContext, 'materials'),
@@ -312,6 +318,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
         unawaited(context.push('/reading/catalog'));
       case 'textbooks':
         unawaited(context.push('/reading/textbooks'));
+      case 'tapbooks':
+        unawaited(context.push('/reading/tapbooks'));
       case 'materials':
         unawaited(context.push('/material-courses'));
       case 'video':
@@ -340,10 +348,10 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
       unawaited(context.push(target));
       return;
     }
-    final ReadingDoc? existing = ref
-        .read(readingLibraryProvider)
-        .docById(entry.stableDocId);
-    if (existing != null) {
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    final ReadingDoc? existing =
+        library.docById(entry.id) ?? library.docById(entry.stableDocId);
+    if (existing != null && existing.hasBody) {
       await _openBook(context, existing);
       return;
     }
@@ -356,9 +364,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     }
     setState(() => _downloadingId = entry.id);
     try {
-      final ReadingDoc doc = await ref
-          .read(readingCatalogClientProvider)
-          .downloadEntry(kind: kind, entry: entry);
+      final ReadingDoc doc = await downloadReadingCatalogEntry(
+        ref,
+        kind: kind,
+        entry: entry,
+      );
       await ref
           .read(readingLibraryProvider.notifier)
           .addDoc(doc, checkQuota: false);
@@ -503,7 +513,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
             ref.invalidate(readingBookPrepProvider(open.id));
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('长篇已加入云端 AI 队列，处理完后可在书架打开'),
+                content: Text('长篇已加入云端 AI 队列，处理完后可在阅读首页打开'),
               ),
             );
           } else {
@@ -579,7 +589,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                 ref.invalidate(readingBookPrepProvider(open.id));
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('长篇已加入云端 AI 队列，处理完后可在书架打开'),
+                    content: Text('长篇已加入云端 AI 队列，处理完后可在阅读首页打开'),
                   ),
                 );
               } else {

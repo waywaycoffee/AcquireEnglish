@@ -96,13 +96,10 @@ class LilinjiCatalogClient {
           onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
             final Uri source = options.uri;
             if (_shouldProxy(source)) {
-              options.path = Uri.parse(_apiBaseUrl)
-                  .resolve('api/reading/source')
-                  .replace(queryParameters: <String, String>{
-                    'url': source.toString(),
-                  })
-                  .toString();
-              options.queryParameters = <String, dynamic>{};
+              options
+                ..baseUrl = _apiBaseUrl
+                ..path = 'api/reading/source'
+                ..queryParameters = <String, dynamic>{'url': source.toString()};
             }
             handler.next(options);
           },

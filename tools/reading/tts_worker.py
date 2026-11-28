@@ -5,9 +5,10 @@ Flow mirrors tools/subtitle/gpu_worker.py:
   synthesize RPC) → upload/cache on ECS → complete → shared + personal packs.
 
 Env:
-  DASHSCOPE_API_KEY  optional local key; if missing, synthesize via ECS RPC
-  READING_TTS_SSH    default acquireenglish
-  READING_TTS_POLL   seconds between empty claims (default 5)
+  DASHSCOPE_API_KEY       optional local key; if missing, synthesize via ECS RPC
+  READING_TTS_PROVIDER    dashscope (default) | qwen3_local (tools/qwen3_tts GPU)
+  READING_TTS_SSH         default acquireenglish
+  READING_TTS_POLL        seconds between empty claims (default 5)
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ from pathlib import Path
 
 SSH_HOST = os.environ.get("READING_TTS_SSH", "acquireenglish")
 POLL = float(os.environ.get("READING_TTS_POLL", "5"))
+TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "dashscope").strip().lower()
 
 
 def rpc(payload: dict) -> dict | None:
@@ -58,7 +60,29 @@ def rpc(payload: dict) -> dict | None:
     return data
 
 
+def synthesize_qwen3_local(text: str, voice: str, out_path: Path) -> bool:
+    if TTS_PROVIDER != "qwen3_local":
+        return False
+    qwen_root = Path(__file__).resolve().parents[1] / "qwen3_tts"
+    if not qwen_root.is_dir():
+        print("qwen3_local: missing tools/qwen3_tts", file=sys.stderr)
+        return False
+    try:
+        if str(qwen_root) not in sys.path:
+            sys.path.insert(0, str(qwen_root))
+        from synthesize import synthesize_to_file  # type: ignore
+
+        return synthesize_to_file(
+            text, out_path, voice=voice, language="en"
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"qwen3_local synth failed: {exc}", file=sys.stderr)
+        return False
+
+
 def synthesize_local(text: str, voice: str, out_path: Path) -> bool:
+    if TTS_PROVIDER == "qwen3_local":
+        return synthesize_qwen3_local(text, voice, out_path)
     key = (os.environ.get("DASHSCOPE_API_KEY") or "").strip().lstrip("\ufeff")
     key = key.strip('"').strip("'")
     if not key:
@@ -174,7 +198,10 @@ def fill_job(job: dict) -> None:
 
 
 def loop_forever() -> None:
-    print("reading TTS worker started (5060 Ti → ECS packs)", flush=True)
+    print(
+        f"reading TTS worker started provider={TTS_PROVIDER} (5060 Ti → ECS packs)",
+        flush=True,
+    )
     while True:
         try:
             job = rpc({"action": "claim", "lease_seconds": 600})

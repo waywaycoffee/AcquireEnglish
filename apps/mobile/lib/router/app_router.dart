@@ -66,6 +66,7 @@ import '../features/course_decompose/presentation/material_course_edit_screen.da
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
+import '../features/reading/presentation/tap_picture_book_shelf_screen.dart';
 import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
 import '../features/reading/presentation/reading_hub_screen.dart';
@@ -729,9 +730,12 @@ GoRouter goRouter(Ref ref) {
             break;
           }
         }
+        final bool openStarters =
+            state.uri.queryParameters['starters'] == '1';
         return ReadingCatalogScreen(
           initialKind: kind,
           initialPath: path.isEmpty ? null : path,
+          openStarters: openStarters,
         );
       },
     ).fade(),
@@ -750,6 +754,11 @@ GoRouter goRouter(Ref ref) {
           initialStage: stage,
         );
       },
+    ).fade(),
+    GoRoute(
+      path: '/reading/tapbooks',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TapPictureBookShelfScreen(),
     ).fade(),
     GoRoute(
       path: '/material-courses',

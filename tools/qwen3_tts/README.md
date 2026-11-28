@@ -1,0 +1,81 @@
+# Qwen3-TTS (local GPU, 5060 Ti)
+
+Alibaba open-source **Qwen3-TTS** ([QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), Apache-2.0). This folder runs **CustomVoice 0.6B** on the Windows GPU box — not on ECS, not in the APK.
+
+## One-time setup
+
+```powershell
+cd D:\AcquireEnglish\tools\qwen3_tts
+powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
+```
+
+If the **~2.8 GB** `cu128` torch wheel times out, rerun only PyTorch (uses pip cache after partial download):
+
+```powershell
+$env:PIP_DEFAULT_TIMEOUT = "1800"
+.\.venv\Scripts\python.exe -m pip install --retries 20 --default-timeout 1800 `
+  torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+Validated on this box: `torch 2.11.0+cu128`, **RTX 5060 Ti**, `torch.cuda.is_available() == True`.
+
+Downloads:
+
+- Isolated `.venv/` with CUDA PyTorch (`cu128` wheel on RTX 50-series) + `qwen-tts` PyPI package
+- Weights → `models/Qwen3-TTS-12Hz-0.6B-CustomVoice/` (gitignored)
+
+Disk: ~4–6 GB (torch + 0.6B model). VRAM: typically **4–8 GB** at bf16 for 0.6B (check `nvidia-smi` during first run).
+
+## Smoke test
+
+```powershell
+.\.venv\Scripts\python.exe smoke_test.py
+```
+
+Writes `samples/en_ryan.wav` and `samples/zh_serena.wav` (also gitignored).
+
+## Env vars
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `QWEN3_TTS_MODEL_DIR` | `models/Qwen3-TTS-12Hz-0.6B-CustomVoice` | Local HF snapshot |
+| `QWEN3_TTS_DEVICE` | `cuda:0` | Torch device |
+| `QWEN3_TTS_ATTN` | `sdpa` | Attention backend (`sdpa` on Windows; `flash_attention_2` if installed) |
+| `FFMPEG` | `ffmpeg` | Used when exporting MP3 for reading worker |
+
+## Reading worker integration
+
+```powershell
+$env:READING_TTS_PROVIDER = "qwen3_local"
+python D:\AcquireEnglish\tools\reading\tts_worker.py
+```
+
+Maps DashScope reading voices to Qwen3 speakers:
+
+| Reading voice | Qwen3 speaker |
+|---------------|---------------|
+| `longanfengyue` | Serena (warm female) |
+| `longze_v3.1` | Ryan (English male) |
+
+Default provider remains **DashScope** (`READING_TTS_PROVIDER=dashscope` or unset).
+
+## Python API (scripts)
+
+```python
+from pathlib import Path
+import sys
+sys.path.insert(0, r"D:\AcquireEnglish\tools\qwen3_tts")
+from synthesize import synthesize_wav, synthesize_to_mp3
+
+synthesize_wav("Hello world.", Path("out.wav"), voice="longze_v3.1", language="en")
+```
+
+## Larger models (optional)
+
+For 1.7B CustomVoice / VoiceDesign / Base clone, download from [Hugging Face Qwen3-TTS collection](https://huggingface.co/collections/Qwen/qwen3-tts) into `models/` and set `QWEN3_TTS_MODEL_DIR`. Expect **~12+ GB VRAM** for 1.7B bf16.
+
+## Upstream docs
+
+- Install: `pip install qwen-tts` ([PyPI](https://pypi.org/project/qwen-tts/))
+- Models: `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice`, `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice`, etc.

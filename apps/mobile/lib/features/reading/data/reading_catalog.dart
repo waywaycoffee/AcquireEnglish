@@ -10,6 +10,8 @@ import '../domain/reading_doc.dart';
 import '../domain/reading_title_zh.dart';
 import 'reading_cover_cache.dart';
 import 'reading_ingest.dart';
+import 'reading_china_copyright.dart';
+import 'reading_licensed_sources.dart';
 import 'reading_open_sources.dart';
 
 enum ReadingCatalogKind {
@@ -19,6 +21,16 @@ enum ReadingCatalogKind {
   standardebooks,
   bookdash,
   voa,
+  lit2go,
+  freekids,
+  newsinlevels,
+  bbc,
+  openstax,
+  libretexts,
+  icdl,
+  eslreading,
+  commonlit,
+  contemporary,
   readseasy,
   clickbook,
 }
@@ -31,6 +43,7 @@ class ReadingCatalogSource {
     required this.licenseNote,
     this.externalUrl,
     this.downloadable = true,
+    this.listedInMemberCatalog = true,
   });
 
   final ReadingCatalogKind kind;
@@ -38,39 +51,55 @@ class ReadingCatalogSource {
   final String subtitle;
   final String licenseNote;
   final String? externalUrl;
+
+  /// When false, App only opens [externalUrl] — never scrape/ingest.
   final bool downloadable;
+
+  /// When false, hidden from the member 「在线书库」list (kept for code paths).
+  final bool listedInMemberCatalog;
 }
+
+/// Sources shown in the member catalog UI (excludes informal / NC-only dumps).
+List<ReadingCatalogSource> get kMemberReadingCatalogSources =>
+    kReadingCatalogSources
+        .where((ReadingCatalogSource s) => s.listedInMemberCatalog)
+        .toList(growable: false);
 
 const List<ReadingCatalogSource>
 kReadingCatalogSources = <ReadingCatalogSource>[
   ReadingCatalogSource(
+    kind: ReadingCatalogKind.standardebooks,
+    title: 'Standard Ebooks',
+    subtitle: '名著主库 · 已按中国著作权过滤',
+    licenseNote:
+        '文本按美国公版，排版 CC0 · standardebooks.org · 会员库已过滤中国仍在保护期作品',
+    externalUrl: 'https://standardebooks.org/ebooks',
+  ),
+  ReadingCatalogSource(
     kind: ReadingCatalogKind.onestop,
     title: 'OneStopEnglish',
-    subtitle: '新闻分级短文 · 初/中/高三档对齐',
+    subtitle: '分级新闻静态库 · 初/中/高三档',
     licenseNote:
-        'CC BY-SA 4.0 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
+        'CC BY-SA 4.0 · 改编须同样开源并署名 · github.com/nishkalavallabhi/OneStopEnglishCorpus',
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.cefr,
     title: 'CEFR Levelled Texts',
-    subtitle: '约 1500 篇 A1–C2 短文（导入 Kaggle CSV 或加载缓存）',
-    licenseNote: '数据集标 CC0；请从 Kaggle 下载 cefr_leveled_texts.csv 后导入。仅供个人学习。',
+    subtitle: '非正式语料 · 暂不进入会员库',
+    licenseNote: '数据集自称 CC0，正文来源杂；先不要当正式语料。',
     externalUrl:
         'https://www.kaggle.com/datasets/amontgomerie/cefr-levelled-english-texts',
+    downloadable: false,
+    listedInMemberCatalog: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.magic,
     title: 'Magic English Buddy',
-    subtitle: '儿童分级故事 L1–L7（按需下载）',
-    licenseNote: 'CC BY-NC-SA 4.0 · 非商用；署名分享一致。仅个人学习。',
+    subtitle: 'CC BY-NC-SA · 已从可下载目录移除',
+    licenseNote: 'CC BY-NC-SA 4.0 · 非商用；不进入会员可下载书库。',
     externalUrl: 'https://github.com/xckevin/magic-english-buddy',
-  ),
-  ReadingCatalogSource(
-    kind: ReadingCatalogKind.standardebooks,
-    title: 'Standard Ebooks',
-    subtitle: '公版名著 · 精选、新书与全部书目',
-    licenseNote: '文本公版；排版 CC0 · standardebooks.org',
-    externalUrl: 'https://standardebooks.org/ebooks',
+    downloadable: false,
+    listedInMemberCatalog: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.bookdash,
@@ -87,18 +116,87 @@ kReadingCatalogSources = <ReadingCatalogSource>[
     externalUrl: 'https://learningenglish.voanews.com/',
   ),
   ReadingCatalogSource(
+    kind: ReadingCatalogKind.lit2go,
+    title: 'Lit2Go',
+    subtitle: '美国公版听读名著 · 章节文本',
+    licenseNote: '已获授权入库 · etc.usf.edu/lit2go',
+    externalUrl: 'https://etc.usf.edu/lit2go/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.freekids,
+    title: 'Free Kids Books',
+    subtitle: '儿童免费读物与绘本说明文本',
+    licenseNote: '已获授权入库 · freekidsbooks.org',
+    externalUrl: 'https://freekidsbooks.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.newsinlevels,
+    title: 'News in Levels',
+    subtitle: '三级分级新闻 · Level 1–3',
+    licenseNote: '已获授权入库 · newsinlevels.com',
+    externalUrl: 'https://www.newsinlevels.com/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.bbc,
+    title: 'BBC Learning English',
+    subtitle: '6 Minute English · News Review 等栏目',
+    licenseNote: '已获授权入库 · bbc.co.uk/learningenglish',
+    externalUrl: 'https://www.bbc.co.uk/learningenglish/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.openstax,
+    title: 'OpenStax',
+    subtitle: '大学公开教材书目',
+    licenseNote: '已获授权入库 · openstax.org · CC BY',
+    externalUrl: 'https://openstax.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.libretexts,
+    title: 'LibreTexts',
+    subtitle: '人文 / 社科 / 商科 / K12 开放课本入口',
+    licenseNote: '已获授权入库 · libretexts.org',
+    externalUrl: 'https://libretexts.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.icdl,
+    title: 'ICDL',
+    subtitle: '国际儿童数字图书馆',
+    licenseNote: '已获授权入库 · childrenslibrary.org',
+    externalUrl: 'https://www.childrenslibrary.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.eslreading,
+    title: 'ESL Reading',
+    subtitle: '分级对话与故事 · ESLReading / ESLFast',
+    licenseNote: '已获授权入库 · eslreading.org / eslfast.com',
+    externalUrl: 'https://www.eslreading.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.commonlit,
+    title: 'CommonLit',
+    subtitle: '课堂英语文本库',
+    licenseNote: '已获授权入库 · commonlit.org',
+    externalUrl: 'https://www.commonlit.org/',
+  ),
+  ReadingCatalogSource(
+    kind: ReadingCatalogKind.contemporary,
+    title: '当代读物',
+    subtitle: '原版新闻 · 经济刊 · 当代小说',
+    licenseNote: '已获授权入库 · 汇总新闻/教材/当代长篇',
+  ),
+  ReadingCatalogSource(
     kind: ReadingCatalogKind.readseasy,
     title: 'Readseasy',
-    subtitle: 'A2/B1/B2 简易分级读物站（外链打开）',
-    licenseNote: '第三方网站；请在站内按其条款下载 EPUB，再用「导入」加入书架。',
+    subtitle: '外链浏览 · 不抓进库',
+    licenseNote: '仅外链打开；不抓取入库。可自行下载后用「导入」加入书架。',
     externalUrl: 'https://readseasy.com/library/english',
     downloadable: false,
   ),
   ReadingCatalogSource(
     kind: ReadingCatalogKind.clickbook,
     title: 'ClickBook',
-    subtitle: '按 CEFR 词覆盖度整理的公版书目录（外链）',
-    licenseNote: '第三方目录（多为 Standard Ebooks）；外链浏览后可回 App 导入 EPUB。',
+    subtitle: '外链浏览 · 不抓进库',
+    licenseNote: '仅外链打开；不抓取入库。可自行浏览后用「导入」加入书架。',
     externalUrl: 'https://clickbook-ai.com/library/english.html',
     downloadable: false,
   ),
@@ -209,6 +307,42 @@ kStandardEbooksFeatured =
         titleZh: '白鲸',
         author: 'Herman Melville',
       ),
+      (
+        path: 'jules-verne/twenty-thousand-leagues-under-the-seas',
+        title: 'Twenty Thousand Leagues Under the Seas',
+        titleZh: '海底两万里',
+        author: 'Jules Verne',
+      ),
+      (
+        path: 'jack-london/the-call-of-the-wild',
+        title: 'The Call of the Wild',
+        titleZh: '野性的呼唤',
+        author: 'Jack London',
+      ),
+      (
+        path: 'louisa-may-alcott/little-women',
+        title: 'Little Women',
+        titleZh: '小妇人',
+        author: 'Louisa May Alcott',
+      ),
+      (
+        path: 'charlotte-bronte/jane-eyre',
+        title: 'Jane Eyre',
+        titleZh: '简·爱',
+        author: 'Charlotte Brontë',
+      ),
+      (
+        path: 'oscar-wilde/the-picture-of-dorian-gray',
+        title: 'The Picture of Dorian Gray',
+        titleZh: '道林·格雷的画像',
+        author: 'Oscar Wilde',
+      ),
+      (
+        path: 'h-g-wells/the-war-of-the-worlds',
+        title: 'The War of the Worlds',
+        titleZh: '世界大战',
+        author: 'H. G. Wells',
+      ),
     ];
 
 const ReadingCatalogEntry kDefaultWizardOfOzEntry = ReadingCatalogEntry(
@@ -223,9 +357,78 @@ const ReadingCatalogEntry kDefaultWizardOfOzEntry = ReadingCatalogEntry(
       'https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz',
 );
 
+/// Authorized contemporary novels available via ECS `/api/reading/ebooks`.
+const List<ReadingCatalogEntry> kContemporaryNovelEntries =
+    <ReadingCatalogEntry>[
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-01',
+        title: "Harry Potter and the Sorcerer's Stone",
+        titleZh: '哈利·波特与魔法石',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'B1',
+        path: 'harry-potter/01',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-02',
+        title: 'Harry Potter and the Chamber of Secrets',
+        titleZh: '哈利·波特与密室',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'B1',
+        path: 'harry-potter/02',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-03',
+        title: 'Harry Potter and the Prisoner of Azkaban',
+        titleZh: '哈利·波特与阿兹卡班的囚徒',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'B2',
+        path: 'harry-potter/03',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-04',
+        title: 'Harry Potter and the Goblet of Fire',
+        titleZh: '哈利·波特与火焰杯',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'B2',
+        path: 'harry-potter/04',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-05',
+        title: 'Harry Potter and the Order of the Phoenix',
+        titleZh: '哈利·波特与凤凰社',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'B2',
+        path: 'harry-potter/05',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-06',
+        title: 'Harry Potter and the Half-Blood Prince',
+        titleZh: '哈利·波特与混血王子',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'C1',
+        path: 'harry-potter/06',
+      ),
+      ReadingCatalogEntry(
+        id: 'ebook-harry-potter-07',
+        title: 'Harry Potter and the Deathly Hallows',
+        titleZh: '哈利·波特与死亡圣器',
+        kind: ReadingCatalogEntryKind.ebook,
+        subtitle: 'J. K. Rowling · 当代长篇',
+        level: 'C1',
+        path: 'harry-potter/07',
+      ),
+    ];
+
 class ReadingCatalogClient {
   ReadingCatalogClient({Dio? dio, String apiBaseUrl = Endpoints.baseUrl})
-    : _dio =
+    : _apiBaseUrl = Endpoints.normalizeBaseUrl(apiBaseUrl),
+      _dio =
           dio ??
           Dio(
             BaseOptions(
@@ -240,20 +443,13 @@ class ReadingCatalogClient {
     if (dio == null) {
       _dio.interceptors.add(
         InterceptorsWrapper(
-          onRequest: (options, handler) {
-            final source = options.uri;
-            if (source.host == 'api.github.com' ||
-                source.host == 'raw.githubusercontent.com' ||
-                source.host == 'standardebooks.org' ||
-                source.host == 'github.com' ||
-                source.host == 'bookdash.org' ||
-                source.host == 'www.bookdash.org' ||
-                source.host == 'learningenglish.voanews.com') {
-              options.path = Uri.parse(Endpoints.normalizeBaseUrl(apiBaseUrl))
-                  .resolve('api/reading/source')
-                  .replace(queryParameters: {'url': source.toString()})
-                  .toString();
-              options.queryParameters = {};
+          onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+            final Uri source = options.uri;
+            if (_shouldProxyReadingSource(source.host)) {
+              options
+                ..baseUrl = _apiBaseUrl
+                ..path = 'api/reading/source'
+                ..queryParameters = <String, dynamic>{'url': source.toString()};
             }
             handler.next(options);
           },
@@ -261,6 +457,8 @@ class ReadingCatalogClient {
       );
     }
   }
+
+  final String _apiBaseUrl;
 
   static const String _cefrCacheKey = 'reading_cefr_catalog_v1';
   static const String _onestopApi =
@@ -288,6 +486,26 @@ class ReadingCatalogClient {
         return _listBookDash();
       case ReadingCatalogKind.voa:
         return _listVoaSections();
+      case ReadingCatalogKind.lit2go:
+        return _listLit2GoBooks();
+      case ReadingCatalogKind.freekids:
+        return _listFreeKidsPosts();
+      case ReadingCatalogKind.newsinlevels:
+        return _listLicensedSections(kNewsInLevelsSections, 'nil');
+      case ReadingCatalogKind.bbc:
+        return _listLicensedSections(kBbcLearningSections, 'bbc');
+      case ReadingCatalogKind.openstax:
+        return _listOpenStaxBooks();
+      case ReadingCatalogKind.libretexts:
+        return _listLicensedSections(kLibreTextsSections, 'libre');
+      case ReadingCatalogKind.icdl:
+        return _listLicensedSections(kIcdlSections, 'icdl');
+      case ReadingCatalogKind.eslreading:
+        return _listLicensedSections(kEslReadingSections, 'esl');
+      case ReadingCatalogKind.commonlit:
+        return _listLicensedSections(kCommonLitSections, 'commonlit');
+      case ReadingCatalogKind.contemporary:
+        return _listLicensedSections(kContemporarySections, 'contemp');
       case ReadingCatalogKind.readseasy:
       case ReadingCatalogKind.clickbook:
         return const <ReadingCatalogEntry>[];
@@ -329,6 +547,37 @@ class ReadingCatalogClient {
         entries = await _listBookDash();
       case ReadingCatalogKind.voa:
         entries = await _listVoaFeed(path);
+      case ReadingCatalogKind.lit2go:
+        entries = const <ReadingCatalogEntry>[];
+      case ReadingCatalogKind.freekids:
+        entries = await _listFreeKidsPosts();
+      case ReadingCatalogKind.newsinlevels:
+        entries = await _listNewsInLevelsFeed(path);
+      case ReadingCatalogKind.bbc:
+        entries = await _listBbcFeature(path);
+      case ReadingCatalogKind.openstax:
+        entries = await _listOpenStaxBooks();
+      case ReadingCatalogKind.libretexts:
+      case ReadingCatalogKind.icdl:
+      case ReadingCatalogKind.eslreading:
+      case ReadingCatalogKind.commonlit:
+        entries = path.startsWith('https://')
+            ? await _listHtmlFeatureLinks(
+                path,
+                idPrefix: kind.name,
+                level: '',
+              )
+            : const <ReadingCatalogEntry>[];
+      case ReadingCatalogKind.contemporary:
+        if (path == 'newsinlevels') {
+          entries = await _listNewsInLevelsFeed('level-1');
+        } else if (path == 'openstax') {
+          entries = await _listOpenStaxBooks();
+        } else if (path == 'novels') {
+          entries = kContemporaryNovelEntries;
+        } else {
+          entries = const <ReadingCatalogEntry>[];
+        }
       case ReadingCatalogKind.readseasy:
       case ReadingCatalogKind.clickbook:
         entries = const <ReadingCatalogEntry>[];
@@ -346,18 +595,64 @@ class ReadingCatalogClient {
         return _downloadPlainText(
           entry: entry,
           sourceLabel: 'OneStopEnglish',
-          disclaimer: '来自 OneStopEnglishCorpus（CC BY-SA 4.0），仅供个人学习。',
+          disclaimer:
+              'OneStopEnglishCorpus · CC BY-SA 4.0 · 改编须同样开源并署名。',
         );
       case ReadingCatalogKind.magic:
-        return _downloadMagicStory(entry);
+        throw StateError('Magic English Buddy 为非商用许可，已从会员可下载目录移除');
       case ReadingCatalogKind.cefr:
-        return _downloadCefrCached(entry);
+        throw StateError('CEFR 数据集暂不作为正式语料入库');
       case ReadingCatalogKind.standardebooks:
+        if (!isChinaPublicDomainStandardEbook(
+          path: entry.path,
+          author: entry.subtitle,
+          title: entry.title,
+        )) {
+          throw StateError('该书在中国仍可能受著作权保护，未加入会员库');
+        }
         return _downloadStandardEbook(entry);
       case ReadingCatalogKind.bookdash:
         return _downloadBookDash(entry);
       case ReadingCatalogKind.voa:
         return _downloadVoa(entry);
+      case ReadingCatalogKind.lit2go:
+        return _downloadLit2Go(entry);
+      case ReadingCatalogKind.freekids:
+        return _downloadFreeKids(entry);
+      case ReadingCatalogKind.newsinlevels:
+        return _downloadNewsInLevels(entry);
+      case ReadingCatalogKind.bbc:
+        return _downloadBbcLesson(entry);
+      case ReadingCatalogKind.openstax:
+        return _downloadOpenStaxBlurb(entry);
+      case ReadingCatalogKind.libretexts:
+      case ReadingCatalogKind.icdl:
+      case ReadingCatalogKind.eslreading:
+      case ReadingCatalogKind.commonlit:
+        return _downloadLicensedHtmlPage(
+          entry: entry,
+          sourceLabel: switch (kind) {
+            ReadingCatalogKind.libretexts => 'LibreTexts',
+            ReadingCatalogKind.icdl => 'ICDL',
+            ReadingCatalogKind.eslreading => 'ESL Reading',
+            _ => 'CommonLit',
+          },
+        );
+      case ReadingCatalogKind.contemporary:
+        if (entry.id.startsWith('ebook-')) {
+          throw StateError('请从首页当代小说栏目下载云端电子书');
+        }
+        if ((entry.downloadUrl ?? '').contains('newsinlevels')) {
+          return _downloadNewsInLevels(entry);
+        }
+        if ((entry.downloadUrl ?? '').contains('openstax') ||
+            (entry.externalUrl ?? '').contains('openstax')) {
+          return _downloadOpenStaxBlurb(entry);
+        }
+        return _downloadLicensedHtmlPage(
+          entry: entry,
+          sourceLabel: '当代读物',
+        );
       case ReadingCatalogKind.readseasy:
       case ReadingCatalogKind.clickbook:
         throw StateError('请在浏览器打开站点后，用「导入」加入 EPUB/TXT');
@@ -601,21 +896,65 @@ class ReadingCatalogClient {
     ];
   }
 
+  Future<List<ReadingCatalogEntry>> listStarterEntries() async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      '${_apiBaseUrl}api/reading/starter',
+    );
+    final Object? data = response.data;
+    if (data is! Map) return const <ReadingCatalogEntry>[];
+    final Object? docs = data['documents'];
+    if (docs is! List) return const <ReadingCatalogEntry>[];
+    return <ReadingCatalogEntry>[
+      for (final Object? item in docs)
+        if (item is Map)
+          ReadingCatalogEntry(
+            id: '${item['id'] ?? ''}',
+            title: '${item['title'] ?? ''}',
+            kind: ReadingCatalogEntryKind.article,
+            level: '${item['level'] ?? 'A1'}',
+            path: '${item['id'] ?? ''}',
+            subtitle: '${item['sourceLabel'] ?? '入门短文'}',
+          ),
+    ].where((ReadingCatalogEntry e) => e.id.isNotEmpty).toList(growable: false);
+  }
+
+  Future<ReadingDoc> downloadStarter(String docId) async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      '${_apiBaseUrl}api/reading/starter',
+    );
+    final Object? data = response.data;
+    if (data is! Map) throw StateError('入门短文接口无效');
+    final Object? docs = data['documents'];
+    if (docs is! List) throw StateError('入门短文列表为空');
+    for (final Object? item in docs) {
+      if (item is! Map) continue;
+      if ('${item['id']}' != docId) continue;
+      return ReadingDoc.fromJson(Map<String, dynamic>.from(item));
+    }
+    throw StateError('未找到入门短文 $docId');
+  }
+
   List<ReadingCatalogEntry> _listStandardEbooksFeatured() {
     return <ReadingCatalogEntry>[
       for (final ({String path, String title, String titleZh, String author})
           book
           in kStandardEbooksFeatured)
-        ReadingCatalogEntry(
-          id: 'se:${book.path}',
-          title: book.title,
-          titleZh: book.titleZh,
-          kind: ReadingCatalogEntryKind.ebook,
-          subtitle: book.author,
+        if (isChinaPublicDomainStandardEbook(
           path: book.path,
-          downloadUrl: _standardEbooksEpubUrl(book.path),
-          externalUrl: 'https://standardebooks.org/ebooks/${book.path}',
-        ),
+          author: book.author,
+          title: book.title,
+        ))
+          ReadingCatalogEntry(
+            id: 'se:${book.path}',
+            title: book.title,
+            titleZh: book.titleZh,
+            kind: ReadingCatalogEntryKind.ebook,
+            subtitle: book.author,
+            path: book.path,
+            level: 'B1',
+            downloadUrl: _standardEbooksEpubUrl(book.path),
+            externalUrl: 'https://standardebooks.org/ebooks/${book.path}',
+          ),
     ];
   }
 
@@ -634,6 +973,9 @@ class ReadingCatalogClient {
       if (title.isEmpty || epub == null) continue;
       if (epub.contains('_advanced') || epub.contains('kepub')) continue;
       final String path = _pathFromSeEpub(epub);
+      if (!isChinaPublicDomainStandardEbook(path: path, title: title)) {
+        continue;
+      }
       out.add(
         ReadingCatalogEntry(
           id: 'se-new:$path',
@@ -671,6 +1013,13 @@ class ReadingCatalogClient {
       );
     }
     for (final StandardEbookRef book in parsed.books) {
+      if (!isChinaPublicDomainStandardEbook(
+        path: book.path,
+        author: book.author,
+        title: book.title,
+      )) {
+        continue;
+      }
       out.add(
         ReadingCatalogEntry(
           id: 'se:${book.path}',
@@ -1029,12 +1378,366 @@ class ReadingCatalogClient {
     }
   }
 
+  List<ReadingCatalogEntry> _listLicensedSections(
+    List<LicensedSection> sections,
+    String prefix,
+  ) {
+    return <ReadingCatalogEntry>[
+      for (final LicensedSection section in sections)
+        ReadingCatalogEntry(
+          id: '$prefix:${section.id}',
+          title: section.title,
+          kind: ReadingCatalogEntryKind.folder,
+          level: section.level,
+          path: section.path,
+          subtitle: section.subtitle,
+          externalUrl: section.path.startsWith('https://')
+              ? section.path
+              : null,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listLit2GoBooks() async {
+    final String html = await _getString(kLit2GoBooksUrl);
+    final List<Lit2GoBookRef> books = parseLit2GoBooksPage(html);
+    return <ReadingCatalogEntry>[
+      for (final Lit2GoBookRef book in books.take(80))
+        ReadingCatalogEntry(
+          id: 'lit2go:${book.id}',
+          title: book.title,
+          kind: ReadingCatalogEntryKind.ebook,
+          level: 'B1',
+          path: book.url,
+          subtitle: 'Lit2Go · USF',
+          downloadUrl: book.url,
+          externalUrl: book.url,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listFreeKidsPosts() async {
+    final String raw = await _getString(kFreeKidsWpPostsUrl);
+    final List<FreeKidsPost> posts = parseFreeKidsWpPostsJson(raw);
+    return <ReadingCatalogEntry>[
+      for (final FreeKidsPost post in posts)
+        ReadingCatalogEntry(
+          id: 'fkb:${post.id}',
+          title: post.title,
+          kind: ReadingCatalogEntryKind.article,
+          level: 'A1',
+          path: post.url,
+          subtitle: _preview(post.text),
+          downloadUrl: post.url,
+          externalUrl: post.url,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listNewsInLevelsFeed(String levelPath) async {
+    final String xml = await _getString(kNewsInLevelsFeedUrl);
+    final List<NewsInLevelsItem> items = parseNewsInLevelsRss(
+      xml,
+      levelFilter: levelPath,
+    );
+    final String levelLabel = switch (levelPath) {
+      'level-1' => 'A1',
+      'level-2' => 'A2',
+      'level-3' => 'B1',
+      _ => 'A2',
+    };
+    return <ReadingCatalogEntry>[
+      for (final NewsInLevelsItem item in items)
+        ReadingCatalogEntry(
+          id: 'nil:${item.id}',
+          title: item.title,
+          kind: ReadingCatalogEntryKind.article,
+          level: levelLabel,
+          path: item.url,
+          subtitle: 'News in Levels · ${item.level}',
+          downloadUrl: item.url,
+          externalUrl: item.url,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listBbcFeature(String featureUrl) async {
+    final String html = await _getString(featureUrl);
+    final List<String> links = parseBbcFeatureLinks(html);
+    return <ReadingCatalogEntry>[
+      for (final String url in links.take(40))
+        ReadingCatalogEntry(
+          id: 'bbc:${url.hashCode.abs()}',
+          title: Uri.parse(url).pathSegments.isNotEmpty
+              ? Uri.parse(url).pathSegments.last.replaceAll('-', ' ')
+              : 'BBC lesson',
+          kind: ReadingCatalogEntryKind.article,
+          level: 'B1',
+          path: url,
+          subtitle: 'BBC Learning English',
+          downloadUrl: url,
+          externalUrl: url,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listOpenStaxBooks() async {
+    final String raw = await _getString(kOpenStaxBooksApiUrl);
+    final List<OpenStaxBookRef> books = parseOpenStaxBooksJson(raw);
+    return <ReadingCatalogEntry>[
+      for (final OpenStaxBookRef book in books)
+        ReadingCatalogEntry(
+          id: 'osx:${book.id}',
+          title: book.title,
+          kind: ReadingCatalogEntryKind.ebook,
+          level: 'B2',
+          path: book.url,
+          subtitle: book.subtitle.isEmpty ? 'OpenStax · CC BY' : book.subtitle,
+          downloadUrl: book.url,
+          externalUrl: book.url,
+        ),
+    ];
+  }
+
+  Future<List<ReadingCatalogEntry>> _listHtmlFeatureLinks(
+    String pageUrl, {
+    required String idPrefix,
+    required String level,
+  }) async {
+    final String html = await _getString(pageUrl);
+    final RegExp re = RegExp(
+      r'href="(https?://[^"]+)"[^>]*>([^<]{3,100})</a>',
+      caseSensitive: false,
+    );
+    final Map<String, ReadingCatalogEntry> byUrl =
+        <String, ReadingCatalogEntry>{};
+    final Uri base = Uri.parse(pageUrl);
+    for (final RegExpMatch m in re.allMatches(html)) {
+      final String href = (m.group(1) ?? '').trim();
+      final String title = decodeHtmlEntities(
+        (m.group(2) ?? '').replaceAll(RegExp(r'\s+'), ' ').trim(),
+      );
+      if (href.isEmpty || title.isEmpty) continue;
+      final Uri? resolved = Uri.tryParse(href);
+      if (resolved == null || !resolved.hasScheme) continue;
+      if (resolved.host != base.host &&
+          !resolved.host.endsWith('.${base.host}') &&
+          !base.host.endsWith('.${resolved.host}')) {
+        continue;
+      }
+      if (title.toLowerCase().contains('login') ||
+          title.toLowerCase().contains('sign up')) {
+        continue;
+      }
+      byUrl.putIfAbsent(
+        resolved.toString(),
+        () => ReadingCatalogEntry(
+          id: '$idPrefix:${resolved.hashCode.abs()}',
+          title: title,
+          kind: ReadingCatalogEntryKind.article,
+          level: level,
+          path: resolved.toString(),
+          subtitle: base.host,
+          downloadUrl: resolved.toString(),
+          externalUrl: resolved.toString(),
+        ),
+      );
+      if (byUrl.length >= 40) break;
+    }
+    return byUrl.values.toList(growable: false);
+  }
+
+  Future<ReadingDoc> _downloadLit2Go(ReadingCatalogEntry entry) async {
+    final String bookUrl = (entry.downloadUrl ?? entry.path).trim();
+    if (!bookUrl.startsWith('https://etc.usf.edu/lit2go/')) {
+      throw StateError('无效的 Lit2Go 地址');
+    }
+    final String bookHtml = await _getString(bookUrl);
+    final List<String> chapters = parseLit2GoChapterUrls(bookHtml);
+    if (chapters.isEmpty) {
+      final String alone = parseLit2GoChapterText(bookHtml);
+      if (alone.length < 80) throw StateError('没能提取 Lit2Go 正文');
+      return _licensedDoc(
+        entry: entry,
+        text: alone,
+        sourceLabel: 'Lit2Go',
+        courseTitle: '已获授权 · etc.usf.edu/lit2go',
+      );
+    }
+    final StringBuffer buf = StringBuffer();
+    for (final String chapterUrl in chapters.take(48)) {
+      final String chapterHtml = await _getString(chapterUrl);
+      final String text = parseLit2GoChapterText(chapterHtml);
+      if (text.isEmpty) continue;
+      if (buf.isNotEmpty) buf.writeln('\n\n');
+      buf.write(text);
+    }
+    final String plain = buf.toString().trim();
+    if (plain.length < 80) throw StateError('没能提取 Lit2Go 正文');
+    return _licensedDoc(
+      entry: entry,
+      text: plain,
+      sourceLabel: 'Lit2Go',
+      courseTitle: '已获授权 · etc.usf.edu/lit2go',
+    );
+  }
+
+  Future<ReadingDoc> _downloadFreeKids(ReadingCatalogEntry entry) async {
+    final String url = (entry.downloadUrl ?? entry.path).trim();
+    if (!url.contains('freekidsbooks.org')) {
+      throw StateError('无效的 Free Kids Books 地址');
+    }
+    // Prefer cached excerpt from list; else fetch page.
+    String text = entry.subtitle.trim();
+    if (text.length < 80 || text.endsWith('…')) {
+      final String html = await _getString(url);
+      text = freeKidsPostPlainText(html);
+    }
+    if (text.length < 60) throw StateError('没能提取 Free Kids Books 正文');
+    return _licensedDoc(
+      entry: entry,
+      text: text,
+      sourceLabel: 'Free Kids Books',
+      courseTitle: '已获授权 · freekidsbooks.org',
+      level: 'A1',
+    );
+  }
+
+  Future<ReadingDoc> _downloadNewsInLevels(ReadingCatalogEntry entry) async {
+    final String url = (entry.downloadUrl ?? entry.path).trim();
+    if (!url.contains('newsinlevels.com')) {
+      throw StateError('无效的 News in Levels 地址');
+    }
+    final String text = parseNewsInLevelsArticle(await _getString(url));
+    if (text.length < 80) throw StateError('没能提取 News in Levels 正文');
+    return _licensedDoc(
+      entry: entry,
+      text: text,
+      sourceLabel: 'News in Levels',
+      courseTitle: '已获授权 · newsinlevels.com',
+    );
+  }
+
+  Future<ReadingDoc> _downloadBbcLesson(ReadingCatalogEntry entry) async {
+    final String url = (entry.downloadUrl ?? entry.path).trim();
+    if (!url.contains('bbc.co.uk/learningenglish')) {
+      throw StateError('无效的 BBC Learning English 地址');
+    }
+    final String text = parseBbcLessonText(await _getString(url));
+    if (text.length < 80) throw StateError('没能提取 BBC 课文正文');
+    return _licensedDoc(
+      entry: entry,
+      text: text,
+      sourceLabel: 'BBC Learning English',
+      courseTitle: '已获授权 · bbc.co.uk/learningenglish',
+    );
+  }
+
+  Future<ReadingDoc> _downloadOpenStaxBlurb(ReadingCatalogEntry entry) async {
+    final String url = (entry.downloadUrl ?? entry.path).trim();
+    if (!url.contains('openstax.org')) {
+      throw StateError('无效的 OpenStax 地址');
+    }
+    final String html = await _getString(url);
+    final String text = freeKidsPostPlainText(html);
+    if (text.length < 80) {
+      throw StateError('这本教材请在站点阅读全文；简介提取失败');
+    }
+    return _licensedDoc(
+      entry: entry,
+      text: text,
+      sourceLabel: 'OpenStax',
+      courseTitle: '已获授权 · openstax.org · CC BY',
+      level: 'B2',
+    );
+  }
+
+  Future<ReadingDoc> _downloadLicensedHtmlPage({
+    required ReadingCatalogEntry entry,
+    required String sourceLabel,
+  }) async {
+    final String url = (entry.downloadUrl ?? entry.externalUrl ?? entry.path)
+        .trim();
+    if (!url.startsWith('https://')) {
+      throw StateError('缺少可下载地址');
+    }
+    final String text = freeKidsPostPlainText(await _getString(url));
+    if (text.length < 80) {
+      throw StateError('没能从页面提取可读正文，可点右上角打开原站');
+    }
+    return _licensedDoc(
+      entry: entry,
+      text: text,
+      sourceLabel: sourceLabel,
+      courseTitle: '已获授权 · $sourceLabel',
+    );
+  }
+
+  ReadingDoc _licensedDoc({
+    required ReadingCatalogEntry entry,
+    required String text,
+    required String sourceLabel,
+    required String courseTitle,
+    String? level,
+  }) {
+    final String zh =
+        readingTitleZhFor(entry.title, titleZh: entry.titleZh) ?? '';
+    return ReadingDoc(
+      id: entry.stableDocId,
+      title: readingDisplayTitle(entry.title, titleZh: zh),
+      titleZh: zh,
+      sourceType: ReadingSourceType.catalog,
+      level: level ?? entry.level,
+      plainText: text.trim(),
+      sourceLabel: sourceLabel,
+      courseTitle: courseTitle,
+      episodeTitle: entry.subtitle,
+      createdAt: DateTime.now(),
+    );
+  }
+
   Future<String> _getString(String url) async {
     final Response<String> response = await _dio.get<String>(
       url,
       options: Options(responseType: ResponseType.plain),
     );
     return response.data ?? '';
+  }
+
+  static bool _shouldProxyReadingSource(String host) {
+    const Set<String> exact = <String>{
+      'api.github.com',
+      'raw.githubusercontent.com',
+      'standardebooks.org',
+      'github.com',
+      'codeload.github.com',
+      'bookdash.org',
+      'www.bookdash.org',
+      'learningenglish.voanews.com',
+      'etc.usf.edu',
+      'freekidsbooks.org',
+      'www.freekidsbooks.org',
+      'newsinlevels.com',
+      'www.newsinlevels.com',
+      'bbc.co.uk',
+      'www.bbc.co.uk',
+      'openstax.org',
+      'libretexts.org',
+      'www.libretexts.org',
+      'human.libretexts.org',
+      'socialsci.libretexts.org',
+      'biz.libretexts.org',
+      'k12.libretexts.org',
+      'childrenslibrary.org',
+      'www.childrenslibrary.org',
+      'eslreading.org',
+      'www.eslreading.org',
+      'eslfast.com',
+      'www.eslfast.com',
+      'commonlit.org',
+      'www.commonlit.org',
+    };
+    return exact.contains(host);
   }
 
   static String _onestopLevel(String path) {
