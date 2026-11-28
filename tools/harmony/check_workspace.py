@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[2]
 TARGET=ROOT/'apps/mobile_harmony'
 
 def read_json5(path):
-    text=re.sub(r'^\s*//.*$', '',path.read_text(),flags=re.M)
+    text=re.sub(r'^\s*//.*$', '',path.read_text(encoding='utf-8'),flags=re.M)
     return json.loads(re.sub(r',\s*([}\]])', r'\1',text))
 
 def check(require_toolchain=False):
@@ -19,10 +19,17 @@ def check(require_toolchain=False):
     host=TARGET/'ohos'
     app=read_json5(host/'AppScope/app.json5')['app']
     if app['bundleName']!='com.acquire.english':errors.append('Unexpected bundle name')
-    version=re.search(r'^version:\s*([^+\s]+)\+(\d+)',(ROOT/'apps/mobile/pubspec.yaml').read_text(),re.M)
+    version=re.search(r'^version:\s*([^+\s]+)\+(\d+)',(ROOT/'apps/mobile/pubspec.yaml').read_text(encoding='utf-8'),re.M)
     if (app['versionName'],app['versionCode'])!=(version[1],int(version[2])):errors.append('Host version differs from mobile version')
     for name in ['lib','assets','third_party']:
-        if not (TARGET/name).is_symlink() or (TARGET/name).resolve()!=(ROOT/'apps/mobile'/name).resolve():errors.append(f'{name} is not shared with mobile')
+        link = TARGET/name
+        valid_symlink = link.is_symlink() and link.resolve()==(ROOT/'apps/mobile'/name).resolve()
+        # Git on Windows may materialize mode-120000 links as a text file.
+        valid_windows_placeholder = (
+            os.name == 'nt' and link.is_file() and
+            link.read_text(encoding='utf-8').strip() == f'../mobile/{name}'
+        )
+        if not (valid_symlink or valid_windows_placeholder):errors.append(f'{name} is not shared with mobile')
     module=read_json5(host/'entry/src/main/module.json5')['module']
     permissions=module['requestPermissions']
     if not {'ohos.permission.INTERNET','ohos.permission.MICROPHONE','ohos.permission.CAMERA'} <= {p['name'] for p in permissions}:errors.append('Missing core permissions')
@@ -33,7 +40,7 @@ def check(require_toolchain=False):
         except ValueError:errors.append(f'Invalid JSON: {file.relative_to(host)}')
     for file in host.rglob('*'):
         if file.is_file() and file.suffix.lower() in {'.mp3','.wav','.mp4','.m4a','.ogg','.aac'}:errors.append('Bundled audio/video is prohibited')
-    manifest=json.loads((ROOT/'tools/harmony/plugins.json').read_text())
+    manifest=json.loads((ROOT/'tools/harmony/plugins.json').read_text(encoding='utf-8'))
     for name,spec in manifest['overrides'].items():
         if not re.fullmatch('[0-9a-f]{40}',spec['ref']):errors.append(f'Unpinned plugin: {name}')
     sdk=Path(os.environ.get('FLUTTER_OHOS_HOME',Path.home()/'Library/Developer/AcquireEnglish/flutter-ohos'))

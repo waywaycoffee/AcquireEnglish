@@ -10,8 +10,8 @@ TARGET = ROOT / 'apps/mobile_harmony'
 
 def prepare():
     TARGET.mkdir(parents=True, exist_ok=True)
-    manifest=json.loads((Path(__file__).parent/'plugins.json').read_text())
-    text=(SOURCE/'pubspec.yaml').read_text()
+    manifest=json.loads((Path(__file__).parent/'plugins.json').read_text(encoding='utf-8'))
+    text=(SOURCE/'pubspec.yaml').read_text(encoding='utf-8')
     if re.search(r'^dependency_overrides:', text, re.M):
         raise RuntimeError('Main profile now contains overrides; merge them explicitly first')
     for name in manifest.get('excluded_dev_dependencies', []):
@@ -24,15 +24,32 @@ def prepare():
     for name,spec in manifest['overrides'].items():
         text+=f'  {name}:\n    git:\n      url: {spec["url"]}\n      ref: {spec["ref"]}\n'
         if 'path' in spec:text+=f'      path: {spec["path"]}\n'
-    (TARGET/'pubspec.yaml').write_text(text)
+    (TARGET/'pubspec.yaml').write_text(text, encoding='utf-8')
+    version = re.search(r'^version:\s*([^+\s]+)\+(\d+)', text, re.M)
+    if version is None:
+        raise RuntimeError('Mobile pubspec has no version')
+    app_path = TARGET/'ohos/AppScope/app.json5'
+    app = json.loads(app_path.read_text(encoding='utf-8'))
+    app['app']['versionName'] = version[1]
+    app['app']['versionCode'] = int(version[2])
+    app_path.write_text(
+        json.dumps(app, ensure_ascii=False, indent=2) + '\n',
+        encoding='utf-8',
+    )
     for name in ['lib','assets','third_party']:
         link=TARGET/name
         if link.is_symlink():
             if link.readlink()!=Path('../mobile')/name:raise RuntimeError(f'Unexpected link: {name}')
+        elif link.is_file() and link.read_text(encoding='utf-8').strip()==f'../mobile/{name}':
+            # Git's Windows checkout for a mode-120000 symlink. The real
+            # Flutter-OH build runs in the documented macOS worktree.
+            continue
         elif link.exists():
             raise RuntimeError(f'Refusing to replace existing {name}')
         else:link.symlink_to(Path('../mobile')/name,target_is_directory=True)
-    (TARGET/'analysis_options.yaml').write_text('include: ../mobile/analysis_options.yaml\n')
+    (TARGET/'analysis_options.yaml').write_text(
+        'include: ../mobile/analysis_options.yaml\n', encoding='utf-8'
+    )
     print('Prepared Harmony profile sharing lib/assets with mobile; original pubspec untouched')
 
 if __name__=='__main__':prepare()
