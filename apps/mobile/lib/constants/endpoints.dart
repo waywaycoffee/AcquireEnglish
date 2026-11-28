@@ -194,6 +194,11 @@ class Endpoints {
   static String readingTapbook(String bookId) =>
       'api/reading/tapbooks/${Uri.encodeComponent(bookId)}';
 
+  /// Sentence tap-to-read (EchoFlow / nce-flow H5 kernel; not TapBook).
+  static const String readingNcePlayerDemo = 'api/reading/nce-player/demo';
+  static const String readingNcePlayerManifest =
+      'api/reading/nce-player/manifest';
+
   /// Aliyun DashScope (Qwen Audio) TTS — voices list + speech synthesis.
   static const String readingVoices = 'api/reading/voices';
   static const String readingSpeech = 'api/reading/speech';

@@ -3622,6 +3622,50 @@ class AcquireApiClient {
     return null;
   }
 
+  /// Demo sentence-player manifest (nce-flow kernel; no TTS pack required).
+  Future<Map<String, dynamic>?> getNcePlayerDemoManifest() async {
+    try {
+      final Response<dynamic> response =
+          await _dio.get(Endpoints.readingNcePlayerDemo);
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      rethrow;
+    }
+    return null;
+  }
+
+  /// Adapt ECS TTS pack → nce-player segment manifest.
+  Future<Map<String, dynamic>?> getNcePlayerManifest({
+    required String docId,
+    String? voice,
+    int pageIndex = 0,
+    String? title,
+  }) async {
+    final String id = docId.trim();
+    if (id.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.readingNcePlayerManifest,
+        queryParameters: <String, dynamic>{
+          'doc_id': id,
+          if ((voice ?? '').trim().isNotEmpty) 'voice': voice!.trim(),
+          'page_index': pageIndex,
+          if ((title ?? '').trim().isNotEmpty) 'title': title!.trim(),
+        },
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      rethrow;
+    }
+    return null;
+  }
+
   /// Resolve textbook lesson audio (netdisk raw URL + Baidu headers).
   Future<Map<String, dynamic>?> getReadingTextbookAudio(
     String bookId,

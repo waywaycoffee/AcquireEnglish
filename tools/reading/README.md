@@ -70,6 +70,10 @@ Next open / continuous play hits cached URLs — no phone-side synth storm.
 
 PDF → word hotspots + local TTS → `media/reading/tapbooks/`. See **[TAPBOOK.md](TAPBOOK.md)**.
 
+## Sentence tap-to-read (nce-flow / EchoFlow)
+
+课文/短文句子点读（与 TapBook **并存**）：[`docs/NCE_PLAYER.md`](../../docs/NCE_PLAYER.md)、[`tools/nce_flow/`](../nce_flow/)。
+
 ## On the 5060 Ti box
 
 **Production default:** `READING_TTS_PROVIDER=qwen3_local` — local **Qwen3-TTS**

@@ -66,6 +66,7 @@ import '../features/course_decompose/presentation/material_course_edit_screen.da
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
+import '../features/reading/presentation/nce_sentence_player_screen.dart';
 import '../features/reading/presentation/tap_picture_book_shelf_screen.dart';
 import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
@@ -759,6 +760,31 @@ GoRouter goRouter(Ref ref) {
       path: '/reading/tapbooks',
       builder: (BuildContext context, GoRouterState state) =>
           const TapPictureBookShelfScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/reading/nce-player',
+      builder: (BuildContext context, GoRouterState state) {
+        final String docId =
+            (state.uri.queryParameters['docId'] ?? '').trim();
+        final String voice =
+            (state.uri.queryParameters['voice'] ?? '').trim();
+        final String title =
+            (state.uri.queryParameters['title'] ?? '').trim();
+        final int pageIndex = int.tryParse(
+              state.uri.queryParameters['page'] ?? '',
+            ) ??
+            0;
+        final bool demo = state.uri.queryParameters['demo'] == '1' ||
+            state.uri.queryParameters['demo'] == 'true' ||
+            docId.isEmpty;
+        return NceSentencePlayerScreen(
+          docId: docId.isEmpty ? null : docId,
+          voice: voice.isEmpty ? null : voice,
+          pageIndex: pageIndex < 0 ? 0 : pageIndex,
+          title: title.isEmpty ? null : title,
+          demo: demo,
+        );
+      },
     ).fade(),
     GoRoute(
       path: '/material-courses',

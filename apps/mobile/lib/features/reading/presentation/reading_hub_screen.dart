@@ -270,6 +270,12 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
               onTap: () => Navigator.pop(sheetContext, 'tapbooks'),
             ),
             ListTile(
+              leading: const Icon(Icons.subtitles_outlined),
+              title: const Text('句子点读'),
+              subtitle: const Text('课文短文 · nce 内核（与绘本并存）'),
+              onTap: () => Navigator.pop(sheetContext, 'ncePlayer'),
+            ),
+            ListTile(
               leading: const Icon(Icons.collections_bookmark_outlined),
               title: const Text('我的教材课'),
               onTap: () => Navigator.pop(sheetContext, 'materials'),
@@ -320,6 +326,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
         unawaited(context.push('/reading/textbooks'));
       case 'tapbooks':
         unawaited(context.push('/reading/tapbooks'));
+      case 'ncePlayer':
+        unawaited(context.push('/reading/nce-player?demo=1'));
       case 'materials':
         unawaited(context.push('/material-courses'));
       case 'video':

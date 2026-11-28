@@ -149,3 +149,6 @@ docs/wordroot/__pycache__/
 tools/tapbook/.work/
 tools/tapbook/.venv-tapbook/
 services/api/media/reading/tapbooks/
+
+# EchoFlow / nce-flow upstream clone (player extracted under tools/nce_flow/player)
+tools/nce_flow/upstream/
