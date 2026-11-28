@@ -1,0 +1,87 @@
+# TapBook 点读绘本（5060 Ti 本机构建 → ECS）
+
+上游仓库已 vendored 到 [`tools/tapbook/`](../tapbook/)（[chaogevision/tapbook](https://github.com/chaogevision/tapbook)，**PolyForm Noncommercial**）。AcquireEnglish 不内嵌 TapBook Web 阅读器，而是：
+
+1. 在本机用 TapBook 脚本/Agent Skill 把 **PDF → 页面图 + OCR 词框 + Edge TTS 音频**；
+2. 用下方脚本整理为 `media/reading/tapbooks/{book_id}/`；
+3. ECS API `/api/reading/tapbooks` 下发带绝对 URL 的 `book.json`；
+4. App：**阅读 → 更多 → 互动点读绘本**（`/reading/tapbooks`）。
+
+音视频 **不进 APK**，走 OSS/ECS 公共媒体路径（与 K12 教材相同约定）。
+
+## 本机依赖（Windows / 5060 Ti）
+
+```powershell
+cd D:\AcquireEnglish
+
+# 一次性：Poppler + Tesseract（PDF 渲染 + OCR）
+# choco install poppler tesseract  # 或从官网安装并加入 PATH
+
+python -m venv tools\tapbook\.venv-tapbook
+tools\tapbook\.venv-tapbook\Scripts\pip install -r tools\tapbook\requirements.txt
+tools\tapbook\.venv-tapbook\Scripts\python -c "from importlib.metadata import version; print(version('edge-tts'))"
+# 期望：7.3.1
+```
+
+完整「分析主题 + 译句 + 构 book.json」步骤见上游 [`tools/tapbook/SKILL.md`](../tapbook/SKILL.md) 与 [`README.md`](../tapbook/README.md)。
+
+### 快速验收集成（免 PDF，用官方样例）
+
+```powershell
+Expand-Archive -Force tools\tapbook\examples\monsters-on-wheels-interactive.zip `
+  tools\tapbook\.work\monsters
+
+tools\tapbook\.venv-tapbook\Scripts\python tools\tapbook\scripts\validate_book.py `
+  --book-json tools\tapbook\.work\monsters\book.json `
+  --root tools\tapbook\.work\monsters
+
+python tools\reading\tapbook_package_export.py tools\tapbook\.work\monsters
+# 输出：services\api\media\reading\tapbooks\tap-monsters-on-wheels\
+
+python tools\reading\tapbook_upload_to_ecs.py `
+  services\api\media\reading\tapbooks\tap-monsters-on-wheels
+```
+
+本地 API 调试：把 export 目录留在 `services/api/media/reading/tapbooks/`，并在同目录写 `catalog.json`（upload 脚本会在 ECS 上合并；本机可手抄 `manifest.ae.json` 里的 `catalog_entry`）。
+
+## PDF → 新绘本（生产）
+
+1. **渲染与 OCR**：`tools/tapbook/scripts/render_pdf.py`（需 Poppler + Tesseract）。
+2. **补全书稿**：按 SKILL 填 `book.json`（词框、句子范围、中文释义等）。
+3. **TTS**：`tools/tapbook/scripts/generate_audio.py`（Edge TTS，本机出 MP3）。
+4. **校验 + 静态包**：`validate_book.py` → `package_book.py`。
+5. **入库 AcquireEnglish**：`tapbook_package_export.py` → `tapbook_upload_to_ecs.py`。
+
+可选：后续可增加与 `tools/reading/tts_worker.py` 同类的 **本机队列 worker**，由 ECS 触发构建任务并回写 `media/reading/tapbooks/`（当前垂直切片为手动/脚本入库）。
+
+## ECS 布局
+
+```text
+media/reading/tapbooks/
+  catalog.json
+  tap-{slug}/
+    book.json
+    manifest.ae.json
+    cover.jpg
+    assets/page-001.jpg
+    audio/words/en/*.mp3
+    audio/pages/...
+```
+
+## App 入口
+
+| 入口 | 路径 |
+|------|------|
+| 阅读书架「更多」 | **互动点读绘本** |
+| 深链 | `/reading/tapbooks` |
+| 单本 API | `GET /api/reading/tapbooks/{book_id}` |
+
+## 许可说明
+
+- **TapBook 软件**（脚本、阅读器资产）：PolyForm Noncommercial — 见 [`tools/tapbook/LICENSE`](../tapbook/LICENSE)。
+- **绘本正文与插图**：版权归原出版社/作者；运营入库前需自行确认授权（K12/商业绘本勿进公共目录）。
+- 示例 *Monsters on Wheels* 仅供管线演示，见 [`examples/SAMPLE-CONTENT-NOTICE.txt`](../tapbook/examples/SAMPLE-CONTENT-NOTICE.txt)。
+
+## Gitignore
+
+不提交：`tools/tapbook/.work/`、`tools/tapbook/.venv-tapbook/`、大体积 `services/api/media/reading/tapbooks/**` 构建产物。

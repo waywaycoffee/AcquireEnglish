@@ -70,6 +70,8 @@ deploy/_openapi_prod.json
 third_party/LiveTalking/
 third_party/MuseTalk/
 deploy/gpu-box-ollama/models/
+tools/qwen3_tts/models/
+tools/qwen3_tts/.venv/
 deploy/gpu-box-ollama/wheels/
 deploy/gpu-box-ollama/*.log
 deploy/gpu-box-ollama/*.err
@@ -141,3 +143,8 @@ tmp/reading_tts_worker.err.log
 # Wordroot: keep zip in git, not unzipped sqlite / local caches
 docs/wordroot/roots.db
 docs/wordroot/__pycache__/
+
+# TapBook local worker / staged packages (media stays on ECS)
+tools/tapbook/.work/
+tools/tapbook/.venv-tapbook/
+services/api/media/reading/tapbooks/
