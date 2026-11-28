@@ -61,6 +61,21 @@
         color: var(--accent);
         border: 1px solid #35507a;
       }
+      .btn-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+      .btn-stack .btn { width: 100%; }
+      .ver-label {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
       .meta { margin-top: 28px; color: var(--muted); font-size: 13px; }
       .meta code { color: #dbeafe; }
       a { color: var(--accent); }
@@ -104,12 +119,24 @@
         <section class="card">
           <h2>Android</h2>
           <p>
-            包名 <code>com.acquire.english</code> · 正式签名 Release APK<br />
-            当前版本 <code>0.2.275+298</code>。首次安装需允许「未知来源 / 安装未知应用」。打开 App 后会自动检查官网新版本。
+          <p>
+            提供<strong>新版</strong>与<strong>旧版</strong>对照安装。首次安装需允许「未知来源 / 安装未知应用」。
+            新版在本 Mac 打包（含后续 iOS）。
           </p>
-          <a class="btn android" href="/downloads/AcquireEnglish-android-latest.apk">
-            下载 Android APK
-          </a>
+          <div class="btn-stack">
+            <div>
+              <span class="ver-label">新版 · 侧栏改版 · com.acquire.english</span>
+              <a class="btn android" href="/downloads/AcquireEnglish-android-latest.apk">
+                下载新版 0.2.280+303
+              </a>
+            </div>
+            <div>
+              <span class="ver-label">旧版对照 · com.acquire.english.legacy</span>
+              <a class="btn ghost" href="/downloads/AcquireEnglish-legacy-compare.apk">
+                下载旧版对照
+              </a>
+            </div>
+          </div>
         </section>
 
         <section class="card">

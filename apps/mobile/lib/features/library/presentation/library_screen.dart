@@ -64,6 +64,7 @@ import 'dub_clip_hub.dart';
 import 'library_browse.dart';
 import 'library_catalog_provider.dart';
 import 'library_mock_data.dart';
+import 'local_files_hub_screen.dart';
 import 'video_difficulty_provider.dart';
 import 'widgets/course_episode_tile.dart';
 import 'widgets/course_overview_card.dart';
@@ -71,6 +72,7 @@ import 'widgets/course_resource_directory_dialog.dart';
 import 'widgets/library_course_card.dart';
 import 'widgets/library_course_list_item.dart';
 import 'widgets/library_feed_card.dart';
+import 'widgets/video_home_categories_view.dart';
 
 export 'library_browse.dart'
     show LibraryCourseSort, LibraryCourseViewMode;
@@ -128,6 +130,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   String? cefrFilter;
   String query = '';
   bool editMode = false;
+  /// When true, show classic B站 shelf/list instead of Pencil video-home rows.
+  bool preferClassicLibrary = false;
   bool showScrollToTop = false;
   Timer? _biliSearchDebounce;
   bool _biliSearching = false;
@@ -524,12 +528,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     final bool canContinueLearning =
         ref.watch(continueLearningTargetProvider) != null;
+    final bool showVideoHome = !showImport &&
+        !showDetail &&
+        !editMode &&
+        !widget.selectForStudy &&
+        !preferClassicLibrary &&
+        shelfTab == LibraryShelfTab.bilibili &&
+        query.trim().isEmpty;
     return PadScaffold(
       // Always show: morphs to「补字幕」while fill jobs run (detail + list).
       showContinueLearning: !widget.selectForStudy,
       showNavigation: !widget.selectForStudy,
       currentDestination: AppNavDestination.library,
-      topBar: PadTopBar(
+      // Pencil video-home owns its chrome; avoid double headers.
+      topBar: showVideoHome
+          ? null
+          : PadTopBar(
         title: showImport
             ? '导入影视'
             : showDetail
@@ -1444,6 +1458,23 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 ),
 
               ],
+            )
+          : showVideoHome
+          ? SafeArea(
+              bottom: false,
+              child: VideoHomeCategoriesView(
+                courses: shelfCourses,
+                onOpenCourse: _handleCourseTap,
+                onSearchTap: () {
+                  setState(() => preferClassicLibrary = true);
+                },
+                onFilesTap: () {
+                  context.push(LocalFilesHubScreen.route);
+                },
+                onMore: (_) {
+                  setState(() => preferClassicLibrary = true);
+                },
+              ),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

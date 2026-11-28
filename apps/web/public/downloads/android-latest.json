@@ -1,11 +1,11 @@
 {
-  "version": "0.2.275",
-  "version_code": 298,
-  "apk_name": "AcquireEnglish-android-0.2.275+298.apk",
+  "version": "0.2.280",
+  "version_code": 303,
+  "apk_name": "AcquireEnglish-android-0.2.280+303.apk",
   "apk_url": "https://acquireenglish.curlhairai.com/downloads/AcquireEnglish-android-latest.apk",
-  "sha256": "9093fb9975129e3d574c07980c2ec535f9b0f2e727cb7d58e5e74977d08e5a5b",
+  "sha256": "98d34d78b2fca62d4d19d63d066586759f5158c63ff228413a915cc3cdc8b110",
   "force": true,
   "min_version_code": 293,
-  "notes": "首页改为「今日学习」配额；词书架扁平化与开源分类直达；K12 教材封面与 PDF 翻页同步朗读；影集字幕匹配与复习打分按钮可见性修复。",
-  "published_at": "2026-11-27T06:06:12+08:00"
+  "notes": "全新侧栏导航（首页·课程·视频·口语·阅读·收藏·历史）；本 Mac 打包。官网另提供旧版对照包可双装。",
+  "published_at": "2026-11-28T14:09:38+08:00"
 }
