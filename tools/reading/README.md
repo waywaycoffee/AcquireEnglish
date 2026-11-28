@@ -13,6 +13,29 @@ python tools/reading/seed_book_covers.py --upload
 App shelf calls `POST /api/reading/covers/ensure` in the background and shows
 the ECS URL (cloth hardcover fallback if missing).
 
+## Chapter illustrations (公版插图)
+
+Licensed chapter art only — **no** random image search / fan art.
+
+1. **Preferred**: Project Gutenberg illustrated HTML (extracted when this PC can
+   reach gutenberg.org).
+2. **Fallback**: curated Wikimedia Commons file titles in
+   `tools/reading/illustrations_catalog.json` (Denslow / Tenniel for 绿野仙踪 & 爱丽丝).
+3. **Manual**: optional `illustrations_manual.json` beside the seed script.
+
+Seed + upload (same host as covers):
+
+```powershell
+python tools/reading/seed_chapter_illustrations.py --upload
+```
+
+Assets land at `media/reading/illustrations/{slug}/manifest.json` + `chNN.jpg|png`.
+App: `GET /api/reading/illustrations/manifest?doc_id=` — reader shows a chapter
+header illustration on the first page of each chapter (graceful skip if missing).
+
+Proof books today: `se:l-frank-baum/the-wonderful-wizard-of-oz`,
+`se:lewis-carroll/alices-adventures-in-wonderland`.
+
 ## Long novels (绿野仙踪 class)
 
 App shelves the book → `POST /api/reading/speech/book-pregen` splits the whole
@@ -41,9 +64,20 @@ cache `media/reading/tts/` and writes pack JSON:
 
 Next open / continuous play hits cached URLs — no phone-side synth storm.
 
+## Tap-to-read picture books (TapBook)
+
+PDF → word hotspots + local TTS → `media/reading/tapbooks/`. See **[TAPBOOK.md](TAPBOOK.md)**.
+
 ## On the 5060 Ti box
 
-CosyVoice 是**云端 API**（DashScope），本机不装权重；本机跑的是 **worker 排队 + 代合成 + 写回 ECS 缓存**。
+默认 CosyVoice 走 **DashScope 云端 API**。可选本机 **Qwen3-TTS**（权重在 `tools/qwen3_tts/models/`，见该目录 README）：
+
+```powershell
+$env:READING_TTS_PROVIDER = "qwen3_local"
+python tools\reading\tts_worker.py
+```
+
+否则本机跑的是 **worker 排队 + 代合成 + 写回 ECS 缓存**（云端或 `DASHSCOPE_API_KEY` 本机调 API）。
 
 一次性注册登录自启：
 

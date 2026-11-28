@@ -189,6 +189,11 @@ class Endpoints {
   static String readingTextbookAudio(String bookId, int seq) =>
       'api/reading/textbooks/${Uri.encodeComponent(bookId)}/audio/$seq';
 
+  /// TapBook interactive picture books (PDF pipeline → word hotspots + audio).
+  static const String readingTapbooks = 'api/reading/tapbooks';
+  static String readingTapbook(String bookId) =>
+      'api/reading/tapbooks/${Uri.encodeComponent(bookId)}';
+
   /// Aliyun DashScope (Qwen Audio) TTS — voices list + speech synthesis.
   static const String readingVoices = 'api/reading/voices';
   static const String readingSpeech = 'api/reading/speech';
@@ -203,6 +208,8 @@ class Endpoints {
   static const String readingCoversResolve = 'api/reading/covers/resolve';
   static const String readingCoversSeedClassics =
       'api/reading/covers/seed-classics';
+  static const String readingIllustrationsManifest =
+      'api/reading/illustrations/manifest';
   static const String pregenSentences = 'api/pregen/sentences';
   static String pregenVocab(String word) =>
       'api/pregen/vocab/${Uri.encodeComponent(word)}';

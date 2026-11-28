@@ -3593,6 +3593,35 @@ class AcquireApiClient {
     return null;
   }
 
+  Future<List<Map<String, dynamic>>> listReadingTapbooks() async {
+    final Response<dynamic> response =
+        await _dio.get(Endpoints.readingTapbooks);
+    final Object? books =
+        response.data is Map ? (response.data as Map)['books'] : null;
+    if (books is! List) return const <Map<String, dynamic>>[];
+    return books
+        .whereType<Map>()
+        .map((Map<dynamic, dynamic> row) => Map<String, dynamic>.from(row))
+        .toList(growable: false);
+  }
+
+  Future<Map<String, dynamic>?> getReadingTapbook(String bookId) async {
+    final String id = bookId.trim();
+    if (id.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.readingTapbook(id),
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      rethrow;
+    }
+    return null;
+  }
+
   /// Resolve textbook lesson audio (netdisk raw URL + Baidu headers).
   Future<Map<String, dynamic>?> getReadingTextbookAudio(
     String bookId,
@@ -3918,6 +3947,32 @@ class AcquireApiClient {
       final Object? data = response.data;
       if (data is Map<String, dynamic>) return data;
       if (data is Map) return Map<String, dynamic>.from(data);
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>?> readingIllustrationsManifest({
+    required String docId,
+  }) async {
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.readingIllustrationsManifest,
+        queryParameters: <String, dynamic>{'doc_id': docId.trim()},
+        options: Options(
+          receiveTimeout: const Duration(seconds: 40),
+          extra: const <String, Object>{
+            'dio_cache_interceptor_force_refresh': false,
+          },
+        ),
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+      return null;
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
       return null;
     } catch (_) {
       return null;
