@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../authentication/presentation/auth_session.dart';
 import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -14,6 +15,7 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../data/reading_catalog.dart';
+import '../data/reading_ebooks_client.dart';
 import '../domain/reading_doc.dart';
 import 'reading_library_provider.dart';
 
@@ -226,9 +228,28 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
     }
     setState(() => _downloadingId = entry.id);
     try {
-      final ReadingDoc doc = await ref
-          .read(readingCatalogClientProvider)
-          .downloadEntry(kind: source.kind, entry: entry);
+      late final ReadingDoc doc;
+      if (entry.id.startsWith('ebook-')) {
+        final String token = ref.read(authSessionProvider).accessToken.trim();
+        if (token.isEmpty) {
+          throw StateError('请先登录后再同步云端电子书');
+        }
+        final ReadingEbooksClient ebooks = ReadingEbooksClient(
+          apiBaseUrl: ref
+              .read(learningSettingsProvider)
+              .resolvedCloudApiBaseUrl,
+          accessToken: token,
+        );
+        try {
+          doc = await ebooks.downloadBook(entry.id);
+        } finally {
+          ebooks.close();
+        }
+      } else {
+        doc = await ref
+            .read(readingCatalogClientProvider)
+            .downloadEntry(kind: source.kind, entry: entry);
+      }
       await ref
           .read(readingLibraryProvider.notifier)
           .addDoc(doc, checkQuota: false);
@@ -277,7 +298,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
             ? '在线书库'
             : (_stack.isEmpty ? _source!.title : _stack.last.title),
         description: atRoot
-            ? 'Standard Ebooks 名著 · Book Dash 绘本 · VOA Learning English'
+            ? '名著 · 绘本 · VOA · Lit2Go · News in Levels · BBC · OpenStax'
             : _source!.licenseNote,
         leading: PadBackButton(onPressed: _pop),
         actions: <Widget>[
@@ -307,7 +328,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
               itemBuilder: (BuildContext context, int index) {
                 if (index == 0) {
                   return Text(
-                    '按需下载到本机书架。名著、绘本和 VOA 短文可直接加入阅读。',
+                    '按需下载到本机书架。已授权源可直接入库阅读。',
                     style: TextStyle(
                       height: 1.45,
                       color: AppDesignTokens.textSecondary,

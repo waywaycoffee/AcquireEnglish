@@ -14,13 +14,15 @@ import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
+import '../../settings/presentation/settings_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
 import '../data/reading_catalog.dart';
+import '../data/reading_ebooks_client.dart';
 import '../data/reading_fingerprint.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_ingest.dart';
@@ -340,10 +342,10 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
       unawaited(context.push(target));
       return;
     }
-    final ReadingDoc? existing = ref
-        .read(readingLibraryProvider)
-        .docById(entry.stableDocId);
-    if (existing != null) {
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    final ReadingDoc? existing =
+        library.docById(entry.id) ?? library.docById(entry.stableDocId);
+    if (existing != null && existing.hasBody) {
       await _openBook(context, existing);
       return;
     }
@@ -356,9 +358,7 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     }
     setState(() => _downloadingId = entry.id);
     try {
-      final ReadingDoc doc = await ref
-          .read(readingCatalogClientProvider)
-          .downloadEntry(kind: kind, entry: entry);
+      final ReadingDoc doc = await _downloadCatalogOrEbook(kind, entry);
       await ref
           .read(readingLibraryProvider.notifier)
           .addDoc(doc, checkQuota: false);
@@ -372,6 +372,36 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     } finally {
       if (mounted) setState(() => _downloadingId = null);
     }
+  }
+
+  Future<ReadingDoc> _downloadCatalogOrEbook(
+    ReadingCatalogKind kind,
+    ReadingCatalogEntry entry,
+  ) async {
+    if (entry.id.startsWith('ebook-')) {
+      final String token = ref.read(authSessionProvider).accessToken.trim();
+      if (token.isEmpty) {
+        throw StateError('请先登录后再同步云端电子书');
+      }
+      final String base = ref
+          .read(learningSettingsProvider)
+          .resolvedCloudApiBaseUrl;
+      final ReadingEbooksClient client = ReadingEbooksClient(
+        apiBaseUrl: base,
+        accessToken: token,
+      );
+      try {
+        return await client.downloadBook(entry.id);
+      } finally {
+        client.close();
+      }
+    }
+    if (entry.id.startsWith('starter-')) {
+      return ref.read(readingCatalogClientProvider).downloadStarter(entry.id);
+    }
+    return ref
+        .read(readingCatalogClientProvider)
+        .downloadEntry(kind: kind, entry: entry);
   }
 
   Future<void> _openBook(BuildContext context, ReadingDoc doc) async {

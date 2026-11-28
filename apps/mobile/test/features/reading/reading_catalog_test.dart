@@ -1,4 +1,5 @@
 import 'package:common_learn_english/features/reading/data/reading_catalog.dart';
+import 'package:common_learn_english/features/reading/data/reading_licensed_sources.dart';
 import 'package:common_learn_english/features/reading/data/reading_open_sources.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -230,6 +231,78 @@ I’m sleepy! I need a good branch for a bed!
         ).wireService,
         isTrue,
       );
+    });
+  });
+
+  group('licensed sources', () {
+    test('catalog lists authorized source kinds', () {
+      final Set<ReadingCatalogKind> kinds = kReadingCatalogSources
+          .map((ReadingCatalogSource s) => s.kind)
+          .toSet();
+      expect(kinds.contains(ReadingCatalogKind.lit2go), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.freekids), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.newsinlevels), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.bbc), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.openstax), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.libretexts), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.icdl), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.eslreading), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.commonlit), isTrue);
+      expect(kinds.contains(ReadingCatalogKind.contemporary), isTrue);
+      expect(kContemporaryNovelEntries, isNotEmpty);
+      expect(kContemporaryNovelEntries.first.id, startsWith('ebook-'));
+    });
+
+    test('parses Lit2Go book index and chapter text', () {
+      const String html = '''
+<a href="https://etc.usf.edu/lit2go/74/alices-adventures-in-wonderland/">Alice’s Adventures in Wonderland</a>
+<a href="https://etc.usf.edu/lit2go/11/the-adventures-of-huckleberry-finn/">The Adventures of Huckleberry Finn</a>
+''';
+      final List<Lit2GoBookRef> books = parseLit2GoBooksPage(html);
+      expect(books, hasLength(2));
+      expect(books.map((Lit2GoBookRef b) => b.id).toSet(), <String>{'11', '74'});
+      expect(books.first.title.toLowerCase(), contains('alice'));
+      const String chapter = '''
+<div class="passage">
+<p>Alice was beginning to get very tired of sitting by her sister on the bank.</p>
+<p>So she was considering in her own mind whether the pleasure of making a daisy-chain.</p>
+</div>
+''';
+      expect(
+        parseLit2GoChapterText(chapter),
+        contains('Alice was beginning'),
+      );
+    });
+
+    test('parses News in Levels RSS by level', () {
+      const String xml = '''
+<rss><channel>
+<item><title>Big Storm – level 1</title><link>https://www.newsinlevels.com/products/big-storm/</link></item>
+<item><title>Big Storm – level 2</title><link>https://www.newsinlevels.com/products/big-storm-2/</link></item>
+<item><title>Markets Rise – level 3</title><link>https://www.newsinlevels.com/products/markets-rise/</link></item>
+</channel></rss>
+''';
+      expect(parseNewsInLevelsRss(xml, levelFilter: 'level-1'), hasLength(1));
+      expect(parseNewsInLevelsRss(xml, levelFilter: 'level-3').single.id, 'markets-rise');
+    });
+
+    test('parses Free Kids Books WP JSON posts', () {
+      const String raw = '''
+[{"id":12,"link":"https://freekidsbooks.org/sample-book/","title":{"rendered":"Sample Book"},"content":{"rendered":"<p>Once upon a time there was a brave little mouse who lived in a warm kitchen near the garden.</p>"},"excerpt":{"rendered":""}}]
+''';
+      final List<FreeKidsPost> posts = parseFreeKidsWpPostsJson(raw);
+      expect(posts, hasLength(1));
+      expect(posts.single.title, 'Sample Book');
+      expect(posts.single.text, contains('brave little mouse'));
+    });
+
+    test('parses OpenStax books API items', () {
+      const String raw = '''
+{"items":[{"id":99,"title":"Biology 2e","slug":"biology-2e","meta":{"search_description":"College biology"}}]}
+''';
+      final List<OpenStaxBookRef> books = parseOpenStaxBooksJson(raw);
+      expect(books, hasLength(1));
+      expect(books.single.url, contains('biology-2e'));
     });
   });
 }
