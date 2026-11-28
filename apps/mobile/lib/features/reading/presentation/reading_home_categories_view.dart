@@ -11,7 +11,7 @@ import '../data/reading_cover_cache.dart';
 import '../data/reading_home_taxonomy.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
-import 'reading_catalog_screen.dart';
+import 'reading_catalog_provider.dart';
 
 /// Reading home as video-style category rows: books as covers, no wood shelf.
 class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
@@ -368,7 +368,7 @@ class _ReadingHomeCategoriesViewState
             kind: ReadingCatalogKind.standardebooks,
             badge: 'A1',
             loading: _loadingCatalog && _starters.isEmpty,
-            onMore: () => context.push('/reading/catalog'),
+            onMore: () => context.push('/reading/catalog?starters=1'),
           ),
           _catalogSection(
             title: '名著精选',

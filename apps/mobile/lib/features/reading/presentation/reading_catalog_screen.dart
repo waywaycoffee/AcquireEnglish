@@ -7,33 +7,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../authentication/presentation/auth_session.dart';
 import '../../membership/domain/module_access.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
-import '../../settings/presentation/settings_provider.dart';
 import '../data/reading_catalog.dart';
-import '../data/reading_ebooks_client.dart';
 import '../domain/reading_doc.dart';
+import 'reading_catalog_download.dart';
+import 'reading_catalog_provider.dart';
 import 'reading_library_provider.dart';
 
-final Provider<ReadingCatalogClient> readingCatalogClientProvider =
-    Provider<ReadingCatalogClient>(
-      (Ref ref) => ReadingCatalogClient(
-        apiBaseUrl: ref.watch(learningSettingsProvider).resolvedCloudApiBaseUrl,
-      ),
-    );
-
 class ReadingCatalogScreen extends ConsumerStatefulWidget {
-  const ReadingCatalogScreen({super.key, this.initialKind, this.initialPath});
+  const ReadingCatalogScreen({
+    super.key,
+    this.initialKind,
+    this.initialPath,
+    this.openStarters = false,
+  });
 
   /// Open this source immediately (from the reading home columns).
   final ReadingCatalogKind? initialKind;
 
   /// After the source root loads, open the folder with this path.
   final String? initialPath;
+
+  /// Open the free starter list instead of the source index.
+  final bool openStarters;
 
   @override
   ConsumerState<ReadingCatalogScreen> createState() =>
@@ -52,6 +52,12 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.openStarters) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_openStarters());
+      });
+      return;
+    }
     final ReadingCatalogKind? kind = widget.initialKind;
     if (kind == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -82,8 +88,47 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
     }
   }
 
+  bool _showingStarters = false;
+
+  Future<void> _openStarters() async {
+    setState(() {
+      _showingStarters = true;
+      _source = null;
+      _stack.clear();
+      _loading = true;
+      _error = null;
+      _entries = null;
+    });
+    try {
+      final List<ReadingCatalogEntry> entries = await ref
+          .read(readingCatalogClientProvider)
+          .listStarterEntries();
+      if (!mounted) return;
+      setState(() {
+        _entries = entries;
+        _loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = '加载失败：$e';
+      });
+    }
+  }
+
   Future<void> _openSource(ReadingCatalogSource source) async {
+    _showingStarters = false;
     if (!source.downloadable) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '「${source.title}」仅外链浏览；可在浏览器下载 EPUB/TXT 后，用阅读页「导入」加入书架。',
+            ),
+          ),
+        );
+      }
       final String? url = source.externalUrl;
       if (url != null) {
         await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -143,6 +188,13 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
   }
 
   void _pop() {
+    if (_showingStarters) {
+      _showingStarters = false;
+      _entries = null;
+      _error = null;
+      setState(() {});
+      return;
+    }
     if (_source == null) {
       context.pop();
       return;
@@ -201,7 +253,8 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
 
   Future<void> _download(ReadingCatalogEntry entry) async {
     final ReadingCatalogSource? source = _source;
-    if (source == null || _downloadingId != null) return;
+    if (_downloadingId != null) return;
+    if (source == null && !_showingStarters) return;
     if (entry.kind == ReadingCatalogEntryKind.folder) {
       await _openFolder(entry);
       return;
@@ -217,7 +270,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
     final bool freeEntry =
         isFreeReadingPreviewDocId(entry.stableDocId) ||
         isFreeReadingPreviewDocId(entry.id);
-    if (!freeEntry) {
+    if (!freeEntry && !_showingStarters) {
       final bool unlocked = await resolveModuleUnlocked(ref, 'reading');
       if (!unlocked) {
         if (mounted) {
@@ -228,28 +281,14 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
     }
     setState(() => _downloadingId = entry.id);
     try {
-      late final ReadingDoc doc;
-      if (entry.id.startsWith('ebook-')) {
-        final String token = ref.read(authSessionProvider).accessToken.trim();
-        if (token.isEmpty) {
-          throw StateError('请先登录后再同步云端电子书');
-        }
-        final ReadingEbooksClient ebooks = ReadingEbooksClient(
-          apiBaseUrl: ref
-              .read(learningSettingsProvider)
-              .resolvedCloudApiBaseUrl,
-          accessToken: token,
-        );
-        try {
-          doc = await ebooks.downloadBook(entry.id);
-        } finally {
-          ebooks.close();
-        }
-      } else {
-        doc = await ref
-            .read(readingCatalogClientProvider)
-            .downloadEntry(kind: source.kind, entry: entry);
-      }
+      final ReadingCatalogKind kind = _showingStarters
+          ? ReadingCatalogKind.onestop
+          : source!.kind;
+      final ReadingDoc doc = await downloadReadingCatalogEntry(
+        ref,
+        kind: kind,
+        entry: entry,
+      );
       await ref
           .read(readingLibraryProvider.notifier)
           .addDoc(doc, checkQuota: false);
@@ -278,26 +317,111 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
       );
     } catch (e) {
       if (!mounted) return;
+      final String message = '$e';
+      if (message.contains('请先登录')) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(message),
+            action: SnackBarAction(
+              label: '去登录',
+              onPressed: () => context.push('/auth/login'),
+            ),
+          ),
+        );
+        return;
+      }
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('下载失败：$e')));
+      ).showSnackBar(SnackBar(content: Text('下载失败：$message')));
     } finally {
       if (mounted) setState(() => _downloadingId = null);
     }
   }
 
+  Widget _buildEntryList() {
+    return ListView.separated(
+      padding: const EdgeInsets.all(20),
+      itemCount: _entries!.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      itemBuilder: (BuildContext context, int index) {
+        final ReadingCatalogEntry entry = _entries![index];
+        final bool busy = _downloadingId == entry.id;
+        final bool folder = entry.kind == ReadingCatalogEntryKind.folder;
+        return Material(
+          color: AppDesignTokens.appWhite,
+          borderRadius: BorderRadius.circular(16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: AppDesignTokens.borderGray),
+            ),
+            leading: Icon(
+              folder
+                  ? Icons.folder_outlined
+                  : entry.kind == ReadingCatalogEntryKind.ebook
+                  ? Icons.menu_book_outlined
+                  : Icons.article_outlined,
+              color: AppDesignTokens.brandGreenDark,
+            ),
+            title: Text(
+              entry.displayTitle,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+            subtitle: Text(
+              <String>[
+                if (entry.level.isNotEmpty) entry.level,
+                if (entry.subtitle.isNotEmpty &&
+                    entry.kind == ReadingCatalogEntryKind.folder)
+                  entry.subtitle,
+                if (entry.subtitle.isNotEmpty &&
+                    entry.kind != ReadingCatalogEntryKind.folder &&
+                    entry.kind != ReadingCatalogEntryKind.article)
+                  entry.subtitle,
+                if (entry.kind == ReadingCatalogEntryKind.article &&
+                    entry.subtitle.isNotEmpty)
+                  entry.subtitle.length > 60
+                      ? '${entry.subtitle.substring(0, 60)}…'
+                      : entry.subtitle,
+              ].join(' · '),
+            ),
+            trailing: folder
+                ? const Icon(Icons.chevron_right_rounded)
+                : busy
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : TextButton(
+                    onPressed: () => unawaited(_download(entry)),
+                    child: const Text('下载'),
+                  ),
+            onTap: busy ? null : () => unawaited(_download(entry)),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool atRoot = _source == null;
+    final bool atRoot = _source == null && !_showingStarters;
     final ReadingCatalogClient client = ref.watch(readingCatalogClientProvider);
     return PadScaffold(
       currentDestination: AppNavDestination.reading,
       showContinueLearning: false,
       topBar: PadTopBar(
-        title: atRoot
+        title: _showingStarters
+            ? '免费入门短文'
+            : atRoot
             ? '在线书库'
             : (_stack.isEmpty ? _source!.title : _stack.last.title),
-        description: atRoot
+        description: _showingStarters
+            ? '无需会员即可下载到书架 · 体验查词与阅读'
+            : atRoot
             ? '名著主库（中国著作权过滤）· 分级新闻 · 已授权源 · 外链不入库'
             : _source!.licenseNote,
         leading: PadBackButton(onPressed: _pop),
@@ -320,10 +444,18 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
             ),
         ],
       ),
-      body: atRoot
+      body: _showingStarters
+          ? (_loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!, textAlign: TextAlign.center))
+              : (_entries == null || _entries!.isEmpty)
+              ? const Center(child: Text('暂无入门短文'))
+              : _buildEntryList())
+          : atRoot
           ? ListView.separated(
               padding: const EdgeInsets.all(20),
-              itemCount: kMemberReadingCatalogSources.length + 1,
+              itemCount: kMemberReadingCatalogSources.length + 2,
               separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (BuildContext context, int index) {
                 if (index == 0) {
@@ -335,9 +467,38 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                     ),
                   );
                 }
+                if (index == 1) {
+                  return Material(
+                    color: AppDesignTokens.appWhite,
+                    borderRadius: BorderRadius.circular(16),
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: AppDesignTokens.borderGray),
+                      ),
+                      leading: Icon(
+                        Icons.school_outlined,
+                        color: AppDesignTokens.brandGreenDark,
+                      ),
+                      title: Text(
+                        '免费入门短文',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '5 篇体验阅读 · 无需会员 · 点进即可下载',
+                        style: TextStyle(color: AppDesignTokens.textSecondary),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => unawaited(_openStarters()),
+                    ),
+                  );
+                }
                 final List<ReadingCatalogSource> sources =
                     kMemberReadingCatalogSources;
-                final ReadingCatalogSource source = sources[index - 1];
+                final ReadingCatalogSource source = sources[index - 2];
                 return Material(
                   color: AppDesignTokens.appWhite,
                   borderRadius: BorderRadius.circular(16),
@@ -411,72 +572,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                 ),
               ),
             )
-          : ListView.separated(
-              padding: const EdgeInsets.all(20),
-              itemCount: _entries!.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 8),
-              itemBuilder: (BuildContext context, int index) {
-                final ReadingCatalogEntry entry = _entries![index];
-                final bool busy = _downloadingId == entry.id;
-                final bool folder =
-                    entry.kind == ReadingCatalogEntryKind.folder;
-                return Material(
-                  color: AppDesignTokens.appWhite,
-                  borderRadius: BorderRadius.circular(16),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(color: AppDesignTokens.borderGray),
-                    ),
-                    leading: Icon(
-                      folder
-                          ? Icons.folder_outlined
-                          : entry.kind == ReadingCatalogEntryKind.ebook
-                          ? Icons.menu_book_outlined
-                          : Icons.article_outlined,
-                      color: AppDesignTokens.brandGreenDark,
-                    ),
-                    title: Text(
-                      entry.displayTitle,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    subtitle: Text(
-                      <String>[
-                        if (entry.level.isNotEmpty) entry.level,
-                        if (entry.subtitle.isNotEmpty &&
-                            entry.kind == ReadingCatalogEntryKind.folder)
-                          entry.subtitle,
-                        if (entry.subtitle.isNotEmpty &&
-                            entry.kind != ReadingCatalogEntryKind.folder &&
-                            entry.kind != ReadingCatalogEntryKind.article)
-                          entry.subtitle,
-                        if (entry.kind == ReadingCatalogEntryKind.article &&
-                            entry.subtitle.isNotEmpty)
-                          entry.subtitle.length > 60
-                              ? '${entry.subtitle.substring(0, 60)}…'
-                              : entry.subtitle,
-                      ].join(' · '),
-                    ),
-                    trailing: folder
-                        ? const Icon(Icons.chevron_right_rounded)
-                        : busy
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : TextButton(
-                            onPressed: () => unawaited(_download(entry)),
-                            child: const Text('下载'),
-                          ),
-                    onTap: busy ? null : () => unawaited(_download(entry)),
-                  ),
-                );
-              },
-            ),
+          : _buildEntryList(),
     );
   }
 }

@@ -22,15 +22,14 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
 import '../data/reading_catalog.dart';
-import '../data/reading_ebooks_client.dart';
 import '../data/reading_fingerprint.dart';
+import 'reading_catalog_download.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_ingest.dart';
 import '../data/reading_netdisk_import.dart';
 import '../data/reading_pdf_import.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
-import 'reading_catalog_screen.dart';
 import 'reading_home_categories_view.dart';
 import 'reading_book_prep_provider.dart';
 import 'reading_cold_start.dart';
@@ -365,7 +364,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     }
     setState(() => _downloadingId = entry.id);
     try {
-      final ReadingDoc doc = await _downloadCatalogOrEbook(kind, entry);
+      final ReadingDoc doc = await downloadReadingCatalogEntry(
+        ref,
+        kind: kind,
+        entry: entry,
+      );
       await ref
           .read(readingLibraryProvider.notifier)
           .addDoc(doc, checkQuota: false);
@@ -379,36 +382,6 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     } finally {
       if (mounted) setState(() => _downloadingId = null);
     }
-  }
-
-  Future<ReadingDoc> _downloadCatalogOrEbook(
-    ReadingCatalogKind kind,
-    ReadingCatalogEntry entry,
-  ) async {
-    if (entry.id.startsWith('ebook-')) {
-      final String token = ref.read(authSessionProvider).accessToken.trim();
-      if (token.isEmpty) {
-        throw StateError('请先登录后再同步云端电子书');
-      }
-      final String base = ref
-          .read(learningSettingsProvider)
-          .resolvedCloudApiBaseUrl;
-      final ReadingEbooksClient client = ReadingEbooksClient(
-        apiBaseUrl: base,
-        accessToken: token,
-      );
-      try {
-        return await client.downloadBook(entry.id);
-      } finally {
-        client.close();
-      }
-    }
-    if (entry.id.startsWith('starter-')) {
-      return ref.read(readingCatalogClientProvider).downloadStarter(entry.id);
-    }
-    return ref
-        .read(readingCatalogClientProvider)
-        .downloadEntry(kind: kind, entry: entry);
   }
 
   Future<void> _openBook(BuildContext context, ReadingDoc doc) async {
