@@ -60,6 +60,7 @@ from app.routers import (
     course_quiz,
     exam_reading_parse,
     grammar_analyze,
+    grammar_graph,
     podcast,
     story_from_words,
     digital_human,
@@ -166,6 +167,7 @@ app.include_router(learning.router, prefix="/api")
 app.include_router(course_quiz.router, prefix="/api")
 app.include_router(exam_reading_parse.router, prefix="/api")
 app.include_router(grammar_analyze.router, prefix="/api")
+app.include_router(grammar_graph.router, prefix="/api")
 app.include_router(podcast.router, prefix="/api")
 app.include_router(story_from_words.router, prefix="/api")
 app.include_router(scene_recognize.router, prefix="/api")

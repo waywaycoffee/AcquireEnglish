@@ -1,0 +1,195 @@
+{
+  "chapter": 18,
+  "id": "club.ch18",
+  "titleZh": "第十八章 名词从句简化",
+  "children": [
+    {
+      "id": "club.ch18.简化后剩下的补语是_Ving_形态时",
+      "titleZh": "简化后剩下的补语是 Ving 形态时",
+      "kind": "section",
+      "definitionZh": "和形容词从句简化的做法相同，如果名词从句中没有 be 动词，也没有助动词，一律把动词加上 -ing。以下就名词从句常出现的位置分别举例说明。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "That I drink good wine with friends",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "enjoyment",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "Drinking good wine with friends",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "Many husbands",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that they do the cooking",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "doing the cooking",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "something",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "working late into the night",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter18.md"
+    },
+    {
+      "id": "club.ch18.简化后剩下的补语是_to_V_形态时",
+      "titleZh": "简化后剩下的补语是 to V 形态时",
+      "kind": "section",
+      "definitionZh": "名词从句简化，若其中有语气助动词，含有不确定语气，就会成为不定词（to V）。如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "The children",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that they can get presents for Christmas",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "they are to get presents for Christmas",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "to get presents for Christmas",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that man should fear ghosts",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "to fear ghosts",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that you should go",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that you are to go",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter18.md"
+    },
+    {
+      "id": "club.ch18.to_V_与_Ving_的比较",
+      "titleZh": "to V 与 Ving 的比较",
+      "kind": "section",
+      "definitionZh": "不定词与动名词都可以当成名词类使用，两者之间有时不易区分。可是从简化从句的角度来看，就很容易区分清楚。请看以下的例子：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "that he should see his dentist that day",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "to see his dentist that day",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that he saw the man before",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "seeing the man before",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "driving on the freeway",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "would love",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "to drive to work in my own car",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        },
+        {
+          "sentenceEn": "that I can drive to work in my own car",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第18章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter18.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.noun_reduction",
+      "to": "club.ch18",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch18",
+      "to": "club.ch18.简化后剩下的补语是_Ving_形态时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch18",
+      "to": "club.ch18.简化后剩下的补语是_to_V_形态时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch18.简化后剩下的补语是_Ving_形态时",
+      "to": "club.ch18.简化后剩下的补语是_to_V_形态时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch18",
+      "to": "club.ch18.to_V_与_Ving_的比较",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch18.简化后剩下的补语是_to_V_形态时",
+      "to": "club.ch18.to_V_与_Ving_的比较",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

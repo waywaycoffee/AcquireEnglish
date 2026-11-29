@@ -1,0 +1,195 @@
+{
+  "chapter": 8,
+  "id": "club.ch08",
+  "titleZh": "第八章 副词",
+  "children": [
+    {
+      "id": "club.ch08.方法_状态的副词_Adverbs_of_Manner",
+      "titleZh": "方法、状态的副词（Adverbs of Manner）",
+      "kind": "section",
+      "definitionZh": "这一类的副词是修饰动词专用的，典型的拼法是形容词加上 -ly 字尾。既然它是修饰动词的，那么原则上它的位置应该尽量和动词接近，通常是放在动词后面的位置。可是，副词是修饰语，属于比较不重要的元素，如果在句中有宾语、补语等主要元素存在时，方法、状态的副词就要向后挪，让宾语、补语等元素先出来。假如后移的结果造成副词与它所修饰的动词之间距离太远，那么也可以另辟蹊径，",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "The child",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "resolutely",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "the girl",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "tenderly",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "passionately",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "the document",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "reluctantly",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "willingly",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter08.md"
+    },
+    {
+      "id": "club.ch08.强调语气的副词_Intensifiers",
+      "titleZh": "强调语气的副词（Intensifiers）",
+      "kind": "section",
+      "definitionZh": "这一类副词有一个特色：它在使用上很有弹性，四种主要词类，包括名词、动词、形容词与副词都可以用它来修饰。认识这一点，才算真正弄清楚形容词与副词间的分工。这一类的副词又可以细分为以下三种：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "only heard",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "only the accident",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "only yesterday",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "very much",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "his father’s son",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "practically",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "anything",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "moderately",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter08.md"
+    },
+    {
+      "id": "club.ch08.修饰句子的副词_Sentence_Modifiers",
+      "titleZh": "修饰句子的副词（Sentence Modifiers）",
+      "kind": "section",
+      "definitionZh": "这又可以分成两类：连接副词和分离副词。这两类副词的位置，通常是放在句首，可是也可以挪到主语、动词中间，甚至放到句尾位置。不论放在何种位置，都需要有逗号把它和句子隔开来。这其中的原因我们分别来探讨一下。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Therefore",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "Scientifically",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "answering",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "honestly",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "Vivien Leigh is brilliant.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "Clark Gable, however, is lousy.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "It is still a good movie; besides, good romances are rare these days.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        },
+        {
+          "sentenceEn": "If we are speaking Scientifically, the experiment was a success.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第8章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter08.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adverb",
+      "to": "club.ch08",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch08",
+      "to": "club.ch08.方法_状态的副词_Adverbs_of_Manner",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch08",
+      "to": "club.ch08.强调语气的副词_Intensifiers",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch08.方法_状态的副词_Adverbs_of_Manner",
+      "to": "club.ch08.强调语气的副词_Intensifiers",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch08",
+      "to": "club.ch08.修饰句子的副词_Sentence_Modifiers",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch08.强调语气的副词_Intensifiers",
+      "to": "club.ch08.修饰句子的副词_Sentence_Modifiers",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

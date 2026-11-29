@@ -1,0 +1,230 @@
+{
+  "chapter": 6,
+  "id": "club.ch06",
+  "titleZh": "第六章 分词",
+  "children": [
+    {
+      "id": "club.ch06.分词与形容词的比较",
+      "titleZh": "分词与形容词的比较",
+      "kind": "section",
+      "definitionZh": "形容词是用来形容名词的，在句中有两种位置：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "That black dog",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "A barking dog",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "Clean water",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "Boiled water",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "The leaves",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "I'm done. It’s all yours.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md"
+    },
+    {
+      "id": "club.ch06.现在分词与过去分词的区分",
+      "titleZh": "现在分词与过去分词的区分",
+      "kind": "section",
+      "definitionZh": "两种分词都是形容词，差别在于现在分词有“进行”的暗示，过去分词有“被动”、“完成”的暗示，大致依此区分就不会错。以下检讨两种比较需要注意的情况。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "disappointed",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "disappointing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "His scores",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "disappoint",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "consists",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "composed",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "He is disappointed at his scores.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "His scores are disappointing.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md"
+    },
+    {
+      "id": "club.ch06.现在分词与过去分词混合的形态",
+      "titleZh": "现在分词与过去分词混合的形态",
+      "kind": "section",
+      "definitionZh": "如果把分词认定为形容词，那么看到现在分词与过去分词一同出现，就不必去死背冗长的动词变化，只把它当作两个以上的形容词，分别解释就可以了。而动词诠释与句型分析也就自然随之简化。",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "the case",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "being investigated",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md"
+    },
+    {
+      "id": "club.ch06.形容词从句简化的结果",
+      "titleZh": "形容词从句简化的结果",
+      "kind": "section",
+      "definitionZh": "形容词从句简化之后往往剩下分词。在此先初步介绍，完整的简化从句概念留待复句探讨完毕之后再详加整理。",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "made in Taiwan",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "which are made in Taiwan",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "living in orphanages",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "being auctioned",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md"
+    },
+    {
+      "id": "club.ch06.副词从句简化的结果",
+      "titleZh": "副词从句简化的结果",
+      "kind": "section",
+      "definitionZh": "副词从句如果简化为分词，传统语法就叫做“分词构句”。之所以取这个名称，是因为在传统语法的观察中分词是形容词，而副词从句是副词类，简化之后词类不一致，所以取一个名称来称呼它。其实这里的变化和上一节的变化差不多，只是原来的从句词类不同。",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "Wounded in war",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "after flying 200 miles",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        },
+        {
+          "sentenceEn": "Having finished the day's work",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第6章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.participle",
+      "to": "club.ch06",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch06",
+      "to": "club.ch06.分词与形容词的比较",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch06",
+      "to": "club.ch06.现在分词与过去分词的区分",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch06.分词与形容词的比较",
+      "to": "club.ch06.现在分词与过去分词的区分",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch06",
+      "to": "club.ch06.现在分词与过去分词混合的形态",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch06.现在分词与过去分词的区分",
+      "to": "club.ch06.现在分词与过去分词混合的形态",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch06",
+      "to": "club.ch06.形容词从句简化的结果",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch06.现在分词与过去分词混合的形态",
+      "to": "club.ch06.形容词从句简化的结果",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch06",
+      "to": "club.ch06.副词从句简化的结果",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch06.形容词从句简化的结果",
+      "to": "club.ch06.副词从句简化的结果",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

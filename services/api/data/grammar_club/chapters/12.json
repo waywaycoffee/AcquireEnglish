@@ -1,0 +1,305 @@
+{
+  "chapter": 12,
+  "id": "club.ch12",
+  "titleZh": "第十二章 名词从句",
+  "children": [
+    {
+      "id": "club.ch12.何谓合句",
+      "titleZh": "何谓合句？",
+      "kind": "section",
+      "definitionZh": "如果是两个各自能够独立的简单句，中间以 and、but、or 等连接词连起来，两句之间维持平行、对称的关系，没有主、从之分，就称为合句（Compound Sentence），又称对等从句。例如：",
+      "exampleCount": 1,
+      "examples": [
+        {
+          "sentenceEn": "Girls like dolls, but boys like robots.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    },
+    {
+      "id": "club.ch12.何谓复句",
+      "titleZh": "何谓复句？",
+      "kind": "section",
+      "definitionZh": "如果将一个句子改造成名词、形容词或副词类，放到另一句中使用，就称为从属从句，另一句则称为主要从句。合并而成的句子有主从之分，就称为复句（Complex Sentence）。",
+      "exampleCount": 7,
+      "examples": [
+        {
+          "sentenceEn": "something",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that I am right",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "who always keeps his word",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "because he's in need of money",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "My father is a man.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "He works hard.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "He's in need of money.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    },
+    {
+      "id": "club.ch12.典型的名词从句",
+      "titleZh": "典型的名词从句",
+      "kind": "section",
+      "definitionZh": "二、前面加上连接词 that。这个连接词没有意义，只有语法功能，表示后面跟着一个名词从句。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Something",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "That he didn’t show up on time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that he didn't show up on time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "The defendant",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that he didn’t do it",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "That he didn't show up",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "The important thing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that we're all right",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    },
+    {
+      "id": "club.ch12.名词从句的放大",
+      "titleZh": "名词从句的放大",
+      "kind": "section",
+      "definitionZh": "名词从句的内容，有时比主要从句重要，这时候可以选择把名词从句当成主要从句处理，反而把主要从句缩小，放入括弧性的逗号当中。例如：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "your last offer",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that this is your last offer",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "Dr. Chang",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "that the earthquake was a 6.9",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "The earthquake was a 6.9",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "The earthquake was a 6.9, said Dr. Chang, Director of the Yangmingshan Geological Observatory.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    },
+    {
+      "id": "club.ch12.疑问句改装的名词从句",
+      "titleZh": "疑问句改装的名词从句",
+      "kind": "section",
+      "definitionZh": "典型的名词从句是外加连接词 that，表示“那件事情”（that thing）。另外，以疑问词（who、what、when 等）引导的疑问句，也可以改装成名词从句，代表一个问题（the question）。例如：",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "the question",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "who you are",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "When the bomb will go off",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "When will the bomb go off?",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    },
+    {
+      "id": "club.ch12.whether_和_if",
+      "titleZh": "whether 和 if",
+      "kind": "section",
+      "definitionZh": "疑问句改装的名词从句中比较特别的是由 whether 引导的名词从句。whether 并不能独立当做疑问词来引导一个带问号的疑问句，可是它可以引导代表一个问题的名词从句，请看下例：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "can’t tell",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "he’s telling the truth",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "he's not",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "whether he’s telling the truth or not",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "if he’s telling the truth or not",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "the stock market will improve",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "it will not",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        },
+        {
+          "sentenceEn": "(The question) which",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第12章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.noun_clause",
+      "to": "club.ch12",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.何谓合句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.何谓复句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12.何谓合句",
+      "to": "club.ch12.何谓复句",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.典型的名词从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12.何谓复句",
+      "to": "club.ch12.典型的名词从句",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.名词从句的放大",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12.典型的名词从句",
+      "to": "club.ch12.名词从句的放大",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.疑问句改装的名词从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12.名词从句的放大",
+      "to": "club.ch12.疑问句改装的名词从句",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch12.whether_和_if",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch12.疑问句改装的名词从句",
+      "to": "club.ch12.whether_和_if",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

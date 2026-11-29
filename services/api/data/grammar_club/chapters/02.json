@@ -1,0 +1,260 @@
+{
+  "chapter": 2,
+  "id": "club.ch02",
+  "titleZh": "第二章 名词短语与冠词",
+  "children": [
+    {
+      "id": "club.ch02.名词短语",
+      "titleZh": "名词短语",
+      "kind": "section",
+      "definitionZh": "首先，英语是一种拼音文字，和其他拼音文字一样，用词尾的变化来表示单、复数。不仅如此，在名词短语的开头，还有一些符号来配合标示该名词的范围，这种符号在语言学上称为“限定词”（Determiners）。它与词尾的单复数符号互相呼应，共同 determine 名词的范围。冠词就是 Determiners 之中的一种。请看下面的例子：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "students",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "beautiful",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the best",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "Of these answers, this one is the best.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "I want those.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md"
+    },
+    {
+      "id": "club.ch02.什么时候不需要用限定词",
+      "titleZh": "什么时候不需要用限定词？",
+      "kind": "section",
+      "definitionZh": "如果把 many good students 中的限定词 many 拿掉，剩下 good students，仍然是正确的。但如果把 a new book 中的限定词 a 拿掉，只剩下 new book，就变成一个错误的名词短语，而这种错误在写作时偏偏常犯，所以我们有必要进一步加以讨论。",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "Unmarried men",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "Fresh water",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md"
+    },
+    {
+      "id": "club.ch02.专有名词与补语位置",
+      "titleZh": "专有名词与补语位置",
+      "kind": "section",
+      "definitionZh": "人名（如 Genghis Khan）、地名（如 Taibei）等都是专有名词。因为它所代表的对象只有一个，也不适合加 a(n)，所以可以不用限定词。为什么只有一个的东西也不能加 a(n) 呢？因为如果用 a Genghis Khan 来代表成吉思汗，那么这里指的是 one Genghis Khan （一个成吉思汗）的意思。亦即在此句中暗示有第二个成吉思汗存在",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "five Sundays",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "president",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "a better president",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "a member",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "campaign partner",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "There are five Sundays this month.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "I have an appointment on Sunday.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "Mr. Elson was president of the high school.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md"
+    },
+    {
+      "id": "club.ch02.定冠词_the_的用法",
+      "titleZh": "定冠词 the 的用法",
+      "kind": "section",
+      "definitionZh": "在语源学上，the 可视为 that 或 those 的弱化形式。而 that 或 those 是指示形容词，有明确的指示功能。所以定冠词 the 也可以用同样的角度来了解：凡是上下文中有明指或暗示时，也就是有“那个”的指示功能时，便要用定冠词 the。请比较：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "the book",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "Modern history",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "The history of recent China",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "a light in his house",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the portal light",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the office",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the window",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "a window",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md"
+    },
+    {
+      "id": "club.ch02.定冠词与专有名词",
+      "titleZh": "定冠词与专有名词",
+      "kind": "section",
+      "definitionZh": "专有名词的定义是：只有一个对象存在的名词，像 Genghis Khan 和 Taibei 等。既然只有一个对象存在，就没有“这个”、“那个”的分别，也就不能加定冠词 the。如果你说 this book，则暗示还有 that book 的存在，这时就需要指明是 this book，也就是 the book。像 Taibei 这种字就不能这样使用。所以，专有名",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "the John Smith",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the Taibei",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the United States",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "the United Nations",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "This is not the John Smith I know.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        },
+        {
+          "sentenceEn": "This is a photography show of the Taibei 50 years ago.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第2章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.noun",
+      "to": "club.ch02",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch02.名词短语",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch02.什么时候不需要用限定词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch02.名词短语",
+      "to": "club.ch02.什么时候不需要用限定词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch02.专有名词与补语位置",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch02.什么时候不需要用限定词",
+      "to": "club.ch02.专有名词与补语位置",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch02.定冠词_the_的用法",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch02.专有名词与补语位置",
+      "to": "club.ch02.定冠词_the_的用法",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch02.定冠词与专有名词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch02.定冠词_the_的用法",
+      "to": "club.ch02.定冠词与专有名词",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

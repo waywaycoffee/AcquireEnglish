@@ -1,4 +1,5 @@
-/// Knowledge-graph seed from grammar-club (旋元佑《语法俱乐部》结构化抽取).
+/// Knowledge-graph models. Full content lives on ECS; App only caches outline
+/// + expanded chapters in memory.
 class GrammarExample {
   const GrammarExample({
     required this.sentenceEn,
@@ -34,6 +35,8 @@ class GrammarGraphNode {
     this.sourceUrl = '',
     this.examples = const <GrammarExample>[],
     this.masteryDefault = 0,
+    this.expandable = false,
+    this.childrenLoaded = false,
   });
 
   final String id;
@@ -48,6 +51,8 @@ class GrammarGraphNode {
   final String sourceUrl;
   final List<GrammarExample> examples;
   final double masteryDefault;
+  final bool expandable;
+  final bool childrenLoaded;
 
   factory GrammarGraphNode.fromJson(Map<String, dynamic> json) =>
       GrammarGraphNode(
@@ -72,6 +77,8 @@ class GrammarGraphNode {
             )
             .toList(),
         masteryDefault: (json['masteryDefault'] as num?)?.toDouble() ?? 0,
+        expandable: json['expandable'] == true,
+        childrenLoaded: json['childrenLoaded'] == true,
       );
 }
 
@@ -94,11 +101,55 @@ class GrammarGraphEdge {
       );
 }
 
+/// Expandable trunk tree from `/api/grammar/graph/outline`.
+class GrammarTreeNode {
+  const GrammarTreeNode({
+    required this.id,
+    required this.titleZh,
+    this.kind = '',
+    this.chapter,
+    this.expandable = false,
+    this.childrenLoaded = false,
+    this.children = const <GrammarTreeNode>[],
+  });
+
+  final String id;
+  final String titleZh;
+  final String kind;
+  final int? chapter;
+  final bool expandable;
+  final bool childrenLoaded;
+  final List<GrammarTreeNode> children;
+
+  factory GrammarTreeNode.fromJson(Map<String, dynamic> json) =>
+      GrammarTreeNode(
+        id: '${json['id'] ?? ''}'.trim(),
+        titleZh: '${json['titleZh'] ?? ''}'.trim(),
+        kind: '${json['kind'] ?? ''}'.trim(),
+        chapter: json['chapter'] is int
+            ? json['chapter'] as int
+            : int.tryParse('${json['chapter'] ?? ''}'),
+        expandable: json['expandable'] == true ||
+            (json['children'] is List && (json['children'] as List).isNotEmpty),
+        childrenLoaded: json['childrenLoaded'] == true ||
+            (json['children'] is List && (json['children'] as List).isNotEmpty),
+        children: (json['children'] as List<dynamic>? ?? const <dynamic>[])
+            .whereType<Map>()
+            .map(
+              (Map e) => GrammarTreeNode.fromJson(
+                Map<String, dynamic>.from(e),
+              ),
+            )
+            .toList(),
+      );
+}
+
 class GrammarClubGraph {
   const GrammarClubGraph({
     required this.nodes,
     required this.edges,
     required this.chapters,
+    this.tree,
     this.sourceRepo = '',
     this.sourceBook = '',
   });
@@ -106,8 +157,46 @@ class GrammarClubGraph {
   final List<GrammarGraphNode> nodes;
   final List<GrammarGraphEdge> edges;
   final List<Map<String, dynamic>> chapters;
+  final GrammarTreeNode? tree;
   final String sourceRepo;
   final String sourceBook;
+
+  factory GrammarClubGraph.fromOutlineJson(Map<String, dynamic> json) {
+    final Map<String, dynamic> source =
+        (json['source'] as Map?)?.cast<String, dynamic>() ??
+            const <String, dynamic>{};
+    final GrammarTreeNode? tree = json['tree'] is Map
+        ? GrammarTreeNode.fromJson(
+            Map<String, dynamic>.from(json['tree'] as Map),
+          )
+        : null;
+    return GrammarClubGraph(
+      nodes: (json['nodes'] as List<dynamic>? ?? const <dynamic>[])
+          .whereType<Map>()
+          .map(
+            (Map e) => GrammarGraphNode.fromJson(
+              Map<String, dynamic>.from(e),
+            ),
+          )
+          .where((GrammarGraphNode n) => n.id.isNotEmpty)
+          .toList(),
+      edges: (json['edges'] as List<dynamic>? ?? const <dynamic>[])
+          .whereType<Map>()
+          .map(
+            (Map e) => GrammarGraphEdge.fromJson(
+              Map<String, dynamic>.from(e),
+            ),
+          )
+          .toList(),
+      chapters: (json['chapters'] as List<dynamic>? ?? const <dynamic>[])
+          .whereType<Map>()
+          .map((Map e) => Map<String, dynamic>.from(e))
+          .toList(),
+      tree: tree,
+      sourceRepo: '${source['repo'] ?? ''}',
+      sourceBook: '${source['book'] ?? ''}',
+    );
+  }
 
   GrammarGraphNode? byId(String id) {
     for (final GrammarGraphNode n in nodes) {
@@ -116,12 +205,37 @@ class GrammarClubGraph {
     return null;
   }
 
-  List<GrammarGraphNode> sectionsOfChapter(int chapter) => nodes
-      .where(
-        (GrammarGraphNode n) => n.kind == 'section' && n.chapter == chapter,
-      )
-      .toList();
-
   List<GrammarGraphNode> scaffoldLeaves() =>
       nodes.where((GrammarGraphNode n) => n.kind == 'scaffold_leaf').toList();
+}
+
+class GrammarChapterDetail {
+  const GrammarChapterDetail({
+    required this.chapter,
+    required this.id,
+    required this.titleZh,
+    required this.children,
+  });
+
+  final int chapter;
+  final String id;
+  final String titleZh;
+  final List<GrammarGraphNode> children;
+
+  factory GrammarChapterDetail.fromJson(Map<String, dynamic> json) =>
+      GrammarChapterDetail(
+        chapter: json['chapter'] is int
+            ? json['chapter'] as int
+            : int.tryParse('${json['chapter'] ?? ''}') ?? 0,
+        id: '${json['id'] ?? ''}'.trim(),
+        titleZh: '${json['titleZh'] ?? ''}'.trim(),
+        children: (json['children'] as List<dynamic>? ?? const <dynamic>[])
+            .whereType<Map>()
+            .map(
+              (Map e) => GrammarGraphNode.fromJson(
+                Map<String, dynamic>.from(e)..['kind'] = 'section',
+              ),
+            )
+            .toList(),
+      );
 }

@@ -1,0 +1,140 @@
+{
+  "chapter": 13,
+  "id": "club.ch13",
+  "titleZh": "第十三章 副词从句",
+  "children": [
+    {
+      "id": "club.ch13.副词从句与对等从句的比较",
+      "titleZh": "副词从句与对等从句的比较",
+      "kind": "section",
+      "definitionZh": "1. &nbsp;Because he needs the money, he works hard. （因为他缺钱，所以他勤奋工作。）",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "he needs the money",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "he works hard",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter13.md"
+    },
+    {
+      "id": "club.ch13.副词从句与名词从句的比较",
+      "titleZh": "副词从句与名词从句的比较",
+      "kind": "section",
+      "definitionZh": "副词从句和名词从句就有较大的差别了。请看下例:",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "The witness",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "he saw the whole thing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "he didn't really see it",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter13.md"
+    },
+    {
+      "id": "club.ch13.副词从句的种类",
+      "titleZh": "副词从句的种类",
+      "kind": "section",
+      "definitionZh": "副词从句因为结构十分单纯，所以学习副词从句的重点只是在认识各种连接词，以便写作时可以选择贴切的连接词来表达各种逻辑关系。以下按照各种逻辑关系把副词从句的连接词大略分类。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "he got married",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "you're married",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "I got there",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "three roads met",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "he calls",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "as long as",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "I'm here",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        },
+        {
+          "sentenceEn": "you were ill",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第13章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter13.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adverb_clause",
+      "to": "club.ch13",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch13",
+      "to": "club.ch13.副词从句与对等从句的比较",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch13",
+      "to": "club.ch13.副词从句与名词从句的比较",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch13.副词从句与对等从句的比较",
+      "to": "club.ch13.副词从句与名词从句的比较",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch13",
+      "to": "club.ch13.副词从句的种类",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch13.副词从句与名词从句的比较",
+      "to": "club.ch13.副词从句的种类",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

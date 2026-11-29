@@ -1,0 +1,270 @@
+{
+  "chapter": 9,
+  "id": "club.ch09",
+  "titleZh": "第九章 语气",
+  "children": [
+    {
+      "id": "club.ch09.叙述事实语气",
+      "titleZh": "叙述事实语气",
+      "kind": "section",
+      "definitionZh": "一般的英语句子都是这种语气，读者从前在时态部分所学的现在式、过去式、未来式等等也都是属于叙述事实语气，所以不必多作解释，其中只有未来式要说明一下。如：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "I will go to the U.S. next year to study for an MBA degree.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "The weatherman says sunrise tomorrow is at 5:32.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "The movie starts in 5 minutes.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "I'll be ready when he comes.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "If you are late again, you'll be fired.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md"
+    },
+    {
+      "id": "club.ch09.条件语气",
+      "titleZh": "条件语气",
+      "kind": "section",
+      "definitionZh": "句子中一旦加上语气助动词（如：must、should、will/would、can/could、may/might 等），就产生了不确定的语气，称为条件语气。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "could be",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "may rain",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "may have rained",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "You are right.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "You may be right.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "The doctor thinks it can be AIDS.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "It could be anything—AIDS or a common cold.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "It may rain any minute now.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md"
+    },
+    {
+      "id": "club.ch09.假设语气",
+      "titleZh": "假设语气",
+      "kind": "section",
+      "definitionZh": "这是一种“说反话”的语气，表示所说的话和事实相反。这种语气是以动词的过去形态作为表达“非事实”的手段。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "wouldn't do",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "had known",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "might have done",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "should hit",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "could die",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "were to take",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "should take",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "guarantee",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md"
+    },
+    {
+      "id": "club.ch09.假设语气的归纳",
+      "titleZh": "假设语气的归纳",
+      "kind": "section",
+      "definitionZh": "以上三种时间的观察，有些地方值得进一步了解一下。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "had studied",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "in school",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "could qualify",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "could have contributed",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "didn't have",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "If I had studied harder in school, I could qualify for the job now.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "I could have contributed to the fund drive then, only that I didn't have any money with me.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "It's time you kids were in bed.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md"
+    },
+    {
+      "id": "club.ch09.祈使语气",
+      "titleZh": "祈使语气",
+      "kind": "section",
+      "definitionZh": "祈使句又称为命令句。这种语气可视为是条件语气中，省略助动词来表示“希望能成真，但尚未实现”。例如：Come in! 可以视为 You may come in! 的省略。",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "The court demands that the witness leave the courtroom.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        },
+        {
+          "sentenceEn": "There is a strong expectation among the public that someone take responsibility for the disaster.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第9章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.mood",
+      "to": "club.ch09",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch09",
+      "to": "club.ch09.叙述事实语气",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch09",
+      "to": "club.ch09.条件语气",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch09.叙述事实语气",
+      "to": "club.ch09.条件语气",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch09",
+      "to": "club.ch09.假设语气",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch09.条件语气",
+      "to": "club.ch09.假设语气",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch09",
+      "to": "club.ch09.假设语气的归纳",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch09.假设语气",
+      "to": "club.ch09.假设语气的归纳",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch09",
+      "to": "club.ch09.祈使语气",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch09.假设语气的归纳",
+      "to": "club.ch09.祈使语气",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

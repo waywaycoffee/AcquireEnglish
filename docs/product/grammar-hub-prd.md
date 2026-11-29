@@ -4,7 +4,7 @@
 > 范围：语法脚手架、知识图谱、情景汇聚例句、知识点练习（含主动输出）、掌握进度标绿  
 > 相关：现有 `/grammar/analyze` AI 解析、语法本（无列表页）、`/exam/grammar` 应试刷题、`/phrases` 情景记忆  
 > 设计导出：`apps/mobile/design/exports/grammar-hub/`（确认后回写 DESIGN_HUB）  
-> 内容源：[llwslc/grammar-club](https://github.com/llwslc/grammar-club)（《语法俱乐部》22 章 markdown）→ `assets/grammar/grammar_club_graph.json`
+> 内容源：[llwslc/grammar-club](https://github.com/llwslc/grammar-club) → **ECS** `services/api/data/grammar_club/` · API `/api/grammar/graph/*`（**不进 APK**）
 
 ---
 
@@ -91,8 +91,8 @@ flowchart TD
 4. 章间 `related` 边（如 关系从句 ↔ 形容词从句简化）用于图谱连线  
 5. **不把全书 markdown 打进 APK**；详情页「深入阅读」外链上游 GitHub / 在线站
 
-种子文件：`apps/mobile/assets/grammar/grammar_club_graph.json`（约 22 章 / 90+ 小节）。  
-Dart 加载：`grammarClubGraphProvider`（`features/grammar/data/grammar_club_graph_loader.dart`）。
+ECS 数据：`services/api/data/grammar_club/outline.json` + `chapters/01–22.json`。  
+Dart：`grammarClubOutlineProvider` / `grammarClubChapterProvider`（仅内存缓存已展开章）。
 
 每个叶子 / 小节节点 = **GrammarGraphNode**，带掌握度 `0…1`。
 
@@ -170,15 +170,20 @@ Dart 加载：`grammarClubGraphProvider`（`features/grammar/data/grammar_club_g
 - 快捷入口：知识图谱 · 情景袋 · 今日语法练习 · AI 解析  
 - 空态：尚无遭遇时展示系统典型骨架 + CTA「去看视频 / 阅读，遇见第一句」
 
-### P2 知识图谱 `/grammar/graph`（可缩放细枝）
+### P2 知识图谱 `/grammar/graph`（主干 → 支干 → 知识点，可展开收起）
 
-确认图：`exports/grammar-hub/grammar_graph_01_overview_zoomable.jpg` · `grammar_graph_02_zoomed_mastery.jpg`
+确认图：  
+- `grammar_graph_03_expand_collapse_trunk.jpg`（主干/支干展开）  
+- `grammar_graph_04_expand_leaf_detail.jpg`（展开到叶子知识点）  
+- （旧）`grammar_graph_01–02` 作缩放备选视觉  
 
-- **双指缩放 + 拖拽平移**；右下角 `+` / `−` 与「当前缩放 %」  
-- 缩小时：三簇总览（初级简单句 / 中级复句 / 高级简化倒装），只看篇章级掌握  
-- **放大后**：可见章节下每个 `##` 小节节点（如「何时该使用 that？」），圆环显示掌握度；灰 / 浅绿 / 亮绿  
-- 点选节点 → 底部抽屉定义 +「去练习」；已掌握边变绿  
-- 数据：`grammar_club_graph.json` 的 `section` / `related` / `sequence` 边  
+- **交互主路径：点击展开 / 再次点击收起**（不是一次灌全量）  
+  1. 主干：语法脚手架 → 初级 / 中级 / 高级  
+  2. 支干：展开篇后出现各章（如第 14 章 关系从句）  
+  3. 叶子：再展开章 → 拉取该章小节知识点；可再展开看典型例  
+- 掌握态：灰 / 浅绿环 / 亮绿勾；标绿随练习上升  
+- **数据在 ECS 按需抓取**：先 `GET /api/grammar/graph/outline`（约几十 KB），展开章时 `GET /api/grammar/graph/chapters/{n}`；**禁止**把全书/全图打进 APK  
+- 可选：双指缩放作辅助浏览，但不替代展开树
 
 ### P2b 目录知识 `/grammar` 主列表（与图谱并列）
 
@@ -212,7 +217,7 @@ Dart 加载：`grammarClubGraphProvider`（`features/grammar/data/grammar_club_g
 
 ## 6. 内容与算法（一期）
 
-1. **种子大纲**：`grammar_club_graph.json`（grammar-club 22 章抽取）= 脚手架 + 图谱节点/边 + 每小节至多 8 条系统典型句。  
+1. **种子大纲**：ECS `outline.json` + `chapters/*.json`（grammar-club 抽取）；App 只按展开请求。  
 2. **遭遇归因**：AI 解析 / 语法本写入时，映射到 `club.chNN.*` 或 scaffold leaf（映射表可维护）。  
 3. **例证修剪**：同节点用户遭遇优先；展示仍封顶 5–10；系统句仅作占位。  
 4. **出题**：按章节/小节模板出题；produce 题批改走 ECS `/api/grammar/*` 或 writing 代理。  

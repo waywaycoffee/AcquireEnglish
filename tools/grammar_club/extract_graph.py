@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONTENT = Path('/tmp/grammar-club/docs/content')
-OUT_JSON = REPO_ROOT / 'apps/mobile/assets/grammar/grammar_club_graph.json'
+OUT_DIR = REPO_ROOT / 'services/api/data/grammar_club'
 OUT_MAP = Path(__file__).resolve().parent / 'chapter_map.md'
 
 PARTS = {
@@ -287,16 +287,121 @@ def build(content_dir: Path) -> dict:
     }
 
 
+def _write_ecs_split(payload: dict) -> None:
+    """Write outline + per-chapter JSON for ECS on-demand fetch (not APK)."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    chapters_dir = OUT_DIR / 'chapters'
+    chapters_dir.mkdir(exist_ok=True)
+    parts = [
+        {'id': 'part.basic', 'titleZh': '初级 · 简单句', 'chapters': list(range(1, 12))},
+        {'id': 'part.complex', 'titleZh': '中级 · 复句与合句', 'chapters': list(range(12, 16))},
+        {'id': 'part.advanced', 'titleZh': '高级 · 简化与倒装', 'chapters': list(range(16, 23))},
+    ]
+    ch_by_n = {c['chapter']: c for c in payload['chapters']}
+    tree = {'id': 'scaffold.root', 'titleZh': '语法脚手架', 'children': []}
+    for part in parts:
+        part_node = {
+            'id': part['id'],
+            'titleZh': part['titleZh'],
+            'kind': 'part',
+            'children': [],
+        }
+        for n in part['chapters']:
+            c = ch_by_n[n]
+            part_node['children'].append(
+                {
+                    'id': f'club.ch{n:02d}',
+                    'titleZh': c['titleZh'],
+                    'kind': 'chapter',
+                    'chapter': n,
+                    'scaffoldLeafId': c['scaffoldLeafId'],
+                    'expandable': True,
+                    'childrenLoaded': False,
+                }
+            )
+        tree['children'].append(part_node)
+
+    outline_kinds = {'root', 'branch', 'scaffold_leaf', 'chapter'}
+    outline_nodes = []
+    for n in payload['nodes']:
+        if n.get('kind') in outline_kinds:
+            slim = {k: v for k, v in n.items() if k != 'examples'}
+            slim['examples'] = []
+            outline_nodes.append(slim)
+    outline_edges = [
+        e
+        for e in payload['edges']
+        if e.get('relation') in ('scaffold', 'contains', 'related')
+    ]
+    outline = {
+        'schemaVersion': payload['schemaVersion'],
+        'source': payload['source'],
+        'tree': tree,
+        'chapters': payload['chapters'],
+        'nodes': outline_nodes,
+        'edges': outline_edges,
+        'stats': {
+            'chapters': 22,
+            'outlineNodes': len(outline_nodes),
+            'sectionsTotal': sum(
+                1 for n in payload['nodes'] if n.get('kind') == 'section'
+            ),
+        },
+    }
+    (OUT_DIR / 'outline.json').write_text(
+        json.dumps(outline, ensure_ascii=False, indent=2), encoding='utf-8'
+    )
+    for n in range(1, 23):
+        sections = [
+            x
+            for x in payload['nodes']
+            if x.get('kind') == 'section' and x.get('chapter') == n
+        ]
+        ch = next((x for x in payload['nodes'] if x.get('id') == f'club.ch{n:02d}'), None)
+        edges = [
+            e
+            for e in payload['edges']
+            if (
+                e.get('from', '').startswith(f'club.ch{n:02d}')
+                or e.get('to', '').startswith(f'club.ch{n:02d}')
+            )
+            and e.get('relation') in ('section', 'sequence', 'contains')
+        ]
+        children = [
+            {
+                'id': s['id'],
+                'titleZh': s['titleZh'],
+                'kind': 'section',
+                'definitionZh': s.get('definitionZh', ''),
+                'exampleCount': len(s.get('examples') or []),
+                'examples': (s.get('examples') or [])[:8],
+                'sourceUrl': s.get('sourceUrl', ''),
+            }
+            for s in sections
+        ]
+        chapter_payload = {
+            'chapter': n,
+            'id': f'club.ch{n:02d}',
+            'titleZh': ch['titleZh'] if ch else f'第{n}章',
+            'children': children,
+            'edges': edges,
+            'source': payload['source'],
+        }
+        (chapters_dir / f'{n:02d}.json').write_text(
+            json.dumps(chapter_payload, ensure_ascii=False, indent=2),
+            encoding='utf-8',
+        )
+    (OUT_DIR / 'full_graph.json').write_text(
+        json.dumps(payload, ensure_ascii=False), encoding='utf-8'
+    )
+
+
 def main() -> None:
     content = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CONTENT
     if not content.is_dir():
         raise SystemExit(f'content dir not found: {content}')
     payload = build(content)
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding='utf-8',
-    )
+    _write_ecs_split(payload)
     lines = [
         '# grammar-club → AcquireEnglish 脚手架映射\n\n',
         '| 章 | 标题 | 篇 | scaffoldLeaf |\n|---|---|---|---|\n',
@@ -308,7 +413,7 @@ def main() -> None:
         )
     OUT_MAP.write_text(''.join(lines), encoding='utf-8')
     print(json.dumps(payload['stats'], ensure_ascii=False))
-    print('wrote', OUT_JSON)
+    print('wrote ECS split under', OUT_DIR)
 
 
 if __name__ == '__main__':

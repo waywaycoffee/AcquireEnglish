@@ -1,0 +1,19 @@
+{
+  "chapter": 15,
+  "id": "club.ch15",
+  "titleZh": "第十五章 对等连接词与对等从句",
+  "children": [],
+  "edges": [
+    {
+      "from": "scaffold.coordination",
+      "to": "club.ch15",
+      "relation": "contains"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "chapter": 4,
+  "id": "club.ch04",
+  "titleZh": "第四章 不定词短语",
+  "children": [
+    {
+      "id": "club.ch04.不定词与助动词的共同点",
+      "titleZh": "不定词与助动词的共同点",
+      "kind": "section",
+      "definitionZh": "要了解不定词与助动词之间的关系，不妨先看一个例子：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "to know you",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "because I can know you",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "because I am able to know you",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "may rain",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "any minute",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "must have rained",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "last night",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "seems to have rained",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter04.md"
+    },
+    {
+      "id": "club.ch04.不定词与动名词的区分",
+      "titleZh": "不定词与动名词的区分",
+      "kind": "section",
+      "definitionZh": "传统语法所称的动状词（Verbals），包括现在分词（Ving）、过去分词（Ven）、动名词（Ving）与不定词（to V）等等。其中现在分词、过去分词是形容词类，不定词则是“不一定什么词类”：它可以当名词、形容词、副词使用。这就产生了一些混淆点。比如说，动词后面的宾语位置，必须用名词类。可是动名词和不定词都可以当做名词使用（分词只能当形容词，可以不必考虑)",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "to marry next month",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "making the same mistake twice",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "something",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "to say this",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "to be the first",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "don't like",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "to wait too long",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "standing in long lines",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter04.md"
+    },
+    {
+      "id": "club.ch04.使役动词与原形动词",
+      "titleZh": "使役动词与原形动词",
+      "kind": "section",
+      "definitionZh": "了解不定词是什么，就能了解使役动词的后面为什么要接原形动词。我们先来比较一下使役动词和一般动词有什么差别。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "The little girl",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "her mother",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "to come to the PTA meeting",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "if her mother would come to the PTA meeting",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "The teacher",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "stay behind",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "to stay behind",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "painted over",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter04.md"
+    },
+    {
+      "id": "club.ch04.感官动词与原形动词",
+      "titleZh": "感官动词与原形动词",
+      "kind": "section",
+      "definitionZh": "感官动词的后面接原形动词的道理，与使役动词是相同的：因为不定词的不确定性不适合这个上下文。",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "playing the violin",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "cry out in pain",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        },
+        {
+          "sentenceEn": "She was crying in pain.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第4章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter04.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.infinitive",
+      "to": "club.ch04",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch04",
+      "to": "club.ch04.不定词与助动词的共同点",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch04",
+      "to": "club.ch04.不定词与动名词的区分",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch04.不定词与助动词的共同点",
+      "to": "club.ch04.不定词与动名词的区分",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch04",
+      "to": "club.ch04.使役动词与原形动词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch04.不定词与动名词的区分",
+      "to": "club.ch04.使役动词与原形动词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch04",
+      "to": "club.ch04.感官动词与原形动词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch04.使役动词与原形动词",
+      "to": "club.ch04.感官动词与原形动词",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

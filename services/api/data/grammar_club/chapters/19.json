@@ -1,0 +1,75 @@
+{
+  "chapter": 19,
+  "id": "club.ch19",
+  "titleZh": "第十九章 副词从句简化之一",
+  "children": [
+    {
+      "id": "club.ch19.简化为_Ving_补语",
+      "titleZh": "简化为 Ving 补语",
+      "kind": "section",
+      "definitionZh": "若副词从句是一般语法书所谓的进行式（be+Ving），那么省略主语和 be 动词后就只剩 Ving 补语。反之，若没有 be 动词可省略，也没有语气助动词可供改写，就得先改成进行式，再省略 be 动词，仍然可得到 Ving 的结果。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "While he was lying on the couch",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "While lying on the couch",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "Lying on the couch",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "Because we have nothing to do here",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "might as well go",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "Having nothing to do here",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "Although we have nothing to do here",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        },
+        {
+          "sentenceEn": "can't leave",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第19章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter19.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adv_reduction_1",
+      "to": "club.ch19",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch19",
+      "to": "club.ch19.简化为_Ving_补语",
+      "relation": "section"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

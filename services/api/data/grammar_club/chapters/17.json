@@ -1,0 +1,260 @@
+{
+  "chapter": 17,
+  "id": "club.ch17",
+  "titleZh": "第十七章 形容词从句简化",
+  "children": [
+    {
+      "id": "club.ch17.补语为_Ven",
+      "titleZh": "补语为 Ven",
+      "kind": "section",
+      "definitionZh": "如果关系从句中是被动态，就会简化成为过去分词的补语部分。例如：",
+      "exampleCount": 7,
+      "examples": [
+        {
+          "sentenceEn": "which is chilled to 6°C",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "chilled to 6°C",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "Your brother John",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "who was wounded in war",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "wounded in war",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "Beer chilled to 6°C is most delicious.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "Your brother John, wounded in war, will soon be sent home.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md"
+    },
+    {
+      "id": "club.ch17.补语为_Ving",
+      "titleZh": "补语为 Ving",
+      "kind": "section",
+      "definitionZh": "如果关系从句中的动词是 be+Ving 的形状（进行式），只要省略主语与 be 动词即可。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "The ship",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "which is coming to shore",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "coming to shore",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "My old car",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "which breaks down every other week",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "breaking down every other week",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "The ship coming to shore is from Gaoxiong.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "My old car, breaking down every other week, won't last much longer.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md"
+    },
+    {
+      "id": "club.ch17.补语为_to_V",
+      "titleZh": "补语为 to V",
+      "kind": "section",
+      "definitionZh": "如果关系从句的动词有语气助动词存在，就会成为不定词补语留下来。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "who should go this time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "to go this time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "to trust",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "to be trusted",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "can trust",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "whom one can trust",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "one can trust",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "can be trusted",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md"
+    },
+    {
+      "id": "club.ch17.补语为一般形容词",
+      "titleZh": "补语为一般形容词",
+      "kind": "section",
+      "definitionZh": "若关系从句动词是 be 动词，后面是单纯的形容词类作补语，可直接简化主语（即关系词）和 be 动词，只留下补语。例如：",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "Hilary Clinton",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "who is pretty and intelligent",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "pretty and intelligent",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md"
+    },
+    {
+      "id": "club.ch17.补语为名词",
+      "titleZh": "补语为名词",
+      "kind": "section",
+      "definitionZh": "关系从句是形容词类，如果简化主语和 be 动词，剩下的是名词补语，其词类虽与原来的关系从句词类有冲突，但仍然可以使用。传统语法则为此取了个名称：同位语，来避开词类的冲突。例如：",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "Bill Clinton",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "who is President of the U.S.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        },
+        {
+          "sentenceEn": "President of the U.S.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第17章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adj_reduction",
+      "to": "club.ch17",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch17",
+      "to": "club.ch17.补语为_Ven",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch17",
+      "to": "club.ch17.补语为_Ving",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch17.补语为_Ven",
+      "to": "club.ch17.补语为_Ving",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch17",
+      "to": "club.ch17.补语为_to_V",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch17.补语为_Ving",
+      "to": "club.ch17.补语为_to_V",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch17",
+      "to": "club.ch17.补语为一般形容词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch17.补语为_to_V",
+      "to": "club.ch17.补语为一般形容词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch17",
+      "to": "club.ch17.补语为名词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch17.补语为一般形容词",
+      "to": "club.ch17.补语为名词",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  },
+  "tree": {
+    "id": "scaffold.root",
+    "titleZh": "语法脚手架",
+    "children": [
+      {
+        "id": "part.basic",
+        "titleZh": "初级 · 简单句",
+        "kind": "part",
+        "children": [
+          {
+            "id": "club.ch01",
+            "titleZh": "第一章 基本句型及补语",
+            "kind": "chapter",
+            "chapter": 1,
+            "scaffoldLeafId": "scaffold.sentence_patterns",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch02",
+            "titleZh": "第二章 名词短语与冠词",
+            "kind": "chapter",
+            "chapter": 2,
+            "scaffoldLeafId": "scaffold.noun",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch03",
+            "titleZh": "第三章 动词时态",
+            "kind": "chapter",
+            "chapter": 3,
+            "scaffoldLeafId": "scaffold.verb_tense",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch04",
+            "titleZh": "第四章 不定词短语",
+            "kind": "chapter",
+            "chapter": 4,
+            "scaffoldLeafId": "scaffold.infinitive",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch05",
+            "titleZh": "第五章 动名词",
+            "kind": "chapter",
+            "chapter": 5,
+            "scaffoldLeafId": "scaffold.gerund",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch06",
+            "titleZh": "第六章 分词",
+            "kind": "chapter",
+            "chapter": 6,
+            "scaffoldLeafId": "scaffold.participle",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch07",
+            "titleZh": "第七章 形容词",
+            "kind": "chapter",
+            "chapter": 7,
+            "scaffoldLeafId": "scaffold.adjective",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch08",
+            "titleZh": "第八章 副词",
+            "kind": "chapter",
+            "chapter": 8,
+            "scaffoldLeafId": "scaffold.adverb",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch09",
+            "titleZh": "第九章 语气",
+            "kind": "chapter",
+            "chapter": 9,
+            "scaffoldLeafId": "scaffold.mood",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch10",
+            "titleZh": "第十章 介系词",
+            "kind": "chapter",
+            "chapter": 10,
+            "scaffoldLeafId": "scaffold.preposition",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch11",
+            "titleZh": "第十一章 主语动词一致性",
+            "kind": "chapter",
+            "chapter": 11,
+            "scaffoldLeafId": "scaffold.agreement",
+            "expandable": true,
+            "childrenLoaded": false
+          }
+        ]
+      },
+      {
+        "id": "part.complex",
+        "titleZh": "中级 · 复句与合句",
+        "kind": "part",
+        "children": [
+          {
+            "id": "club.ch12",
+            "titleZh": "第十二章 名词从句",
+            "kind": "chapter",
+            "chapter": 12,
+            "scaffoldLeafId": "scaffold.noun_clause",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch13",
+            "titleZh": "第十三章 副词从句",
+            "kind": "chapter",
+            "chapter": 13,
+            "scaffoldLeafId": "scaffold.adverb_clause",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch14",
+            "titleZh": "第十四章 关系从句",
+            "kind": "chapter",
+            "chapter": 14,
+            "scaffoldLeafId": "scaffold.relative_clause",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch15",
+            "titleZh": "第十五章 对等连接词与对等从句",
+            "kind": "chapter",
+            "chapter": 15,
+            "scaffoldLeafId": "scaffold.coordination",
+            "expandable": true,
+            "childrenLoaded": false
+          }
+        ]
+      },
+      {
+        "id": "part.advanced",
+        "titleZh": "高级 · 简化与倒装",
+        "kind": "part",
+        "children": [
+          {
+            "id": "club.ch16",
+            "titleZh": "第十六章 从属从句简化的通则",
+            "kind": "chapter",
+            "chapter": 16,
+            "scaffoldLeafId": "scaffold.reduction_general",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch17",
+            "titleZh": "第十七章 形容词从句简化",
+            "kind": "chapter",
+            "chapter": 17,
+            "scaffoldLeafId": "scaffold.adj_reduction",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch18",
+            "titleZh": "第十八章 名词从句简化",
+            "kind": "chapter",
+            "chapter": 18,
+            "scaffoldLeafId": "scaffold.noun_reduction",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch19",
+            "titleZh": "第十九章 副词从句简化之一",
+            "kind": "chapter",
+            "chapter": 19,
+            "scaffoldLeafId": "scaffold.adv_reduction_1",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch20",
+            "titleZh": "第二十章 副词从句简化之二",
+            "kind": "chapter",
+            "chapter": 20,
+            "scaffoldLeafId": "scaffold.adv_reduction_2",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch21",
+            "titleZh": "第二十一章 简化从句练习",
+            "kind": "chapter",
+            "chapter": 21,
+            "scaffoldLeafId": "scaffold.reduction_drill",
+            "expandable": true,
+            "childrenLoaded": false
+          },
+          {
+            "id": "club.ch22",
+            "titleZh": "第二十二章 倒装句",
+            "kind": "chapter",
+            "chapter": 22,
+            "scaffoldLeafId": "scaffold.inversion",
+            "expandable": true,
+            "childrenLoaded": false
+          }
+        ]
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "titleZh": "第一章 基本句型及补语",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.sentence_patterns",
+      "sourceFile": "Chapter01.md"
+    },
+    {
+      "chapter": 2,
+      "titleZh": "第二章 名词短语与冠词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.noun",
+      "sourceFile": "Chapter02.md"
+    },
+    {
+      "chapter": 3,
+      "titleZh": "第三章 动词时态",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.verb_tense",
+      "sourceFile": "Chapter03.md"
+    },
+    {
+      "chapter": 4,
+      "titleZh": "第四章 不定词短语",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.infinitive",
+      "sourceFile": "Chapter04.md"
+    },
+    {
+      "chapter": 5,
+      "titleZh": "第五章 动名词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.gerund",
+      "sourceFile": "Chapter05.md"
+    },
+    {
+      "chapter": 6,
+      "titleZh": "第六章 分词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.participle",
+      "sourceFile": "Chapter06.md"
+    },
+    {
+      "chapter": 7,
+      "titleZh": "第七章 形容词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.adjective",
+      "sourceFile": "Chapter07.md"
+    },
+    {
+      "chapter": 8,
+      "titleZh": "第八章 副词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.adverb",
+      "sourceFile": "Chapter08.md"
+    },
+    {
+      "chapter": 9,
+      "titleZh": "第九章 语气",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.mood",
+      "sourceFile": "Chapter09.md"
+    },
+    {
+      "chapter": 10,
+      "titleZh": "第十章 介系词",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.preposition",
+      "sourceFile": "Chapter10.md"
+    },
+    {
+      "chapter": 11,
+      "titleZh": "第十一章 主语动词一致性",
+      "partId": "part.basic",
+      "partTitleZh": "初级 · 简单句",
+      "scaffoldLeafId": "scaffold.agreement",
+      "sourceFile": "Chapter11.md"
+    },
+    {
+      "chapter": 12,
+      "titleZh": "第十二章 名词从句",
+      "partId": "part.complex",
+      "partTitleZh": "中级 · 复句与合句",
+      "scaffoldLeafId": "scaffold.noun_clause",
+      "sourceFile": "Chapter12.md"
+    },
+    {
+      "chapter": 13,
+      "titleZh": "第十三章 副词从句",
+      "partId": "part.complex",
+      "partTitleZh": "中级 · 复句与合句",
+      "scaffoldLeafId": "scaffold.adverb_clause",
+      "sourceFile": "Chapter13.md"
+    },
+    {
+      "chapter": 14,
+      "titleZh": "第十四章 关系从句",
+      "partId": "part.complex",
+      "partTitleZh": "中级 · 复句与合句",
+      "scaffoldLeafId": "scaffold.relative_clause",
+      "sourceFile": "Chapter14.md"
+    },
+    {
+      "chapter": 15,
+      "titleZh": "第十五章 对等连接词与对等从句",
+      "partId": "part.complex",
+      "partTitleZh": "中级 · 复句与合句",
+      "scaffoldLeafId": "scaffold.coordination",
+      "sourceFile": "Chapter15.md"
+    },
+    {
+      "chapter": 16,
+      "titleZh": "第十六章 从属从句简化的通则",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.reduction_general",
+      "sourceFile": "Chapter16.md"
+    },
+    {
+      "chapter": 17,
+      "titleZh": "第十七章 形容词从句简化",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.adj_reduction",
+      "sourceFile": "Chapter17.md"
+    },
+    {
+      "chapter": 18,
+      "titleZh": "第十八章 名词从句简化",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.noun_reduction",
+      "sourceFile": "Chapter18.md"
+    },
+    {
+      "chapter": 19,
+      "titleZh": "第十九章 副词从句简化之一",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.adv_reduction_1",
+      "sourceFile": "Chapter19.md"
+    },
+    {
+      "chapter": 20,
+      "titleZh": "第二十章 副词从句简化之二",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.adv_reduction_2",
+      "sourceFile": "Chapter20.md"
+    },
+    {
+      "chapter": 21,
+      "titleZh": "第二十一章 简化从句练习",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.reduction_drill",
+      "sourceFile": "Chapter21.md"
+    },
+    {
+      "chapter": 22,
+      "titleZh": "第二十二章 倒装句",
+      "partId": "part.advanced",
+      "partTitleZh": "高级 · 简化从句与倒装",
+      "scaffoldLeafId": "scaffold.inversion",
+      "sourceFile": "Chapter22.md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "scaffold.advanced",
+      "titleZh": "简化与倒装",
+      "kind": "branch",
+      "parentId": "scaffold.root",
+      "source": "app",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.clauses",
+      "titleZh": "从句",
+      "kind": "branch",
+      "parentId": "scaffold.root",
+      "source": "app",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.sentence_parts",
+      "titleZh": "句子成分与句型",
+      "kind": "branch",
+      "parentId": "scaffold.root",
+      "source": "app",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.word_class",
+      "titleZh": "词类用法",
+      "kind": "branch",
+      "parentId": "scaffold.root",
+      "source": "app",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.root",
+      "titleZh": "语法脚手架",
+      "kind": "root",
+      "parentId": null,
+      "source": "app",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.inversion",
+      "titleZh": "第二十二章 倒装句",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.reduction_drill",
+      "titleZh": "第二十一章 简化从句练习",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adv_reduction_2",
+      "titleZh": "第二十章 副词从句简化之二",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adv_reduction_1",
+      "titleZh": "第十九章 副词从句简化之一",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.noun_reduction",
+      "titleZh": "第十八章 名词从句简化",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adj_reduction",
+      "titleZh": "第十七章 形容词从句简化",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.reduction_general",
+      "titleZh": "第十六章 从属从句简化的通则",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.advanced",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.coordination",
+      "titleZh": "第十五章 对等连接词与对等从句",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.clauses",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.relative_clause",
+      "titleZh": "第十四章 关系从句",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.clauses",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adverb_clause",
+      "titleZh": "第十三章 副词从句",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.clauses",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.noun_clause",
+      "titleZh": "第十二章 名词从句",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.clauses",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.sentence_patterns",
+      "titleZh": "第一章 基本句型及补语",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.sentence_parts",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.agreement",
+      "titleZh": "第十一章 主语动词一致性",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.sentence_parts",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.mood",
+      "titleZh": "第九章 语气",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.participle",
+      "titleZh": "第六章 分词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.gerund",
+      "titleZh": "第五章 动名词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.infinitive",
+      "titleZh": "第四章 不定词短语",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.verb_tense",
+      "titleZh": "第三章 动词时态",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.preposition",
+      "titleZh": "第十章 介系词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adverb",
+      "titleZh": "第八章 副词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.adjective",
+      "titleZh": "第七章 形容词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "scaffold.noun",
+      "titleZh": "第二章 名词短语与冠词",
+      "kind": "scaffold_leaf",
+      "parentId": "scaffold.word_class",
+      "source": "grammar-club-map",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch01",
+      "titleZh": "第一章 基本句型及补语",
+      "kind": "chapter",
+      "chapter": 1,
+      "scaffoldPath": "scaffold.sentence_patterns",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch02",
+      "titleZh": "第二章 名词短语与冠词",
+      "kind": "chapter",
+      "chapter": 2,
+      "scaffoldPath": "scaffold.noun",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter02.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch03",
+      "titleZh": "第三章 动词时态",
+      "kind": "chapter",
+      "chapter": 3,
+      "scaffoldPath": "scaffold.verb_tense",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter03.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch04",
+      "titleZh": "第四章 不定词短语",
+      "kind": "chapter",
+      "chapter": 4,
+      "scaffoldPath": "scaffold.infinitive",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter04.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch05",
+      "titleZh": "第五章 动名词",
+      "kind": "chapter",
+      "chapter": 5,
+      "scaffoldPath": "scaffold.gerund",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter05.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch06",
+      "titleZh": "第六章 分词",
+      "kind": "chapter",
+      "chapter": 6,
+      "scaffoldPath": "scaffold.participle",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter06.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch07",
+      "titleZh": "第七章 形容词",
+      "kind": "chapter",
+      "chapter": 7,
+      "scaffoldPath": "scaffold.adjective",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch08",
+      "titleZh": "第八章 副词",
+      "kind": "chapter",
+      "chapter": 8,
+      "scaffoldPath": "scaffold.adverb",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter08.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch09",
+      "titleZh": "第九章 语气",
+      "kind": "chapter",
+      "chapter": 9,
+      "scaffoldPath": "scaffold.mood",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter09.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch10",
+      "titleZh": "第十章 介系词",
+      "kind": "chapter",
+      "chapter": 10,
+      "scaffoldPath": "scaffold.preposition",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter10.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch11",
+      "titleZh": "第十一章 主语动词一致性",
+      "kind": "chapter",
+      "chapter": 11,
+      "scaffoldPath": "scaffold.agreement",
+      "partId": "part.basic",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch12",
+      "titleZh": "第十二章 名词从句",
+      "kind": "chapter",
+      "chapter": 12,
+      "scaffoldPath": "scaffold.noun_clause",
+      "partId": "part.complex",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter12.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch13",
+      "titleZh": "第十三章 副词从句",
+      "kind": "chapter",
+      "chapter": 13,
+      "scaffoldPath": "scaffold.adverb_clause",
+      "partId": "part.complex",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter13.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch14",
+      "titleZh": "第十四章 关系从句",
+      "kind": "chapter",
+      "chapter": 14,
+      "scaffoldPath": "scaffold.relative_clause",
+      "partId": "part.complex",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch15",
+      "titleZh": "第十五章 对等连接词与对等从句",
+      "kind": "chapter",
+      "chapter": 15,
+      "scaffoldPath": "scaffold.coordination",
+      "partId": "part.complex",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter15.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch16",
+      "titleZh": "第十六章 从属从句简化的通则",
+      "kind": "chapter",
+      "chapter": 16,
+      "scaffoldPath": "scaffold.reduction_general",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter16.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch17",
+      "titleZh": "第十七章 形容词从句简化",
+      "kind": "chapter",
+      "chapter": 17,
+      "scaffoldPath": "scaffold.adj_reduction",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter17.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch18",
+      "titleZh": "第十八章 名词从句简化",
+      "kind": "chapter",
+      "chapter": 18,
+      "scaffoldPath": "scaffold.noun_reduction",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter18.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch19",
+      "titleZh": "第十九章 副词从句简化之一",
+      "kind": "chapter",
+      "chapter": 19,
+      "scaffoldPath": "scaffold.adv_reduction_1",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter19.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch20",
+      "titleZh": "第二十章 副词从句简化之二",
+      "kind": "chapter",
+      "chapter": 20,
+      "scaffoldPath": "scaffold.adv_reduction_2",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter20.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch21",
+      "titleZh": "第二十一章 简化从句练习",
+      "kind": "chapter",
+      "chapter": 21,
+      "scaffoldPath": "scaffold.reduction_drill",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter21.md",
+      "masteryDefault": 0,
+      "examples": []
+    },
+    {
+      "id": "club.ch22",
+      "titleZh": "第二十二章 倒装句",
+      "kind": "chapter",
+      "chapter": 22,
+      "scaffoldPath": "scaffold.inversion",
+      "partId": "part.advanced",
+      "source": "grammar-club",
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md",
+      "masteryDefault": 0,
+      "examples": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.sentence_patterns",
+      "to": "club.ch01",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.noun",
+      "to": "club.ch02",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.verb_tense",
+      "to": "club.ch03",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.infinitive",
+      "to": "club.ch04",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.gerund",
+      "to": "club.ch05",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.participle",
+      "to": "club.ch06",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adjective",
+      "to": "club.ch07",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adverb",
+      "to": "club.ch08",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.mood",
+      "to": "club.ch09",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.preposition",
+      "to": "club.ch10",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.agreement",
+      "to": "club.ch11",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.noun_clause",
+      "to": "club.ch12",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adverb_clause",
+      "to": "club.ch13",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.relative_clause",
+      "to": "club.ch14",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.coordination",
+      "to": "club.ch15",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.reduction_general",
+      "to": "club.ch16",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adj_reduction",
+      "to": "club.ch17",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.noun_reduction",
+      "to": "club.ch18",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adv_reduction_1",
+      "to": "club.ch19",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.adv_reduction_2",
+      "to": "club.ch20",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.reduction_drill",
+      "to": "club.ch21",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.inversion",
+      "to": "club.ch22",
+      "relation": "contains"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.noun",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.adjective",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.adverb",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.preposition",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.verb_tense",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.infinitive",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.gerund",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.participle",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.word_class",
+      "to": "scaffold.mood",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.sentence_parts",
+      "to": "scaffold.agreement",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.sentence_parts",
+      "to": "scaffold.sentence_patterns",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.clauses",
+      "to": "scaffold.noun_clause",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.clauses",
+      "to": "scaffold.adverb_clause",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.clauses",
+      "to": "scaffold.relative_clause",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.clauses",
+      "to": "scaffold.coordination",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.reduction_general",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.adj_reduction",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.noun_reduction",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.adv_reduction_1",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.adv_reduction_2",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.reduction_drill",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.advanced",
+      "to": "scaffold.inversion",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.root",
+      "to": "scaffold.word_class",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.root",
+      "to": "scaffold.sentence_parts",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.root",
+      "to": "scaffold.clauses",
+      "relation": "scaffold"
+    },
+    {
+      "from": "scaffold.root",
+      "to": "scaffold.advanced",
+      "relation": "scaffold"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch02",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch02",
+      "to": "club.ch07",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch03",
+      "to": "club.ch09",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch04",
+      "to": "club.ch05",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch05",
+      "to": "club.ch06",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch12",
+      "to": "club.ch14",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch13",
+      "to": "club.ch14",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch17",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch16",
+      "to": "club.ch17",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch16",
+      "to": "club.ch18",
+      "relation": "related"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch09",
+      "relation": "related"
+    }
+  ],
+  "stats": {
+    "chapters": 22,
+    "outlineNodes": 49,
+    "sectionsTotal": 92
+  }
+}

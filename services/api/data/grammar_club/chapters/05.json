@@ -1,0 +1,165 @@
+{
+  "chapter": 5,
+  "id": "club.ch05",
+  "titleZh": "第五章 动名词",
+  "children": [
+    {
+      "id": "club.ch05.动名词的特性",
+      "titleZh": "动名词的特性",
+      "kind": "section",
+      "definitionZh": "- 例： Let me buy you a drink. （我请你喝一杯。）",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "Drinking",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "two weddings",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "teaching English to school children at night",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "I taught English to school children at night",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter05.md"
+    },
+    {
+      "id": "club.ch05.动名词的一些变化",
+      "titleZh": "动名词的一些变化",
+      "kind": "section",
+      "definitionZh": "- 例 1： Picking strawberries can be fun. （采草莓很好玩。）",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Picking strawberries",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "The picking",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "requires",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "patience",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "Strawberry-picking",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "a strenuous job",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "That anybody picks strawberries",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "don't like",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter05.md"
+    },
+    {
+      "id": "club.ch05.动名词与现在分词的分辨",
+      "titleZh": "动名词与现在分词的分辨",
+      "kind": "section",
+      "definitionZh": "这两种动状词写起来一样，有时又出现在同样的位置，不习惯的话不太容易有所区分。还好因为写来完全相同，所以你不会分辨也没关系！不过，为求充分理解，我们还是来仔细分析一下。",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "That flying bird",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "That bird",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "is flying",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "That flying jacket",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "for flying",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        },
+        {
+          "sentenceEn": "That's a jacket for flying.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第5章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter05.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.gerund",
+      "to": "club.ch05",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch05",
+      "to": "club.ch05.动名词的特性",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch05",
+      "to": "club.ch05.动名词的一些变化",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch05.动名词的特性",
+      "to": "club.ch05.动名词的一些变化",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch05",
+      "to": "club.ch05.动名词与现在分词的分辨",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch05.动名词的一些变化",
+      "to": "club.ch05.动名词与现在分词的分辨",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

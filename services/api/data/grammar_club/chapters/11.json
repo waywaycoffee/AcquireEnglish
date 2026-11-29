@@ -1,0 +1,420 @@
+{
+  "chapter": 11,
+  "id": "club.ch11",
+  "titleZh": "第十一章 主语动词一致性",
+  "children": [
+    {
+      "id": "club.ch11.主语是一个还是两个人_或物",
+      "titleZh": "主语是一个还是两个人（或物）？",
+      "kind": "section",
+      "definitionZh": "这部分主要讨论对等连接词 and 的判断。请比较：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 1 Your brother John (have) come to see you.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 2 Your brother and John (have) come to see you.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 3 The senator and delegate (want) to make an announcement.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 4 The senator and the delegate (want) to make an announcement.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 5 Every man and every woman (have) to do something for the country.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 6 All work and no play (make) Jack a dull boy.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 7 A cup and saucer (be) placed on the table.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 8 A cup and a dish (be) placed on the table.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.主语是哪一个",
+      "titleZh": "主语是哪一个？",
+      "kind": "section",
+      "definitionZh": "这部分主要讨论主语中夹有对等连接词 or、but，以及比较级连接词 as、than 时的判断。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 14 You want to borrow money? But I, as well as you, (be) broke.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "I am broke as well as you are.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 15 I, no less than you, (be) responsible.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "I am no less responsible than you are.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 16 Everyone but a few complete idiots (be) able to see that.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 17 The eggs, not the hen, (be) stolen.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 18 Not only you but also I (be) at fault.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 19 Either my father alone or both my parents (be) coming.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.主语中有_every_each_either_neither_等表示_一_的字眼时",
+      "titleZh": "主语中有 every、each、either、neither 等表示“一”的字眼时",
+      "kind": "section",
+      "definitionZh": "只要有这些表示“一”的字眼在，后面有名词的话就得使用单数名词，做主语时也就得用单数动词配合。这很容易了解，请读者自行练习：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 22 Everybody (be) to report here tomorrow.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 23 Every student (have) several chapters to report on.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 24 Each (have) to make a five-minute speech.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 25 You (have) to make a five-minute speech each.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 26 Each of you (be) responsible for half of the job.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.主语是关系代名词时",
+      "titleZh": "主语是关系代名词时",
+      "kind": "section",
+      "definitionZh": "关系代名词代表其先行词。它本身没有单复数的变化，作主语时完全要看它代表的先行词是什么，借以判断一致性。例如：",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 27 I don't trust people who (talk) too much.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 28 He has three options, which (look) equally attractive.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 29 He has three options, which (be) a good thing.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 30 It (be) the Johnson boys who (be) here last night.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.以单位做主语时",
+      "titleZh": "以单位做主语时",
+      "kind": "section",
+      "definitionZh": "度量衡、时间、金钱等单位常以复数形态出现，做主语时却不一定要当复数看。请看下例：",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 31 He makes eighty thousand dollars a year，which (be) a lot of money.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 32 Ten seconds (be) quite a record for the 100-meter dash.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.主语后面有介系词短语时",
+      "titleZh": "主语后面有介系词短语时",
+      "kind": "section",
+      "definitionZh": "一般说来，介系词短语并不能影响主语是单数还是复数，所以在判断一致性时可以不去管它。不过有些情况还是需要留意。",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 33 Mrs. Lindsey, together with her sons, (be) on a European tour.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 34 The use of computers in business (be) now almost inevitable.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 35 There (be) a list of things to buy in the handbag.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.主语为空的字眼时",
+      "titleZh": "主语为空的字眼时",
+      "kind": "section",
+      "definitionZh": "如果主语是空的，只表达“全部/部分”的概念，看不出是什么东西，这时才要看后面的介系词短语来判断单复数。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 36 All of these (be) Lishan pears.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 37 All of the money (have) been spent.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 38 All but one of the pears (be) ripe.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 39 A lot of the pears (be) damaged.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 40 A lot of time (have) been wasted.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 41 Half of the pears still (look) good.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 42 Half of this pear (be) rotten.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 43 Some of the cost (be) in transportation.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.集合名词",
+      "titleZh": "集合名词",
+      "kind": "section",
+      "definitionZh": "结束了主语后面接介系词的探讨，现在来讨论一下集合名词（Collective Nouns）。集合名词在英语中不多，常见的只有 staff（员工、幕僚）、faculty（教员）、以及 family、police、committee、crew（机员、船员）这几个字。这种词用来表示“一个单位、集团”时要用单数动词，但是不加 -s 而用来表示单位内的“成员”时，要用复",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 49 The committee (be) studying the proposal.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 50 The committee (be) five years old.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 51 The committee (be) mostly Republican politicians.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    },
+    {
+      "id": "club.ch11.一些以_s_结尾的名词",
+      "titleZh": "一些以 s 结尾的名词",
+      "kind": "section",
+      "definitionZh": "名词词尾的 s 不见得是复数，有些反而只能用单数形式，像有些代表学科、疾病的字眼经常是如此。",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "Ex. 52 Mathematics (be) my forte.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 53 Mumps primarily (attack) children.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 54 Statistics (be) born in the gambling house.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        },
+        {
+          "sentenceEn": "Ex. 55 The statistics (be) not all accurate.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第11章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter11.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.agreement",
+      "to": "club.ch11",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语是一个还是两个人_或物",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语是哪一个",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语是一个还是两个人_或物",
+      "to": "club.ch11.主语是哪一个",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语中有_every_each_either_neither_等表示_一_的字眼时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语是哪一个",
+      "to": "club.ch11.主语中有_every_each_either_neither_等表示_一_的字眼时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语是关系代名词时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语中有_every_each_either_neither_等表示_一_的字眼时",
+      "to": "club.ch11.主语是关系代名词时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.以单位做主语时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语是关系代名词时",
+      "to": "club.ch11.以单位做主语时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语后面有介系词短语时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.以单位做主语时",
+      "to": "club.ch11.主语后面有介系词短语时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.主语为空的字眼时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语后面有介系词短语时",
+      "to": "club.ch11.主语为空的字眼时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.集合名词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.主语为空的字眼时",
+      "to": "club.ch11.集合名词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch11",
+      "to": "club.ch11.一些以_s_结尾的名词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch11.集合名词",
+      "to": "club.ch11.一些以_s_结尾的名词",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "chapter": 22,
+  "id": "club.ch22",
+  "titleZh": "第二十二章 倒装句",
+  "children": [
+    {
+      "id": "club.ch22.比较级的倒装",
+      "titleZh": "比较级的倒装",
+      "kind": "section",
+      "definitionZh": "在开始谈比较级的倒装前，有一些关于比较级的修辞问题应先弄清楚，请看这个例子：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "Girls like cats more than boys.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Girls like cats more than boys do.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Girls like cats more than they like boys.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Girls like cats more than boys, who as a rule are a cruel lot, do.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Girls like cats more than do boys, who as a rule are a cruel lot.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    },
+    {
+      "id": "club.ch22.关系从句的倒装",
+      "titleZh": "关系从句的倒装",
+      "kind": "section",
+      "definitionZh": "关系从句中的关系词，如果不是原来就在句首位置，就要向前移到句首让它发挥连接词的功能。",
+      "exampleCount": 7,
+      "examples": [
+        {
+          "sentenceEn": "a heavy responsibility",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "on whom falls a heavy responsibility",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "who bears a lot of responsibility",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "The President is a man.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "A heavy responsibility, whether he likes it or not, falls on him.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "The President is a man on whom falls a heavy responsibility, whether he likes it or not.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "The President is a man who bears a lot of responsibility.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    },
+    {
+      "id": "club.ch22.假设语气的倒装",
+      "titleZh": "假设语气的倒装",
+      "kind": "section",
+      "definitionZh": "这种倒装比较单纯。在假设语气的副词从句中（往往是由 if 引导的），如果有 be 动词或助动词，就可以考虑倒装。做法是把连接词（例如 if）省略掉，把 be 动词或助动词移到主语前面来取代连接词的功能。例如：",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "If I had been there",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Had I been there",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    },
+    {
+      "id": "club.ch22.引用句的倒装",
+      "titleZh": "引用句的倒装",
+      "kind": "section",
+      "definitionZh": "在直接引句（用到双引号者）与间接引句（没有用双引号者）中，都可以选择使用倒装句来凸显出句中的重点。例如：",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "The police",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "\"None was killed in the accident.\"",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "that cholera is coming back",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Cholera, warns the WHO, is coming back.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    },
+    {
+      "id": "club.ch22.类似_there_is_are_的倒装",
+      "titleZh": "类似 there is/are 的倒装",
+      "kind": "section",
+      "definitionZh": "这种倒装句是把地方副词挪到句首，句型和 there is/are 的句型很接近，修辞功能在于强调语气，以及衔接上下文。例如：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "the train",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "your ticket",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "In Loch Ness",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "a mysterious monster",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "To the west of Taiwan lies Southern China.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "To the east spreads the expanse of the Pacific.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    },
+    {
+      "id": "club.ch22.否定副词开头的倒装",
+      "titleZh": "否定副词开头的倒装",
+      "kind": "section",
+      "definitionZh": "如果把表示否定意味的副词（not、never, hardly）挪到句首来强调语气，就得使用倒装句。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "every day",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Not every day do we",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "until you are married",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Not until you are married will I",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Hardly had",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Hardly anyone",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "only yesterday",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        },
+        {
+          "sentenceEn": "Only yesterday did I",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第22章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter22.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.inversion",
+      "to": "club.ch22",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.比较级的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.关系从句的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22.比较级的倒装",
+      "to": "club.ch22.关系从句的倒装",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.假设语气的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22.关系从句的倒装",
+      "to": "club.ch22.假设语气的倒装",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.引用句的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22.假设语气的倒装",
+      "to": "club.ch22.引用句的倒装",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.类似_there_is_are_的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22.引用句的倒装",
+      "to": "club.ch22.类似_there_is_are_的倒装",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch22",
+      "to": "club.ch22.否定副词开头的倒装",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch22.类似_there_is_are_的倒装",
+      "to": "club.ch22.否定副词开头的倒装",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

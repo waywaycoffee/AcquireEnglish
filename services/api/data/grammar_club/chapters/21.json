@@ -1,0 +1,19 @@
+{
+  "chapter": 21,
+  "id": "club.ch21",
+  "titleZh": "第二十一章 简化从句练习",
+  "children": [],
+  "edges": [
+    {
+      "from": "scaffold.reduction_drill",
+      "to": "club.ch21",
+      "relation": "contains"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

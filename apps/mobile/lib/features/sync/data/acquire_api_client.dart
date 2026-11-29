@@ -4490,6 +4490,39 @@ class AcquireApiClient {
     }
   }
 
+  /// Grammar knowledge-graph trunk (no section examples). ECS-only content.
+  Future<Map<String, dynamic>?> fetchGrammarGraphOutline() async {
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.grammarGraphOutline,
+        options: Options(extra: _noCache.extra),
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Expand one grammar chapter (sections + short examples) from ECS.
+  Future<Map<String, dynamic>?> fetchGrammarGraphChapter(int chapter) async {
+    if (chapter < 1 || chapter > 22) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.grammarGraphChapter(chapter),
+        options: Options(extra: _noCache.extra),
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<WritingGradeResult> gradeWriting({
     required String text,
     String prompt = '',

@@ -72,6 +72,11 @@ class Endpoints {
       'api/community/posts/$postId/transcribe';
   static const String writingGrade = 'api/writing/grade';
   static const String grammarAnalyze = 'api/grammar/analyze';
+  static const String grammarGraphOutline = 'api/grammar/graph/outline';
+  static String grammarGraphChapter(int chapter) =>
+      'api/grammar/graph/chapters/$chapter';
+  static String grammarGraphNode(String nodeId) =>
+      'api/grammar/graph/nodes/${Uri.encodeComponent(nodeId)}';
   static const String usageEvents = 'api/usage/events';
   static const String examPacks = 'api/exam/packs';
   static const String examGenerate = 'api/exam/generate';

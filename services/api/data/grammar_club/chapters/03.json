@@ -1,0 +1,130 @@
+{
+  "chapter": 3,
+  "id": "club.ch03",
+  "titleZh": "第三章 动词时态",
+  "children": [
+    {
+      "id": "club.ch03.简单式",
+      "titleZh": "简单式",
+      "kind": "section",
+      "definitionZh": "简单式的动词可以清楚交代此动作是发生于哪个时段。而与它搭配的时间副词通常会明确标示出一个时段。也就是说：简单式的时间是括弧的形状，我们可以用括弧把简单式的时间括起来。在以下的叙述中，我们就以括弧来表示简单式中所描述的时间，这个括弧大小不拘，可以小到一个点，也可以大到无限，可是必须标示得很明确。现在来看看几个例子，请注意观察动词时态与时间副词之间的关系：",
+      "exampleCount": 7,
+      "examples": [
+        {
+          "sentenceEn": "established",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "the whole day yesterday",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "when I heard the doorbell",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "when he had a heart attack",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "this month",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "in March",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "next month",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter03.md"
+    },
+    {
+      "id": "club.ch03.完成式",
+      "titleZh": "完成式",
+      "kind": "section",
+      "definitionZh": "另一种主要的状态是完成式。相对于简单式用括弧形状来表达时间，完成式则是以箭头形状来表达时间，表示动作的截止时间。从功能上来看，简单式是交代动作发生的时段，而完成式并不对动作发生的时段作明确的交代，只表示“曾经”、“做过”的意思。请看看下面的例句。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "have seen",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "have been",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "for a week",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "has been",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "since they moved in",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "had died",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "before the discovery of penicillin",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        },
+        {
+          "sentenceEn": "had been",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第3章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter03.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.verb_tense",
+      "to": "club.ch03",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch03",
+      "to": "club.ch03.简单式",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch03",
+      "to": "club.ch03.完成式",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch03.简单式",
+      "to": "club.ch03.完成式",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "chapter": 16,
+  "id": "club.ch16",
+  "titleZh": "第十六章 从属从句简化的通则",
+  "children": [
+    {
+      "id": "club.ch16.简化从句",
+      "titleZh": "简化从句",
+      "kind": "section",
+      "definitionZh": "英语语法以句子为研究对象。英语句型有结构较单纯的简单句与结构较复杂的复句、合句之分，在前面已分别探讨过。简单句的结构比较单纯，只有五种基本句型的变化。作文中若只用简单句，除了风格不够成熟外，表达力亦嫌薄弱。间杂复句、合句于文中，则有助于表达较为复杂的观念，亦可丰富句型的变化，使风格趋于成熟。",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter16.md"
+    },
+    {
+      "id": "club.ch16.为何不称_非限定从句",
+      "titleZh": "为何不称“非限定从句”？",
+      "kind": "section",
+      "definitionZh": "读者可能会感到奇怪，为何本书不沿用行之有年的“非限定从句”观念，而要提出新的“简化从句”（Reduced Clauses）概念，原因有二：",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter16.md"
+    },
+    {
+      "id": "club.ch16.从属从句简化的通则",
+      "titleZh": "从属从句简化的通则",
+      "kind": "section",
+      "definitionZh": "不论是名词类、形容词类还是副词类的从属从句，简化的共同原则是省略主语与 be 动词，只保留补语部分。这当中还有一些变化，例如若省略从属从句的主语会造成主语不清时该如何处理？剩下的补语部分如果词类与原来的从属从句词类不同时要怎么办？还有，连接词是否应一并省略？这些问题在不同词类的从属从句中，处理的方式不尽相同，当分别探讨。不过，“省略主语与 be 动词，只留补",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "common courtesy",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "your house",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "a fire alarm",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "the morning",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "beautiful",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "are not to",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "remembers",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        },
+        {
+          "sentenceEn": "he saw the lady before",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第16章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter16.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.reduction_general",
+      "to": "club.ch16",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch16",
+      "to": "club.ch16.简化从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch16",
+      "to": "club.ch16.为何不称_非限定从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch16.简化从句",
+      "to": "club.ch16.为何不称_非限定从句",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch16",
+      "to": "club.ch16.从属从句简化的通则",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch16.为何不称_非限定从句",
+      "to": "club.ch16.从属从句简化的通则",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "chapter": 1,
+  "id": "club.ch01",
+  "titleZh": "第一章 基本句型及补语",
+  "children": [
+    {
+      "id": "club.ch01.五种单句的基本句型",
+      "titleZh": "五种单句的基本句型",
+      "kind": "section",
+      "definitionZh": "虽然从初中开始就教五种基本句型，可是其中有两种（句型 3 和 句型 5）关于补语的句型，许多人恐怕一直没有真正搞清楚是怎么回事。如果有五分之二的简单句没有弄懂，接下来的复句可就没办法弄清楚了。所以补语是第一个需要加强的观念。",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "John Smith died in World War Two.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "John Smith killed three enemy soldiers.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "John Smith was a soldier.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "John Smith was courageous.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.不必翻译的动词_be_动词",
+      "titleZh": "不必翻译的动词： be 动词",
+      "kind": "section",
+      "definitionZh": "例 4：John Smith was courageous 更明显，把它翻译成中文是“约翰·史密斯很勇敢”。请注意：在中文翻译中，动词“是”完全不见了！请进一步观察下面的例子：",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.需要补语的动词有哪些",
+      "titleZh": "需要补语的动词有哪些？",
+      "kind": "section",
+      "definitionZh": "be 动词直接翻译为“是”，是最有代表性的“连缀动词”。另外，在所有的英语动词中，凡是接补语的动词（也就是所有的“连缀动词”），都可以解释为各种各样的“是”。请观察以下这些“连缀动词”的翻译：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "That dress looks pretty.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "The dog seems friendly.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "His demands appear reasonable.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "His trip sounds exciting.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "I feel sick.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "The drug tastes bitter.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "The story proved false.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "He became a teacher.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.宾语补语的句型",
+      "titleZh": "宾语补语的句型",
+      "kind": "section",
+      "definitionZh": "了解主语补语的句型后，宾语补语的句型就容易了解了。主语补语的句型，是用补语告诉读者主语是什么，中间用“是”为动词串联起来。“主语 + 动词 + 宾语 + 补语（S+V+O+C）”的句型，则是用补语告诉读者宾语是什么，中间暗示有一个“是”的关系存在。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "the dress pretty",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "the dog friendly",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "his demands reasonable",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "the trip exciting",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "the drug bitter",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "the story false",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "him a teacher",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "a nurse a good wife",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.补语的词类",
+      "titleZh": "补语的词类",
+      "kind": "section",
+      "definitionZh": "另外需要提一下补语的词类问题。这是在英语写作时常会出错的地方。补语的词类，应该是名词和形容词比较合理。因为主语或宾语都是名词，所以补语也可以是名词，经由 “是” 的连接来表达同等的关系。例 3 John Smith was a soldier 中，主语补语 a soldier 就是名词，经由动词“是”的连接来表达和主语 John Smith 同等的关系。如果",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.没有补语的_be_动词",
+      "titleZh": "没有补语的 be 动词",
+      "kind": "section",
+      "definitionZh": "介绍完两种补语的句型，最后把 be 动词的用法做个补充。be 动词是最纯粹的 linking verb，解释为“是”，后面应该要有补语才算完整。如果看到 be 动词后面没有补语，表示这个 be 动词并不是当做连缀动词使用。这时候 be 动词并不解释为“是”，而要解释为“存在”，用在最单纯的“主语 + 动词（S+V）”的句型中。",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    },
+    {
+      "id": "club.ch01.有两个宾语的句型",
+      "titleZh": "有两个宾语的句型",
+      "kind": "section",
+      "definitionZh": "最后再谈谈 S+V+O+O 的句型，那么五种基本句型就全部清楚了。有一种动词，后面可以接两个宾语。例如：",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "John's father gave him a dog.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        },
+        {
+          "sentenceEn": "John's father called him a dog.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第1章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter01.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.sentence_patterns",
+      "to": "club.ch01",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.五种单句的基本句型",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.不必翻译的动词_be_动词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.五种单句的基本句型",
+      "to": "club.ch01.不必翻译的动词_be_动词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.需要补语的动词有哪些",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.不必翻译的动词_be_动词",
+      "to": "club.ch01.需要补语的动词有哪些",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.宾语补语的句型",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.需要补语的动词有哪些",
+      "to": "club.ch01.宾语补语的句型",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.补语的词类",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.宾语补语的句型",
+      "to": "club.ch01.补语的词类",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.没有补语的_be_动词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.补语的词类",
+      "to": "club.ch01.没有补语的_be_动词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch01",
+      "to": "club.ch01.有两个宾语的句型",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch01.没有补语的_be_动词",
+      "to": "club.ch01.有两个宾语的句型",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

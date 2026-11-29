@@ -1,55 +1,36 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../sync/data/acquire_api_client.dart';
 import '../domain/grammar_graph.dart';
 
-const String kGrammarClubGraphAsset =
-    'assets/grammar/grammar_club_graph.json';
-
-Future<GrammarClubGraph> loadGrammarClubGraph({
-  AssetBundle? bundle,
-}) async {
-  final String raw =
-      await (bundle ?? rootBundle).loadString(kGrammarClubGraphAsset);
-  final Map<String, dynamic> json =
-      jsonDecode(raw) as Map<String, dynamic>;
-  final Map<String, dynamic> source =
-      (json['source'] as Map?)?.cast<String, dynamic>() ??
-          const <String, dynamic>{};
-  final List<GrammarGraphNode> nodes =
-      (json['nodes'] as List<dynamic>? ?? const <dynamic>[])
-          .whereType<Map>()
-          .map(
-            (Map e) => GrammarGraphNode.fromJson(
-              Map<String, dynamic>.from(e),
-            ),
-          )
-          .where((GrammarGraphNode n) => n.id.isNotEmpty)
-          .toList();
-  final List<GrammarGraphEdge> edges =
-      (json['edges'] as List<dynamic>? ?? const <dynamic>[])
-          .whereType<Map>()
-          .map(
-            (Map e) => GrammarGraphEdge.fromJson(
-              Map<String, dynamic>.from(e),
-            ),
-          )
-          .toList();
-  final List<Map<String, dynamic>> chapters =
-      (json['chapters'] as List<dynamic>? ?? const <dynamic>[])
-          .whereType<Map>()
-          .map((Map e) => Map<String, dynamic>.from(e))
-          .toList();
-  return GrammarClubGraph(
-    nodes: nodes,
-    edges: edges,
-    chapters: chapters,
-    sourceRepo: '${source['repo'] ?? ''}',
-    sourceBook: '${source['book'] ?? ''}',
-  );
+/// Load trunk outline from ECS (not bundled in APK).
+Future<GrammarClubGraph> loadGrammarClubOutline(AcquireApiClient api) async {
+  final Map<String, dynamic>? json = await api.fetchGrammarGraphOutline();
+  if (json == null) {
+    throw StateError('评测服务暂未开通，请稍后重试');
+  }
+  return GrammarClubGraph.fromOutlineJson(json);
 }
 
-final grammarClubGraphProvider =
-    FutureProvider<GrammarClubGraph>((Ref ref) => loadGrammarClubGraph());
+/// Expand one chapter's leaves from ECS when user taps expand.
+Future<GrammarChapterDetail> loadGrammarClubChapter(
+  AcquireApiClient api,
+  int chapter,
+) async {
+  final Map<String, dynamic>? json =
+      await api.fetchGrammarGraphChapter(chapter);
+  if (json == null) {
+    throw StateError('评测服务暂未开通，请稍后重试');
+  }
+  return GrammarChapterDetail.fromJson(json);
+}
+
+final grammarClubOutlineProvider =
+    FutureProvider<GrammarClubGraph>((Ref ref) async {
+  return loadGrammarClubOutline(ref.watch(acquireApiClientProvider));
+});
+
+final grammarClubChapterProvider =
+    FutureProvider.family<GrammarChapterDetail, int>((Ref ref, int chapter) {
+  return loadGrammarClubChapter(ref.watch(acquireApiClientProvider), chapter);
+});

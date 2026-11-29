@@ -1,0 +1,185 @@
+{
+  "chapter": 20,
+  "id": "club.ch20",
+  "titleZh": "第二十章 副词从句简化之二",
+  "children": [
+    {
+      "id": "club.ch20.简化为_Ven",
+      "titleZh": "简化为 Ven",
+      "kind": "section",
+      "definitionZh": "从属从句简化的共同原则是省略主语与 be 动词。副词从句中如果原本是被动态（be+Ven），那么简化之后没有了 be 动词，就会成为 Ven 的形态。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "After he was shot in the knee",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Shot in the knee",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Although he was shot in the knee",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Although shot in the knee",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Before it was redecorated",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Before being redecorated",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Before redecoration",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Because they had been warned",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter20.md"
+    },
+    {
+      "id": "club.ch20.单纯的_be_动词时",
+      "titleZh": "单纯的 be 动词时",
+      "kind": "section",
+      "definitionZh": "如果副词从句的动词是单纯的 be 动词，后面可能是一般的名词、形容词类的补语。要简化时，首先得注意主语要和主要从句的主语相同，然后才可以把连接词留下来，省去主语和 be 动词，留下补语。例如：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "When you are under attack",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "When under attack",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "While it is small in size",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "While small in size",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Although he was a doctor by training",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Although a doctor by training",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter20.md"
+    },
+    {
+      "id": "club.ch20.改为介系词短语",
+      "titleZh": "改为介系词短语",
+      "kind": "section",
+      "definitionZh": "副词从句的连接词有表达某种逻辑关系的意义。简化时有一种特别的做法，就是把连接词改为意义近似的介系词，整个从句简化为名词后，作为介系词的宾语。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "When she arrived at the party",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Upon arriving at the party",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Upon her arrival at the party",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "When she completed the project",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Upon completing the project",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "Upon completion of the project",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "because it had been raining",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        },
+        {
+          "sentenceEn": "because of rain",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第20章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter20.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adv_reduction_2",
+      "to": "club.ch20",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch20",
+      "to": "club.ch20.简化为_Ven",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch20",
+      "to": "club.ch20.单纯的_be_动词时",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch20.简化为_Ven",
+      "to": "club.ch20.单纯的_be_动词时",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch20",
+      "to": "club.ch20.改为介系词短语",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch20.单纯的_be_动词时",
+      "to": "club.ch20.改为介系词短语",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

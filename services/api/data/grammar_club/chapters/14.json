@@ -1,0 +1,499 @@
+{
+  "chapter": 14,
+  "id": "club.ch14",
+  "titleZh": "第十四章 关系从句",
+  "children": [
+    {
+      "id": "club.ch14.关系从句的特色",
+      "titleZh": "关系从句的特色",
+      "kind": "section",
+      "definitionZh": "关系从句如果没有经过任何省略，都应该以形容词从句看待。它的特色有以下几点：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "who is tall, rich, and well-educated",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "I am right",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "I have proof",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "who talk too much",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "For boyfriend I'm looking for a man.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "For boyfriend I'm looking for a man who is tall, rich, and well-educated.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.关系代名词与关系副词",
+      "titleZh": "关系代名词与关系副词",
+      "kind": "section",
+      "definitionZh": "关系从句中与主要从句的交叉点，可能是代名词，也可能是副词。改变为 wh- 的拼法后，分别称为关系代名词与关系副词。请观察下列拼法上的变化：",
+      "exampleCount": 0,
+      "examples": [],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.关系代名词的省略",
+      "titleZh": "关系代名词的省略",
+      "kind": "section",
+      "definitionZh": "语法书列出规则：关系代名词作宾语使用时可以省略。这条规则没错，就是不太好背！本书号称从头到尾没有一条规则要背，包括关系代名词的省略，其实都是可以理解的。",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "my uncle",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "used to be",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "The man was here just now is my uncle.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.何时该使用_that",
+      "titleZh": "何时该使用 that？",
+      "kind": "section",
+      "definitionZh": "关系代名词 who 和 which 有时可用 that 来取代。这中间的选择有差别，需要说明一下。that 是借自指示代名词，具有指示的功能。所以，关系从句如果有指示的作用时才适合借用 that 作关系词。例如：",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "Meteorology",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the only thing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "interests",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the best man",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Armstrong",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the first man",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.何时不该使用_that",
+      "titleZh": "何时不该使用 that？",
+      "kind": "section",
+      "definitionZh": "同样的道理，如果关系从句缺乏指示的功能，就不该借用指示代名词 that 当关系词。",
+      "exampleCount": 2,
+      "examples": [
+        {
+          "sentenceEn": "'m considering",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "your brother John",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.先行词的省略",
+      "titleZh": "先行词的省略",
+      "kind": "section",
+      "definitionZh": "关系代名词与先行词重复，有时候可以省略掉关系词。同样的，有时候可以选择把先行词省略掉。如果要省略掉先行词，首先这个先行词得是空的、没有内容的字眼，像 thing、people 等等空泛的字眼。其次，关系从句与先行词之间不能有逗号断开。而且，因为先行词是名词类，属于重要元素，不是可有可无的修饰语，所以一旦省略掉先行词，在关系词的部分要有所表示。表示的方式可分成",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "the thing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "(or which)",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "’ll shoot",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "any person",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "'ll shoot",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "can take",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "whichever",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "whichever car",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.关系从句的位置",
+      "titleZh": "关系从句的位置",
+      "kind": "section",
+      "definitionZh": "一般语法书都列出一条规则：关系从句要放在先行词的后面。这是因为关系从句是形容词类，是修饰语的性质，它修饰的对象就是先行词位置的名词。一般说来，修饰语与其修饰的对象应该尽量接近，以增强明确性。可是列成规则来背，就会有违反规则的情况出现，亦即所谓的例外。例外丛生的规则，不仅没有指导的功能，甚至会妨碍判断，所以判断关系从句的位置，应该回到原点：放在哪个位置最清楚？",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "the basket",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "which is lying on the table",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "two apples",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the apples",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "which I bought",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "A plague",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "which lasted 20 years",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "There are two apples in the basket.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.关系副词",
+      "titleZh": "关系副词",
+      "kind": "section",
+      "definitionZh": "如果关系从句中是以副词和主要从句中的先行词重复，就会改写为关系副词。关系副词因为是副词类，不像关系代名词是重要的名词类，所以关系副词可以比较自由省略。但是它与关系代名词一样，如果有括弧性的逗号隔开，就不能省略了。详见下述。",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "(when)the farmers needed it most",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "when the farmers needed it most",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the farmers needed it most",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "some time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "(when) I can be with my daughter",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "I can be with my daughter",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the time",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "(when) he will arrive",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.有逗点隔开的关系从句",
+      "titleZh": "有逗点隔开的关系从句",
+      "kind": "section",
+      "definitionZh": "关系副词引导的关系从句，如果要用逗号与主要从句隔开，原因与关系代名词时的情形完全相同：将逗号视为一组括弧，括弧中的关系从句为补充说明的功能，失去了指示的功能。所以关系副词不能用指示代名词 that 来替代，同时也不能够省略。请看下例：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "when Queen Elizabeth I was on the throne",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "the Palace Museum",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "where you can see our national treasures",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Shakespeare was born in 1564.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Queen Elizabeth I was on the throne then.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Shakespeare was born in 1564, when Queen Elizabeth I was on the throne.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "The best museum in Taiwan is the Palace Museum.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "You can see our national treasures there.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    },
+    {
+      "id": "club.ch14.Wh_ever_与副词从句",
+      "titleZh": "Wh-ever 与副词从句",
+      "kind": "section",
+      "definitionZh": "wh-ever 解释为 no matter wh-，是表示让步、条件的语气，它的功能相当于副词从句的连接词，引导的就是副词从句。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "'ll fire",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "whoever (=anyone that) stole the money",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Whatever (= No matter what) he may say",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "won't change",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Whatever (= Anything that) he may say",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "won't be",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "Whichever (=No matter which) way you go",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        },
+        {
+          "sentenceEn": "'ll follow",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第14章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter14.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.relative_clause",
+      "to": "club.ch14",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.关系从句的特色",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.关系代名词与关系副词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.关系从句的特色",
+      "to": "club.ch14.关系代名词与关系副词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.关系代名词的省略",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.关系代名词与关系副词",
+      "to": "club.ch14.关系代名词的省略",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.何时该使用_that",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.关系代名词的省略",
+      "to": "club.ch14.何时该使用_that",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.何时不该使用_that",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.何时该使用_that",
+      "to": "club.ch14.何时不该使用_that",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.先行词的省略",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.何时不该使用_that",
+      "to": "club.ch14.先行词的省略",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.关系从句的位置",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.先行词的省略",
+      "to": "club.ch14.关系从句的位置",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.关系副词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.关系从句的位置",
+      "to": "club.ch14.关系副词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.有逗点隔开的关系从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.关系副词",
+      "to": "club.ch14.有逗点隔开的关系从句",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch14",
+      "to": "club.ch14.Wh_ever_与副词从句",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch14.有逗点隔开的关系从句",
+      "to": "club.ch14.Wh_ever_与副词从句",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

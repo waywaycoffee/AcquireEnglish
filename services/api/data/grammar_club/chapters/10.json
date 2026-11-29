@@ -1,0 +1,205 @@
+{
+  "chapter": 10,
+  "id": "club.ch10",
+  "titleZh": "第十章 介系词",
+  "children": [
+    {
+      "id": "club.ch10.介系词短语",
+      "titleZh": "介系词短语",
+      "kind": "section",
+      "definitionZh": "所谓“介系词短语”，就是由介系词加上一个名词短语所构成的意义单元，在句中常被当做修饰语（形容词短语或副词短语），用来修饰名词、动词、形容词与副词等各种词类。它的位置通常是在所修饰的对象后面。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "Cherries",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "in season",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "are sold",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "by the dozen",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "of chocolates",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "tomorrow",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "at the latest",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "Eggs are sold by the dozen.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter10.md"
+    },
+    {
+      "id": "club.ch10.空间的介系词",
+      "titleZh": "空间的介系词",
+      "kind": "section",
+      "definitionZh": "语言学家 R.C.Close 在 A Reference Grammar 一书中，将表示空间的介系词做出一套可资参考的整理。他把这种介系词分为点、线、面、体四类来探讨：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "at the railway station",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "on our way",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "along the beach",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "on the lake",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "in the railway station",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter10.md"
+    },
+    {
+      "id": "club.ch10.时间的介系词",
+      "titleZh": "时间的介系词",
+      "kind": "section",
+      "definitionZh": "以 at 表示“点”，以 in 表示“长时间”，以 on 标示出特定日期。这在一般语法书里都有，请读者从以下例句中加以比较：",
+      "exampleCount": 3,
+      "examples": [
+        {
+          "sentenceEn": "at 5:27 A.M",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "in winter",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "on New Year's Day",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter10.md"
+    },
+    {
+      "id": "club.ch10.介系词的分辨",
+      "titleZh": "介系词的分辨",
+      "kind": "section",
+      "definitionZh": "以下将一些容易混淆的介系词整理在一起，请读者仔细加以分辨。",
+      "exampleCount": 6,
+      "examples": [
+        {
+          "sentenceEn": "on his way",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "in my way",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "arrive at",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "arrived in",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "made from",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        },
+        {
+          "sentenceEn": "throwing",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第10章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter10.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.preposition",
+      "to": "club.ch10",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch10",
+      "to": "club.ch10.介系词短语",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch10",
+      "to": "club.ch10.空间的介系词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch10.介系词短语",
+      "to": "club.ch10.空间的介系词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch10",
+      "to": "club.ch10.时间的介系词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch10.空间的介系词",
+      "to": "club.ch10.时间的介系词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch10",
+      "to": "club.ch10.介系词的分辨",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch10.时间的介系词",
+      "to": "club.ch10.介系词的分辨",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}

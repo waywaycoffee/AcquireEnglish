@@ -1,0 +1,245 @@
+{
+  "chapter": 7,
+  "id": "club.ch07",
+  "titleZh": "第七章 形容词",
+  "children": [
+    {
+      "id": "club.ch07.名词短语中的形容词",
+      "titleZh": "名词短语中的形容词",
+      "kind": "section",
+      "definitionZh": "这一类的形容词一般是出现在限定词（像 a、the、this、some、five、John's 等词）与名词中间。请观察以下的名词短语以及其中的形容词：",
+      "exampleCount": 5,
+      "examples": [
+        {
+          "sentenceEn": "Someone else",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "anybody else",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "John and his brother alike",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "Money alone",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "I don't know anybody else.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md"
+    },
+    {
+      "id": "club.ch07.名词短语中形容词的顺序",
+      "titleZh": "名词短语中形容词的顺序",
+      "kind": "section",
+      "definitionZh": "在名词短语中，若有两个以上的形容词单词出现，就会产生顺序的问题。这是英语写作要先克服的问题。例如：",
+      "exampleCount": 4,
+      "examples": [
+        {
+          "sentenceEn": "a bloody old black Italian leather glove",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "a handsome old brown U.S. Air Force leather flying jacket",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "The murderer left behind a bloody old black Italian leather glove.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "He's wearing a handsome old brown U.S. Air Force leather flying jacket.",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md"
+    },
+    {
+      "id": "club.ch07.形容词在名词短语位置与补语位置的比较",
+      "titleZh": "形容词在名词短语位置与补语位置的比较",
+      "kind": "section",
+      "definitionZh": "名词短语中的形容词叫做 attributive adjectives，用来表达该名词的属性（attribute）。补语位置的形容词叫做 predicative adjectives, 用来补述（predicate）关于名词的事项。补语位置的形容词距离名词最远，惯常用来对名词做一些临时性、补充性的叙述，与表示属性的 attributive adjectives",
+      "exampleCount": 1,
+      "examples": [
+        {
+          "sentenceEn": "a sick man",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md"
+    },
+    {
+      "id": "club.ch07.补语位置的形容词",
+      "titleZh": "补语位置的形容词",
+      "kind": "section",
+      "definitionZh": "这个位置的形容词比较自由，单词、短语皆可使用。例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "This lake",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "everyone",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "Chinese culture",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "5,000 years old",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "playing the violin",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "The fish",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "The balloon",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "the professor",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md"
+    },
+    {
+      "id": "club.ch07.形容词的比较级",
+      "titleZh": "形容词的比较级",
+      "kind": "section",
+      "definitionZh": "修饰语包括形容词与副词，都有比较级与最高级。形容词的比较级，可以视为“大于、小于、等于”这三种逻辑关系的表现方式。 例如：",
+      "exampleCount": 8,
+      "examples": [
+        {
+          "sentenceEn": "shorter than",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "less difficult than",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "as boring as",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "Yangmingshan",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "most crowded",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "a crowded scenic spot",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "the most crowded of Taibei's scenic spots",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        },
+        {
+          "sentenceEn": "the shorter",
+          "sourceType": "system_typical",
+          "sourceLabel": "语法俱乐部 · 第7章"
+        }
+      ],
+      "sourceUrl": "https://github.com/llwslc/grammar-club/blob/master/docs/content/Chapter07.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "scaffold.adjective",
+      "to": "club.ch07",
+      "relation": "contains"
+    },
+    {
+      "from": "club.ch07",
+      "to": "club.ch07.名词短语中的形容词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch07",
+      "to": "club.ch07.名词短语中形容词的顺序",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch07.名词短语中的形容词",
+      "to": "club.ch07.名词短语中形容词的顺序",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch07",
+      "to": "club.ch07.形容词在名词短语位置与补语位置的比较",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch07.名词短语中形容词的顺序",
+      "to": "club.ch07.形容词在名词短语位置与补语位置的比较",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch07",
+      "to": "club.ch07.补语位置的形容词",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch07.形容词在名词短语位置与补语位置的比较",
+      "to": "club.ch07.补语位置的形容词",
+      "relation": "sequence"
+    },
+    {
+      "from": "club.ch07",
+      "to": "club.ch07.形容词的比较级",
+      "relation": "section"
+    },
+    {
+      "from": "club.ch07.补语位置的形容词",
+      "to": "club.ch07.形容词的比较级",
+      "relation": "sequence"
+    }
+  ],
+  "source": {
+    "name": "grammar-club",
+    "repo": "https://github.com/llwslc/grammar-club",
+    "book": "语法俱乐部（旋元佑）",
+    "note": "结构化抽取章节/小节/典型例句作知识图谱种子；不内嵌全书正文。完整原文见上游仓库。"
+  }
+}
