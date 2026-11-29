@@ -52,6 +52,11 @@ if [[ -d "$ROOT/data/dh_scripts" ]]; then
   ssh "$HOST" "mkdir -p '$PATH_REMOTE/data/dh_scripts'"
   rsync -az "$ROOT/data/dh_scripts/" "$HOST:$PATH_REMOTE/data/dh_scripts/"
 fi
+if [[ -d "$ROOT/data/grammar_club" ]]; then
+  echo "==> Sync grammar-club knowledge graph + curriculum knowledge"
+  ssh "$HOST" "mkdir -p '$PATH_REMOTE/data/grammar_club'"
+  rsync -az "$ROOT/data/grammar_club/" "$HOST:$PATH_REMOTE/data/grammar_club/"
+fi
 
 echo "==> restart systemd (skip pip unless FORCE_PIP=1; remote venv is py3.14 and pip may hang)"
 if [[ "${FORCE_PIP:-0}" == "1" ]]; then
