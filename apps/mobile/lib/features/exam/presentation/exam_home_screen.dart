@@ -243,6 +243,15 @@ class _EmptyTargetBody extends StatelessWidget {
           onTap: () =>
               ref.read(examProfileProvider.notifier).setFamily('zhongkao'),
         ),
+        const SizedBox(height: 10),
+        _PickRow(
+          title: '新概念英语',
+          subtitle: '教材书架 · Book 1–4',
+          selected: false,
+          onTap: () => context.push(
+            '/reading/textbooks?stage=curriculum&grade=nce',
+          ),
+        ),
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,

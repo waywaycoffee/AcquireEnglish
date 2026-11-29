@@ -78,3 +78,25 @@ def test_textbook_catalog_and_detail(tmp_path, monkeypatch):
         f"/media/reading/textbooks/{book_id}/audio/01.mp3"
     )
     assert data["lessons"][0]["title"] == "What's Your Hobby"
+
+
+def test_nce_curriculum_catalog_is_metadata_only():
+    client = TestClient(app)
+    listed = client.get("/api/reading/textbooks", params={"grade_id": "nce"})
+    assert listed.status_code == 200
+    body = listed.json()
+    assert body["count"] >= 4
+    ids = {row["catalog_id"] for row in body["books"]}
+    assert "k12-textbook:nce:nce:book1" in ids
+    assert "k12-textbook:nce:nce:book4" in ids
+    for row in body["books"]:
+        if str(row.get("catalog_id", "")).startswith("k12-textbook:nce:"):
+            assert row.get("has_media") is False
+            assert row.get("syllabus_book_id")
+
+    catalog = client.get("/api/reading/textbooks/curriculum/nce")
+    assert catalog.status_code == 200
+    meta = catalog.json()
+    assert meta["series"] == "new-concept-english"
+    assert len(meta["books"]) == 4
+    assert "copyrighted" in meta["disclaimer"].lower() or "版权" in meta["disclaimer"]

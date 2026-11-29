@@ -12,9 +12,11 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/k12_textbook_catalog.dart';
 import '../domain/k12_textbook_media.dart';
+import '../domain/nce_textbook_catalog.dart';
 import '../domain/reading_doc.dart';
 import 'k12_reading_section.dart';
 import 'k12_textbook_study_screen.dart';
+import 'nce_textbook_outline_screen.dart';
 import 'reading_book_cover.dart';
 import 'reading_library_provider.dart';
 
@@ -104,7 +106,10 @@ class _K12TextbookShelfScreenState
         _loadingMedia = false;
       });
       // First open: skip empty grades so users land on real books.
-      if (ready.isEmpty && !_didAutoJumpGrade) {
+      // Curriculum (新概念) is always local catalog metadata — never auto-jump.
+      if (ready.isEmpty &&
+          !_didAutoJumpGrade &&
+          _stage != K12TextbookStage.curriculum) {
         _didAutoJumpGrade = true;
         unawaited(_jumpToFirstReadyGrade());
       }
@@ -141,6 +146,17 @@ class _K12TextbookShelfScreenState
     if (_opening) return;
     setState(() => _opening = true);
     try {
+      final NceTextbookBook? nce = nceTextbookByCatalogId(entry.id);
+      if (nce != null) {
+        if (!mounted) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => NceTextbookOutlineScreen(book: nce),
+          ),
+        );
+        return;
+      }
+
       final String? mediaBookId =
           _readyBookIds[entry.id] ?? k12TextbookMediaBookId(entry.id);
       if (mediaBookId != null && mediaBookId.isNotEmpty) {
@@ -207,6 +223,17 @@ class _K12TextbookShelfScreenState
     final int readyCount =
         books.where((K12TextbookEntry e) => _readyBookIds.containsKey(e.id)).length;
 
+    final bool isCurriculum = _stage == K12TextbookStage.curriculum;
+    final String shelfHint = isCurriculum
+        ? '新概念英语全四册已接入教材书架（课次结构 + 配套词书）。点封面进入单元 / 课次；不含受版权保护的课文正文。'
+        : readyCount > 0
+            ? (widget.embedded
+                ? '本年级已上线 $readyCount 册有声教材。点封面即可打开。'
+                : '本年级已上线 $readyCount 册有声教材（PDF + 课次音频）。点封面即可打开。')
+            : (widget.embedded
+                ? '本年级暂无已上线教材。可切换年级查看。'
+                : '本年级暂无已上线教材。可切换到三～六年级、初中或「新概念」查看。');
+
     final Widget body = ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: <Widget>[
@@ -215,34 +242,32 @@ class _K12TextbookShelfScreenState
             children: <Widget>[
               Expanded(
                 child: Text(
-                  readyCount > 0
-                      ? '本年级已上线 $readyCount 册有声教材。点封面即可打开。'
-                      : '本年级暂无已上线教材。可切换年级查看。',
+                  shelfHint,
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     height: 1.45,
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: '刷新',
-                onPressed:
-                    _loadingMedia ? null : () => unawaited(_refreshReadyBooks()),
-                icon: _loadingMedia
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.refresh_rounded),
-              ),
+              if (!isCurriculum)
+                IconButton(
+                  tooltip: '刷新',
+                  onPressed: _loadingMedia
+                      ? null
+                      : () => unawaited(_refreshReadyBooks()),
+                  icon: _loadingMedia
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh_rounded),
+                ),
             ],
           )
         else
           Text(
-            readyCount > 0
-                ? '本年级已上线 $readyCount 册有声教材（PDF + 课次音频）。点封面即可打开。'
-                : '本年级暂无已上线教材。可切换到三～六年级或初中查看已上传册次。',
+            shelfHint,
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               height: 1.45,
@@ -263,7 +288,7 @@ class _K12TextbookShelfScreenState
         ),
         const SizedBox(height: 14),
         Text(
-          '年级',
+          isCurriculum ? '系列' : '年级',
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: AppDesignTokens.textSecondary,
@@ -287,8 +312,10 @@ class _K12TextbookShelfScreenState
         ),
         const SizedBox(height: 18),
         Text(
-          '${grade?.label ?? '年级'} · ${books.length} 册'
-          '${readyCount > 0 ? ' · $readyCount 有声' : ''}',
+          isCurriculum
+              ? '${grade?.label ?? '新概念英语'} · ${books.length} 册'
+              : '${grade?.label ?? '年级'} · ${books.length} 册'
+                  '${readyCount > 0 ? ' · $readyCount 有声' : ''}',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w900,
@@ -296,7 +323,27 @@ class _K12TextbookShelfScreenState
           ),
         ),
         const SizedBox(height: 12),
-        K12ReadingSection(gradeId: _gradeId),
+        if (!isCurriculum) K12ReadingSection(gradeId: _gradeId),
+        if (isCurriculum) ...<Widget>[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppDesignTokens.borderGray),
+            ),
+            child: Text(
+              kNceCopyrightNotice,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.45,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ),
+        ],
         if (books.isEmpty)
           Card(
             color: AppDesignTokens.appWhite,
@@ -374,20 +421,23 @@ class _K12TextbookShelfScreenState
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
         backgroundColor: AppDesignTokens.softWhite,
-        title: const Text('K12 英语教材'),
+        title: Text(
+          isCurriculum ? '新概念英语 · 教材' : 'K12 英语教材',
+        ),
         actions: <Widget>[
-          IconButton(
-            tooltip: '刷新有声教材',
-            onPressed:
-                _loadingMedia ? null : () => unawaited(_refreshReadyBooks()),
-            icon: _loadingMedia
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.refresh_rounded),
-          ),
+          if (!isCurriculum)
+            IconButton(
+              tooltip: '刷新有声教材',
+              onPressed:
+                  _loadingMedia ? null : () => unawaited(_refreshReadyBooks()),
+              icon: _loadingMedia
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh_rounded),
+            ),
           TextButton(
             onPressed: () => context.push('/reading'),
             child: const Text('阅读首页'),

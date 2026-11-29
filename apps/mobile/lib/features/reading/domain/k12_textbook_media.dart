@@ -173,17 +173,36 @@ K12TextbookEntry? k12TextbookEntryFromMediaRow(Map<String, dynamic> row) {
   );
 }
 
-/// Shelf for one grade: **only** ECS-ready books (no blank placeholders).
+/// Shelf for one grade.
+///
+/// K12 grades: **only** ECS-ready books (no blank placeholders).
+/// Curriculum (新概念): always show the bundled local catalog; overlay ECS
+/// media rows when a licensed pack exists (`has_media` / cover / PDF).
 List<K12TextbookEntry> mergeK12TextbookShelf({
   required String gradeId,
   required List<K12TextbookEntry> local,
   required List<Map<String, dynamic>> mediaRows,
 }) {
-  // [local] kept for call-site compatibility; placeholders are intentionally
-  // omitted so the shelf never shows empty catalog tiles.
   final Map<String, K12TextbookEntry> byId = <String, K12TextbookEntry>{};
+  final bool curriculumShelf =
+      gradeId == 'nce' ||
+      local.any((K12TextbookEntry e) => e.stage == K12TextbookStage.curriculum);
+
+  if (curriculumShelf) {
+    for (final K12TextbookEntry entry in local) {
+      if (entry.gradeId == gradeId) {
+        byId[entry.id] = entry;
+      }
+    }
+  }
+
   for (final Map<String, dynamic> row in mediaRows) {
     if ('${row['grade_id'] ?? ''}'.trim() != gradeId) continue;
+    // Metadata-only curriculum rows from the API must not pretend to be
+    // licensed PDF/audio packs.
+    if (curriculumShelf && row['has_media'] == false) {
+      continue;
+    }
     final K12TextbookEntry? fromMedia = k12TextbookEntryFromMediaRow(row);
     if (fromMedia != null) {
       byId[fromMedia.id] = fromMedia;
