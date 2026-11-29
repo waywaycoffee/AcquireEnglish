@@ -162,7 +162,8 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
             _ChatTurn(
               role: 'assistant',
               text:
-                  '你好，我是 AI 导师。当前焦点：$focus。\n可以问用法、对比近义，或点下方「数字人精讲」走完一轮跟读。',
+                  '你好，我是 AI 导师。当前焦点：$focus。\n'
+                  '推荐点上方「数字人语音答疑」：按住麦克风轮流提问；也可在下方文字提问，或走「数字人精讲」跟读。',
             ),
           );
         setState(() {
@@ -365,6 +366,29 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
               backgroundColor: AppDesignTokens.softGray,
             ),
           _TodayStrip(today: _today, onRefresh: _refreshToday),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () => unawaited(
+                          context.push('/digital-human?scenario=tutor_qa'),
+                        ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.record_voice_over_rounded, size: 20),
+                label: const Text('数字人语音答疑 · 按住轮流提问'),
+              ),
+            ),
+          ),
           _StarterRow(
             items: _starters,
             selectedId: _materialId,

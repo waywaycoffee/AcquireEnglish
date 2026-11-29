@@ -26,6 +26,7 @@
 | 朋友圈分享 | — | `exports/moments-share/` |
 | 社区 / 一起学 | — | `exports/community-design/` · `together-*/` |
 | 数字人 / 形象 | — | `exports/cartoon-avatar-library/` · `app-avatar-assets/` · `avatar-shop/` · `avatar-templates/` |
+| 语音答疑（导师） | （本对话确认稿） | 数字人单工轮流提问：`tutor_qa` · 入口 `/digital-human?scenario=tutor_qa` · `/ai-tutor` 主 CTA |
 
 ## 仓库外相关设计对话（历史）
 

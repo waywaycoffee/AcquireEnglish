@@ -55,7 +55,19 @@ class VideoContext:
         scenario_title = (self.scenario_title or '').strip()
         scenario_goal = (self.scenario_goal or '').strip()
         scenario_prompt = (self.scenario_prompt or '').strip()
-        if (self.scenario_task_id or '').strip() == 'freechat':
+        task_id = (self.scenario_task_id or '').strip()
+        if task_id == 'tutor_qa':
+            scene = (self.scene_description or '').strip()
+            scene_bit = f' Live scene: {scene[:800]}.' if scene else ''
+            return (
+                'AI tutor voice Q&A (simplex hold-to-talk). The learner asks '
+                'English-learning questions: vocabulary, grammar, usage, '
+                'translation help, or how to say something. Answer clearly, '
+                'give one short spoken example, then invite the next question. '
+                'Do not force a role-play scene.'
+                f'{scene_bit}'
+            )
+        if task_id == 'freechat':
             scene = (self.scene_description or '').strip()
             scene_bit = f' Live scene: {scene[:800]}.' if scene else ''
             return (
@@ -63,7 +75,7 @@ class VideoContext:
                 'Any everyday topic is welcome; keep it spoken and natural.'
                 f'{scene_bit}'
             )
-        if scenario_title and self.scenario_task_id not in {'', 'video_line', 'freechat'}:
+        if scenario_title and task_id not in {'', 'video_line', 'freechat', 'tutor_qa'}:
             bits = [
                 f'Scenario: {scenario_title}.',
                 f'Learner goal: {scenario_goal}.' if scenario_goal else '',

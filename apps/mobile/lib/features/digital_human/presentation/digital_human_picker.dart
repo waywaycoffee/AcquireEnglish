@@ -409,6 +409,30 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
                   label: const Text('拍照聊天'),
                 ),
               ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    minimumSize: const Size(0, 40),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  onPressed: () async {
+                    await _stopPreview();
+                    if (!context.mounted) return;
+                    final DigitalHumanPersona selected = ref
+                        .read(learningSettingsProvider)
+                        .selectedDigitalHuman;
+                    ref
+                        .read(learningSettingsProvider.notifier)
+                        .setDigitalHumanId(selected.id);
+                    await context.push('/digital-human?scenario=tutor_qa');
+                    if (mounted) await _refreshVoices();
+                  },
+                  icon: const Icon(Icons.mic_none_rounded, size: 18),
+                  label: const Text('语音答疑'),
+                ),
+              ),
               TextButton(
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,

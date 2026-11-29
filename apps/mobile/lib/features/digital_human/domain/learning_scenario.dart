@@ -30,6 +30,12 @@ class LearningScenario {
 
   bool get isFreeChat => id == 'freechat';
 
+  /// Voice Q&A with the digital-human tutor (simplex hold-to-talk).
+  bool get isTutorQa => id == 'tutor_qa';
+
+  /// Open-ended chat (no video line drill): freechat or tutor Q&A.
+  bool get isOpenChat => isFreeChat || isTutorQa;
+
   /// Offline fallback when the API is unreachable.
   static const List<LearningScenario> seeds = <LearningScenario>[
     LearningScenario(
@@ -38,6 +44,15 @@ class LearningScenario {
       goal: '用自然英语随便聊日常、兴趣或当下想法，外教像朋友一样接话并纠错',
       prompt:
           'Let\'s just chat in English about anything — your day, hobbies, or whatever is on your mind.',
+      difficulty: 'B1',
+    ),
+    LearningScenario(
+      id: 'tutor_qa',
+      title: '语音答疑',
+      goal: '用按住说话轮流提问：词义、语法、用法、怎么说；导师简短解答并给例句',
+      prompt:
+          'Ask me anything about English — a word, grammar point, usage, or how to say something. '
+          'I will answer clearly, give one short example, then wait for your next question.',
       difficulty: 'B1',
     ),
     LearningScenario(

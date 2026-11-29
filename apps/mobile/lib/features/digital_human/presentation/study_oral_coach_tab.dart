@@ -34,6 +34,7 @@ import '../../reading/presentation/reading_iplus1_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/grammar_split_button.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/data/user_assets_service.dart';
 import '../../words/presentation/learned_vocabulary_provider.dart';
@@ -312,6 +313,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   bool _historyLoading = true;
   Player? _speechPlayer;
   String? _learningSessionId;
+  String? _tutorQaSessionId;
   bool _busy = false;
   bool _recordingActive = false;
 
@@ -365,6 +367,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   bool get _isGuidedTutorLesson =>
       _hasTutorMaterial && !_podcastPausedForQuestion && !_podcastPlaying;
+
+  bool get _isTutorQaMode => _activeScenario?.isTutorQa ?? false;
+
+  String get _holdMicStatus =>
+      _isTutorQaMode ? '按住麦克风提问' : '按住麦克风说话';
+
+  String get _readyStatus =>
+      _isTutorQaMode ? '按住麦克风继续提问' : '你可以开始说';
 
   List<String> get _tutorLines => tutorSourceLines(widget.articleExcerpt);
   Timer? _liveSceneTimer;
@@ -828,12 +838,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     return OralCoachVideoContext(
       courseTitle: widget.courseTitle,
       episodeTitle: widget.episodeTitle,
-      topicSummary: scenario != null && scenario.isFreeChat
-          ? 'Free casual English chat'
-          : (scenario != null && !scenario.isVideoGrounded
-                ? scenario.title
-                : _topicLabel),
-      articleExcerpt: scenario != null && scenario.isFreeChat
+      topicSummary: scenario != null && scenario.isTutorQa
+          ? 'AI tutor voice Q&A'
+          : (scenario != null && scenario.isFreeChat
+                ? 'Free casual English chat'
+                : (scenario != null && !scenario.isVideoGrounded
+                      ? scenario.title
+                      : _topicLabel)),
+      articleExcerpt: scenario != null && scenario.isOpenChat
           ? ''
           : widget.articleExcerpt,
       talkTopics: _talkTopics,
@@ -1878,7 +1890,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _roundPronScores.clear();
       _error = null;
       // Digital-human oral coach is half-duplex hold-to-talk only (no open-mic).
-      _status = '按住麦克风说话';
+      _status = _holdMicStatus;
       if (opening != null) {
         _bubbles.add(_ChatBubble(role: 'coach', text: opening));
       }
@@ -1939,7 +1951,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             _duplexLearnerSpeaking = false;
             _duplexAgentSpeaking = false;
             _duplexThinking = false;
-            _status = '按住麦克风说话';
+            _status = _holdMicStatus;
             _liveKitStatus = '';
           });
         }
@@ -2153,20 +2165,27 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _activeScenario = scenario;
       _difficulty = scenario.difficulty;
       _learningSessionId = null;
-      _talkTopics = scenario.isFreeChat
+      _talkTopics = scenario.isTutorQa
           ? <String>[
-              'How has your day been so far?',
-              'What are you into lately?',
-              'Tell me something fun that happened recently.',
-              'If you could travel anywhere next month, where would you go?',
+              'Ask about a word you saw today.',
+              'Ask how to say something in English.',
+              'Ask for a short grammar tip.',
+              'Ask for one example sentence you can shadow.',
             ]
-          : (scenario.isVideoGrounded
-                ? _localHeuristicTalkTopics()
-                : <String>[
-                    scenario.prompt,
-                    'Can you add one more detail to that?',
-                    'Please ask me a follow-up question in this scene.',
-                  ]);
+          : (scenario.isFreeChat
+                ? <String>[
+                    'How has your day been so far?',
+                    'What are you into lately?',
+                    'Tell me something fun that happened recently.',
+                    'If you could travel anywhere next month, where would you go?',
+                  ]
+                : (scenario.isVideoGrounded
+                      ? _localHeuristicTalkTopics()
+                      : <String>[
+                          scenario.prompt,
+                          'Can you add one more detail to that?',
+                          'Please ask me a follow-up question in this scene.',
+                        ]));
       _topicCursor = 0;
       _bubbles.clear();
       _lastRoundTurns = 0;
@@ -2175,6 +2194,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _showZhIndexes.clear();
       _historyLoading = widget.standalone;
       _started = false;
+      _tutorQaSessionId = null;
       _sessionTicker?.cancel();
       _sessionStartedAt = null;
       _error = null;
@@ -2618,7 +2638,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (mounted && _started) {
       setState(() {
         _busy = false;
-        _status = '你可以开始说';
+        _status = _readyStatus;
       });
     }
     unawaited(
@@ -2830,6 +2850,30 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           if (overall != null) _roundPronScores.add(overall);
         });
       }
+      if (_isTutorQaMode) {
+        unawaited(_touchTutorQaLearnLoop());
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _touchTutorQaLearnLoop() async {
+    if (!ref.read(authSessionProvider).isLoggedIn) return;
+    try {
+      final LearnLoopClient client = LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+      String sid = (_tutorQaSessionId ?? '').trim();
+      if (sid.isEmpty) {
+        final Map<String, dynamic> started = await client.startTutorSession(
+          materialId: 'tutor_qa',
+          intent: 'voice_qa',
+        );
+        sid = '${started['session_id'] ?? ''}'.trim();
+        if (sid.isEmpty) return;
+        _tutorQaSessionId = sid;
+      }
+      await client.touchTutorSession(sessionId: sid, turnsDelta: 1);
     } catch (_) {}
   }
 
@@ -3899,7 +3943,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                     ? '按住再说一次'
                     : (_status.trim().isNotEmpty
                           ? _status
-                          : (_started ? '按住麦克风说话' : '按住麦克风开始对话'))));
+                          : (_started
+                                ? _holdMicStatus
+                                : (_isTutorQaMode
+                                      ? '按住麦克风开始答疑'
+                                      : '按住麦克风开始对话')))));
     final bool avatarSpeaking = _coachSpeaking || _duplexAgentSpeaking;
     final bool avatarThinking = _busy || (_duplexLive && _duplexThinking);
     // Only real listening — idle waiting stays on closed mouth (no pose thrash).
@@ -4463,14 +4511,17 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 28),
                     child: Text(
-                      _activeScenario != null && _activeScenario!.isFreeChat
-                          ? '自由闲聊模式：随便用英语聊日常。点上方时钟可换情景；点相机可共享眼前场景。'
+                      _activeScenario != null && _activeScenario!.isTutorQa
+                          ? '语音答疑：按住麦克风轮流提问。可问词义、语法、用法或怎么说；导师简短解答后再轮到你。'
                           : (_activeScenario != null &&
-                                    !_activeScenario!.isVideoGrounded
-                                ? '数字人将主动教你「${_activeScenario!.title}」情景对话。点上方时钟可换场景。'
-                                : (_talkTopics.isEmpty
-                                      ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
-                                      : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。')),
+                                    _activeScenario!.isFreeChat
+                                ? '自由闲聊模式：随便用英语聊日常。点上方时钟可换情景；点相机可共享眼前场景。'
+                                : (_activeScenario != null &&
+                                          !_activeScenario!.isVideoGrounded
+                                      ? '数字人将主动教你「${_activeScenario!.title}」情景对话。点上方时钟可换场景。'
+                                      : (_talkTopics.isEmpty
+                                          ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
+                                          : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。'))),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.78),

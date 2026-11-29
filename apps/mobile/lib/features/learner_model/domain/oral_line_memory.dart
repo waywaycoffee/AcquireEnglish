@@ -79,6 +79,20 @@ String buildOralOpening({
       ? ''
       : ' Try to weave in: $frontier.';
 
+  if (scenario.id == 'tutor_qa') {
+    if (lowBand) {
+      return 'Hi, I\'m $coachName. Hold the mic and ask one short English question — '
+          'a word, grammar, or how to say something. I\'ll answer simply, then wait. '
+          '$levelNote$inject$avoid '
+          '(Say “用中文” anytime.)';
+    }
+    return 'Hi, I\'m $coachName! This is voice Q&A. '
+        'Hold the mic, ask about words, grammar, usage, or translation help. '
+        'I\'ll answer clearly with one short example, then you ask again. '
+        '$levelNote$inject$avoid '
+        '(Say “用中文” anytime if you want Chinese.)';
+  }
+
   if (scenario.id == 'freechat') {
     if (lowBand) {
       return 'Hi, I\'m $coachName. Let\'s chat in easy English. '

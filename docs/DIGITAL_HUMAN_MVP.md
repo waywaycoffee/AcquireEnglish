@@ -5,7 +5,7 @@
 1. **入口**：阅读页数字人球 / 词卡「AI 导师」/ 首页学习轨 → `/digital-human` 或 `/ai-tutor`
 2. **精讲会话**：`POST /api/digital-human/sessions/start`（需登录）→ 种子脚本 `reading_generic_v1` 等 → 节点讲解 / 跟读 / 轻提问
 3. **降级**：无预生成数字人视频时 `playback_mode=degraded`，仍可用旁白文本 + TTS/跟读
-4. **AI 导师**：App 走 `POST /api/learn-loop/tutor/ask`（密钥仅在 ECS DeepSeek），不再要求用户填 Key
+4. **AI 导师**：文字答疑走 `POST /api/learn-loop/tutor/ask`（密钥仅在 ECS DeepSeek）；**语音答疑**走数字人单工：`/digital-human?scenario=tutor_qa`（按住说话 → ASR → 外教回复 → TTS），回合计入 learn-loop tutor session
 5. **闭环**：节点完成事件进 learn-loop；今日完成度 `GET /api/learn-loop/today`（注意 SQLite naive UTC 已归一）
 
 ## 刻意延后（非本周 MVP）

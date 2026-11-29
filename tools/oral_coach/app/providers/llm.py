@@ -534,6 +534,8 @@ class OpenAiLlm:
         unused = _remaining_talk_topics(context, history)
         user = {
             'mode': 'video_guided_oral_practice',
+            'scenario_task_id': (context.scenario_task_id or '').strip(),
+            'scenario_title': (context.scenario_title or '').strip(),
             'video': context.topic_blurb(),
             'topic_summary': context.topic_summary,
             'article_excerpt': context.article_excerpt[:3500],
@@ -554,6 +556,12 @@ class OpenAiLlm:
             'difficulty': context.difficulty,
             'history': history[-6:],
             'instructions': (
+                'If scenario_task_id / context is tutor_qa / voice Q&A, treat this as '
+                'an English tutor answering questions: explain the point clearly, '
+                'give one short example sentence, correct gently if needed, then '
+                'invite the next question. Prefer Chinese explanations when '
+                'explain_style is zh_teacher; otherwise speak English with brief Chinese '
+                'only for hard grammar terms. Do not force restaurant/hotel role-play. '
                 'If scenario context is freechat / free casual chat, follow the learner\'s '
                 'topic freely and keep a natural spoken conversation going. '
                 'If scene_description is non-empty, ground the turn in that live '

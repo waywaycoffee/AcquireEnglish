@@ -25,9 +25,13 @@ class DigitalHumanCoachScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final String title = lessonTitle?.trim() ?? '';
     final bool hasMaterial = lessonText?.trim().isNotEmpty == true;
+    final String scenarioId = (initialScenarioId ?? '').trim();
+    final bool tutorQa = scenarioId == 'tutor_qa';
     final String displayTitle = title.isNotEmpty
         ? title
-        : (guidedLesson && hasMaterial ? 'AI 外教课' : '数字人口语');
+        : (tutorQa
+              ? '语音答疑'
+              : (guidedLesson && hasMaterial ? 'AI 外教课' : '数字人口语'));
     return Scaffold(
       backgroundColor: const Color(0xFF14102A),
       appBar: AppBar(
@@ -43,7 +47,7 @@ class DigitalHumanCoachScreen extends StatelessWidget {
           child: StudyOralCoachTab(
             topicSummary: hasMaterial
                 ? 'Practise the scenario: $displayTitle. The learner plays role ${practiceRole ?? 'learner'}. You play the other role. Use the example dialogue as context and provide helpful feedback.'
-                : '英语口语闲聊',
+                : (tutorQa ? 'AI tutor voice Q&A' : '英语口语闲聊'),
             articleExcerpt: lessonText ?? '',
             courseTitle: displayTitle,
             hasTranscript: hasMaterial,
@@ -53,7 +57,7 @@ class DigitalHumanCoachScreen extends StatelessWidget {
             onConfirmedLearnerTurn: onConfirmedLearnerTurn,
             initialScenarioId: hasMaterial
                 ? 'video_line'
-                : initialScenarioId ?? 'freechat',
+                : (scenarioId.isEmpty ? 'freechat' : scenarioId),
           ),
         ),
       ),

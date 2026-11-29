@@ -23,6 +23,16 @@ SEED_TASKS: list[TaskDefinition] = [
         difficulty='B1',
     ),
     TaskDefinition(
+        id='tutor_qa',
+        title='语音答疑',
+        goal='用按住说话轮流提问：词义、语法、用法、怎么说；导师简短解答并给例句',
+        prompt=(
+            'Ask me anything about English — a word, grammar point, usage, or how to say something. '
+            'I will answer clearly, give one short example, then wait for your next question.'
+        ),
+        difficulty='B1',
+    ),
+    TaskDefinition(
         id='weekend',
         title='描述周末',
         goal='说清过去的活动、同行的人以及自己的感受或原因',
