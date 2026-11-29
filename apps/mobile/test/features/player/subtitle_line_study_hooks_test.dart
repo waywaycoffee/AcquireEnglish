@@ -56,6 +56,21 @@ void main() {
     expect(find.text('听写'), findsWidgets);
     expect(find.text('练习'), findsWidgets);
 
+    // Active line uses compact chips (not full-width filled CTAs).
+    final Size dictationSize = tester.getSize(
+      find.byKey(const ValueKey<String>('subtitle-line-dictation-0')),
+    );
+    expect(dictationSize.height, lessThan(36));
+    expect(dictationSize.width, lessThan(160));
+
+    final Icon dictationIcon = tester.widget<Icon>(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('subtitle-line-dictation-0')),
+        matching: find.byType(Icon),
+      ),
+    );
+    expect(dictationIcon.color, AppDesignTokens.dangerText);
+
     await tester.tap(
       find.byKey(const ValueKey<String>('subtitle-line-dictation-0')),
     );

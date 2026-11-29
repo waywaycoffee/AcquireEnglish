@@ -8,8 +8,9 @@ import 'study_shell_tokens.dart';
 /// Dense AE coral learn-player chrome: merges coral immersive + feature-dense tools.
 ///
 /// Tool inventory (both approved refs):
-/// 台词本 / 收藏 / 自动分段 / 跳过空白 / 磨耳朵 / VIP · search ·
+/// 台词本 / 收藏 / 自动分段 / 跳过空白 / 磨耳朵 / VIP ·
 /// 录评 / 上一句 / 播放 / 下一句 / 设置 · 复读 / AB / 字幕 / 遮 / 倍速.
+/// Sentence search lives in the player top bar as a search icon (not a chrome row).
 class MergedLearnPlayerChrome extends StatelessWidget {
   const MergedLearnPlayerChrome({
     required this.subtitleMode,
@@ -48,7 +49,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
     this.searchController,
     this.onSearchChanged,
     this.onOpenSubtitleSearch,
-    this.showSearch = true,
+    this.showSearch = false,
     this.isVip = false,
     super.key,
   });

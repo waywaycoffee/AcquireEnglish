@@ -12,6 +12,7 @@ class StudyTopBar extends StatelessWidget {
     this.watchModeLabel,
     this.onToggleWatchMode,
     this.onEnableCourseMode,
+    this.onOpenSubtitleSearch,
     this.videoOptions,
     super.key,
   });
@@ -27,13 +28,19 @@ class StudyTopBar extends StatelessWidget {
   final String? watchModeLabel;
   final VoidCallback? onToggleWatchMode;
 
-  /// Opens「开启课程学习模式」sheet when set.
+  /// Opens「开启课程学习模式」from the ⋯ more menu when set.
+  /// When [videoOptions] is also set, course mode lives in that menu instead.
   final VoidCallback? onEnableCourseMode;
+
+  /// Opens subtitle sentence/keyword search (top-right search icon).
+  final VoidCallback? onOpenSubtitleSearch;
 
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final double topInset = MediaQuery.paddingOf(context).top;
+    final bool showFallbackMore =
+        videoOptions == null && onEnableCourseMode != null;
     return Container(
       color: colors.background,
       padding: EdgeInsets.fromLTRB(4, topInset + 2, 4, 4),
@@ -108,17 +115,40 @@ class StudyTopBar extends StatelessWidget {
                   ),
                 ),
               ),
-            if (onEnableCourseMode != null)
+            if (onOpenSubtitleSearch != null)
               IconButton(
-                tooltip: '开启课程学习模式',
-                onPressed: onEnableCourseMode,
+                key: const ValueKey<String>('player-subtitle-search'),
+                tooltip: '搜索句子',
+                onPressed: onOpenSubtitleSearch,
                 icon: Icon(
-                  Icons.route_rounded,
+                  Icons.search_rounded,
                   color: colors.textPrimary,
                   size: 22,
                 ),
               ),
             if (videoOptions != null) videoOptions!,
+            if (showFallbackMore)
+              PopupMenuButton<String>(
+                key: const ValueKey<String>('player-top-more'),
+                tooltip: '更多',
+                icon: Icon(
+                  Icons.more_vert_rounded,
+                  color: colors.textPrimary,
+                  size: 22,
+                ),
+                onSelected: (String value) {
+                  if (value == 'course_mode') {
+                    onEnableCourseMode?.call();
+                  }
+                },
+                itemBuilder: (BuildContext context) =>
+                    const <PopupMenuEntry<String>>[
+                  PopupMenuItem<String>(
+                    value: 'course_mode',
+                    child: Text('开启课程学习模式'),
+                  ),
+                ],
+              ),
             IconButton(
               tooltip: '收藏',
               onPressed: onFavorite,

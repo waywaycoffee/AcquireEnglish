@@ -3041,6 +3041,7 @@ class _ChunkKindToggleChip extends StatelessWidget {
 }
 
 /// Coral AE line hooks: 听写 + 练习 (confirm: 03-player-entries / prefs).
+/// Active line uses the same compact chip size as other lines; icons go red.
 class _SubtitleLineStudyHooks extends StatelessWidget {
   const _SubtitleLineStudyHooks({
     required this.index,
@@ -3060,57 +3061,31 @@ class _SubtitleLineStudyHooks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Prefer shell accent (coral AE); filled labels stay white on accent.
-    final Color accent = dark ? shell.accent : AppDesignTokens.navAccent;
-    const Color onAccent = AppDesignTokens.onAccent;
-    final Color idleFg = dark ? shell.textSecondary : AppDesignTokens.textSecondary;
+    final Color idleFg =
+        dark ? shell.textSecondary : AppDesignTokens.textSecondary;
     final Color idleBg = dark ? shell.surfaceRaised : AppDesignTokens.softGray;
     final Color idleBorder = dark ? shell.border : AppDesignTokens.borderGray;
-
-    if (active) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: _SubtitleLineHookButton(
-                key: ValueKey<String>('subtitle-line-dictation-$index'),
-                icon: Icons.edit_note_rounded,
-                label: '听写',
-                filled: true,
-                accent: accent,
-                onAccent: onAccent,
-                onTap: onDictation,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _SubtitleLineHookButton(
-                key: ValueKey<String>('subtitle-line-practice-$index'),
-                icon: Icons.menu_book_rounded,
-                label: '练习',
-                filled: true,
-                accent: accent,
-                onAccent: onAccent,
-                onTap: onPractice,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
+    final Color redIcon = AppDesignTokens.dangerText;
+    final Color chipFg = active ? redIcon : idleFg;
+    final Color chipBg = active
+        ? (dark ? AppDesignTokens.dangerSoft : AppDesignTokens.dangerSoft)
+        : idleBg;
+    final Color chipBorder = active
+        ? redIcon.withValues(alpha: dark ? 0.45 : 0.35)
+        : idleBorder;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: EdgeInsets.only(top: active ? 10 : 8),
       child: Row(
         children: <Widget>[
           _SubtitleLineHookChip(
             key: ValueKey<String>('subtitle-line-dictation-$index'),
             icon: Icons.edit_note_rounded,
             label: '听写',
-            foreground: idleFg,
-            background: idleBg,
-            border: idleBorder,
+            foreground: chipFg,
+            iconColor: active ? redIcon : idleFg,
+            background: chipBg,
+            border: chipBorder,
             onTap: onDictation,
           ),
           const SizedBox(width: 8),
@@ -3118,66 +3093,13 @@ class _SubtitleLineStudyHooks extends StatelessWidget {
             key: ValueKey<String>('subtitle-line-practice-$index'),
             icon: Icons.menu_book_rounded,
             label: '练习',
-            foreground: idleFg,
-            background: idleBg,
-            border: idleBorder,
+            foreground: chipFg,
+            iconColor: active ? redIcon : idleFg,
+            background: chipBg,
+            border: chipBorder,
             onTap: onPractice,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _SubtitleLineHookButton extends StatelessWidget {
-  const _SubtitleLineHookButton({
-    required this.icon,
-    required this.label,
-    required this.filled,
-    required this.accent,
-    required this.onAccent,
-    required this.onTap,
-    super.key,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool filled;
-  final Color accent;
-  final Color onAccent;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: filled ? accent : Colors.transparent,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          height: 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: filled ? null : Border.all(color: accent),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, size: 18, color: filled ? onAccent : accent),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  color: filled ? onAccent : accent,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -3191,12 +3113,14 @@ class _SubtitleLineHookChip extends StatelessWidget {
     required this.background,
     required this.border,
     required this.onTap,
+    this.iconColor,
     super.key,
   });
 
   final IconData icon;
   final String label;
   final Color foreground;
+  final Color? iconColor;
   final Color background;
   final Color border;
   final VoidCallback onTap;
@@ -3218,7 +3142,7 @@ class _SubtitleLineHookChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(icon, size: 15, color: foreground),
+              Icon(icon, size: 15, color: iconColor ?? foreground),
               const SizedBox(width: 4),
               Text(
                 label,

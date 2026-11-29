@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'widgets/merged_learn_player_chrome.dart';
 import 'widgets/study_shell_tokens.dart';
+import 'widgets/study_top_bar.dart';
 
 /// Full-phone preview of the merged AE coral learn/player (for confirm shots + wiring).
 class MergedLearnPlayerPreview extends StatefulWidget {
@@ -27,8 +28,6 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
   bool _dictationPracticeOn = true;
   String _subtitleMode = '双语';
   String _speed = '1.0×';
-  final TextEditingController _search = TextEditingController();
-
   static const List<_PreviewLine> _lines = <_PreviewLine>[
     _PreviewLine(
       english: 'You never really understand someone until you walk in their shoes.',
@@ -54,53 +53,30 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
   int _active = 0;
 
   @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final _PreviewLine current = _lines[_active];
 
     return Scaffold(
       backgroundColor: colors.background,
-      body: SafeArea(
-        child: Column(
-          children: <Widget>[
-            if (widget.showAppBar)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-                child: Row(
-                  children: <Widget>[
-                    Icon(Icons.arrow_back_rounded, color: colors.textPrimary),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        children: <Widget>[
-                          Text(
-                            'Learn Player',
-                            style: TextStyle(
-                              color: colors.textPrimary,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 16,
-                            ),
-                          ),
-                          Text(
-                            'AE 风格 · 沉浸式学习',
-                            style: TextStyle(
-                              color: colors.textMuted,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(Icons.ios_share_rounded, color: colors.textSecondary),
-                  ],
-                ),
-              ),
+      body: Column(
+        children: <Widget>[
+          if (widget.showAppBar)
+            StudyTopBar(
+              title: 'Learn Player',
+              lessonBadge: 'AE 风格 · 沉浸式学习',
+              onBack: () {},
+              onOpenSubtitleSearch: () {},
+              onEnableCourseMode: () {},
+              watchModeLabel: '精听',
+              onToggleWatchMode: () {},
+              onFavorite: () {},
+            ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: Column(
+                children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
               child: AspectRatio(
@@ -395,7 +371,7 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
               hardsubMosaicEnabled: _mosaic,
               position: const Duration(minutes: 1, seconds: 23),
               duration: const Duration(minutes: 5, seconds: 48),
-              searchController: _search,
+              showSearch: false,
               onToggleDictationPractice: () =>
                   setState(() => _dictationPracticeOn = !_dictationPracticeOn),
               onSelectSubtitleMode: (String m) =>
@@ -426,8 +402,11 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
               onToggleHardsubMosaic: (bool v) => setState(() => _mosaic = v),
               onSeek: (_) {},
             ),
-          ],
-        ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
