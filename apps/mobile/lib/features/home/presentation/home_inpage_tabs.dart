@@ -187,14 +187,10 @@ class _StudyTabPreview extends StatelessWidget {
         _SectionHeader(
           colors: colors,
           title: '今日复习',
-          action: '稍后设计',
+          action: null,
         ),
         const SizedBox(height: 8),
-        _ReviewPlaceholder(colors: colors),
-        const SizedBox(height: 18),
-        _SectionHeader(colors: colors, title: '最近看过', action: '全部'),
-        const SizedBox(height: 8),
-        _RecentStrip(colors: colors),
+        _TodayReviewConfirmCard(colors: colors),
         const SizedBox(height: 12),
         _SectionHeader(colors: colors, title: '今日学习日志', action: null),
         const SizedBox(height: 8),
@@ -599,14 +595,14 @@ class _ReadingCoversCard extends StatelessWidget {
   }
 }
 
-class _ReviewPlaceholder extends StatelessWidget {
-  const _ReviewPlaceholder({required this.colors});
+class _TodayReviewConfirmCard extends StatelessWidget {
+  const _TodayReviewConfirmCard({required this.colors});
   final StudyShellColors colors;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       decoration: BoxDecoration(
         color: colors.card,
         borderRadius: BorderRadius.circular(14),
@@ -615,21 +611,58 @@ class _ReviewPlaceholder extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '今日复习',
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right, color: colors.accent, size: 22),
+            ],
+          ),
+          const SizedBox(height: 10),
           Text(
-            '词汇复习 · 到期 36 词 / 12 短语 / 4 句',
+            '到期 · 单词 36 · 短语 12 · 句子 4',
             style: TextStyle(
               color: colors.textPrimary,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            '视频场景练习掌握度 · 占位（复习模块稍后单独设计）',
-            style: TextStyle(color: colors.textSecondary, fontSize: 12),
+          Wrap(
+            spacing: 8,
+            children: <Widget>[
+              _ConfirmChip(
+                label: '剧句 7',
+                background: colors.surfaceRaised,
+                foreground: colors.textPrimary,
+              ),
+              _ConfirmChip(
+                label: '错题 5',
+                background: colors.accent,
+                foreground: colors.accentOn,
+              ),
+            ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
+          Text(
+            '场景掌握',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
+          ),
+          const SizedBox(height: 8),
           Container(
-            height: 10,
+            height: 8,
             decoration: BoxDecoration(
               color: colors.surfaceRaised,
               borderRadius: BorderRadius.circular(6),
@@ -645,50 +678,119 @@ class _ReviewPlaceholder extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 6),
+          Text(
+            '近14天 3/7 达标 · 42%',
+            style: TextStyle(color: colors.textSecondary, fontSize: 12),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.accent,
+                foregroundColor: colors.accentOn,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onPressed: () {},
+              child: const Text(
+                '开始复习',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: Text(
+              '有 1 项逾期',
+              style: TextStyle(color: colors.textSecondary, fontSize: 12),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Divider(height: 1, color: colors.border),
+          const SizedBox(height: 12),
+          Text(
+            '近期看过',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 72,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: <Widget>[
+                for (final String title in <String>[
+                  'Friends',
+                  'TED',
+                  'Tree House',
+                ])
+                  Container(
+                    width: 150,
+                    margin: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceRaised,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: colors.border),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(Icons.history_rounded, color: colors.accent),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              color: colors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _RecentStrip extends StatelessWidget {
-  const _RecentStrip({required this.colors});
-  final StudyShellColors colors;
+class _ConfirmChip extends StatelessWidget {
+  const _ConfirmChip({
+    required this.label,
+    required this.background,
+    required this.foreground,
+  });
+
+  final String label;
+  final Color background;
+  final Color foreground;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 72,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: <Widget>[
-          for (final String title in <String>['Friends', 'TED', 'Tree House'])
-            Container(
-              width: 150,
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: colors.card,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: colors.border),
-              ),
-              child: Row(
-                children: <Widget>[
-                  Icon(Icons.history_rounded, color: colors.accent),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: foreground,
+          fontWeight: FontWeight.w700,
+          fontSize: 12,
+        ),
       ),
     );
   }
