@@ -11,19 +11,6 @@ const String kVocabPickerMoreGroup = '更多词书';
 /// Tags with at least this many books get their own horizontal shelf.
 const int kVocabPickerMinGroupSize = 2;
 
-/// Rail slot 0 is 「我的」; slots 1..N map to [SyllabusBookCategory.tabs].
-const int kVocabPickerMineRail = 0;
-
-int vocabPickerRailIndexOf(SyllabusBookCategory category) =>
-    category.index + 1;
-
-SyllabusBookCategory? vocabPickerCategoryOfRail(int rail) {
-  if (rail <= kVocabPickerMineRail) return null;
-  final int i = rail - 1;
-  if (i >= SyllabusBookCategory.tabs.length) return null;
-  return SyllabusBookCategory.tabs[i];
-}
-
 /// One card on the picker (cloud / local / open-source folder).
 class VocabPickerEntry {
   const VocabPickerEntry({

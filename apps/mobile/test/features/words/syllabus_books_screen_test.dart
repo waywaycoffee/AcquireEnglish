@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:common_learn_english/features/exam/domain/exam_profile.dart';
 import 'package:common_learn_english/features/exam/presentation/exam_profile_provider.dart';
 import 'package:common_learn_english/features/words/domain/server_syllabus_catalog.dart';
@@ -96,92 +98,139 @@ Future<void> _pump(
 Finder card(String id) => find.byKey(ValueKey<String>('vocab-card-$id'));
 
 void main() {
+  test('regression: picker sources have no left category rail', () {
+    for (final String f in <String>[
+      'lib/features/words/presentation/syllabus_books_screen.dart',
+      'lib/features/words/presentation/widgets/goal_shelves_widgets.dart',
+    ]) {
+      expect(File(f).readAsStringSync(), isNot(contains('VocabPickerRail')));
+    }
+  });
+
   for (final Brightness b in Brightness.values) {
-    testWidgets('hero + left rail + shelves render ($b)', (
+    testWidgets('goal hero + pills + shelves, no left rail ($b)', (
       WidgetTester tester,
     ) async {
       await _pump(tester, brightness: b);
+      expect(find.byType(GoalHero), findsOneWidget);
+      expect(find.textContaining('已学 30%'), findsOneWidget);
+      expect(find.text('继续背词'), findsNothing); // selectForStudy → 选这本
+      expect(find.text('选这本'), findsOneWidget);
+      expect(find.byType(GoalPills), findsOneWidget);
       expect(
-        find.byKey(const ValueKey<String>('vocab-picker-hero')),
-        findsOneWidget,
-      );
-      expect(find.textContaining('30%'), findsOneWidget);
-      expect(find.byType(GoalRail), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey<String>('vocab-picker-pills')),
+        find.byKey(const ValueKey<String>('vocab-picker-rail')),
         findsNothing,
       );
-      // Default rail = 大学 → CET shelf cards.
+      expect(find.text('为你推荐'), findsOneWidget);
+      // 为你推荐 previews every non-empty category; 全部 N 本 on each shelf.
       expect(card('cet4'), findsOneWidget);
       expect(card('cet6'), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey<String>('vocab-picker-search')),
-        findsOneWidget,
-      );
+      expect(find.text('适合你 · 大学'), findsOneWidget);
+      expect(find.text('全部 2 本 ›'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('active downloaded card: check + progress; others: download', (
+  testWidgets('hero shows 继续背词 outside select mode', (
     WidgetTester tester,
   ) async {
-    await _pump(tester);
-    expect(
-      find.byKey(const ValueKey<String>('vocab-progress-cet4')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey<String>('vocab-progress-cet6')),
-      findsNothing,
-    );
-    Icon badge(String id) => tester.widget<Icon>(
-      find.descendant(
-        of: find.byKey(ValueKey<String>('vocab-badge-$id')),
-        matching: find.byType(Icon),
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        // ignore: always_specify_types
+        overrides: [
+          acquireApiClientProvider.overrideWithValue(_FakeApi()),
+          syllabusBooksProvider.overrideWith(_FakeBooks.new),
+          examProfileProvider.overrideWith(_FakeExam.new),
+        ],
+        child: MaterialApp(
+          theme: ThemeData(brightness: Brightness.dark),
+          home: const SyllabusBooksScreen(),
+        ),
       ),
     );
-    expect(badge('cet4').icon, Icons.check_rounded);
-    expect(badge('cet6').icon, Icons.arrow_downward_rounded);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('继续背词'), findsOneWidget);
   });
 
-  testWidgets('rail switches category; 我的 lists local books', (
+  testWidgets(
+    'downloaded active card shows check + progress; others download',
+    (WidgetTester tester) async {
+      await _pump(tester);
+      expect(
+        find.byKey(const ValueKey<String>('vocab-progress-cet4')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('vocab-progress-cet6')),
+        findsNothing,
+      );
+      final Icon check = tester.widget<Icon>(
+        find.descendant(
+          of: find.byKey(const ValueKey<String>('vocab-badge-cet4')),
+          matching: find.byType(Icon),
+        ),
+      );
+      expect(check.icon, Icons.check_rounded);
+      final Icon down = tester.widget<Icon>(
+        find.descendant(
+          of: find.byKey(const ValueKey<String>('vocab-badge-cet6')),
+          matching: find.byType(Icon),
+        ),
+      );
+      expect(down.icon, Icons.arrow_downward_rounded);
+    },
+  );
+
+  testWidgets('pills switch category; 全部 N 本 jumps to its pill', (
     WidgetTester tester,
   ) async {
     await _pump(tester);
-    expect(card('gre'), findsNothing);
-    // 出国 = rail slot 9.
-    await tester.tap(find.byKey(const ValueKey<String>('vocab-rail-9')));
+    // Pills: 为你推荐, 大学, 出国 (only non-empty categories).
+    await tester.tap(find.byKey(const ValueKey<String>('vocab-pill-2')));
     await tester.pump();
     expect(card('gre'), findsOneWidget);
     expect(card('cet6'), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey<String>('vocab-rail-0')));
+    await tester.tap(find.byKey(const ValueKey<String>('vocab-pill-0')));
     await tester.pump();
-    expect(card('cet4'), findsOneWidget);
-    expect(card('gre'), findsNothing);
-  });
-
-  testWidgets('search spans all categories and shows empty state', (
-    WidgetTester tester,
-  ) async {
-    await _pump(tester);
-    final Finder field = find.byKey(
-      const ValueKey<String>('vocab-picker-search'),
+    expect(card('cet6'), findsOneWidget);
+    // 「全部 1 本 ›」 on the 出国 shelf is hidden (n<=2 on its own page) but the
+    // recommend preview always offers it.
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('vocab-shelf-all-出国')),
     );
-    await tester.enterText(field, 'gre');
+    await tester.tap(find.byKey(const ValueKey<String>('vocab-shelf-all-出国')));
     await tester.pump();
     expect(card('gre'), findsOneWidget);
     expect(card('cet6'), findsNothing);
-    await tester.enterText(field, 'zzzz');
+  });
+
+  testWidgets('search icon opens search spanning all categories', (
+    WidgetTester tester,
+  ) async {
+    await _pump(tester);
+    expect(
+      find.byKey(const ValueKey<String>('vocab-picker-search')),
+      findsNothing,
+    );
+    await tester.tap(find.byIcon(Icons.search_rounded));
+    await tester.pump();
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('vocab-picker-search')),
+      'gre',
+    );
+    await tester.pump();
+    expect(card('gre'), findsOneWidget);
+    expect(card('cet6'), findsNothing);
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('vocab-picker-search')),
+      'zzzz',
+    );
     await tester.pump();
     expect(find.text('没有匹配的词书'), findsOneWidget);
-  });
-
-  testWidgets('wide layout (tablet) still renders without overflow', (
-    WidgetTester tester,
-  ) async {
-    await _pump(tester, size: const Size(1100, 800));
-    expect(find.byType(GoalRail), findsOneWidget);
-    expect(tester.takeException(), isNull);
   });
 }

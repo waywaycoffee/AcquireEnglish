@@ -43,6 +43,23 @@ class SyllabusBooksScreen extends ConsumerStatefulWidget {
       _SyllabusBooksScreenState();
 }
 
+/// Pill order after 「为你推荐」 (original scheme C — horizontal pills, no rail).
+const List<SyllabusBookCategory> _kPillOrder = <SyllabusBookCategory>[
+  SyllabusBookCategory.college,
+  SyllabusBookCategory.senior,
+  SyllabusBookCategory.junior,
+  SyllabusBookCategory.primary,
+  SyllabusBookCategory.intlExam,
+  SyllabusBookCategory.abroad,
+  SyllabusBookCategory.original,
+  SyllabusBookCategory.career,
+  SyllabusBookCategory.pattern,
+  SyllabusBookCategory.phonics,
+];
+
+/// Books previewed per shelf on 「为你推荐」 before 「全部 N 本」.
+const int _kRecommendPreview = 12;
+
 class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
   ServerSyllabusCatalog? _catalog;
   bool _catalogLoading = false;
@@ -51,19 +68,27 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
   int _catalogRequestVersion = 0;
   late final TextEditingController _browseQuery;
   bool _paintReady = false;
+  bool _searchOpen = false;
 
-  /// Left rail: 0 = 我的, 1.. = [SyllabusBookCategory.tabs].
-  late int _rail;
+  /// 0 = 为你推荐, 1.. = [_kPillOrder].
+  int _pill = 0;
   final Set<String> _expandedGroups = <String>{};
 
-  SyllabusBookCategory? get _category => vocabPickerCategoryOfRail(_rail);
+  SyllabusBookCategory? get _category =>
+      _pill == 0 ? null : _kPillOrder[_pill - 1];
 
   SyllabusBookKind get _importKind =>
-      _category?.importKind ?? SyllabusBookKind.word;
+      _category?.importKind ?? widget.initialKind;
 
-  void _selectRail(int index) {
+  static String _pillLabel(SyllabusBookCategory c) => switch (c) {
+    SyllabusBookCategory.original => '原版',
+    SyllabusBookCategory.intlExam => '国际测评',
+    _ => c.label,
+  };
+
+  void _selectPill(int index) {
     setState(() {
-      _rail = index;
+      _pill = index;
       _expandedGroups.clear();
     });
   }
@@ -71,9 +96,12 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
   @override
   void initState() {
     super.initState();
-    _rail = vocabPickerRailIndexOf(
-      SyllabusBookCategory.fromInitialKind(widget.initialKind),
-    );
+    if (widget.initialKind != SyllabusBookKind.word) {
+      final int at = _kPillOrder.indexOf(
+        SyllabusBookCategory.fromInitialKind(widget.initialKind),
+      );
+      if (at >= 0) _pill = at + 1;
+    }
     _browseQuery = TextEditingController();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -169,18 +197,51 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
     );
   }
 
-  List<VocabPickerGroup> _groupsFor(List<VocabPickerEntry> all) {
+  /// Pills with at least one book (plus the selected one).
+  List<SyllabusBookCategory> _visiblePills(List<VocabPickerEntry> all) {
+    return <SyllabusBookCategory>[
+      for (final SyllabusBookCategory c in _kPillOrder)
+        if (c == _category || all.any((VocabPickerEntry e) => e.category == c))
+          c,
+    ];
+  }
+
+  List<VocabPickerGroup> _groupsFor(
+    List<VocabPickerEntry> all,
+    List<SyllabusBookCategory> pills,
+  ) {
     final String query = _browseQuery.text.trim();
     if (query.isNotEmpty) {
       return groupVocabPickerByCategory(filterVocabPickerEntries(all, query));
     }
     final SyllabusBookCategory? cat = _category;
-    if (cat == null) {
-      return groupVocabPickerMine(vocabPickerMineEntries(all));
+    if (cat != null) {
+      return groupVocabPickerCategory(
+        all.where((VocabPickerEntry e) => e.category == cat).toList(),
+      );
     }
-    return groupVocabPickerCategory(
-      all.where((VocabPickerEntry e) => e.category == cat).toList(),
-    );
+    // 为你推荐: one preview shelf per category (active book's category first).
+    VocabPickerEntry? active;
+    for (final VocabPickerEntry e in all) {
+      if (e.active && !e.isFolder) active = e;
+    }
+    final SyllabusBookCategory first =
+        active?.category ??
+        (pills.isNotEmpty ? pills.first : SyllabusBookCategory.college);
+    final List<SyllabusBookCategory> order = <SyllabusBookCategory>[
+      if (pills.contains(first)) first,
+      for (final SyllabusBookCategory c in pills)
+        if (c != first) c,
+    ];
+    return <VocabPickerGroup>[
+      for (final SyllabusBookCategory c in order)
+        VocabPickerGroup(
+          title: c == first && active != null ? '适合你 · ${c.label}' : c.label,
+          entries: all
+              .where((VocabPickerEntry e) => e.category == c)
+              .toList(growable: false),
+        ),
+    ];
   }
 
   Future<void> _onCardTap(
@@ -646,8 +707,10 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
       }
     }
     final bool searching = _browseQuery.text.trim().isNotEmpty;
-    final List<VocabPickerGroup> groups = _groupsFor(all);
-    final int mineCount = vocabPickerMineEntries(all).length;
+    final List<SyllabusBookCategory> pills = _visiblePills(all);
+    final List<VocabPickerGroup> groups = _groupsFor(all, pills);
+    final SyllabusBookCategory? cat = _category;
+    final int pillSelected = cat == null ? 0 : pills.indexOf(cat) + 1;
 
     return PadScaffold(
       currentDestination: AppNavDestination.words,
@@ -658,10 +721,12 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
         bottom: false,
         child: !state.ready
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            : ListView(
+                key: const ValueKey<String>('vocab-picker-shelves'),
+                padding: const EdgeInsets.only(bottom: 36),
                 children: <Widget>[
                   _buildHeader(theme),
+                  if (_searchOpen || searching) _buildSearch(theme, searching),
                   GoalHero(
                     theme: theme,
                     active: active,
@@ -676,34 +741,22 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
                             if (book != null) unawaited(_startBook(book));
                           },
                   ),
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        GoalRail(
-                          theme: theme,
-                          selected: _rail,
-                          mineCount: mineCount,
-                          onSelect: _selectRail,
-                        ),
-                        Expanded(
-                          child: ListView(
-                            key: const ValueKey<String>('vocab-picker-shelves'),
-                            padding: const EdgeInsets.only(bottom: 36),
-                            children: <Widget>[
-                              _buildSearch(theme, searching),
-                              ..._buildShelves(
-                                theme,
-                                state,
-                                groups,
-                                searching: searching,
-                              ),
-                            ],
-                          ),
-                        ),
+                  if (!searching) ...<Widget>[
+                    GoalPills(
+                      theme: theme,
+                      labels: <String>[
+                        '为你推荐',
+                        for (final SyllabusBookCategory c in pills)
+                          _pillLabel(c),
                       ],
+                      selected: pillSelected,
+                      onSelect: (int i) => _selectPill(
+                        i == 0 ? 0 : _kPillOrder.indexOf(pills[i - 1]) + 1,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 14),
+                  ],
+                  ..._buildShelves(theme, state, groups, searching: searching),
                 ],
               ),
       ),
@@ -735,7 +788,17 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
               ),
             ),
           ),
+          _HeaderAction(
+            theme: theme,
+            tooltip: '搜索',
+            icon: Icons.search_rounded,
+            onTap: () => setState(() {
+              _searchOpen = !_searchOpen;
+              if (!_searchOpen) _browseQuery.clear();
+            }),
+          ),
           if (!widget.selectForStudy) ...<Widget>[
+            const SizedBox(width: 8),
             _HeaderAction(
               theme: theme,
               tooltip: '云端书库',
@@ -744,8 +807,8 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
                 '/words/syllabus/cloud?tab=${Uri.encodeComponent(_importKind.storageName)}',
               ),
             ),
-            const SizedBox(width: 8),
           ],
+          const SizedBox(width: 8),
           _HeaderAction(
             theme: theme,
             tooltip: '导入',
@@ -763,10 +826,11 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
       borderSide: BorderSide(color: color),
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 0, 16, 12),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       child: TextField(
         key: const ValueKey<String>('vocab-picker-search'),
         controller: _browseQuery,
+        autofocus: true,
         onChanged: (_) => setState(_expandedGroups.clear),
         style: TextStyle(color: theme.title, fontSize: 14),
         cursorColor: theme.accent,
@@ -804,17 +868,15 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
     required bool searching,
   }) {
     final bool catalogEmpty = _catalog == null;
-    final bool mine = _category == null && !searching;
-    final Widget? banner = mine
-        ? null
-        : _catalogLoading && catalogEmpty
+    final bool recommend = _category == null && !searching;
+    final Widget? banner = _catalogLoading && catalogEmpty
         ? const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
             child: Center(child: CircularProgressIndicator()),
           )
         : _catalogError != null
         ? Padding(
-            padding: const EdgeInsets.only(right: 12, bottom: 8),
+            padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
             child: Row(
               children: <Widget>[
                 Expanded(
@@ -833,13 +895,13 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
         : null;
     final String emptyText = searching
         ? '没有匹配的词书'
-        : mine
-        ? '书架还空着，去左侧分类挑一本下载'
+        : _category == null
+        ? '书架还空着，点上方分类挑一本下载'
         : '本分类暂无词书';
 
     return <Widget>[
       ?banner,
-      if (groups.isEmpty && !(!mine && _catalogLoading && catalogEmpty))
+      if (groups.isEmpty && !(_catalogLoading && catalogEmpty))
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 36),
           child: Center(
@@ -850,20 +912,43 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
           ),
         ),
       for (final VocabPickerGroup g in groups)
-        GoalShelf(
-          key: ValueKey<String>('vocab-shelf-${g.title}'),
-          theme: theme,
-          group: g,
-          inset: const EdgeInsets.only(right: 12),
-          expanded: _expandedGroups.contains(g.title),
-          onToggleExpand: () => setState(() {
-            if (!_expandedGroups.add(g.title)) _expandedGroups.remove(g.title);
-          }),
-          onTap: (VocabPickerEntry e) => unawaited(_onCardTap(e, state)),
-          onLongPress: (VocabPickerEntry e) =>
-              unawaited(_onCardLongPress(e, state)),
-        ),
+        _shelf(theme, state, g, recommend: recommend),
     ];
+  }
+
+  Widget _shelf(
+    WordBookLibraryTheme theme,
+    SyllabusBooksState state,
+    VocabPickerGroup g, {
+    required bool recommend,
+  }) {
+    // 「为你推荐」: preview a category; 「全部 N 本」 jumps to its pill.
+    final SyllabusBookCategory? target = recommend && g.entries.isNotEmpty
+        ? g.entries.first.category
+        : null;
+    final VocabPickerGroup shown =
+        target != null && g.entries.length > _kRecommendPreview
+        ? VocabPickerGroup(
+            title: g.title,
+            entries: g.entries.take(_kRecommendPreview).toList(),
+          )
+        : g;
+    return GoalShelf(
+      key: ValueKey<String>('vocab-shelf-${g.title}'),
+      theme: theme,
+      group: shown,
+      totalCount: target == null ? null : g.entries.length,
+      onSeeAll: target == null
+          ? null
+          : () => _selectPill(_kPillOrder.indexOf(target) + 1),
+      expanded: _expandedGroups.contains(g.title),
+      onToggleExpand: () => setState(() {
+        if (!_expandedGroups.add(g.title)) _expandedGroups.remove(g.title);
+      }),
+      onTap: (VocabPickerEntry e) => unawaited(_onCardTap(e, state)),
+      onLongPress: (VocabPickerEntry e) =>
+          unawaited(_onCardLongPress(e, state)),
+    );
   }
 }
 
