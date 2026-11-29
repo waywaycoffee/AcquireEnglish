@@ -22,7 +22,7 @@
 | 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
 | AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
 | 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · `docs/grammar_knowledge.json` · ECS 按需 API | `grammar_graph_03–04` · `grammar_catalog_01–02` · **已落地** 左侧导航「语法」+ 知识点/图谱 |
-| 词汇知识图谱 | 考试档 KET/PET/中考/高考/雅思/托福 · 词根/场景词/语块三主干 | **已落地** `/vocab` · 目标词表自动下载 · 语块整块点亮 |
+| 词汇知识图谱 | 考试档 KET/PET/中考/高考/雅思/托福 · 词根/场景词/语块三主干 | **已落地** `/vocab` · 目标词表自动下载 · 水平测试先点亮已掌握 · 复习失败熄灭 · 语块「已掌握」指示 |
 | 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
 | 视频模块 | `design/video-module/video-module-confirm.pen` | `confirm/01–02` · 归档 `final-script-book/vocab-freq/export-pdf` · **已落地**：01 精选主页（VIP 磨耳朵条 / 搜索+本地文件 / 2 列缩略图标题压图 / 双语·仅英角标 / TED·演讲）· 02 `/library/local-files`（存储进度条 `df` 实测、Tab 计数、导入外部资源、大小·时间）· 04 台词本（搜索台词 / 时间戳 / 逐句听写·练习 / 绿「字幕词汇」红「导出 PDF」）· 05 `/subtitle-vocab` 字幕词汇（词频·估算考级·按水平置顶生词·导出 CSV）· 06 PDF 预览（附录·字幕词汇、确认导出 PDF、PDF 内中文走内置 ZCOOL 字体）· 03 播放器仅「更多 › 台词本」轻改。**未完成**：考级标签为词频带估算（无官方 CET/IELTS 词表）；逐句「练习」进跟读但不跳到该句录音；本地文件行「⋮」菜单与分辨率未做 |

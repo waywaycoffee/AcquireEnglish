@@ -172,7 +172,7 @@ class _GrammarDrillScreenState extends ConsumerState<GrammarDrillScreen> {
         backgroundColor: bg,
         topBar: PadTopBar(
           title: '练习完成',
-          description: m >= 0.6 ? '已标绿' : '继续练可点亮',
+          description: m >= 0.6 ? '已掌握' : '继续练可学会',
           leading: IconButton(
             onPressed: () => context.pop(true),
             icon: Icon(Icons.close_rounded, color: text),
@@ -273,7 +273,7 @@ class _GrammarDrillScreenState extends ConsumerState<GrammarDrillScreen> {
           const SizedBox(height: 20),
           FilledButton(
             onPressed: _submit,
-            child: Text(_index == _items.length - 1 ? '完成并点亮' : '下一题'),
+            child: Text(_index == _items.length - 1 ? '完成并学会' : '下一题'),
           ),
         ],
       ),
