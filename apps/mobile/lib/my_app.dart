@@ -19,7 +19,6 @@ import 'features/import_course/data/bilibili_multipage.dart';
 import 'features/import_course/presentation/video_download_progress_host.dart';
 import 'features/library/presentation/library_catalog_provider.dart';
 import 'features/library/presentation/library_mock_data.dart';
-import 'features/membership/presentation/free_trial_seed_bootstrap.dart';
 import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/settings/presentation/settings_provider.dart';
 import 'features/shared/presentation/app_orientation.dart';
@@ -78,13 +77,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   void _startDeferredBoot() {
       if (ref.read(authSessionProvider).isLoggedIn) {
-        unawaited(syncCloudCatalogAndFeed(ref));
+        unawaited(ref.read(cloudCatalogSyncProvider.future));
         // Pull Pro / module entitlements early — import quota checks need this
         // without forcing the user to open 会员中心 first.
         unawaited(ref.read(userAssetsProvider.notifier).refresh());
       }
-      // Prefetch ~3 default free-trial items per module into local cache.
-      unawaited(ref.read(freeTrialSeedBootstrapProvider.future));
       // Touch status provider so library course UI can show fill progress.
       ref.read(subtitleCompletionStatusProvider);
       configureSharedBilibiliSubtitleApi(
