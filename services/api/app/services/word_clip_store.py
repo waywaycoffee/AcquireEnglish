@@ -6,7 +6,7 @@ Formal ES can replace the lookup without changing the HTTP contract.
 ``video_url`` in seeds may be:
 - empty → client static subtitle degrade
 - absolute ``http(s)://…`` → returned as-is
-- media-cache relative (e.g. ``misc/word_clips/mvp_sample.mp4``) → resolved
+- media-cache relative (e.g. ``misc/word_clips/teach_apple_01.mp4``) → resolved
   to OSS signed/public URL (or ``MEDIA_PUBLIC_BASE``) at search time
 
 Never ship clip binaries in the APK; see ``docs/WORD_CLIP_MEDIA.md``.
@@ -27,16 +27,18 @@ from app.config import settings
 _LOCK = threading.Lock()
 _WORD_RE = re.compile(r"[a-zA-Z']+")
 
-# Placeholder stream for MVP fluency smoke (solid dark frame + silent AAC).
-# Replace per video_id with real teaching clips under the same namespace.
-_MVP_SAMPLE_REL = "misc/word_clips/mvp_sample.mp4"
+def _clip_rel(video_id: str) -> str:
+    """OSS / media-cache relative path for a teaching clip (never APK assets)."""
+    return f"misc/word_clips/{video_id}.mp4"
+
 
 # Teaching short scenes (license cleared). Relative video_url → resolved at search.
+# Binaries are self-made teaching cards (burn-in sentence), not third-party film.
 _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_weekend_01",
         "video_title": "教学短片 · Weekend Plans",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_weekend_01"),
         "sentence_text": "I usually get up at eight on weekends.",
         "prev_text": "Do you have any plans for the weekend?",
         "next_text": "Sometimes I go hiking with my friends.",
@@ -50,7 +52,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_weekend_01",
         "video_title": "教学短片 · Weekend Plans",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_weekend_01"),
         "sentence_text": "Sometimes I watch English movies at home.",
         "prev_text": "I usually get up at eight on weekends.",
         "next_text": "I like relaxing on weekends.",
@@ -64,7 +66,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_school_01",
         "video_title": "教学短片 · At School",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_school_01"),
         "sentence_text": "My friend and I walk to school every morning.",
         "prev_text": "The alarm rings at seven.",
         "next_text": "We talk about our favorite subjects.",
@@ -78,7 +80,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_school_01",
         "video_title": "教学短片 · At School",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_school_01"),
         "sentence_text": "The teacher asks us to open our books.",
         "prev_text": "Class begins at eight thirty.",
         "next_text": "Today we learn new English words.",
@@ -92,7 +94,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_apple_01",
         "video_title": "教学短片 · Fruit Market",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_apple_01"),
         "sentence_text": "She picks a red apple from the basket.",
         "prev_text": "The market is busy this morning.",
         "next_text": "It looks fresh and sweet.",
@@ -106,7 +108,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_travel_01",
         "video_title": "教学短片 · Travel Talk",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_travel_01"),
         "sentence_text": "We look forward to visiting the museum tomorrow.",
         "prev_text": "Our tickets are ready.",
         "next_text": "Please take care of your passport.",
@@ -120,7 +122,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_travel_01",
         "video_title": "教学短片 · Travel Talk",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_travel_01"),
         "sentence_text": "Please take care of your passport.",
         "prev_text": "We look forward to visiting the museum tomorrow.",
         "next_text": "The hotel is near the station.",
@@ -134,7 +136,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_pet_01",
         "video_title": "教学短片 · Daily Habits",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_pet_01"),
         "sentence_text": "I relax myself by listening to soft music.",
         "prev_text": "After a long day I need a break.",
         "next_text": "Then I go to bed early.",
@@ -148,7 +150,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_ielts_01",
         "video_title": "教学短片 · Opinion Practice",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_ielts_01"),
         "sentence_text": "In my opinion, reading every day builds vocabulary.",
         "prev_text": "People learn languages in different ways.",
         "next_text": "Practice makes progress more visible.",
@@ -162,7 +164,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_happy_01",
         "video_title": "教学短片 · Feelings",
-        "video_url": _MVP_SAMPLE_REL,
+        "video_url": _clip_rel("teach_happy_01"),
         "sentence_text": "I feel happy when I finish my homework early.",
         "prev_text": "Today the exercises were not hard.",
         "next_text": "My parents smile at me.",
@@ -172,6 +174,21 @@ _SEED: list[dict[str, Any]] = [
         "cefr": "A2",
         "license_status": "cleared",
         "source_type": "teaching_clip",
+    },
+    # Blocked-only row so COPYRIGHT_BLOCKED can surface (never returned as hit).
+    {
+        "video_id": "film_blocked_demo",
+        "video_title": "未授权影视样例（不对外）",
+        "video_url": "",
+        "sentence_text": "The xenograft procedure was carefully monitored.",
+        "prev_text": "",
+        "next_text": "",
+        "start_ts": 0.0,
+        "end_ts": 6.0,
+        "level": "雅思",
+        "cefr": "C1",
+        "license_status": "blocked",
+        "source_type": "licensed_clip",
     },
 ]
 

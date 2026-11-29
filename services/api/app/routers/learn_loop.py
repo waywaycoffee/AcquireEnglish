@@ -12,6 +12,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
+from app.services import basic_lesson as basic_lesson_svc
+from app.services import basic_lesson_store as basic_lesson_store
 from app.services import deeptutor
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
@@ -70,6 +72,22 @@ class QuizItemIn(BaseModel):
     answer: str = Field(default="", max_length=2000)
     level: str = Field(default="", max_length=16)
     payload: dict[str, Any] | None = None
+
+
+class BasicLessonIn(BaseModel):
+    material_type: str = Field(default="chunk", max_length=40)
+    material_id: str = Field(default="", max_length=120)
+    words: list[str] = Field(default_factory=list, max_length=24)
+    level: str = Field(default="", max_length=32)
+    extra_context: str = Field(default="", max_length=1200)
+    assign_date: str | None = Field(default=None, max_length=16)
+    force_regenerate: bool = False
+    with_tts: bool = True
+    start_session: bool = Field(
+        default=False,
+        description="If true, also start a dh_guided_lesson session (consumes quota).",
+    )
+    mode: str = Field(default="simplex", max_length=16)
 
 
 def _tutor_fallback_reply(
@@ -388,3 +406,173 @@ async def today(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     return await loop.today_completion(db, int(user.id), day=day)
+
+
+@router.get("/lessons/basic/today")
+async def get_today_basic_lesson(
+    material_type: str = "",
+    material_id: str = "",
+    assign_date: str | None = None,
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    day = basic_lesson_svc.parse_assign_date(assign_date)
+    row = basic_lesson_store.get_today_lesson(
+        user_id=int(user.id),
+        assign_date=day,
+        material_type=(material_type or "").strip(),
+        material_id=(material_id or "").strip(),
+    )
+    if row is None:
+        raise HTTPException(404, "今日基础课尚未生成")
+    script = row.get("script") or {}
+    return {
+        "lesson_id": row["lesson_id"],
+        "script_id": row["lesson_id"],
+        "title": row.get("title") or script.get("title") or "今日基础课",
+        "assign_date": day,
+        "material_type": row.get("material_type") or "",
+        "material_id": row.get("material_id") or "",
+        "script": script,
+        "scene_list": row.get("scene_list") or script.get("scene_list") or [],
+        "words": row.get("words") or [],
+        "source": row.get("source") or "cache",
+        "cached": True,
+    }
+
+
+@router.get("/lessons/basic/{lesson_id}")
+async def get_basic_lesson(
+    lesson_id: str,
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    row = basic_lesson_store.get_lesson(lesson_id)
+    if row is None:
+        raise HTTPException(404, "基础课不存在")
+    if int(row.get("user_id") or 0) not in {0, int(user.id)}:
+        raise HTTPException(404, "基础课不存在")
+    script = row.get("script") or {}
+    return {
+        "lesson_id": row["lesson_id"],
+        "script_id": row["lesson_id"],
+        "title": row.get("title") or script.get("title") or "今日基础课",
+        "assign_date": row.get("assign_date") or "",
+        "material_type": row.get("material_type") or "",
+        "material_id": row.get("material_id") or "",
+        "script": script,
+        "scene_list": row.get("scene_list") or [],
+        "words": row.get("words") or [],
+        "source": row.get("source") or "",
+        "cached": True,
+    }
+
+
+@router.post("/lessons/basic")
+async def create_basic_lesson(
+    body: BasicLessonIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """One DeepSeek call → scene JSON → DH script. Persist + return lesson_id.
+
+    Quota ``dh_guided_lesson`` is consumed only when ``start_session=true``
+    (or when the App later calls ``/digital-human/sessions/start``).
+    """
+    mid = (body.material_id or "").strip() or "today_basic"
+    mtype = (body.material_type or "chunk").strip() or "chunk"
+    result = await basic_lesson_svc.generate_basic_lesson(
+        user_id=int(user.id),
+        material_type=mtype,
+        material_id=mid,
+        words=list(body.words or []),
+        level=body.level,
+        extra_context=body.extra_context,
+        assign_date=body.assign_date,
+        force_regenerate=body.force_regenerate,
+        with_tts=body.with_tts,
+    )
+
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="basic_lesson_generated",
+        payload={
+            "lesson_id": result.get("lesson_id"),
+            "material_id": mid,
+            "material_type": mtype,
+            "source": result.get("source"),
+            "cached": bool(result.get("cached")),
+            "words": result.get("words") or [],
+        },
+        event_id=f"basic_gen_{result.get('lesson_id')}",
+    )
+
+    out: dict[str, Any] = {
+        "lesson_id": result["lesson_id"],
+        "script_id": result["lesson_id"],
+        "title": result.get("title") or "今日基础课",
+        "assign_date": result.get("assign_date"),
+        "material_type": mtype,
+        "material_id": mid,
+        "script": result.get("script"),
+        "scene_list": result.get("scene_list") or [],
+        "words": result.get("words") or [],
+        "source": result.get("source"),
+        "cached": bool(result.get("cached")),
+        "goal": result.get("goal") or "",
+    }
+
+    if not body.start_session:
+        return out
+
+    # Optional one-shot: consume guided-lesson quota and open DH session.
+    from app.services import digital_human_scripts as dh
+
+    script = result.get("script")
+    if not isinstance(script, dict):
+        raise HTTPException(500, "基础课脚本异常")
+    try:
+        quota = await consume_quota(
+            db,
+            int(user.id),
+            "dh_guided_lesson",
+            module_code="digital_human",
+        )
+    except QuotaExhausted as exc:
+        raise HTTPException(
+            status_code=402,
+            detail={
+                "code": "quota_exhausted",
+                "message": "评测服务暂未开通或今日次数已用完，请稍后重试",
+                "quota": exc.status,
+            },
+        ) from exc
+    session = dh.start_session(
+        user_id=int(user.id),
+        script=script,
+        mode=body.mode,
+    )
+    media = dh.resolve_playback_media(script)
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="dh",
+        event_type="dh_session_start",
+        payload={
+            "session_id": session["session_id"],
+            "script_id": script.get("script_id"),
+            "material_id": script.get("material_id"),
+            "playback_mode": media.get("playback_mode"),
+            "lesson_id": result["lesson_id"],
+            "origin": "basic_lesson",
+        },
+        event_id=f"dh_start_{session['session_id']}",
+    )
+    out["session"] = session
+    out["quota"] = {
+        "remaining": quota.get("remaining"),
+        "limit": quota.get("limit"),
+        "tier": quota.get("tier"),
+    }
+    out.update(media)
+    return out

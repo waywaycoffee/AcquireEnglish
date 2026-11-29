@@ -50,6 +50,7 @@ import 'content_media_provider.dart';
 import 'reading_book_prep_provider.dart';
 import 'reading_chapter_illustration_banner.dart';
 import 'reading_chapter_illustrations_provider.dart';
+import '../domain/reading_chapter_anchors.dart';
 import '../domain/reading_chapter_illustrations.dart';
 import 'reading_chunk_provider.dart';
 import 'reading_digital_human_ball.dart';
@@ -370,6 +371,27 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                 onPressed: () => unawaited(_openSliceEndPractice()),
                 child: const Text('完成本片 · 去练习'),
               ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                key: const Key('reading-slice-skip-front'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textPrimary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                  minimumSize: const Size.fromHeight(44),
+                ),
+                onPressed: () {
+                  final ReadingDoc? raw =
+                      ref.read(readingLibraryProvider).docById(widget.docId);
+                  final int offset = raw == null
+                      ? 0
+                      : readingBodyStartOffset(raw.plainText);
+                  final String id = Uri.encodeComponent(widget.docId);
+                  context.pushReplacement(
+                    '/reading/$id?full=1&offset=${offset <= 0 ? 1 : offset}',
+                  );
+                },
+                child: const Text('跳过文前 · 从第一章读'),
+              ),
             ],
           ),
         ),
@@ -503,6 +525,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       child: Wrap(
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: <Widget>[
+                          TextButton.icon(
+                            style: TextButton.styleFrom(foregroundColor: foreground),
+                            onPressed: () => _showChapterPicker(doc),
+                            icon: const Icon(Icons.bookmark_added_outlined),
+                            label: const Text('选章节'),
+                          ),
                           if (!wide && _pages.length > 1)
                             PopupMenuButton<int>(
                               tooltip: '章节目录',
@@ -555,6 +583,84 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           ],
         );
       },
+    );
+  }
+
+  void _showChapterPicker(ReadingDoc doc) {
+    final ReadingDoc? raw = ref.read(readingLibraryProvider).docById(widget.docId);
+    final String source = raw?.plainText ?? doc.plainText;
+    final List<ReadingChapterAnchor> anchors = readingChapterAnchors(source);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      showDragHandle: true,
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: SizedBox(
+            height: 420,
+            child: anchors.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    '这篇没有识别到章节标题，可以用右侧「第 N 节」翻页。',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: anchors.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    final ReadingChapterAnchor anchor = anchors[index];
+                    return ListTile(
+                      title: Text(
+                        anchor.title,
+                        style: TextStyle(color: AppDesignTokens.textPrimary),
+                      ),
+                      subtitle: anchor.isFrontMatter
+                          ? Text(
+                              '文前',
+                              style: TextStyle(color: AppDesignTokens.textSecondary),
+                            )
+                          : null,
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        _jumpToChapter(doc, anchor);
+                      },
+                    );
+                  },
+                ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _jumpToChapter(ReadingDoc doc, ReadingChapterAnchor anchor) {
+    if (!widget.fullBook) {
+      final String id = Uri.encodeComponent(widget.docId);
+      context.pushReplacement(
+        '/reading/$id?full=1&offset=${anchor.charOffset}',
+      );
+      return;
+    }
+    _ensurePages(doc);
+    final String needle = anchor.title.length > 28
+        ? anchor.title.substring(0, 28)
+        : anchor.title;
+    int page = 0;
+    for (int i = 0; i < _pages.length; i++) {
+      if (_pages[i].contains(needle)) {
+        page = i;
+        break;
+      }
+    }
+    _openPage(doc, page);
+    final double percent = _pages.isEmpty ? 0 : (page + 1) / _pages.length;
+    unawaited(
+      ref.read(readingLibraryProvider.notifier).updateProgress(
+            docId: doc.id,
+            offsetChars: anchor.charOffset <= 0 ? 1 : anchor.charOffset,
+            percent: percent < 0.002 ? 0.002 : percent,
+          ),
     );
   }
 
@@ -617,21 +723,32 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         .read(readingLibraryProvider)
         .progressFor(doc.id);
     if (progress != null && doc.plainText.isNotEmpty && _pages.isNotEmpty) {
-      final int offset = progress.offsetChars.clamp(0, doc.plainText.length);
-      int acc = 0;
-      int page = 0;
-      for (int i = 0; i < _pages.length; i++) {
-        acc += _pages[i].length;
-        if (offset <= acc) {
-          page = i;
-          break;
-        }
-        page = i;
+      int offset = progress.offsetChars.clamp(0, doc.plainText.length);
+      // Fresh open used to land on the preface spine file and stay there.
+      if (offset == 0 && progress.percent < 0.002 && widget.fullBook) {
+        final int body = readingBodyStartOffset(doc.plainText);
+        if (body > 0) offset = body;
       }
-      _pageIndex = page.clamp(0, _pages.length - 1);
+      _pageIndex = _pageIndexForCharOffset(doc, offset);
+    } else if (widget.fullBook && doc.plainText.isNotEmpty && _pages.isNotEmpty) {
+      final int body = readingBodyStartOffset(doc.plainText);
+      _pageIndex = _pageIndexForCharOffset(doc, body);
     } else {
       _pageIndex = 0;
     }
+  }
+
+  int _pageIndexForCharOffset(ReadingDoc doc, int offset) {
+    if (_pages.isEmpty) return 0;
+    final int target = offset.clamp(0, doc.plainText.length);
+    int cursor = 0;
+    for (int index = 0; index < _pages.length; index++) {
+      final int start = doc.plainText.indexOf(_pages[index], cursor);
+      if (start < 0) break;
+      cursor = start + _pages[index].length;
+      if (target < cursor) return index;
+    }
+    return _pages.length - 1;
   }
 
   String get _pageText {

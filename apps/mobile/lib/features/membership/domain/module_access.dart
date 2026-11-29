@@ -9,6 +9,19 @@ import 'free_trial_seeds.dart';
 export 'free_trial_seeds.dart'
     show kFreePersonalUploadSlotsMin, kModuleFreePreviewCount;
 
+final Map<String, DateTime> _moduleUnlockUntil = <String, DateTime>{};
+
+/// True when this process already confirmed [moduleCode] recently.
+bool isModuleUnlockCached(String moduleCode) {
+  final DateTime? until = _moduleUnlockUntil[moduleCode.trim()];
+  return until != null && until.isAfter(DateTime.now());
+}
+
+void rememberModuleUnlock(String moduleCode) {
+  _moduleUnlockUntil[moduleCode.trim()] =
+      DateTime.now().add(const Duration(minutes: 30));
+}
+
 /// Codes aligned with `services/api/.../commerce/catalog.py` MODULE_DEFS.
 const Map<String, String> kModuleTitlesZh = <String, String>{
   'video': '视频模块',
@@ -88,16 +101,25 @@ bool assetsUnlockModule(Map<String, dynamic>? assets, String moduleCode) {
 /// Resolves full module unlock (Pro / trial / module 年卡·月卡).
 Future<bool> resolveModuleUnlocked(WidgetRef ref, String moduleCode) async {
   if (kFreeModuleCodes.contains(moduleCode.trim())) return true;
+  if (isModuleUnlockCached(moduleCode)) return true;
   if (!ref.read(authSessionProvider).isLoggedIn) return false;
   try {
-    final Map<String, dynamic> assets =
-        await ref.read(acquireApiClientProvider).getAssets();
-    if (assetsUnlockModule(assets, moduleCode)) return true;
+    final Map<String, dynamic> assets = await ref
+        .read(acquireApiClientProvider)
+        .getAssets()
+        .timeout(const Duration(seconds: 8));
+    if (assetsUnlockModule(assets, moduleCode)) {
+      rememberModuleUnlock(moduleCode);
+      return true;
+    }
     try {
       final Map<String, dynamic> access = await ref
           .read(acquireApiClientProvider)
-          .commerceModuleAccess(moduleCode);
-      return access['allowed'] == true;
+          .commerceModuleAccess(moduleCode)
+          .timeout(const Duration(seconds: 8));
+      final bool allowed = access['allowed'] == true;
+      if (allowed) rememberModuleUnlock(moduleCode);
+      return allowed;
     } catch (_) {
       return false;
     }

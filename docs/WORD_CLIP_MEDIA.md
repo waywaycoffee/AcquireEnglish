@@ -6,18 +6,20 @@ App **禁止**把教学短片打进 APK。片段二进制只放 OSS / ECS `media
 
 | 用途 | 相对路径（相对 `media_cache_dir`） | OSS key（默认前缀 `media`） |
 |---|---|---|
-| MVP 占位样例 | `misc/word_clips/mvp_sample.mp4` | `media/misc/word_clips/mvp_sample.mp4` |
-| 正式教学短片 | `misc/word_clips/{video_id}.mp4` | `media/misc/word_clips/{video_id}.mp4` |
+| 教学短片（当前线上） | `misc/word_clips/{video_id}.mp4` | `media/misc/word_clips/{video_id}.mp4` |
+| 历史 MVP 占位（可删） | `misc/word_clips/mvp_sample.mp4` | `media/misc/word_clips/mvp_sample.mp4` |
 
 命名空间走 `misc`（已在 `content_media.ALLOWED_NAMESPACES`）。SQLite 索引 `media/word_clips/index.sqlite3` 只留 ECS，不上 OSS。
 
 种子 `video_url` 存**相对路径**（或空）；`search_clip` 运行时经 `content_media.public_url` / OSS 签名拼绝对 URL。
 
-## 当前 MVP
+## 当前素材状态（Step 1）
 
-仓库探测结果（2026-03）：OSS / ECS 上**没有**既有 `teach_*` 教学片；`course/` 仅有字幕 SRT，`foundation/` 无 mp4。
+- **线上可用**：自研 `teaching_clip` 短片（约 12s 教学卡：标题 + 目标句烧录 + 静音 AAC），按 `video_id` 上传，例如 `teach_apple_01.mp4`。
+- **版权**：`license_status=cleared` 的均为自研教学片，**不是**第三方影视原片。
+- **仍缺**：真正取得书面授权的影视 / 动画片段（PRD 中的 `licensed_clip`）。第三方影视仅可内测，不进公网种子。
 
-因此种子暂指向占位样例 `misc/word_clips/mvp_sample.mp4`（约 12s 静音纯色），保证播放器可流式打开。正式素材到位后按下方步骤替换。
+生成脚本（本机，不进 APK）：`tmp/gen_word_teach_clips.py` → `tmp/word_clips_gen/*.mp4`。
 
 ## 上传正式短片并改种子
 
@@ -70,8 +72,21 @@ systemctl restart acquireenglish-api
 curl -sS 'http://127.0.0.1:5200/api/words/clips/search?word=apple' | jq '.clip.video_url'
 ```
 
-期望：`video_url` 非空且可 Range 播放；客户端空 URL 时走静态字幕降级（不转圈卡死、不计入 FSRS）。
+期望：`video_url` 含 `teach_apple_01`（或可 Range 的绝对 URL）；客户端空 URL 时走静态字幕降级（不转圈卡死、不计入 FSRS）。
 
 ## 空 URL 降级
 
 种子或检索结果 `video_url` 为空时，Flutter 直接展示静态语境面板（`videocam_off` + 说明文案），不创建 `media_kit` 播放器、无悬空 spinner。
+
+## 原因码 UX
+
+| reason_code | 客户端文案要点 |
+|---|---|
+| `NO_MATCH` | 字幕库暂无该词 |
+| `LEVEL_MISMATCH` | 有词但不匹配学段 |
+| `COPYRIGHT_BLOCKED` | 唯一命中未过版权审查 |
+| 连续两次未命中 | 隐藏「看影视例句」角标 |
+
+## 观看回流
+
+`POST /api/words/clips/view` 在首次 `is_first_fsrs` 时写入 `learn_events`（`event_type=video_context_study`，`module=words`），并返回 `learn_event`；FSRS 本体仍由客户端策略 A 写 word 卡。

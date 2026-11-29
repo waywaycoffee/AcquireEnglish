@@ -62,6 +62,15 @@ def load_script(script_id: str) -> dict[str, Any] | None:
                 return payload
             if str(payload.get("material_id") or "") == sid:
                 return payload
+        # AI 导师基础课：media_cache_dir/basic_lessons/scripts/{id}.json
+        try:
+            from app.services import basic_lesson_store as bls
+
+            generated = bls.load_script_by_id(sid)
+            if generated:
+                return generated
+        except Exception:  # noqa: BLE001
+            pass
         return None
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))

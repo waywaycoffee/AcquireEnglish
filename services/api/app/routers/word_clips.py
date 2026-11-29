@@ -6,9 +6,12 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.database import get_db
 from app.deps import get_current_user, get_current_user_optional
 from app.models import User
+from app.services import learn_loop as loop
 from app.services import word_clip_store
 
 router = APIRouter(prefix="/words/clips", tags=["words-clips"])
@@ -43,9 +46,10 @@ async def search_word_clip(
 async def record_word_clip_view(
     body: ClipViewBody,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Record play completion; first complete → FSRS trigger flag (strategy A)."""
-    return word_clip_store.record_view(
+    """Record play completion; first complete → FSRS + learn_events (strategy A)."""
+    result = word_clip_store.record_view(
         user_id=int(user.id),
         word=body.word,
         video_id=body.video_id,
@@ -53,3 +57,28 @@ async def record_word_clip_view(
         clip_end=body.clip_end,
         is_complete=body.is_complete,
     )
+    # First FSRS-eligible view → ingest learn_events (deduped by stable event_id).
+    if result.get("is_first_fsrs"):
+        lemma = str(result.get("word") or body.word).strip().lower()
+        video_id = str(result.get("video_id") or body.video_id).strip()
+        event = await loop.ingest_event(
+            db,
+            user_id=int(user.id),
+            module="words",
+            event_type="video_context_study",
+            payload={
+                "lemma": lemma,
+                "word": lemma,
+                "video_id": video_id,
+                "clip_start": float(body.clip_start),
+                "clip_end": float(body.clip_end),
+                "trigger_type": "video_context_study",
+            },
+            event_id=f"wcs:{int(user.id)}:{lemma}:{video_id}",
+        )
+        result["learn_event"] = {
+            "event_id": event.get("event_id"),
+            "deduped": event.get("deduped"),
+            "fsrs_hint": event.get("fsrs_hint"),
+        }
+    return result

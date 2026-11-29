@@ -87,6 +87,7 @@ import 'full_transcript_reader.dart';
 import 'script_book_screen.dart';
 import 'subtitle_vocab_freq_screen.dart';
 import 'widgets/merged_learn_player_chrome.dart';
+import 'widgets/subtitle_search_sheet.dart';
 import 'learning_resume_provider.dart';
 import 'manual_subtitle_guard.dart';
 import 'manual_subtitle_persist.dart';
@@ -354,9 +355,6 @@ class PadPortraitPlayerScreenState
   bool _skipSilenceOn = false;
   bool _earPolishOn = false;
   bool _dictationPracticeOn = true;
-  int _subtitleSearchCursor = -1;
-  final TextEditingController _transcriptSearchController =
-      TextEditingController();
 
   @override
   void initState() {
@@ -573,7 +571,6 @@ class PadPortraitPlayerScreenState
     PlayerSystemMediaControls.unbind();
     unawaited(_disposeVideo().whenComplete(_releaseGraphicsCache));
     _transcriptReaderSession.dispose();
-    _transcriptSearchController.dispose();
     _fullscreenStudyRevision.dispose();
     _fullscreenVideoRevision.dispose();
     super.dispose();
@@ -4298,8 +4295,7 @@ class PadPortraitPlayerScreenState
                     hardsubMosaicEnabled: _hardsubMosaicEnabled,
                     position: _videoPosition,
                     duration: _videoDuration,
-                    searchController: _transcriptSearchController,
-                    onSearchChanged: _handleSubtitleSearchChanged,
+                    onOpenSubtitleSearch: _openSubtitleSearch,
                     onSelectSubtitleMode: _handleSetSubtitleMode,
                     onCycleSpeed: _handleCycleSpeed,
                     onSpeedSelected: _handleSpeedSelected,
@@ -5743,41 +5739,28 @@ class PadPortraitPlayerScreenState
     context.push(path);
   }
 
-  void _handleSubtitleSearchChanged(String q) {
-    setState(() {});
-    final String needle = q.trim();
-    if (needle.isEmpty) {
-      _subtitleSearchCursor = -1;
+  Future<void> _openSubtitleSearch() async {
+    if (!state.hasLines) {
+      _showMessage('本集暂无可搜索的字幕');
       return;
     }
-    final String lower = needle.toLowerCase();
-    final List<int> hits = <int>[];
-    for (int i = 0; i < state.lines.length; i++) {
-      final PlayerSubtitleLine line = state.lines[i];
-      if (line.english.toLowerCase().contains(lower) ||
-          line.chinese.contains(needle)) {
-        hits.add(i);
-      }
-    }
-    if (hits.isEmpty) {
-      _subtitleSearchCursor = -1;
-      _showMessage('未找到匹配字幕');
+    final List<PlayerSubtitleLine> lines = state.lines;
+    final int? hit = await showSubtitleSearchSheet(context, lines);
+    if (!mounted || hit == null) return;
+    if (!identical(lines, state.lines)) {
+      _showMessage('字幕已更新，请重新搜索');
       return;
     }
-    int nextPos = 0;
-    if (_subtitleSearchCursor >= 0) {
-      final int currentAt = hits.indexOf(_subtitleSearchCursor);
-      nextPos = currentAt < 0 ? 0 : (currentAt + 1) % hits.length;
-    }
-    final int hit = hits[nextPos];
-    _subtitleSearchCursor = hit;
     setState(() {
       _studyTab = StudyModeTab.subtitles;
-      state.activeLineIndex = hit;
+      final bool wasPlaying = state.isPlaying;
+      state
+        ..selectLine(hit)
+        ..isPlaying = wasPlaying;
       _subtitleLocateEpoch += 1;
     });
+    _syncTranscriptReader();
     _seekToActiveLine();
-    _showMessage('字幕命中 ${nextPos + 1}/${hits.length}');
   }
 
   Future<void> _handleOpenLoopSheet() async {

@@ -178,6 +178,55 @@ class LearnLoopClient {
     return _asMap(response.data);
   }
 
+  /// Generate (or reuse today's) AI-tutor basic lesson → DH script.
+  Future<Map<String, dynamic>> createBasicLesson({
+    String materialType = 'chunk',
+    String materialId = '',
+    List<String> words = const <String>[],
+    String level = '',
+    String extraContext = '',
+    bool forceRegenerate = false,
+    bool withTts = true,
+    bool startSession = false,
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/lessons/basic').toString(),
+      data: <String, Object?>{
+        'material_type': materialType,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (words.isNotEmpty) 'words': words,
+        if (level.isNotEmpty) 'level': level,
+        if (extraContext.isNotEmpty) 'extra_context': extraContext,
+        'force_regenerate': forceRegenerate,
+        'with_tts': withTts,
+        'start_session': startSession,
+      },
+      options: Options(
+        headers: _headers,
+        // DeepSeek + optional TTS can take a bit.
+        receiveTimeout: const Duration(seconds: 90),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> todayBasicLesson({
+    String materialType = '',
+    String materialId = '',
+  }) async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/lessons/basic/today')
+          .toString(),
+      queryParameters: <String, Object?>{
+        if (materialType.isNotEmpty) 'material_type': materialType,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
   Map<String, dynamic> _asMap(Object? data) {
     if (data is Map<String, dynamic>) return data;
     if (data is Map) return Map<String, dynamic>.from(data);

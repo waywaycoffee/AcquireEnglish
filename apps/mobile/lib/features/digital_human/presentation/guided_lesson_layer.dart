@@ -14,6 +14,8 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/presentation/word_book_provider.dart';
+import '../../words/presentation/word_clip_launch.dart';
 import '../data/guided_lesson_client.dart';
 import '../domain/guided_lesson.dart';
 
@@ -170,6 +172,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             DateTime.now(),
           ).markOralTrackDone(),
         );
+        unawaited(_emitBasicLessonComplete());
         unawaited(_loadTodayAfterFinish());
         return;
       }
@@ -218,6 +221,32 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       ).today();
       if (!mounted) return;
       setState(() => _todayAfter = today);
+    } catch (_) {}
+  }
+
+  Future<void> _emitBasicLessonComplete() async {
+    final DhScript? script = _script;
+    final DhSession? session = _session;
+    if (script == null) return;
+    final String sid = script.scriptId;
+    // Generated basic lessons use ids like basic_xxxxxxxx.
+    if (!sid.startsWith('basic_')) return;
+    try {
+      await LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      ).postEvent(
+        module: 'tutor',
+        eventType: 'basic_lesson_complete',
+        eventId: 'basic_done_${session?.sessionId ?? sid}',
+        payload: <String, Object?>{
+          'lesson_id': sid,
+          'script_id': sid,
+          'material_id': script.materialId,
+          'material_type': script.materialType,
+          'session_id': session?.sessionId ?? '',
+        },
+      );
     } catch (_) {}
   }
 
@@ -285,7 +314,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (spoken.isEmpty || _speaking) return;
     setState(() => _speaking = true);
     try {
-      await _speakUtterance(spoken);
+      // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
+      final String? recorded = (seg.kind == 'explain' || seg.kind == 'summary') &&
+              seg.demoAudioUrl.trim().isNotEmpty
+          ? seg.demoAudioUrl.trim()
+          : null;
+      await _speakUtterance(spoken, recordedUrl: recorded);
     } catch (_) {
     } finally {
       if (mounted) setState(() => _speaking = false);
@@ -411,6 +445,28 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         '&type=${Uri.encodeComponent(widget.materialType)}',
       ),
     );
+  }
+
+  /// Prefer word-material id; else first single-token English board line.
+  String get _clipWordHint {
+    if (widget.materialType.trim().toLowerCase() == 'word') {
+      final String mid = normalizeWord(widget.materialId);
+      if (mid.isNotEmpty) return mid;
+    }
+    final DhSegment? seg = _current;
+    if (seg == null) return '';
+    for (final String line in seg.board) {
+      final String lemma = _boardLemma(line);
+      if (lemma.isNotEmpty) return lemma;
+    }
+    return '';
+  }
+
+  static String _boardLemma(String line) {
+    final String t = line.trim();
+    final Match? m = RegExp(r"^[A-Za-z][A-Za-z'-]{1,24}$").firstMatch(t);
+    if (m == null) return '';
+    return normalizeWord(m.group(0)!);
   }
 
   @override
@@ -623,27 +679,83 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             runSpacing: 8,
             children: seg.board
                 .map(
-                  (String line) => Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
+                  (String line) {
+                    final String lemma = _boardLemma(line);
+                    final bool clipable = lemma.isNotEmpty &&
+                        wordClipBadgeVisible(lemma);
+                    return Material(
                       color: AppDesignTokens.appWhite,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: AppDesignTokens.borderGray),
-                    ),
-                    child: Text(
-                      line,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(999),
+                        onTap: clipable
+                            ? () => unawaited(
+                                  launchWordClipForCard(
+                                    context,
+                                    ref,
+                                    word: lemma,
+                                  ),
+                                )
+                            : null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: AppDesignTokens.borderGray,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                line,
+                                style: TextStyle(
+                                  color: AppDesignTokens.textSecondary,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (clipable) ...<Widget>[
+                                const SizedBox(width: 4),
+                                Icon(
+                                  Icons.movie_filter_outlined,
+                                  size: 14,
+                                  color: AppDesignTokens.brandTeal,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 )
                 .toList(growable: false),
+          ),
+        ],
+        if (_clipWordHint.isNotEmpty &&
+            wordClipBadgeVisible(_clipWordHint)) ...<Widget>[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => unawaited(
+              launchWordClipForCard(
+                context,
+                ref,
+                word: _clipWordHint,
+              ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppDesignTokens.brandTeal,
+              side: BorderSide(color: AppDesignTokens.borderGray),
+              backgroundColor: AppDesignTokens.appWhite,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            icon: const Icon(Icons.movie_filter_outlined),
+            label: Text('看影视例句 · $_clipWordHint'),
           ),
         ],
         if (_lastScoreLabel != null) ...<Widget>[

@@ -1,3 +1,4 @@
+import 'reading_chapter_anchors.dart';
 import 'reading_doc.dart';
 import 'reading_series_slice.dart';
 
@@ -171,7 +172,17 @@ List<ReadingSeriesSlice> splitReadingSeries({
   int maxWords = kReadingSliceMaxWords,
 }) {
   final String text = normalizeReadingSeriesText(rawText);
-  final List<_Unit> units = _paragraphUnits(text, maxWords);
+  // Skip copyright / preface / ISBN blocks so day-1 is the story (Chapter 1).
+  final int bodyStart = readingBodyStartOffset(text);
+  final List<_Unit> units = _paragraphUnits(text, maxWords)
+      .where((_Unit u) => u.end > bodyStart)
+      .map(
+        (_Unit u) => u.start >= bodyStart
+            ? u
+            : _Unit(bodyStart, u.end, _countWords(text.substring(bodyStart, u.end)), u.isHeading),
+      )
+      .where((_Unit u) => u.words > 0)
+      .toList(growable: false);
   if (units.isEmpty) return const <ReadingSeriesSlice>[];
 
   final List<_RawSlice> raws = <_RawSlice>[];
@@ -260,7 +271,7 @@ final Map<String, List<ReadingSeriesSlice>> _sliceCache =
 /// Memoized slices for [doc]; empty when the doc is not a series candidate.
 List<ReadingSeriesSlice> readingSeriesSlicesFor(ReadingDoc doc) {
   if (!isReadingSeriesCandidate(doc)) return const <ReadingSeriesSlice>[];
-  final String key = '${doc.id}:${doc.plainText.length}';
+  final String key = '${doc.id}:${doc.plainText.length}:body';
   final List<ReadingSeriesSlice>? hit = _sliceCache.remove(key);
   if (hit != null) {
     _sliceCache[key] = hit; // LRU touch

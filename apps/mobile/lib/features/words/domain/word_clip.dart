@@ -112,9 +112,9 @@ class WordClipSearchResult {
   String get reasonMessage {
     switch (reasonCode) {
       case 'LEVEL_MISMATCH':
-        return '有该词片段，但不匹配当前学段';
+        return '有该词的例句，但不匹配当前学段，可换学段后再试';
       case 'COPYRIGHT_BLOCKED':
-        return '该片段未通过版权审查，暂不可用';
+        return '唯一命中片段未通过版权审查，暂不可用';
       case 'NO_MATCH':
         return '字幕库暂无该词的影视例句';
       default:
