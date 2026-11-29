@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
+import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
@@ -13,6 +14,7 @@ import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../library_mock_data.dart';
+import 'ensuring_course_poster.dart';
 
 class VideoHomeCategory {
   const VideoHomeCategory({
@@ -75,6 +77,55 @@ String? videoCourseSubtitleBadge(LibraryCourseData course) {
   final String h = '${course.title} ${course.description}'.toLowerCase();
   if (h.contains('双语') || h.contains('bilingual')) return '双语';
   return null;
+}
+
+String _normalizeFeedCoverUrl(String? raw) {
+  final String trimmed = (raw ?? '').trim();
+  if (trimmed.startsWith('//')) {
+    return 'https:$trimmed';
+  }
+  if (trimmed.startsWith('http://')) {
+    return 'https://${trimmed.substring('http://'.length)}';
+  }
+  return trimmed;
+}
+
+/// Small list-row thumb — visible placeholder when URL missing or load fails.
+class _VideoRowThumbnail extends StatelessWidget {
+  const _VideoRowThumbnail({required this.coverPath});
+
+  final String coverPath;
+
+  @override
+  Widget build(BuildContext context) {
+    final String path = _normalizeFeedCoverUrl(coverPath);
+    if (!isDisplayableCover(path)) {
+      return const _VideoRowThumbnailPlaceholder();
+    }
+    return CoverImage(
+      path: path,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const _VideoRowThumbnailPlaceholder(),
+    );
+  }
+}
+
+class _VideoRowThumbnailPlaceholder extends StatelessWidget {
+  const _VideoRowThumbnailPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppDesignTokens.borderGray.withValues(alpha: 0.45),
+      child: Center(
+        child: Icon(
+          Icons.movie_outlined,
+          color: AppDesignTokens.textSecondary,
+          size: 28,
+        ),
+      ),
+    );
+  }
 }
 
 String _formatDurationSec(double? sec) {
@@ -367,10 +418,7 @@ class _FeedVideoListRow extends ConsumerWidget {
                 child: SizedBox(
                   width: 64,
                   height: 64,
-                  child: CoverImage(
-                    path: item.coverUrl ?? '',
-                    fit: BoxFit.cover,
-                  ),
+                  child: _VideoRowThumbnail(coverPath: item.coverUrl ?? ''),
                 ),
               ),
               const SizedBox(width: 12),
@@ -494,8 +542,9 @@ class _CourseVideoListRow extends ConsumerWidget {
                 child: SizedBox(
                   width: 64,
                   height: 64,
-                  child: CoverImage(
-                    path: course.coverImage,
+                  child: EnsuringCoursePoster(
+                    course: course,
+                    borderRadius: BorderRadius.circular(10),
                     fit: BoxFit.cover,
                   ),
                 ),
