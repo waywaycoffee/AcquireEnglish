@@ -22,6 +22,7 @@ import '../../library/presentation/library_mock_data.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
+import '../../reading/domain/reading_chapter_anchors.dart';
 import '../../reading/domain/reading_doc.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -127,7 +128,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
           doc.plainText.length,
         );
         if (end > 0) {
-          final int start = (end - 180).clamp(0, end);
+          final int bodyStart = readingBodyStartOffset(doc.plainText);
+          if (end <= bodyStart) continue;
+          final int start = (end - 180).clamp(bodyStart, end);
           readings.add('读过的片段：${doc.plainText.substring(start, end)}');
         }
       }

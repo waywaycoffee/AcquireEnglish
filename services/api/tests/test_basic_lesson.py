@@ -37,6 +37,7 @@ from httpx import ASGITransport, AsyncClient
 import app.models  # noqa: F401
 from app.database import Base, engine
 from app.main import app as fastapi_app
+from app.services import deeptutor
 from app.services.basic_lesson import adapt_scenes_to_dh_script
 
 
@@ -99,7 +100,6 @@ def test_adapt_lecture_and_spoken():
             {
                 "id": "s3",
                 "type": "quiz_choice",
-                "mic_state": "on",
                 "title": "轻问",
                 "narration": "怎么说「原来我错了」？",
                 "demo_text": "It turns out that I was wrong.",
@@ -115,6 +115,30 @@ def test_adapt_lecture_and_spoken():
     assert script["script_id"] == "basic_test1"
     assert script["segments"][0]["mic_state"] == "off"
     assert script["segments"][1]["mic_state"] == "on"
+    assert script["segments"][2]["mic_state"] == "on"
+
+
+@pytest.mark.asyncio
+async def test_tutor_ask_routes_to_configured_engine(monkeypatch):
+    monkeypatch.setattr(deeptutor, "endpoint", lambda: "ws://test/tutor")
+
+    async def respond(url, messages):
+        assert url == "ws://test/tutor"
+        assert messages[-1]["content"] == "请解释这个句子"
+        return "这是一个简单句。"
+
+    monkeypatch.setattr(deeptutor, "ask", respond)
+    async with AsyncClient(
+        transport=ASGITransport(app=fastapi_app), base_url="http://test"
+    ) as client:
+        token = await _sms_token(client)
+        result = await client.post(
+            "/api/learn-loop/tutor/ask",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"message": "请解释这个句子"},
+        )
+    assert result.status_code == 200, result.text
+    assert result.json()["source"] == "deeptutor"
 
 
 @pytest.mark.asyncio

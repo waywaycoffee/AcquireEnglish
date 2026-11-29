@@ -337,7 +337,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     bool playedDemo = false;
     if (_shouldAutoSpeakDemo(seg)) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
-      if (!mounted || !identical(seg, _current) || _speaking) return;
+      if (!mounted || !identical(seg, _current) || _speaking ||
+          _state == DhGuideState.asking) return;
       await _speakDemo();
       playedDemo = true;
     }
@@ -373,7 +374,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
 
   Future<void> _onPractice() async {
     final DhSegment? seg = _current;
-    if (seg == null) return;
+    if (seg == null ||
+        !seg.needsResponse ||
+        _speaking ||
+        _state == DhGuideState.asking) {
+      return;
+    }
     final DhQuestion? q = seg.question;
     final String target =
         (q?.reference.isNotEmpty ?? false) ? q!.reference : seg.demoText;
@@ -855,7 +861,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 10),
         if (interactive)
           FilledButton.icon(
-            onPressed: () => unawaited(_onPractice()),
+            onPressed: _speaking ? null : () => unawaited(_onPractice()),
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
               foregroundColor: AppDesignTokens.onAccent,

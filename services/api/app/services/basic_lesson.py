@@ -112,7 +112,7 @@ def adapt_scenes_to_dh_script(
     segments: list[dict[str, Any]] = []
     for i, raw in enumerate(scenes):
         stype = str(raw.get("type") or raw.get("kind") or "lecture").strip().lower()
-        mic = str(raw.get("mic_state") or "off").strip().lower()
+        mic = str(raw.get("mic_state") or "").strip().lower()
         if mic not in {"on", "off"}:
             mic = "on" if stype in {"quiz_spoken", "quiz_choice", "shadow", "quiz"} else "off"
 
@@ -188,14 +188,14 @@ def adapt_scenes_to_dh_script(
     # Ensure last node is summary-ish when missing.
     kinds = {str(s.get("kind")) for s in segments}
     if "summary" not in kinds and len(segments) >= 3:
-        mid = material_id or "today"
+        label = title or "今日学习"
         segments.append(
             {
                 "node_id": "outro",
                 "kind": "summary",
                 "title": "小结",
-                "narration": f"今天围绕「{mid}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
-                "board": (words[:4] if words else [mid]),
+                "narration": f"今天围绕「{label}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
+                "board": (words[:4] if words else [label]),
                 "demo_text": "",
                 "demo_audio_url": "",
                 "video_url": "",

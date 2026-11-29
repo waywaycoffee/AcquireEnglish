@@ -71,6 +71,7 @@ class DhSegment {
     this.demoText = '',
     this.demoAudioUrl = '',
     this.videoUrl = '',
+    this.microphoneEnabled,
     this.question,
     this.nextAction,
   });
@@ -89,6 +90,11 @@ class DhSegment {
         demoText: '${json['demo_text'] ?? ''}'.trim(),
         demoAudioUrl: '${json['demo_audio_url'] ?? ''}'.trim(),
         videoUrl: '${json['video_url'] ?? ''}'.trim(),
+        microphoneEnabled: switch (json['mic_state']) {
+          'on' => true,
+          'off' => false,
+          _ => null,
+        },
         question: json['question'] is Map
             ? DhQuestion.fromJson(
                 Map<String, dynamic>.from(json['question'] as Map),
@@ -109,11 +115,13 @@ class DhSegment {
   final String demoText;
   final String demoAudioUrl;
   final String videoUrl;
+  final bool? microphoneEnabled;
   final DhQuestion? question;
   final DhNextAction? nextAction;
 
   bool get needsResponse =>
-      kind == 'shadow' || kind == 'quiz' || question != null;
+      microphoneEnabled ??
+      (kind == 'shadow' || kind == 'quiz' || question != null);
 }
 
 class DhScript {

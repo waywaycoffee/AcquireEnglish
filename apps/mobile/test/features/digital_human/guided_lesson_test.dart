@@ -35,4 +35,21 @@ void main() {
     expect(classifyDuplexLocal('再读一遍'), DuplexAction.repeat);
     expect(classifyDuplexLocal('和 run out 有什么区别'), DuplexAction.answer);
   });
+
+  test('Explicit microphone settings override legacy scene inference', () {
+    expect(
+      DhSegment.fromJson(<String, dynamic>{
+        'kind': 'quiz',
+        'mic_state': 'off',
+      }).needsResponse,
+      isFalse,
+    );
+    expect(
+      DhSegment.fromJson(<String, dynamic>{
+        'kind': 'explain',
+        'mic_state': 'on',
+      }).needsResponse,
+      isTrue,
+    );
+  });
 }
