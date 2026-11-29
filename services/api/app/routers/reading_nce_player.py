@@ -20,20 +20,34 @@ from app.services import reading_tts_queue as rtq
 
 router = APIRouter(prefix="/reading/nce-player", tags=["reading-nce-player"])
 
-_REPO_PLAYER = (
-    Path(__file__).resolve().parents[4] / "tools" / "nce_flow" / "player"
-)
-_DEMO_SAMPLE = _REPO_PLAYER / "samples" / "demo-lesson.json"
+def _candidate_player_roots() -> list[Path]:
+    here = Path(__file__).resolve()
+    roots: list[Path] = []
+    # repo: services/api/app/routers → parents[4] = repo root
+    try:
+        roots.append(here.parents[4] / "tools" / "nce_flow" / "player")
+    except IndexError:
+        pass
+    # ECS deploy layout
+    roots.append(Path("/opt/acquireenglish/tools/nce_flow/player"))
+    # Sibling copy next to API tree (rsync-friendly)
+    roots.append(here.parents[2] / "nce_flow_player")
+    return roots
 
 
 def _player_root() -> Path:
-    if _REPO_PLAYER.is_dir():
-        return _REPO_PLAYER
-    # ECS checkout layout: /opt/acquireenglish/tools/nce_flow/player
-    alt = Path("/opt/acquireenglish/tools/nce_flow/player")
-    if alt.is_dir():
-        return alt
+    for root in _candidate_player_roots():
+        if root.is_dir():
+            return root
     raise HTTPException(404, "nce-player static files missing on server")
+
+
+def _demo_sample_path() -> Path | None:
+    for root in _candidate_player_roots():
+        sample = root / "samples" / "demo-lesson.json"
+        if sample.is_file():
+            return sample
+    return None
 
 
 def _safe_static(rel: str) -> Path:
@@ -97,8 +111,8 @@ def pack_to_nce_manifest(
 @router.get("/demo")
 async def demo_manifest() -> dict[str, Any]:
     """Built-in sample (no vendor keys; audio may use Web Speech fallback)."""
-    path = _DEMO_SAMPLE
-    if not path.is_file():
+    path = _demo_sample_path()
+    if path is None:
         # Minimal inline fallback if sample file absent on ECS.
         return {
             "schemaVersion": 1,
