@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:livekit_client/livekit_client.dart';
 import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'package:window_manager/window_manager.dart';
 
@@ -87,9 +86,14 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
     return stack;
   };
 
-  // Heavy Android boot work after first frame — 启动页 can show sooner.
+  // Heavy Android boot work after first frames — never block 启动页 / first tap.
+  // LiveKit/WebRTC is initialized lazily on first oral-coach connect (see
+  // LiveKitOralClient); eager init here caused ANR + SIGKILL on mid-range phones.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    unawaited(_finishAndroidBoot());
+    unawaited(() async {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      await _finishAndroidBoot();
+    }());
   });
 }
 
@@ -107,13 +111,6 @@ Future<void> _finishAndroidBoot() async {
   // Ask notification / overlay — FGS + 悬浮球 need them on Android 13+.
   try {
     await SubtitleCompletionRuntime.instance.requestPermissions();
-  } catch (_) {}
-  // Seed WebRTC with voice-communication attributes before any room joins
-  // so oral-coach full-duplex AEC / open-mic barge-in works on Android.
-  try {
-    await LiveKitClient.initialize(
-      initialAudioSessionOptions: const AudioSessionOptions.communication(),
-    );
   } catch (_) {}
 }
 
