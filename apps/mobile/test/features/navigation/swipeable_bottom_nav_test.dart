@@ -10,7 +10,9 @@ void main() {
         (AppNavDestination d) => d.label,
       ),
       <String>[
-        '首页',
+        '学习',
+        '推荐',
+        '配置',
         '课程',
         '视频',
         '口语',
@@ -45,7 +47,7 @@ void main() {
 
     expect(find.byType(AppNavRail), findsOneWidget);
     expect(find.byType(BottomNavigationBar), findsNothing);
-    expect(find.text('首页'), findsOneWidget);
+    expect(find.text('学习'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
     expect(find.text('我的'), findsOneWidget);
   });

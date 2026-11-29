@@ -8,19 +8,37 @@ $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $Worker = Join-Path $Root "tools\reading\tts_worker.py"
 
-$PyCandidates = @(
+$provider = (($env:READING_TTS_PROVIDER -as [string]) -replace '\s', '').ToLower()
+if (-not $provider) { $provider = "qwen3_local" }
+$env:READING_TTS_PROVIDER = $provider
+
+$PyCandidates = @()
+$qwenPy = Join-Path $Root "tools\qwen3_tts\.venv\Scripts\python.exe"
+if ($provider -eq "qwen3_local" -and (Test-Path -LiteralPath $qwenPy)) {
+  $PyCandidates += $qwenPy
+}
+$PyCandidates += @(
+  $qwenPy,
   "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe",
   (Join-Path $Root "tools\subtitle\.venv\Scripts\python.exe"),
   "python"
 )
 $Py = $null
+$seen = @{}
 foreach ($c in $PyCandidates) {
-  if ($c -eq "python" -or (Test-Path -LiteralPath $c)) {
+  if ($c -eq "python") {
+    if (-not $seen["python"]) { $Py = $c; $seen["python"] = $true }
+    continue
+  }
+  if ($seen[$c]) { continue }
+  if (Test-Path -LiteralPath $c) {
     $Py = $c
+    $seen[$c] = $true
     break
   }
+  $seen[$c] = $true
 }
-if (-not $Py) { throw "No Python found for TTS worker" }
+if (-not $Py) { throw "No Python found for TTS worker (qwen3_local needs tools\qwen3_tts\.venv)" }
 if (-not (Test-Path -LiteralPath $Worker)) { throw "Missing $Worker" }
 
 $existing = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
@@ -35,6 +53,8 @@ $logDir = Join-Path $Root "tmp"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $outLog = Join-Path $logDir "reading_tts_worker.out.log"
 $errLog = Join-Path $logDir "reading_tts_worker.err.log"
+
+Write-Host "READING_TTS_PROVIDER=$provider"
 
 if ($Foreground) {
   & $Py $Worker

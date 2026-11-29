@@ -4,11 +4,27 @@ import 'package:lucide_flutter/lucide_flutter.dart';
 enum AppNavDestination {
   home(
     route: '/home',
-    label: '首页',
-    title: '学习主页',
-    subtitle: '继续你的逐句精听练习，回到最近的课程和学习节奏。',
+    label: '学习',
+    title: '今日学习',
+    subtitle: '今日任务、复习与最近学习节奏。',
     icon: Icons.home_outlined,
     activeIcon: Icons.home_rounded,
+  ),
+  homeRecommend(
+    route: '/home/recommend',
+    label: '推荐',
+    title: '推荐',
+    subtitle: '按你的水平推荐 i+1 视频、书籍与课程。',
+    icon: Icons.auto_awesome_outlined,
+    activeIcon: Icons.auto_awesome,
+  ),
+  homeConfig(
+    route: '/home/config',
+    label: '配置',
+    title: '学习配置',
+    subtitle: '词书、水平测试与学习伙伴形象。',
+    icon: Icons.tune_outlined,
+    activeIcon: Icons.tune,
   ),
   words(
     route: '/words/syllabus',
@@ -159,12 +175,14 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail (PRD): 首页·课程·视频·导师·阅读·收藏·历史.
+  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·收藏·历史.
   /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
   /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
+        homeRecommend,
+        homeConfig,
         words,
         library,
         aiTutor,

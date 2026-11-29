@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "demo-nce-hello",
+  "title": "Demo · Hello sentences",
+  "subtitle": "样例课（无仓库内音频；优先 Web Speech / 后续换 OSS URL）",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Good morning.",
+      "cn": "早上好。",
+      "start": 0,
+      "end": 0,
+      "audioUrl": ""
+    },
+    {
+      "id": "1",
+      "en": "How are you today?",
+      "cn": "你今天好吗？",
+      "start": 0,
+      "end": 0,
+      "audioUrl": ""
+    },
+    {
+      "id": "2",
+      "en": "I am fine, thank you.",
+      "cn": "我很好，谢谢。",
+      "start": 0,
+      "end": 0,
+      "audioUrl": ""
+    },
+    {
+      "id": "3",
+      "en": "Nice to meet you.",
+      "cn": "很高兴见到你。",
+      "start": 0,
+      "end": 0,
+      "audioUrl": ""
+    },
+    {
+      "id": "4",
+      "en": "See you tomorrow.",
+      "cn": "明天见。",
+      "start": 0,
+      "end": 0,
+      "audioUrl": ""
+    }
+  ]
+}

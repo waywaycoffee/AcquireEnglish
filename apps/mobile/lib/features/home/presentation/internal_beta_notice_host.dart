@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
-/// Fixed internal-beta notice shown on every cold start.
+/// Fixed internal-beta notice shown once per cold start after 启动页.
 ///
 /// Implemented as an in-tree overlay (not [showDialog]) so it works from
 /// [MaterialApp.builder] without requiring a [Navigator]/[Overlay] ancestor —
@@ -20,8 +21,28 @@ class InternalBetaNoticeHost extends StatefulWidget {
 class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
   static const String authorWechat = 'youyoufairytale';
 
-  bool _visible = true;
+  bool _visible = false;
+  bool _dismissed = false;
   bool _copied = false;
+
+  @override
+  void initState() {
+    super.initState();
+    sessionSplashDoneListenable.addListener(_onSplashDone);
+    // If splash was already dismissed this process, show immediately.
+    _onSplashDone();
+  }
+
+  @override
+  void dispose() {
+    sessionSplashDoneListenable.removeListener(_onSplashDone);
+    super.dispose();
+  }
+
+  void _onSplashDone() {
+    if (!mounted || _dismissed || !readSessionSplashDone()) return;
+    if (!_visible) setState(() => _visible = true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +50,7 @@ class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
       fit: StackFit.expand,
       children: <Widget>[
         widget.child,
-        if (_visible) ...<Widget>[
+        if (_visible && !_dismissed) ...<Widget>[
           const ModalBarrier(
             dismissible: false,
             color: Color(0xB8000000),
@@ -195,8 +216,10 @@ class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
                             ),
                             const SizedBox(height: 16),
                             FilledButton(
-                              onPressed: () =>
-                                  setState(() => _visible = false),
+                              onPressed: () => setState(() {
+                                _dismissed = true;
+                                _visible = false;
+                              }),
                               child: const Text('我知道了'),
                             ),
                           ],

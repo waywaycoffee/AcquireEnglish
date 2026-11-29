@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AcquireEnglish 运营后台</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <link rel="stylesheet" href="./styles.css?v=20261128b" />
+  <link rel="stylesheet" href="./styles.css?v=20261129a" />
 </head>
 <body>
   <div id="loginView" class="shell login-shell hidden">
@@ -52,6 +52,7 @@
       <button type="button" data-tab="dashboard" class="tab active">看板</button>
       <button type="button" data-tab="feedback" class="tab">优化建议</button>
       <button type="button" data-tab="tts" class="tab">TTS 进度</button>
+      <button type="button" data-tab="voices" class="tab">音色选择</button>
       <button type="button" data-tab="exam-assets" class="tab">考试资料审核</button>
       <button type="button" data-tab="commerce" class="tab">订单 / 会员</button>
       <button type="button" data-tab="infra" class="tab">ECS / 云盘监控</button>
@@ -96,6 +97,33 @@
           <button id="feedbackNext" class="btn ghost" type="button">下一页</button>
         </div>
         <p class="muted">App「设置 → 软件优化建议」与首页「优化建议」提交；仅后台可见，不进社区。</p>
+      </div>
+    </section>
+    <section id="panel-voices" class="tab-panel hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>朗读音色选择 <span id="voicesBadge" class="muted"></span></h2>
+          <div class="search">
+            <button id="voicesSelectAll" class="btn ghost" type="button">全选</button>
+            <button id="voicesSelectPair" class="btn ghost" type="button">推荐双声线</button>
+            <button id="voicesSaveBtn" class="btn primary" type="button">保存并对全体用户生效</button>
+          </div>
+        </div>
+        <p class="muted" id="voicesNote">
+          勾选多种音色后保存。所选音色会写入 ECS，影响全体用户的朗读预生成与 App 音色列表（book_pair）。
+        </p>
+        <div class="voice-defaults">
+          <label class="field">
+            <span>默认女声</span>
+            <select id="voicesDefaultFemale"></select>
+          </label>
+          <label class="field">
+            <span>默认男声</span>
+            <select id="voicesDefaultMale"></select>
+          </label>
+        </div>
+        <div id="voicesGrid" class="voice-grid"></div>
+        <p id="voicesStatus" class="muted"></p>
       </div>
     </section>
     <section id="panel-tts" class="tab-panel hidden">

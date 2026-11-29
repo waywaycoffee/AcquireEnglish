@@ -1,5 +1,7 @@
 # TapBook 点读绘本（5060 Ti 本机构建 → ECS）
 
+> **边界**：TapBook = **PDF 画布词框点读**。课文/短文的**句子文本点读**走独立内核 [NCE_PLAYER.md](../NCE_PLAYER.md)（EchoFlow / nce-flow），二者并存、勿合并成一个巨型模块。
+
 上游仓库已 vendored 到 [`tools/tapbook/`](../tapbook/)（[chaogevision/tapbook](https://github.com/chaogevision/tapbook)，**PolyForm Noncommercial**）。AcquireEnglish 不内嵌 TapBook Web 阅读器，而是：
 
 1. 在本机用 TapBook 脚本/Agent Skill 把 **PDF → 页面图 + OCR 词框 + Edge TTS 音频**；

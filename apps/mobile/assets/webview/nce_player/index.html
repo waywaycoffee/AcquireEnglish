@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>句子点读 · AcquireEnglish</title>
+  <link rel="stylesheet" href="player.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var theme = q.get('theme') || localStorage.getItem('ae_nce_theme') || 'dark';
+        document.documentElement.classList.add(theme === 'light' ? 'light-theme' : 'dark-theme');
+        document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+      } catch (_) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="titles">
+        <h1 id="lessonTitle">句子点读</h1>
+        <p id="lessonSub" class="sub"></p>
+      </div>
+      <div class="lang-seg" id="langSeg" role="tablist" aria-label="显示语言">
+        <button type="button" data-mode="en" role="tab">EN</button>
+        <button type="button" data-mode="bi" class="active" role="tab">英中</button>
+        <button type="button" data-mode="cn" role="tab">中</button>
+      </div>
+    </header>
+
+    <main id="sentences" class="sentences" aria-live="polite"></main>
+
+    <footer class="dock">
+      <button type="button" id="btnPrev" class="icon-btn" aria-label="上一句">‹</button>
+      <button type="button" id="btnPlay" class="play-btn" aria-label="播放/暂停">▶</button>
+      <button type="button" id="btnNext" class="icon-btn" aria-label="下一句">›</button>
+      <button type="button" id="btnSpeed" class="chip" aria-label="倍速">1.0×</button>
+      <button type="button" id="btnLoop" class="chip" aria-pressed="false" aria-label="单句循环">循环</button>
+      <button type="button" id="btnShadow" class="chip primary" aria-label="跟读本句">跟读</button>
+    </footer>
+  </div>
+
+  <audio id="player" preload="metadata" playsinline></audio>
+  <script src="bridge.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

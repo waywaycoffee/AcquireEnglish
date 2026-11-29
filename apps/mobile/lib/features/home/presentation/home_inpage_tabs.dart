@@ -5,7 +5,8 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 
 enum HomeInpageTab { study, recommend, settings }
 
-/// Coral AE in-page tabs under sidebar 首页 (never a bottom app tab bar).
+/// Legacy horizontal tab strip (confirm previews). Live app uses left-rail
+/// columns 学习 / 推荐 / 配置 instead.
 class HomeInpageTabBar extends StatelessWidget {
   const HomeInpageTabBar({
     required this.value,
@@ -19,37 +20,33 @@ class HomeInpageTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Row(
         children: <Widget>[
-          for (final HomeInpageTab tab in HomeInpageTab.values)
+          for (int i = 0; i < HomeInpageTab.values.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 10),
             Expanded(
-              child: _TabPill(
-                label: switch (tab) {
+              child: _TabButton(
+                label: switch (HomeInpageTab.values[i]) {
                   HomeInpageTab.study => '学习',
                   HomeInpageTab.recommend => '推荐',
                   HomeInpageTab.settings => '配置',
                 },
-                selected: value == tab,
+                selected: value == HomeInpageTab.values[i],
                 colors: colors,
-                onTap: () => onChanged(tab),
+                onTap: () => onChanged(HomeInpageTab.values[i]),
               ),
             ),
+          ],
         ],
       ),
     );
   }
 }
 
-class _TabPill extends StatelessWidget {
-  const _TabPill({
+class _TabButton extends StatelessWidget {
+  const _TabButton({
     required this.label,
     required this.selected,
     required this.colors,
@@ -64,20 +61,30 @@ class _TabPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? colors.accent : Colors.transparent,
-      borderRadius: BorderRadius.circular(11),
+      color: selected ? colors.accent : colors.card,
+      elevation: selected ? 2 : 0,
+      shadowColor: const Color(0x33000000),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(11),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: selected ? colors.accentOn : colors.textSecondary,
-              fontWeight: FontWeight.w800,
-              fontSize: 14,
+        borderRadius: BorderRadius.circular(14),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: selected
+                ? null
+                : Border.all(color: colors.border),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: selected ? colors.accentOn : colors.textPrimary,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+              ),
             ),
           ),
         ),

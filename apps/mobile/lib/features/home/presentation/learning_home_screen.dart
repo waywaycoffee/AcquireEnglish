@@ -47,9 +47,16 @@ import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/level_vocab_book_modules.dart';
 
 class LearningHomeScreen extends ConsumerStatefulWidget {
-  const LearningHomeScreen({super.key, this.focusVocab = false});
+  const LearningHomeScreen({
+    super.key,
+    this.tab = HomeInpageTab.study,
+    this.focusVocab = false,
+  });
 
-  /// When true (e.g. `/home?focus=vocab`), open 配置 tab (词书 / 水平).
+  /// Left-rail column: 学习 / 推荐 / 配置.
+  final HomeInpageTab tab;
+
+  /// When true (legacy `/home?focus=vocab`), open 配置 (词书 / 水平).
   final bool focusVocab;
 
   @override
@@ -59,7 +66,15 @@ class LearningHomeScreen extends ConsumerStatefulWidget {
 class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
   final GlobalKey _vocabKey = GlobalKey();
   final ScrollController _scrollController = ScrollController();
-  HomeInpageTab _homeTab = HomeInpageTab.study;
+
+  HomeInpageTab get _homeTab =>
+      widget.focusVocab ? HomeInpageTab.settings : widget.tab;
+
+  AppNavDestination get _railDestination => switch (_homeTab) {
+        HomeInpageTab.study => AppNavDestination.home,
+        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
+        HomeInpageTab.settings => AppNavDestination.homeConfig,
+      };
 
   @override
   void initState() {
@@ -67,8 +82,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
     // So「最近看过」can paint Friends etc. from Documents/drama_covers immediately.
     primeDramaCoverCacheSyncFromPersisted();
     unawaited(primeDramaCoverCacheFromDisk());
-    if (widget.focusVocab) {
-      _homeTab = HomeInpageTab.settings;
+    if (_homeTab == HomeInpageTab.settings && widget.focusVocab) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToVocab());
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -286,9 +300,15 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
         ];
 
 
+    final String pageTitle = switch (_homeTab) {
+      HomeInpageTab.study => '今日学习',
+      HomeInpageTab.recommend => '推荐',
+      HomeInpageTab.settings => '配置',
+    };
+
     return WelcomeProClaimHost(
       child: PadScaffold(
-        currentDestination: AppNavDestination.home,
+        currentDestination: _railDestination,
         showContinueLearning: false,
         body: ColoredBox(
           color: bg,
@@ -312,7 +332,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                   children: <Widget>[
                                     text('ACQUIRE ENGLISH', 11, color: muted),
                                     const SizedBox(height: 6),
-                                    text('每一天，都有新收获', 22, bold: true),
+                                    text(pageTitle, 22, bold: true),
                                   ],
                                 ),
                               ),
@@ -348,11 +368,6 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                           ),
                         ],
                       ),
-                    ),
-                    HomeInpageTabBar(
-                      value: _homeTab,
-                      onChanged: (HomeInpageTab tab) =>
-                          setState(() => _homeTab = tab),
                     ),
                     Expanded(
                       child: ListView(
@@ -417,8 +432,8 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                     const SizedBox(height: 6),
                                     text(
                                       dailyNewLimit > 0
-                                          ? '今日新词额度 $dailyNewLimit · 可在「配置」更换词书'
-                                          : '按今日收藏统计 · 可在「配置」更换词书',
+                                          ? '今日新词额度 $dailyNewLimit · 左侧「配置」可换词书'
+                                          : '按今日收藏统计 · 左侧「配置」可换词书',
                                       11,
                                       color: muted,
                                     ),

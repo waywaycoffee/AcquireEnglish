@@ -73,6 +73,7 @@ from app.routers import (
     usage,
     vocab,
     curriculum_vocab,
+    word_clips,
     wordbook_backup,
 )
 
@@ -138,6 +139,7 @@ app.include_router(progress.router, prefix="/api")
 app.include_router(media_identity.router, prefix="/api")
 app.include_router(vocab.router, prefix="/api")
 app.include_router(curriculum_vocab.router, prefix="/api")
+app.include_router(word_clips.router, prefix="/api")
 app.include_router(phrases.router, prefix="/api")
 app.include_router(public_lexicon.router, prefix="/api")
 app.include_router(preferences.router, prefix="/api")
@@ -294,6 +296,7 @@ if _admin_web.is_dir():
 
 # Public reading catalogs are cached by ECS for reliable domestic downloads.
 from app.routers import reading_ebooks
+from app.routers import reading_nce_player
 from app.routers import reading_source
 from app.routers import reading_tapbooks
 from app.routers import reading_textbooks
@@ -301,3 +304,4 @@ app.include_router(reading_ebooks.router, prefix="/api")
 app.include_router(reading_source.router, prefix="/api")
 app.include_router(reading_textbooks.router, prefix="/api")
 app.include_router(reading_tapbooks.router, prefix="/api")
+app.include_router(reading_nce_player.router, prefix="/api")

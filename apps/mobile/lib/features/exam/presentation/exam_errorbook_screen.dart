@@ -59,7 +59,7 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
         title: const Text('错题本'),
         actions: <Widget>[
           TextButton(
-            onPressed: () => context.go('/home?focus=vocab'),
+            onPressed: () => context.go('/home/config'),
             child: const Text('去复习'),
           ),
         ],

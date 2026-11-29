@@ -188,7 +188,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Legacy FloatingBottomNav mirrors primary rail IA (design mock 7).
-    expect(find.text('首页'), findsOneWidget);
+    expect(find.text('学习'), findsOneWidget);
     expect(find.text('课程'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
     expect(find.text('口语'), findsOneWidget);

@@ -31,6 +31,7 @@ import 'syllabus_books_provider.dart';
 import 'vocab_preview_sheet.dart';
 import 'vocabulary_placement_provider.dart';
 import 'word_book_provider.dart';
+import 'word_clip_launch.dart';
 import 'word_context_progress.dart';
 import 'word_detail_screen.dart';
 import 'word_review_settings_provider.dart';
@@ -1264,15 +1265,62 @@ class _WordCard extends ConsumerWidget {
                     Row(
                       children: <Widget>[
                         Flexible(
-                          child: Text(
-                            entry.word,
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w900,
-                              color: AppDesignTokens.textPrimary,
+                          child: InkWell(
+                            onTap: () {
+                              // PRD: tap the headword → film/teaching clip.
+                              unawaited(
+                                launchWordClipForCard(
+                                  context,
+                                  ref,
+                                  word: entry.word,
+                                ),
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(6),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 2,
+                                horizontal: 2,
+                              ),
+                              child: Text(
+                                entry.word,
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppDesignTokens.textPrimary,
+                                  decoration: wordClipBadgeVisible(entry.word)
+                                      ? TextDecoration.underline
+                                      : TextDecoration.none,
+                                  decorationColor: AppDesignTokens.brandTeal,
+                                ),
+                              ),
                             ),
                           ),
                         ),
+                        if (wordClipBadgeVisible(entry.word)) ...<Widget>[
+                          const SizedBox(width: 4),
+                          Tooltip(
+                            message: '看影视例句',
+                            child: InkWell(
+                              onTap: () => unawaited(
+                                launchWordClipForCard(
+                                  context,
+                                  ref,
+                                  word: entry.word,
+                                ),
+                              ),
+                              borderRadius: BorderRadius.circular(999),
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: Icon(
+                                  Icons.movie_filter_outlined,
+                                  size: 16,
+                                  color: AppDesignTokens.brandTeal,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                         if (entry.favorite) ...<Widget>[
                           const SizedBox(width: 8),
                           Container(

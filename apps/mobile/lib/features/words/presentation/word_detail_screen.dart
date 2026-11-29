@@ -18,6 +18,7 @@ import '../data/offline_word_dictionary.dart';
 import '../data/vocab_card_enrichment_service.dart';
 import '../domain/word_morphology.dart';
 import 'word_book_provider.dart';
+import 'word_clip_launch.dart';
 import 'word_context_progress.dart';
 import 'word_video_relink.dart';
 import 'widgets/phonics_syllable_blocks.dart';
@@ -335,6 +336,23 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                         .toggleFavorite(entry.word),
                   ),
                   WordContextProgress(word: entry.word, showDetails: true),
+                  if (wordClipBadgeVisible(entry.word)) ...<Widget>[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.tonalIcon(
+                        onPressed: () => unawaited(
+                          launchWordClipForCard(
+                            context,
+                            ref,
+                            word: entry.word,
+                          ),
+                        ),
+                        icon: const Icon(Icons.movie_filter_outlined),
+                        label: const Text('看影视例句'),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,

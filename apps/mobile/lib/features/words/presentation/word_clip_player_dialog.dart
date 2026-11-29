@@ -1,0 +1,494 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fsrs/fsrs.dart' as fsrs;
+import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
+
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/memory_item.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../sync/data/acquire_api_client.dart';
+import '../domain/vocab_entry.dart';
+import '../domain/word_clip.dart';
+import '../domain/word_review_settings.dart';
+import 'word_book_provider.dart';
+
+/// PRD 5.3 centered 16:9 clip player with subtitle highlight + strategy A FSRS.
+Future<void> showWordClipPlayerDialog(
+  BuildContext context, {
+  required WordClipHit clip,
+  required String word,
+}) {
+  return showDialog<void>(
+    context: context,
+    barrierDismissible: true,
+    builder: (BuildContext context) => WordClipPlayerDialog(
+      clip: clip,
+      word: word,
+    ),
+  );
+}
+
+class WordClipPlayerDialog extends ConsumerStatefulWidget {
+  const WordClipPlayerDialog({
+    required this.clip,
+    required this.word,
+    super.key,
+  });
+
+  final WordClipHit clip;
+  final String word;
+
+  @override
+  ConsumerState<WordClipPlayerDialog> createState() =>
+      _WordClipPlayerDialogState();
+}
+
+class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
+  Player? _player;
+  VideoController? _controller;
+  StreamSubscription<Duration>? _posSub;
+  bool _degraded = false;
+  bool _completed = false;
+  /// True after first complete→FSRS path ran (strategy A: no re-score on replay).
+  bool _fsrsHandled = false;
+  bool _loading = true;
+  bool _seeking = false;
+  String? _error;
+  double _rate = 1.0;
+  /// Position within [clipStart, clipEnd], seconds.
+  double _posSec = 0;
+  Offset _offset = Offset.zero;
+
+  double get _clipStart => widget.clip.clipStart;
+  double get _clipEnd =>
+      widget.clip.clipEnd > widget.clip.clipStart
+          ? widget.clip.clipEnd
+          : widget.clip.clipStart + 7.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _posSec = _clipStart;
+    unawaited(_open());
+  }
+
+  Future<void> _open() async {
+    final String src = widget.clip.mediaSource;
+    if (src.isEmpty) {
+      if (!mounted) return;
+      setState(() {
+        _degraded = true;
+        _loading = false;
+      });
+      return;
+    }
+    try {
+      final Player player = Player();
+      final VideoController controller = VideoController(player);
+      await player.open(Media(src), play: false);
+      final Duration start = Duration(
+        milliseconds: (_clipStart * 1000).round(),
+      );
+      final Duration end = Duration(
+        milliseconds: (_clipEnd * 1000).round(),
+      );
+      await player.seek(start);
+      await player.setRate(_rate);
+      await player.play();
+      _posSub = player.stream.position.listen((Duration pos) {
+        if (!mounted) return;
+        final double sec = pos.inMilliseconds / 1000.0;
+        if (!_seeking) {
+          final double clamped = sec.clamp(_clipStart, _clipEnd);
+          if ((clamped - _posSec).abs() > 0.05) {
+            setState(() => _posSec = clamped);
+          }
+        }
+        if (pos >= end) {
+          unawaited(player.pause());
+          if (!_completed) {
+            _completed = true;
+            unawaited(_onComplete());
+            if (mounted) setState(() {});
+          }
+        }
+      });
+      if (!mounted) {
+        await player.dispose();
+        return;
+      }
+      setState(() {
+        _player = player;
+        _controller = controller;
+        _loading = false;
+        _posSec = _clipStart;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _degraded = true;
+        _loading = false;
+        _error = '视频加载失败，已降级为字幕文本';
+      });
+    }
+  }
+
+  Future<void> _onComplete() async {
+    if (_degraded) return;
+    // Always report view (replay counts); FSRS only once (strategy A).
+    bool first = !_fsrsHandled;
+    try {
+      final Map<String, dynamic> res =
+          await ref.read(acquireApiClientProvider).reportWordClipView(
+                word: widget.word,
+                videoId: widget.clip.videoId,
+                clipStart: widget.clip.clipStart,
+                clipEnd: widget.clip.clipEnd,
+                isComplete: true,
+              );
+      if (_fsrsHandled) {
+        first = false;
+      } else {
+        first = res['is_first_fsrs'] == true;
+      }
+    } catch (_) {
+      // Offline: apply local FSRS only on first complete of this dialog.
+      first = !_fsrsHandled;
+    }
+    if (first && !_fsrsHandled) {
+      _fsrsHandled = true;
+      await _applyLocalFsrs();
+    } else {
+      _fsrsHandled = true;
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _applyLocalFsrs() async {
+    final String lemma = normalizeWord(widget.word);
+    if (lemma.isEmpty) return;
+    try {
+      await ref.read(dailyReviewProvider.notifier).ingestMemoryItem(
+            MemoryItem(
+              key: vocabFsrsKey(lemma, WordPracticeMode.recognize),
+              kind: ReviewKind.word,
+              question: lemma,
+              answer: lemma,
+              english: lemma,
+              chinese: '',
+              sourceLabel: '影视语境 · ${widget.clip.videoTitle}',
+              origin: 'video_context_study',
+            ),
+            markLearned: true,
+            softGrade: fsrs.Rating.good,
+          );
+    } catch (_) {
+      try {
+        ref.read(wordBookProvider.notifier).toggleFavorite(lemma);
+        ref.read(wordBookProvider.notifier).enrollForReview(lemma);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _seekWithinClip(double seconds) async {
+    final Player? player = _player;
+    if (player == null || _degraded) return;
+    final double target = seconds.clamp(_clipStart, _clipEnd);
+    setState(() {
+      _seeking = true;
+      _posSec = target;
+    });
+    await player.seek(
+      Duration(milliseconds: (target * 1000).round()),
+    );
+    if (!mounted) return;
+    setState(() => _seeking = false);
+  }
+
+  Future<void> _replay() async {
+    final Player? player = _player;
+    if (player == null || _degraded) return;
+    // Replay restarts playback UI; does not clear FSRS handled flag.
+    _completed = false;
+    final Duration start = Duration(
+      milliseconds: (_clipStart * 1000).round(),
+    );
+    setState(() => _posSec = _clipStart);
+    await player.seek(start);
+    await player.play();
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    unawaited(_posSub?.cancel());
+    final Player? player = _player;
+    _player = null;
+    if (player != null) {
+      unawaited(player.dispose());
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final WordClipHit clip = widget.clip;
+    final Size size = MediaQuery.sizeOf(context);
+    final double width = (size.width * 0.92).clamp(280.0, 520.0);
+    final double videoH = width * 9 / 16;
+
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Transform.translate(
+        offset: _offset,
+        child: GestureDetector(
+          onPanUpdate: (DragUpdateDetails d) {
+            setState(() => _offset += d.delta);
+          },
+          child: Material(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: SizedBox(
+              width: width,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 6, 8),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            clip.videoTitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: AppDesignTokens.textPrimary,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.close,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: videoH,
+                    child: ColoredBox(
+                      color: const Color(0xFF0B0D12),
+                      child: _loading
+                          ? const Center(child: CircularProgressIndicator())
+                          : (_degraded || _controller == null)
+                              ? _StaticClipPane(
+                                  clip: clip,
+                                  error: _error,
+                                )
+                              : Video(controller: _controller!),
+                    ),
+                  ),
+                  if (!_degraded && !_loading)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                      child: SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          trackHeight: 3,
+                          thumbShape: const RoundSliderThumbShape(
+                            enabledThumbRadius: 7,
+                          ),
+                          overlayShape: const RoundSliderOverlayShape(
+                            overlayRadius: 14,
+                          ),
+                        ),
+                        child: Slider(
+                          min: _clipStart,
+                          max: _clipEnd,
+                          value: _posSec.clamp(_clipStart, _clipEnd),
+                          onChanged: (double v) {
+                            setState(() {
+                              _seeking = true;
+                              _posSec = v;
+                            });
+                          },
+                          onChangeEnd: (double v) {
+                            unawaited(_seekWithinClip(v));
+                          },
+                        ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
+                    child: _SubtitleBlock(clip: clip),
+                  ),
+                  if (_completed || _fsrsHandled)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      child: Text(
+                        _degraded ? '已查看语境（静态）' : '已加入复习',
+                        style: TextStyle(
+                          color: AppDesignTokens.brandGreen,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+                    child: Row(
+                      children: <Widget>[
+                        TextButton.icon(
+                          onPressed: _degraded ? null : _replay,
+                          icon: const Icon(Icons.replay),
+                          label: const Text('重播'),
+                        ),
+                        const Spacer(),
+                        for (final double r in <double>[0.75, 1.0, 1.25])
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4),
+                            child: ChoiceChip(
+                              label: Text('${r}x'),
+                              selected: (_rate - r).abs() < 0.01,
+                              onSelected: _degraded
+                                  ? null
+                                  : (_) async {
+                                      setState(() => _rate = r);
+                                      await _player?.setRate(r);
+                                    },
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Empty `video_url` / load failure: keep context readable in the 16:9 pane.
+class _StaticClipPane extends StatelessWidget {
+  const _StaticClipPane({required this.clip, this.error});
+
+  final WordClipHit clip;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Text(
+            error ?? '暂无画面 · 静态语境（不计入 FSRS）',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          if (clip.before.trim().isNotEmpty)
+            Text(
+              clip.before,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white54, height: 1.35),
+            ),
+          const SizedBox(height: 8),
+          Text(
+            clip.targetSentence.isEmpty ? widgetWordFallback(clip) : clip.targetSentence,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              height: 1.4,
+            ),
+          ),
+          if (clip.after.trim().isNotEmpty) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              clip.after,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white54, height: 1.35),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static String widgetWordFallback(WordClipHit clip) =>
+      clip.targetWord.isEmpty ? '（无例句文本）' : clip.targetWord;
+}
+
+class _SubtitleBlock extends StatelessWidget {
+  const _SubtitleBlock({required this.clip});
+  final WordClipHit clip;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle muted = TextStyle(
+      color: AppDesignTokens.textSecondary,
+      height: 1.4,
+      fontSize: 13,
+    );
+    final TextStyle body = TextStyle(
+      color: AppDesignTokens.textPrimary,
+      height: 1.45,
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (clip.before.trim().isNotEmpty) Text(clip.before, style: muted),
+        const SizedBox(height: 6),
+        Text.rich(
+          TextSpan(
+            style: body,
+            children: <InlineSpan>[
+              TextSpan(text: clip.targetPrefix),
+              TextSpan(
+                text: clip.targetWord.isEmpty
+                    ? clip.targetSentence
+                    : clip.targetWord,
+                style: body.copyWith(
+                  color: AppDesignTokens.brandTeal,
+                  backgroundColor: const Color(0x3322C55E),
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              TextSpan(
+                text: clip.targetWord.isEmpty ? '' : clip.targetSuffix,
+              ),
+            ],
+          ),
+        ),
+        if (clip.after.trim().isNotEmpty) ...<Widget>[
+          const SizedBox(height: 6),
+          Text(clip.after, style: muted),
+        ],
+        if (clip.cefr.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            '${clip.cefr} · ${clip.sourceType}',
+            style: muted.copyWith(fontSize: 11),
+          ),
+        ],
+      ],
+    );
+  }
+}

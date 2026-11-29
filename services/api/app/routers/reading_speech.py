@@ -20,6 +20,7 @@ from app.models import User
 from app.services import api_usage as usage_svc
 from app.services import reading_speech_cache as rsc
 from app.services import reading_tts_queue as rtq
+from app.services import reading_voice_settings as rvs
 from app.services.reading_aliyun import BILINGUAL_VOICES, VOICES, QwenAudioTts
 
 router = APIRouter(prefix="/reading/speech", tags=["reading-speech"])
@@ -173,35 +174,68 @@ def _spawn_book_drain(*, doc_id: str, voice: str, user_id: int | None) -> None:
         )
 
 
+def _active_book_voices() -> list[str]:
+    """Admin-selected voices (fallback to built-in emotional pair)."""
+    try:
+        selected = rvs.active_voices()
+    except Exception:  # noqa: BLE001 — never break TTS listing
+        selected = []
+    cleaned = [v for v in selected if v in NAMES]
+    return cleaned or list(BOOK_VOICE_PAIR)
+
+
+def _active_book_defaults() -> tuple[str, str]:
+    try:
+        female, male = rvs.book_defaults()
+    except Exception:  # noqa: BLE001
+        return BOOK_FEMALE_VOICE, BOOK_MALE_VOICE
+    active = set(_active_book_voices())
+    if female not in active:
+        female = next(
+            (v for v in active if VOICE_GENDER.get(v) == "female"),
+            BOOK_FEMALE_VOICE,
+        )
+    if male not in active:
+        male = next(
+            (v for v in active if VOICE_GENDER.get(v) == "male"),
+            BOOK_MALE_VOICE,
+        )
+    return female, male
+
+
 @voices_router.get("/voices")
 async def list_voices() -> dict:
+    active = _active_book_voices()
+    female, male = _active_book_defaults()
     return {
         "voices": list(VOICE_LABELS.keys()),
         "labels": VOICE_LABELS,
         "gender": VOICE_GENDER,
-        "default": DEFAULT_VOICE,
-        "default_female": BOOK_FEMALE_VOICE,
-        "default_male": BOOK_MALE_VOICE,
-        "book_pair": list(BOOK_VOICE_PAIR),
+        "default": female if female in active else (active[0] if active else DEFAULT_VOICE),
+        "default_female": female,
+        "default_male": male,
+        "book_pair": active,
+        "active_voices": active,
         "configured": _configured(),
     }
 
 
 def _book_preferred_voice(preferred: str) -> str:
-    """Map any CosyVoice id onto the emotional book pair only."""
+    """Map any CosyVoice id onto the admin-selected active set."""
     voice = _resolve_voice(preferred)
-    if voice in BOOK_VOICE_PAIR:
+    active = _active_book_voices()
+    female, male = _active_book_defaults()
+    if voice in active:
         return voice
     if VOICE_GENDER.get(voice) == "male":
-        return BOOK_MALE_VOICE
-    return BOOK_FEMALE_VOICE
+        return male if male in active else active[-1]
+    return female if female in active else active[0]
 
 
 def _book_voices_for_request(preferred: str) -> list[str]:
-    """Long-novel packs are only the emotional female/male pair — never extras."""
+    """Long-novel packs use every admin-selected voice (all users share packs)."""
     del preferred
-    return list(BOOK_VOICE_PAIR)
-
+    return _active_book_voices()
 
 @router.post("")
 @router.post("/")

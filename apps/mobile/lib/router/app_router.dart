@@ -50,6 +50,7 @@ import '../features/authentication/presentation/register/register_screen.dart';
 import '../features/daily_review/presentation/daily_review_screen.dart';
 import '../features/growth/presentation/growth_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
+import '../features/home/presentation/home_inpage_tabs.dart';
 import '../features/home/presentation/learning_home_screen.dart';
 import '../features/import_course/presentation/import_course_screen.dart';
 import '../features/import_course/presentation/local_files_import_screen.dart';
@@ -66,6 +67,7 @@ import '../features/course_decompose/presentation/material_course_edit_screen.da
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
+import '../features/reading/presentation/nce_sentence_player_screen.dart';
 import '../features/reading/presentation/tap_picture_book_shelf_screen.dart';
 import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
@@ -491,11 +493,41 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: SGRoute.home.route,
-      builder: (BuildContext context, GoRouterState state) =>
-          LearningHomeScreen(
-            focusVocab: state.uri.queryParameters['focus'] == 'vocab',
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        final bool focusVocab =
+            state.uri.queryParameters['focus'] == 'vocab';
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: LearningHomeScreen(
+            tab: focusVocab ? HomeInpageTab.settings : HomeInpageTab.study,
+            focusVocab: focusVocab,
           ),
-    ).fade(),
+        );
+      },
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'recommend',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return FadeTransitionPage(
+              key: state.pageKey,
+              child: const LearningHomeScreen(tab: HomeInpageTab.recommend),
+            );
+          },
+        ),
+        GoRoute(
+          path: 'config',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return FadeTransitionPage(
+              key: state.pageKey,
+              child: const LearningHomeScreen(
+                tab: HomeInpageTab.settings,
+                focusVocab: true,
+              ),
+            );
+          },
+        ),
+      ],
+    ),
     GoRoute(
       path: SGRoute.library.route,
       name: SGRoute.library.name,
@@ -557,7 +589,7 @@ GoRouter goRouter(Ref ref) {
       path: SGRoute.review.route,
       name: SGRoute.review.name,
       redirect: (BuildContext context, GoRouterState state) =>
-          '${SGRoute.home.route}?focus=vocab',
+          '${SGRoute.home.route}/config',
     ),
     GoRoute(
       path: SGRoute.vocabularyPlacement.route,
@@ -761,6 +793,31 @@ GoRouter goRouter(Ref ref) {
       path: '/reading/tapbooks',
       builder: (BuildContext context, GoRouterState state) =>
           const TapPictureBookShelfScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/reading/nce-player',
+      builder: (BuildContext context, GoRouterState state) {
+        final String docId =
+            (state.uri.queryParameters['docId'] ?? '').trim();
+        final String voice =
+            (state.uri.queryParameters['voice'] ?? '').trim();
+        final String title =
+            (state.uri.queryParameters['title'] ?? '').trim();
+        final int pageIndex = int.tryParse(
+              state.uri.queryParameters['page'] ?? '',
+            ) ??
+            0;
+        final bool demo = state.uri.queryParameters['demo'] == '1' ||
+            state.uri.queryParameters['demo'] == 'true' ||
+            docId.isEmpty;
+        return NceSentencePlayerScreen(
+          docId: docId.isEmpty ? null : docId,
+          voice: voice.isEmpty ? null : voice,
+          pageIndex: pageIndex < 0 ? 0 : pageIndex,
+          title: title.isEmpty ? null : title,
+          demo: demo,
+        );
+      },
     ).fade(),
     GoRoute(
       path: '/material-courses',
