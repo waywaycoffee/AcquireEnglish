@@ -161,6 +161,7 @@ flutter:
     - assets/translations/
     - assets/data/
     - assets/data/grammar/
+    - assets/data/vocab/
     - assets/data/wordroot/
     - assets/img/
     - assets/img/bookshelf/

@@ -27,12 +27,12 @@ enum AppNavDestination {
     activeIcon: Icons.tune,
   ),
   words(
-    route: '/words/syllabus',
-    label: '课程',
-    title: '词书 / 课包',
-    subtitle: '导入与管理词书，按考试或日常目标选书背词。',
-    icon: Icons.menu_book_outlined,
-    activeIcon: Icons.menu_book_rounded,
+    route: '/vocab',
+    label: '词汇',
+    title: '词汇',
+    subtitle: '考试目标 · 词根 / 场景 / 语块知识图谱点亮；词书入口仍保留。',
+    icon: Icons.hub_outlined,
+    activeIcon: Icons.hub_rounded,
   ),
   library(
     route: '/library',
@@ -183,7 +183,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·语法·收藏·成长.
+  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·语法·收藏·成长.
   /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
   /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
   static const List<AppNavDestination> sidebarRailDestinations =

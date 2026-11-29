@@ -116,7 +116,8 @@ class AppNavRail extends StatelessWidget {
   ) {
     if (current == item) return true;
     if (item == AppNavDestination.words &&
-        current.route.startsWith('/words')) {
+        (current.route.startsWith('/words') ||
+            current.route.startsWith('/vocab'))) {
       return true;
     }
     if (item == AppNavDestination.reading &&

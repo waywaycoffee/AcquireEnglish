@@ -99,6 +99,7 @@ import '../features/words/presentation/favorite_word_book_screen.dart';
 import '../features/words/presentation/word_root_explorer_screen.dart';
 import '../features/words/presentation/words_screen.dart';
 import '../features/words/presentation/vocabulary_placement_screen.dart';
+import '../features/vocab/presentation/vocab_hub_screen.dart';
 import 'fade_extension.dart';
 import '../features/membership/presentation/membership_screen.dart';
 import '../features/membership/presentation/module_gate.dart';
@@ -748,6 +749,17 @@ GoRouter goRouter(Ref ref) {
       path: '/phrases/library',
       builder: (BuildContext context, GoRouterState state) =>
           const PhrasesScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/vocab',
+      builder: (BuildContext context, GoRouterState state) {
+        final int tab = switch (state.uri.queryParameters['tab']) {
+          'scene' => 1,
+          'chunk' => 2,
+          _ => 0,
+        };
+        return VocabHubScreen(initialTab: tab);
+      },
     ).fade(),
     GoRoute(
       path: SGRoute.words.route,

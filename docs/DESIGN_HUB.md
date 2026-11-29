@@ -20,6 +20,7 @@
 | 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
 | AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
 | 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · `docs/grammar_knowledge.json` · ECS 按需 API | `grammar_graph_03–04` · `grammar_catalog_01–02` · **已落地** 左侧导航「语法」+ 知识点/图谱 |
+| 词汇知识图谱 | 考试档 KET/PET/中考/高考/雅思/托福 · 词根/场景词/语块三主干 | **已落地** 左侧「词汇」`/vocab`（原「课程」） |
 | 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
 | 视频模块 | `design/video-module/video-module-confirm.pen` | 近期对话「数字人导师 PRD」已按此开工 |

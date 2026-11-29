@@ -1,0 +1,4218 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "source": "chunks_conversational_1000",
+    "notice": "自有会话语块按使用场景分组；整块点亮，不拆词。非某付费课语块表。"
+  },
+  "scenes": [
+    {
+      "id": "school",
+      "titleZh": "校园学习"
+    },
+    {
+      "id": "travel",
+      "titleZh": "出行交通"
+    },
+    {
+      "id": "food",
+      "titleZh": "饮食购物"
+    },
+    {
+      "id": "home",
+      "titleZh": "家庭起居"
+    },
+    {
+      "id": "social",
+      "titleZh": "社交沟通"
+    },
+    {
+      "id": "emotion",
+      "titleZh": "情绪态度"
+    },
+    {
+      "id": "work",
+      "titleZh": "工作职场"
+    },
+    {
+      "id": "health",
+      "titleZh": "健康医疗"
+    },
+    {
+      "id": "nature",
+      "titleZh": "自然天气"
+    },
+    {
+      "id": "tech",
+      "titleZh": "科技媒体"
+    },
+    {
+      "id": "money",
+      "titleZh": "金钱消费"
+    },
+    {
+      "id": "time",
+      "titleZh": "时间计划"
+    },
+    {
+      "id": "request",
+      "titleZh": "请求礼貌"
+    },
+    {
+      "id": "opinion",
+      "titleZh": "观点看法"
+    },
+    {
+      "id": "other",
+      "titleZh": "其他常用"
+    }
+  ],
+  "groups": [
+    {
+      "sceneId": "school",
+      "chunks": [
+        {
+          "text": "he studies at boston university",
+          "gloss": ""
+        },
+        {
+          "text": "do you study english",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · n. 学习, 研究, 学科, 论文, 求学, 书房, 试作\\nvt. 学习, 读书, 研究, 考虑, 计划\\nvi. 学习, 思索 · n. 英语\\na. 英文的, 英国人的"
+        },
+        {
+          "text": "what do you study",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 学习, 研究, 学科, 论文, 求学, 书房, 试作\\nvt. 学习, 读书, 研究, 考虑, 计划\\nvi. 学习, 思索"
+        },
+        {
+          "text": "what school did you go to",
+          "gloss": ""
+        },
+        {
+          "text": "where did you learn english",
+          "gloss": ""
+        },
+        {
+          "text": "who was your teacher",
+          "gloss": "pron. 谁 · be的过去式 · pron. 你的, 你们的 · n. 教师, 老师, 导师"
+        },
+        {
+          "text": "i'm a teacher",
+          "gloss": ""
+        },
+        {
+          "text": "does he like the school",
+          "gloss": ""
+        },
+        {
+          "text": "what do they study",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 他们, 它们 · n. 学习, 研究, 学科, 论文, 求学, 书房, 试作\\nvt. 学习, 读书, 研究, 考虑, 计划\\nvi. 学习, 思索"
+        },
+        {
+          "text": "where did you learn it",
+          "gloss": ""
+        },
+        {
+          "text": "which school does he go to",
+          "gloss": ""
+        },
+        {
+          "text": "have you finished studying",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · a. 完成的, 完结的, 精巧的, 完美的 · v. 学习；研究（study的ing形式）"
+        },
+        {
+          "text": "he's a very good student",
+          "gloss": ""
+        },
+        {
+          "text": "that's a good school",
+          "gloss": ""
+        },
+        {
+          "text": "did you finish your homework",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "travel",
+      "chunks": [
+        {
+          "text": "i hope you and your wife have a nice trip",
+          "gloss": ""
+        },
+        {
+          "text": "i'll take you to the bus stop",
+          "gloss": ""
+        },
+        {
+          "text": "let me check",
+          "gloss": "vt. 让, 假设, 出租, 排放, 妨碍\\nvi. 出租, 被承包\\nn. 出租屋, 障碍 · pron. 我 · n. 检查, 支票, 阻止物, 寄物牌, 象棋中将军\\nvt. 检查, 阻止, 核对, 寄存, 托运\\nvi. 逐项相符, 开支票\\n[计] 复选"
+        },
+        {
+          "text": "let me think about it",
+          "gloss": "vt. 让, 假设, 出租, 排放, 妨碍\\nvi. 出租, 被承包\\nn. 出租屋, 障碍 · pron. 我 · vt. 想, 考虑, 想起, 想像, 打算, 认为\\nvi. 思考, 料想\\nn. 想法\\na. 思想的 · prep. 在...周围, 大约, 有关, 关于\\nadv. 大约, 四处, 在附近, 周围 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "have a good trip",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 旅行, 绊倒, 摔倒, 失足, 差错, 旅程\\nvt. 使跌倒, 使犯错, 使失败\\nvi. 轻快地走, 绊倒, 失误, 犯错, 结巴, 旅行, 远足"
+        },
+        {
+          "text": "a one way ticket",
+          "gloss": "第一个字母 A · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · n. 路, 路线, 路途, 方法, 道路, 情形, 规模, 习惯, 行业, 方面\\nadv. 远远地, 非常 · n. 票, 券, 车票, 标签, 入场券, 证明书\\nvt. 加标签于, 为...购票"
+        },
+        {
+          "text": "a round trip ticket",
+          "gloss": "第一个字母 A · n. 圆, 圆形物, 巡回, 循环, 一轮, 一回合, 一局, 范围, 轮唱\\na. 圆的, 球形的, 丰满的, 肥胖的, 完全的, 大概的, 完美的, 圆润的\\nprep. 围着, 附近, 绕过, 在...周围\\nadv. 围绕着, 在周围, 迂回地, 挨个, 朝反方向\\nvt. 弄圆, 使成圆形, 绕行, 完成, 围捕, 把...四舍五入\\nvi. 变圆, 发胖, 环行, 拐弯, 进展 · n. 旅行, 绊倒, 摔倒, 失足, 差错, 旅程\\nvt. 使跌倒, 使犯错, 使失败\\nvi. 轻快地走, 绊倒, 失误, 犯错, 结巴, 旅行, 远足 · n. 票, 券, 车票, 标签, 入场券, 证明书\\nvt. 加标签于, 为...购票"
+        },
+        {
+          "text": "how long is the flight",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 飞行, 射程, 逃走, 飞跃, 飞机航程, 班机, 迁徙, 飞逝\\nvi. 迁徙\\nvt. 射击(飞禽), 为(箭)装上羽毛, 使惊飞"
+        },
+        {
+          "text": "one ticket to new york please",
+          "gloss": "n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · n. 票, 券, 车票, 标签, 入场券, 证明书\\nvt. 加标签于, 为...购票 · prep. 到, 向, 趋于\\nadv. 向前 · a. 新的, 陌生的, 最近的, 不熟悉的\\n[法] 新发现的, 新的, 重新开始的 · n. 约克郡；约克王朝 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "one way or round trip",
+          "gloss": "n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · n. 路, 路线, 路途, 方法, 道路, 情形, 规模, 习惯, 行业, 方面\\nadv. 远远地, 非常 · conj. 或, 或者\\n[计] 或 · n. 圆, 圆形物, 巡回, 循环, 一轮, 一回合, 一局, 范围, 轮唱\\na. 圆的, 球形的, 丰满的, 肥胖的, 完全的, 大概的, 完美的, 圆润的\\nprep. 围着, 附近, 绕过, 在...周围\\nadv. 围绕着, 在周围, 迂回地, 挨个, 朝反方向\\nvt. 弄圆, 使成圆形, 绕行, 完成, 围捕, 把...四舍五入\\nvi. 变圆, 发胖, 环行, 拐弯, 进展 · n. 旅行, 绊倒, 摔倒, 失足, 差错, 旅程\\nvt. 使跌倒, 使犯错, 使失败\\nvi. 轻快地走, 绊倒, 失误, 犯错, 结巴, 旅行, 远足"
+        },
+        {
+          "text": "please take me to the airport",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 我 · prep. 到, 向, 趋于\\nadv. 向前 · art. 那 · n. 飞机场\\n[机] 航空站, 机场"
+        },
+        {
+          "text": "what time are you going to the bus station",
+          "gloss": ""
+        },
+        {
+          "text": "when does the bus leave",
+          "gloss": ""
+        },
+        {
+          "text": "outside the hotel",
+          "gloss": "n. 外面, 外表, 外界\\na. 外面的, 外表的, 外界的\\nadv. 外面, 外表, 外界 · art. 那 · n. 旅馆, 客栈"
+        },
+        {
+          "text": "when is the next bus to philidalphia",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a map of the city",
+          "gloss": ""
+        },
+        {
+          "text": "is there a restaurant in the hotel",
+          "gloss": ""
+        },
+        {
+          "text": "take me to the marriott hotel",
+          "gloss": "vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 我 · prep. 到, 向, 趋于\\nadv. 向前 · art. 那 · n. 马里奥特（美国第二大宴会承包商） · n. 旅馆, 客栈"
+        },
+        {
+          "text": "what's the charge per night hotel",
+          "gloss": ""
+        },
+        {
+          "text": "where is the airport",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 飞机场\\n[机] 航空站, 机场"
+        },
+        {
+          "text": "are you going to take a plane or train",
+          "gloss": ""
+        },
+        {
+          "text": "do you have the number for a taxi",
+          "gloss": ""
+        },
+        {
+          "text": "fill it up please gas station",
+          "gloss": "vt. 装满, 填充, 弥漫, 供给, 满足, 供应\\nvi. 充满, 变得沉重\\nn. 满足, 装满, 充分, 填方\\nvt. 填充\\nvi. 填充\\n[计] 填充 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 向上的, 起床的, 涨的\\nadv. 向上, 上涨\\nprep. 在...上面, 向...的较高处 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · n. 气体, 汽油, 瓦斯\\n[化] 气体 · n. 车站, 站, 局, 驻地, 位置, 身分, 地位\\nvt. 安置, 配置, 驻扎\\n[计] 站"
+        },
+        {
+          "text": "i'd like the number for the hilton hotel please",
+          "gloss": ""
+        },
+        {
+          "text": "let's meet in front of the hotel",
+          "gloss": ""
+        },
+        {
+          "text": "do you know how to get to the marriott hotel",
+          "gloss": ""
+        },
+        {
+          "text": "do you know where i can get a taxi",
+          "gloss": ""
+        },
+        {
+          "text": "where can i rent a car",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 租金, 房租, 出租物, 裂缝, 破裂处, 分裂\\nvt. 租用, 租出\\nvi. 出租\\na. 分裂的, 破裂的\\nrend的过去式和过去分词 · 第一个字母 A · n. 汽车, 客车\\n[机] 车"
+        },
+        {
+          "text": "how was the trip",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · be的过去式 · art. 那 · n. 旅行, 绊倒, 摔倒, 失足, 差错, 旅程\\nvt. 使跌倒, 使犯错, 使失败\\nvi. 轻快地走, 绊倒, 失误, 犯错, 结巴, 旅行, 远足"
+        },
+        {
+          "text": "is this the bus to new york",
+          "gloss": ""
+        },
+        {
+          "text": "where is the bus station",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 公共汽车\\n[计] 总线 · n. 车站, 站, 局, 驻地, 位置, 身分, 地位\\nvt. 安置, 配置, 驻扎\\n[计] 站"
+        },
+        {
+          "text": "i need to book a flight for my business trip",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever traveled abroad",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · adv. 曾经, 究竟, 永远 · a. 富有旅行经验的, 旅客常到的 · adv. 往国外, 到室外, 到处\\na. 往国外的, 在室外的, 广泛四散的"
+        }
+      ]
+    },
+    {
+      "sceneId": "food",
+      "chunks": [
+        {
+          "text": "i'm hungry",
+          "gloss": ""
+        },
+        {
+          "text": "i only want a snack",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 唯一的, 仅有的, 最佳的\\nadv. 只有, 仅仅, 只能\\nconj. 但是, 不过 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · 第一个字母 A · n. 小吃, 点心, 快餐\\nvi. 吃零食, 吃快餐"
+        },
+        {
+          "text": "i was about to leave the restaurant when my friends arrived",
+          "gloss": ""
+        },
+        {
+          "text": "please take me to this address",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 我 · prep. 到, 向, 趋于\\nadv. 向前 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 住址, 演说, 举止, 灵巧, 求爱\\nvt. 发表(演说或讲话), 对付, 写地址\\n[计] 地址, 寻址"
+        },
+        {
+          "text": "take a chance",
+          "gloss": "vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · 第一个字母 A · n. 机会, 意外, 可能性\\nvi. 偶然发生\\nvt. 冒险"
+        },
+        {
+          "text": "take it outside",
+          "gloss": "vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 外面, 外表, 外界\\na. 外面的, 外表的, 外界的\\nadv. 外面, 外表, 外界"
+        },
+        {
+          "text": "would you take a message please",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · 第一个字母 A · n. 消息, 通讯, 讯息, 教训, 预言, 广告词\\nvt. 通知\\nvi. 通报, 报告, 报信\\n[计] 报文 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "do you have any coffee",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · a. 任何的\\npron. 任何 · n. 咖啡, 咖啡色\\n[医] 咖啡, 咖啡豆"
+        },
+        {
+          "text": "i'd like to eat at th street restaurant",
+          "gloss": ""
+        },
+        {
+          "text": "i'll pay for dinner",
+          "gloss": ""
+        },
+        {
+          "text": "that restaurant is not expensive",
+          "gloss": "a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 餐馆, 饭店 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 不, 非, 未\\n[计] 非 · a. 贵的, 奢华的, 费用浩大的, 乱化钱的\\n[经] 高价的, 昂贵的, 浪费的"
+        },
+        {
+          "text": "can you recommend a good restaurant",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · vt. 推荐, 介绍, 劝告, 使受欢迎, 托付\\n[经] 建议, 推荐 · 第一个字母 A · n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 餐馆, 饭店"
+        },
+        {
+          "text": "can i take a message",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · 第一个字母 A · n. 消息, 通讯, 讯息, 教训, 预言, 广告词\\nvt. 通知\\nvi. 通报, 报告, 报信\\n[计] 报文"
+        },
+        {
+          "text": "i'd like some water too please",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to buy a bottle of water please",
+          "gloss": ""
+        },
+        {
+          "text": "where's the closest restaurant",
+          "gloss": ""
+        },
+        {
+          "text": "will you take me home",
+          "gloss": "n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 你, 你们 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 我 · n. 家, 避难所, 故乡\\na. 家庭的, 国内的, 打中目标的\\nadv. 在家, 在本国, 打中目标地\\n[计] 返回始位"
+        },
+        {
+          "text": "would you like water or milk",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · n. 水, 雨水, 海水, 水位, 水面, 流水\\nvt. 给...浇水, 供以水, 注入水, 使湿\\nvi. 流泪, 流口水, 加水\\na. 水的, 水上的, 水生的, 含水的 · conj. 或, 或者\\n[计] 或 · n. 奶, 乳状物\\nvt. 挤乳, 榨取\\nvi. 产乳"
+        },
+        {
+          "text": "how long will it take",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效"
+        },
+        {
+          "text": "can we have a menu please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 菜单, (功能)选择单\\n[计] 菜单 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "have you eaten at that restaurant",
+          "gloss": ""
+        },
+        {
+          "text": "here's your order",
+          "gloss": ""
+        },
+        {
+          "text": "how many people restaurant",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 多数, 多数人\\na. 许多的\\npron. 许多 · n. 人, 人民, 民族, 平民\\nvt. 使住满人, 居住于 · n. 餐馆, 饭店"
+        },
+        {
+          "text": "i'll have a cup of tea please",
+          "gloss": ""
+        },
+        {
+          "text": "i'll have a glass of water please",
+          "gloss": ""
+        },
+        {
+          "text": "the food was delicious",
+          "gloss": "art. 那 · n. 食物, 养料\\n[医] 食物, 食品 · be的过去式 · a. 美味的"
+        },
+        {
+          "text": "there's a restaurant near here",
+          "gloss": ""
+        },
+        {
+          "text": "there's a restaurant over there but i don't think it's very good",
+          "gloss": ""
+        },
+        {
+          "text": "we can eat italian or chinese food",
+          "gloss": ""
+        },
+        {
+          "text": "we'll have two glasses of water please",
+          "gloss": ""
+        },
+        {
+          "text": "what would you like to drink",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 饮料, 酒\\nv. 喝, 喝酒"
+        },
+        {
+          "text": "what would you like to eat",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · v. 吃, 腐蚀"
+        },
+        {
+          "text": "would you like a glass of water",
+          "gloss": ""
+        },
+        {
+          "text": "would you like coffee or tea",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · n. 咖啡, 咖啡色\\n[医] 咖啡, 咖啡豆 · conj. 或, 或者\\n[计] 或 · n. 茶, 茶叶\\n[医] 茶, 茶剂, 浸剂"
+        },
+        {
+          "text": "would you like something to drink",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 某事, 某物 · prep. 到, 向, 趋于\\nadv. 向前 · n. 饮料, 酒\\nv. 喝, 喝酒"
+        },
+        {
+          "text": "would you like some water",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 一些, 一部分, 若干\\nadv. 大约\\na. 一些的, 少许的, 某一的 · n. 水, 雨水, 海水, 水位, 水面, 流水\\nvt. 给...浇水, 供以水, 注入水, 使湿\\nvi. 流泪, 流口水, 加水\\na. 水的, 水上的, 水生的, 含水的"
+        },
+        {
+          "text": "would you like some wine",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 一些, 一部分, 若干\\nadv. 大约\\na. 一些的, 少许的, 某一的 · n. 葡萄酒, 果酒, 暗红色\\nv. (请)喝酒"
+        },
+        {
+          "text": "are you hungry",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite food",
+          "gloss": ""
+        },
+        {
+          "text": "would you like to have dinner with me",
+          "gloss": ""
+        },
+        {
+          "text": "can i have a glass of water please",
+          "gloss": ""
+        },
+        {
+          "text": "i usually drink coffee at breakfast",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · adv. 通常, 大抵 · n. 饮料, 酒\\nv. 喝, 喝酒 · n. 咖啡, 咖啡色\\n[医] 咖啡, 咖啡豆 · prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. 早餐"
+        },
+        {
+          "text": "would you like something to eat",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 某事, 某物 · prep. 到, 向, 趋于\\nadv. 向前 · v. 吃, 腐蚀"
+        },
+        {
+          "text": "take this medicine",
+          "gloss": "vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 药, 医学, 内科\\nvt. 给...用药"
+        },
+        {
+          "text": "i haven't had lunch yet",
+          "gloss": ""
+        },
+        {
+          "text": "i like italian food",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · n. 意大利人, 意大利语\\na. 意大利的, 意大利语的 · n. 食物, 养料\\n[医] 食物, 食品"
+        },
+        {
+          "text": "i'm going to go have dinner",
+          "gloss": ""
+        },
+        {
+          "text": "start the car",
+          "gloss": "n. 惊起, 出发, 开端, 起点, 吃惊, 有利条件\\nvi. 开始, 出发, 启动, 跳起, 吃惊, 出现, 松动, 脱落, 起价, 参赛\\nvt. 使惊起, 开动, 发动, 启动, 开始, 创办, 提议, 使松动, 使脱落, 起用\\n[计] 起始 · art. 那 · n. 汽车, 客车\\n[机] 车"
+        },
+        {
+          "text": "take me downtown",
+          "gloss": "vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效 · pron. 我 · n. 市中心区\\na. 市中心的\\nadv. 往闹市区"
+        },
+        {
+          "text": "which road should i take",
+          "gloss": "pron. 哪一个, 那一个 · n. 路, 道路, 公路, 途径, 方法\\n[法] 公路, 道路, 行车道 · aux. 应该, 将要 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 拿, 取, 抓, 带领, 获得, 就座, 接受, 吃, 吸引, 采取, 乘, 需要, 花费\\nvi. 吃掉对方棋子, 抓住, 起作用, 依法获得财产\\nn. 拿, 取, 收成, 奏效"
+        },
+        {
+          "text": "i love the smell of fresh coffee",
+          "gloss": ""
+        },
+        {
+          "text": "let's grab a bite to eat",
+          "gloss": ""
+        },
+        {
+          "text": "let's meet for coffee tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "have you tried the new restaurant downtown",
+          "gloss": ""
+        },
+        {
+          "text": "do you prefer tea or coffee",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 宁可, 较喜欢, 提出\\n[法] 给予优先权, 优先偿还, 提出 · n. 茶, 茶叶\\n[医] 茶, 茶剂, 浸剂 · conj. 或, 或者\\n[计] 或 · n. 咖啡, 咖啡色\\n[医] 咖啡, 咖啡豆"
+        },
+        {
+          "text": "let's try a new restaurant every month",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "home",
+      "chunks": [
+        {
+          "text": "everyone knows it",
+          "gloss": "大家都知道"
+        },
+        {
+          "text": "i'm cleaning my room",
+          "gloss": ""
+        },
+        {
+          "text": "i need to go home",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · prep. 到, 向, 趋于\\nadv. 向前 · vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行 · n. 家, 避难所, 故乡\\na. 家庭的, 国内的, 打中目标的\\nadv. 在家, 在本国, 打中目标地\\n[计] 返回始位"
+        },
+        {
+          "text": "i'm going home in four days",
+          "gloss": ""
+        },
+        {
+          "text": "is this pen yours",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 钢笔, 笔, 笔调, 笔杆子, 作家, 围栏, 栅栏, 禽畜\\nvt. 写, 关入栏中, 囚禁\\nvi. 动笔, 写作 · pron. 你的(东西), 你们的(东西)"
+        },
+        {
+          "text": "he's in the kitchen",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a single room",
+          "gloss": ""
+        },
+        {
+          "text": "my house is close to the bank",
+          "gloss": ""
+        },
+        {
+          "text": "did you come with your family",
+          "gloss": ""
+        },
+        {
+          "text": "everyday i get up at am",
+          "gloss": "a. 每天的, 日常的, 平常的 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 得到, 获得, 变成, 使得, 收获, 接通, 抓住, 染上\\nvi. 到达, 成为, 变得\\nn. (网球等)救球, 生殖, 幼兽\\n[计] 取得指令, 获取文件 · a. 向上的, 起床的, 涨的\\nadv. 向上, 上涨\\nprep. 在...上面, 向...的较高处 · prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · be的单数第一人称\\n[计] 存取管理程序, 寻址方式, 地址标记, 变址数, 调幅, 辅助存储器"
+        },
+        {
+          "text": "his family is coming tomorrow",
+          "gloss": "pron. 他的\\n[化] 组氨酸 · n. 家庭, 家人, 族\\na. 家庭的 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 来临\\na. 就要来的, 接着的 · n. 明天, 未来\\nadv. 明天, 未来地"
+        },
+        {
+          "text": "sometimes i go to sleep at pm sometimes at pm",
+          "gloss": ""
+        },
+        {
+          "text": "what time did you go to sleep",
+          "gloss": ""
+        },
+        {
+          "text": "what time did you wake up",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a non smoking room",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a room",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a room with two beds please",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like a table near the window",
+          "gloss": ""
+        },
+        {
+          "text": "i'm going to bed",
+          "gloss": ""
+        },
+        {
+          "text": "how many people do you have in your family",
+          "gloss": ""
+        },
+        {
+          "text": "is your house like this one",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 房子, 住宅, 机构, 议院, 家族, 家庭\\nvt. 给...房子住, 收藏\\nvi. 住, 躲藏 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的"
+        },
+        {
+          "text": "i'd like to go home",
+          "gloss": ""
+        },
+        {
+          "text": "is there air conditioning in the room",
+          "gloss": ""
+        },
+        {
+          "text": "i give up",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 弹性, 适应性\\nvt. 给, 授予, 供给, 产生, 发表, 付出, 献出, 让出\\nvi. 捐赠, 支持不住, 让步 · a. 向上的, 起床的, 涨的\\nadv. 向上, 上涨\\nprep. 在...上面, 向...的较高处"
+        },
+        {
+          "text": "never give up",
+          "gloss": "adv. 从不, 决不, 不曾\\n[法] 永不, 决不, 从来没有 · n. 弹性, 适应性\\nvt. 给, 授予, 供给, 产生, 发表, 付出, 献出, 让出\\nvi. 捐赠, 支持不住, 让步 · a. 向上的, 起床的, 涨的\\nadv. 向上, 上涨\\nprep. 在...上面, 向...的较高处"
+        },
+        {
+          "text": "give me the pen",
+          "gloss": "n. 弹性, 适应性\\nvt. 给, 授予, 供给, 产生, 发表, 付出, 献出, 让出\\nvi. 捐赠, 支持不住, 让步 · pron. 我 · art. 那 · n. 钢笔, 笔, 笔调, 笔杆子, 作家, 围栏, 栅栏, 禽畜\\nvt. 写, 关入栏中, 囚禁\\nvi. 动笔, 写作"
+        },
+        {
+          "text": "what's the room rate",
+          "gloss": ""
+        },
+        {
+          "text": "he broke the window",
+          "gloss": "pron. 他\\nn. 男孩, 男人, 雄性动物 · a. 一文不名的\\nbreak的过去式 · art. 那 · n. 窗户, 窗子, 窗口\\nvt. 给...开窗\\n[计] 窗口"
+        },
+        {
+          "text": "his room is very small",
+          "gloss": "pron. 他的\\n[化] 组氨酸 · n. 房间, 空位, 场所\\nvi. 住宿, 居住\\nvt. 留宿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 小的, 少的, 小型的, 低微的, 小气的, 细微的\\nadv. 些微地\\nn. 狭小部分"
+        },
+        {
+          "text": "i came with my family",
+          "gloss": ""
+        },
+        {
+          "text": "is your father home",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 父亲, 祖先, 长辈, 神父, 创始者\\nvt. 当...的父亲, 保护, 创作, 发明, 培养 · n. 家, 避难所, 故乡\\na. 家庭的, 国内的, 打中目标的\\nadv. 在家, 在本国, 打中目标地\\n[计] 返回始位"
+        },
+        {
+          "text": "open the door",
+          "gloss": "n. 公开, 户外, 空旷\\na. 开着的, 开放的, 开阔的, 营业着的, 公开的, 悬而未决的\\nvt. 打开, 公开, 开放\\nvi. 展开, 开始, 展现\\n[计] 打开指令 · art. 那 · n. 门"
+        },
+        {
+          "text": "open the window",
+          "gloss": "n. 公开, 户外, 空旷\\na. 开着的, 开放的, 开阔的, 营业着的, 公开的, 悬而未决的\\nvt. 打开, 公开, 开放\\nvi. 展开, 开始, 展现\\n[计] 打开指令 · art. 那 · n. 窗户, 窗子, 窗口\\nvt. 给...开窗\\n[计] 窗口"
+        },
+        {
+          "text": "pick up your clothes",
+          "gloss": "n. 精选, 选择, 掘, 精华, 牙签, 鹤嘴锄\\nv. 摘, 掘, 凿, 挖, 挑选\\n[计] 拾取 · a. 向上的, 起床的, 涨的\\nadv. 向上, 上涨\\nprep. 在...上面, 向...的较高处 · pron. 你的, 你们的 · n. 衣服"
+        },
+        {
+          "text": "this room is a mess",
+          "gloss": "pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 房间, 空位, 场所\\nvi. 住宿, 居住\\nvt. 留宿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · 第一个字母 A · n. 食堂, 伙食, 用膳, 一份食品, 混乱, 乱七八糟, 困境\\nvt. 将...弄糟, 妨碍, 使紊乱, 使就餐\\nvi. 陷入困境, 搞乱, 用膳"
+        },
+        {
+          "text": "your house is very nice",
+          "gloss": "pron. 你的, 你们的 · n. 房子, 住宅, 机构, 议院, 家族, 家庭\\nvt. 给...房子住, 收藏\\nvi. 住, 躲藏 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 美好的, 和蔼的, 正派的, 做得好的, 精密的, 细微的, 挑剔的, 谨慎的"
+        },
+        {
+          "text": "i'm thinking of redecorating my living room",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "social",
+      "chunks": [
+        {
+          "text": "i'll call you when i leave",
+          "gloss": ""
+        },
+        {
+          "text": "see you later",
+          "gloss": "vt. 看见, 查看, 参观, 游览, 理解, 知道, 同意\\nvi. 看, 观看, 注意, 知道, 考虑\\nn. 主教的职位 · pron. 你, 你们 · adv. 以后, 随后"
+        },
+        {
+          "text": "see you tomorrow",
+          "gloss": "vt. 看见, 查看, 参观, 游览, 理解, 知道, 同意\\nvi. 看, 观看, 注意, 知道, 考虑\\nn. 主教的职位 · pron. 你, 你们 · n. 明天, 未来\\nadv. 明天, 未来地"
+        },
+        {
+          "text": "see you tonight",
+          "gloss": "vt. 看见, 查看, 参观, 游览, 理解, 知道, 同意\\nvi. 看, 观看, 注意, 知道, 考虑\\nn. 主教的职位 · pron. 你, 你们 · n. 今晚, 今夜\\nadv. 今晚, 今夜"
+        },
+        {
+          "text": "hello",
+          "gloss": "interj. 喂, 嘿"
+        },
+        {
+          "text": "nice to meet you",
+          "gloss": "a. 美好的, 和蔼的, 正派的, 做得好的, 精密的, 细微的, 挑剔的, 谨慎的 · prep. 到, 向, 趋于\\nadv. 向前 · n. 会, 集会\\na. 适宜的, 合适的\\nvt. 遇见, 引见, 认识, 满足, 对付\\nvi. 相遇, 接触 · pron. 你, 你们"
+        },
+        {
+          "text": "please call me",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用 · pron. 我"
+        },
+        {
+          "text": "i'd like to make a phone call",
+          "gloss": ""
+        },
+        {
+          "text": "call the police",
+          "gloss": "n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用 · art. 那 · n. 警察, 警察当局, 治安\\nvt. 维持治安, 管辖"
+        },
+        {
+          "text": "where would you like to meet",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 会, 集会\\na. 适宜的, 合适的\\nvt. 遇见, 引见, 认识, 满足, 对付\\nvi. 相遇, 接触"
+        },
+        {
+          "text": "i'll call back later",
+          "gloss": ""
+        },
+        {
+          "text": "i'll call you on friday",
+          "gloss": ""
+        },
+        {
+          "text": "when are you going to pick up your friend",
+          "gloss": ""
+        },
+        {
+          "text": "can i bring my friend",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 带来, 产生, 促使, 提出\\nvi. 生产 · pron. 我的\\n[医] 迈尔(热容单位) · n. 朋友, 支持者, 赞助者\\n[法] 朋友, 友人, 赞助者"
+        },
+        {
+          "text": "i'd like to call the united states",
+          "gloss": ""
+        },
+        {
+          "text": "i'll give you a call",
+          "gloss": ""
+        },
+        {
+          "text": "what do you recommend",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 推荐, 介绍, 劝告, 使受欢迎, 托付\\n[经] 建议, 推荐"
+        },
+        {
+          "text": "give me a call",
+          "gloss": "n. 弹性, 适应性\\nvt. 给, 授予, 供给, 产生, 发表, 付出, 献出, 让出\\nvi. 捐赠, 支持不住, 让步 · pron. 我 · 第一个字母 A · n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用"
+        },
+        {
+          "text": "that means friend",
+          "gloss": "a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 方法, 手段, 工具, 财产, 收入\\n[经] 方法, 手段, 工具 · n. 朋友, 支持者, 赞助者\\n[法] 朋友, 友人, 赞助者"
+        },
+        {
+          "text": "call me",
+          "gloss": "n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用 · pron. 我"
+        },
+        {
+          "text": "can you call back later",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用 · a. 后面的\\nvt. 使后退, 支持\\nvi. 倒退, 背靠\\nadv. 向后地\\nn. 背部, 后面 · adv. 以后, 随后"
+        },
+        {
+          "text": "can you call me back later",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用 · pron. 我 · a. 后面的\\nvt. 使后退, 支持\\nvi. 倒退, 背靠\\nadv. 向后地\\nn. 背部, 后面 · adv. 以后, 随后"
+        },
+        {
+          "text": "do you have a girlfriend",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 女朋友"
+        },
+        {
+          "text": "would you ask him to call me back please",
+          "gloss": ""
+        },
+        {
+          "text": "is john there please phone call",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 盥洗室, 厕所, 嫖客 · adv. 在那里 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · n. 电话, 受话器, 耳机\\nvt. 打电话给\\nvi. 打电话 · n. 呼叫, 访问, 打电话, 号召, 召集, 要求\\nvt. 呼叫, 召集, 打电话\\nvi. 叫喊, 访问, 叫牌\\n[计] 调用"
+        },
+        {
+          "text": "when would you like to meet",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 会, 集会\\na. 适宜的, 合适的\\nvt. 遇见, 引见, 认识, 满足, 对付\\nvi. 相遇, 接触"
+        },
+        {
+          "text": "i'm planning a surprise party for my friend",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "emotion",
+      "chunks": [
+        {
+          "text": "don't worry",
+          "gloss": "别担心"
+        },
+        {
+          "text": "i'd like to go for a walk",
+          "gloss": ""
+        },
+        {
+          "text": "i don't like him",
+          "gloss": ""
+        },
+        {
+          "text": "i don't like it",
+          "gloss": ""
+        },
+        {
+          "text": "i feel good",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 感觉, 觉得, 触摸, 以为\\nvi. 有知觉, 摸索, 同情\\nn. 感觉, 觉得, 触摸 · n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的"
+        },
+        {
+          "text": "i like her",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 她的, 她"
+        },
+        {
+          "text": "i love you",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 爱, 恋爱, 爱情, 爱好, 性爱\\nvt. 爱, 爱好, 爱慕\\nvi. 爱 · pron. 你, 你们"
+        },
+        {
+          "text": "i'm happy",
+          "gloss": ""
+        },
+        {
+          "text": "i'm sorry we're sold out",
+          "gloss": ""
+        },
+        {
+          "text": "no thank you",
+          "gloss": "n. 不, 拒绝, 否决票\\na. 没有, 不是, 绝非\\nadv. 不 · n. 谢意, 感谢\\nvt. 谢谢, 感谢 · pron. 你, 你们"
+        },
+        {
+          "text": "please fill out this form",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 装满, 填充, 弥漫, 供给, 满足, 供应\\nvi. 充满, 变得沉重\\nn. 满足, 装满, 充分, 填方\\nvt. 填充\\nvi. 填充\\n[计] 填充 · a. 外面的, 熄灭的, 结束的\\nadv. 在外, 熄灭, 出现\\nprep. 出自, 离去, 向 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 形状, 形体, 类型, 方式, 表格, 形式\\nv. 形成, 排列, (使)组成\\nn. 表单\\n[计] 表单"
+        },
+        {
+          "text": "please write it down",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 书写, 著述, 写, 写满, 写信给\\nvi. 写, 写字, 写信, 写作, 作曲\\n[计] 书写器 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 向下的\\nadv. 下, 下去, 降下\\nprep. 往下, 沿着\\nn. 丘陵, 软毛, 开阔的高地\\n[计] 向下, 退下命令"
+        },
+        {
+          "text": "sorry to bother you",
+          "gloss": "a. 难过的, 悲哀的, 遗憾的 · prep. 到, 向, 趋于\\nadv. 向前 · vt. 烦扰, 迷惑\\nvi. 烦恼, 操心\\nn. 麻烦, 纠纷, 讨厌的人 · pron. 你, 你们"
+        },
+        {
+          "text": "thanks for everything",
+          "gloss": "n. 感谢, 谢意, 谢忱\\ninterj. 谢谢, 谢谢你 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 每件事物, 所有事物"
+        },
+        {
+          "text": "thanks for your help",
+          "gloss": "n. 感谢, 谢意, 谢忱\\ninterj. 谢谢, 谢谢你 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 你的, 你们的 · n. 帮忙, 帮助者, 补救办法, 有益的东西\\nvt. 帮助, 帮忙, 接济, 治疗, 款待\\nvi. 有用, 救命, 招待\\n[计] 帮助, 帮助程序"
+        },
+        {
+          "text": "thank you",
+          "gloss": "n. 谢意, 感谢\\nvt. 谢谢, 感谢 · pron. 你, 你们"
+        },
+        {
+          "text": "thank you miss",
+          "gloss": "n. 谢意, 感谢\\nvt. 谢谢, 感谢 · pron. 你, 你们 · n. 失误, 避免, 失败, 小姐\\nvt. 未得到, 未达到, 未听到, 未觉察, 逃脱, 遗漏, 错过, 思念\\nvi. 失败, 击不中"
+        },
+        {
+          "text": "thank you sir",
+          "gloss": "n. 谢意, 感谢\\nvt. 谢谢, 感谢 · pron. 你, 你们 · n. 先生, 阁下"
+        },
+        {
+          "text": "thank you very much",
+          "gloss": "n. 谢意, 感谢\\nvt. 谢谢, 感谢 · pron. 你, 你们 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎"
+        },
+        {
+          "text": "very good thanks",
+          "gloss": "a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 感谢, 谢意, 谢忱\\ninterj. 谢谢, 谢谢你"
+        },
+        {
+          "text": "we like it very much",
+          "gloss": "pron. 我们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎"
+        },
+        {
+          "text": "happy birthday",
+          "gloss": "a. 快乐的, 幸福的, 愉快的, 恰当的 · n. 生日"
+        },
+        {
+          "text": "can you repeat that please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 重复, 反复\\nvt. 重做, 重复, 复述, 使再现, 复制\\nvi. 重复\\n[计] 重复 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "i'd like to make a reservation",
+          "gloss": ""
+        },
+        {
+          "text": "please speak slower",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · [计] 减慢"
+        },
+        {
+          "text": "did your wife like california",
+          "gloss": ""
+        },
+        {
+          "text": "please come in",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vi. 过来, 来, 到达, 出现, 开始\\ninterj. 喂 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情"
+        },
+        {
+          "text": "sorry we don't accept credit cards",
+          "gloss": ""
+        },
+        {
+          "text": "sorry we only accept cash",
+          "gloss": "a. 难过的, 悲哀的, 遗憾的 · pron. 我们 · a. 唯一的, 仅有的, 最佳的\\nadv. 只有, 仅仅, 只能\\nconj. 但是, 不过 · vt. 接受, 承认, 同意, 相信, 赞成, 承担, 承兑, 采纳, 接纳, 容忍\\nvi. 同意 · n. 现金\\nvt. 兑现"
+        },
+        {
+          "text": "i like to watch tv",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 观察, 手表, 看守, 守护, 监视, 值班人\\nvt. 看, 注视, 照顾, 看守, 守护, 监视\\nvi. 观看, 注视, 守侯 · 电视\\n[计] 电视, 转移向量"
+        },
+        {
+          "text": "where would you like to go",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行"
+        },
+        {
+          "text": "can i see your passport please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 看见, 查看, 参观, 游览, 理解, 知道, 同意\\nvi. 看, 观看, 注意, 知道, 考虑\\nn. 主教的职位 · pron. 你的, 你们的 · n. 护照, 手段, 通行证\\n[法] 通行证, 护照 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "hi is mrs smith there please",
+          "gloss": "interj. 喂 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · 太太 · n. 铁匠, 金属品工匠\\n[机] 锻造工, 上手 · adv. 在那里 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "i'd like to buy something",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to go to the store",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to rent a car",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to send a fax",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to send this to america",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to speak to mr smith please",
+          "gloss": ""
+        },
+        {
+          "text": "sorry i think i have the wrong number",
+          "gloss": ""
+        },
+        {
+          "text": "who would you like to speak to",
+          "gloss": ""
+        },
+        {
+          "text": "sorry we don't have any vacancies",
+          "gloss": ""
+        },
+        {
+          "text": "can i have a receipt please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 收据, 收入, 收到\\nvt. 开...的收据 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "he likes juice but he doesn't like milk",
+          "gloss": ""
+        },
+        {
+          "text": "i like it",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "i'm sorry",
+          "gloss": ""
+        },
+        {
+          "text": "would you like to go for a walk",
+          "gloss": ""
+        },
+        {
+          "text": "would you like to watch tv",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 观察, 手表, 看守, 守护, 监视, 值班人\\nvt. 看, 注视, 照顾, 看守, 守护, 监视\\nvi. 观看, 注视, 守侯 · 电视\\n[计] 电视, 转移向量"
+        },
+        {
+          "text": "do you feel better",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 感觉, 觉得, 触摸, 以为\\nvi. 有知觉, 摸索, 同情\\nn. 感觉, 觉得, 触摸 · a. 较好的\\nadv. 比较好"
+        },
+        {
+          "text": "do you like it here",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "do you like the book",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · art. 那 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿"
+        },
+        {
+          "text": "how much would you like",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能"
+        },
+        {
+          "text": "i don't feel well",
+          "gloss": ""
+        },
+        {
+          "text": "i'm not afraid",
+          "gloss": ""
+        },
+        {
+          "text": "would you like to buy this",
+          "gloss": "aux. 将, 愿意 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · vt. 买, 获得\\nvi. 买\\nn. 购买, 买得的东西 · pron. 这, 本\\na. 这, 本\\nadv. 这么"
+        },
+        {
+          "text": "he said you like to watch movies",
+          "gloss": ""
+        },
+        {
+          "text": "what kind of music do you like",
+          "gloss": ""
+        },
+        {
+          "text": "would you like to rent a movie",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to buy a phone card please",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to go shopping",
+          "gloss": ""
+        },
+        {
+          "text": "if you like it i can buy more",
+          "gloss": ""
+        },
+        {
+          "text": "sorry we don't have any",
+          "gloss": ""
+        },
+        {
+          "text": "can you do me a favor",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · v. 做, 进行, 完成 · pron. 我 · 第一个字母 A · n. 好意, 喜爱\\nvt. 赐予, 支持, 喜欢, 证实"
+        },
+        {
+          "text": "can you please say that again",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 说, 讲, 念, 说明, 指明\\nvi. 说, 讲\\nn. 意见, 发言权 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · adv. 再一次, 又, 到原处"
+        },
+        {
+          "text": "please sit down",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vi. 坐, 就座, 坐落\\nvt. 使就座, 骑\\nn. 坐, 衣服合身 · a. 向下的\\nadv. 下, 下去, 降下\\nprep. 往下, 沿着\\nn. 丘陵, 软毛, 开阔的高地\\n[计] 向下, 退下命令"
+        },
+        {
+          "text": "please speak english",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · n. 英语\\na. 英文的, 英国人的"
+        },
+        {
+          "text": "please speak more slowly",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · n. 更多\\na. 多的, 程度较大的, 更大的\\nadv. 多, 更多, 进一步\\n[计] DOS外部命令:显示满屏后自动暂停, 并显示:\"--More--\", 按任意键继续 · adv. 慢慢地, 迟缓地"
+        },
+        {
+          "text": "sorry i didn't hear clearly",
+          "gloss": ""
+        },
+        {
+          "text": "are you afraid",
+          "gloss": ""
+        },
+        {
+          "text": "can i have the bill please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · art. 那 · n. 帐单, 清单, 钞票, 鸟嘴, 广告, 法案, 票据\\nvt. 开帐单, (用招贴)宣布 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "can you speak louder please",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · adv. 大声一点 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "do you like your co workers",
+          "gloss": ""
+        },
+        {
+          "text": "you look like my sister",
+          "gloss": "pron. 你, 你们 · n. 一看, 神色, 样子, 面容\\nvi. 看, 注意, 朝着, 显得\\nvt. 打量, 看上去与...一样, 以眼色(或脸色)显示, 期待 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 我的\\n[医] 迈尔(热容单位) · n. 姐妹, 姐, 妹, 护士, 修女\\nvt. 姐妹般对待"
+        },
+        {
+          "text": "bring me my shirt please",
+          "gloss": "vt. 带来, 产生, 促使, 提出\\nvi. 生产 · pron. 我 · pron. 我的\\n[医] 迈尔(热容单位) · n. 衬衫, 内衣, 汗衫 · adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "do you like to watch tv",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · prep. 到, 向, 趋于\\nadv. 向前 · n. 观察, 手表, 看守, 守护, 监视, 值班人\\nvt. 看, 注视, 照顾, 看守, 守护, 监视\\nvi. 观看, 注视, 守侯 · 电视\\n[计] 电视, 转移向量"
+        },
+        {
+          "text": "do you like your boss",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · pron. 你的, 你们的 · n. 老板, 上司, 岩瘤, 浮雕, 母牛\\nvt. 指挥, 控制, 浮雕"
+        },
+        {
+          "text": "what will the weather be like tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "he doesn't look like a nurse",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to exchange this for dollars",
+          "gloss": ""
+        },
+        {
+          "text": "i'd like to use the internet",
+          "gloss": ""
+        },
+        {
+          "text": "i'm very well thank you",
+          "gloss": ""
+        },
+        {
+          "text": "one like that",
+          "gloss": "n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · a. 相似的, 同样的\\nvt. 喜欢, 愿意, 想\\nvi. 喜欢, 希望\\nn. 爱好, 同样的人(或物)\\nprep. 象, 如同\\nadv. 可能 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "please",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请"
+        },
+        {
+          "text": "please count this for me",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 计算, 视为\\nvi. 计数\\nn. 计算, 合计, 计数, 伯爵\\n[计] 计数 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 我"
+        },
+        {
+          "text": "please tell her john called",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 告诉, 说, 吩咐, 断定, 知道\\nvi. 讲述, 泄密, 告发, 表明 · pron. 她的, 她 · n. 盥洗室, 厕所, 嫖客 · a. 被呼叫的"
+        },
+        {
+          "text": "please tell me",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · vt. 告诉, 说, 吩咐, 断定, 知道\\nvi. 讲述, 泄密, 告发, 表明 · pron. 我"
+        },
+        {
+          "text": "please wait for me",
+          "gloss": "adv. 请\\nvt. 使高兴, 合...的心意, 取悦\\nvi. 使人满意, 讨好, 愿意, 敬请 · n. 等待, 等候\\nvt. 等候, 期待, 延缓, 伺候, 推迟\\nvi. 等, 等候, 耽搁, 伺候用餐\\n[计] 等待 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 我"
+        },
+        {
+          "text": "sorry i don't have a pencil",
+          "gloss": ""
+        },
+        {
+          "text": "how do you like your steak cooked",
+          "gloss": ""
+        },
+        {
+          "text": "do you enjoy cooking or baking",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 享受, 喜欢, 欣赏\\n[法] 享受, 享有, 获得某种利益 · n. 烹饪\\n[化] 熬炼 · conj. 或, 或者\\n[计] 或 · n. 烘焙, 一次烘焙的量\\n[机] 烘, 焙, 烤干"
+        },
+        {
+          "text": "do you prefer summer or winter",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 宁可, 较喜欢, 提出\\n[法] 给予优先权, 优先偿还, 提出 · n. 夏季, 全盛时期\\nvi. 避暑, 过夏天\\n[计] 加法器 · conj. 或, 或者\\n[计] 或 · n. 冬季, 萧条期, 衰退期\\na. 冬天的\\nvt. 使度过冬天\\nvi. 过冬"
+        },
+        {
+          "text": "do you like watching sports games",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "work",
+      "chunks": [
+        {
+          "text": "how's work going",
+          "gloss": ""
+        },
+        {
+          "text": "i get off of work at",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 得到, 获得, 变成, 使得, 收获, 接通, 抓住, 染上\\nvi. 到达, 成为, 变得\\nn. (网球等)救球, 生殖, 幼兽\\n[计] 取得指令, 获取文件 · a. 关着的, 不再生效的, 处于...境况的, 休假的, 空闲的\\nadv. 走开, ...掉, ...下, 休息, 出发, 隔断\\nprep. 离开, 脱落, 不在从事......, 在...之外\\nvi. 离开, 滚开\\nvt. 杀死\\nn. 关闭状态\\n[计] 关闭, 清屏命令 · prep. 的, 属于 · n. 工作, 劳动, 职业, 行为, 功, 作品, 成果, 产品, 工程\\nvi. 工作, 劳动, 做, 运转, 起作用, 被加工\\nvt. 使工作, 使转动, 开动, 使用, 经营, 使逐渐变得, 造成 · prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票"
+        },
+        {
+          "text": "the book is under the table",
+          "gloss": "art. 那 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · prep. 在...之下, 低于\\na. 下面的, 从属的\\nadv. 在下面 · art. 那 · n. 桌子, 餐桌, 工作台, 铭文, 表格, 表, 高原, 平地层\\nvt. 搁置, 嵌合, 制表, 把...列入议事日程\\n[计] 表格, 模拟运算表"
+        },
+        {
+          "text": "this doesn't work",
+          "gloss": ""
+        },
+        {
+          "text": "i'm looking for the post office",
+          "gloss": ""
+        },
+        {
+          "text": "where can i mail this",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 邮件, 邮政, 邮递, 盔甲\\nvt. 邮寄, 给...穿盔甲\\n[计] 邮件 · pron. 这, 本\\na. 这, 本\\nadv. 这么"
+        },
+        {
+          "text": "is there any mail for me",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · a. 任何的\\npron. 任何 · n. 邮件, 邮政, 邮递, 盔甲\\nvt. 邮寄, 给...穿盔甲\\n[计] 邮件 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 我"
+        },
+        {
+          "text": "across from the post office",
+          "gloss": "prep. 越过, 穿过, 与...相交叉, 在...的对面\\nadv. 交叉, 到另一边, 在对面, 成十字 · prep. 从, 来自, 根据 · art. 那 · n. 柱, 杆, 准星, 邮件, 邮政, 标竿, 职位, 岗位, 哨所, 兵营\\nvt. 张帖, 邮递, 公布, 登入帐, 使熟悉, 布置\\nvi. 快速行进\\nadv. 急速地\\n[计] 记入 · n. 办公室, 部, 公职, 职责\\n[化] 办公室"
+        },
+        {
+          "text": "i was going to the library",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · be的过去式 · n. 去, 离去, 工作情况, 地面状况, 行为\\na. 进行中的, 流行的, 成功的, 现存的 · prep. 到, 向, 趋于\\nadv. 向前 · art. 那 · n. 图书馆, 藏书, 库\\n[计] 库"
+        },
+        {
+          "text": "the book is behind the table",
+          "gloss": "art. 那 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在后地\\nprep. 在...背后 · art. 那 · n. 桌子, 餐桌, 工作台, 铭文, 表格, 表, 高原, 平地层\\nvt. 搁置, 嵌合, 制表, 把...列入议事日程\\n[计] 表格, 模拟运算表"
+        },
+        {
+          "text": "the book is near the table",
+          "gloss": "art. 那 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 近的, 近亲的, 近似的\\nadv. 接近, 亲近\\nprep. 靠近, 近似于\\nv. 接近, 走近 · art. 那 · n. 桌子, 餐桌, 工作台, 铭文, 表格, 表, 高原, 平地层\\nvt. 搁置, 嵌合, 制表, 把...列入议事日程\\n[计] 表格, 模拟运算表"
+        },
+        {
+          "text": "my cell phone doesn't work",
+          "gloss": ""
+        },
+        {
+          "text": "what's the name of the company you work for",
+          "gloss": ""
+        },
+        {
+          "text": "all day",
+          "gloss": "a. 所有的, 全部的, 一切的\\nadv. 全部, 全然\\npron. 全部\\nn. 全部 · n. 天, 日子, 白天, 工作日\\n[医] 日(一昼夜), 昼, 白天"
+        },
+        {
+          "text": "at o'clock at night evening",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. ...点钟, 钟头 · prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. 夜, 夜晚, 晚上, 黑暗, 夜晚的工作\\n[法] 夜, 黑夜, 黑暗 · n. 傍晚, 晚间, 末期"
+        },
+        {
+          "text": "john is going on vacation tomorrow",
+          "gloss": "n. 盥洗室, 厕所, 嫖客 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 去, 离去, 工作情况, 地面状况, 行为\\na. 进行中的, 流行的, 成功的, 现存的 · prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开 · n. 假期, 休假\\n[法] 假期, 停审期, 休庭期 · n. 明天, 未来\\nadv. 明天, 未来地"
+        },
+        {
+          "text": "the whole day",
+          "gloss": "art. 那 · n. 全部, 全体, 整体, 完全之体系\\na. 所有的, 完整的, 完全的, 纯粹的 · n. 天, 日子, 白天, 工作日\\n[医] 日(一昼夜), 昼, 白天"
+        },
+        {
+          "text": "what's your email address",
+          "gloss": ""
+        },
+        {
+          "text": "did you get my email",
+          "gloss": ""
+        },
+        {
+          "text": "where did you work before you worked here",
+          "gloss": ""
+        },
+        {
+          "text": "how do you spell it",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 符咒, 魅力, 轮值, 轮班, 工作时间, 一次发作\\nvt. 拼写, 拼成, 琢磨, 理解, 招致, 轮换, 迷住\\nvi. 轮换, 拼字 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "whose book is that",
+          "gloss": "pron. 谁的 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "where do you work",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 工作, 劳动, 职业, 行为, 功, 作品, 成果, 产品, 工程\\nvi. 工作, 劳动, 做, 运转, 起作用, 被加工\\nvt. 使工作, 使转动, 开动, 使用, 经营, 使逐渐变得, 造成"
+        },
+        {
+          "text": "where's the post office",
+          "gloss": ""
+        },
+        {
+          "text": "how many hours a week do you work",
+          "gloss": ""
+        },
+        {
+          "text": "what does he do for work",
+          "gloss": ""
+        },
+        {
+          "text": "what does your father do for work",
+          "gloss": ""
+        },
+        {
+          "text": "what do you do for work",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · v. 做, 进行, 完成 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · n. 工作, 劳动, 职业, 行为, 功, 作品, 成果, 产品, 工程\\nvi. 工作, 劳动, 做, 运转, 起作用, 被加工\\nvt. 使工作, 使转动, 开动, 使用, 经营, 使逐渐变得, 造成"
+        },
+        {
+          "text": "what do your parents do for work",
+          "gloss": ""
+        },
+        {
+          "text": "what time do you go to work everyday",
+          "gloss": ""
+        },
+        {
+          "text": "when do you get off work",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 得到, 获得, 变成, 使得, 收获, 接通, 抓住, 染上\\nvi. 到达, 成为, 变得\\nn. (网球等)救球, 生殖, 幼兽\\n[计] 取得指令, 获取文件 · a. 关着的, 不再生效的, 处于...境况的, 休假的, 空闲的\\nadv. 走开, ...掉, ...下, 休息, 出发, 隔断\\nprep. 离开, 脱落, 不在从事......, 在...之外\\nvi. 离开, 滚开\\nvt. 杀死\\nn. 关闭状态\\n[计] 关闭, 清屏命令 · n. 工作, 劳动, 职业, 行为, 功, 作品, 成果, 产品, 工程\\nvi. 工作, 劳动, 做, 运转, 起作用, 被加工\\nvt. 使工作, 使转动, 开动, 使用, 经营, 使逐渐变得, 造成"
+        },
+        {
+          "text": "i have to go to the post office",
+          "gloss": ""
+        },
+        {
+          "text": "is this your book",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · pron. 你的, 你们的 · n. 书, 书籍, 帐簿, 名册, 工作簿\\nv. 登记, 预订\\n[计] 工作簿"
+        },
+        {
+          "text": "where does your wife work",
+          "gloss": ""
+        },
+        {
+          "text": "i'm looking for a new job",
+          "gloss": ""
+        },
+        {
+          "text": "how was your day",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · be的过去式 · pron. 你的, 你们的 · n. 天, 日子, 白天, 工作日\\n[医] 日(一昼夜), 昼, 白天"
+        }
+      ]
+    },
+    {
+      "sceneId": "health",
+      "chunks": [
+        {
+          "text": "where can i find a hospital",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 发现, 感到, 找到, 认为, 得到\\nvi. 裁决\\nn. 发现\\n[计] 查找 · 第一个字母 A · n. 医院\\n[医] 医院"
+        },
+        {
+          "text": "i need a doctor",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · 第一个字母 A · n. 医生, 博士\\nvt. 授以博士学位, 诊断, 修改\\nvi. 行医"
+        },
+        {
+          "text": "i think i need to see a doctor",
+          "gloss": ""
+        },
+        {
+          "text": "where is there a doctor who speaks english",
+          "gloss": ""
+        },
+        {
+          "text": "did you take your medicine",
+          "gloss": ""
+        },
+        {
+          "text": "do you sell medicine store",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 卖, 背叛, 销售, 出卖\\nvi. 卖, 销售\\nn. 卖, 推销术, 失望 · n. 药, 医学, 内科\\nvt. 给...用药 · n. 商店, 贮藏, 仓库, 备用品, 存储器\\nvt. 储存, 贮藏, 供给\\nvi. 贮藏\\na. 贮藏的, 现成的\\n[计] 存储器操作"
+        },
+        {
+          "text": "i have pain in my arm",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · n. 痛苦, 疼痛, 辛苦\\nvt. 使痛苦, 痛苦\\nvi. 作痛, 疼 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · pron. 我的\\n[医] 迈尔(热容单位) · n. 手臂, 袖子, 狭长港湾, 武器\\nvt. 武装, 装备\\nvi. 武装起来\\n[计] 异步应答方式"
+        },
+        {
+          "text": "i'm sick",
+          "gloss": ""
+        },
+        {
+          "text": "you speak english very well",
+          "gloss": "pron. 你, 你们 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · n. 英语\\na. 英文的, 英国人的 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · n. 井, 泉水, 源泉, 好\\nv. 涌出\\na. 健康的, 良好的, 适宜的, 恰当的\\nadv. 很好地, 适当地, 好意地, 很, 完全\\ninterj. 好啦"
+        },
+        {
+          "text": "where's the nearest hospital",
+          "gloss": ""
+        },
+        {
+          "text": "are you sick",
+          "gloss": ""
+        },
+        {
+          "text": "i'm tired",
+          "gloss": ""
+        },
+        {
+          "text": "i'm so tired i need a nap",
+          "gloss": ""
+        },
+        {
+          "text": "i need to schedule a check up with my doctor",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "nature",
+      "chunks": [
+        {
+          "text": "i lost my watch",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 失去的, 遗失的, 迷惑的\\nlose的过去式和过去分词 · pron. 我的\\n[医] 迈尔(热容单位) · n. 观察, 手表, 看守, 守护, 监视, 值班人\\nvt. 看, 注视, 照顾, 看守, 守护, 监视\\nvi. 观看, 注视, 守侯"
+        },
+        {
+          "text": "i'm cold",
+          "gloss": ""
+        },
+        {
+          "text": "do you know how to cook",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · v. 知道, 了解, 认识, 确信 · adv. 如何, 怎样, 多少, 多么\\nn. 方式 · prep. 到, 向, 趋于\\nadv. 向前 · n. 厨子, 厨师\\nvt. 烹调, 煮饭, 加热\\nvi. 在煮着"
+        },
+        {
+          "text": "i need to practice my english",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · prep. 到, 向, 趋于\\nadv. 向前 · n. 实践, 练习, 实行, 惯例, 习惯, 开业\\nv. 实践, 实行, 练习, 实习, 业务 · pron. 我的\\n[医] 迈尔(热容单位) · n. 英语\\na. 英文的, 英国人的"
+        },
+        {
+          "text": "it's not suppose to rain today",
+          "gloss": ""
+        },
+        {
+          "text": "it's really hot",
+          "gloss": ""
+        },
+        {
+          "text": "it's suppose to rain tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "male or female",
+          "gloss": "n. 男人, 雄性动物\\na. 男性的, 雄性的, 有力的 · conj. 或, 或者\\n[计] 或 · n. 女性, 女人, 雌性动物\\na. 女性的, 女子的"
+        },
+        {
+          "text": "a long time ago",
+          "gloss": "第一个字母 A · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间 · adv. 以前"
+        },
+        {
+          "text": "it'll be cold this evening",
+          "gloss": ""
+        },
+        {
+          "text": "my birthday is august th",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 生日 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 八月\\na. 威严的, 令人敬畏的 · [医] 钍(90号元素)"
+        },
+        {
+          "text": "when will he be back",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 他\\nn. 男孩, 男人, 雄性动物 · v. 是, 表示, 在\\n[计] 后端, 总线允许 · a. 后面的\\nvt. 使后退, 支持\\nvi. 倒退, 背靠\\nadv. 向后地\\nn. 背部, 后面"
+        },
+        {
+          "text": "how long will you be staying",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 你, 你们 · v. 是, 表示, 在\\n[计] 后端, 总线允许 · n. 刚性结合；撑法；加劲；拉线"
+        },
+        {
+          "text": "i have to wash my clothes",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · prep. 到, 向, 趋于\\nadv. 向前 · n. 洗, 洗涤, 冲洗, 洗的衣服, 冲积物, 洼地\\nvt. 洗, 洗涤, 洗清, 用水冲洗, 流过, 弄湿, 粉刷, 镀金属薄层于\\nvi. 洗涤, 洗澡, 被冲蚀, 漂浮 · pron. 我的\\n[医] 迈尔(热容单位) · n. 衣服"
+        },
+        {
+          "text": "my daughter is here",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 女儿\\na. 女儿的 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "my father is a lawyer",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 父亲, 祖先, 长辈, 神父, 创始者\\nvt. 当...的父亲, 保护, 创作, 发明, 培养 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · 第一个字母 A · n. 律师\\n[经] 律师"
+        },
+        {
+          "text": "my grandmother passed away last year",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 祖母, 女祖先 · a. 已被传递的；已经通过的；已经过去的 · adv. 离去 · a. 最后的, 末尾的, 最近的\\nvi. 持续, 支持, 维持\\nvt. 使维持, 够...用\\nadv. 最后, 后来\\nn. 最后, 末尾, 鞋楦头 · n. 年, 年度, 年龄\\n[经] 年度"
+        },
+        {
+          "text": "my name is john smith",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 名字, 名称, 姓名, 名义, 名誉, 文件名\\nvt. 命名, 称呼, 任命, 提名, 列举\\na. 姓名的, 据以取名的\\n[计] 名称, 文件名, 姓名 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 盥洗室, 厕所, 嫖客 · n. 铁匠, 金属品工匠\\n[机] 锻造工, 上手"
+        },
+        {
+          "text": "my son",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 儿子, 女婿, 子孙\\n[法] 儿子, 女婿, 养子"
+        },
+        {
+          "text": "this is my mother",
+          "gloss": "pron. 这, 本\\na. 这, 本\\nadv. 这么 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 我的\\n[医] 迈尔(热容单位) · n. 母亲, 修女院长\\nvt. 产生, 照看, 收养"
+        },
+        {
+          "text": "i thought he said something else",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 想法, 思想, 思维, 关心, 挂念\\nthink的过去式和过去分词 · pron. 他\\nn. 男孩, 男人, 雄性动物 · a. 上述的\\nsay的过去式和过去分词 · pron. 某事, 某物 · a. 别的, 其他的\\nadv. 另外, 否则, 不然"
+        },
+        {
+          "text": "i have a cold",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 感冒, 寒冷\\na. 寒冷的, 冷淡的, 冷静的\\nadv. 完全地"
+        },
+        {
+          "text": "i have one in my car",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · pron. 我的\\n[医] 迈尔(热容单位) · n. 汽车, 客车\\n[机] 车"
+        },
+        {
+          "text": "it depends on the weather",
+          "gloss": ""
+        },
+        {
+          "text": "it's very cold today",
+          "gloss": ""
+        },
+        {
+          "text": "my luggage is missing",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 行李, 皮箱 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 不见的, 缺少的\\n[法] 行踪不明的, 失踪的, 遗失的"
+        },
+        {
+          "text": "my throat is sore",
+          "gloss": "pron. 我的\\n[医] 迈尔(热容单位) · n. 咽喉, 喉咙, 嗓音\\nvt. 用喉音说, 开沟于 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 悲伤的, 痛的, 引起痛苦的\\nn. 痛处, 溃疡, 疮"
+        },
+        {
+          "text": "how long is it",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "is it cold outside",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 感冒, 寒冷\\na. 寒冷的, 冷淡的, 冷静的\\nadv. 完全地 · n. 外面, 外表, 外界\\na. 外面的, 外表的, 外界的\\nadv. 外面, 外表, 外界"
+        },
+        {
+          "text": "is it hot",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 热的, 热心的, 辣的, 热情的, 激动的, 猛烈的, 紧迫的\\nadv. 热, 紧迫地"
+        },
+        {
+          "text": "where is he",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 他\\nn. 男孩, 男人, 雄性动物"
+        },
+        {
+          "text": "where is he from",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 他\\nn. 男孩, 男人, 雄性动物 · prep. 从, 来自, 根据"
+        },
+        {
+          "text": "how long have you worked here",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 长的, 长久的, 冗长的, 做多头的\\nvi. 渴望, 热望, 极想\\nadv. 长久, 始终\\nn. 长时间, 长信号, 长整型\\n[计] 长, 长整型 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · work的过去式和过去分词 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "how's the weather",
+          "gloss": ""
+        },
+        {
+          "text": "do you think it'll rain today",
+          "gloss": ""
+        },
+        {
+          "text": "do you think it's going to rain tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "it's going to be hot today",
+          "gloss": ""
+        },
+        {
+          "text": "is it suppose to rain tomorrow",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · vt. 推想, 假设, 以为, 想像, 假定\\nvi. 料想 · prep. 到, 向, 趋于\\nadv. 向前 · n. 雨, 下雨, 雨天\\nvi. 下雨\\nvt. 使大量落下 · n. 明天, 未来\\nadv. 明天, 未来地"
+        },
+        {
+          "text": "is this a safe area",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · 第一个字母 A · n. 保险箱, 冷藏室\\na. 安全的, 可靠的, 平安的, 稳健的, 有把握的 · n. 区域, 面积, 范围, 空地\\n[计] 区域"
+        },
+        {
+          "text": "where is my shirt",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 我的\\n[医] 迈尔(热容单位) · n. 衬衫, 内衣, 汗衫"
+        },
+        {
+          "text": "let's go for a walk in the park",
+          "gloss": ""
+        },
+        {
+          "text": "the weather is perfect for a picnic",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever tried sushi",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · adv. 曾经, 究竟, 永远 · a. 试验过的, 可靠的\\n[法] 已经审讯的, 已经查验的 · n. 寿司（生鱼片冷饭团）"
+        },
+        {
+          "text": "let's go for a bike ride in the park",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "tech",
+      "chunks": [
+        {
+          "text": "what's the phone number",
+          "gloss": ""
+        },
+        {
+          "text": "my cell phone doesn't have good reception",
+          "gloss": ""
+        },
+        {
+          "text": "can i use your phone",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 使用, 习惯, 使用价值, 用法, 使用权\\nvt. 使用, 利用, 运用, 耗费\\nvi. 惯常 · pron. 你的, 你们的 · n. 电话, 受话器, 耳机\\nvt. 打电话给\\nvi. 打电话"
+        },
+        {
+          "text": "who is it inquiring about who is on the phone",
+          "gloss": ""
+        },
+        {
+          "text": "he works at a computer company in new york",
+          "gloss": ""
+        },
+        {
+          "text": "i went to the supermarket and then to the computer store",
+          "gloss": ""
+        },
+        {
+          "text": "i can't find my phone",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "money",
+      "chunks": [
+        {
+          "text": "i'll pay",
+          "gloss": ""
+        },
+        {
+          "text": "i need to change clothes",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · prep. 到, 向, 趋于\\nadv. 向前 · n. 变化, 找回的零钱, 找头, 更换\\nvt. 改变, 更换, 兑换 · n. 衣服"
+        },
+        {
+          "text": "do you have enough money",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · n. 充足, 够, 很多\\na. 充足的, 足够\\nadv. 足够\\ninterj. 够了 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产"
+        },
+        {
+          "text": "go straight ahead",
+          "gloss": "vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行 · n. 直线, 直\\na. 直的, 笔直的, 正直的, 直接的, 连续的, 整齐的\\nadv. 直接地, 立即, 不断地 · a. 领先的, 预先的, 向前的\\nadv. 领先, 预先, 向前, 胜于, 在前面, 在将来"
+        },
+        {
+          "text": "how much does it cost per day",
+          "gloss": ""
+        },
+        {
+          "text": "how much does this cost",
+          "gloss": ""
+        },
+        {
+          "text": "how much do i owe you",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · v. 做, 进行, 完成 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 亏欠, 负...债, 归功于, 怀有, 应给予, 感恩\\nvi. 欠钱 · pron. 你, 你们"
+        },
+        {
+          "text": "how much money do you make",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 制造, 安排, 创造, 构成, 使得, 产生, 造成, 整理, 布置, 引起, 到达, 进行\\nvi. 开始, 前进, 增大, 被制造, 被处理\\nn. 制造, 构造, 性情"
+        },
+        {
+          "text": "i don't have any money",
+          "gloss": ""
+        },
+        {
+          "text": "i'll pay for the tickets",
+          "gloss": ""
+        },
+        {
+          "text": "that's too expensive",
+          "gloss": ""
+        },
+        {
+          "text": "where can i buy tickets",
+          "gloss": ""
+        },
+        {
+          "text": "how much will it cost",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 代价, 价值, 费用\\nvi. 花费\\nvt. 使失去, 值, 使花费"
+        },
+        {
+          "text": "i don't have enough money",
+          "gloss": ""
+        },
+        {
+          "text": "when i went to the store they didn't have any apples",
+          "gloss": ""
+        },
+        {
+          "text": "do you have any money",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · a. 任何的\\npron. 任何 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产"
+        },
+        {
+          "text": "is there a store near here",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · 第一个字母 A · n. 商店, 贮藏, 仓库, 备用品, 存储器\\nvt. 储存, 贮藏, 供给\\nvi. 贮藏\\na. 贮藏的, 现成的\\n[计] 存储器操作 · a. 近的, 近亲的, 近似的\\nadv. 接近, 亲近\\nprep. 靠近, 近似于\\nv. 接近, 走近 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "do you go to florida often",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行 · prep. 到, 向, 趋于\\nadv. 向前 · n. 佛罗里达州 · adv. 时常, 常常"
+        },
+        {
+          "text": "do you know where there's a store that sells towels",
+          "gloss": ""
+        },
+        {
+          "text": "it's not very expensive",
+          "gloss": ""
+        },
+        {
+          "text": "the books are expensive",
+          "gloss": ""
+        },
+        {
+          "text": "what do you want to buy",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · vt. 买, 获得\\nvi. 买\\nn. 购买, 买得的东西"
+        },
+        {
+          "text": "what time does the store open",
+          "gloss": ""
+        },
+        {
+          "text": "can i borrow some money",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 借, 借入, 借用\\nvi. 借\\n[计] 借位 · pron. 一些, 一部分, 若干\\nadv. 大约\\na. 一些的, 少许的, 某一的 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产"
+        },
+        {
+          "text": "can you give me an example",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 弹性, 适应性\\nvt. 给, 授予, 供给, 产生, 发表, 付出, 献出, 让出\\nvi. 捐赠, 支持不住, 让步 · pron. 我 · art. 一 · n. 例子, 样本, 实例\\n[化] 实例"
+        },
+        {
+          "text": "how much money do you have",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经"
+        },
+        {
+          "text": "i still have a lot of things to buy",
+          "gloss": ""
+        },
+        {
+          "text": "where do you want to go",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行"
+        },
+        {
+          "text": "i have money",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · n. 金钱, 一笔款, 财富, 货币, 金额\\n[经] 货币, 金钱, 财产"
+        },
+        {
+          "text": "i need to go now",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · prep. 到, 向, 趋于\\nadv. 向前 · vi. 去, 走, 达到, 运转, 查阅, 消失, 结束, 放弃, 花费, 流传, 趋于, 打算, 剩下\\nvt. 以...打赌, 对付, 忍受, 出产, 为被捕者出(保释金)\\nn. 去, 尝试, 进行 · adv. 现在, 刚才, 目前\\nn. 现在\\na. 现在的\\nconj. 由于"
+        },
+        {
+          "text": "i want to buy something",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · vt. 买, 获得\\nvi. 买\\nn. 购买, 买得的东西 · pron. 某事, 某物"
+        },
+        {
+          "text": "i need to buy some groceries",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "time",
+      "chunks": [
+        {
+          "text": "from time to time",
+          "gloss": "prep. 从, 来自, 根据 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间 · prep. 到, 向, 趋于\\nadv. 向前 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间"
+        },
+        {
+          "text": "i'm very busy i don't have time now",
+          "gloss": ""
+        },
+        {
+          "text": "just a little",
+          "gloss": "a. 正直的, 合理的, 正确的, 应得的\\nadv. 刚刚, 正好, 仅仅 · 第一个字母 A · n. 一点点, 少许, 一会儿, 短时间\\na. 小的, 很少的, 幼小的, 琐碎的, 短暂的, 矮小的\\nadv. 很少, 稍微, 完全不"
+        },
+        {
+          "text": "next time",
+          "gloss": "n. 下一个\\na. 下一个的, 其次的, 贴近的\\nadv. 然后, 下次, 次于\\n[计] 近邻干扰 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间"
+        },
+        {
+          "text": "good evening sir",
+          "gloss": "n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 傍晚, 晚间, 末期 · n. 先生, 阁下"
+        },
+        {
+          "text": "good morning",
+          "gloss": "n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 早晨, 早上, 初期"
+        },
+        {
+          "text": "at what time",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间"
+        },
+        {
+          "text": "i'm leaving tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "they arrived yesterday",
+          "gloss": ""
+        },
+        {
+          "text": "when do we arrive",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · v. 做, 进行, 完成 · pron. 我们 · vi. 到达, 抵达"
+        },
+        {
+          "text": "when do we leave",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · v. 做, 进行, 完成 · pron. 我们 · n. 许可, 告别, 请假, 休假\\nvt. 离开, 剩下, 遗忘, 委托, 丢弃\\nvi. 出发, 离开, 生叶"
+        },
+        {
+          "text": "a little",
+          "gloss": "第一个字母 A · n. 一点点, 少许, 一会儿, 短时间\\na. 小的, 很少的, 幼小的, 琐碎的, 短暂的, 矮小的\\nadv. 很少, 稍微, 完全不"
+        },
+        {
+          "text": "as soon as possible",
+          "gloss": "adv. 同样地, 例如\\nprep. 做为, 当作\\nconj. 当...之时, 以...的方式, 像...一样, 因为\\n[计] 高级系统, 先进系统, 辅助存储器, 自治系统 · adv. 不久, 早, 快, 宁可 · adv. 同样地, 例如\\nprep. 做为, 当作\\nconj. 当...之时, 以...的方式, 像...一样, 因为\\n[计] 高级系统, 先进系统, 辅助存储器, 自治系统 · a. 可能的, 潜在的, 合适的\\nn. 可能性, 可能的事物"
+        },
+        {
+          "text": "at o'clock in the morning",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. ...点钟, 钟头 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · art. 那 · n. 早晨, 早上, 初期"
+        },
+        {
+          "text": "at what time did it happen",
+          "gloss": ""
+        },
+        {
+          "text": "every week",
+          "gloss": "a. 每一, 所有的 · n. 星期, 周"
+        },
+        {
+          "text": "how about saturday",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · prep. 在...周围, 大约, 有关, 关于\\nadv. 大约, 四处, 在附近, 周围 · n. 星期六"
+        },
+        {
+          "text": "it rained very hard today",
+          "gloss": ""
+        },
+        {
+          "text": "it's going to snow today",
+          "gloss": ""
+        },
+        {
+          "text": "there's plenty of time",
+          "gloss": ""
+        },
+        {
+          "text": "we're late",
+          "gloss": ""
+        },
+        {
+          "text": "what day of the week is it",
+          "gloss": ""
+        },
+        {
+          "text": "what is today's date",
+          "gloss": ""
+        },
+        {
+          "text": "what time are they arriving",
+          "gloss": ""
+        },
+        {
+          "text": "what time did you get up",
+          "gloss": ""
+        },
+        {
+          "text": "what time does it start",
+          "gloss": ""
+        },
+        {
+          "text": "what time do you think you'll arrive",
+          "gloss": ""
+        },
+        {
+          "text": "what time is it",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "when is your birthday",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 生日"
+        },
+        {
+          "text": "when was the last time you talked to your mother",
+          "gloss": ""
+        },
+        {
+          "text": "when will it be ready",
+          "gloss": "conj. 当...的时候\\nadv. 何时, 什么时候\\npron. 什么时侯\\nn. 时间 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · v. 是, 表示, 在\\n[计] 后端, 总线允许 · n. 预备好的状态, 现款\\na. 准备好的, 备用的, 可以使用的\\nadv. 预先, 迅速\\nvt. 使准备好"
+        },
+        {
+          "text": "what time is check out",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 检查, 支票, 阻止物, 寄物牌, 象棋中将军\\nvt. 检查, 阻止, 核对, 寄存, 托运\\nvi. 逐项相符, 开支票\\n[计] 复选 · a. 外面的, 熄灭的, 结束的\\nadv. 在外, 熄灭, 出现\\nprep. 出自, 离去, 向"
+        },
+        {
+          "text": "are you working tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "did it snow yesterday",
+          "gloss": ""
+        },
+        {
+          "text": "i bought a shirt yesterday",
+          "gloss": ""
+        },
+        {
+          "text": "i speak a little english",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · 第一个字母 A · n. 一点点, 少许, 一会儿, 短时间\\na. 小的, 很少的, 幼小的, 琐碎的, 短暂的, 矮小的\\nadv. 很少, 稍微, 完全不 · n. 英语\\na. 英文的, 英国人的"
+        },
+        {
+          "text": "no this is the first time",
+          "gloss": "n. 不, 拒绝, 否决票\\na. 没有, 不是, 绝非\\nadv. 不 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · adv. 首先, 第一, 优先\\na. 第一的\\nnum. 第一\\nn. 开始, 第一 · n. 时间, 时侯, 时机, 时期, 期限, 次数, 节拍, 暂停, 规定时间\\nvt. 测定...的时间, 记录...的时间, 计时, 定时\\na. 时间的, 记时的, 定时的, 定期的, 分期的\\n[计] DOS内部命令:用于显示或设定系统的时间"
+        },
+        {
+          "text": "this is the first time i've been here",
+          "gloss": ""
+        },
+        {
+          "text": "what time does the movie start",
+          "gloss": ""
+        },
+        {
+          "text": "what did you do yesterday",
+          "gloss": ""
+        },
+        {
+          "text": "are you working today",
+          "gloss": ""
+        },
+        {
+          "text": "it's too late",
+          "gloss": ""
+        },
+        {
+          "text": "i don't have time right now",
+          "gloss": ""
+        },
+        {
+          "text": "i'm going to america next year",
+          "gloss": ""
+        },
+        {
+          "text": "i need this to get there by tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "she's going with me tomorrow",
+          "gloss": ""
+        },
+        {
+          "text": "they're planning to come next year",
+          "gloss": ""
+        },
+        {
+          "text": "i have a dentist appointment next week",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "request",
+      "chunks": [
+        {
+          "text": "can you translate this for me",
+          "gloss": "你能帮我翻译一下吗"
+        },
+        {
+          "text": "if you need my help please let me know",
+          "gloss": ""
+        },
+        {
+          "text": "is mr smith an american",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · 先生\\n[计] 存储器回收程序, 多重请求 · n. 铁匠, 金属品工匠\\n[机] 锻造工, 上手 · art. 一 · n. 美国人\\na. 美国的, 美洲的"
+        },
+        {
+          "text": "may i speak to mrs smith please",
+          "gloss": ""
+        },
+        {
+          "text": "never mind",
+          "gloss": "adv. 从不, 决不, 不曾\\n[法] 永不, 决不, 从来没有 · n. 思想, 愿望, 智力, 记忆, 心理, 情绪, 理智, 主意, 心意\\nvi. 介意, 注意, 留心\\nvt. 注意, 留意, 专心于, 照看, 介意"
+        },
+        {
+          "text": "please take off your shoes",
+          "gloss": ""
+        },
+        {
+          "text": "can we have some more bread please",
+          "gloss": ""
+        },
+        {
+          "text": "can you hold this for me",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 把握, 把持力, 柄, 控制, 掌握, 监禁\\nvt. 保存, 握住, 拿住, 占据, 持有, 拥有\\nvi. 支持, 持续, 有效\\nn. 保留\\n[计] 保留 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 我"
+        },
+        {
+          "text": "would you ask him to come here",
+          "gloss": ""
+        },
+        {
+          "text": "excuse me",
+          "gloss": "vt. 原谅, 申辩, 做为...的托辞\\nn. 致歉, 理由, 饶恕, 借口 · pron. 我"
+        },
+        {
+          "text": "can you help me",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 帮忙, 帮助者, 补救办法, 有益的东西\\nvt. 帮助, 帮忙, 接济, 治疗, 款待\\nvi. 有用, 救命, 招待\\n[计] 帮助, 帮助程序 · pron. 我"
+        },
+        {
+          "text": "can you show me",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 显示, 表现, 展览, 卖弄, 炫耀, 外观, 演出, 洋相\\nvt. 表示, 显示, 展现, 陈列, 演出, 表明, 指出, 带领\\nvi. 露面, 显现, 演出\\n[计] 显示 · pron. 我"
+        },
+        {
+          "text": "can you throw that away for me",
+          "gloss": ""
+        },
+        {
+          "text": "excuse me what did you say",
+          "gloss": ""
+        },
+        {
+          "text": "i don't mind",
+          "gloss": ""
+        },
+        {
+          "text": "can you carry this for me",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 进位, 射程, 运载\\nvt. 携带, 运送, 支持, 传送, 包含\\nvi. 被携带, 能达到\\n[计] 进位 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · prep. 为, 因为, 至于\\nconj. 因为\\n[计] DOS批处理命令:对一组参数重复执行指定的命令 · pron. 我"
+        },
+        {
+          "text": "can you fix this",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · vt. 使固定, 修理, 准备, 安装, 凝视, 牢记, 确定, 整理\\nvi. 固定, 注视, 确定\\nn. 困境, 方位, 维修, 贿赂 · pron. 这, 本\\na. 这, 本\\nadv. 这么"
+        },
+        {
+          "text": "can you swim",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 你, 你们 · n. 游泳, 漂浮, 潮流, 眩晕\\nvi. 游泳, 游, 漂浮, 浸, 覆盖, 充溢, 大量拥有, 旋转, 眩晕\\nvt. 游过, 使浮起"
+        },
+        {
+          "text": "will you pass me the salt please",
+          "gloss": ""
+        },
+        {
+          "text": "is this mr smith",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · 先生\\n[计] 存储器回收程序, 多重请求 · n. 铁匠, 金属品工匠\\n[机] 锻造工, 上手"
+        },
+        {
+          "text": "can you pass me the salt please",
+          "gloss": ""
+        },
+        {
+          "text": "can you recommend a good movie to watch",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "opinion",
+      "chunks": [
+        {
+          "text": "i think it's very good",
+          "gloss": ""
+        },
+        {
+          "text": "i think it tastes good",
+          "gloss": ""
+        },
+        {
+          "text": "okay",
+          "gloss": "a. 好, 可以, 行, 对, 好吗, 很好\\nadv. 好, 可以, 行, 对, 好吗, 很好\\nn. 同意, 签认, 批准, 认可\\nvt. 同意, 签认, 批准, 认可"
+        },
+        {
+          "text": "yes really",
+          "gloss": "adv. 是\\nn. 是, 同意\\nv. 同意 · adv. 实际上, 真实地, 实在"
+        },
+        {
+          "text": "maybe",
+          "gloss": "adv. 也许, 大概\\nn. 可能性"
+        },
+        {
+          "text": "do you think it's possible",
+          "gloss": ""
+        },
+        {
+          "text": "do you think you'll be back by",
+          "gloss": ""
+        },
+        {
+          "text": "i agree",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vi. 同意, 赞成, 应允, 适合\\nvt. 承认, 认定, 同意"
+        },
+        {
+          "text": "i understand",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 理解, 了解, 领会, 听说, 懂\\nvi. 懂得, 认为"
+        },
+        {
+          "text": "i believe you",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · v. 相信 · pron. 你, 你们"
+        },
+        {
+          "text": "do you believe that",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · v. 相信 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "i don't think so",
+          "gloss": ""
+        },
+        {
+          "text": "i think you have too many clothes",
+          "gloss": ""
+        },
+        {
+          "text": "i understand now",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 理解, 了解, 领会, 听说, 懂\\nvi. 懂得, 认为 · adv. 现在, 刚才, 目前\\nn. 现在\\na. 现在的\\nconj. 由于"
+        },
+        {
+          "text": "do you understand",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 理解, 了解, 领会, 听说, 懂\\nvi. 懂得, 认为"
+        },
+        {
+          "text": "what did you think",
+          "gloss": ""
+        },
+        {
+          "text": "what do you think",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 想, 考虑, 想起, 想像, 打算, 认为\\nvi. 思考, 料想\\nn. 想法\\na. 思想的"
+        },
+        {
+          "text": "yes",
+          "gloss": "adv. 是\\nn. 是, 同意\\nv. 同意"
+        },
+        {
+          "text": "is it possible",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 可能的, 潜在的, 合适的\\nn. 可能性, 可能的事物"
+        },
+        {
+          "text": "i think so",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 想, 考虑, 想起, 想像, 打算, 认为\\nvi. 思考, 料想\\nn. 想法\\na. 思想的 · adv. 如此, 如是, 如...那样\\nconj. 所以, 因此\\npron. 这样"
+        },
+        {
+          "text": "i think those shoes are very good looking",
+          "gloss": ""
+        },
+        {
+          "text": "what do you think of these shoes",
+          "gloss": ""
+        },
+        {
+          "text": "what's your opinion on social media",
+          "gloss": ""
+        }
+      ]
+    },
+    {
+      "sceneId": "other",
+      "chunks": [
+        {
+          "text": "be careful",
+          "gloss": "小心；当心"
+        },
+        {
+          "text": "be careful driving",
+          "gloss": "开车小心"
+        },
+        {
+          "text": "chicago is very different from boston",
+          "gloss": "n. 芝加哥 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 不同的\\n[机] 差动, 微分的, 差速器 · prep. 从, 来自, 根据 · n. 波士顿"
+        },
+        {
+          "text": "everything is ready",
+          "gloss": "一切就绪"
+        },
+        {
+          "text": "excellent",
+          "gloss": "太棒了；优秀"
+        },
+        {
+          "text": "good idea",
+          "gloss": "n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 主意, 办法, 理想, 思想, 概念, 意见\\n[医] 观念, 思想"
+        },
+        {
+          "text": "he likes it very much",
+          "gloss": ""
+        },
+        {
+          "text": "help",
+          "gloss": "n. 帮忙, 帮助者, 补救办法, 有益的东西\\nvt. 帮助, 帮忙, 接济, 治疗, 款待\\nvi. 有用, 救命, 招待\\n[计] 帮助, 帮助程序"
+        },
+        {
+          "text": "he's coming soon",
+          "gloss": ""
+        },
+        {
+          "text": "he's right",
+          "gloss": ""
+        },
+        {
+          "text": "he's very annoying",
+          "gloss": ""
+        },
+        {
+          "text": "he's very famous",
+          "gloss": ""
+        },
+        {
+          "text": "how are you",
+          "gloss": ""
+        },
+        {
+          "text": "hurry",
+          "gloss": "n. 匆忙, 急忙, 急促\\nvt. 急派, 催促\\nvi. 匆忙, 赶快"
+        },
+        {
+          "text": "i ate already",
+          "gloss": ""
+        },
+        {
+          "text": "i can't hear you",
+          "gloss": ""
+        },
+        {
+          "text": "i don't know how to use it",
+          "gloss": ""
+        },
+        {
+          "text": "i don't speak very well",
+          "gloss": ""
+        },
+        {
+          "text": "i don't understand",
+          "gloss": ""
+        },
+        {
+          "text": "i don't want it",
+          "gloss": ""
+        },
+        {
+          "text": "i don't want that",
+          "gloss": ""
+        },
+        {
+          "text": "i don't want to bother you",
+          "gloss": ""
+        },
+        {
+          "text": "i have a headache",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 头痛, 令人头痛之事\\n[医] 头痛"
+        },
+        {
+          "text": "i know",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · v. 知道, 了解, 认识, 确信"
+        },
+        {
+          "text": "i'll come back later",
+          "gloss": ""
+        },
+        {
+          "text": "i'll take it",
+          "gloss": ""
+        },
+        {
+          "text": "i'm an american",
+          "gloss": ""
+        },
+        {
+          "text": "i'm coming to pick you up",
+          "gloss": ""
+        },
+        {
+          "text": "i'm going to leave",
+          "gloss": ""
+        },
+        {
+          "text": "i'm good and you",
+          "gloss": ""
+        },
+        {
+          "text": "i'm married",
+          "gloss": ""
+        },
+        {
+          "text": "i'm not busy",
+          "gloss": ""
+        },
+        {
+          "text": "i'm not married",
+          "gloss": ""
+        },
+        {
+          "text": "i'm not ready yet",
+          "gloss": ""
+        },
+        {
+          "text": "i'm not sure",
+          "gloss": ""
+        },
+        {
+          "text": "i'm thirsty",
+          "gloss": ""
+        },
+        {
+          "text": "is that enough",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 充足, 够, 很多\\na. 充足的, 足够\\nadv. 足够\\ninterj. 够了"
+        },
+        {
+          "text": "i thought the clothes were cheaper",
+          "gloss": ""
+        },
+        {
+          "text": "it's longer than miles",
+          "gloss": ""
+        },
+        {
+          "text": "i've been here for two days",
+          "gloss": ""
+        },
+        {
+          "text": "i've heard texas is a beautiful place",
+          "gloss": ""
+        },
+        {
+          "text": "i've never seen that before",
+          "gloss": ""
+        },
+        {
+          "text": "just a moment",
+          "gloss": "a. 正直的, 合理的, 正确的, 应得的\\nadv. 刚刚, 正好, 仅仅 · 第一个字母 A · n. 片刻, 瞬间, 重要, 阶段, 力矩\\n[医] 片刻, 瞬间, 时机, 因素, 矩"
+        },
+        {
+          "text": "let's go have a look",
+          "gloss": ""
+        },
+        {
+          "text": "let's practice english",
+          "gloss": ""
+        },
+        {
+          "text": "more than that",
+          "gloss": "n. 更多\\na. 多的, 程度较大的, 更大的\\nadv. 多, 更多, 进一步\\n[计] DOS外部命令:显示满屏后自动暂停, 并显示:\"--More--\", 按任意键继续 · conj. 比, 除...外\\nprep. 比 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "no",
+          "gloss": "n. 不, 拒绝, 否决票\\na. 没有, 不是, 绝非\\nadv. 不"
+        },
+        {
+          "text": "nonsense",
+          "gloss": "n. 无意义的事, 荒谬言行, 荒唐"
+        },
+        {
+          "text": "nothing else",
+          "gloss": "n. 无, 不关紧要之事, 零\\nadv. 毫不, 决不\\ninterj. 什么也没有, 无 · a. 别的, 其他的\\nadv. 另外, 否则, 不然"
+        },
+        {
+          "text": "not recently",
+          "gloss": "adv. 不, 非, 未\\n[计] 非 · adv. 最近"
+        },
+        {
+          "text": "not yet",
+          "gloss": "adv. 不, 非, 未\\n[计] 非 · adv. 还, 尚, 仍然, 已经, 然而\\nconj. 然而"
+        },
+        {
+          "text": "of course",
+          "gloss": "prep. 的, 属于 · n. 课程, 路线, 过程, 一道菜, 道路\\nv. 追, (使)跑"
+        },
+        {
+          "text": "really",
+          "gloss": "adv. 实际上, 真实地, 实在"
+        },
+        {
+          "text": "right here",
+          "gloss": "n. 权利, 右边, 正义, 右派, 公正\\na. 正确的, 对的, 恰当的, 正常的, 正直的, 正面的, 右方的\\nadv. 正确地, 以有利结果, 一直, 直接, 向右\\nvt. 扶直, 整理, 纠正, 伸冤, 使昭雪\\nvi. 恢复平衡\\n[计] 右, 权利 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "right there",
+          "gloss": "n. 权利, 右边, 正义, 右派, 公正\\na. 正确的, 对的, 恰当的, 正常的, 正直的, 正面的, 右方的\\nadv. 正确地, 以有利结果, 一直, 直接, 向右\\nvt. 扶直, 整理, 纠正, 伸冤, 使昭雪\\nvi. 恢复平衡\\n[计] 右, 权利 · adv. 在那里"
+        },
+        {
+          "text": "she's pretty",
+          "gloss": ""
+        },
+        {
+          "text": "stop",
+          "gloss": "n. 停止, 车站, 逗留, 填塞, 障碍, (风琴的)音栓\\nvi. 停止, 被塞住\\nvt. 塞住, 堵塞, 阻止, 击落, 停止, 终止, 断绝"
+        },
+        {
+          "text": "tell me",
+          "gloss": "vt. 告诉, 说, 吩咐, 断定, 知道\\nvi. 讲述, 泄密, 告发, 表明 · pron. 我"
+        },
+        {
+          "text": "that looks great",
+          "gloss": ""
+        },
+        {
+          "text": "that's alright",
+          "gloss": ""
+        },
+        {
+          "text": "that's enough",
+          "gloss": ""
+        },
+        {
+          "text": "that's fine",
+          "gloss": ""
+        },
+        {
+          "text": "that's it",
+          "gloss": ""
+        },
+        {
+          "text": "that smells bad",
+          "gloss": ""
+        },
+        {
+          "text": "that's not fair",
+          "gloss": ""
+        },
+        {
+          "text": "that's not right",
+          "gloss": ""
+        },
+        {
+          "text": "that's right",
+          "gloss": ""
+        },
+        {
+          "text": "that's too bad",
+          "gloss": ""
+        },
+        {
+          "text": "that's too many",
+          "gloss": ""
+        },
+        {
+          "text": "that's too much",
+          "gloss": ""
+        },
+        {
+          "text": "they'll be right back",
+          "gloss": ""
+        },
+        {
+          "text": "they're the same",
+          "gloss": ""
+        },
+        {
+          "text": "they're very busy",
+          "gloss": ""
+        },
+        {
+          "text": "this is very difficult",
+          "gloss": "pron. 这, 本\\na. 这, 本\\nadv. 这么 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 困难的"
+        },
+        {
+          "text": "this is very important",
+          "gloss": "pron. 这, 本\\na. 这, 本\\nadv. 这么 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 重要的, 有地位的, 大量的, 显要的, 自负的\\n[计] 要点"
+        },
+        {
+          "text": "try it",
+          "gloss": "n. 尝试, 试验, 审理, 审判\\nvt. 试, 尝试, 试验, 考验, 审问, 提炼\\nvi. 尝试, 试图 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "you're beautiful",
+          "gloss": ""
+        },
+        {
+          "text": "you're very nice",
+          "gloss": ""
+        },
+        {
+          "text": "you're very smart",
+          "gloss": ""
+        },
+        {
+          "text": "your things are all here",
+          "gloss": ""
+        },
+        {
+          "text": "certainly",
+          "gloss": "adv. 确定地"
+        },
+        {
+          "text": "good afternoon",
+          "gloss": "n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 午后, 下午"
+        },
+        {
+          "text": "good luck",
+          "gloss": "n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的 · n. 运气, 幸运, 好运, 侥幸\\nvi. 靠好运成功"
+        },
+        {
+          "text": "great",
+          "gloss": "a. 大的, 非常的, 主要的, 重大的, 崇高的, 伟大的\\nadv. 顺利地, 得意地\\nn. 全部, 大人物, 大师"
+        },
+        {
+          "text": "hi",
+          "gloss": "interj. 喂"
+        },
+        {
+          "text": "about kilometers",
+          "gloss": ""
+        },
+        {
+          "text": "are you going to help her",
+          "gloss": ""
+        },
+        {
+          "text": "can i make an appointment for next wednesday",
+          "gloss": ""
+        },
+        {
+          "text": "does this road go to new york",
+          "gloss": ""
+        },
+        {
+          "text": "do you know what this says",
+          "gloss": ""
+        },
+        {
+          "text": "do you want me to come and pick you up",
+          "gloss": ""
+        },
+        {
+          "text": "follow me",
+          "gloss": "vt. 跟随, 沿行, 遵循, 追求\\nvi. 跟随, 接着\\nn. 跟随, 追随 · pron. 我"
+        },
+        {
+          "text": "from here to there",
+          "gloss": "prep. 从, 来自, 根据 · adv. 在这里, 此时, 这里\\nn. 这里 · prep. 到, 向, 趋于\\nadv. 向前 · adv. 在那里"
+        },
+        {
+          "text": "have you arrived",
+          "gloss": ""
+        },
+        {
+          "text": "have you been to boston",
+          "gloss": ""
+        },
+        {
+          "text": "how do i get there",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · v. 做, 进行, 完成 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 得到, 获得, 变成, 使得, 收获, 接通, 抓住, 染上\\nvi. 到达, 成为, 变得\\nn. (网球等)救球, 生殖, 幼兽\\n[计] 取得指令, 获取文件 · adv. 在那里"
+        },
+        {
+          "text": "how do i get to daniel street",
+          "gloss": ""
+        },
+        {
+          "text": "how do i get to the american embassy",
+          "gloss": ""
+        },
+        {
+          "text": "how long does it take by car",
+          "gloss": ""
+        },
+        {
+          "text": "how long does it take to get to georgia",
+          "gloss": ""
+        },
+        {
+          "text": "how was the movie",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · be的过去式 · art. 那 · n. 电影"
+        },
+        {
+          "text": "i have a question i want to ask you i want to ask you a question",
+          "gloss": ""
+        },
+        {
+          "text": "i'll take that one also",
+          "gloss": ""
+        },
+        {
+          "text": "i'm coming right now",
+          "gloss": ""
+        },
+        {
+          "text": "i wish i had one",
+          "gloss": ""
+        },
+        {
+          "text": "that way",
+          "gloss": "a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 路, 路线, 路途, 方法, 道路, 情形, 规模, 习惯, 行业, 方面\\nadv. 远远地, 非常"
+        },
+        {
+          "text": "the plane departs at p",
+          "gloss": ""
+        },
+        {
+          "text": "turn around",
+          "gloss": "n. 转弯, 转动, 旋转, 翻转, 一圈, 顺次, 改动, 变化, 性格, 特色, 形状, 转折\\nvt. 使旋转, 转弯, 转动, 使转向, 驱赶, 阻挡, 兑换, 改写, 使作对, 绕过, 使流通\\nvi. 转动, 转弯, 转向, 翻转, 回转, 改变, 转身, 变成, 变质, 晕眩, 易脱手 · prep. 包围, 在...周围, 四处\\nadv. 兜着圈子, 在附近, 到处"
+        },
+        {
+          "text": "turn left",
+          "gloss": "n. 转弯, 转动, 旋转, 翻转, 一圈, 顺次, 改动, 变化, 性格, 特色, 形状, 转折\\nvt. 使旋转, 转弯, 转动, 使转向, 驱赶, 阻挡, 兑换, 改写, 使作对, 绕过, 使流通\\nvi. 转动, 转弯, 转向, 翻转, 回转, 改变, 转身, 变成, 变质, 晕眩, 易脱手 · a. 左边的, 左倾的, 左侧的, 左派的\\nadv. 在左面\\nn. 左, 左面, 左派\\nleave的过去式和过去分词"
+        },
+        {
+          "text": "turn right",
+          "gloss": "n. 转弯, 转动, 旋转, 翻转, 一圈, 顺次, 改动, 变化, 性格, 特色, 形状, 转折\\nvt. 使旋转, 转弯, 转动, 使转向, 驱赶, 阻挡, 兑换, 改写, 使作对, 绕过, 使流通\\nvi. 转动, 转弯, 转向, 翻转, 回转, 改变, 转身, 变成, 变质, 晕眩, 易脱手 · n. 权利, 右边, 正义, 右派, 公正\\na. 正确的, 对的, 恰当的, 正常的, 正直的, 正面的, 右方的\\nadv. 正确地, 以有利结果, 一直, 直接, 向右\\nvt. 扶直, 整理, 纠正, 伸冤, 使昭雪\\nvi. 恢复平衡\\n[计] 右, 权利"
+        },
+        {
+          "text": "when did this happen",
+          "gloss": ""
+        },
+        {
+          "text": "when did you arrive in boston",
+          "gloss": ""
+        },
+        {
+          "text": "when does he arrive",
+          "gloss": ""
+        },
+        {
+          "text": "when does it arrive",
+          "gloss": ""
+        },
+        {
+          "text": "when does the bank open",
+          "gloss": ""
+        },
+        {
+          "text": "where is she from",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 她 · prep. 从, 来自, 根据"
+        },
+        {
+          "text": "where is the bathroom",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 浴室, 厕所"
+        },
+        {
+          "text": "why not",
+          "gloss": "adv. 为什么\\nn. 原因, 理由 · adv. 不, 非, 未\\n[计] 非"
+        },
+        {
+          "text": "will you remind me",
+          "gloss": "n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · pron. 你, 你们 · vt. 提醒, 使想起 · pron. 我"
+        },
+        {
+          "text": "dollars",
+          "gloss": ""
+        },
+        {
+          "text": "cents",
+          "gloss": ""
+        },
+        {
+          "text": "a few",
+          "gloss": "第一个字母 A · a. 很少的, 不多的, 少数的\\nn. 少数"
+        },
+        {
+          "text": "do you have anything cheaper",
+          "gloss": ""
+        },
+        {
+          "text": "do you take credit cards",
+          "gloss": ""
+        },
+        {
+          "text": "how are you paying",
+          "gloss": ""
+        },
+        {
+          "text": "how many people are there in new york",
+          "gloss": ""
+        },
+        {
+          "text": "how much are these earrings",
+          "gloss": ""
+        },
+        {
+          "text": "how much is it to go to miami",
+          "gloss": ""
+        },
+        {
+          "text": "i don't have a girlfriend",
+          "gloss": ""
+        },
+        {
+          "text": "i have a reservation",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 保留, 预定, 保留品, 保留地\\n[经] 预定, 预约, 权益保留"
+        },
+        {
+          "text": "i'll have the same thing",
+          "gloss": ""
+        },
+        {
+          "text": "i'm years old",
+          "gloss": ""
+        },
+        {
+          "text": "isn't it",
+          "gloss": ""
+        },
+        {
+          "text": "is that ok",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · a. 好, 不错, 可以\\nadv. 好, 不错, 可以\\nn. 批准, 认可\\n[计] 确定"
+        },
+        {
+          "text": "it's pm",
+          "gloss": ""
+        },
+        {
+          "text": "it's is a quarter past nine",
+          "gloss": ""
+        },
+        {
+          "text": "there are many people here",
+          "gloss": ""
+        },
+        {
+          "text": "they charge dollars per day",
+          "gloss": ""
+        },
+        {
+          "text": "what's the exchange rate for dollars",
+          "gloss": ""
+        },
+        {
+          "text": "which one is better",
+          "gloss": "pron. 哪一个, 那一个 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 较好的\\nadv. 比较好"
+        },
+        {
+          "text": "at o'clock",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. ...点钟, 钟头"
+        },
+        {
+          "text": "be quiet",
+          "gloss": "v. 是, 表示, 在\\n[计] 后端, 总线允许 · n. 安静, 闲适, 平静\\na. 安静的, 静止的, 寂静的, 朴素的, 从容的, 暗中的\\nvi. 平静下来\\nvt. 使平静, 使平息, 使安心, 安慰"
+        },
+        {
+          "text": "here it is",
+          "gloss": "adv. 在这里, 此时, 这里\\nn. 这里 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统"
+        },
+        {
+          "text": "here you are",
+          "gloss": ""
+        },
+        {
+          "text": "how far is it",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 远的, 久远的, 遥远的\\nadv. 甚远地, 很, 到很深的程度, 到很远的距离 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "how far is it to chicago",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · a. 远的, 久远的, 遥远的\\nadv. 甚远地, 很, 到很深的程度, 到很远的距离 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · prep. 到, 向, 趋于\\nadv. 向前 · n. 芝加哥"
+        },
+        {
+          "text": "how many miles is it to pennsylvania",
+          "gloss": ""
+        },
+        {
+          "text": "it's delicious",
+          "gloss": ""
+        },
+        {
+          "text": "it's half past",
+          "gloss": ""
+        },
+        {
+          "text": "it's less than dollars",
+          "gloss": ""
+        },
+        {
+          "text": "it's more than dollars",
+          "gloss": ""
+        },
+        {
+          "text": "it's near the supermarket",
+          "gloss": ""
+        },
+        {
+          "text": "it's ok",
+          "gloss": ""
+        },
+        {
+          "text": "it's on th street",
+          "gloss": ""
+        },
+        {
+          "text": "i was in the library",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · be的过去式 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · art. 那 · n. 图书馆, 藏书, 库\\n[计] 库"
+        },
+        {
+          "text": "let's go",
+          "gloss": ""
+        },
+        {
+          "text": "more than miles",
+          "gloss": "n. 更多\\na. 多的, 程度较大的, 更大的\\nadv. 多, 更多, 进一步\\n[计] DOS外部命令:显示满屏后自动暂停, 并显示:\"--More--\", 按任意键继续 · conj. 比, 除...外\\nprep. 比 · n. 英里（1英里约合1609米, mile的复数形式）"
+        },
+        {
+          "text": "near the bank",
+          "gloss": "a. 近的, 近亲的, 近似的\\nadv. 接近, 亲近\\nprep. 靠近, 近似于\\nv. 接近, 走近 · art. 那 · n. 银行, 堤, 岸\\n[医] 库"
+        },
+        {
+          "text": "on the left",
+          "gloss": "prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开 · art. 那 · a. 左边的, 左倾的, 左侧的, 左派的\\nadv. 在左面\\nn. 左, 左面, 左派\\nleave的过去式和过去分词"
+        },
+        {
+          "text": "on the right",
+          "gloss": "prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开 · art. 那 · n. 权利, 右边, 正义, 右派, 公正\\na. 正确的, 对的, 恰当的, 正常的, 正直的, 正面的, 右方的\\nadv. 正确地, 以有利结果, 一直, 直接, 向右\\nvt. 扶直, 整理, 纠正, 伸冤, 使昭雪\\nvi. 恢复平衡\\n[计] 右, 权利"
+        },
+        {
+          "text": "on the second floor",
+          "gloss": "prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开 · art. 那 · n. 秒, 瞬间, 第二名, 支持者, 助手\\na. 第二的, 其次的, 次要的, 附加的, 辅助的\\nnum. 第二\\nvt. 当...助手, 支持 · n. 地板, 楼层, 底部, 底价\\nvt. 铺地板, 打倒\\nn. 地面, 地板, 基底\\n[计] 基底"
+        },
+        {
+          "text": "over here",
+          "gloss": "adv. 结束, 越过, 从头到尾\\nprep. 在...之上, 遍于...之上, 越过\\na. 上面的\\nvt. 越过 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "over there",
+          "gloss": "adv. 结束, 越过, 从头到尾\\nprep. 在...之上, 遍于...之上, 越过\\na. 上面的\\nvt. 越过 · adv. 在那里"
+        },
+        {
+          "text": "the book is in front of the table",
+          "gloss": ""
+        },
+        {
+          "text": "the book is next to the table",
+          "gloss": ""
+        },
+        {
+          "text": "the book is on top of the table",
+          "gloss": ""
+        },
+        {
+          "text": "there are some books on the table",
+          "gloss": ""
+        },
+        {
+          "text": "there's a book under the table",
+          "gloss": ""
+        },
+        {
+          "text": "we're from california",
+          "gloss": ""
+        },
+        {
+          "text": "what's the address",
+          "gloss": ""
+        },
+        {
+          "text": "where are you going",
+          "gloss": ""
+        },
+        {
+          "text": "where is it",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "who won",
+          "gloss": ""
+        },
+        {
+          "text": "can i try it on",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 尝试, 试验, 审理, 审判\\nvt. 试, 尝试, 试验, 考验, 审问, 提炼\\nvi. 尝试, 试图 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开"
+        },
+        {
+          "text": "can we sit over there",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我们 · vi. 坐, 就座, 坐落\\nvt. 使就座, 骑\\nn. 坐, 衣服合身 · adv. 结束, 越过, 从头到尾\\nprep. 在...之上, 遍于...之上, 越过\\na. 上面的\\nvt. 越过 · adv. 在那里"
+        },
+        {
+          "text": "here's my number",
+          "gloss": ""
+        },
+        {
+          "text": "he's not in right now",
+          "gloss": ""
+        },
+        {
+          "text": "i have three children two girls and one boy",
+          "gloss": ""
+        },
+        {
+          "text": "i'll be right back",
+          "gloss": ""
+        },
+        {
+          "text": "i'll teach you",
+          "gloss": ""
+        },
+        {
+          "text": "i'm ok",
+          "gloss": ""
+        },
+        {
+          "text": "i need some tissues",
+          "gloss": ""
+        },
+        {
+          "text": "is there an english speaking guide",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · art. 一 · n. 英语\\na. 英文的, 英国人的 · n. 谈话, 演说\\na. 讲话的, 适于说的, 讲某种语言的 · n. 引导者, 导游, 指南, 路标\\nvt. 指导, 支配, 管理, 带领, 操纵\\nvi. 任向导\\n[计] 辅助线"
+        },
+        {
+          "text": "i want to give you a gift",
+          "gloss": ""
+        },
+        {
+          "text": "what is the area code",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 区域, 面积, 范围, 空地\\n[计] 区域 · n. 代码, 密码, 法规, 法典\\nvt. 把...编码\\n[计] 代码"
+        },
+        {
+          "text": "what's wrong",
+          "gloss": ""
+        },
+        {
+          "text": "what's your address",
+          "gloss": ""
+        },
+        {
+          "text": "where's the pharmacy",
+          "gloss": ""
+        },
+        {
+          "text": "who are you",
+          "gloss": ""
+        },
+        {
+          "text": "who is that",
+          "gloss": "pron. 谁 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "days ago",
+          "gloss": ""
+        },
+        {
+          "text": "hours",
+          "gloss": ""
+        },
+        {
+          "text": "are they coming this evening",
+          "gloss": ""
+        },
+        {
+          "text": "are you comfortable",
+          "gloss": ""
+        },
+        {
+          "text": "are your children with you",
+          "gloss": ""
+        },
+        {
+          "text": "at o'clock in the afternoon",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · n. ...点钟, 钟头 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · art. 那 · n. 午后, 下午"
+        },
+        {
+          "text": "at th street",
+          "gloss": "prep. 在, 向, 对\\n[计] 地址转换器, 异常传输, 自动订票 · [医] 钍(90号元素) · n. 街道, 马路, 街区\\na. 街道的"
+        },
+        {
+          "text": "can i help you",
+          "gloss": "vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 帮忙, 帮助者, 补救办法, 有益的东西\\nvt. 帮助, 帮忙, 接济, 治疗, 款待\\nvi. 有用, 救命, 招待\\n[计] 帮助, 帮助程序 · pron. 你, 你们"
+        },
+        {
+          "text": "do you have a swimming pool",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 游泳, 眩晕 · n. 池, 水塘, 石油层, 联营\\nvt. 合伙经营, 共享, 采掘, 汇聚成\\nvi. 汇合成塘, 淤积, 联营"
+        },
+        {
+          "text": "do you have this in size",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · n. 大小, 尺寸, 规模, 尺码, 能力, 浆料\\nvt. 上浆, 依大小排列\\nvi. 可比拟\\na. 一定大小的, 一定尺寸的"
+        },
+        {
+          "text": "expiration date",
+          "gloss": "n. 终止, 满期, 呼出, 呼气\\n[医] 呼[气], 断气, 死亡 · n. 日期, 约会, 枣椰树\\nvt. 约会, 定日期\\nvi. 注明日期, 过时"
+        },
+        {
+          "text": "have you been waiting long",
+          "gloss": ""
+        },
+        {
+          "text": "he'll be back in minutes",
+          "gloss": ""
+        },
+        {
+          "text": "how long are you going to stay",
+          "gloss": ""
+        },
+        {
+          "text": "how long are you going to stay in california",
+          "gloss": ""
+        },
+        {
+          "text": "how much altogether",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · adv. 完全地, 总而言之"
+        },
+        {
+          "text": "i'm getting ready to go out",
+          "gloss": ""
+        },
+        {
+          "text": "i'm just looking shopping",
+          "gloss": ""
+        },
+        {
+          "text": "i'm worried too",
+          "gloss": ""
+        },
+        {
+          "text": "it's dollars",
+          "gloss": ""
+        },
+        {
+          "text": "it's am",
+          "gloss": ""
+        },
+        {
+          "text": "it's",
+          "gloss": ""
+        },
+        {
+          "text": "it's a quarter to",
+          "gloss": ""
+        },
+        {
+          "text": "it's here",
+          "gloss": ""
+        },
+        {
+          "text": "it's there",
+          "gloss": ""
+        },
+        {
+          "text": "i've already seen it",
+          "gloss": ""
+        },
+        {
+          "text": "now or later",
+          "gloss": "adv. 现在, 刚才, 目前\\nn. 现在\\na. 现在的\\nconj. 由于 · conj. 或, 或者\\n[计] 或 · adv. 以后, 随后"
+        },
+        {
+          "text": "october nd",
+          "gloss": "n. 十月 · 北达科地\\n[医] 钕(60号元素)"
+        },
+        {
+          "text": "she wants to know when you're coming",
+          "gloss": ""
+        },
+        {
+          "text": "what day are they coming over",
+          "gloss": ""
+        },
+        {
+          "text": "what's your religion",
+          "gloss": ""
+        },
+        {
+          "text": "when are they coming",
+          "gloss": ""
+        },
+        {
+          "text": "when are you coming back",
+          "gloss": ""
+        },
+        {
+          "text": "when are you leaving",
+          "gloss": ""
+        },
+        {
+          "text": "when are you moving",
+          "gloss": ""
+        },
+        {
+          "text": "where are you going to go",
+          "gloss": ""
+        },
+        {
+          "text": "are you busy",
+          "gloss": ""
+        },
+        {
+          "text": "for how many nights",
+          "gloss": ""
+        },
+        {
+          "text": "is there a nightclub in town",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · 第一个字母 A · n. 夜总会 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · n. 城镇, 市, 镇\\n[法] 城镇, 城市, 闹市"
+        },
+        {
+          "text": "where's the mail box",
+          "gloss": ""
+        },
+        {
+          "text": "are you here alone",
+          "gloss": ""
+        },
+        {
+          "text": "can it be cheaper",
+          "gloss": ""
+        },
+        {
+          "text": "do you have any children",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · a. 任何的\\npron. 任何 · pl. 孩子, 孩子们"
+        },
+        {
+          "text": "do you know how much it costs",
+          "gloss": ""
+        },
+        {
+          "text": "have you eaten yet",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever had potato soup",
+          "gloss": ""
+        },
+        {
+          "text": "here is your salad",
+          "gloss": "adv. 在这里, 此时, 这里\\nn. 这里 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 色拉"
+        },
+        {
+          "text": "how does it taste",
+          "gloss": ""
+        },
+        {
+          "text": "i haven't been there",
+          "gloss": ""
+        },
+        {
+          "text": "i haven't finished eating",
+          "gloss": ""
+        },
+        {
+          "text": "i'm from america",
+          "gloss": ""
+        },
+        {
+          "text": "i'm here on business",
+          "gloss": ""
+        },
+        {
+          "text": "i only have dollars",
+          "gloss": ""
+        },
+        {
+          "text": "it's august th",
+          "gloss": ""
+        },
+        {
+          "text": "june rd",
+          "gloss": "n. 六月 · [计] 报表描述"
+        },
+        {
+          "text": "there are some apples in the refrigerator",
+          "gloss": ""
+        },
+        {
+          "text": "waiter",
+          "gloss": "n. 侍者"
+        },
+        {
+          "text": "waitress",
+          "gloss": "n. 女侍者, 女服务员"
+        },
+        {
+          "text": "what are you going to have",
+          "gloss": ""
+        },
+        {
+          "text": "where is an atm",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 一 · [计] 自动出纳机"
+        },
+        {
+          "text": "which one",
+          "gloss": "pron. 哪一个, 那一个 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的"
+        },
+        {
+          "text": "are you american",
+          "gloss": ""
+        },
+        {
+          "text": "are you coming this evening",
+          "gloss": ""
+        },
+        {
+          "text": "are you free tonight",
+          "gloss": ""
+        },
+        {
+          "text": "are you sure",
+          "gloss": ""
+        },
+        {
+          "text": "business is good",
+          "gloss": "n. 生意, 事情, 业务, 商业, 商行, 职责\\n[经] 企业, 商业, 营业 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 善行, 好处, 利益\\na. 好的, 优良的, 上等的, 愉快的, 有益的, 好心的, 慈善的, 虔诚的"
+        },
+        {
+          "text": "cheers",
+          "gloss": "interj. 干杯, 再见"
+        },
+        {
+          "text": "do you have another one",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · a. 另外的, 再一的, 不同的\\npron. 又一个, 另一个, 类似的另一个 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的"
+        },
+        {
+          "text": "do you need anything",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · pron. 任何事"
+        },
+        {
+          "text": "do you play any sports",
+          "gloss": ""
+        },
+        {
+          "text": "do you want to come with me",
+          "gloss": ""
+        },
+        {
+          "text": "do you want to go with me",
+          "gloss": ""
+        },
+        {
+          "text": "has your brother been to california",
+          "gloss": ""
+        },
+        {
+          "text": "have they met her yet",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 他们, 它们 · meet的过去式和过去分词\\n[化] 甲硫氨酸 · pron. 她的, 她 · adv. 还, 尚, 仍然, 已经, 然而\\nconj. 然而"
+        },
+        {
+          "text": "have you done this before",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · a. 完成了的, 好了的\\ndo的过去分词 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · prep. 在...之前\\nconj. 在...之前\\nadv. 在前"
+        },
+        {
+          "text": "how long have you been here",
+          "gloss": ""
+        },
+        {
+          "text": "how long have you been in america",
+          "gloss": ""
+        },
+        {
+          "text": "how long have you lived here",
+          "gloss": ""
+        },
+        {
+          "text": "how many children do you have",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 多数, 多数人\\na. 许多的\\npron. 许多 · pl. 孩子, 孩子们 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经"
+        },
+        {
+          "text": "how many languages do you speak",
+          "gloss": ""
+        },
+        {
+          "text": "how old are you",
+          "gloss": ""
+        },
+        {
+          "text": "i have two sisters",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · num. 二, 二个 · n. 姐妹们（sister的复数形式）"
+        },
+        {
+          "text": "i'll tell him you called",
+          "gloss": ""
+        },
+        {
+          "text": "i'm",
+          "gloss": ""
+        },
+        {
+          "text": "i'm '",
+          "gloss": ""
+        },
+        {
+          "text": "i'm allergic to seafood",
+          "gloss": ""
+        },
+        {
+          "text": "i'm american",
+          "gloss": ""
+        },
+        {
+          "text": "i'm a size",
+          "gloss": ""
+        },
+        {
+          "text": "i'm fine and you",
+          "gloss": ""
+        },
+        {
+          "text": "i remember",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 记得, 回忆起, 记住, 铭记, 纪念\\nvi. 记得"
+        },
+        {
+          "text": "is your husband also from boston",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 丈夫, 管理人, 节俭的人\\nvt. 节俭, 使成丈夫, 持有 · adv. 也, 并且, 同样地 · prep. 从, 来自, 根据 · n. 波士顿"
+        },
+        {
+          "text": "i've been there",
+          "gloss": ""
+        },
+        {
+          "text": "let's share",
+          "gloss": ""
+        },
+        {
+          "text": "my father has been there",
+          "gloss": ""
+        },
+        {
+          "text": "my son studies computers",
+          "gloss": ""
+        },
+        {
+          "text": "no i'm american",
+          "gloss": ""
+        },
+        {
+          "text": "our children are in america",
+          "gloss": ""
+        },
+        {
+          "text": "she's an expert",
+          "gloss": ""
+        },
+        {
+          "text": "she's older than me",
+          "gloss": ""
+        },
+        {
+          "text": "that car is similar to my car",
+          "gloss": ""
+        },
+        {
+          "text": "this is mrs smith",
+          "gloss": "pron. 这, 本\\na. 这, 本\\nadv. 这么 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · 太太 · n. 铁匠, 金属品工匠\\n[机] 锻造工, 上手"
+        },
+        {
+          "text": "we have two boys and one girl",
+          "gloss": ""
+        },
+        {
+          "text": "what are you going to do tonight",
+          "gloss": ""
+        },
+        {
+          "text": "what are your hobbies",
+          "gloss": ""
+        },
+        {
+          "text": "what do you want to do",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · v. 做, 进行, 完成"
+        },
+        {
+          "text": "what's your favorite movie",
+          "gloss": ""
+        },
+        {
+          "text": "what's your last name",
+          "gloss": ""
+        },
+        {
+          "text": "what's your name",
+          "gloss": ""
+        },
+        {
+          "text": "where are the t shirts",
+          "gloss": ""
+        },
+        {
+          "text": "where did you go",
+          "gloss": ""
+        },
+        {
+          "text": "where do you live",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · v. 做, 进行, 完成 · pron. 你, 你们 · a. 活的, 生动的, 精力充沛的, 实况转播的\\nvi. 活, 生存, 居住\\nvt. 过着, 度过, 经历\\nadv. 实况地"
+        },
+        {
+          "text": "where were you",
+          "gloss": ""
+        },
+        {
+          "text": "who sent this letter",
+          "gloss": ""
+        },
+        {
+          "text": "your children are very well behaved",
+          "gloss": ""
+        },
+        {
+          "text": "your daughter",
+          "gloss": "pron. 你的, 你们的 · n. 女儿\\na. 女儿的"
+        },
+        {
+          "text": "you're smarter than him",
+          "gloss": ""
+        },
+        {
+          "text": "are there any concerts",
+          "gloss": ""
+        },
+        {
+          "text": "do you want to go to the movies",
+          "gloss": ""
+        },
+        {
+          "text": "have you seen this movie",
+          "gloss": ""
+        },
+        {
+          "text": "how tall are you",
+          "gloss": ""
+        },
+        {
+          "text": "is the bank far",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · n. 银行, 堤, 岸\\n[医] 库 · a. 远的, 久远的, 遥远的\\nadv. 甚远地, 很, 到很深的程度, 到很远的距离"
+        },
+        {
+          "text": "is there a movie theater nearby",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · 第一个字母 A · n. 电影 · n. 戏院, 电影院, 剧场, 全体观众, 戏剧, 戏剧效果, 阶梯式讲堂, 场所 · a. 附近的, 近旁的\\nadv. 在附近, 近旁地\\nprep. 在...附近"
+        },
+        {
+          "text": "what do people usually do in the summer in los angeles",
+          "gloss": ""
+        },
+        {
+          "text": "do you have any vacancies",
+          "gloss": ""
+        },
+        {
+          "text": "do you know her",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · v. 知道, 了解, 认识, 确信 · pron. 她的, 她"
+        },
+        {
+          "text": "do you know where she is",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · v. 知道, 了解, 认识, 确信 · adv. 在哪里\\npron. 哪里\\nn. 地点 · pron. 她 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统"
+        },
+        {
+          "text": "do you play basketball",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · n. 游戏, 游玩, 玩笑, 运动, 比赛, 赌博, 跳动, 表演, 剧本\\nv. 玩, 游戏, 假装, 开玩笑, 比赛, 扮演, 演奏, 演戏, 传摇曳, (使)跳动\\n[计] 播放 · n. 篮球"
+        },
+        {
+          "text": "he needs some new clothes",
+          "gloss": ""
+        },
+        {
+          "text": "how much is that",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "how much is this",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 这, 本\\na. 这, 本\\nadv. 这么"
+        },
+        {
+          "text": "i'm a beginner",
+          "gloss": ""
+        },
+        {
+          "text": "i'm full",
+          "gloss": ""
+        },
+        {
+          "text": "i'm just kidding",
+          "gloss": ""
+        },
+        {
+          "text": "i'm single",
+          "gloss": ""
+        },
+        {
+          "text": "i speak two languages",
+          "gloss": ""
+        },
+        {
+          "text": "it's not too far",
+          "gloss": ""
+        },
+        {
+          "text": "try it on",
+          "gloss": "n. 尝试, 试验, 审理, 审判\\nvt. 试, 尝试, 试验, 考验, 审问, 提炼\\nvi. 尝试, 试图 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · prep. 在...之上\\nadv. ...上去\\na. 正起作用的\\n[计] 打开"
+        },
+        {
+          "text": "what size",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · n. 大小, 尺寸, 规模, 尺码, 能力, 浆料\\nvt. 上浆, 依大小排列\\nvi. 可比拟\\na. 一定大小的, 一定尺寸的"
+        },
+        {
+          "text": "when does the plane arrive",
+          "gloss": ""
+        },
+        {
+          "text": "where are you",
+          "gloss": ""
+        },
+        {
+          "text": "am i pronouncing it correctly",
+          "gloss": ""
+        },
+        {
+          "text": "does anyone here speak english",
+          "gloss": ""
+        },
+        {
+          "text": "don't do that",
+          "gloss": ""
+        },
+        {
+          "text": "do you have a pencil",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 铅笔, 色笔, 眉笔, 画笔, 光线束\\nvt. 用铅笔写或涂, 草拟"
+        },
+        {
+          "text": "do you smoke",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · n. 烟, 雾气, 烟熏剂, 抽烟, 烟色\\nvi. 吸烟, 冒烟, 弥漫\\nvt. 以烟熏, 抽烟而导致..."
+        },
+        {
+          "text": "do you speak english",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vi. 说, 说话, 演说, 发言\\nvt. 说, 讲, 说出 · n. 英语\\na. 英文的, 英国人的"
+        },
+        {
+          "text": "forget it",
+          "gloss": "vt. 忘记, 忽略, 忘\\nvi. 忘记 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "how do you pronounce that",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · v. 做, 进行, 完成 · pron. 你, 你们 · v. 发音, 宣告, 断言 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "how do you say it in english",
+          "gloss": ""
+        },
+        {
+          "text": "how do you spell the word seattle",
+          "gloss": ""
+        },
+        {
+          "text": "i can swim",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 装罐\\nn. 罐头, 容器\\naux. 能, 可以\\n[计] 作废字符 · n. 游泳, 漂浮, 潮流, 眩晕\\nvi. 游泳, 游, 漂浮, 浸, 覆盖, 充溢, 大量拥有, 旋转, 眩晕\\nvt. 游过, 使浮起"
+        },
+        {
+          "text": "i can't hear you clearly",
+          "gloss": ""
+        },
+        {
+          "text": "i don't speak english very well",
+          "gloss": ""
+        },
+        {
+          "text": "i don't understand what your saying",
+          "gloss": ""
+        },
+        {
+          "text": "i trust you",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 信任, 信赖, 相信, 受托, 职责, 信心, 托拉斯\\na. 信托的, 托拉斯的\\nvt. 信赖, 信任, 相信, 盼望, 赊卖给\\nvi. 相信, 信赖, 依靠\\n[计] 委托, 信任 · pron. 你, 你们"
+        },
+        {
+          "text": "that's wrong",
+          "gloss": ""
+        },
+        {
+          "text": "try to say it",
+          "gloss": "n. 尝试, 试验, 审理, 审判\\nvt. 试, 尝试, 试验, 考验, 审问, 提炼\\nvi. 尝试, 试图 · prep. 到, 向, 趋于\\nadv. 向前 · vt. 说, 讲, 念, 说明, 指明\\nvi. 说, 讲\\nn. 意见, 发言权 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "what does this mean",
+          "gloss": ""
+        },
+        {
+          "text": "what does this say",
+          "gloss": ""
+        },
+        {
+          "text": "what does this word mean",
+          "gloss": ""
+        },
+        {
+          "text": "what's the exchange rate",
+          "gloss": ""
+        },
+        {
+          "text": "why aren't you going",
+          "gloss": ""
+        },
+        {
+          "text": "why are you laughing",
+          "gloss": ""
+        },
+        {
+          "text": "why did you do that",
+          "gloss": ""
+        },
+        {
+          "text": "are you allergic to anything",
+          "gloss": ""
+        },
+        {
+          "text": "are you ready",
+          "gloss": ""
+        },
+        {
+          "text": "did you send me flowers",
+          "gloss": ""
+        },
+        {
+          "text": "do you sell batteries",
+          "gloss": ""
+        },
+        {
+          "text": "i don't care",
+          "gloss": ""
+        },
+        {
+          "text": "i got in an accident",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · get的过去式和过去分词\\n[化] 谷草转氨酶 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · art. 一 · n. 意外事件, 机遇, 事故, 次要方面\\n[化] 意外事故"
+        },
+        {
+          "text": "i made this cake",
+          "gloss": ""
+        },
+        {
+          "text": "i'm self employed",
+          "gloss": ""
+        },
+        {
+          "text": "i still have a lot to do",
+          "gloss": ""
+        },
+        {
+          "text": "i still haven't decided",
+          "gloss": ""
+        },
+        {
+          "text": "my stomach hurts",
+          "gloss": ""
+        },
+        {
+          "text": "my watch has been stolen",
+          "gloss": ""
+        },
+        {
+          "text": "the accident happened at the intersection",
+          "gloss": ""
+        },
+        {
+          "text": "there has been a car accident",
+          "gloss": ""
+        },
+        {
+          "text": "where can i exchange u s dollars",
+          "gloss": ""
+        },
+        {
+          "text": "and you",
+          "gloss": "conj. 和, 与\\n[计] 与 · pron. 你, 你们"
+        },
+        {
+          "text": "anything else",
+          "gloss": "pron. 任何事 · a. 别的, 其他的\\nadv. 另外, 否则, 不然"
+        },
+        {
+          "text": "are they the same",
+          "gloss": ""
+        },
+        {
+          "text": "are you going to attend their wedding",
+          "gloss": ""
+        },
+        {
+          "text": "are you married",
+          "gloss": ""
+        },
+        {
+          "text": "are you okay",
+          "gloss": ""
+        },
+        {
+          "text": "behind the bank",
+          "gloss": "adv. 在后地\\nprep. 在...背后 · art. 那 · n. 银行, 堤, 岸\\n[医] 库"
+        },
+        {
+          "text": "do you accept u s dollars",
+          "gloss": ""
+        },
+        {
+          "text": "do you have an appointment",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · art. 一 · n. 约会, 委任的职位, 委派\\n[经] 任命, 派, 指定"
+        },
+        {
+          "text": "do you have a problem",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · n. 问题, 难题\\na. 成问题的, 难处理的"
+        },
+        {
+          "text": "do you hear that",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · vt. 听到, 倾听, 听说, 审理\\nvi. 听见, 听 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "do you know what this means",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · v. 知道, 了解, 认识, 确信 · pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · pron. 这, 本\\na. 这, 本\\nadv. 这么 · n. 方法, 手段, 工具, 财产, 收入\\n[经] 方法, 手段, 工具"
+        },
+        {
+          "text": "do you know where my glasses are",
+          "gloss": ""
+        },
+        {
+          "text": "do you need anything else",
+          "gloss": "v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · pron. 任何事 · a. 别的, 其他的\\nadv. 另外, 否则, 不然"
+        },
+        {
+          "text": "how do you know",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · v. 做, 进行, 完成 · pron. 你, 你们 · v. 知道, 了解, 认识, 确信"
+        },
+        {
+          "text": "how is she",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 她"
+        },
+        {
+          "text": "how many",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 多数, 多数人\\na. 许多的\\npron. 许多"
+        },
+        {
+          "text": "how much is it",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · n. 大量, 许多, 重要的事\\na. 很多的, 重要的\\nadv. 多, 甚, 几乎 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "i have a lot of things to do",
+          "gloss": ""
+        },
+        {
+          "text": "in minutes",
+          "gloss": ""
+        },
+        {
+          "text": "is anyone else coming",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 任何人 · a. 别的, 其他的\\nadv. 另外, 否则, 不然 · n. 来临\\na. 就要来的, 接着的"
+        },
+        {
+          "text": "is everything ok",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 每件事物, 所有事物 · a. 好, 不错, 可以\\nadv. 好, 不错, 可以\\nn. 批准, 认可\\n[计] 确定"
+        },
+        {
+          "text": "is it far from here",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · a. 远的, 久远的, 遥远的\\nadv. 甚远地, 很, 到很深的程度, 到很远的距离 · prep. 从, 来自, 根据 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "is it raining",
+          "gloss": ""
+        },
+        {
+          "text": "is there anything cheaper",
+          "gloss": ""
+        },
+        {
+          "text": "is your son here",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 你的, 你们的 · n. 儿子, 女婿, 子孙\\n[法] 儿子, 女婿, 养子 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "should i wait",
+          "gloss": "aux. 应该, 将要 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 等待, 等候\\nvt. 等候, 期待, 延缓, 伺候, 推迟\\nvi. 等, 等候, 耽搁, 伺候用餐\\n[计] 等待"
+        },
+        {
+          "text": "the big one or the small one",
+          "gloss": ""
+        },
+        {
+          "text": "the cars are american",
+          "gloss": ""
+        },
+        {
+          "text": "were there any problems",
+          "gloss": ""
+        },
+        {
+          "text": "were you at the library last night",
+          "gloss": ""
+        },
+        {
+          "text": "what are you doing",
+          "gloss": ""
+        },
+        {
+          "text": "what are you thinking about",
+          "gloss": ""
+        },
+        {
+          "text": "what are you two talking about",
+          "gloss": ""
+        },
+        {
+          "text": "what did you do last night",
+          "gloss": ""
+        },
+        {
+          "text": "what do you have",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · v. 做, 进行, 完成 · pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经"
+        },
+        {
+          "text": "what happened",
+          "gloss": ""
+        },
+        {
+          "text": "what is it",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获"
+        },
+        {
+          "text": "what is that",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "what should i wear",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · aux. 应该, 将要 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 穿着, 戴, 使用, 耗损, 服装, 耐久性\\nvt. 穿着, 戴, 留(须、发等), 呈现, 磨损, 磨成, 耗损, 使疲乏, 消磨\\nvi. 磨损, 变旧, 耐久, 渐变, 渐渐消失"
+        },
+        {
+          "text": "what's in it",
+          "gloss": ""
+        },
+        {
+          "text": "what's the temperature",
+          "gloss": ""
+        },
+        {
+          "text": "what's this",
+          "gloss": ""
+        },
+        {
+          "text": "what's up",
+          "gloss": ""
+        },
+        {
+          "text": "what's going on",
+          "gloss": ""
+        },
+        {
+          "text": "where are you from",
+          "gloss": ""
+        },
+        {
+          "text": "where did it happen",
+          "gloss": ""
+        },
+        {
+          "text": "where have you been so long",
+          "gloss": ""
+        },
+        {
+          "text": "which is better the spaghetti or chicken salad",
+          "gloss": ""
+        },
+        {
+          "text": "which one do you want",
+          "gloss": "pron. 哪一个, 那一个 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · v. 做, 进行, 完成 · pron. 你, 你们 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少"
+        },
+        {
+          "text": "which one is cheaper",
+          "gloss": ""
+        },
+        {
+          "text": "which one is the best",
+          "gloss": "pron. 哪一个, 那一个 · n. 一(个)\\npron. 一, 任何人\\nnum. 一, 一个\\na. 一致的, 完整的 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · art. 那 · a. 最好的\\nadv. 最好地\\nn. 最好的人"
+        },
+        {
+          "text": "who are they",
+          "gloss": ""
+        },
+        {
+          "text": "who are you looking for",
+          "gloss": ""
+        },
+        {
+          "text": "who's calling",
+          "gloss": ""
+        },
+        {
+          "text": "who's that man over there",
+          "gloss": ""
+        },
+        {
+          "text": "who taught you that",
+          "gloss": "pron. 谁 · teach的过去式和过去分词 · pron. 你, 你们 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样"
+        },
+        {
+          "text": "why did you say that",
+          "gloss": ""
+        },
+        {
+          "text": "will you put this in the car for me",
+          "gloss": ""
+        },
+        {
+          "text": "you have a very nice car",
+          "gloss": "pron. 你, 你们 · vt. 有, 怀有, 拿, 进行\\naux. 已经 · 第一个字母 A · a. 真正的, 恰好的, 十足的, 特有的\\nadv. 非常, 完全 · a. 美好的, 和蔼的, 正派的, 做得好的, 精密的, 细微的, 挑剔的, 谨慎的 · n. 汽车, 客车\\n[机] 车"
+        },
+        {
+          "text": "dollars per hour",
+          "gloss": ""
+        },
+        {
+          "text": "are you waiting for someone",
+          "gloss": ""
+        },
+        {
+          "text": "he's an engineer",
+          "gloss": ""
+        },
+        {
+          "text": "he's very hard working",
+          "gloss": ""
+        },
+        {
+          "text": "i forget",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · vt. 忘记, 忽略, 忘\\nvi. 忘记"
+        },
+        {
+          "text": "i'm good",
+          "gloss": ""
+        },
+        {
+          "text": "i'm ready",
+          "gloss": ""
+        },
+        {
+          "text": "i've seen it",
+          "gloss": ""
+        },
+        {
+          "text": "what's the matter",
+          "gloss": ""
+        },
+        {
+          "text": "when do you arrive in the u s",
+          "gloss": ""
+        },
+        {
+          "text": "where did you put it",
+          "gloss": ""
+        },
+        {
+          "text": "where does it hurt",
+          "gloss": ""
+        },
+        {
+          "text": "come here",
+          "gloss": "vi. 过来, 来, 到达, 出现, 开始\\ninterj. 喂 · adv. 在这里, 此时, 这里\\nn. 这里"
+        },
+        {
+          "text": "does it often snow in the winter in massachusetts",
+          "gloss": ""
+        },
+        {
+          "text": "how's business",
+          "gloss": ""
+        },
+        {
+          "text": "is it close",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 结束, 完结\\na. 靠近的, 亲近的, 亲密的, 严密的, 关闭的, 狭窄的, 秘密的\\nvt. 关, 结束, 使靠近, 封闭, 使接近\\nvi. 关闭, 结束, 靠近\\nadv. 接近地, 紧密地\\n[计] 关闭"
+        },
+        {
+          "text": "is it ready",
+          "gloss": "be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 预备好的状态, 现款\\na. 准备好的, 备用的, 可以使用的\\nadv. 预先, 迅速\\nvt. 使准备好"
+        },
+        {
+          "text": "it costs dollars per hour",
+          "gloss": ""
+        },
+        {
+          "text": "it hurts here",
+          "gloss": ""
+        },
+        {
+          "text": "it's far from here",
+          "gloss": ""
+        },
+        {
+          "text": "it's north of here",
+          "gloss": ""
+        },
+        {
+          "text": "it's over there",
+          "gloss": ""
+        },
+        {
+          "text": "it's raining",
+          "gloss": ""
+        },
+        {
+          "text": "it's very important",
+          "gloss": ""
+        },
+        {
+          "text": "it will arrive shortly",
+          "gloss": "pron. 它\\n[计] 信息论, 输入终端, 智能终端, 内捕获 · n. 意志, 决心, 意愿, 意向, 干劲, 遗嘱\\nvt. 用意志的力量驱使, 决意, 愿意, 立遗嘱\\nvi. 下决心, 愿意\\naux. 将, 愿意, 必须 · vi. 到达, 抵达 · adv. 不久, 简短, 唐突地"
+        },
+        {
+          "text": "the roads are slippery",
+          "gloss": ""
+        },
+        {
+          "text": "amy is john's girlfriend",
+          "gloss": ""
+        },
+        {
+          "text": "he always does that for me",
+          "gloss": ""
+        },
+        {
+          "text": "he has a nice car",
+          "gloss": ""
+        },
+        {
+          "text": "he never gives me anything",
+          "gloss": ""
+        },
+        {
+          "text": "he said this is a nice place",
+          "gloss": ""
+        },
+        {
+          "text": "he's an american",
+          "gloss": ""
+        },
+        {
+          "text": "he's faster than me",
+          "gloss": ""
+        },
+        {
+          "text": "he thinks we don't want to go",
+          "gloss": ""
+        },
+        {
+          "text": "his son",
+          "gloss": "pron. 他的\\n[化] 组氨酸 · n. 儿子, 女婿, 子孙\\n[法] 儿子, 女婿, 养子"
+        },
+        {
+          "text": "how are your parents",
+          "gloss": ""
+        },
+        {
+          "text": "how do i use this",
+          "gloss": "adv. 如何, 怎样, 多少, 多么\\nn. 方式 · v. 做, 进行, 完成 · pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 使用, 习惯, 使用价值, 用法, 使用权\\nvt. 使用, 利用, 运用, 耗费\\nvi. 惯常 · pron. 这, 本\\na. 这, 本\\nadv. 这么"
+        },
+        {
+          "text": "i don't know",
+          "gloss": ""
+        },
+        {
+          "text": "i live in california",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · a. 活的, 生动的, 精力充沛的, 实况转播的\\nvi. 活, 生存, 居住\\nvt. 过着, 度过, 经历\\nadv. 实况地 · prep. 在...期间, 在...之内, 处于...之中, 从事于, 按照, 穿着\\nadv. 进入, 朝里, 在里面, 在屋里\\na. 在里面的, 在朝的\\nn. 执政者, 交情 · n. 加利福尼亚"
+        },
+        {
+          "text": "i'll talk to you soon",
+          "gloss": ""
+        },
+        {
+          "text": "i made a mistake",
+          "gloss": ""
+        },
+        {
+          "text": "i'm bored",
+          "gloss": ""
+        },
+        {
+          "text": "i need another key",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要, 必须, 缺乏\\nvt. 需要, 必需\\nvi. 贫困, 有必要\\naux. 需要 · a. 另外的, 再一的, 不同的\\npron. 又一个, 另一个, 类似的另一个 · n. 钥匙, 键, 解答, 关键, 要害, 基调, 线索, 答案, 暗礁\\nvt. 调音, 锁上, 提供线索\\nvi. 使用钥匙\\n[计] 键, 密钥"
+        },
+        {
+          "text": "i still have to brush my teeth and take a shower",
+          "gloss": ""
+        },
+        {
+          "text": "it's very windy",
+          "gloss": ""
+        },
+        {
+          "text": "it takes hours by car",
+          "gloss": ""
+        },
+        {
+          "text": "i've never done that",
+          "gloss": ""
+        },
+        {
+          "text": "i've worked there for five years",
+          "gloss": ""
+        },
+        {
+          "text": "i want to contact our embassy",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · n. 联系, 交际, 熟人, 接触\\nvi. 接触, 联系\\nvt. 使接触 · pron. 我们的 · n. 大使馆, 大使馆全体人员\\n[经] 大使馆"
+        },
+        {
+          "text": "i want to send this package to the united states",
+          "gloss": ""
+        },
+        {
+          "text": "i want to show you something",
+          "gloss": "pron. 我\\n[计] 电流, 中断, 指令, 指示符 · n. 需要的东西, 缺乏, 贫困, 需要\\nvt. 要, 希望, 应该, 缺少\\nvi. 生活困苦, 需要, 缺少 · prep. 到, 向, 趋于\\nadv. 向前 · n. 显示, 表现, 展览, 卖弄, 炫耀, 外观, 演出, 洋相\\nvt. 表示, 显示, 展现, 陈列, 演出, 表明, 指出, 带领\\nvi. 露面, 显现, 演出\\n[计] 显示 · pron. 你, 你们 · pron. 某事, 某物"
+        },
+        {
+          "text": "my car isn't working",
+          "gloss": ""
+        },
+        {
+          "text": "nobody is helping us",
+          "gloss": "n. 小人物, 无名小卒\\npron. 无人, 没有人 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 帮助, 协助, 一份 · pron. 我们\\n[经] 美国"
+        },
+        {
+          "text": "nobody is there right now",
+          "gloss": "n. 小人物, 无名小卒\\npron. 无人, 没有人 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · adv. 在那里 · n. 权利, 右边, 正义, 右派, 公正\\na. 正确的, 对的, 恰当的, 正常的, 正直的, 正面的, 右方的\\nadv. 正确地, 以有利结果, 一直, 直接, 向右\\nvt. 扶直, 整理, 纠正, 伸冤, 使昭雪\\nvi. 恢复平衡\\n[计] 右, 权利 · adv. 现在, 刚才, 目前\\nn. 现在\\na. 现在的\\nconj. 由于"
+        },
+        {
+          "text": "it seems she likes it",
+          "gloss": ""
+        },
+        {
+          "text": "some books",
+          "gloss": ""
+        },
+        {
+          "text": "someone does that for me",
+          "gloss": ""
+        },
+        {
+          "text": "someone is coming",
+          "gloss": "pron. 有人, 某人 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 来临\\na. 就要来的, 接着的"
+        },
+        {
+          "text": "tell him that i need to talk to him",
+          "gloss": ""
+        },
+        {
+          "text": "that car over there is mine",
+          "gloss": "a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 汽车, 客车\\n[机] 车 · adv. 结束, 越过, 从头到尾\\nprep. 在...之上, 遍于...之上, 越过\\na. 上面的\\nvt. 越过 · adv. 在那里 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 矿, 矿藏, 地雷\\nvt. 挖掘, 开采, 在...布雷, 破坏\\nvi. 开矿, 埋设地雷\\npron. 我的"
+        },
+        {
+          "text": "that looks old",
+          "gloss": ""
+        },
+        {
+          "text": "that's her book",
+          "gloss": ""
+        },
+        {
+          "text": "that's not enough",
+          "gloss": ""
+        },
+        {
+          "text": "the car is fixed",
+          "gloss": "art. 那 · n. 汽车, 客车\\n[机] 车 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 固定的, 不变的\\n[法] 固定的, 确定的, 不变的"
+        },
+        {
+          "text": "these books are ours",
+          "gloss": ""
+        },
+        {
+          "text": "the tv is broken",
+          "gloss": "art. 那 · 电视\\n[计] 电视, 转移向量 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 坏掉的, 打破的, 断掉的\\nbreak的过去分词"
+        },
+        {
+          "text": "they haven't met her yet",
+          "gloss": ""
+        },
+        {
+          "text": "they're waiting for us",
+          "gloss": ""
+        },
+        {
+          "text": "those men are speaking english",
+          "gloss": ""
+        },
+        {
+          "text": "what color is that car",
+          "gloss": "pron. 什么\\ninterj. 怎么, 多么\\na. 什么的\\nadv. 到什么程度 · n. 颜色, 面色, 颜料, 外貌\\nvt. 把...涂上颜色, 粉饰, 使脸红, 歪曲\\nvi. 变色 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · a. 那, 那个\\nconj. 以致, 因为\\npron. 那\\nadv. 那么, 那样 · n. 汽车, 客车\\n[机] 车"
+        },
+        {
+          "text": "where is main street",
+          "gloss": "adv. 在哪里\\npron. 哪里\\nn. 地点 · be的现在式第三人称\\n[计] 加下标次序, 信息系统, 国际标准, 中间系统 · n. 主要部分, 干线, 体力, 力量, 主群组\\na. 主要的, 重要的, 全力的\\n[计] 主群组 · n. 街道, 马路, 街区\\na. 街道的"
+        },
+        {
+          "text": "you're right",
+          "gloss": ""
+        },
+        {
+          "text": "is it raining outside",
+          "gloss": ""
+        },
+        {
+          "text": "have you seen my keys",
+          "gloss": ""
+        },
+        {
+          "text": "do you have any plans for the weekend",
+          "gloss": ""
+        },
+        {
+          "text": "have you heard the latest news",
+          "gloss": ""
+        },
+        {
+          "text": "i'm excited for the upcoming vacation",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite book",
+          "gloss": ""
+        },
+        {
+          "text": "let's go for a hike this weekend",
+          "gloss": ""
+        },
+        {
+          "text": "i'm thinking of adopting a pet",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever been skydiving",
+          "gloss": ""
+        },
+        {
+          "text": "i'm learning how to play the guitar",
+          "gloss": ""
+        },
+        {
+          "text": "i'm craving some ice cream right now",
+          "gloss": ""
+        },
+        {
+          "text": "let's go shopping for new clothes",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite type of music",
+          "gloss": ""
+        },
+        {
+          "text": "i need to renew my driver's license",
+          "gloss": ""
+        },
+        {
+          "text": "let's organize a game night with friends",
+          "gloss": ""
+        },
+        {
+          "text": "i'm considering starting a new hobby",
+          "gloss": ""
+        },
+        {
+          "text": "let's go to the beach this summer",
+          "gloss": ""
+        },
+        {
+          "text": "i'm thinking of starting a garden",
+          "gloss": ""
+        },
+        {
+          "text": "let's have a barbecue in the backyard",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever been to a music festival",
+          "gloss": ""
+        },
+        {
+          "text": "i'm planning to redecorate my bedroom",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite holiday destination",
+          "gloss": ""
+        },
+        {
+          "text": "do you enjoy going to concerts",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever gone camping",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite outdoor activity",
+          "gloss": ""
+        },
+        {
+          "text": "i'm considering taking up yoga",
+          "gloss": ""
+        },
+        {
+          "text": "what's your favorite childhood memory",
+          "gloss": ""
+        },
+        {
+          "text": "let's have a movie marathon this weekend",
+          "gloss": ""
+        },
+        {
+          "text": "have you ever tried rock climbing",
+          "gloss": "vt. 有, 怀有, 拿, 进行\\naux. 已经 · pron. 你, 你们 · adv. 曾经, 究竟, 永远 · a. 试验过的, 可靠的\\n[法] 已经审讯的, 已经查验的 · n. 岩石, 岩礁, 石头, 基石, 暗礁, 摇动, 摇滚乐\\nvt. 摇摆, 摇动, 使摇晃, 使动摇\\nvi. 摇, 摇动 · a. 攀缘而登的, 上升的\\nn. 攀登"
+        },
+        {
+          "text": "i'm thinking of volunteering at a local shelter",
+          "gloss": ""
+        },
+        {
+          "text": "do you enjoy going to art galleries",
+          "gloss": ""
+        }
+      ]
+    }
+  ]
+}
