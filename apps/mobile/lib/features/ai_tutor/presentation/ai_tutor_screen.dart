@@ -32,6 +32,8 @@ class _StarterMaterial {
 }
 
 /// Native AI tutor MVP: ECS ask → guided lesson → today record.
+///
+/// Replaces the temporary WebView DeepTutor harness for shippable MVP.
 class AiTutorScreen extends ConsumerStatefulWidget {
   const AiTutorScreen({
     this.materialId = '',
@@ -150,23 +152,24 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       ];
       await Future.wait(jobs);
     } finally {
-      if (!mounted) return;
-      final String focus = _materialId.isEmpty
-          ? '通用答疑'
-          : '${_materialType.isEmpty ? '素材' : _materialType}/$_materialId';
-      _turns
-        ..clear()
-        ..add(
-          _ChatTurn(
-            role: 'assistant',
-            text:
-                '你好，我是 AI 导师。当前焦点：$focus。\n可以问用法、对比近义，或点下方「数字人精讲」走完一轮跟读。',
-          ),
-        );
-      setState(() {
-        _booting = false;
-        _status = _todayOralLabel();
-      });
+      if (mounted) {
+        final String focus = _materialId.isEmpty
+            ? '通用答疑'
+            : '${_materialType.isEmpty ? '素材' : _materialType}/$_materialId';
+        _turns
+          ..clear()
+          ..add(
+            _ChatTurn(
+              role: 'assistant',
+              text:
+                  '你好，我是 AI 导师。当前焦点：$focus。\n可以问用法、对比近义，或点下方「数字人精讲」走完一轮跟读。',
+            ),
+          );
+        setState(() {
+          _booting = false;
+          _status = _todayOralLabel();
+        });
+      }
     }
   }
 
@@ -381,7 +384,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
             busy: _busy,
             onGuided: () => unawaited(_openGuided()),
             onQuiz: () => unawaited(_generateQuiz()),
-            onGoal: () => context.push('/learning-goal'),
+            onGoal: () => unawaited(context.push('/learning-goal')),
           ),
           SafeArea(
             top: false,

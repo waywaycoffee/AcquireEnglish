@@ -371,7 +371,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       final String todayLine = today == null
           ? '跟读成绩已回写。可以返回内容页，或去 AI 导师继续深挖。'
           : '今日记录：精讲节点 ${today['dh_nodes'] ?? 0}，'
-              '完成会话 ${today['dh_sessions'] ?? 0}。'
+              ' 完成会话 ${today['dh_sessions'] ?? 0}。'
               '${today['guided_done'] == true ? ' 口语轨道已勾选。' : ''}';
       return _MessagePane(
         title: '本次讲解完成',
