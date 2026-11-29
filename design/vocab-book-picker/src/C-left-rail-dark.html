@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#1A1C20;color:#F3F4F6;
+ font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Songti SC","Noto Serif SC",serif}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:15px;font-weight:600}
+.hdr{display:flex;align-items:center;padding:6px 12px 0 8px;height:52px}
+.hdr .back{width:36px;height:36px;display:grid;place-items:center;color:#F26D5B;font-size:22px}
+.hdr h1{font-size:26px;font-weight:800;letter-spacing:1px;flex:1;margin-left:2px}
+.ic{width:38px;height:38px;border-radius:12px;background:#22252E;border:1px solid #343845;display:grid;place-items:center;margin-left:8px;color:#F3F4F6}
+.ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.search{margin:10px 16px 0;height:42px;border-radius:14px;background:#22252E;border:1px solid #343845;display:flex;align-items:center;padding:0 14px;color:#9AA0AE;font-size:14px;gap:8px}
+.search svg{width:18px;height:18px;stroke:#9AA0AE;fill:none;stroke-width:2;stroke-linecap:round}
+.chips{display:flex;gap:8px;padding:12px 16px 4px;overflow:hidden;white-space:nowrap}
+.chip{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:#22252E;border:1px solid #343845;color:#9AA0AE}
+.chip.on{background:#F26D5B;border-color:#F26D5B;color:#fff;font-weight:800}
+.cover{position:relative;border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.45);flex:none}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 60%,rgba(0,0,0,0));z-index:2}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.12));pointer-events:none}
+.cover .in{position:absolute;inset:0;padding:12% 11% 10% 17%;display:flex;flex-direction:column;color:#fff}
+.cover .tag{font-size:9px;font-weight:800;letter-spacing:.6px;opacity:.85}
+.cover .ti{flex:1;display:flex;align-items:center;font-family:"Songti SC",serif;font-weight:800;line-height:1.18}
+.cover .ln{height:2px;width:28%;background:rgba(255,255,255,.55);border-radius:2px;margin-bottom:6px}
+.cover .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.35);z-index:3}
+.cover .bar i{display:block;height:100%;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:#F26D5B;color:#fff;font-weight:800;font-size:14px;padding:0 16px;height:38px}
+.btn.ghost{background:#3D2A28;color:#F26D5B}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:#3D2A28;color:#F26D5B}
+.pill.teal{background:#1E3A33;color:#40C4AA}
+.pill.gray{background:#2A2E38;color:#9AA0AE}
+.prog{height:5px;border-radius:5px;background:#2A2E38;overflow:hidden}
+.prog i{display:block;height:100%;background:#F26D5B;border-radius:5px}
+.sub{color:#9AA0AE}
+.note{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10px;color:#9AA0AE;opacity:.0}
+</style></head><body><div style="position:relative;width:390px;height:844px;overflow:hidden"><div class="sb"><span>9:41</span><span>● ▮▮▮ ▭</span></div>
+<div class="hdr"><div class="back">‹</div><h1 class="serif">词书</h1>
+<div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 01-.5-9A6 6 0 0118 9.5 4 4 0 0117.5 18H7z"/><path d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div></div>
+<div style="margin:6px 16px 0;padding:14px;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,#F26D5B,color-mix(in srgb,#F26D5B 55%,#000));color:#fff;display:flex;gap:14px;align-items:center;box-shadow:0 6px 14px rgba(0,0,0,.45)">
+ <div class="cover" style="width:64px;height:90px;background:linear-gradient(135deg,#40C4AA,color-mix(in srgb,#40C4AA 62%,#000))">
+  <div class="in"><div class="tag">CET-4</div><div class="ti" style="font-size:10px"><span><div class="ln"></div>四级核心词汇</span></div></div>
+  </div>
+ <div style="flex:1">
+  <div style="font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85">正在背 · 大学四级</div>
+  <div class="serif" style="font-size:19px;font-weight:800;margin-top:3px">四级核心词汇</div>
+  <div style="font-size:12px;opacity:.9;margin-top:2px">已学 1,710 / 4,500 · 38%</div>
+  <div style="margin-top:9px;display:inline-flex;height:32px;padding:0 16px;border-radius:11px;background:#fff;color:#F26D5B;font-weight:800;font-size:13px;align-items:center">继续背词</div>
+ </div>
+</div>
+<div style="display:flex;margin-top:14px;height:600px">
+ <div style="width:68px;flex:none;padding:0 0 0 8px;display:flex;flex-direction:column;gap:4px">
+  <div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">我的<span style="display:block;font-size:10px;font-weight:700;margin-top:1px;opacity:.8">5</span></div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">句型</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">拼读</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">小学</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">初中</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">高中</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">原版</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">国际测评</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:800;background:#3D2A28;color:#F26D5B"><i style="position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#F26D5B"></i>大学</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">出国</div><div style="position:relative;text-align:center;padding:11px 0;border-radius:12px;font-size:13px;font-weight:600;background:transparent;color:#9AA0AE">职业</div>
+ </div>
+ <div style="flex:1;min-width:0;padding-left:10px;overflow:hidden">
+  <div class="search" style="margin:0 12px 0 0;height:38px"><span style="width:18px;height:18px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>搜索词书，如 四级 / 人教版</div>
+  
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 12px 0 0"><div style="font-size:15px;font-weight:800">CET-4 / CET-6</div><div class="sub" style="font-size:11.5px">全部 12 本 ›</div></div>
+<div style="display:flex;gap:12px;padding:9px 0 0;overflow:hidden"><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#40C4AA,color-mix(in srgb,#40C4AA 62%,#000))">
+  <div class="in"><div class="tag">CET-4</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>四级核心词汇</span></div></div>
+  <div class="bar"><i style="width:38%"></i></div></div>
+ <div style="position:absolute;right:4px;bottom:9px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#40C4AA"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">四级核心词汇</div><div class="sub" style="font-size:10px;margin-top:2px">4,500 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#4B8EFF,color-mix(in srgb,#4B8EFF 62%,#000))">
+  <div class="in"><div class="tag">CET-6</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>六级高频词汇</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">六级高频词汇</div><div class="sub" style="font-size:10px;margin-top:2px">5,200 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#CFA03C,color-mix(in srgb,#CFA03C 62%,#000))">
+  <div class="in"><div class="tag">KET</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>剑桥 KET 词汇</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">剑桥 KET 词汇</div><div class="sub" style="font-size:10px;margin-top:2px">1,500 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#40C4AA,color-mix(in srgb,#40C4AA 62%,#000))">
+  <div class="in"><div class="tag">PET</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>剑桥 PET 词汇</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">剑桥 PET 词汇</div><div class="sub" style="font-size:10px;margin-top:2px">2,800 词</div></div></div></div>
+  
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 12px 0 0"><div style="font-size:15px;font-weight:800">考研 · 研究生</div><div class="sub" style="font-size:11.5px">全部 7 本 ›</div></div>
+<div style="display:flex;gap:12px;padding:9px 0 0;overflow:hidden"><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#5E2430,color-mix(in srgb,#5E2430 62%,#000))">
+  <div class="in"><div class="tag">考研</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>考研英语5500</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">考研英语5500</div><div class="sub" style="font-size:10px;margin-top:2px">5,500 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#5E2430,color-mix(in srgb,#5E2430 62%,#000))">
+  <div class="in"><div class="tag">GRE</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>GRE 红宝书</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">GRE 红宝书</div><div class="sub" style="font-size:10px;margin-top:2px">7,500 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#55602E,color-mix(in srgb,#55602E 62%,#000))">
+  <div class="in"><div class="tag">SAT</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>SAT 高频词</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">SAT 高频词</div><div class="sub" style="font-size:10px;margin-top:2px">3,200 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#3D2A28,color-mix(in srgb,#3D2A28 62%,#000))">
+  <div class="in"><div class="tag">BEC</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>商务英语 BEC</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">商务英语 BEC</div><div class="sub" style="font-size:10px;margin-top:2px">3,300 词</div></div></div></div>
+  
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 12px 0 0"><div style="font-size:15px;font-weight:800">开源书架</div><div class="sub" style="font-size:11.5px">全部 9 本 ›</div></div>
+<div style="display:flex;gap:12px;padding:9px 0 0;overflow:hidden"><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#1F4F55,color-mix(in srgb,#1F4F55 62%,#000))">
+  <div class="in"><div class="tag">Think</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>Think 1 原版教材</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">Think 1 原版教材</div><div class="sub" style="font-size:10px;margin-top:2px">1,100 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#1F4F55,color-mix(in srgb,#1F4F55 62%,#000))">
+  <div class="in"><div class="tag">IELTS</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>雅思核心词汇</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">雅思核心词汇</div><div class="sub" style="font-size:10px;margin-top:2px">4,800 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#3D2A28,color-mix(in srgb,#3D2A28 62%,#000))">
+  <div class="in"><div class="tag">TOEFL</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>托福 TOEFL 词汇</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">托福 TOEFL 词汇</div><div class="sub" style="font-size:10px;margin-top:2px">5,600 词</div></div><div style="width:80px;flex:none"><div style="position:relative"><div class="cover" style="width:80px;height:110px;background:linear-gradient(135deg,#CFA03C,color-mix(in srgb,#CFA03C 62%,#000))">
+  <div class="in"><div class="tag">中考</div><div class="ti" style="font-size:13px"><span><div class="ln"></div>中考必背1600</span></div></div>
+  </div>
+ <div style="position:absolute;right:4px;bottom:5px;z-index:4;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55)"><svg style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div></div>
+ <div style="font-size:12px;font-weight:800;margin-top:7px;line-height:1.25;height:30px;overflow:hidden">中考必背1600</div><div class="sub" style="font-size:10px;margin-top:2px">1,600 词</div></div></div></div>
+ </div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(transparent,#1A1C20 85%)"></div></div></body></html>
