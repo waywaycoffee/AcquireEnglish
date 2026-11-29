@@ -132,6 +132,7 @@ List<ReadingIPlus1Match> rankDocsForIPlus1({
           focus: focus,
         ),
   ];
+  final Map<ReadingDoc, int> wordCounts = <ReadingDoc, int>{};
   scored.sort((ReadingIPlus1Match a, ReadingIPlus1Match b) {
     final int byFit = b.fitness.compareTo(a.fitness);
     if (byFit != 0) return byFit;
@@ -143,7 +144,9 @@ List<ReadingIPlus1Match> rankDocsForIPlus1({
     if (aDone != bDone) return aDone ? 1 : -1;
     final int byBand = a.band.index.compareTo(b.band.index);
     if (byBand != 0) return byBand;
-    return a.doc.wordCount.compareTo(b.doc.wordCount);
+    final int aWords = wordCounts.putIfAbsent(a.doc, () => a.doc.wordCount);
+    final int bWords = wordCounts.putIfAbsent(b.doc, () => b.doc.wordCount);
+    return aWords.compareTo(bWords);
   });
   if (scored.length <= limit) return scored;
   return scored.sublist(0, limit);

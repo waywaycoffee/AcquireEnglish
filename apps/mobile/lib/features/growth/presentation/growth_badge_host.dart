@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/app_router.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/growth_badge_catalog.dart';
@@ -33,18 +34,26 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
         _celebrationBusy = true;
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           if (!mounted) return;
-          final String action = await showBadgeUnlockCelebration(
-            context,
-            badge: active,
-          );
-          await ref
-              .read(growthBadgeControllerProvider.notifier)
-              .markCelebrated(active.id);
-          if (!mounted) return;
-          if (action == 'wall') {
-            context.go('${AppNavDestination.growth.route}?badges=1');
+          final GoRouter router = ref.read(goRouterProvider);
+          final BuildContext? dialogContext =
+              router.routerDelegate.navigatorKey.currentState?.overlay?.context;
+          try {
+            if (dialogContext == null || !dialogContext.mounted) return;
+            final String action = await showBadgeUnlockCelebration(
+              dialogContext,
+              badge: active,
+            );
+            if (!mounted) return;
+            await ref
+                .read(growthBadgeControllerProvider.notifier)
+                .markCelebrated(active.id);
+            if (mounted && action == 'wall') {
+              router.go('${AppNavDestination.growth.route}?badges=1');
+            }
+          } finally {
+            _celebrationBusy = false;
           }
-          setState(() => _celebrationBusy = false);
+          if (!mounted) return;
           final GrowthBadgeView? nextBadge =
               ref.read(growthBadgeControllerProvider).activeCelebration;
           if (nextBadge != null) {
