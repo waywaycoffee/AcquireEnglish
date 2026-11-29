@@ -21,6 +21,9 @@ class WechatPayHelper {
     String signType = 'RSA',
     Duration timeout = const Duration(minutes: 3),
   }) async {
+    if (!WechatAuthHelper.isPlatformSupported) {
+      throw StateError('当前系统暂不支持微信支付。');
+    }
     if (appId.trim().isEmpty) throw StateError('服务端未配置微信支付 AppID');
     final bool registered = await _fluwx.registerApi(
       appId: appId.trim(),

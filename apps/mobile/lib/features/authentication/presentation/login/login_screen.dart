@@ -75,7 +75,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AsyncValue<AuthUiModel> authAsync = ref.watch(loginControllerProvider);
+    final AsyncValue<AuthUiModel> authAsync = ref.watch(
+      loginControllerProvider,
+    );
     ref.listen(loginControllerProvider, (
       AsyncValue<AuthUiModel>? previous,
       AsyncValue<AuthUiModel> next,
@@ -92,6 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final bool showPassword = authAsync.value?.showPassword ?? false;
     // True only when App was built without WECHAT_APP_ID dart-define.
     final bool wechatMock = !WechatAuthHelper.isConfigured;
+    final bool wechatSupported = WechatAuthHelper.isPlatformSupported;
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
@@ -119,7 +122,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              '用真实视频练听力与跟读。微信一键登录，未注册也会自动开号。',
+              wechatSupported
+                  ? '用真实视频练听力与跟读。微信一键登录，未注册也会自动开号。'
+                  : '用真实视频练听力与跟读。请使用手机号或邮箱登录。',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -129,80 +134,87 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             ),
             const SizedBox(height: 28),
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: _submitting ? null : _openWechat,
-                borderRadius: BorderRadius.circular(24),
-                child: Ink(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: <Color>[
-                        Color(0xFF07C160),
-                        Color(0xFF06AD56),
+            Opacity(
+              opacity: wechatSupported ? 1 : 0.45,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  key: const ValueKey<String>('login_wechat_card'),
+                  onTap: (_submitting || !wechatSupported) ? null : _openWechat,
+                  borderRadius: BorderRadius.circular(24),
+                  child: Ink(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: <Color>[Color(0xFF07C160), Color(0xFF06AD56)],
+                      ),
+                      boxShadow: const <BoxShadow>[
+                        BoxShadow(
+                          color: Color(0x4006AD56),
+                          blurRadius: 18,
+                          offset: Offset(0, 10),
+                        ),
                       ],
                     ),
-                    boxShadow: const <BoxShadow>[
-                      BoxShadow(
-                        color: Color(0x4006AD56),
-                        blurRadius: 18,
-                        offset: Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
-                    child: Row(
-                      children: <Widget>[
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(18),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
+                      child: Row(
+                        children: <Widget>[
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: const Icon(
+                              Icons.chat_bubble_rounded,
+                              color: Colors.white,
+                              size: 28,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.chat_bubble_rounded,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  !wechatSupported
+                                      ? WechatAuthHelper.unsupportedLoginTitle
+                                      : (wechatMock
+                                            ? '微信登录 / 注册（模拟）'
+                                            : '微信一键登录 / 注册'),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  !wechatSupported
+                                      ? WechatAuthHelper.unsupportedLoginMessage
+                                      : (wechatMock
+                                            ? '开发环境：进入授权模拟页完成登录'
+                                            : '跳转微信授权，新用户自动创建账号'),
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.9),
+                                    fontSize: 13,
+                                    height: 1.35,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.arrow_forward_rounded,
                             color: Colors.white,
-                            size: 28,
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                wechatMock ? '微信登录 / 注册（模拟）' : '微信一键登录 / 注册',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                wechatMock
-                                    ? '开发环境：进入授权模拟页完成登录'
-                                    : '跳转微信授权，新用户自动创建账号',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                  fontSize: 13,
-                                  height: 1.35,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Icon(
-                          Icons.arrow_forward_rounded,
-                          color: Colors.white,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -245,9 +257,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     color: AppDesignTokens.brandGreenDark,
                     onTap: _submitting
                         ? null
-                        : () => setState(
-                              () => _showEmailForm = !_showEmailForm,
-                            ),
+                        : () =>
+                              setState(() => _showEmailForm = !_showEmailForm),
                   ),
                 ),
               ],
@@ -392,9 +403,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     hintText: hint,
     hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
     filled: true,
-    fillColor: AppDesignTokens.isDark
-        ? AppDesignTokens.softGray
-        : Colors.white,
+    fillColor: AppDesignTokens.isDark ? AppDesignTokens.softGray : Colors.white,
     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),

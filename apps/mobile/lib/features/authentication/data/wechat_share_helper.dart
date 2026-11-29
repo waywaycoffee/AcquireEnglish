@@ -6,10 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'wechat_auth_helper.dart';
 
-enum WechatShareChannel {
-  moments,
-  systemFallback,
-}
+enum WechatShareChannel { moments, systemFallback }
 
 class WechatShareOutcome {
   const WechatShareOutcome({
@@ -65,7 +62,7 @@ class WechatShareHelper {
       } catch (_) {}
     }
 
-    if (WechatAuthHelper.isConfigured) {
+    if (WechatAuthHelper.isPlatformSupported && WechatAuthHelper.isConfigured) {
       try {
         await WechatAuthHelper.ensureRegistered();
         final bool installed = await _fluwx.isWeChatInstalled;
@@ -128,7 +125,7 @@ class WechatShareHelper {
       );
     }
 
-    if (WechatAuthHelper.isConfigured) {
+    if (WechatAuthHelper.isPlatformSupported && WechatAuthHelper.isConfigured) {
       try {
         await WechatAuthHelper.ensureRegistered();
         final bool installed = await _fluwx.isWeChatInstalled;
