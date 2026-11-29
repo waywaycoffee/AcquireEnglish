@@ -128,5 +128,19 @@ void main() {
       ),
       'NCE2',
     );
+    expect(
+      inferLilinjiExamTag(
+        path: '8.国际英语/剑桥国际英语教程1.xlsx',
+        name: '剑桥国际英语教程1.xlsx',
+      ),
+      'ORIGINAL',
+    );
+    expect(
+      inferLilinjiExamTag(
+        path: '7.雅思/雅思词汇真经.xlsx',
+        name: '雅思词汇真经.xlsx',
+      ),
+      'IELTS',
+    );
   });
 }

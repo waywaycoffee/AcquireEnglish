@@ -40,6 +40,7 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
   String? _catalogError;
   String? _downloadingId;
   int _catalogRequestVersion = 0;
+  late final TextEditingController _browseQuery;
 
   SyllabusBookCategory get _category =>
       SyllabusBookCategory.tabs[_tabController.index];
@@ -56,11 +57,13 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       vsync: this,
       initialIndex: SyllabusBookCategory.tabs.indexOf(initial),
     );
+    _browseQuery = TextEditingController();
     unawaited(_loadCatalog());
   }
 
   @override
   void dispose() {
+    _browseQuery.dispose();
     _tabController.dispose();
     super.dispose();
   }
@@ -82,9 +85,10 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       });
     } catch (e) {
       if (!mounted || version != _catalogRequestVersion) return;
+      debugPrint('加载书库失败：$e');
       setState(() {
         _catalogLoading = false;
-        _catalogError = '加载书库失败：$e';
+        _catalogError = '书库暂时不可用，请稍后重试';
       });
     }
   }
@@ -140,6 +144,19 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
     final List<_BrowseEntry> entries = <_BrowseEntry>[];
     final List<ServerSyllabusCatalogItem> cloud =
         _catalog?.items ?? const <ServerSyllabusCatalogItem>[];
+    final String query = _browseQuery.text.trim().toLowerCase();
+    final List<String> tokens = query
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toList();
+    bool matches(String haystack) {
+      if (tokens.isEmpty) return true;
+      final String hay = haystack.toLowerCase();
+      for (final String token in tokens) {
+        if (!hay.contains(token)) return false;
+      }
+      return true;
+    }
     for (final ServerSyllabusCatalogItem item in cloud) {
       final SyllabusBookCategory bucket = classifySyllabusBookCategory(
         title: item.title,
@@ -151,28 +168,42 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       final bool busy = _downloadingId == item.id;
       final String tag =
           item.examTag.isNotEmpty ? item.examTag : item.kind.labelCn;
+      final String subtitle = downloaded
+          ? '$tag · 已在书架'
+          : '$tag · ${item.wordCount} ${item.unitLabel}';
+      if (!matches('$item.title $subtitle')) {
+        continue;
+      }
       entries.add(
         _BrowseEntry(
           title: item.title,
-          subtitle: downloaded
-              ? '$tag · 已在书架'
-              : '$tag · ${item.wordCount} ${item.unitLabel}',
+          subtitle: subtitle,
+          badge: tag,
           busy: busy,
           onTap: () => unawaited(_openCloudBook(item)),
         ),
       );
     }
+    entries.sort(
+      (_BrowseEntry a, _BrowseEntry b) => a.title.compareTo(b.title),
+    );
     for (final LilinjiCategory cat in widget.selectForStudy ? const <LilinjiCategory>[] : kLilinjiCategories) {
+      if (kLilinjiCloudMirroredPaths.contains(cat.path)) continue;
       final SyllabusBookCategory bucket = classifySyllabusBookCategory(
         title: cat.title,
         examTag: cat.tag,
         path: cat.path,
       );
       if (bucket != category) continue;
+      final String subtitle = '${cat.tag} · 打开书架';
+      if (!matches('${cat.title} $subtitle')) {
+        continue;
+      }
       entries.add(
         _BrowseEntry(
           title: cat.title,
-          subtitle: '${cat.tag} · 打开书架',
+          subtitle: subtitle,
+          badge: cat.tag,
           busy: false,
           onTap: () {
             context.push(
@@ -481,6 +512,37 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
                         ),
                       ),
                     ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                    child: TextField(
+                      controller: _browseQuery,
+                      onChanged: (_) => setState(() {}),
+                      style: TextStyle(color: theme.title, fontSize: 14),
+                      cursorColor: theme.accent,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        hintText: '搜索词书，如 人教版 七年级',
+                        hintStyle: TextStyle(
+                          color: theme.subtitle,
+                          fontSize: 13,
+                        ),
+                        prefixIcon: Icon(
+                          Icons.search_rounded,
+                          color: theme.subtitle,
+                          size: 20,
+                        ),
+                        filled: true,
+                        fillColor: theme.card,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                  ),
                   Expanded(
                     child: _catalogLoading && _catalog == null
                         ? const Center(child: CircularProgressIndicator())
@@ -521,6 +583,9 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
                                       in SyllabusBookCategory.tabs)
                                     _CategoryBookList(
                                       theme: theme,
+                                      emptyLabel: _browseQuery.text.trim().isEmpty
+                                          ? '本分类暂无词书'
+                                          : '没有匹配的词书',
                                       entries: _browseEntriesFor(cat, state),
                                     ),
                                 ],
@@ -537,17 +602,19 @@ class _CategoryBookList extends StatelessWidget {
   const _CategoryBookList({
     required this.theme,
     required this.entries,
+    this.emptyLabel = '本分类暂无词书',
   });
 
   final WordBookLibraryTheme theme;
   final List<_BrowseEntry> entries;
+  final String emptyLabel;
 
   @override
   Widget build(BuildContext context) {
     if (entries.isEmpty) {
       return Center(
         child: Text(
-          '本分类暂无词书',
+          emptyLabel,
           style: TextStyle(fontSize: 13, color: theme.subtitle),
         ),
       );
@@ -569,10 +636,12 @@ class _BrowseEntry {
     required this.subtitle,
     required this.busy,
     required this.onTap,
+    this.badge = '',
   });
 
   final String title;
   final String subtitle;
+  final String badge;
   final bool busy;
   final VoidCallback onTap;
 }
@@ -592,9 +661,16 @@ class _BrowseRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         onTap: entry.busy ? null : entry.onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
           child: Row(
             children: <Widget>[
+              WordBookCover(
+                title: entry.title,
+                badge: entry.badge,
+                width: 42,
+                height: 64,
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

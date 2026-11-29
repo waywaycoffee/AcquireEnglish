@@ -77,6 +77,31 @@ const List<LilinjiCatalogEntry> kCambridgeCuratedBooks = <LilinjiCatalogEntry>[
   ),
 ];
 
+/// Vault folders already copied into the cloud syllabus catalog.
+/// The shelf lists those books directly and does not also show「打开书架」.
+const Set<String> kLilinjiCloudMirroredPaths = <String>{
+  '1.全国各大教材版本中小学同步',
+  '2.中考',
+  '2.高考',
+  '__curated__/cambridge',
+  '3.大学英语',
+  '3.四级',
+  '3.专四',
+  '4.六级',
+  '4.专八',
+  '5.考研',
+  '6.研究生',
+  '6.考博',
+  '7.雅思',
+  '7.托福',
+  '8.商务英语',
+  '8.国际英语',
+  '8.新世纪英专',
+  '8.新概念英语',
+  '9.其他（更多）',
+  '9.扇贝英语（IT）',
+};
+
 /// Root-shelf shortcuts for the books users ask for most.
 const List<LilinjiCatalogEntry> kLilinjiFeaturedBooks = <LilinjiCatalogEntry>[
   ...kCambridgeCuratedBooks,
@@ -188,6 +213,22 @@ String inferLilinjiExamTag({
   if (hay.contains('pets')) return 'PETS';
   if (RegExp(r'(^|[^a-z])fce([^a-z]|$)').hasMatch(hay) || hay.contains('fce')) {
     return 'FCE';
+  }
+  if (hay.contains('雅思') || RegExp(r'(^|[^a-z])ielts([^a-z]|$)').hasMatch(hay)) {
+    return 'IELTS';
+  }
+  if (hay.contains('托福') || RegExp(r'(^|[^a-z])toefl([^a-z]|$)').hasMatch(hay)) {
+    return 'TOEFL';
+  }
+  if (hay.contains('8.国际英语') ||
+      hay.contains('power up') ||
+      hay.contains('国家地理') ||
+      hay.contains('national geographic') ||
+      hay.contains('side by side') ||
+      hay.contains('剑桥国际英语教程') ||
+      hay.contains('朗文国际英语教程') ||
+      RegExp(r'(^|[^a-z])think([^a-z]|$)').hasMatch(hay)) {
+    return 'ORIGINAL';
   }
   if (hay.contains('新概念') || hay.contains('nce')) {
     if (hay.contains('青少') || hay.contains('入门')) return 'NCE-YLE';

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('SyllabusBookCategory.tabs', () {
-    test('exactly 8 tabs in required order', () {
+    test('exactly 10 tabs in required order', () {
       expect(
         SyllabusBookCategory.tabs.map((e) => e.label).toList(),
         const <String>[
@@ -13,6 +13,8 @@ void main() {
           '小学',
           '初中',
           '高中',
+          '原版教材',
+          '国际语言测评',
           '大学',
           '出国',
           '职业',
@@ -129,11 +131,11 @@ void main() {
       );
       expect(
         classifySyllabusBookCategory(title: '雅思核心', examTag: 'IELTS'),
-        SyllabusBookCategory.abroad,
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(title: '托福核心', examTag: 'TOEFL'),
-        SyllabusBookCategory.abroad,
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(
@@ -168,7 +170,7 @@ void main() {
           examTag: 'IELTS',
           path: '7.雅思',
         ),
-        SyllabusBookCategory.abroad,
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(
@@ -184,21 +186,28 @@ void main() {
           examTag: 'CAMBRIDGE',
           path: '__curated__/cambridge',
         ),
-        SyllabusBookCategory.abroad,
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(
           title: 'KET核心词 巧记速练',
           examTag: 'KET',
         ),
-        SyllabusBookCategory.primary,
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(
           title: 'PET核心词 巧记速练',
           examTag: 'PET',
         ),
-        SyllabusBookCategory.junior,
+        SyllabusBookCategory.intlExam,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: 'FCE核心词 巧记速练',
+          examTag: 'FCE',
+        ),
+        SyllabusBookCategory.intlExam,
       );
       expect(
         classifySyllabusBookCategory(
@@ -213,6 +222,73 @@ void main() {
           examTag: 'NCE2',
         ),
         SyllabusBookCategory.college,
+      );
+    });
+
+    test('publisher grade titles land in 小初高', () {
+      expect(
+        classifySyllabusBookCategory(
+          title: '牛津上海版七年级上册',
+          examTag: 'JH',
+        ),
+        SyllabusBookCategory.junior,
+      );
+      expect(
+        classifySyllabusBookCategory(title: '冀教版三年级起点七年级上册'),
+        SyllabusBookCategory.junior,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '人教版一年级起点一年级上',
+          examTag: 'PEP',
+        ),
+        SyllabusBookCategory.primary,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '人教版高中英语必修第一册',
+          examTag: 'SH',
+        ),
+        SyllabusBookCategory.senior,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '初中英语大纲词汇',
+          examTag: 'ZK',
+        ),
+        SyllabusBookCategory.junior,
+      );
+    });
+
+    test('original courses stay out of 出国 and 大学', () {
+      expect(
+        classifySyllabusBookCategory(title: 'Think 2', examTag: 'ORIGINAL'),
+        SyllabusBookCategory.original,
+      );
+      expect(
+        classifySyllabusBookCategory(title: 'Power Up 3'),
+        SyllabusBookCategory.original,
+      );
+      expect(
+        classifySyllabusBookCategory(title: '国家地理少儿英语 1'),
+        SyllabusBookCategory.original,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '剑桥国际英语教程1',
+          examTag: 'ORIGINAL',
+        ),
+        SyllabusBookCategory.original,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '朗文国际英语教程(Side by Side)第1册',
+        ),
+        SyllabusBookCategory.original,
+      );
+      expect(
+        classifySyllabusBookCategory(title: 'JOIN版剑桥小学英语三年级上册'),
+        SyllabusBookCategory.primary,
       );
     });
 

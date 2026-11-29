@@ -7,6 +7,8 @@ enum SyllabusBookCategory {
   primary('小学'),
   junior('初中'),
   senior('高中'),
+  original('原版教材'),
+  intlExam('国际语言测评'),
   college('大学'),
   abroad('出国'),
   career('职业');
@@ -43,15 +45,19 @@ enum SyllabusBookCategory {
 ///      (before career / abroad / school buckets so e.g. 程序员口语句型 → 句型)
 ///    - phonics / 拼读 / 自然拼读 / IPA → 拼读
 ///    - 商务 / BEC / IT / 职业 / 程序员 → 职业
-///    - 托福 / 雅思 / SAT / GRE / 出国 → 出国
+///    - Think / Power Up / 国家地理 / Side by Side / 剑桥国际英语教程 / ORIGINAL → 原版教材
+///      (before 出国, so 「国际英语」 course titles do not land in 出国)
+///    - KET / PET / FCE / 雅思 / 托福 / IELTS / TOEFL / INTL-EXAM → 国际语言测评
+///    - SAT / GRE / GMAT / 出国 → 出国
 ///    - 四六级 / 考研 / 专四专八 / 大学 / CET → 大学
-///    - 高考 / 高中 / GK / SH → 高中
-///    - 中考 / 初中 / JH / ZK → 初中
+///    - 高考 / 高中 / 高一 / GK / SH → 高中
+///    - 中考 / 初中 / 七至九年级 / JH / ZK → 初中
+///      (before 小学, so 「三年级起点七年级」 stays 初中)
 ///    - 小学 / PEP / K12 / 课标 → 小学
 /// 4. Unmapped → 大学 (soft fallback).
 ///
 /// Uncategorized count among packaged API books (as of mapping rules): 0 —
-/// highfreq_* intentionally map to 大学 via 高频/hf* tokens; lilinji OTHER → 出国.
+/// highfreq_* intentionally map to 大学 via 高频/hf* tokens.
 SyllabusBookCategory classifySyllabusBookCategory({
   required String title,
   String examTag = '',
@@ -112,27 +118,36 @@ SyllabusBookCategory classifySyllabusBookCategory({
     return SyllabusBookCategory.career;
   }
 
-  // Whole Cambridge shelf (curated) before single-exam tokens.
+  // Original ELT courses before 出国（「国际英语」 is an abroad token).
+  if (_hasToken(hay, 'original') ||
+      _hasToken(hay, 'think') ||
+      _matches(hay, const <String>[
+        'power up',
+        'national geographic',
+        '国家地理',
+        'side by side',
+        '剑桥国际英语教程',
+        '朗文国际英语教程',
+      ])) {
+    return SyllabusBookCategory.original;
+  }
+
+  // Cambridge / international exams before school buckets and before generic 出国.
+  if (_hasToken(hay, 'ket') ||
+      (_hasToken(hay, 'pet') && !_matches(hay, const <String>['pets'])) ||
+      _hasToken(hay, 'fce') ||
+      _hasToken(hay, 'ielts') ||
+      _hasToken(hay, 'toefl') ||
+      _matches(hay, const <String>['雅思', '托福', 'intl-exam'])) {
+    return SyllabusBookCategory.intlExam;
+  }
+
+  // CAE / CPE and other Cambridge titles that are not KET/PET/FCE.
   if (_matches(hay, const <String>['cambridge', 'cae', 'cpe'])) {
-    return SyllabusBookCategory.abroad;
-  }
-  // YLE / KET → 小学；PET → 初中；FCE → 出国.
-  if (_matches(hay, const <String>['ket', 'yle', 'movers', 'flyers', 'starters'])) {
-    return SyllabusBookCategory.primary;
-  }
-  if (_matches(hay, const <String>['pet']) &&
-      !_matches(hay, const <String>['pets'])) {
-    return SyllabusBookCategory.junior;
-  }
-  if (_matches(hay, const <String>['fce'])) {
     return SyllabusBookCategory.abroad;
   }
 
   if (_matches(hay, const <String>[
-    'toefl',
-    '托福',
-    'ielts',
-    '雅思',
     'sat',
     'gre',
     'gmat',
@@ -142,7 +157,10 @@ SyllabusBookCategory classifySyllabusBookCategory({
     'word atlas',
     '词光',
     'atlas',
-  ])) {
+  ]) ||
+      _hasToken(hay, 'act') ||
+      _hasToken(hay, 'toeic') ||
+      hay.contains('托业')) {
     return SyllabusBookCategory.abroad;
   }
 
@@ -187,6 +205,9 @@ SyllabusBookCategory classifySyllabusBookCategory({
   if (_matches(hay, const <String>[
     '高考',
     '高中',
+    '高一',
+    '高二',
+    '高三',
     'gaokao',
     'senior',
   ]) ||
@@ -197,6 +218,12 @@ SyllabusBookCategory classifySyllabusBookCategory({
   if (_matches(hay, const <String>[
     '中考',
     '初中',
+    '七年级',
+    '八年级',
+    '九年级',
+    '初一',
+    '初二',
+    '初三',
     'junior',
     'zhongkao',
   ]) ||
@@ -210,6 +237,10 @@ SyllabusBookCategory classifySyllabusBookCategory({
     'pep3',
     'kids',
     'primary',
+    'yle',
+    'movers',
+    'flyers',
+    'starters',
     '一年级',
     '二年级',
     '三年级',
@@ -235,4 +266,11 @@ bool _matches(String hay, List<String> tokens) {
     }
   }
   return false;
+}
+
+/// ASCII token with non-letter boundaries, so "pet" misses "pets" and "think" misses "thinking".
+bool _hasToken(String hay, String token) {
+  return RegExp(
+    '(^|[^a-z])${RegExp.escape(token.toLowerCase())}([^a-z]|\$)',
+  ).hasMatch(hay);
 }
