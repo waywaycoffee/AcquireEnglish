@@ -64,7 +64,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
     if (_selected.isEmpty || _saving) return;
     setState(() => _saving = true);
     try {
-      await _client().setGoal(goalCode: _selected, confirmed: true);
+      await _client().setGoal(goalCode: _selected);
       if (!mounted) return;
       setState(() {
         _confirmed = true;
@@ -119,7 +119,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                       const SizedBox(height: 12),
                       Text(
                         '当前已确认：$_selected',
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: AppDesignTokens.brandGreen,
                           fontWeight: FontWeight.w700,
                         ),
@@ -164,7 +164,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                                     ),
                                   ),
                                   if (selected)
-                                    Icon(
+                                    const Icon(
                                       Icons.check_circle_rounded,
                                       color: AppDesignTokens.brandGreen,
                                     ),
@@ -180,7 +180,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                       onPressed: _selected.isEmpty || _saving ? null : _save,
                       style: FilledButton.styleFrom(
                         backgroundColor: AppDesignTokens.brandGreen,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppDesignTokens.onAccent,
                         minimumSize: const Size.fromHeight(48),
                       ),
                       child: Text(_saving ? '保存中…' : '确认目标'),

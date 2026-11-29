@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lessonId": "demo-nce-hello",
   "title": "Demo · Hello sentences",
-  "subtitle": "样例课（无仓库内音频；优先 Web Speech / 后续换 OSS URL）",
+  "subtitle": "样例课（音频由 API 从 OSS/reading/nce-demo 解析；未上传时回退 Web Speech）",
   "mode": "segments",
   "langMode": "bi",
   "sentences": [

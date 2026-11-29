@@ -41,8 +41,21 @@ foreach ($c in $PyCandidates) {
 if (-not $Py) { throw "No Python found for TTS worker (qwen3_local needs tools\qwen3_tts\.venv)" }
 if (-not (Test-Path -LiteralPath $Worker)) { throw "Missing $Worker" }
 
-$existing = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
-  Where-Object { ($_.CommandLine -as [string]) -match 'tools[\\/]reading[\\/]tts_worker\.py' }
+$existing = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
+  Where-Object { ($_.CommandLine -as [string]) -match 'tools[\\/]reading[\\/]tts_worker\.py' })
+# Prefer the Qwen3 venv worker; stop duplicate/stale interpreters so only one loop runs.
+$preferred = @($existing | Where-Object {
+  ($_.CommandLine -as [string]) -match 'qwen3_tts[\\/]\.venv[\\/]Scripts[\\/]python\.exe'
+})
+$keepers = if ($preferred.Count -gt 0) { @($preferred[0]) } else { @($existing | Select-Object -First 1) }
+$keeperIds = @($keepers | ForEach-Object { $_.ProcessId })
+foreach ($proc in $existing) {
+  if ($keeperIds -contains $proc.ProcessId) { continue }
+  Write-Host "Stopping duplicate TTS worker PID $($proc.ProcessId)"
+  Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+}
+$existing = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
+  Where-Object { ($_.CommandLine -as [string]) -match 'tools[\\/]reading[\\/]tts_worker\.py' })
 if ($existing) {
   $pidList = ($existing | Select-Object -ExpandProperty ProcessId) -join ","
   Write-Host "TTS worker already running (PID $pidList); not starting another."

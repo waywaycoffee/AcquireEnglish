@@ -42,6 +42,7 @@ class _NceSentencePlayerScreenState
   bool _ready = false;
   String? _error;
   String _title = '句子点读';
+  bool _warnedEmptyAudio = false;
 
   @override
   void initState() {
@@ -125,10 +126,30 @@ class _NceSentencePlayerScreenState
         _title = title.isEmpty ? _title : title;
         _error = null;
       });
+      _maybeWarnEmptyAudio(manifest);
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = '注入 manifest 失败：$error');
     }
+  }
+
+  void _maybeWarnEmptyAudio(Map<String, dynamic> manifest) {
+    if (_warnedEmptyAudio || !mounted) return;
+    final Object? sentences = manifest['sentences'];
+    if (sentences is! List || sentences.isEmpty) return;
+    var withAudio = 0;
+    for (final Object? row in sentences) {
+      if (row is! Map) continue;
+      final String url = '${row['audioUrl'] ?? row['audio_url'] ?? ''}'.trim();
+      if (url.isNotEmpty) withAudio += 1;
+    }
+    if (withAudio > 0) return;
+    _warnedEmptyAudio = true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('演示课暂无云端音频，将使用系统朗读（流畅度受限）'),
+      ),
+    );
   }
 
   void _onBridgeMessage(JavaScriptMessage message) {
@@ -143,6 +164,18 @@ class _NceSentencePlayerScreenState
     final String type = '${payload['type'] ?? ''}'.trim();
     if (type == 'requestShadow') {
       unawaited(_openShadow(payload));
+      return;
+    }
+    if (type == 'progress') {
+      final String source = '${payload['source'] ?? ''}'.trim();
+      if (source == 'tts-fallback' && !_warnedEmptyAudio && mounted) {
+        _warnedEmptyAudio = true;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('当前句无云端音频，已回退系统朗读'),
+          ),
+        );
+      }
       return;
     }
     if (type == 'error') {

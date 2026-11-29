@@ -178,7 +178,7 @@
     var start = Math.max(0, Number(s.start) || 0);
     var url = (state.manifest && state.manifest.audioUrl) || '';
     if (!url) {
-      speakFallback(s);
+      speakFallback(s, { reason: 'empty_timeline_url' });
       return;
     }
     var needLoad = !audio.src || audio.dataset.url !== url;
@@ -206,7 +206,7 @@
   function playSegment(s) {
     var url = s.audioUrl || s.audio_url || '';
     if (!url) {
-      speakFallback(s);
+      speakFallback(s, { reason: 'empty_url' });
       return;
     }
     stopWatch();
@@ -217,31 +217,54 @@
       try { audio.playbackRate = state.rate; } catch (_) {}
       try { audio.currentTime = 0; } catch (_) {}
       var p = audio.play();
-      if (p && p.catch) p.catch(function () { setPlaying(false); });
+      if (p && p.catch) {
+        p.catch(function () {
+          speakFallback(s, { reason: 'play_rejected' });
+        });
+      }
       setPlaying(true);
       postProgress({ source: 'segments' });
     };
+    var onMeta = function () { startPlay(); };
+    var onErr = function () {
+      audio.removeEventListener('loadedmetadata', onMeta);
+      speakFallback(s, { reason: 'load_error' });
+    };
+    audio.addEventListener('error', onErr, { once: true });
     if (audio.readyState >= 1) startPlay();
-    else audio.addEventListener('loadedmetadata', startPlay, { once: true });
+    else audio.addEventListener('loadedmetadata', onMeta, { once: true });
   }
 
-  function speakFallback(s) {
+  function speakFallback(s, meta) {
+    meta = meta || {};
     stopWatch();
     setPlaying(false);
     if (!global.speechSynthesis) {
       if (global.AcquireNceBridge) {
-        global.AcquireNceBridge.error({ message: '无音频 URL，且浏览器不支持朗读' });
+        global.AcquireNceBridge.error({
+          message: '暂无可用音频，且设备不支持朗读',
+          reason: meta.reason || 'no_speech',
+        });
       }
       return;
     }
-    global.speechSynthesis.cancel();
+    try { global.speechSynthesis.cancel(); } catch (_) {}
     var u = new SpeechSynthesisUtterance(s.en || s.text || '');
     u.lang = 'en-US';
     u.rate = Math.max(0.7, Math.min(1.4, state.rate));
     u.onend = function () { onSentenceEnded(false); };
+    u.onerror = function () {
+      setPlaying(false);
+      if (global.AcquireNceBridge) {
+        global.AcquireNceBridge.error({
+          message: '系统朗读失败',
+          reason: 'speech_error',
+        });
+      }
+    };
     setPlaying(true);
     global.speechSynthesis.speak(u);
-    postProgress({ source: 'tts-fallback' });
+    postProgress({ source: 'tts-fallback', reason: meta.reason || 'empty_url' });
   }
 
   function playIndex(i, opts) {

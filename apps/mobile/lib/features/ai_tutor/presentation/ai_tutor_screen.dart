@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../digital_human/data/guided_lesson_client.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -14,10 +14,24 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 
-/// Phase-1 DeepTutor shell: WebView + JS bridge (PRD §7.2 / §7.3).
-///
-/// Until DeepTutor static assets are hosted, loads an on-device bridge harness
-/// that exercises initContext / openMaterial / requestDigitalHuman.
+class _ChatTurn {
+  const _ChatTurn({required this.role, required this.text});
+  final String role; // user | assistant | system
+  final String text;
+}
+
+class _StarterMaterial {
+  const _StarterMaterial({
+    required this.materialType,
+    required this.materialId,
+    required this.label,
+  });
+  final String materialType;
+  final String materialId;
+  final String label;
+}
+
+/// Native AI tutor MVP: ECS ask → guided lesson → today record.
 class AiTutorScreen extends ConsumerStatefulWidget {
   const AiTutorScreen({
     this.materialId = '',
@@ -33,12 +47,41 @@ class AiTutorScreen extends ConsumerStatefulWidget {
 }
 
 class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
-  late final WebViewController _controller;
-  bool _ready = false;
-  String _status = '正在加载 AI 导师…';
+  final TextEditingController _input = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+  final List<_ChatTurn> _turns = <_ChatTurn>[];
+
+  String _status = '正在准备 AI 导师…';
   String? _tutorSessionId;
+  String _materialId = '';
+  String _materialType = '';
+  bool _busy = false;
+  bool _booting = true;
+  Map<String, dynamic>? _today;
+  List<_StarterMaterial> _starters = const <_StarterMaterial>[
+    _StarterMaterial(
+      materialType: 'chunk',
+      materialId: 'it_turns_out',
+      label: '语块 · it turns out',
+    ),
+    _StarterMaterial(
+      materialType: 'word',
+      materialId: 'library',
+      label: '单词 · library',
+    ),
+    _StarterMaterial(
+      materialType: 'reading',
+      materialId: 'generic',
+      label: '阅读泛讲',
+    ),
+  ];
 
   LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  GuidedLessonClient _guided() => GuidedLessonClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
         authToken: ref.read(authSessionProvider).accessToken,
       );
@@ -46,147 +89,259 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(AppDesignTokens.softWhite)
-      ..addJavaScriptChannel(
-        'AcquireTutorBridge',
-        onMessageReceived: (JavaScriptMessage message) {
-          unawaited(_onBridgeMessage(message.message));
-        },
-      )
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onPageFinished: (_) {
-            unawaited(_injectContext());
-            unawaited(_ensureTutorSession());
-            if (mounted) {
-              setState(() {
-                _ready = true;
-                _status = 'AI 导师已就绪';
-              });
+    _materialId = widget.materialId.trim();
+    _materialType = widget.materialType.trim();
+    unawaited(_boot());
+  }
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _boot() async {
+    setState(() {
+      _booting = true;
+      _status = '正在准备 AI 导师…';
+    });
+    try {
+      final LearnLoopClient client = _loop();
+      final List<Future<void>> jobs = <Future<void>>[
+        () async {
+          try {
+            final List<Map<String, dynamic>> scripts =
+                await _guided().listScripts();
+            if (scripts.isEmpty) return;
+            final List<_StarterMaterial> next = <_StarterMaterial>[];
+            for (final Map<String, dynamic> row in scripts) {
+              final String mid = '${row['material_id'] ?? ''}'.trim();
+              final String mtype = '${row['material_type'] ?? ''}'.trim();
+              final String title = '${row['title'] ?? ''}'.trim();
+              if (mid.isEmpty || mtype.isEmpty) continue;
+              next.add(
+                _StarterMaterial(
+                  materialType: mtype,
+                  materialId: mid,
+                  label: title.isEmpty ? '$mtype · $mid' : title,
+                ),
+              );
             }
+            if (next.isNotEmpty) {
+              _starters = next.take(6).toList(growable: false);
+            }
+          } catch (_) {}
+        }(),
+        () async {
+          try {
+            _today = await client.today();
+          } catch (_) {}
+        }(),
+        () async {
+          try {
+            final Map<String, dynamic> started = await client.startTutorSession(
+              materialId: _materialId,
+              intent: _materialType.isEmpty ? 'general' : _materialType,
+            );
+            _tutorSessionId = '${started['session_id'] ?? ''}'.trim();
+          } catch (_) {}
+        }(),
+      ];
+      await Future.wait(jobs);
+    } finally {
+      if (!mounted) return;
+      final String focus = _materialId.isEmpty
+          ? '通用答疑'
+          : '${_materialType.isEmpty ? '素材' : _materialType}/$_materialId';
+      _turns
+        ..clear()
+        ..add(
+          _ChatTurn(
+            role: 'assistant',
+            text:
+                '你好，我是 AI 导师。当前焦点：$focus。\n可以问用法、对比近义，或点下方「数字人精讲」走完一轮跟读。',
+          ),
+        );
+      setState(() {
+        _booting = false;
+        _status = _todayOralLabel();
+      });
+    }
+  }
+
+  String _todayOralLabel() {
+    final Map<String, dynamic>? t = _today;
+    if (t == null) return '今日学习环就绪';
+    final bool guided = t['guided_done'] == true;
+    final bool tutor = t['tutor_done'] == true;
+    if (guided && tutor) return '今日：精讲与导师均已记录';
+    if (guided) return '今日：精讲已完成，可继续问导师';
+    if (tutor) return '今日：导师已互动，可补精讲跟读';
+    return '今日学习环待完成';
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent + 80,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Future<void> _refreshToday() async {
+    try {
+      final Map<String, dynamic> today = await _loop().today();
+      if (!mounted) return;
+      setState(() {
+        _today = today;
+        _status = _todayOralLabel();
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _send([String? preset]) async {
+    final String text = (preset ?? _input.text).trim();
+    if (text.isEmpty || _busy) return;
+    setState(() {
+      _busy = true;
+      _turns.add(_ChatTurn(role: 'user', text: text));
+      _status = '导师思考中…';
+    });
+    _input.clear();
+    _scrollToEnd();
+
+    final List<Map<String, String>> history = _turns
+        .where((_ChatTurn t) => t.role == 'user' || t.role == 'assistant')
+        .map(
+          (_ChatTurn t) => <String, String>{
+            'role': t.role,
+            'content': t.text,
           },
-        ),
-      )
-      ..loadHtmlString(_harnessHtml);
-  }
+        )
+        .toList(growable: false);
 
-  Future<void> _ensureTutorSession() async {
-    if (_tutorSessionId != null) return;
     try {
-      final Map<String, dynamic> started = await _loop().startTutorSession(
-        materialId: widget.materialId,
-        intent: widget.materialType.isEmpty ? 'general' : widget.materialType,
+      final Map<String, dynamic> res = await _loop().askTutor(
+        message: text,
+        sessionId: _tutorSessionId ?? '',
+        materialId: _materialId,
+        materialType: _materialType,
+        history: history.length > 1
+            ? history.sublist(0, history.length - 1)
+            : const <Map<String, String>>[],
       );
-      _tutorSessionId = '${started['session_id'] ?? ''}';
-    } catch (_) {
-      // Quota / offline: harness still usable locally.
-    }
-  }
-
-  Future<void> _injectContext() async {
-    final AuthSessionState auth = ref.read(authSessionProvider);
-    final String apiBase =
-        ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
-    final Map<String, Object?> payload = <String, Object?>{
-      'event': 'initContext',
-      'user_id': auth.memberNo.isNotEmpty ? auth.memberNo : auth.email,
-      'stage': '',
-      'weak_list': <String>[],
-      'material_id': widget.materialId,
-      'material_type': widget.materialType,
-      'api_base': apiBase,
-    };
-    await _controller.runJavaScript(
-      'window.__acquireOnNative && window.__acquireOnNative(${jsonEncode(payload)});',
-    );
-    if (widget.materialId.isNotEmpty) {
-      final Map<String, Object?> open = <String, Object?>{
-        'event': 'openMaterial',
-        'material_type': widget.materialType,
-        'material_id': widget.materialId,
-        'content': '',
-      };
-      await _controller.runJavaScript(
-        'window.__acquireOnNative && window.__acquireOnNative(${jsonEncode(open)});',
-      );
-    }
-  }
-
-  Future<void> _onBridgeMessage(String raw) async {
-    try {
-      final Object? decoded = jsonDecode(raw);
-      if (decoded is! Map) return;
-      final Map<String, dynamic> map = Map<String, dynamic>.from(decoded);
-      final String event = '${map['event'] ?? ''}'.trim();
-      if (event == 'requestDigitalHuman') {
-        final String materialId =
-            '${map['material_id'] ?? widget.materialId}'.trim();
-        final String materialType =
-            '${map['material_type'] ?? widget.materialType}'.trim();
-        if (!mounted || materialId.isEmpty) return;
-        await showGuidedLessonLayer(
-          context,
-          materialType: materialType.isEmpty ? 'chunk' : materialType,
-          materialId: materialId,
+      final String reply = '${res['reply'] ?? ''}'.trim();
+      final String sid = '${res['session_id'] ?? ''}'.trim();
+      if (sid.isNotEmpty) _tutorSessionId = sid;
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply,
+          ),
         );
-        return;
-      }
-      if (event == 'quizGenerated' ||
-          event == 'wordMarked' ||
-          event == 'noteSaved') {
-        unawaited(_persistBridgeEvent(event, map));
-        if (!mounted) return;
-        setState(() => _status = '已同步：$event');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('已写入学习事件：$event')),
-        );
-      }
+        _busy = false;
+      });
+      await _refreshToday();
     } catch (_) {
-      // Ignore malformed bridge payloads.
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '评测服务暂未开通或网络异常，请稍后重试。也可先点「数字人精讲」。',
+          ),
+        );
+        _busy = false;
+        _status = '请稍后重试';
+      });
     }
+    _scrollToEnd();
   }
 
-  Future<void> _persistBridgeEvent(
-    String event,
-    Map<String, dynamic> map,
-  ) async {
-    final LearnLoopClient client = _loop();
+  Future<void> _openGuided() async {
     final String materialId =
-        '${map['material_id'] ?? widget.materialId}'.trim();
-    try {
-      if (event == 'quizGenerated') {
-        final Object? items = map['items'];
-        final Map<String, dynamic>? first = items is List && items.isNotEmpty
-            ? (items.first is Map
-                ? Map<String, dynamic>.from(items.first as Map)
-                : null)
-            : null;
-        await client.saveQuizItem(
-          sourceMaterialId: materialId,
-          stem: '${first?['stem'] ?? map['stem'] ?? 'tutor quiz'}',
-          answer: '${first?['answer'] ?? map['answer'] ?? ''}',
-        );
-        return;
-      }
-      final String type = switch (event) {
-        'wordMarked' => 'tutor_word_marked',
-        'noteSaved' => 'tutor_note_saved',
-        _ => 'tutor_event',
-      };
-      await client.postEvent(
-        module: 'tutor',
-        eventType: type,
-        payload: <String, Object?>{
-          'material_id': materialId,
-          'word': '${map['word'] ?? ''}',
-          'session_id': _tutorSessionId ?? '',
-        },
+        _materialId.isNotEmpty ? _materialId : 'it_turns_out';
+    final String materialType =
+        _materialType.isNotEmpty ? _materialType : 'chunk';
+    await showGuidedLessonLayer(
+      context,
+      materialType: materialType,
+      materialId: materialId,
+    );
+    if (!mounted) return;
+    setState(() {
+      _turns.add(
+        const _ChatTurn(
+          role: 'system',
+          text: '已结束一轮数字人精讲。下方可查看今日记录，或继续提问深挖。',
+        ),
       );
+    });
+    await _refreshToday();
+    _scrollToEnd();
+  }
+
+  Future<void> _generateQuiz() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final String mid =
+          _materialId.isNotEmpty ? _materialId : 'it_turns_out';
+      await _loop().saveQuizItem(
+        sourceMaterialId: mid,
+        stem: '用自己的话解释「$mid」并造一句英文。',
+        answer: mid,
+        itemType: 'open',
+      );
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: '已生成一道练习并写入学习环：用自己的话解释「$mid」并造一句英文。'
+                '答完后可点「数字人精讲」跟读巩固。',
+          ),
+        );
+        _busy = false;
+      });
+      await _refreshToday();
     } catch (_) {
-      // Best-effort sync.
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '题目写入失败，请先登录后重试。',
+          ),
+        );
+      });
     }
+    _scrollToEnd();
+  }
+
+  void _selectStarter(_StarterMaterial item) {
+    setState(() {
+      _materialId = item.materialId;
+      _materialType = item.materialType;
+      _turns.add(
+        _ChatTurn(
+          role: 'system',
+          text: '已锚定素材：${item.label}',
+        ),
+      );
+      _status = '素材：${item.materialType}/${item.materialId}';
+    });
+    _scrollToEnd();
+    unawaited(
+      _send('请用中文简要讲解「${item.materialId}」的核心用法，并给一句跟读例句。'),
+    );
   }
 
   @override
@@ -200,88 +355,279 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       ),
       body: Column(
         children: <Widget>[
-          if (!_ready)
+          if (_booting)
             LinearProgressIndicator(
               minHeight: 2,
               color: AppDesignTokens.brandGreen,
               backgroundColor: AppDesignTokens.softGray,
             ),
-          Expanded(child: WebViewWidget(controller: _controller)),
+          _TodayStrip(today: _today, onRefresh: _refreshToday),
+          _StarterRow(
+            items: _starters,
+            selectedId: _materialId,
+            onSelect: _selectStarter,
+          ),
+          Expanded(
+            child: ListView.builder(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              itemCount: _turns.length,
+              itemBuilder: (BuildContext context, int index) {
+                return _Bubble(turn: _turns[index]);
+              },
+            ),
+          ),
+          _ActionBar(
+            busy: _busy,
+            onGuided: () => unawaited(_openGuided()),
+            onQuiz: () => unawaited(_generateQuiz()),
+            onGoal: () => context.push('/learning-goal'),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: TextField(
+                      controller: _input,
+                      minLines: 1,
+                      maxLines: 4,
+                      enabled: !_busy,
+                      style: TextStyle(color: AppDesignTokens.textPrimary),
+                      decoration: InputDecoration(
+                        hintText: '问用法、对比近义、求例句…',
+                        hintStyle:
+                            TextStyle(color: AppDesignTokens.textSecondary),
+                        filled: true,
+                        fillColor: AppDesignTokens.appWhite,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide:
+                              BorderSide(color: AppDesignTokens.borderGray),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide:
+                              BorderSide(color: AppDesignTokens.borderGray),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                      ),
+                      onSubmitted: (_) => unawaited(_send()),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: _busy ? null : () => unawaited(_send()),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppDesignTokens.brandGreen,
+                      foregroundColor: AppDesignTokens.onAccent,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                    ),
+                    child: const Text('发送'),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-const String _harnessHtml = '''
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AI 导师</title>
-<style>
-  :root { color-scheme: dark light; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    margin: 0; padding: 20px; background: #1A1C20; color: #F3F4F6; }
-  h1 { font-size: 22px; margin: 0 0 8px; }
-  p { color: #9AA0AE; line-height: 1.5; }
-  .card { background: #22252E; border-radius: 14px; padding: 16px; margin: 14px 0; }
-  button { background: #58CC02; color: #fff; border: 0; border-radius: 12px;
-    padding: 12px 16px; font-weight: 700; margin: 6px 6px 0 0; }
-  button.secondary { background: #343845; }
-  #log { white-space: pre-wrap; font-size: 12px; color: #9AA0AE; }
-</style>
-</head>
-<body>
-  <h1>AI 导师 · DeepTutor</h1>
-  <p>一期 WebView 壳。后续替换为 DeepTutor 静态资源；JS 桥协议已接通。</p>
-  <div class="card">
-    <div id="ctx">等待 initContext…</div>
-  </div>
-  <div class="card">
-    <button onclick="markWord()">标记生词</button>
-    <button onclick="genQuiz()">生成题目</button>
-    <button class="secondary" onclick="askDh()">让数字人领读这段</button>
-  </div>
-  <div class="card"><div id="log"></div></div>
-<script>
-  function post(payload) {
-    try {
-      AcquireTutorBridge.postMessage(JSON.stringify(payload));
-      log('→ ' + payload.event);
-    } catch (e) { log('bridge error: ' + e); }
+class _TodayStrip extends StatelessWidget {
+  const _TodayStrip({required this.today, required this.onRefresh});
+
+  final Map<String, dynamic>? today;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<String, dynamic> t = today ?? const <String, dynamic>{};
+    final bool guided = t['guided_done'] == true;
+    final bool tutor = t['tutor_done'] == true;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              '今日记录 · 精讲${guided ? '✓' : '·'}  导师${tutor ? '✓' : '·'}  '
+              '节点 ${t['dh_nodes'] ?? 0} · 会话 ${t['dh_sessions'] ?? 0}',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: '刷新今日',
+            onPressed: () => unawaited(onRefresh()),
+            icon: Icon(
+              Icons.refresh_rounded,
+              size: 20,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
   }
-  function log(msg) {
-    var el = document.getElementById('log');
-    el.textContent = (new Date().toLocaleTimeString()) + ' ' + msg + '\\n' + el.textContent;
+}
+
+class _StarterRow extends StatelessWidget {
+  const _StarterRow({
+    required this.items,
+    required this.selectedId,
+    required this.onSelect,
+  });
+
+  final List<_StarterMaterial> items;
+  final String selectedId;
+  final ValueChanged<_StarterMaterial> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+        itemCount: items.length,
+        separatorBuilder: (BuildContext context, int index) =>
+            const SizedBox(width: 8),
+        itemBuilder: (BuildContext context, int index) {
+          final _StarterMaterial item = items[index];
+          final bool selected = item.materialId == selectedId;
+          return ChoiceChip(
+            label: Text(item.label),
+            selected: selected,
+            onSelected: (_) => onSelect(item),
+            selectedColor: AppDesignTokens.brandGreen.withValues(alpha: 0.25),
+            backgroundColor: AppDesignTokens.appWhite,
+            labelStyle: TextStyle(
+              color: selected
+                  ? AppDesignTokens.brandGreenDark
+                  : AppDesignTokens.textSecondary,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+            side: BorderSide(color: AppDesignTokens.borderGray),
+          );
+        },
+      ),
+    );
   }
-  window.__acquireOnNative = function (payload) {
-    log('← ' + (payload && payload.event));
-    if (payload && payload.event === 'initContext') {
-      document.getElementById('ctx').textContent =
-        '用户 ' + (payload.user_id || '-') +
-        ' · 素材 ' + (payload.material_id || '（通用答疑）');
-    }
-    if (payload && payload.event === 'openMaterial') {
-      window.__mid = payload.material_id || '';
-      document.getElementById('ctx').textContent +=
-        '\\n打开素材：' + payload.material_type + '/' + payload.material_id;
-    }
-    if (payload && payload.material_id) {
-      window.__mid = payload.material_id;
-    }
-  };
-  function markWord() {
-    post({ event: 'wordMarked', word: 'turns out', context: 'it turns out', material_id: window.__mid || '' });
+}
+
+class _ActionBar extends StatelessWidget {
+  const _ActionBar({
+    required this.busy,
+    required this.onGuided,
+    required this.onQuiz,
+    required this.onGoal,
+  });
+
+  final bool busy;
+  final VoidCallback onGuided;
+  final VoidCallback onQuiz;
+  final VoidCallback onGoal;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: <Widget>[
+          FilledButton.icon(
+            onPressed: busy ? null : onGuided,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppDesignTokens.brandGreen,
+              foregroundColor: AppDesignTokens.onAccent,
+            ),
+            icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+            label: const Text('数字人精讲'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy ? null : onQuiz,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppDesignTokens.textPrimary,
+              side: BorderSide(color: AppDesignTokens.borderGray),
+            ),
+            icon: const Icon(Icons.quiz_outlined, size: 18),
+            label: const Text('生成练习'),
+          ),
+          OutlinedButton.icon(
+            onPressed: onGoal,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppDesignTokens.textPrimary,
+              side: BorderSide(color: AppDesignTokens.borderGray),
+            ),
+            icon: const Icon(Icons.flag_outlined, size: 18),
+            label: const Text('学习目标'),
+          ),
+        ],
+      ),
+    );
   }
-  function genQuiz() {
-    post({ event: 'quizGenerated', material_id: window.__mid || '', items: [{ stem: 'demo', answer: 'A' }] });
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.turn});
+
+  final _ChatTurn turn;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool mine = turn.role == 'user';
+    final bool system = turn.role == 'system';
+    final Color bg = system
+        ? AppDesignTokens.softGray
+        : mine
+            ? AppDesignTokens.brandGreen.withValues(alpha: 0.18)
+            : AppDesignTokens.appWhite;
+    final Alignment align =
+        mine ? Alignment.centerRight : Alignment.centerLeft;
+    return Align(
+      alignment: align,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.86,
+        ),
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppDesignTokens.borderGray),
+        ),
+        child: Text(
+          turn.text,
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            height: 1.45,
+            fontSize: system ? 13 : 15,
+          ),
+        ),
+      ),
+    );
   }
-  function askDh() {
-    post({ event: 'requestDigitalHuman', material_id: window.__mid || 'it_turns_out', material_type: 'chunk', segment: 'demo1' });
-  }
-</script>
-</body>
-</html>
-''';
+}

@@ -30,38 +30,63 @@ TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip()
 
 def rpc(payload: dict) -> dict | None:
     timeout = 900 if payload.get("action") in ("synthesize", "complete", "upload") else 120
-    result = subprocess.run(
-        [
-            "ssh",
-            "-o",
-            "BatchMode=yes",
-            "-o",
-            "ConnectTimeout=10",
-            SSH_HOST,
-            "cd /opt/acquireenglish/services/api && "
-            ".venv/bin/python -m app.services.reading_tts_rpc",
-        ],
-        input=json.dumps(payload),
-        capture_output=True,
-        timeout=timeout,
-        check=False,
-        encoding="utf-8",
-        errors="replace",
-    )
-    if result.returncode:
-        raise RuntimeError(
-            f"ECS reading TTS RPC failed: {result.stderr.strip() or result.stdout}"
+    last_err = ""
+    for attempt in range(1, 4):
+        result = subprocess.run(
+            [
+                "ssh",
+                "-o",
+                "BatchMode=yes",
+                "-o",
+                "ConnectTimeout=10",
+                "-o",
+                "ServerAliveInterval=15",
+                "-o",
+                "ServerAliveCountMax=3",
+                SSH_HOST,
+                "cd /opt/acquireenglish/services/api && "
+                ".venv/bin/python -m app.services.reading_tts_rpc",
+            ],
+            input=json.dumps(payload),
+            capture_output=True,
+            timeout=timeout,
+            check=False,
+            encoding="utf-8",
+            errors="replace",
         )
-    raw = (result.stdout or "").strip()
-    if not raw or raw == "null":
-        return None
-    data = json.loads(raw)
-    if isinstance(data, dict) and data.get("error"):
-        # Claimed jobs include prior attempt `error` text — not an RPC failure.
-        if data.get("id") and data.get("lease") is not None:
+        if result.returncode == 0:
+            raw = (result.stdout or "").strip()
+            if not raw or raw == "null":
+                return None
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get("error"):
+                # Claimed jobs include prior attempt `error` text — not an RPC failure.
+                if data.get("id") and data.get("lease") is not None:
+                    return data
+                raise RuntimeError(str(data["error"]))
             return data
-        raise RuntimeError(str(data["error"]))
-    return data
+        last_err = (result.stderr or result.stdout or "").strip()
+        transient = any(
+            needle in last_err.lower()
+            for needle in (
+                "connection closed",
+                "connection reset",
+                "broken pipe",
+                "timed out",
+                "connection timed out",
+                "kex_exchange",
+            )
+        )
+        if not transient or attempt >= 3:
+            break
+        wait = min(8.0, 1.5 * attempt)
+        print(
+            f"rpc retry {attempt}/3 after SSH glitch: {last_err[:160]}",
+            file=sys.stderr,
+            flush=True,
+        )
+        time.sleep(wait)
+    raise RuntimeError(f"ECS reading TTS RPC failed: {last_err}")
 
 
 def synthesize_qwen3_local(text: str, voice: str, out_path: Path) -> bool:

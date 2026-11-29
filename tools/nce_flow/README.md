@@ -41,8 +41,17 @@ powershell -File tools\nce_flow\sync_to_assets.ps1
 
 ## API（ECS）
 
-- `GET /api/reading/nce-player/demo` — 演示 manifest
+- `GET /api/reading/nce-player/demo` — 演示 manifest（运行时填充 OSS `audioUrl`）
 - `GET /api/reading/nce-player/manifest?doc_id=&voice=&page_index=` — 从 TTS pack 适配
 - 静态：`GET /api/reading/nce-player/static/...`（可选浏览器调试）
+
+### Demo 音频上传（本机 GPU）
+
+```powershell
+D:\AcquireEnglish\tools\qwen3_tts\.venv\Scripts\python.exe `
+  tools\nce_flow\generate_demo_audio.py
+```
+
+写入 `media/reading/nce-demo/demo-nce-hello/*.mp3` + TTS 内容寻址缓存（经 ECS OSS）。**禁止**把 mp3 放进 `apps/mobile/assets`。
 
 详见 [`docs/NCE_PLAYER.md`](../../docs/NCE_PLAYER.md)。

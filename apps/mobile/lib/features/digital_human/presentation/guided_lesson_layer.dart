@@ -7,9 +7,11 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/data/today_journey_store.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/guided_lesson_client.dart';
 import '../domain/guided_lesson.dart';
@@ -24,7 +26,6 @@ Future<void> showGuidedLessonLayer(
 }) {
   return showGeneralDialog<void>(
     context: context,
-    barrierDismissible: false,
     barrierColor: Colors.black54,
     pageBuilder: (
       BuildContext ctx,
@@ -70,6 +71,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   String _pullbackHint = '';
   bool _degraded = false;
   String _playbackMode = '';
+  bool _speaking = false;
+  Map<String, dynamic>? _todayAfter;
 
   @override
   void initState() {
@@ -158,6 +161,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             DateTime.now(),
           ).markOralTrackDone(),
         );
+        unawaited(_loadTodayAfterFinish());
         return;
       }
       setState(() {
@@ -173,12 +177,40 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       if (!mounted) return;
       if (next >= (_script?.segments.length ?? 0)) {
         setState(() => _state = DhGuideState.finished);
+        unawaited(_loadTodayAfterFinish());
       } else {
         setState(() {
           _index = next;
           _state = DhGuideState.explaining;
         });
       }
+    }
+  }
+
+  Future<void> _loadTodayAfterFinish() async {
+    try {
+      final Map<String, dynamic> today = await LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      ).today();
+      if (!mounted) return;
+      setState(() => _todayAfter = today);
+    } catch (_) {}
+  }
+
+  Future<void> _speakDemo() async {
+    final DhSegment? seg = _current;
+    final String text = (seg?.demoText.isNotEmpty ?? false)
+        ? seg!.demoText
+        : (seg?.narration ?? '');
+    if (text.trim().isEmpty || _speaking) return;
+    setState(() => _speaking = true);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(text);
+    } catch (_) {
+      // Local TTS may be unavailable; text board remains usable.
+    } finally {
+      if (mounted) setState(() => _speaking = false);
     }
   }
 
@@ -198,8 +230,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       target: PronunciationAssessmentTarget.wordOnly(target),
       episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
       onResult: (PronunciationAssessmentResult result) {
-        final double score =
-            (result.suggestedScore ?? result.accuracy ?? 0).toDouble();
+        final double score = result.suggestedScore ?? result.accuracy ?? 0;
         final bool passed = score >= (q?.passScore ?? 80);
         setState(() => _state = DhGuideState.feedback);
         unawaited(_advance(score: score, passed: passed));
@@ -222,7 +253,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final String action = classified['action'] ?? '';
     if (action == 'pullback') {
       setState(() {
-        _pullbackHint = classified['reply']?.isNotEmpty == true
+        _pullbackHint = classified['reply']?.isNotEmpty ?? false
             ? classified['reply']!
             : '我们先继续当前素材。';
       });
@@ -230,9 +261,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     }
     if (action == 'handoff_tutor') {
       Navigator.of(context).pop();
-      context.push(
-        '/ai-tutor?material=${Uri.encodeComponent(widget.materialId)}'
-        '&type=${Uri.encodeComponent(widget.materialType)}',
+      unawaited(
+        context.push(
+          '/ai-tutor?material=${Uri.encodeComponent(widget.materialId)}'
+          '&type=${Uri.encodeComponent(widget.materialType)}',
+        ),
       );
       return;
     }
@@ -245,13 +278,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
 
   void _openTutor() {
     final String materialId =
-        _current?.nextAction?.materialId.isNotEmpty == true
+        _current?.nextAction?.materialId.isNotEmpty ?? false
             ? _current!.nextAction!.materialId
             : widget.materialId;
     Navigator.of(context).pop();
-    context.push(
-      '/ai-tutor?material=${Uri.encodeComponent(materialId)}'
-      '&type=${Uri.encodeComponent(widget.materialType)}',
+    unawaited(
+      context.push(
+        '/ai-tutor?material=${Uri.encodeComponent(materialId)}'
+        '&type=${Uri.encodeComponent(widget.materialType)}',
+      ),
     );
   }
 
@@ -332,9 +367,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       );
     }
     if (_state == DhGuideState.finished) {
+      final Map<String, dynamic>? today = _todayAfter;
+      final String todayLine = today == null
+          ? '跟读成绩已回写。可以返回内容页，或去 AI 导师继续深挖。'
+          : '今日记录：精讲节点 ${today['dh_nodes'] ?? 0}，'
+              '完成会话 ${today['dh_sessions'] ?? 0}。'
+              '${today['guided_done'] == true ? ' 口语轨道已勾选。' : ''}';
       return _MessagePane(
         title: '本次讲解完成',
-        body: '跟读成绩已回写。可以返回内容页，或去 AI 导师继续深挖。',
+        body: todayLine,
         actionLabel: '去 AI 导师深挖本篇',
         onAction: _openTutor,
         secondaryLabel: '关闭',
@@ -422,7 +463,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 16),
           Text(
             seg.demoText,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
               color: AppDesignTokens.primaryBlue,
@@ -434,7 +475,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 8),
           Text(
             _lastScoreLabel!,
-            style: TextStyle(
+            style: const TextStyle(
               color: AppDesignTokens.brandGreenDark,
               fontWeight: FontWeight.w700,
             ),
@@ -444,10 +485,23 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 8),
           Text(
             _pullbackHint,
-            style: TextStyle(color: AppDesignTokens.orange),
+            style: const TextStyle(color: AppDesignTokens.orange),
           ),
         ],
-        const SizedBox(height: 22),
+        const SizedBox(height: 16),
+        OutlinedButton.icon(
+          onPressed: _speaking ? null : () => unawaited(_speakDemo()),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppDesignTokens.textPrimary,
+            side: BorderSide(color: AppDesignTokens.borderGray),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+          ),
+          icon: Icon(
+            _speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
+          ),
+          label: Text(_speaking ? '播放中…' : '听示范'),
+        ),
+        const SizedBox(height: 10),
         if (seg.needsResponse)
           FilledButton(
             onPressed: _onPractice,

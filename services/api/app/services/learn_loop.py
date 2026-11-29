@@ -136,6 +136,19 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _as_utc(dt: datetime) -> datetime:
+    """Normalize DB datetimes to UTC.
+
+    SQLite often returns naive timestamps for ``DateTime(timezone=True)``
+    columns even when values were written as UTC (``func.now()`` /
+    ``_utcnow()``). Treat naive values as UTC so CST (+8) mornings do not
+    shift events onto the previous UTC calendar day.
+    """
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def new_event_id() -> str:
     return uuid.uuid4().hex
 
@@ -167,6 +180,7 @@ async def ingest_event(
         module=(module or "misc").strip()[:32],
         event_type=(event_type or "unknown").strip()[:64],
         payload_json=json.dumps(payload or {}, ensure_ascii=False),
+        created_at=_utcnow(),
     )
     db.add(row)
     await _apply_level_update(db, user_id=user_id, event_type=event_type, payload=payload or {})
@@ -526,10 +540,10 @@ async def today_completion(
         created = row.created_at
         if created is None:
             continue
-        if created.astimezone(timezone.utc).date().isoformat() != day_key:
+        if _as_utc(created).date().isoformat() != day_key:
             continue
         et = row.event_type
-        if et == "dh_node_complete":
+        if et in ("dh_node_complete", "dh_read_score"):
             dh_nodes += 1
         elif et == "dh_session_complete":
             dh_sessions += 1
