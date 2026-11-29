@@ -153,5 +153,8 @@ services/api/media/reading/tapbooks/
 # EchoFlow / nce-flow upstream clone (player extracted under tools/nce_flow/player)
 tools/nce_flow/upstream/
 
+# OpenGame sparse clone (remixed shell lives under apps/mobile/assets/webview/word_guard/)
+tools/opengame/
+
 # Generated syllabus catalog index (rebuilt from book JSON on the API host)
 services/api/data/syllabus/.catalog-index.json

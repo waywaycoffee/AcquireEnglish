@@ -68,6 +68,12 @@
 
 App 内入口：学习对战 → **森林背包**（兑换/出战宠物、购买护盾符）。对局答错时自动消耗护盾符抵消一次屏障伤害。角色命名为自有占位（守卫蛙 / 菌菌侦察 / 霜霜猫 / 焰焰虫），未获塔塔授权前不上线原版 IP。
 
+### 落地进度（工程）
+
+- **Phase A（已上线壳）**：对局场用 OpenGame remix 的 canvas 壳（`assets/webview/word_guard/index.html`），经 `AcquireWordGuard` / `AcquireWordGuardHost` 与 Flutter 听音辨词桥接；屏障 HP 以 Flutter 为准。WebView 加载失败时回退 emoji 森林场，测验仍可用。
+- **Phase B（当前皮肤）**：收集物 / 背包 / 结算继续使用自有宠物名与 emoji；未获授权前不上塔塔美术与营销命名。
+- **Phase C（塔塔 IP 皮肤）**：法律清关前 **不做**。
+
 ## 四、养成体系
 
 ### 4.1 塔塔解锁与升级

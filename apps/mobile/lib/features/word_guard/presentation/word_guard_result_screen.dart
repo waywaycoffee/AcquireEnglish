@@ -71,41 +71,58 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 ],
               ),
               const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  const Text('🐸', style: TextStyle(fontSize: 40)),
-                  const SizedBox(width: 12),
-                  Container(
-                    width: 108,
-                    height: 108,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: cleared
-                          ? AppDesignTokens.successSoft
-                          : AppDesignTokens.dangerSoft,
-                      border: Border.all(
-                        color: cleared
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.dangerText,
-                        width: 3,
+              Builder(
+                builder: (BuildContext context) {
+                  final WordGuardPetDef ally = petDef(bag.equippedPet);
+                  return Column(
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Text(ally.emoji, style: const TextStyle(fontSize: 40)),
+                          const SizedBox(width: 12),
+                          Container(
+                            width: 108,
+                            height: 108,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: cleared
+                                  ? AppDesignTokens.successSoft
+                                  : AppDesignTokens.dangerSoft,
+                              border: Border.all(
+                                color: cleared
+                                    ? AppDesignTokens.brandGreen
+                                    : AppDesignTokens.dangerText,
+                                width: 3,
+                              ),
+                            ),
+                            child: Text(
+                              cleared ? '通关' : '失守',
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                                color: cleared
+                                    ? AppDesignTokens.brandGreen
+                                    : AppDesignTokens.dangerText,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          const Text('👾', style: TextStyle(fontSize: 40)),
+                        ],
                       ),
-                    ),
-                    child: Text(
-                      cleared ? '通关' : '失守',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w900,
-                        color: cleared
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.dangerText,
+                      const SizedBox(height: 6),
+                      Text(
+                        ally.name,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text('🍄', style: TextStyle(fontSize: 40)),
-                ],
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 8),
               Text(

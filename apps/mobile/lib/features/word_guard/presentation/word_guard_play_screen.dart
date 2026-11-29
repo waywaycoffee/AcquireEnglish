@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
+import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
@@ -20,7 +22,7 @@ import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
 
-/// In-battle screen: barrier HP + listen-and-pick quiz (placeholder forest art).
+/// In-battle screen: OpenGame WebView arena + listen-and-pick quiz.
 class WordGuardPlayScreen extends ConsumerStatefulWidget {
   const WordGuardPlayScreen({
     this.forcedDeck,
@@ -35,6 +37,7 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   static const int defaultWordCount = 12;
   static const int barrierMax = 100;
   static const int wrongPenalty = 10;
+  static const String webAsset = 'assets/webview/word_guard/index.html';
 
   @override
   ConsumerState<WordGuardPlayScreen> createState() =>
@@ -48,7 +51,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   int _index = 0;
   int _correct = 0;
   int _barrier = WordGuardPlayScreen.barrierMax;
-  int _laneProgress = 0; // 0..5 — monsters advancing
+  int _laneProgress = 0; // 0..5 — monsters advancing (emoji fallback only)
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
   String _bookTitle = '';
   String? _loadError;
@@ -58,13 +61,109 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   String? _picked;
   bool _pickedCorrect = false;
 
+  WebViewController? _arenaController;
+  bool _arenaReady = false;
+  bool _useWebArena = true;
+  bool _hostEnabled = false;
+
   WordGuardCard? get _current =>
       _deck.isEmpty || _index >= _deck.length ? null : _deck[_index];
+
+  /// Map Flutter barrier 0–100 → OpenGame health ~0–10.
+  int get _gameHealth =>
+      ((_barrier / WordGuardPlayScreen.barrierMax) * 10).round().clamp(0, 10);
 
   @override
   void initState() {
     super.initState();
+    _initArenaWebView();
     unawaited(_bootstrap());
+  }
+
+  void _initArenaWebView() {
+    final WebViewController controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(const Color(0xFF0D1A14))
+      ..addJavaScriptChannel(
+        'AcquireWordGuardHost',
+        onMessageReceived: _onArenaHostMessage,
+      )
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageFinished: (_) {
+            unawaited(_enableHostMode());
+          },
+          onWebResourceError: (WebResourceError error) {
+            if (!mounted) return;
+            setState(() {
+              _useWebArena = false;
+              _arenaReady = false;
+            });
+          },
+        ),
+      );
+    _arenaController = controller;
+    unawaited(_loadArenaAsset(controller));
+  }
+
+  Future<void> _loadArenaAsset(WebViewController controller) async {
+    try {
+      await controller.loadFlutterAsset(WordGuardPlayScreen.webAsset);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _useWebArena = false;
+        _arenaReady = false;
+      });
+    }
+  }
+
+  void _onArenaHostMessage(JavaScriptMessage message) {
+    // Host events are informational; Flutter remains source of truth for barrier.
+    try {
+      final Object? raw = jsonDecode(message.message);
+      if (raw is! Map) return;
+      final String type = '${raw['type'] ?? ''}';
+      if (type == 'ready' && mounted) {
+        setState(() => _arenaReady = true);
+        unawaited(_syncArenaHealth());
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _enableHostMode() async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena) return;
+    try {
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.enableHost();',
+      );
+      _hostEnabled = true;
+      await _syncArenaHealth();
+      if (mounted) setState(() => _arenaReady = true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _useWebArena = false;
+        _arenaReady = false;
+      });
+    }
+  }
+
+  Future<void> _runArena(String call) async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena || !_hostEnabled) return;
+    try {
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.$call;',
+      );
+    } catch (_) {
+      // Best-effort VFX; quiz continues on Flutter side.
+    }
+  }
+
+  Future<void> _syncArenaHealth() async {
+    await _runArena('setHealth($_gameHealth)');
   }
 
   Future<void> _bootstrap() async {
@@ -216,6 +315,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         _correct += 1;
         if (_laneProgress > 0) _laneProgress -= 1;
       });
+      unawaited(_runArena('onCorrect()'));
       unawaited(_gradeListen(card, good: true));
     } else {
       final bool shielded = await ref
@@ -234,6 +334,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('护盾符抵消了一次答错')),
         );
+      } else {
+        // Shield absorbed — no spawn / barrier VFX in the OpenGame shell.
+        unawaited(_runArena('onWrong()'));
+        unawaited(_syncArenaHealth());
       }
       unawaited(_gradeListen(card, good: false));
     }
@@ -242,13 +346,13 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     if (!mounted) return;
 
     if (_barrier <= 0) {
-      _finish(cleared: false);
+      unawaited(_finish(cleared: false));
       return;
     }
 
     final int next = _index + 1;
     if (next >= _deck.length) {
-      _finish(cleared: true);
+      unawaited(_finish(cleared: true));
       return;
     }
 
@@ -289,14 +393,20 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     }
   }
 
-  void _finish({required bool cleared}) {
+  Future<void> _finish({required bool cleared}) async {
+    final bool win = cleared && _barrier > 0;
+    if (win) {
+      await _runArena('celebrate()');
+      await Future<void>.delayed(const Duration(milliseconds: 480));
+    }
+    if (!mounted) return;
     final WordGuardResult result = WordGuardResult(
       total: _deck.length,
       correctCount: _correct,
       wrongWords: List<WordGuardCard>.from(_wrong),
       barrierHp: _barrier,
       barrierMax: WordGuardPlayScreen.barrierMax,
-      cleared: cleared && _barrier > 0,
+      cleared: win,
       bookTitle: _bookTitle,
     );
     Navigator.of(context).pushReplacement(
@@ -350,15 +460,24 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
                       ),
                       Expanded(
                         flex: 5,
-                        child: _ForestArena(
-                          laneProgress: _laneProgress,
-                          allyEmoji: petDef(
-                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
-                          ).emoji,
-                          allyName: petDef(
-                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
-                          ).name,
-                        ),
+                        child: _useWebArena && _arenaController != null
+                            ? _OpenGameArena(
+                                controller: _arenaController!,
+                                ready: _arenaReady,
+                              )
+                            : _ForestArena(
+                                laneProgress: _laneProgress,
+                                allyEmoji: petDef(
+                                  ref
+                                      .watch(wordGuardCollectiblesProvider)
+                                      .equippedPet,
+                                ).emoji,
+                                allyName: petDef(
+                                  ref
+                                      .watch(wordGuardCollectiblesProvider)
+                                      .equippedPet,
+                                ).name,
+                              ),
                       ),
                       Expanded(
                         flex: 6,
@@ -478,6 +597,51 @@ class _HudBar extends StatelessWidget {
   }
 }
 
+class _OpenGameArena extends StatelessWidget {
+  const _OpenGameArena({
+    required this.controller,
+    required this.ready,
+  });
+
+  final WebViewController controller;
+  final bool ready;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: const Color(0xFF0D1A14),
+            border: Border.all(color: AppDesignTokens.borderGray),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              WebViewWidget(controller: controller),
+              if (!ready)
+                const ColoredBox(
+                  color: Color(0xFF0D1A14),
+                  child: Center(
+                    child: SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(strokeWidth: 2.4),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Emoji fallback arena when the OpenGame WebView fails to load.
 class _ForestArena extends StatelessWidget {
   const _ForestArena({
     required this.laneProgress,
@@ -528,7 +692,6 @@ class _ForestArena extends StatelessWidget {
                 ],
               ),
             ),
-            // Ally pedestal (left) — equipped pet from review collectibles.
             Align(
               alignment: const Alignment(-0.72, 0.55),
               child: _Pedestal(
@@ -538,7 +701,6 @@ class _ForestArena extends StatelessWidget {
                 def: '35',
               ),
             ),
-            // Enemy pedestal (right)
             Align(
               alignment: const Alignment(0.72, 0.55),
               child: _Pedestal(
@@ -548,7 +710,6 @@ class _ForestArena extends StatelessWidget {
                 def: '30',
               ),
             ),
-            // Advancing slimes along the path
             for (int i = 0; i < laneProgress; i++)
               Align(
                 alignment: Alignment(-0.35 + i * 0.18, 0.05 + (i % 2) * 0.08),
