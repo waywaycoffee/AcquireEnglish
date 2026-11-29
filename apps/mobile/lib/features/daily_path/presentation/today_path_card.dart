@@ -9,10 +9,10 @@ import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../exam/data/exam_error_book_store.dart';
 import '../../exam/presentation/exam_profile_provider.dart';
-import '../../home/presentation/pad_home_screen.dart' show RecentCourses;
 import '../../home/presentation/widgets/home_membership_section.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../onboarding/presentation/feature_tour_keys.dart';
 import '../../player/domain/episode_clip_due.dart';
 import '../../player/presentation/learning_resume_provider.dart';
@@ -143,7 +143,7 @@ class TodayPathCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: border),
+        border: Border.all(color: accent.withValues(alpha: 0.85)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,60 +300,46 @@ class TodayPathCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                if (continueDoc != null) ...<Widget>[
-                  Material(
-                    color: track,
-                    borderRadius: BorderRadius.circular(12),
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                      ),
-                      leading: Icon(
-                        Icons.menu_book_rounded,
-                        color: accent,
-                      ),
-                      title: Text(
-                        continueDoc.displayTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: ink,
-                        ),
-                      ),
-                      subtitle: Text(
-                        '继续阅读',
-                        style: TextStyle(fontSize: 11, color: muted),
-                      ),
-                      trailing: Icon(
-                        Icons.chevron_right,
-                        color: muted,
-                        size: 18,
-                      ),
-                      onTap: () => context.push(
-                        '/reading/${Uri.encodeComponent(continueDoc.id)}',
-                      ),
-                    ),
-                  ),
-                  if (recentCourses.isNotEmpty) const SizedBox(height: 8),
-                ],
                 if (recentCourses.isEmpty && continueDoc == null)
                   Text(
                     '暂无近期内容',
                     style: TextStyle(fontSize: 12, color: muted),
                   )
-                else if (recentCourses.isNotEmpty)
-                  RecentCourses(
-                    courses: recentCourses,
-                    onTap: (LibraryCourseData course) => context.push(
-                      Uri(
-                        path: '/library',
-                        queryParameters: <String, String>{
-                          'courseId': course.id,
-                        },
-                      ).toString(),
+                else
+                  SizedBox(
+                    height: 72,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: <Widget>[
+                        if (continueDoc != null)
+                          _RecentThumb(
+                            onTap: () => context.push(
+                              '/reading/${Uri.encodeComponent(continueDoc.id)}',
+                            ),
+                            child: ColoredBox(
+                              color: track,
+                              child: Icon(
+                                Icons.menu_book_rounded,
+                                color: accent,
+                              ),
+                            ),
+                          ),
+                        for (final LibraryCourseData course in recentCourses)
+                          _RecentThumb(
+                            onTap: () => context.push(
+                              Uri(
+                                path: '/library',
+                                queryParameters: <String, String>{
+                                  'courseId': course.id,
+                                },
+                              ).toString(),
+                            ),
+                            child: EnsuringCoursePoster(
+                              course: course,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
               ],
@@ -418,6 +404,29 @@ class TodayPathCard extends ConsumerWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const ReviewHubScreen(),
+      ),
+    );
+  }
+}
+
+class _RecentThumb extends StatelessWidget {
+  const _RecentThumb({required this.onTap, required this.child});
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Material(
+        color: AppDesignTokens.softGray,
+        borderRadius: BorderRadius.circular(10),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(width: 112, height: 72, child: child),
+        ),
       ),
     );
   }
