@@ -1292,8 +1292,12 @@ class _ErrorBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('返回 Battle'),
+              onPressed: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (_) => const WordGuardPlayScreen(),
+                ),
+              ),
+              child: const Text('重试'),
             ),
           ],
         ),

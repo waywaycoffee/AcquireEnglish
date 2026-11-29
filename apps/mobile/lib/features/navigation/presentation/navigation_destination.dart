@@ -123,7 +123,7 @@ enum AppNavDestination {
     route: '/battle',
     label: 'Battle',
     title: 'Battle',
-    subtitle: 'Word Guard Forest, desk PK, and check-in battles.',
+    subtitle: '单词守卫森林 — 听音辨词守住屏障。',
     icon: Icons.sports_esports_outlined,
     activeIcon: Icons.sports_esports_rounded,
   ),

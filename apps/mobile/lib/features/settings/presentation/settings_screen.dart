@@ -279,7 +279,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: <Widget>[
               _ActionRow(
                 title: 'Battle',
-                description: 'Word Guard · desk PK · check-in',
+                description: '单词守卫森林',
                 icon: Icons.sports_esports_outlined,
                 onTap: () => context.go(AppNavDestination.battle.route),
               ),

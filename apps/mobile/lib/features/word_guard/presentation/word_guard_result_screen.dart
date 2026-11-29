@@ -264,7 +264,11 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 icon: Icons.shield_outlined,
                 primary: false,
                 onTap: () {
-                  Navigator.of(context).popUntil((Route<dynamic> r) => r.isFirst);
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const WordGuardPlayScreen(),
+                    ),
+                  );
                 },
               ),
             ],
