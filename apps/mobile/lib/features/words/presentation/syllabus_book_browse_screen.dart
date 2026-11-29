@@ -44,7 +44,7 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
         ),
         body: Center(
           child: Text(
-            scene ? '还没有收藏词，去学习里点亮生词吧' : '词书不存在或尚未下载',
+            scene ? '还没有收藏词，去学习里把生词学会吧' : '词书不存在或尚未下载',
             style: TextStyle(color: AppDesignTokens.textSecondary),
           ),
         ),
@@ -124,12 +124,15 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
                           ),
                         ),
                   trailing: known
-                      ? Icon(
-                          deepMaster
-                              ? Icons.check_circle
-                              : Icons.check_circle_outline,
-                          color: AppDesignTokens.brandGreen,
-                          size: 20,
+                      ? Tooltip(
+                          message: deepMaster ? '深度掌握' : '已掌握',
+                          child: Icon(
+                            deepMaster
+                                ? Icons.auto_awesome
+                                : Icons.auto_awesome_outlined,
+                            color: AppDesignTokens.brandGreen,
+                            size: 20,
+                          ),
                         )
                       : null,
                 );

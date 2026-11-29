@@ -2,7 +2,7 @@
   "meta": {
     "version": "1.0.0",
     "source": "chunks_conversational_1000",
-    "notice": "自有会话语块按使用场景分组；整块点亮，不拆词。非某付费课语块表。"
+    "notice": "自有会话语块按使用场景分组；整块标记已掌握，不拆词。非某付费课语块表。"
   },
   "scenes": [
     {

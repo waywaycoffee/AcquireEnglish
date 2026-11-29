@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../navigation/presentation/app_nav_rail.dart';
+import '../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import 'pad/app_design_tokens.dart';
 
@@ -30,28 +31,19 @@ class AppShell extends StatelessWidget {
       ],
     );
 
+    final Widget centered = Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
+        child: column,
+      ),
+    );
+
     final Widget content = currentDestination == null
-        ? Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: column,
-            ),
-          )
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              AppNavRail(current: currentDestination!),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 460),
-                    child: column,
-                  ),
-                ),
-              ),
-            ],
+        ? centered
+        : CollapsibleSidebarLayout(
+            sidebar: AppNavRail(current: currentDestination!),
+            content: centered,
           );
 
     return Scaffold(

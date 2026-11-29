@@ -82,7 +82,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
       backgroundColor: VocabTheme.bg,
       topBar: PadTopBar(
         title: AppNavDestination.words.title,
-        description: '考试目标 · 词根 / 场景 / 语块点亮',
+        description: '考试目标 · 词根 / 场景 / 语块掌握进度',
         actions: <Widget>[
           IconButton(
             tooltip: '词书书架',
@@ -345,8 +345,8 @@ class _GoalProgressCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             bookLoaded
-                ? '大纲已点亮 $lit / $total'
-                : '下载对应词书后显示大纲点亮进度；词根与语块可先浏览',
+                ? '大纲已掌握 $lit / $total'
+                : '下载对应词书后显示大纲掌握进度；词根与语块可先浏览',
             style: const TextStyle(
               color: VocabTheme.textSecondary,
               fontSize: 12,
@@ -397,7 +397,7 @@ class _RootTrunk extends ConsumerWidget {
           children: <Widget>[
             _HintBanner(
               text:
-                  '词根簇覆盖约 ${catalog.words.length} 个可拆词；点亮跟跨词书掌握同步。完整检索可开词根浏览器。',
+                  '词根簇覆盖约 ${catalog.words.length} 个可拆词；「已掌握」跟跨词书复习与水平测试同步，不是手工打勾。完整检索可开词根浏览器。',
               actionLabel: '打开词根浏览器',
               onAction: onOpenExplorer,
             ),
@@ -465,7 +465,7 @@ class _RootClusterTile extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                '已点亮 $lit / ${words.length}',
+                '已掌握 $lit / ${words.length}',
                 style: const TextStyle(
                   color: VocabTheme.textSecondary,
                   fontSize: 12,
@@ -481,12 +481,17 @@ class _RootClusterTile extends StatelessWidget {
                 ListTile(
                   dense: true,
                   contentPadding: const EdgeInsets.only(left: 28, right: 12),
-                  leading: Icon(
-                    isKnownLemma(w.word, records: records, now: now)
-                        ? Icons.check_circle
-                        : Icons.circle_outlined,
-                    color: VocabTheme.teal,
-                    size: 18,
+                  leading: Tooltip(
+                    message: isKnownLemma(w.word, records: records, now: now)
+                        ? '已掌握'
+                        : '复习学会后会亮起',
+                    child: Icon(
+                      isKnownLemma(w.word, records: records, now: now)
+                          ? Icons.auto_awesome
+                          : Icons.circle_outlined,
+                      color: VocabTheme.teal,
+                      size: 18,
+                    ),
                   ),
                   title: Text(
                     w.word,
@@ -539,7 +544,7 @@ class _SceneWordTrunk extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               const Text(
-                '先下载当前考试词表，再按场景点亮无词根词',
+                '先下载当前考试词表，再按场景查看无词根词的掌握进度',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: VocabTheme.textSecondary),
               ),
@@ -561,7 +566,7 @@ class _SceneWordTrunk extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
       children: <Widget>[
         const _HintBanner(
-          text: '无可靠词根标注的大纲词，按使用场景归簇点亮；不编假词根。',
+          text: '无可靠词根标注的大纲词，按使用场景归簇显示掌握进度；不编假词根。',
         ),
         const SizedBox(height: 10),
         for (final MapEntry<String, List<SyllabusWord>> e in byScene.entries)
@@ -622,7 +627,7 @@ class _SceneWordTile extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                '已点亮 $lit / ${words.length}',
+                '已掌握 $lit / ${words.length}',
                 style: const TextStyle(
                   color: VocabTheme.textSecondary,
                   fontSize: 12,
@@ -638,12 +643,17 @@ class _SceneWordTile extends StatelessWidget {
                 ListTile(
                   dense: true,
                   contentPadding: const EdgeInsets.only(left: 28, right: 12),
-                  leading: Icon(
-                    isKnownLemma(w.word, records: records, now: now)
-                        ? Icons.check_circle
-                        : Icons.circle_outlined,
-                    color: VocabTheme.teal,
-                    size: 18,
+                  leading: Tooltip(
+                    message: isKnownLemma(w.word, records: records, now: now)
+                        ? '已掌握'
+                        : '复习学会后会亮起',
+                    child: Icon(
+                      isKnownLemma(w.word, records: records, now: now)
+                          ? Icons.auto_awesome
+                          : Icons.circle_outlined,
+                      color: VocabTheme.teal,
+                      size: 18,
+                    ),
                   ),
                   title: Text(
                     w.word,
@@ -693,9 +703,9 @@ class _ChunkTrunk extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<VocabChunkGraph> async =
         ref.watch(vocabChunkGraphProvider);
-    final Set<String> litKeys = ref.watch(vocabChunkMasteryProvider);
-    bool isLit(String text) =>
-        litKeys.contains(VocabChunkMasteryController.keyFor(text));
+    final Set<String> masteredKeys = ref.watch(vocabChunkMasteryProvider);
+    bool isMastered(String text) =>
+        masteredKeys.contains(VocabChunkMasteryController.keyFor(text));
 
     return async.when(
       loading: () => const Center(
@@ -708,36 +718,57 @@ class _ChunkTrunk extends ConsumerWidget {
         ),
       ),
       data: (VocabChunkGraph graph) {
-        final Map<String, bool> litByText = <String, bool>{};
-        bool cachedIsLit(String text) =>
-            litByText.putIfAbsent(text, () => isLit(text));
-        final Map<VocabChunkSceneGroup, int> litByGroup =
+        final Map<String, bool> masteredByText = <String, bool>{};
+        bool cachedIsMastered(String text) =>
+            masteredByText.putIfAbsent(text, () => isMastered(text));
+        final Map<VocabChunkSceneGroup, int> masteredByGroup =
             <VocabChunkSceneGroup, int>{};
-        int litAll = 0;
+        int masteredAll = 0;
         for (final VocabChunkSceneGroup g in graph.groups) {
           final int count = g.chunks
-              .where((VocabChunkItem c) => cachedIsLit(c.text))
+              .where((VocabChunkItem c) => cachedIsMastered(c.text))
               .length;
-          litByGroup[g] = count;
-          litAll += count;
+          masteredByGroup[g] = count;
+          masteredAll += count;
         }
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
           children: <Widget>[
             _HintBanner(
               text:
-                  '语块整存整取（先听后说、不现场拼词）。自有会话语块 ${graph.chunkCount} 条 · 已点亮 $litAll。点条目可点亮。',
+                  '语块整存整取（先听后说、不现场拼词）。自有会话语块 ${graph.chunkCount} 条 · 已掌握 $masteredAll。点按可「标记为已掌握」，长按取消；复习忘记会熄灭。',
             ),
             const SizedBox(height: 10),
             for (final VocabChunkSceneGroup g in graph.groups)
               _ChunkSceneTile(
                 group: g,
-                litCount: litByGroup[g] ?? 0,
+                masteredCount: masteredByGroup[g] ?? 0,
                 open: expanded.contains('chunk:${g.sceneId}'),
                 onToggle: () => onToggle('chunk:${g.sceneId}'),
-                isLit: cachedIsLit,
-                onLight: (String text) {
-                  ref.read(vocabChunkMasteryProvider.notifier).light(text);
+                isMastered: cachedIsMastered,
+                onMarkMastered: (String text) async {
+                  await ref
+                      .read(vocabChunkMasteryProvider.notifier)
+                      .markMastered(text);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('已标记为已掌握'),
+                      duration: Duration(seconds: 1),
+                    ),
+                  );
+                },
+                onUnmarkMastered: (String text) async {
+                  await ref
+                      .read(vocabChunkMasteryProvider.notifier)
+                      .unmarkMastered(text);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('已熄灭 · 我还不会'),
+                      duration: Duration(seconds: 1),
+                    ),
+                  );
                 },
               ),
           ],
@@ -750,19 +781,21 @@ class _ChunkTrunk extends ConsumerWidget {
 class _ChunkSceneTile extends StatelessWidget {
   const _ChunkSceneTile({
     required this.group,
-    required this.litCount,
+    required this.masteredCount,
     required this.open,
     required this.onToggle,
-    required this.isLit,
-    required this.onLight,
+    required this.isMastered,
+    required this.onMarkMastered,
+    required this.onUnmarkMastered,
   });
 
   final VocabChunkSceneGroup group;
-  final int litCount;
+  final int masteredCount;
   final bool open;
   final VoidCallback onToggle;
-  final bool Function(String text) isLit;
-  final ValueChanged<String> onLight;
+  final bool Function(String text) isMastered;
+  final ValueChanged<String> onMarkMastered;
+  final ValueChanged<String> onUnmarkMastered;
 
   @override
   Widget build(BuildContext context) {
@@ -786,7 +819,7 @@ class _ChunkSceneTile extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                '语块已点亮 $litCount / ${group.chunks.length}',
+                '语块已掌握 $masteredCount / ${group.chunks.length}',
                 style: const TextStyle(
                   color: VocabTheme.textSecondary,
                   fontSize: 12,
@@ -802,13 +835,25 @@ class _ChunkSceneTile extends StatelessWidget {
                 ListTile(
                   dense: true,
                   contentPadding: const EdgeInsets.only(left: 28, right: 12),
-                  onTap: () => onLight(c.text),
-                  leading: Icon(
-                    isLit(c.text)
-                        ? Icons.check_circle
-                        : Icons.circle_outlined,
-                    color: VocabTheme.teal,
-                    size: 18,
+                  onTap: () {
+                    if (isMastered(c.text)) return;
+                    onMarkMastered(c.text);
+                  },
+                  onLongPress: () {
+                    if (!isMastered(c.text)) return;
+                    onUnmarkMastered(c.text);
+                  },
+                  leading: Tooltip(
+                    message: isMastered(c.text)
+                        ? '已掌握 · 长按熄灭'
+                        : '标记为已掌握',
+                    child: Icon(
+                      isMastered(c.text)
+                          ? Icons.auto_awesome
+                          : Icons.circle_outlined,
+                      color: VocabTheme.teal,
+                      size: 18,
+                    ),
                   ),
                   title: Text(
                     c.text,
@@ -819,7 +864,9 @@ class _ChunkSceneTile extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    c.gloss.isEmpty ? '点按点亮整块' : c.gloss,
+                    c.gloss.isEmpty
+                        ? (isMastered(c.text) ? '已掌握' : '标记为已掌握')
+                        : c.gloss,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

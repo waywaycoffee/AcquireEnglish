@@ -30,7 +30,7 @@ enum AppNavDestination {
     route: '/vocab',
     label: '词汇',
     title: '词汇',
-    subtitle: '考试目标 · 词根 / 场景 / 语块知识图谱点亮；词书入口仍保留。',
+    subtitle: '考试目标 · 词根 / 场景 / 语块掌握进度；词书入口仍保留。',
     icon: Icons.hub_outlined,
     activeIcon: Icons.hub_rounded,
   ),

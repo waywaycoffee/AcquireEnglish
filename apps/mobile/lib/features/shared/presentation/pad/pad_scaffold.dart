@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../navigation/presentation/app_nav_rail.dart';
+import '../../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
 import '../../../onboarding/presentation/feature_tour_keys.dart';
 import '../../../onboarding/presentation/feature_tour_overlay.dart';
@@ -60,19 +61,19 @@ class PadScaffold extends ConsumerWidget {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: Row(
-          children: <Widget>[
-            if (showNavigation)
-              useIconRail
+        child: showNavigation
+            ? CollapsibleSidebarLayout(
+                forceExpanded: tourActive,
+                sidebar: useIconRail
                     ? AppNavRail(
-                      key: tourActive ? FeatureTourKeys.bottomNav : null,
-                      current: currentDestination,
-                      attachTourKeys: tourActive,
-                    )
-                  : PadSidebar(current: currentDestination),
-            Expanded(child: content),
-          ],
-        ),
+                        key: tourActive ? FeatureTourKeys.bottomNav : null,
+                        current: currentDestination,
+                        attachTourKeys: tourActive,
+                      )
+                    : PadSidebar(current: currentDestination),
+                content: content,
+              )
+            : content,
       ),
     );
 
@@ -82,10 +83,7 @@ class PadScaffold extends ConsumerWidget {
 
     return Stack(
       fit: StackFit.expand,
-      children: <Widget>[
-        scaffold,
-        const FeatureTourOverlay(),
-      ],
+      children: <Widget>[scaffold, const FeatureTourOverlay()],
     );
   }
 }
