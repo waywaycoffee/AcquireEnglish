@@ -6,8 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
-import '../../daily_review/domain/daily_review.dart';
-import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../drama/data/drama_cover_cache.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
@@ -29,11 +27,11 @@ import '../../sync/presentation/cloud_catalog_sync.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
 import 'learning_dashboard_provider.dart';
-import 'widgets/today_activity_card.dart';
 import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
-import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/home_config_product_cards.dart';
+import 'widgets/learning_activity_stats_card.dart';
+import 'widgets/today_study_section.dart';
 
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
@@ -338,13 +336,23 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
-    final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
     final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
         ref.watch(readingIPlus1MatchesProvider);
-    final int wordsToday = activityBits.words;
-    final int phrasesToday = activityBits.phrases;
-    final int sentencesToday = activityBits.sentences;
-    final int dailyNewLimit = reviewState.dailyNewLimit;
+    final bool hasStudyLog = activityBits.todayMin > 0 ||
+        activityBits.words > 0 ||
+        activityBits.phrases > 0 ||
+        activityBits.sentences > 0;
+    final String greetName = () {
+      final String raw = ref.watch(authSessionProvider).displayName.trim();
+      if (raw.isEmpty || raw == 'Mark' || raw == 'Elon Musk') return 'weiwei';
+      return raw;
+    }();
+    final int hour = DateTime.now().hour;
+    final String hello = hour < 12
+        ? 'Good morning'
+        : hour < 18
+            ? 'Good afternoon'
+            : 'Good evening';
     final List<ReadingDoc> articles = () {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
@@ -396,17 +404,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ];
 
 
-    final String pageTitle = switch (_homeTab) {
-      HomeInpageTab.study => '今日学习',
-      HomeInpageTab.recommend => '推荐',
-      HomeInpageTab.settings => '配置',
-    };
-    final String pageSubtitle = switch (_homeTab) {
-      HomeInpageTab.study => '词书、阅读与复习 — 按你的节奏推进',
-      HomeInpageTab.recommend => '按水平推荐的视频、读物与课程',
-      HomeInpageTab.settings => '目标、词书、水平与数字人',
-    };
-
     return WelcomeProClaimHost(
       child: PadScaffold(
         currentDestination: _railDestination,
@@ -427,14 +424,26 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                         children: <Widget>[
                           const ShellTopChrome(searchHint: '搜索视频', filesLabeled: true),
                           const SizedBox(height: 2),
-                          Text(
-                            'ACQUIRE ENGLISH',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.65,
-                              color: AppDesignTokens.brandTeal,
-                            ),
+                          Row(
+                            children: <Widget>[
+                              Text(
+                                'AE',
+                                style: TextStyle(
+                                  color: accent,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 18,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'AcquireEnglish',
+                                style: TextStyle(
+                                  color: ink,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 8),
                           Row(
@@ -445,17 +454,17 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      pageTitle,
+                                      '$hello, $greetName! 🌅',
                                       style: TextStyle(
-                                        fontSize: 28,
+                                        fontSize: 22,
                                         fontWeight: FontWeight.w900,
                                         color: ink,
-                                        height: 1.1,
+                                        height: 1.15,
                                       ),
                                     ),
-                                    const SizedBox(height: 6),
+                                    const SizedBox(height: 4),
                                     Text(
-                                      pageSubtitle,
+                                      "Let's keep building your English edge.",
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
@@ -466,29 +475,39 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                   ],
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              Column(
-                                children: <Widget>[
-                                  IconButton(
-                                    tooltip: '优化建议',
-                                    onPressed: () =>
-                                        showProductFeedbackSheet(context, ref),
-                                    icon: Icon(
-                                      Icons.lightbulb_outline,
-                                      color: accent,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    tooltip: '我的',
-                                    onPressed: () => context.go('/settings'),
-                                    icon: Icon(
-                                      Icons.person_outline,
-                                      color: accent,
-                                    ),
-                                  ),
-                                ],
+                              IconButton(
+                                tooltip: '优化建议',
+                                onPressed: () =>
+                                    showProductFeedbackSheet(context, ref),
+                                icon: Icon(
+                                  Icons.notifications_none_rounded,
+                                  color: accent,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: '我的',
+                                onPressed: () => context.go('/settings'),
+                                icon: Icon(
+                                  Icons.person_outline,
+                                  color: accent,
+                                ),
                               ),
                             ],
+                          ),
+                          HomeInpageTabBar(
+                            value: _homeTab,
+                            onChanged: (HomeInpageTab tab) {
+                              if (tab == _homeTab) return;
+                              final String route = switch (tab) {
+                                HomeInpageTab.study =>
+                                  AppNavDestination.home.route,
+                                HomeInpageTab.recommend =>
+                                  AppNavDestination.homeRecommend.route,
+                                HomeInpageTab.settings =>
+                                  AppNavDestination.homeConfig.route,
+                              };
+                              context.go(route);
+                            },
                           ),
                         ],
                       ),
@@ -499,160 +518,60 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
                         children: switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  text('学习清单', 16, bold: true),
-                                  const Spacer(),
-                                  InkWell(
-                                    onTap: () => unawaited(
-                                      showTodayLearningOrderEditor(
-                                        context,
-                                        ref,
-                                      ),
-                                    ),
-                                    child: text(
-                                      '调整顺序',
-                                      12,
-                                      color: accent,
-                                      bold: true,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              const TodayActivityCard(),
-                              const SizedBox(height: 12),
-                              section(
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    text('今日词书任务', 14, bold: true),
-                                    const SizedBox(height: 8),
-                                    Row(
-                                      children: <Widget>[
-                                        Expanded(
-                                          child: text(
-                                            '单词 $wordsToday',
-                                            13,
-                                            bold: true,
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: text(
-                                            '短语 $phrasesToday',
-                                            13,
-                                            bold: true,
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: text(
-                                            '句子 $sentencesToday',
-                                            13,
-                                            bold: true,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    text(
-                                      dailyNewLimit > 0
-                                          ? '今日新词额度 $dailyNewLimit · 左侧「配置」可换词书'
-                                          : '按今日收藏统计 · 左侧「配置」可换词书',
-                                      11,
-                                      color: muted,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              section(
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Row(
-                                      children: <Widget>[
-                                        text('今日阅读', 14, bold: true),
-                                        const Spacer(),
-                                        InkWell(
-                                          onTap: () => context.push(
-                                            '/reading?selectForStudy=1',
-                                          ),
-                                          child: text(
-                                            '换一本',
-                                            12,
-                                            color: accent,
-                                            bold: true,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    _HomeReadingCoversRow(
-                                      docs: () {
-                                        final List<ReadingDoc> covers =
-                                            <ReadingDoc>[];
-                                        if (readingLibrary.continueDoc !=
-                                            null) {
-                                          covers.add(
-                                            readingLibrary.continueDoc!,
-                                          );
-                                        }
-                                        for (final ReadingDoc d
-                                            in readingLibrary.builtin) {
-                                          if (covers.any(
-                                            (ReadingDoc x) => x.id == d.id,
-                                          )) {
-                                            continue;
-                                          }
-                                          covers.add(d);
-                                          if (covers.length >= 3) break;
-                                        }
-                                        return covers;
-                                      }(),
-                                      accent: accent,
-                                      muted: muted,
-                                      ink: ink,
-                                      surface: surface,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 20),
+                              const TodayStudySection(),
+                              const SizedBox(height: 18),
                               KeyedSubtree(
                                 key: _vocabKey,
                                 child: const TodayPathCard(),
                               ),
-                              const SizedBox(height: 20),
-                              Row(
-                                children: <Widget>[
-                                  Icon(
-                                    Icons.local_fire_department_outlined,
-                                    color: accent,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: text(
-                                      '连续学习 ${activityBits.streak} 天',
-                                      13,
-                                    ),
-                                  ),
-                                  text(
-                                    '今日 ${activityBits.todayMin} 分钟',
-                                    12,
-                                    color: muted,
-                                  ),
-                                ],
-                              ),
                               const SizedBox(height: 16),
-                              text('今日学习日志', 16, bold: true),
-                              const SizedBox(height: 8),
-                              const LearningActivityStatsCard(),
-                              const SizedBox(height: 8),
-                              section(
-                                text(
-                                  '累计学习 ${activityBits.totalDays} 天 · ${activityBits.totalMin} 分钟',
-                                  14,
-                                  bold: true,
+                              InkWell(
+                                onTap: () => showTodayStudyLogSheet(context),
+                                borderRadius: BorderRadius.circular(8),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 6,
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Text(
+                                        '今日学习日志',
+                                        style: TextStyle(
+                                          color: ink,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.info_outline,
+                                        size: 16,
+                                        color: accent,
+                                      ),
+                                      const Spacer(),
+                                      Icon(
+                                        Icons.calendar_today_outlined,
+                                        size: 14,
+                                        color: accent,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        hasStudyLog
+                                            ? '今日 ${activityBits.todayMin} 分钟'
+                                            : '无学习记录',
+                                        style: TextStyle(
+                                          color: accent,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.chevron_right,
+                                        size: 18,
+                                        color: accent,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
@@ -786,84 +705,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _HomeReadingCoversRow extends StatelessWidget {
-  const _HomeReadingCoversRow({
-    required this.docs,
-    required this.accent,
-    required this.muted,
-    required this.ink,
-    required this.surface,
-  });
-
-  final List<ReadingDoc> docs;
-  final Color accent;
-  final Color muted;
-  final Color ink;
-  final Color surface;
-
-  @override
-  Widget build(BuildContext context) {
-    if (docs.isEmpty) {
-      return InkWell(
-        onTap: () => context.push('/reading'),
-        child: Text(
-          '还没有今日阅读书 · 去书架选一本',
-          style: TextStyle(color: muted, fontSize: 13),
-        ),
-      );
-    }
-    return Row(
-      children: <Widget>[
-        for (int i = 0; i < docs.length; i++) ...<Widget>[
-          if (i > 0) const SizedBox(width: 8),
-          Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(10),
-              onTap: () => context.push(
-                '/reading/${Uri.encodeComponent(docs[i].id)}',
-              ),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: surface,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppDesignTokens.borderGray),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Icon(Icons.menu_book_rounded, color: accent, size: 22),
-                    const SizedBox(height: 6),
-                    Text(
-                      docs[i].displayTitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: ink,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '待学约 ${docs[i].wordCount} 词',
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ],
     );
   }
 }

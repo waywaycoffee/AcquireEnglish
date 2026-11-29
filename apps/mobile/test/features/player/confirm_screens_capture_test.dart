@@ -23,16 +23,19 @@ Future<void> _capture(
   if (renderObject is! RenderRepaintBoundary) {
     fail('Expected RepaintBoundary for $absolutePath');
   }
-  final ui.Image image = await renderObject.toImage(pixelRatio: 2);
-  final ByteData? bytes =
-      await image.toByteData(format: ui.ImageByteFormat.png);
-  image.dispose();
+  final ByteData? bytes = await tester.runAsync<ByteData?>(() async {
+    final ui.Image image = await renderObject.toImage(pixelRatio: 2);
+    final ByteData? data =
+        await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    return data;
+  });
   if (bytes == null) {
     fail('Failed to encode PNG for $absolutePath');
   }
   final File out = File(absolutePath);
   out.parent.createSync(recursive: true);
-  await out.writeAsBytes(bytes.buffer.asUint8List(), flush: true);
+  out.writeAsBytesSync(bytes.buffer.asUint8List());
   expect(out.existsSync(), isTrue, reason: absolutePath);
   expect(out.lengthSync(), greaterThan(2 * 1024));
 }
@@ -72,8 +75,7 @@ Widget _phoneShell({required Widget child}) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final String outDir = Platform.environment['CONFIRM_CAPTURE_DIR'] ??
-      r'C:\Users\Administrator\AppData\Local\Cursor\AgentStores\cursor_agent_stores\bc-3c20375b-63dc-41b4-8b7b-a3e798d4327b\files\media\pencil-confirm';
+  final String? outDir = Platform.environment['CONFIRM_CAPTURE_DIR'];
 
   Future<void> runCapture(
     WidgetTester tester,
@@ -84,6 +86,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_phoneShell(child: child));
+    await tester.pump();
+    if (outDir == null || outDir.isEmpty) {
+      return;
+    }
     await _capture(tester, '$outDir${Platform.pathSeparator}$fileName');
   }
 
