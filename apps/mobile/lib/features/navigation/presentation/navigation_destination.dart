@@ -30,9 +30,19 @@ enum AppNavDestination {
     route: '/digital-human',
     label: '口语',
     title: '数字人口语陪练',
-    subtitle: '和数字人开口练习，也可以拍照识词。',
+    subtitle: '自由陪练入口已收敛；请从内容页唤起「数字人精讲」。',
     icon: Icons.record_voice_over_outlined,
     activeIcon: Icons.record_voice_over_rounded,
+    showInNav: false,
+    showInBottomNav: false,
+  ),
+  aiTutor(
+    route: '/ai-tutor',
+    label: '导师',
+    title: 'AI 导师',
+    subtitle: '精读引导、答疑、出题与作文批改（DeepTutor）。',
+    icon: Icons.psychology_outlined,
+    activeIcon: Icons.psychology_rounded,
   ),
   reading(
     route: '/reading',
@@ -149,15 +159,15 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail order (design mock): 首页·课程·视频·口语·阅读·收藏·历史.
+  /// Primary left-rail (PRD): 首页·课程·视频·导师·阅读·收藏·历史.
+  /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
   /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
-  /// Settings (我的) sits under the rail footer.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
         words,
         library,
-        oralCoach,
+        aiTutor,
         reading,
         phrases,
         growth,
