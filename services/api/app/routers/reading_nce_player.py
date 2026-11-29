@@ -16,9 +16,14 @@ from fastapi.responses import FileResponse
 
 from app.deps import get_current_user
 from app.models import User
+from app.services import content_media as cm
+from app.services import reading_speech_cache as rsc
 from app.services import reading_tts_queue as rtq
 
 router = APIRouter(prefix="/reading/nce-player", tags=["reading-nce-player"])
+
+# Demo lesson voice (matches tools/nce_flow/generate_demo_audio.py + TTS worker).
+_DEMO_VOICE = "longanfengyue"
 
 def _candidate_player_roots() -> list[Path]:
     here = Path(__file__).resolve()
@@ -108,34 +113,114 @@ def pack_to_nce_manifest(
     }
 
 
+def _reading_media_exists(rel: str) -> bool:
+    """True when local cache or OSS has a usable blob for reading/{rel}."""
+    clean = (rel or "").replace("\\", "/").lstrip("/")
+    if not clean or ".." in clean.split("/"):
+        return False
+    path = cm.namespace_root("reading") / clean
+    try:
+        if path.is_file() and path.stat().st_size > 64:
+            return True
+    except OSError:
+        pass
+    try:
+        from app.services import oss_storage
+
+        return bool(oss_storage.object_exists(f"reading/{clean}"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def enrich_demo_audio(data: dict[str, Any]) -> dict[str, Any]:
+    """Fill empty sentence audioUrl from nce-demo/ keys or reading TTS cache.
+
+    Sample JSON in git stays URL-free (signed OSS URLs expire). Once
+    ``tools/nce_flow/generate_demo_audio.py`` has uploaded blobs, this
+    resolves fresh public/signed URLs per request.
+    """
+    lesson_id = str(data.get("lessonId") or "demo-nce-hello").strip() or "demo-nce-hello"
+    voice = str(data.get("voice") or _DEMO_VOICE).strip() or _DEMO_VOICE
+    sentences_in = data.get("sentences")
+    if not isinstance(sentences_in, list):
+        return data
+    out: list[dict[str, Any]] = []
+    ready = 0
+    for i, row in enumerate(sentences_in):
+        if not isinstance(row, dict):
+            continue
+        item = dict(row)
+        sid = str(item.get("id") if item.get("id") is not None else i)
+        en = " ".join(str(item.get("en") or item.get("text") or "").split())
+        audio = str(item.get("audioUrl") or item.get("audio_url") or "").strip()
+        if not audio:
+            rel = str(item.get("audioRel") or "").replace("\\", "/").lstrip("/")
+            if not rel:
+                rel = f"nce-demo/{lesson_id}/{sid}.mp3"
+            if _reading_media_exists(rel):
+                audio = cm.public_url("reading", rel)
+                item["audioRel"] = rel
+            elif en:
+                hit = rsc.lookup_url(text=en, voice=voice, language="en")
+                if isinstance(hit, dict) and hit.get("audio_url"):
+                    audio = str(hit["audio_url"]).strip()
+                    if hit.get("relative"):
+                        item["audioRel"] = str(hit["relative"])
+        item["en"] = en or str(item.get("en") or "")
+        item["audioUrl"] = audio
+        item["ready"] = bool(audio)
+        if audio:
+            ready += 1
+        out.append(item)
+    data = dict(data)
+    data["sentences"] = out
+    data["voice"] = voice
+    data["audioReadyCount"] = ready
+    data["audioTotal"] = len(out)
+    data["audioSource"] = "oss" if ready else "web_speech_fallback"
+    if ready:
+        data["subtitle"] = (
+            f"样例课 · {ready}/{len(out)} 句已接 OSS/API 音频（{voice}）"
+        )
+    else:
+        data["subtitle"] = (
+            "样例课（音频未上传；点读将回退 Web Speech。"
+            "本机跑 tools/nce_flow/generate_demo_audio.py 上传后即生效）"
+        )
+    return data
+
+
+def _inline_demo_fallback() -> dict[str, Any]:
+    return {
+        "schemaVersion": 1,
+        "lessonId": "demo-nce-hello",
+        "title": "Demo · Hello sentences",
+        "mode": "segments",
+        "sentences": [
+            {"id": "0", "en": "Good morning.", "cn": "早上好。", "audioUrl": ""},
+            {
+                "id": "1",
+                "en": "How are you today?",
+                "cn": "你今天好吗？",
+                "audioUrl": "",
+            },
+        ],
+    }
+
+
 @router.get("/demo")
 async def demo_manifest() -> dict[str, Any]:
-    """Built-in sample (no vendor keys; audio may use Web Speech fallback)."""
+    """Built-in sample; prefers OSS/TTS demo audio, else Web Speech fallback."""
     path = _demo_sample_path()
     if path is None:
-        # Minimal inline fallback if sample file absent on ECS.
-        return {
-            "schemaVersion": 1,
-            "lessonId": "demo-nce-hello",
-            "title": "Demo · Hello sentences",
-            "mode": "segments",
-            "sentences": [
-                {"id": "0", "en": "Good morning.", "cn": "早上好。", "audioUrl": ""},
-                {
-                    "id": "1",
-                    "en": "How are you today?",
-                    "cn": "你今天好吗？",
-                    "audioUrl": "",
-                },
-            ],
-        }
+        return enrich_demo_audio(_inline_demo_fallback())
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(500, f"demo sample corrupt: {exc}") from exc
     if not isinstance(data, dict):
         raise HTTPException(500, "demo sample invalid")
-    return data
+    return enrich_demo_audio(data)
 
 
 @router.get("/manifest")
