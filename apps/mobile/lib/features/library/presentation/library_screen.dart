@@ -25,7 +25,7 @@ import '../../shared/presentation/media/cover_image.dart';
 import '../../drama/domain/drama_course.dart';
 import '../../drama/presentation/drama_hub_screen.dart';
 import '../domain/episode_local_ready.dart';
-import '../../membership/domain/free_trial_seeds.dart';
+import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
 import '../../community/presentation/english_browse_screen.dart';
 import '../../community/presentation/youtube_browse_screen.dart';
@@ -2369,21 +2369,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     LibraryCourseData course,
     LibraryEpisodeItem item,
   ) async {
+    final bool free = videoResourceIsFree(
+      courseId: course.id,
+      episodeId: item.id,
+      urls: <String>[
+        item.sourceUrl ?? '',
+        item.videoAsset ?? '',
+        course.description,
+      ],
+      pageHint: int.tryParse(item.numberStr.trim()),
+    );
+    if (free) return true;
     final bool unlocked = await resolveModuleUnlocked(ref, 'video');
     if (unlocked) return true;
-    final List<String> candidates = <String>[
-      item.sourceUrl ?? '',
-      item.videoAsset ?? '',
-      course.description,
-    ];
-    for (final String raw in candidates) {
-      final Map<String, String>? ids = BilibiliImport.extractIds(raw);
-      if (ids == null) continue;
-      final String bvid = (ids['bvid'] ?? '').trim();
-      if (bvid.isNotEmpty && isFreeTrialBilibiliBvid(bvid)) {
-        return true;
-      }
-    }
     if (mounted) {
       await showModulePaywall(context, moduleCode: 'video');
     }

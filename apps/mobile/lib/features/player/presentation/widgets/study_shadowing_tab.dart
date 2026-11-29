@@ -11,6 +11,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../authentication/presentation/auth_session.dart';
+import '../../../membership/presentation/video_member_feature_shield.dart';
 import '../../../community/data/community_models.dart';
 import '../../../home/presentation/learning_dashboard_provider.dart';
 import '../../../home/presentation/read_aloud_report_provider.dart';
@@ -1169,9 +1170,12 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
             children: <Widget>[
               if ((widget.episodeId ?? '').trim().isNotEmpty) ...<Widget>[
-                ShadowHundredStatsCard(
-                  episodeId: widget.episodeId!.trim(),
-                  compact: true,
+                VideoMemberFeatureShield(
+                  label: 'LS100',
+                  child: ShadowHundredStatsCard(
+                    episodeId: widget.episodeId!.trim(),
+                    compact: true,
+                  ),
                 ),
                 const SizedBox(height: 10),
               ],

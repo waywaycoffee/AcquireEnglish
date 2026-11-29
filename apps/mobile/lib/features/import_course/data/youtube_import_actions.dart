@@ -102,6 +102,10 @@ Future<bool> importYoutubeVideoById(
     if (!context.mounted) return false;
     final unlimited = await resolveModuleUnlocked(ref, 'video');
     if (!context.mounted) return false;
+    if (!unlimited) {
+      await showModulePaywall(context, moduleCode: 'video');
+      return false;
+    }
     final ok = await ref
         .read(libraryCatalogProvider.notifier)
         .importCourse(course, unlimitedPersonalLibrary: unlimited);

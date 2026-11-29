@@ -42,6 +42,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
     required this.onToggleHardsubMosaic,
     this.dictationPracticeOn = false,
     this.onToggleDictationPractice,
+    this.onOpenShangMethod,
     this.onSeek,
     this.onSpeedSelected,
     this.searchController,
@@ -64,6 +65,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
   /// Toolbar 听写练习开关 — when off, parent collapses dictation UI.
   final bool dictationPracticeOn;
   final VoidCallback? onToggleDictationPractice;
+  final VoidCallback? onOpenShangMethod;
   final Duration position;
   final Duration duration;
   final ValueChanged<String> onSelectSubtitleMode;
@@ -139,6 +141,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
               onToggleSkipSilence: onToggleSkipSilence,
               onToggleEarPolish: onToggleEarPolish,
               onToggleDictationPractice: onToggleDictationPractice,
+              onOpenShangMethod: onOpenShangMethod,
               onOpenVip: onOpenVip,
             ),
             const SizedBox(height: 8),
@@ -250,6 +253,7 @@ class _ToolChipRow extends StatelessWidget {
     required this.onToggleEarPolish,
     required this.onOpenVip,
     this.onToggleDictationPractice,
+    this.onOpenShangMethod,
   });
 
   final StudyShellColors colors;
@@ -266,6 +270,7 @@ class _ToolChipRow extends StatelessWidget {
   final VoidCallback onToggleEarPolish;
   final VoidCallback onOpenVip;
   final VoidCallback? onToggleDictationPractice;
+  final VoidCallback? onOpenShangMethod;
 
   @override
   Widget build(BuildContext context) {
@@ -308,6 +313,13 @@ class _ToolChipRow extends StatelessWidget {
             active: skipSilenceOn,
             onTap: onToggleSkipSilence,
           ),
+          if (onOpenShangMethod != null)
+            _Chip(
+              colors: colors,
+              icon: Icons.school_outlined,
+              label: '尚雯婕',
+              onTap: onOpenShangMethod!,
+            ),
           _Chip(
             colors: colors,
             icon: Icons.hearing_rounded,

@@ -1,7 +1,6 @@
 import '../features/learning_modules/module_screen.dart';
 import '../features/community/presentation/public_learning_card_screen.dart';
 import '../features/community/presentation/community_screen.dart';
-import '../features/community/presentation/study_pk_screen.dart';
 import '../features/community/presentation/study_play_screen.dart';
 import '../features/avatar/presentation/avatar_shop_screen.dart';
 import '../features/exam/presentation/exam_cloze_import_screen.dart';
@@ -106,7 +105,7 @@ import 'fade_extension.dart';
 import 'rail_branch_stack.dart';
 import '../features/membership/presentation/membership_screen.dart';
 import '../features/membership/presentation/module_gate.dart';
-import '../features/membership/domain/module_access.dart';
+import '../features/membership/domain/content_access.dart';
 import '../features/onboarding/presentation/auth_guide_keys.dart';
 import '../features/onboarding/presentation/auth_source_guide_screen.dart';
 import '../features/onboarding/presentation/auth_sources_settings_screen.dart';
@@ -115,7 +114,6 @@ import '../features/onboarding/presentation/onboarding_provider.dart';
 import '../features/navigation/presentation/battle_hub_screen.dart';
 import '../features/navigation/presentation/navigation_destination.dart';
 import '../features/shared/presentation/pad/pad_scaffold.dart';
-import '../features/shared/presentation/pad/pad_top_bar.dart';
 
 part 'app_router.g.dart';
 
@@ -855,16 +853,19 @@ GoRouter goRouter(Ref ref) {
           state.pathParameters['docId'] ?? '',
         );
         String sourceLabel = '';
+        String sourceType = '';
         try {
-          sourceLabel = ProviderScope.containerOf(context)
-                  .read(readingLibraryProvider)
-                  .docById(docId)
-                  ?.sourceLabel ??
-              '';
+          final doc = ProviderScope.containerOf(context)
+              .read(readingLibraryProvider)
+              .docById(docId);
+          sourceLabel = doc?.sourceLabel ?? '';
+          sourceType = doc?.sourceType.name ?? '';
         } catch (_) {}
-        final bool freePreview = isFreeReadingPreviewDocId(docId) ||
-            sourceLabel.contains('免费体验') ||
-            sourceLabel.contains('入门推荐');
+        final bool freePreview = readingResourceIsFree(
+          docId: docId,
+          sourceType: sourceType,
+          sourceLabel: sourceLabel,
+        );
         return ModuleGate(
           moduleCode: 'reading',
           title: '阅读模块',

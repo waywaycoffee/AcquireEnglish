@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../player/presentation/widgets/study_shell_tokens.dart';
 import '../library_mock_data.dart';
 import 'library_course_poster.dart';
@@ -104,6 +105,14 @@ class LibraryFeedCard extends StatelessWidget {
                               Color(0x99000000),
                             ],
                           ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 10,
+                        top: 10,
+                        child: AccessTierBadge(
+                          tier: libraryCourseAccessTier(course),
+                          compact: true,
                         ),
                       ),
                       if (_durationLabel.isNotEmpty)

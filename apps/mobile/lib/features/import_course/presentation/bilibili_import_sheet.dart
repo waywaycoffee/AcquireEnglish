@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
 import '../../onboarding/presentation/auth_sources_settings_screen.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
@@ -122,6 +123,22 @@ class _BilibiliImportFormState extends ConsumerState<_BilibiliImportForm> {
         await ref.read(userAssetsProvider.notifier).refresh();
       } catch (_) {}
       final bool unlimited = await resolveModuleUnlocked(ref, 'video');
+      final bool seedFree = importedEpisode != null &&
+          videoResourceIsFree(
+            courseId: course.id,
+            episodeId: importedEpisode.id,
+            urls: <String>[
+              importedEpisode.sourceUrl ?? '',
+              importedEpisode.videoAsset ?? '',
+            ],
+            pageHint: int.tryParse(importedEpisode.numberStr.trim()),
+          );
+      if (!seedFree && !unlimited) {
+        if (mounted) {
+          await showModulePaywall(context, moduleCode: 'video');
+        }
+        return;
+      }
       final bool ok = await ref
           .read(libraryCatalogProvider.notifier)
           .importCourse(course, unlimitedPersonalLibrary: unlimited);

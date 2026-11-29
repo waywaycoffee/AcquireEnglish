@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../import_course/presentation/netdisk_import_sheet.dart';
+import '../../membership/domain/module_access.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/reading_netdisk_import.dart';
@@ -14,9 +15,15 @@ import 'reading_netdisk_shelf_provider.dart';
 Future<void> showReadingNetdiskImportSheet(
   BuildContext context,
   WidgetRef ref,
-) {
+) async {
+  final bool unlocked = await resolveModuleUnlocked(ref, 'reading');
+  if (!context.mounted) return;
+  if (!unlocked) {
+    await showModulePaywall(context, moduleCode: 'reading');
+    return;
+  }
   ref.read(readingNetdiskShelfProvider);
-  return showModalBottomSheet<void>(
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppDesignTokens.appWhite,

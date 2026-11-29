@@ -24,6 +24,8 @@ import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../membership/presentation/member_access_actions.dart';
+import '../../membership/presentation/premium_gate.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -459,7 +461,17 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (live != null) unawaited(_ensureGlosses(live));
   }
 
+  Future<bool> _allowReadingAudio() {
+    return ensureMemberModule(
+      ref,
+      context,
+      moduleCode: 'reading',
+      kind: PremiumGateKind.readingAudio,
+    );
+  }
+
   Future<void> _speakReading(String text, {double? rate}) async {
+    if (!await _allowReadingAudio()) return;
     try {
       await speakReadingText(
         ref,
@@ -682,6 +694,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       await _stopContinuous();
       return;
     }
+    if (!await _allowReadingAudio()) return;
     if (readingDocNeedsCloudPrep(doc)) {
       final ReadingBookPrepStatus? prep =
           ref.read(readingBookPrepProvider(doc.id)).asData?.value;

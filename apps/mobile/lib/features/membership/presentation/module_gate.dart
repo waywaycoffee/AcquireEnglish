@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/module_access.dart';
 
 /// Wraps a learning entry; shows a graceful paywall when the module is locked.
@@ -107,25 +108,30 @@ class _ModuleGateState extends ConsumerState<ModuleGate> {
               const Icon(Icons.lock_outline, size: 48),
               const SizedBox(height: 12),
               Text(
-                _error == 'login'
-                    ? '登录后可查看模块权益'
-                    : '免费体验已用完',
+                _error == 'login' ? '登录后可查看会员权益' : '高级会员',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: AppDesignTokens.textPrimary,
+                    ),
               ),
               const SizedBox(height: 8),
               Text(
                 _error == 'login'
-                    ? '登录后可免费体验约 $kModuleFreePreviewCount 个内容，或开通月卡 / 年卡。'
-                    : '「$title」约有 $kModuleFreePreviewCount 个免费体验内容；'
-                        '继续学习请开通月卡或年卡。',
+                    ? '登录后可学习免费视频和免费文章。更多资源需要高级会员。'
+                    : '「$title」里，免费清单以外的内容需要高级会员。'
+                        '考纲词书仍然免费。',
                 textAlign: TextAlign.center,
+                style: TextStyle(color: AppDesignTokens.textSecondary),
               ),
               const SizedBox(height: 16),
               FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                ),
                 onPressed: () =>
                     showModulePaywall(context, moduleCode: widget.moduleCode),
-                child: const Text('开通月卡 / 年卡'),
+                child: const Text('了解高级会员'),
               ),
               TextButton(onPressed: _check, child: const Text('刷新权益')),
             ],

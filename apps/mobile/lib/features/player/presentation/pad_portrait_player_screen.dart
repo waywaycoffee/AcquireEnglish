@@ -37,6 +37,9 @@ import '../../import_course/domain/bilibili_import.dart';
 import 'hardsub_asr_repair.dart';
 import '../../library/domain/episode_local_ready.dart';
 import '../../library/presentation/library_catalog_provider.dart';
+import '../../membership/domain/module_access.dart';
+import '../../membership/presentation/member_access_actions.dart';
+import '../../membership/presentation/premium_gate.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -363,6 +366,17 @@ class PadPortraitPlayerScreenState
       'practice' => StudyModeTab.practice,
       _ => StudyModeTab.subtitles,
     };
+    Future.microtask(() async {
+      final bool member = await resolveModuleUnlocked(ref, 'video');
+      if (!mounted || member) return;
+      setState(() {
+        _dictationPracticeOn = false;
+        _earPolishOn = false;
+        if (_studyTab == StudyModeTab.dictation) {
+          _studyTab = StudyModeTab.subtitles;
+        }
+      });
+    });
     _releaseGraphicsCache = PlayerGraphicsCache.acquire();
     state = PlayerMockState(initialStartTime: widget.initialStartTime);
     // Intent to play as soon as the decoder is ready (avoids a paused first frame).
@@ -4293,6 +4307,9 @@ class PadPortraitPlayerScreenState
                           setState(() => state.activeLineIndex = lineIndex);
                         }
                         if (parts.first == 'dictation') {
+                          if (!await _allowVideoMemberFeature() || !mounted) {
+                            return;
+                          }
                           setState(() {
                             _dictationPracticeOn = true;
                             _studyTab = StudyModeTab.dictation;
@@ -4327,23 +4344,10 @@ class PadPortraitPlayerScreenState
                       setState(() => _skipSilenceOn = !_skipSilenceOn);
                       _showMessage(_skipSilenceOn ? '已开启跳过空白' : '已关闭跳过空白');
                     },
-                    onToggleEarPolish: () {
-                      setState(() => _earPolishOn = !_earPolishOn);
-                      _showMessage(_earPolishOn ? '磨耳朵已开启（VIP）' : '磨耳朵已关闭');
-                    },
-                    onToggleDictationPractice: () {
-                      setState(() {
-                        _dictationPracticeOn = !_dictationPracticeOn;
-                        if (_dictationPracticeOn) {
-                          _studyTab = StudyModeTab.dictation;
-                        } else if (_studyTab == StudyModeTab.dictation) {
-                          _studyTab = StudyModeTab.subtitles;
-                        }
-                      });
-                      _showMessage(
-                        _dictationPracticeOn ? '听写练习已开启' : '听写练习已关闭',
-                      );
-                    },
+                    onOpenShangMethod: () => unawaited(_openShangMethod()),
+                    onToggleEarPolish: () => unawaited(_toggleEarPolish()),
+                    onToggleDictationPractice: () =>
+                        unawaited(_toggleDictationPractice()),
                     onOpenVip: () => context.push(SGRoute.membership.route),
                     onRecordAssess: state.hasLines
                         ? () => _enterShadowingMode()
@@ -4555,6 +4559,10 @@ class PadPortraitPlayerScreenState
     PlayerCourseLookupResult courseContext,
     PlayerSubtitleLine activeLine,
   ) {
+    if (tab == StudyModeTab.dictation) {
+      unawaited(_enterDictationPractice());
+      return;
+    }
     if (tab == StudyModeTab.coach) {
       unawaited(_openOralCoach(courseContext, activeLine));
       return;
@@ -4967,8 +4975,7 @@ class PadPortraitPlayerScreenState
                       backgroundColor: colors.accent,
                       foregroundColor: colors.accentOn,
                     ),
-                    onPressed: () =>
-                        setState(() => _dictationPracticeOn = true),
+                    onPressed: () => unawaited(_enterDictationPractice()),
                     child: const Text('打开听写练习'),
                   ),
                 ],
@@ -6629,6 +6636,7 @@ class PadPortraitPlayerScreenState
   }
 
   Future<void> _startEpisodeOutputTest() async {
+    if (!await _allowVideoMemberFeature()) return;
     if (!state.hasLines) return;
     await _markEpisodeWatched();
     final List<PlayerSubtitleLine> lines = state.lines;
@@ -6785,19 +6793,78 @@ class PadPortraitPlayerScreenState
     _showMessage(enabled ? '已开启单句循环' : '已关闭单句循环');
   }
 
-  void _handleDictationLine(int index) {
+  Future<bool> _allowVideoMemberFeature() {
+    return ensureMemberModule(
+      ref,
+      context,
+      moduleCode: 'video',
+      kind: PremiumGateKind.videoFeature,
+    );
+  }
+
+  Future<void> _toggleEarPolish() async {
+    if (!_earPolishOn && !await _allowVideoMemberFeature()) return;
+    if (!mounted) return;
+    setState(() => _earPolishOn = !_earPolishOn);
+    _showMessage(_earPolishOn ? '磨耳朵已开启' : '磨耳朵已关闭');
+  }
+
+  Future<void> _toggleDictationPractice() async {
+    if (!_dictationPracticeOn && !await _allowVideoMemberFeature()) return;
+    if (!mounted) return;
     setState(() {
-      state.selectLine(index);
+      _dictationPracticeOn = !_dictationPracticeOn;
+      if (_dictationPracticeOn) {
+        _studyTab = StudyModeTab.dictation;
+      } else if (_studyTab == StudyModeTab.dictation) {
+        _studyTab = StudyModeTab.subtitles;
+      }
+    });
+    _showMessage(_dictationPracticeOn ? '听写练习已开启' : '听写练习已关闭');
+  }
+
+  Future<void> _enterDictationPractice() async {
+    if (!await _allowVideoMemberFeature() || !mounted) return;
+    setState(() {
+      _dictationPracticeOn = true;
       _studyTab = StudyModeTab.dictation;
       _hardsubMosaicEnabled = true;
+      _studyPlanStep = StudyPlanStep.output;
+      _studyPlanDone.add(StudyPlanStep.intensive);
     });
-    _seekToActiveLine();
-    final PlayerCourseLookupResult courseContext =
-        resolvePlayerCourseForEpisode(
-          courses: ref.read(libraryCatalogProvider),
-          episodeId: widget.episodeId,
-        );
-    unawaited(_handleAddDictationQueue(courseContext, difficult: false));
+  }
+
+  Future<void> _openShangMethod() async {
+    if (!await _allowVideoMemberFeature() || !mounted) return;
+    final String? action = await showShangWenjieMethodSheet(context);
+    if (!mounted || action == null) return;
+    if (action == 'blind') {
+      _handleSetSubtitleMode(SubtitleDisplayMode.blind);
+      _showMessage('尚雯婕学习法：先盲听这一集');
+      return;
+    }
+    if (action == 'dictation') {
+      await _enterDictationPractice();
+    }
+  }
+
+  void _handleDictationLine(int index) {
+    unawaited(() async {
+      if (!await _allowVideoMemberFeature() || !mounted) return;
+      setState(() {
+        state.selectLine(index);
+        _studyTab = StudyModeTab.dictation;
+        _hardsubMosaicEnabled = true;
+        _dictationPracticeOn = true;
+      });
+      _seekToActiveLine();
+      final PlayerCourseLookupResult courseContext =
+          resolvePlayerCourseForEpisode(
+            courses: ref.read(libraryCatalogProvider),
+            episodeId: widget.episodeId,
+          );
+      unawaited(_handleAddDictationQueue(courseContext, difficult: false));
+    }());
   }
 
   void _handleAiExplain(int index) {

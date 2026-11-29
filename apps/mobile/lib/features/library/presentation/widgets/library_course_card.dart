@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../library_mock_data.dart';
 import 'library_course_poster.dart';
@@ -242,6 +243,8 @@ class LibraryCourseCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
+                  AccessTierBadge(tier: libraryCourseAccessTier(course)),
+                  const SizedBox(height: 8),
                   Text(
                     libraryCourseDisplayTitle(course),
                     style: TextStyle(

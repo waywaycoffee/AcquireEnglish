@@ -19,7 +19,6 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
   List<Map<String, dynamic>> _skus = [];
   List<Map<String, dynamic>> _orders = [];
   List<Map<String, dynamic>> _modules = [];
-  List<Map<String, dynamic>> _combos = [];
   Map<String, dynamic>? _assets;
   Map<String, dynamic>? _trial;
   Map<String, dynamic>? _points;
@@ -80,10 +79,6 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
         _trial = trial;
         _points = points;
         _modules = ((catalog?['modules'] as List<dynamic>?) ?? const [])
-            .whereType<Map>()
-            .map((e) => Map<String, dynamic>.from(e))
-            .toList();
-        _combos = ((catalog?['combos'] as List<dynamic>?) ?? const [])
             .whereType<Map>()
             .map((e) => Map<String, dynamic>.from(e))
             .toList();
@@ -232,19 +227,6 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
     );
   }
 
-  void _toggleAny2(String code) {
-    setState(() {
-      if (_any2Picks.contains(code)) {
-        _any2Picks.remove(code);
-      } else {
-        if (_any2Picks.length >= 2) {
-          _any2Picks.remove(_any2Picks.first);
-        }
-        _any2Picks.add(code);
-      }
-    });
-  }
-
   bool _selectedNeedsAny2() {
     final String? code = _selected;
     if (code == null) return false;
@@ -259,7 +241,7 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
         const SizedBox(height: 16),
         Text('权益套餐', style: Theme.of(context).textTheme.titleLarge),
         const Text(
-          'Pro 全开仅售 7 天卡；阅读 / 视频 / 考试售年卡；口语入门探索版 ¥25/月；单词与词书免费。',
+          '高级会员打开清单以外的视频和文章、阅读声音，以及磨耳朵、听写、尚雯婕学习法、LS100、《情景记忆》复习。考纲词书免费。已购年卡到期前仍然有效。',
         ),
         for (final mod in _modules) ...[
           Card(
@@ -778,7 +760,7 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const Text(
-                            '含 Pro 7 天卡、模块年卡与口语入门探索版月卡；价格以当前列表为准。',
+                            '会员只有一种：高级会员。列表里的模块年卡是旧价目，到期前权益不降。',
                           ),
                           if (_loading) const LinearProgressIndicator(),
                           if (_error != null)

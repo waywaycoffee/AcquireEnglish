@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../../membership/domain/content_access.dart';
+import '../../../membership/presentation/access_tier_badge.dart';
 import '../../domain/reading_doc.dart';
 import '../reading_book_cover.dart';
 
@@ -202,10 +204,27 @@ class _BookSlot extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
-              child: ReadingBookCover(
-                title: doc.displayTitle,
-                level: doc.level,
-                coverUrl: doc.coverUrl,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  ReadingBookCover(
+                    title: doc.displayTitle,
+                    level: doc.level,
+                    coverUrl: doc.coverUrl,
+                  ),
+                  Positioned(
+                    left: 4,
+                    top: 4,
+                    child: AccessTierBadge(
+                      tier: readingResourceTier(
+                        docId: doc.id,
+                        sourceType: doc.sourceType.name,
+                        sourceLabel: doc.sourceLabel,
+                      ),
+                      compact: true,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

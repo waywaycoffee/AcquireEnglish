@@ -1,3 +1,5 @@
+import '../../membership/domain/content_access.dart';
+
 class LibrarySubtitleTrackItem {
   const LibrarySubtitleTrackItem({
     required this.languageCode,
@@ -307,3 +309,29 @@ const LibraryCourseData emptyLibraryCourse = LibraryCourseData(
 );
 
 const List<LibraryCourseData> libraryCourses = <LibraryCourseData>[];
+
+ResourceAccessTier libraryCourseAccessTier(LibraryCourseData course) {
+  return videoCourseTier(
+    courseId: course.id,
+    episodes: <({String episodeId, String numberStr, List<String> urls})>[
+      for (final LibraryEpisodeItem episode in course.episodes)
+        (
+          episodeId: episode.id,
+          numberStr: episode.numberStr,
+          urls: <String>[episode.sourceUrl ?? '', episode.videoAsset ?? ''],
+        ),
+    ],
+  );
+}
+
+ResourceAccessTier libraryEpisodeAccessTier(
+  LibraryCourseData course,
+  LibraryEpisodeItem episode,
+) {
+  return videoEpisodeTier(
+    courseId: course.id,
+    episodeId: episode.id,
+    numberStr: episode.numberStr,
+    urls: <String>[episode.sourceUrl ?? '', episode.videoAsset ?? ''],
+  );
+}

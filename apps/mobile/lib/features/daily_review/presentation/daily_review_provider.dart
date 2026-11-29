@@ -14,7 +14,6 @@ import '../../exam/domain/exam_fsrs.dart';
 import '../../exam/domain/exam_profile.dart';
 import '../../exam/presentation/exam_profile_provider.dart';
 import '../../library/presentation/library_catalog_provider.dart';
-import '../../library/presentation/library_mock_data.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -23,6 +22,8 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/vocab_card_kind.dart';
 import '../../words/domain/vocab_entry.dart';
 import '../../words/domain/word_review_settings.dart';
+import '../../membership/presentation/pro_member_badge.dart';
+import '../../sync/presentation/user_assets_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -110,11 +111,18 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
   final ExamProfile examProfile = ref.watch(examProfileProvider);
   final SyllabusBook? activeBook = syllabus.activeBook;
   final SyllabusBook? sceneMemory = syllabus.bookById(kSceneMemoryBookId);
+  final bool sceneMemoryFsrs = isProMembership(
+    ref.watch(userAssetsProvider).asData?.value?.activeMembership,
+  );
   final Iterable<SyllabusBook> syllabusBooksForReview = () {
     // 《情景记忆》(favorites mirror) + chosen system book both feed the plan.
     // Favorite WordEntry cards still lead; coveredLemmas avoids duplicate cards.
+    // FSRS for 《情景记忆》 itself is 高级会员. Syllabus books stay unlimited.
     final List<SyllabusBook> books = <SyllabusBook>[
-      if (sceneMemory != null && sceneMemory.words.isNotEmpty) sceneMemory,
+      if (sceneMemoryFsrs &&
+          sceneMemory != null &&
+          sceneMemory.words.isNotEmpty)
+        sceneMemory,
       if (activeBook != null && !isSceneMemoryBookId(activeBook.id)) activeBook,
     ];
     if (books.isEmpty) return const <SyllabusBook>[];
@@ -127,7 +135,10 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
       final bool hasScene =
           matched.any((SyllabusBook b) => isSceneMemoryBookId(b.id));
       if (matched.isEmpty) return books;
-      if (hasScene || sceneMemory == null || sceneMemory.words.isEmpty) {
+      if (!sceneMemoryFsrs ||
+          hasScene ||
+          sceneMemory == null ||
+          sceneMemory.words.isEmpty) {
         return matched;
       }
       return <SyllabusBook>[sceneMemory, ...matched];

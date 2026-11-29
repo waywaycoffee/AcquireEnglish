@@ -312,7 +312,7 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
         personalVideoCourseCount >= kFreePersonalUploadSlotsMin + 5) {
       throw StateError(
         '个人视频课已达上限（${kFreePersonalUploadSlotsMin + 5}）；'
-        '开通 Pro / 视频模块可无限导入，也可删除旧视频腾出导入位。'
+        '开通高级会员可继续导入，也可删除旧视频腾出导入位。'
         '已加入的免费体验课不会变为付费。',
       );
     }

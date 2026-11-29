@@ -12,11 +12,13 @@ import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_plan_materials.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
+import '../../membership/presentation/member_access_actions.dart';
+import '../../membership/presentation/premium_gate.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
-import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
@@ -367,7 +369,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
       await _openBook(context, existing);
       return;
     }
-    final bool unlocked = await resolveModuleUnlocked(ref, 'reading');
+    final String docId =
+        entry.stableDocId.isNotEmpty ? entry.stableDocId : entry.id;
+    final bool freeEntry = readingResourceIsFree(docId: docId);
+    final bool unlocked =
+        freeEntry || await resolveModuleUnlocked(ref, 'reading');
     if (!unlocked) {
       if (mounted) {
         await showModulePaywall(context, moduleCode: 'reading');
@@ -400,10 +406,31 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     // Always open the reader on first tap. Long-novel TTS prep continues
     // inside the reader; awaiting it here freezes Oz when the API is slow.
     if (!context.mounted) return;
+    final bool free = readingResourceIsFree(
+      docId: doc.id,
+      sourceType: doc.sourceType.name,
+      sourceLabel: doc.sourceLabel,
+    );
+    if (!free) {
+      final bool allowed = await ensureMemberModule(
+        ref,
+        context,
+        moduleCode: 'reading',
+        kind: PremiumGateKind.reading,
+      );
+      if (!allowed || !context.mounted) return;
+    }
     unawaited(context.push('/reading/${Uri.encodeComponent(doc.id)}'));
   }
 
   Future<void> _importFile(BuildContext context, WidgetRef ref) async {
+    final bool allowed = await ensureMemberModule(
+      ref,
+      context,
+      moduleCode: 'reading',
+      kind: PremiumGateKind.reading,
+    );
+    if (!allowed || !context.mounted) return;
     final XFile? file = await openFile(
       acceptedTypeGroups: const <XTypeGroup>[
         XTypeGroup(label: 'reading', extensions: kReadingImportExtensions),

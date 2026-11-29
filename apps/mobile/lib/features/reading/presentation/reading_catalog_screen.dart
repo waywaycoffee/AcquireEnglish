@@ -7,7 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../membership/domain/module_access.dart';
+import '../../membership/domain/content_access.dart';
+import '../../membership/presentation/access_tier_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
@@ -251,6 +252,16 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
     }
   }
 
+  ResourceAccessTier _entryTier(ReadingCatalogEntry entry) {
+    if (_showingStarters) return ResourceAccessTier.free;
+    if (entry.kind == ReadingCatalogEntryKind.folder) {
+      return ResourceAccessTier.member;
+    }
+    final String docId =
+        entry.stableDocId.isNotEmpty ? entry.stableDocId : entry.id;
+    return readingResourceTier(docId: docId);
+  }
+
   Future<void> _download(ReadingCatalogEntry entry) async {
     final ReadingCatalogSource? source = _source;
     if (_downloadingId != null) return;
@@ -363,12 +374,23 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                   : Icons.article_outlined,
               color: AppDesignTokens.brandGreenDark,
             ),
-            title: Text(
-              entry.displayTitle,
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: AppDesignTokens.textPrimary,
-              ),
+            title: Row(
+              children: <Widget>[
+                AccessTierBadge(
+                  tier: _entryTier(entry),
+                  compact: true,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    entry.displayTitle,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
             ),
             subtitle: Text(
               <String>[
@@ -381,10 +403,13 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                     entry.kind != ReadingCatalogEntryKind.article)
                   entry.subtitle,
                 if (entry.kind == ReadingCatalogEntryKind.article &&
-                    entry.subtitle.isNotEmpty)
-                  entry.subtitle.length > 60
-                      ? '${entry.subtitle.substring(0, 60)}…'
-                      : entry.subtitle,
+                    entry.subtitle.isNotEmpty &&
+                    entry.subtitle.length > 60)
+                  '${entry.subtitle.substring(0, 60)}…',
+                if (entry.kind == ReadingCatalogEntryKind.article &&
+                    entry.subtitle.isNotEmpty &&
+                    entry.subtitle.length <= 60)
+                  entry.subtitle,
               ].join(' · '),
             ),
             trailing: folder
@@ -420,7 +445,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
             ? '在线书库'
             : (_stack.isEmpty ? _source!.title : _stack.last.title),
         description: _showingStarters
-            ? '无需会员即可下载到书架 · 体验查词与阅读'
+            ? '免费文章 · 纯文字，没有朗读和点词发音'
             : atRoot
             ? '名著主库（中国著作权过滤）· 分级新闻 · 已授权源 · 外链不入库'
             : _source!.licenseNote,
@@ -473,7 +498,9 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                     borderRadius: BorderRadius.circular(16),
                     child: ListTile(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
+                        ),
                         side: BorderSide(color: AppDesignTokens.borderGray),
                       ),
                       leading: Icon(
@@ -488,7 +515,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
                         ),
                       ),
                       subtitle: Text(
-                        '5 篇体验阅读 · 无需会员 · 点进即可下载',
+                        '5 篇免费文章 · 纯文字阅读 · 没有声音',
                         style: TextStyle(color: AppDesignTokens.textSecondary),
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),

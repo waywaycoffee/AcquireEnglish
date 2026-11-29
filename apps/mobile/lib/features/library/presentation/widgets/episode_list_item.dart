@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../../membership/domain/content_access.dart';
+import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../player/domain/episode_study_progress.dart';
 import '../../../player/presentation/widgets/episode_stage_dots.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -58,6 +60,7 @@ class EpisodeListItem extends StatelessWidget {
     this.downloadReady = false,
     this.downloadActive = false,
     this.onDownloadTap,
+    this.accessTier,
     super.key,
   });
 
@@ -93,6 +96,7 @@ class EpisodeListItem extends StatelessWidget {
   final bool downloadReady;
   final bool downloadActive;
   final VoidCallback? onDownloadTap;
+  final ResourceAccessTier? accessTier;
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +130,8 @@ class EpisodeListItem extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: <Widget>[
+                if (accessTier != null)
+                  AccessTierBadge(tier: accessTier!, compact: true),
                 _StatusChip(
                   icon: item.completed
                       ? Icons.check_circle_rounded

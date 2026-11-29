@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'pad_landscape_player_screen.dart';
 import 'pad_portrait_player_screen.dart';
+import 'video_playback_gate.dart';
 
 /// Portrait shell by default. [tvMode] opens the landscape TV study chrome
 /// (see `design/tv_study_landscape.pen`).
@@ -41,17 +42,16 @@ class PlayerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (tvMode) {
-      return PadLandscapePlayerScreen(
-        key: ValueKey<String>('tv-$episodeId'),
-        episodeId: episodeId,
-        initialStartTime: initialStartTime,
-        autoPlay: autoPlay,
-        autoOpenFullscreen: false,
-        tvMode: true,
-      );
-    }
-    return PadPortraitPlayerScreen(
+    final Widget player = tvMode
+        ? PadLandscapePlayerScreen(
+            key: ValueKey<String>('tv-$episodeId'),
+            episodeId: episodeId,
+            initialStartTime: initialStartTime,
+            autoPlay: autoPlay,
+            autoOpenFullscreen: false,
+            tvMode: true,
+          )
+        : PadPortraitPlayerScreen(
       key: ValueKey<String>(episodeId),
       episodeId: episodeId,
       initialStartTime: initialStartTime,
@@ -66,6 +66,11 @@ class PlayerScreen extends StatelessWidget {
       onlinePreview: onlinePreview,
       videoPlanActivity: videoPlanActivity,
       todayTaskId: todayTaskId,
+    );
+    return VideoPlaybackGate(
+      episodeId: episodeId,
+      courseId: courseId,
+      child: player,
     );
   }
 }

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../membership/domain/content_access.dart';
+import '../../membership/presentation/access_tier_badge.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../data/reading_catalog.dart';
@@ -669,6 +671,11 @@ class _BookRow extends StatelessWidget {
             badge: audio
                 ? '有声'
                 : (doc.level.isEmpty ? '书' : doc.level),
+            accessTier: readingResourceTier(
+              docId: doc.id,
+              sourceType: doc.sourceType.name,
+              sourceLabel: doc.sourceLabel,
+            ),
             cover: ReadingBookCover(
               title: doc.displayTitle,
               level: doc.level,
@@ -723,6 +730,9 @@ class _CatalogRow extends StatelessWidget {
             badge: audio
                 ? '有声'
                 : (entry.level.isEmpty ? badge : entry.level),
+            accessTier: readingResourceTier(
+              docId: entry.stableDocId.isNotEmpty ? entry.stableDocId : entry.id,
+            ),
             busy: busy,
             cover: ReadingBookCover(
               title: entry.displayTitle,
@@ -746,6 +756,7 @@ class _PosterCard extends StatelessWidget {
     required this.onTap,
     this.onLongPress,
     this.busy = false,
+    this.accessTier,
   });
 
   final String title;
@@ -754,6 +765,7 @@ class _PosterCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final bool busy;
+  final ResourceAccessTier? accessTier;
 
   @override
   Widget build(BuildContext context) {
@@ -799,6 +811,15 @@ class _PosterCard extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (accessTier != null)
+                        Positioned(
+                          right: 6,
+                          bottom: 6,
+                          child: AccessTierBadge(
+                            tier: accessTier!,
+                            compact: true,
+                          ),
+                        ),
                       if (busy)
                         const ColoredBox(
                           color: Color(0x66000000),

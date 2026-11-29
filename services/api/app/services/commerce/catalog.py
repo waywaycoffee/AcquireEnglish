@@ -1,10 +1,10 @@
-"""Product-module catalog + sellable SKUs (2026-11 storefront).
+"""Product catalog + sellable SKUs.
 
-Sellable surface:
-  - Pro 全开 · 7 天卡
-  - 阅读 / 视频 / 考试 · 年卡 only
-  - 口语入门探索版（原数字人模块）· 月卡 ¥25
-  - 单词 / 词书 · 永久免费（无付费 SKU）
+Product gate is one 高级会员 (`membership` / `active_membership=pro`).
+Video, reading, and exam year cards remain in the catalog so purchases
+already made keep working until they expire. They are not a second
+product: new copy talks about 高级会员, not "buy a module to enter it".
+单词 / 词书 stay free. 口语入门探索版月卡 is the legacy oral SKU.
 """
 
 from __future__ import annotations
@@ -164,13 +164,13 @@ MEMBERSHIP_SKUS: list[dict] = [
     {
         "sku_code": "membership.pro.7d",
         "kind": "membership",
-        "title": "Pro 全开 · 7 天卡",
+        "title": "高级会员 · 7 天",
         "ref_id": "pro",
         "price_cents": 1990,
         "duration_days": 7,
         "meta": {
             "list_price_cents": 3990,
-            "blurb": "七天内解锁全部付费板块（视频 / 阅读 / 考试 / 数字人）",
+            "blurb": "一种高级会员：更多视频与文章、阅读声音、磨耳朵/听写/尚雯婕/LS100、《情景记忆》复习",
         },
     },
 ]
@@ -495,8 +495,9 @@ def public_commerce_catalog() -> dict:
             legacy: list(news) for legacy, news in LEGACY_MODULE_ALIASES.items()
         },
         "pricing_notes": {
+            "membership_model": "advanced_member",
             "pro_card": "membership.pro.7d",
-            "module_plans": "yearly_only_for_video_reading_exam",
+            "module_plans": "legacy_year_cards_until_expiry",
             "digital_human": "oral_explore_monthly_25",
             "vocab": "free",
         },

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../membership/domain/module_access.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -17,8 +18,14 @@ Future<void> showNetdiskImportSheet(
   WidgetRef ref, {
   String? initialProvider,
   String? initialSearch,
-}) {
-  return showModalBottomSheet<void>(
+}) async {
+  final bool unlocked = await resolveModuleUnlocked(ref, 'video');
+  if (!context.mounted) return;
+  if (!unlocked) {
+    await showModulePaywall(context, moduleCode: 'video');
+    return;
+  }
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../router/app_router.dart';
 import '../../authentication/presentation/auth_session.dart';
-import '../../reading/data/reading_catalog.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../presentation/premium_gate.dart';
 import 'free_trial_seeds.dart';
 
 export 'free_trial_seeds.dart'
-    show kModuleFreePreviewCount, kFreePersonalUploadSlotsMin;
+    show kFreePersonalUploadSlotsMin, kModuleFreePreviewCount;
 
 /// Codes aligned with `services/api/.../commerce/catalog.py` MODULE_DEFS.
 const Map<String, String> kModuleTitlesZh = <String, String>{
@@ -32,18 +30,6 @@ const Set<String> kFreeModuleCodes = <String>{'vocab', 'course'};
 bool isFreePreviewIndex(int index) =>
     index >= 0 && index < kModuleFreePreviewCount;
 
-/// Public starter / default-seed readings stay available before a module purchase.
-bool isFreeReadingPreviewDocId(String docId) {
-  final String id = docId.trim();
-  if (id.isEmpty) return false;
-  if (id.startsWith('starter-')) return true;
-  // Grade textbook shelf placeholders (metadata / import guide only).
-  if (id.startsWith('k12-textbook:')) return true;
-  if (id == kDefaultWizardOfOzEntry.stableDocId) return true;
-  if (isFreeTrialCourseSeedId(id) || isFreeTrialSeedId(id)) return true;
-  return false;
-}
-
 /// Legacy entitlement refs → current product buckets.
 const Map<String, List<String>> kLegacyModuleAliases = <String, List<String>>{
   'exam_reading': <String>['exam'],
@@ -63,8 +49,9 @@ Set<String> entitlementRefsForModule(String moduleCode) {
   for (final MapEntry<String, List<String>> entry
       in kLegacyModuleAliases.entries) {
     if (entry.value.contains(code)) {
-      refs.add(entry.key);
-      refs.addAll(entry.value);
+      refs
+        ..add(entry.key)
+        ..addAll(entry.value);
     }
   }
   return refs;
@@ -79,7 +66,7 @@ bool assetsUnlockModule(Map<String, dynamic>? assets, String moduleCode) {
   final Set<String> accepted = entitlementRefsForModule(moduleCode);
   final Object? unlocked = assets['unlocked_modules'];
   if (unlocked is List &&
-      unlocked.map((e) => '$e').any(accepted.contains)) {
+      unlocked.map((Object? e) => '$e').any(accepted.contains)) {
     return true;
   }
   final Object? ents = assets['entitlements'];
@@ -132,42 +119,9 @@ Future<bool> resolveModuleContentAccess(
 Future<void> showModulePaywall(
   BuildContext context, {
   required String moduleCode,
-}) async {
-  final String title = kModuleTitlesZh[moduleCode] ?? moduleCode;
-  await showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (BuildContext ctx) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text('开通「$title」', style: Theme.of(ctx).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(
-                '每个板块约有 $kModuleFreePreviewCount 个免费体验内容；'
-                '继续学习请开通本板块年卡，或购买 Pro 7 天卡。'
-                '单词 / 词书永久免费。',
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  context.push(SGRoute.membership.route);
-                },
-                child: const Text('去开通年卡 / 7 天卡'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('稍后再说'),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
+}) {
+  return showAdvancedMembershipGate(
+    context,
+    kind: premiumGateKindForModule(moduleCode),
   );
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../membership/domain/content_access.dart';
 import '../../../idle_jobs/idle_job_drain.dart';
 import '../../../import_course/data/netdisk_drama_reservation.dart';
 import '../../../import_course/data/netdisk_local_download.dart';
@@ -141,6 +142,12 @@ class CourseEpisodeTile extends ConsumerWidget {
                 }());
               }
             : null,
+        accessTier: videoEpisodeTier(
+          courseId: courseId ?? '',
+          episodeId: item.id,
+          numberStr: item.numberStr,
+          urls: <String>[item.sourceUrl ?? '', item.videoAsset ?? ''],
+        ),
         onTap: onTap,
         onViewTranscript: onViewTranscript,
         onRerecognizeEnglish: onRerecognizeEnglish,
