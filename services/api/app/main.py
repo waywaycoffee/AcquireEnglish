@@ -76,6 +76,7 @@ from app.routers import (
     curriculum_vocab,
     word_clips,
     wordbook_backup,
+    wordbooks,
 )
 
 
@@ -198,6 +199,7 @@ app.include_router(stem_separation.router, prefix="/api")
 app.include_router(content_media.router, prefix="/api")
 app.include_router(content_courses.router, prefix="/api")
 app.include_router(syllabus_books.router, prefix="/api")
+app.include_router(wordbooks.router, prefix="/api")
 app.include_router(reading_speech.router, prefix="/api")
 app.include_router(reading_speech.voices_router, prefix="/api")
 app.include_router(pregen_cache.router, prefix="/api")

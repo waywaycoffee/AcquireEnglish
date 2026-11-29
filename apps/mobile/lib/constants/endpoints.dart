@@ -180,6 +180,7 @@ class Endpoints {
   static const String contentMediaLookup = 'api/content/media/lookup';
   static const String contentMediaUpload = 'api/content/media/upload';
   static const String syllabusCatalog = 'api/syllabus/catalog';
+  static const String wordbookVocabFromText = 'api/wordbooks/vocab-from-text';
   static String syllabusBook(String bookId) =>
       'api/syllabus/books/${Uri.encodeComponent(bookId)}';
 

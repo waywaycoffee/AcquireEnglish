@@ -14,6 +14,8 @@ Product modules (`video` / `reading` / `exam` / `vocab` / `digital_human`; `cour
 | 单词 / 词书 | **免费** | 永久 |
 | 课程板块 | **免费** | 永久 |
 
+创作者词书（`.aewb`）可以带市集占位：`author`、`license`、`sku`、`priceCents`。目录里对应 `marketplace.purchasable = false`。App 只保存这些字段，不按本收款，也不恢复已下架的词书年卡。见 [AEWB_FORMAT.md](./AEWB_FORMAT.md)。
+
 Retired from storefront: module monthly/permanent, combos, vocab packs, efficiency packs, Pro day/month/year cards.
 
 Legacy content×capability codes (`exam_reading` …) still resolve via `LEGACY_MODULE_ALIASES`.

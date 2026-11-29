@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -15,9 +17,12 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/lilinji_catalog.dart';
+import '../data/lilinji_xlsx_parser.dart';
+import '../domain/aewb_book.dart';
 import '../domain/server_syllabus_catalog.dart';
 import '../domain/syllabus_book.dart';
 import '../domain/syllabus_book_category.dart';
+import 'aewb_import_sheet.dart';
 import 'syllabus_book_browse_screen.dart';
 import 'syllabus_books_provider.dart';
 import 'word_book_cover.dart';
@@ -277,12 +282,75 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
   }
 
   Future<void> _import(BuildContext context) async {
+    final AewbImportMode? mode = await showAewbImportSheet(context);
+    if (mode == null || !context.mounted) return;
+    switch (mode) {
+      case AewbImportMode.aewb:
+        await _importAewb(context);
+      case AewbImportMode.list:
+        await _importWordList(context);
+      case AewbImportMode.script:
+        await _importScript(context);
+    }
+  }
+
+  Future<void> _importAewb(BuildContext context) async {
+    final XFile? file = await openFile(
+      acceptedTypeGroups: const <XTypeGroup>[
+        XTypeGroup(label: 'aewb', extensions: <String>['aewb', 'json']),
+      ],
+      confirmButtonText: '导入爱快词书',
+    );
+    if (file == null || !context.mounted) return;
+    final String? raw = await _readTextFile(context, file);
+    if (raw == null || !context.mounted) return;
+    await _saveAewbText(context, raw);
+  }
+
+  Future<void> _saveAewbText(BuildContext context, String raw) async {
+    final SyllabusBook book;
+    try {
+      book = parseAewb(raw);
+    } on AewbException catch (error) {
+      _snack(context, error.message);
+      return;
+    }
+    if (!context.mounted) return;
+    final ({String title, bool glossWithAi})? decision = await _askTitle(
+      context,
+      heading: '导入爱快词书',
+      label: '词书名称',
+      suggested: book.title,
+      note: book.sourceNote.isEmpty
+          ? '${book.wordCount} 条'
+          : '${book.wordCount} 条 · ${book.sourceNote}',
+      priceNote: book.marketplace.hasListPrice
+          ? '标价 ¥${(book.marketplace.priceCents / 100).toStringAsFixed(2)} 只是创作者信息，当前不单本收费。'
+          : '',
+    );
+    if (decision == null || !context.mounted) return;
+    final String id = book.id.isEmpty
+        ? 'import_${DateTime.now().millisecondsSinceEpoch}_${book.wordCount}'
+        : book.id;
+    final SyllabusBook saved = await ref
+        .read(syllabusBooksProvider.notifier)
+        .saveImportedBook(
+          book.copyWith(
+            id: id,
+            title: decision.title.isEmpty ? book.title : decision.title,
+          ),
+        );
+    if (!context.mounted) return;
+    await _startBook(saved);
+  }
+
+  Future<void> _importWordList(BuildContext context) async {
     final SyllabusBookKind kind = _importKind;
     final XFile? file = await openFile(
       acceptedTypeGroups: const <XTypeGroup>[
         XTypeGroup(
           label: 'word lists',
-          extensions: <String>['txt', 'csv', 'tsv'],
+          extensions: <String>['txt', 'csv', 'tsv', 'xlsx', 'xls'],
         ),
       ],
       confirmButtonText: switch (kind) {
@@ -291,79 +359,285 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
         SyllabusBookKind.word => '导入词表',
       },
     );
-    if (file == null) return;
-    final String raw = await file.readAsString();
-    final String suggested = file.name.replaceAll(
-      RegExp(r'\.(txt|csv|tsv)$', caseSensitive: false),
-      '',
+    if (file == null || !context.mounted) return;
+    final String lower = file.name.toLowerCase();
+    if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
+      final Uint8List? bytes = await _readBytes(context, file);
+      if (bytes == null || !context.mounted) return;
+      final List<SyllabusWord> words = parseLilinjiXlsx(bytes);
+      await _saveWordList(
+        context,
+        words: words,
+        suggested: importTitleFromFileName(file.name),
+        kind: kind,
+        emptyMessage: '未从表格识别到单词',
+      );
+      return;
+    }
+    final String? raw = await _readTextFile(context, file);
+    if (raw == null || !context.mounted) return;
+    if (raw.trimLeft().startsWith('{') && raw.contains('"aewb"')) {
+      await _saveAewbText(context, raw);
+      return;
+    }
+    final List<SyllabusWord> words = parseSyllabusImport(
+      raw,
+      allowPhrases:
+          kind == SyllabusBookKind.pattern ||
+          kind == SyllabusBookKind.foundation,
     );
+    await _saveWordList(
+      context,
+      words: words,
+      suggested: importTitleFromFileName(file.name),
+      kind: kind,
+      emptyMessage: switch (kind) {
+        SyllabusBookKind.pattern => '未识别到有效句型（每行一句型，或 pattern,释义）',
+        SyllabusBookKind.foundation => '未识别到有效条目（每行一词/音标，或 item,释义）',
+        SyllabusBookKind.word => '未识别到有效单词（每行一词，或 word,释义）',
+      },
+    );
+  }
+
+  Future<void> _importScript(BuildContext context) async {
+    final XFile? file = await openFile(
+      acceptedTypeGroups: const <XTypeGroup>[
+        XTypeGroup(
+          label: 'transcript',
+          extensions: <String>['txt', 'srt', 'vtt', 'ass'],
+        ),
+      ],
+      confirmButtonText: '提取单词',
+    );
+    if (file == null || !context.mounted) return;
+    final String? raw = await _readTextFile(context, file, capChars: 1000000);
+    if (raw == null || !context.mounted) return;
+    final bool truncated = raw.length >= 1000000;
+    final List<SyllabusWord> extracted = wordsFromTranscript(raw);
+    if (extracted.isEmpty) {
+      _snack(context, '未从台词里识别到英文单词');
+      return;
+    }
     if (!context.mounted) return;
-    final TextEditingController title = TextEditingController(
-      text: suggested.isEmpty
-          ? switch (kind) {
-              SyllabusBookKind.pattern => '导入句型书',
-              SyllabusBookKind.foundation => '导入零基础书',
-              SyllabusBookKind.word => '导入词书',
-            }
-          : suggested,
+    final ({String title, bool glossWithAi})? decision = await _askTitle(
+      context,
+      heading: '从台词做成词书',
+      label: '词书名称',
+      suggested: importTitleFromFileName(file.name).isEmpty
+          ? '台词词书'
+          : importTitleFromFileName(file.name),
+      note:
+          '已提取 ${extracted.length} 个词。没有释义的词会显示「暂无释义」。'
+          '${truncated ? ' 只读取了开头约 100 万字。' : ''}',
+      offerAi: true,
     );
-    final String? name = await showDialog<String>(
+    if (decision == null || !context.mounted) return;
+    List<SyllabusWord> words = extracted;
+    String sourceType = 'transcript';
+    String disclaimer = '由台词提取。请只使用你有权使用的文本。';
+    if (decision.glossWithAi) {
+      try {
+        final String excerpt = raw.length > kAewbAiExcerptChars
+            ? raw.substring(0, kAewbAiExcerptChars)
+            : raw;
+        final AewbVocabDraft draft = await ref
+            .read(acquireApiClientProvider)
+            .vocabFromText(text: excerpt, title: decision.title);
+        if (draft.words.isNotEmpty) {
+          words = draft.words;
+          if (draft.usedAi) sourceType = 'ai';
+          if (draft.message.isNotEmpty) disclaimer = draft.message;
+        }
+      } catch (_) {
+        disclaimer = '释义服务暂未完成，已导入本机提取的单词。';
+      }
+    }
+    if (!context.mounted) return;
+    final String title = decision.title.isEmpty ? '台词词书' : decision.title;
+    final SyllabusBook saved = await ref
+        .read(syllabusBooksProvider.notifier)
+        .saveImportedBook(
+          SyllabusBook(
+            id: 'import_${DateTime.now().millisecondsSinceEpoch}_${words.length}',
+            title: title,
+            examTag: 'IMPORT',
+            disclaimer: disclaimer,
+            words: words,
+            builtin: false,
+            sourceType: sourceType,
+            sourceNote: '台词或字幕',
+          ),
+        );
+    if (!context.mounted) return;
+    await _startBook(saved);
+  }
+
+  Future<void> _saveWordList(
+    BuildContext context, {
+    required List<SyllabusWord> words,
+    required String suggested,
+    required SyllabusBookKind kind,
+    required String emptyMessage,
+  }) async {
+    if (words.isEmpty) {
+      _snack(context, emptyMessage);
+      return;
+    }
+    if (!context.mounted) return;
+    final String fallback = switch (kind) {
+      SyllabusBookKind.pattern => '导入句型书',
+      SyllabusBookKind.foundation => '导入零基础书',
+      SyllabusBookKind.word => '导入词书',
+    };
+    final ({String title, bool glossWithAi})? decision = await _askTitle(
+      context,
+      heading: switch (kind) {
+        SyllabusBookKind.pattern => '命名句型书',
+        SyllabusBookKind.foundation => '命名零基础书',
+        SyllabusBookKind.word => '命名词书',
+      },
+      label: switch (kind) {
+        SyllabusBookKind.pattern => '句型书名称',
+        SyllabusBookKind.foundation => '零基础书名称',
+        SyllabusBookKind.word => '词书名称',
+      },
+      suggested: suggested.isEmpty ? fallback : suggested,
+      note: '${words.length} 条',
+    );
+    if (decision == null || !context.mounted) return;
+    final SyllabusBook saved = await ref
+        .read(syllabusBooksProvider.notifier)
+        .saveImportedBook(
+          SyllabusBook(
+            id: 'import_${DateTime.now().millisecondsSinceEpoch}_${words.length}',
+            title: decision.title.isEmpty ? fallback : decision.title,
+            examTag: switch (kind) {
+              SyllabusBookKind.pattern => 'PATTERN',
+              SyllabusBookKind.foundation => 'FOUNDATION',
+              SyllabusBookKind.word => 'IMPORT',
+            },
+            disclaimer: switch (kind) {
+              SyllabusBookKind.pattern => '用户导入句型表。',
+              SyllabusBookKind.foundation => '用户导入零基础音标/拼读表。',
+              SyllabusBookKind.word => '用户导入词表。',
+            },
+            words: words,
+            builtin: false,
+            kind: kind,
+            sourceType: 'import',
+          ),
+        );
+    if (!context.mounted) return;
+    await _startBook(saved);
+  }
+
+  Future<({String title, bool glossWithAi})?> _askTitle(
+    BuildContext context, {
+    required String heading,
+    required String label,
+    required String suggested,
+    String note = '',
+    String priceNote = '',
+    bool offerAi = false,
+  }) async {
+    final TextEditingController title = TextEditingController(text: suggested);
+    final ({String title, bool glossWithAi})? decision =
+        await showDialog<({String title, bool glossWithAi})>(
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
         backgroundColor: AppDesignTokens.appWhite,
-        title: Text(switch (kind) {
-          SyllabusBookKind.pattern => '命名句型书',
-          SyllabusBookKind.foundation => '命名零基础书',
-          SyllabusBookKind.word => '命名词书',
-        }),
-        content: TextField(
-          controller: title,
-          autofocus: true,
-          decoration: InputDecoration(
-            labelText: switch (kind) {
-              SyllabusBookKind.pattern => '句型书名称',
-              SyllabusBookKind.foundation => '零基础书名称',
-              SyllabusBookKind.word => '词书名称',
-            },
-          ),
+        title: Text(
+          heading,
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            TextField(
+              controller: title,
+              autofocus: true,
+              style: TextStyle(color: AppDesignTokens.textPrimary),
+              decoration: InputDecoration(labelText: label),
+            ),
+            if (note.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 12),
+              Text(
+                note,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 13,
+                  height: 1.35,
+                ),
+              ),
+            ],
+            if (priceNote.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              Text(
+                priceNote,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 13,
+                  height: 1.35,
+                ),
+              ),
+            ],
+          ],
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('取消'),
           ),
+          if (offerAi)
+            TextButton(
+              onPressed: () => Navigator.pop(
+                ctx,
+                (title: title.text.trim(), glossWithAi: false),
+              ),
+              child: const Text('仅导入单词'),
+            ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, title.text.trim()),
-            child: const Text('导入'),
+            onPressed: () => Navigator.pop(
+              ctx,
+              (title: title.text.trim(), glossWithAi: offerAi),
+            ),
+            child: Text(offerAi ? 'AI 补释义' : '导入'),
           ),
         ],
       ),
     );
     title.dispose();
-    if (name == null || !context.mounted) return;
-    final SyllabusBook? book = await ref
-        .read(syllabusBooksProvider.notifier)
-        .importBook(title: name, rawText: raw, kind: kind);
-    if (!context.mounted) return;
-    if (book == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            switch (kind) {
-              SyllabusBookKind.pattern =>
-                '未识别到有效句型（每行一句型，或 pattern,释义）',
-              SyllabusBookKind.foundation =>
-                '未识别到有效条目（每行一词/音标，或 item,释义）',
-              SyllabusBookKind.word =>
-                '未识别到有效单词（每行一词，或 word,释义）',
-            },
-          ),
-        ),
-      );
-      return;
+    return decision;
+  }
+
+  Future<Uint8List?> _readBytes(BuildContext context, XFile file) async {
+    final Uint8List bytes = await file.readAsBytes();
+    if (bytes.length > 8 * 1024 * 1024) {
+      _snack(context, '文件过大');
+      return null;
     }
+    return bytes;
+  }
+
+  Future<String?> _readTextFile(
+    BuildContext context,
+    XFile file, {
+    int capChars = 1000000,
+  }) async {
+    final Uint8List? bytes = await _readBytes(context, file);
+    if (bytes == null) return null;
+    String text = utf8.decode(bytes, allowMalformed: true);
+    if (text.startsWith('\uFEFF')) text = text.substring(1);
+    if (text.length > capChars) text = text.substring(0, capChars);
+    return text;
+  }
+
+  void _snack(BuildContext context, String message) {
     if (!context.mounted) return;
-    await _startBook(book);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 
   /// Cover tap = start memorizing this book immediately (new learn).

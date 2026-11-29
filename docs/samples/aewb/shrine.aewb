@@ -1,0 +1,32 @@
+{
+  "format": "aewb",
+  "version": 1,
+  "id": "sample_shrine",
+  "title": "神庙",
+  "kind": "word",
+  "lang": "en",
+  "source": {
+    "type": "manual",
+    "note": "示例词书。请只导入你有权使用的台词或词表。"
+  },
+  "commerce": {
+    "bookId": "sample_shrine",
+    "author": "acquireenglish",
+    "license": "personal",
+    "sku": "",
+    "priceCents": 0,
+    "currency": "CNY"
+  },
+  "words": [
+    {
+      "word": "shrine",
+      "gloss": "神庙",
+      "phonetic": "/ʃraɪn/",
+      "example": "The shrine glows at night."
+    },
+    {
+      "word": "forest",
+      "gloss": "森林"
+    }
+  ]
+}
