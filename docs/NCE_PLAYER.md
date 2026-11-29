@@ -68,6 +68,24 @@
 | GET | `/api/reading/nce-player/manifest?doc_id=&voice=&page_index=` | 登录；从 TTS pack 生成 |
 | GET | `/api/reading/nce-player/static/{path}` | 托管 player 静态文件（浏览器调试） |
 
+### Demo 音频（勿进 APK）
+
+仓库内 `demo-lesson.json` **不写死** OSS URL（签名链会过期）。ECS 在响应时按序解析：
+
+1. `sentences[].audioRel` 或约定路径 `reading/nce-demo/{lessonId}/{id}.mp3`
+2. 否则按句文 + `voice=longanfengyue` 查 reading TTS 内容寻址缓存 `reading/tts/…`
+
+本机（5060 Ti）生成并上传：
+
+```powershell
+D:\AcquireEnglish\tools\qwen3_tts\.venv\Scripts\python.exe `
+  tools\nce_flow\generate_demo_audio.py
+```
+
+需要 SSH `acquireenglish` 与 ECS 上已配置的 `OSS_*`。上传后 `/api/reading/nce-player/demo` 的 `audioReadyCount` 应为句数，`audioSource=oss`。
+
+无媒体时：`audioUrl` 仍为空，H5 回退 Web Speech；App 会提示一次「系统朗读」。
+
 ---
 
 ## JS Bridge
