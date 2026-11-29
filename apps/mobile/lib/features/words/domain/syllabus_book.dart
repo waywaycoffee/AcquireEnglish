@@ -129,6 +129,7 @@ class SyllabusBook {
     this.disclaimer = '',
     this.builtin = true,
     this.kind = SyllabusBookKind.word,
+    this.coverUrl = '',
   });
 
   factory SyllabusBook.fromJson(
@@ -157,6 +158,7 @@ class SyllabusBook {
       words: List<SyllabusWord>.unmodifiable(words),
       builtin: json['builtin'] as bool? ?? builtin,
       kind: SyllabusBookKind.fromName('${json['kind'] ?? ''}'),
+      coverUrl: '${json['coverUrl'] ?? json['cover_url'] ?? ''}'.trim(),
     );
   }
 
@@ -167,6 +169,7 @@ class SyllabusBook {
   final List<SyllabusWord> words;
   final bool builtin;
   final SyllabusBookKind kind;
+  final String coverUrl;
 
   int get wordCount => words.length;
 
@@ -182,6 +185,7 @@ class SyllabusBook {
     List<SyllabusWord>? words,
     bool? builtin,
     SyllabusBookKind? kind,
+    String? coverUrl,
   }) {
     return SyllabusBook(
       id: id ?? this.id,
@@ -191,6 +195,7 @@ class SyllabusBook {
       words: words ?? this.words,
       builtin: builtin ?? this.builtin,
       kind: kind ?? this.kind,
+      coverUrl: coverUrl ?? this.coverUrl,
     );
   }
 
@@ -201,6 +206,7 @@ class SyllabusBook {
     'disclaimer': disclaimer,
     'builtin': builtin,
     'kind': kind.storageName,
+    if (coverUrl.isNotEmpty) 'coverUrl': coverUrl,
     'words': words.map((SyllabusWord w) => w.toJson()).toList(),
   };
 }

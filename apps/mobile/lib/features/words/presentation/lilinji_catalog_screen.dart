@@ -7,7 +7,9 @@ import '../../daily_review/presentation/syllabus_overlap_dialog.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../sync/data/acquire_api_client.dart';
 import '../data/lilinji_catalog.dart';
+import '../domain/server_syllabus_catalog.dart';
 import '../domain/syllabus_book.dart';
 import 'syllabus_books_provider.dart';
 import 'word_book_cover.dart';
@@ -39,6 +41,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
   bool _loading = false;
   String? _downloadingPath;
   bool _openedInitial = false;
+  Map<String, String> _coverUrls = const <String, String>{};
 
   LilinjiCategory? get _rootCategory {
     if (_stack.isEmpty) return null;
@@ -56,6 +59,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _openedInitial) return;
+      unawaited(_loadCovers());
       _openedInitial = true;
       final String want = widget.initialCategoryPath.trim();
       if (want.isEmpty) return;
@@ -66,6 +70,23 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
         }
       }
     });
+  }
+
+  Future<void> _loadCovers() async {
+    try {
+      final ServerSyllabusCatalog catalog = await ref
+          .read(acquireApiClientProvider)
+          .fetchSyllabusCatalog();
+      if (!mounted) return;
+      setState(() {
+        _coverUrls = <String, String>{
+          for (final ServerSyllabusCatalogItem item in catalog.items)
+            if (item.coverUrl.isNotEmpty) item.id: item.coverUrl,
+        };
+      });
+    } catch (error) {
+      debugPrint('词书封面目录暂不可用：$error');
+    }
   }
 
   Future<void> _openCategory(LilinjiCategory category) async {
@@ -254,6 +275,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
                     theme: theme,
                     downloadedIds: downloadedIds,
                     downloadingPath: _downloadingPath,
+                    coverUrls: _coverUrls,
                     onOpenCategory: (LilinjiCategory c) =>
                         unawaited(_openCategory(c)),
                     onFeaturedFolder: (LilinjiCatalogEntry e) =>
@@ -288,11 +310,12 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
                       ),
                     ),
                   )
-                : _EntryShelf(
+                  : _EntryShelf(
                     theme: theme,
                     entries: _entries ?? const <LilinjiCatalogEntry>[],
                     downloadedIds: downloadedIds,
                     downloadingPath: _downloadingPath,
+                    coverUrls: _coverUrls,
                     onFolder: (LilinjiCatalogEntry e) =>
                         unawaited(_openFolder(e)),
                     onBook: (LilinjiCatalogEntry e) => unawaited(_download(e)),
@@ -309,6 +332,7 @@ class _RootCatalog extends StatelessWidget {
     required this.theme,
     required this.downloadedIds,
     required this.downloadingPath,
+    required this.coverUrls,
     required this.onOpenCategory,
     required this.onFeaturedFolder,
     required this.onFeaturedBook,
@@ -317,6 +341,7 @@ class _RootCatalog extends StatelessWidget {
   final WordBookLibraryTheme theme;
   final Set<String> downloadedIds;
   final String? downloadingPath;
+  final Map<String, String> coverUrls;
   final ValueChanged<LilinjiCategory> onOpenCategory;
   final ValueChanged<LilinjiCatalogEntry> onFeaturedFolder;
   final ValueChanged<LilinjiCatalogEntry> onFeaturedBook;
@@ -359,6 +384,7 @@ class _RootCatalog extends StatelessWidget {
                     children: <Widget>[
                       WordBookCover(
                         title: entry.displayTitle,
+                        coverUrl: coverUrls[entry.stableBookId] ?? '',
                         badge: downloadedIds.contains(entry.stableBookId)
                             ? '已下载'
                             : inferLilinjiExamTag(
@@ -459,6 +485,7 @@ class _EntryShelf extends StatelessWidget {
     required this.entries,
     required this.downloadedIds,
     required this.downloadingPath,
+    required this.coverUrls,
     required this.onFolder,
     required this.onBook,
   });
@@ -467,6 +494,7 @@ class _EntryShelf extends StatelessWidget {
   final List<LilinjiCatalogEntry> entries;
   final Set<String> downloadedIds;
   final String? downloadingPath;
+  final Map<String, String> coverUrls;
   final ValueChanged<LilinjiCatalogEntry> onFolder;
   final ValueChanged<LilinjiCatalogEntry> onBook;
 
@@ -503,6 +531,7 @@ class _EntryShelf extends StatelessWidget {
                     children: <Widget>[
                       WordBookCover(
                         title: entry.displayTitle,
+                        coverUrl: coverUrls[entry.stableBookId] ?? '',
                         badge: downloadedIds.contains(entry.stableBookId)
                             ? '已下载'
                             : '开源',

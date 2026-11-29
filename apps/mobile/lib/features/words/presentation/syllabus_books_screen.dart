@@ -179,6 +179,7 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
           title: item.title,
           subtitle: subtitle,
           badge: tag,
+          coverUrl: item.coverUrl,
           busy: busy,
           onTap: () => unawaited(_openCloudBook(item)),
         ),
@@ -463,6 +464,11 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
                       selectForStudy: widget.selectForStudy,
                       books: books,
                       state: state,
+                      coverById: <String, String>{
+                        for (final ServerSyllabusCatalogItem item
+                            in _catalog?.items ?? const <ServerSyllabusCatalogItem>[])
+                          if (item.coverUrl.isNotEmpty) item.id: item.coverUrl,
+                      },
                       emptyLabel: '本地暂无词书，从下方挑一本',
                       onOpen: (SyllabusBook book) =>
                           unawaited(_startBook(book)),
@@ -637,11 +643,13 @@ class _BrowseEntry {
     required this.busy,
     required this.onTap,
     this.badge = '',
+    this.coverUrl = '',
   });
 
   final String title;
   final String subtitle;
   final String badge;
+  final String coverUrl;
   final bool busy;
   final VoidCallback onTap;
 }
@@ -667,6 +675,7 @@ class _BrowseRow extends StatelessWidget {
               WordBookCover(
                 title: entry.title,
                 badge: entry.badge,
+                coverUrl: entry.coverUrl,
                 width: 42,
                 height: 64,
               ),
@@ -724,6 +733,7 @@ class _MyShelf extends StatelessWidget {
     required this.selectForStudy,
     required this.books,
     required this.state,
+    required this.coverById,
     required this.emptyLabel,
     required this.onOpen,
     required this.onStart,
@@ -734,6 +744,7 @@ class _MyShelf extends StatelessWidget {
   final bool selectForStudy;
   final List<SyllabusBook> books;
   final SyllabusBooksState state;
+  final Map<String, String> coverById;
   final String emptyLabel;
   final ValueChanged<SyllabusBook> onOpen;
   final ValueChanged<SyllabusBook> onStart;
@@ -773,6 +784,7 @@ class _MyShelf extends StatelessWidget {
                           if (i > 0) const SizedBox(width: 14),
                           _ShelfBook(
                             book: books[i],
+                            coverUrl: coverById[books[i].id] ?? books[i].coverUrl,
                             selectForStudy: selectForStudy && !isSceneMemoryBookId(books[i].id),
                             learned: state.learnedCount(books[i].id),
                             active: state.activeBookId == books[i].id,
@@ -806,6 +818,7 @@ class _MyShelf extends StatelessWidget {
 class _ShelfBook extends StatelessWidget {
   const _ShelfBook({
     required this.book,
+    required this.coverUrl,
     required this.selectForStudy,
     required this.learned,
     required this.active,
@@ -815,6 +828,7 @@ class _ShelfBook extends StatelessWidget {
   });
 
   final SyllabusBook book;
+  final String coverUrl;
   final bool selectForStudy;
   final int learned;
   final bool active;
@@ -834,6 +848,7 @@ class _ShelfBook extends StatelessWidget {
         WordBookCover(
           title: book.title,
           badge: book.examTag.isEmpty ? 'WORD' : book.examTag,
+          coverUrl: coverUrl,
           progressLabel: book.wordCount == 0 ? '' : '$pct%',
           selected: active,
           onTap: onOpen,

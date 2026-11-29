@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../constants/assets.dart';
+import '../../shared/presentation/media/cover_image.dart';
 import '../domain/syllabus_book.dart';
 import 'word_book_library_theme.dart';
 
@@ -13,6 +14,7 @@ class WordBookCover extends StatelessWidget {
     this.width = 78,
     this.height = 132,
     this.selected = false,
+    this.coverUrl = '',
     this.onTap,
     super.key,
   });
@@ -23,6 +25,7 @@ class WordBookCover extends StatelessWidget {
   final double width;
   final double height;
   final bool selected;
+  final String coverUrl;
   final VoidCallback? onTap;
 
   String? get _coverAsset {
@@ -35,69 +38,32 @@ class WordBookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? coverAsset = _coverAsset;
-    if (coverAsset != null) {
-      return GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          width: width,
-          height: height,
-          transform: Matrix4.translationValues(0, selected ? -6 : 0, 0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(3),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: Colors.black.withValues(alpha: selected ? 0.35 : 0.22),
-                blurRadius: selected ? 12 : 8,
-                offset: Offset(selected ? 4 : 3, selected ? 6 : 4),
-              ),
-            ],
-            border: selected
-                ? Border.all(color: const Color(0xFFF2E6DA), width: 2)
-                : null,
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                Image.asset(
-                  coverAsset,
-                  fit: BoxFit.cover,
-                  filterQuality: FilterQuality.medium,
-                ),
-                if (progressLabel.isNotEmpty)
-                  Positioned(
-                    left: 6,
-                    right: 6,
-                    bottom: 6,
-                    child: Text(
-                      progressLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        shadows: const <Shadow>[
-                          Shadow(blurRadius: 4, color: Colors.black54),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    final Color color = WordBookLibraryTheme.coverColor(title);
-    final bool lightInk = color.computeLuminance() > 0.55;
-    final Color ink = lightInk ? const Color(0xFF3A2212) : Colors.white;
-    final Color muted = lightInk
-        ? const Color(0xFF3A2212).withValues(alpha: 0.65)
-        : Colors.white70;
+    final String remote = coverUrl.trim();
+    final Widget face = coverAsset != null
+        ? Image.asset(
+            coverAsset,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+          )
+        : remote.isNotEmpty
+        ? CoverImage(
+            path: remote,
+            fit: BoxFit.cover,
+            errorBuilder: (BuildContext context, Object error, StackTrace? stack) {
+              return _ClothFace(
+                title: title,
+                badge: badge,
+                progressLabel: progressLabel,
+                selected: selected,
+              );
+            },
+          )
+        : _ClothFace(
+            title: title,
+            badge: badge,
+            progressLabel: progressLabel,
+            selected: selected,
+          );
 
     return GestureDetector(
       onTap: onTap,
@@ -115,68 +81,127 @@ class WordBookCover extends StatelessWidget {
               offset: Offset(selected ? 4 : 3, selected ? 6 : 4),
             ),
           ],
-          gradient: LinearGradient(
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-            colors: <Color>[
-              Color.lerp(color, Colors.black, 0.18)!,
-              color,
-              Color.lerp(color, Colors.white, 0.06)!,
-            ],
-            stops: const <double>[0, 0.1, 1],
-          ),
+          border: selected
+              ? Border.all(color: const Color(0xFFF2E6DA), width: 2)
+              : null,
         ),
-        child: Container(
-          margin: const EdgeInsets.only(left: 5),
-          padding: const EdgeInsets.fromLTRB(8, 10, 7, 8),
-          decoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(color: Colors.white.withValues(alpha: 0.28)),
-              top: selected
-                  ? const BorderSide(color: Color(0xFFF2E6DA), width: 2)
-                  : BorderSide.none,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(3),
+          child: Stack(
+            fit: StackFit.expand,
             children: <Widget>[
-              Text(
-                badge.isEmpty ? 'WORD' : badge,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: muted,
-                  fontSize: 9,
-                  letterSpacing: 0.3,
-                  fontWeight: FontWeight.w700,
-                ),
+              ColoredBox(
+                color: WordBookLibraryTheme.coverColor(title),
+                child: face,
               ),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
+              if (progressLabel.isNotEmpty && (coverAsset != null || remote.isNotEmpty))
+                Positioned(
+                  left: 6,
+                  right: 6,
+                  bottom: 6,
                   child: Text(
-                    title,
-                    maxLines: 4,
+                    progressLabel,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: ink,
-                      fontFamily: 'serif',
-                      fontSize: 13,
-                      height: 1.15,
+                      color: Colors.white.withValues(alpha: 0.92),
+                      fontSize: 10,
                       fontWeight: FontWeight.w700,
+                      shadows: const <Shadow>[
+                        Shadow(blurRadius: 4, color: Colors.black54),
+                      ],
                     ),
                   ),
                 ),
-              ),
-              if (progressLabel.isNotEmpty)
-                Text(
-                  progressLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: muted, fontSize: 10),
-                ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ClothFace extends StatelessWidget {
+  const _ClothFace({
+    required this.title,
+    required this.badge,
+    required this.progressLabel,
+    required this.selected,
+  });
+
+  final String title;
+  final String badge;
+  final String progressLabel;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = WordBookLibraryTheme.coverColor(title);
+    final bool lightInk = color.computeLuminance() > 0.55;
+    final Color ink = lightInk ? const Color(0xFF3A2212) : Colors.white;
+    final Color muted = lightInk
+        ? const Color(0xFF3A2212).withValues(alpha: 0.65)
+        : Colors.white70;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: <Color>[
+            Color.lerp(color, Colors.black, 0.18)!,
+            color,
+            Color.lerp(color, Colors.white, 0.06)!,
+          ],
+          stops: const <double>[0, 0.1, 1],
+        ),
+        border: Border(
+          left: BorderSide(
+            color: Colors.white.withValues(alpha: selected ? 0.55 : 0.28),
+            width: selected ? 2 : 1,
+          ),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 10, 7, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              badge.isEmpty ? 'WORD' : badge,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: muted,
+                fontSize: 9,
+                letterSpacing: 0.3,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  title,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: ink,
+                    fontFamily: 'serif',
+                    fontSize: 13,
+                    height: 1.15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+            if (progressLabel.isNotEmpty)
+              Text(
+                progressLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: muted, fontSize: 10),
+              ),
+          ],
         ),
       ),
     );

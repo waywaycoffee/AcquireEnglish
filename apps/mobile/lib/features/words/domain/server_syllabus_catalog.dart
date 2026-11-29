@@ -10,6 +10,7 @@ class ServerSyllabusCatalogItem {
     required this.wordCount,
     required this.url,
     this.bytes = 0,
+    this.coverUrl = '',
   });
 
   factory ServerSyllabusCatalogItem.fromJson(Map<String, dynamic> json) {
@@ -22,6 +23,7 @@ class ServerSyllabusCatalogItem {
       wordCount: (json['wordCount'] as num?)?.toInt() ?? 0,
       url: '${json['url'] ?? ''}'.trim(),
       bytes: (json['bytes'] as num?)?.toInt() ?? 0,
+      coverUrl: '${json['coverUrl'] ?? json['cover_url'] ?? ''}'.trim(),
     );
   }
 
@@ -33,6 +35,7 @@ class ServerSyllabusCatalogItem {
   final int wordCount;
   final String url;
   final int bytes;
+  final String coverUrl;
 
   String get unitLabel => switch (kind) {
     SyllabusBookKind.pattern => '句型',

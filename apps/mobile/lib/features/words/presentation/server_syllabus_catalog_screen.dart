@@ -13,6 +13,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../domain/server_syllabus_catalog.dart';
 import '../domain/syllabus_book.dart';
 import 'syllabus_books_provider.dart';
+import 'word_book_cover.dart';
 
 class ServerSyllabusCatalogScreen extends ConsumerStatefulWidget {
   const ServerSyllabusCatalogScreen({
@@ -238,6 +239,14 @@ class _ServerSyllabusCatalogScreenState
                         color: AppDesignTokens.appWhite,
                         borderRadius: BorderRadius.circular(16),
                         child: ListTile(
+                          minTileHeight: 84,
+                          leading: WordBookCover(
+                            title: item.title,
+                            badge: item.examTag,
+                            coverUrl: item.coverUrl,
+                            width: 42,
+                            height: 64,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                             side: BorderSide(color: AppDesignTokens.borderGray),
