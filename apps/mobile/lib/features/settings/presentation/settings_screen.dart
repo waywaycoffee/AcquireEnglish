@@ -28,6 +28,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import 'about_screen.dart';
 import 'ai_subtitle_management_screen.dart';
 import 'app_update_provider.dart';
@@ -47,11 +48,33 @@ import 'widgets/api_usage_card.dart';
 import 'widgets/pronunciation_settings_card.dart';
 import 'widgets/settings_group_card.dart';
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  bool _paintReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.settings,
+        title: '我的',
+      );
+    }
     final bool compact = context.isPadCompact;
     final LearningSettingsState settings = ref.watch(learningSettingsProvider);
     final bool developerMode = ref.watch(developerModeProvider);

@@ -19,6 +19,7 @@ import '../../player/presentation/ocr_subtitle_sampler.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../sync/data/user_assets_service.dart';
 import '../../sync/presentation/user_assets_provider.dart';
 import '../domain/syllabus_book.dart';
@@ -40,6 +41,16 @@ class _FavoriteWordBookScreenState
   String _query = '';
   String _kind = '全部';
   String _scene = '全部场景';
+  bool _paintReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
+    });
+  }
 
   bool _matches(String text, String query) {
     final String q = query.trim().toLowerCase();
@@ -330,6 +341,12 @@ class _FavoriteWordBookScreenState
 
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.phrases,
+        title: '收藏',
+      );
+    }
     final List<_SavedItem> items = _buildItems();
     final MaterialLocalizations locale = MaterialLocalizations.of(context);
 

@@ -13,6 +13,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 
 class _ChatTurn {
   const _ChatTurn({required this.role, required this.text});
@@ -59,6 +60,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   String _materialType = '';
   bool _busy = false;
   bool _booting = true;
+  bool _paintReady = false;
   Map<String, dynamic>? _today;
   List<_StarterMaterial> _starters = const <_StarterMaterial>[
     _StarterMaterial(
@@ -93,7 +95,11 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     super.initState();
     _materialId = widget.materialId.trim();
     _materialType = widget.materialType.trim();
-    unawaited(_boot());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
+      unawaited(_boot());
+    });
   }
 
   @override
@@ -350,6 +356,12 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.aiTutor,
+        title: '导师',
+      );
+    }
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
       showContinueLearning: false,

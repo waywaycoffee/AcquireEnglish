@@ -1,4 +1,19 @@
+import 'dart:convert';
+
 import 'syllabus_book.dart';
+
+/// Top-level so a large catalog JSON can be parsed off the UI isolate.
+ServerSyllabusCatalog parseServerSyllabusCatalogJson(String raw) {
+  if (raw.trim().isEmpty) return ServerSyllabusCatalog.empty;
+  final Object? data = jsonDecode(raw);
+  if (data is Map<String, dynamic>) {
+    return ServerSyllabusCatalog.fromJson(data);
+  }
+  if (data is Map) {
+    return ServerSyllabusCatalog.fromJson(Map<String, dynamic>.from(data));
+  }
+  return ServerSyllabusCatalog.empty;
+}
 
 class ServerSyllabusCatalogItem {
   const ServerSyllabusCatalogItem({

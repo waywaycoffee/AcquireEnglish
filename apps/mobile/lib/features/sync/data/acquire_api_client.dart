@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../constants/endpoints.dart';
@@ -16,6 +18,9 @@ import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
 import '../../writing/domain/writing_models.dart';
+
+/// Full catalog (no kind filter). Repeat tab opens must not re-decode it.
+ServerSyllabusCatalog? _cachedFullSyllabusCatalog;
 
 final Provider<AcquireApiClient> acquireApiClientProvider =
     Provider<AcquireApiClient>((Ref ref) {
@@ -3480,19 +3485,42 @@ class AcquireApiClient {
     SyllabusBookKind? kind,
     bool refresh = false,
   }) async {
+    if (!refresh && kind == null && _cachedFullSyllabusCatalog != null) {
+      return _cachedFullSyllabusCatalog!;
+    }
     final Map<String, dynamic> query = <String, dynamic>{};
     if (kind != null) query['kind'] = kind.storageName;
     if (refresh) query['refresh'] = true;
     final Response<dynamic> response = await _dio.get(
       Endpoints.syllabusCatalog,
       queryParameters: query.isEmpty ? null : query,
+      options: Options(responseType: ResponseType.plain),
     );
-    final Object? data = response.data;
-    if (data is Map<String, dynamic>) {
-      return ServerSyllabusCatalog.fromJson(data);
+    final ServerSyllabusCatalog catalog = await _parseSyllabusCatalogBody(
+      response.data,
+    );
+    if (kind == null) {
+      _cachedFullSyllabusCatalog = catalog;
+    }
+    return catalog;
+  }
+
+  Future<ServerSyllabusCatalog> _parseSyllabusCatalogBody(Object? data) async {
+    if (data is String) {
+      if (data.length > 32 * 1024) {
+        return compute(parseServerSyllabusCatalogJson, data);
+      }
+      return parseServerSyllabusCatalogJson(data);
     }
     if (data is Map) {
-      return ServerSyllabusCatalog.fromJson(Map<String, dynamic>.from(data));
+      final Map<String, dynamic> json = data is Map<String, dynamic>
+          ? data
+          : Map<String, dynamic>.from(data);
+      final Object? items = json['items'];
+      if (items is List && items.length > 80) {
+        return compute(parseServerSyllabusCatalogJson, jsonEncode(json));
+      }
+      return ServerSyllabusCatalog.fromJson(json);
     }
     return ServerSyllabusCatalog.empty;
   }

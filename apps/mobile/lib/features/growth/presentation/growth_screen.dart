@@ -7,6 +7,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../domain/growth_badge_catalog.dart';
 import 'growth_badge_controller.dart';
 import 'growth_provider.dart';
@@ -21,11 +22,22 @@ class GrowthScreen extends ConsumerStatefulWidget {
 class _GrowthScreenState extends ConsumerState<GrowthScreen> {
   GrowthBadgeCategory? _category;
   final GlobalKey _badgeKey = GlobalKey();
+  bool _paintReady = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _scrollBadgesIntoView();
+      });
+    });
+  }
+
+  void _scrollBadgesIntoView() {
       try {
         final String? badges =
             GoRouterState.of(context).uri.queryParameters['badges'];
@@ -41,11 +53,16 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
       } catch (_) {
         // Tests may mount GrowthScreen without GoRouter.
       }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.growth,
+        title: '成长',
+      );
+    }
     final UserGrowth growth = ref.watch(userGrowthProvider);
     final GrowthBadgeUiState badgeState =
         ref.watch(growthBadgeControllerProvider);

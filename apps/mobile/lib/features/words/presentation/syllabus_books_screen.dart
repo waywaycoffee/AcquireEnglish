@@ -12,6 +12,7 @@ import '../../exam/presentation/exam_profile_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/lilinji_catalog.dart';
 import '../domain/server_syllabus_catalog.dart';
@@ -41,6 +42,14 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
   String? _downloadingId;
   int _catalogRequestVersion = 0;
   late final TextEditingController _browseQuery;
+  bool _paintReady = false;
+  List<List<_BrowseEntry>>? _entryBuckets;
+  int _entryBucketStamp = 0;
+  String _entryBucketQuery = '';
+  String? _entryBucketDownload;
+  int _entryBucketCatalog = 0;
+  Map<String, String>? _coverById;
+  int _coverCatalogId = 0;
 
   SyllabusBookCategory get _category =>
       SyllabusBookCategory.tabs[_tabController.index];
@@ -58,7 +67,11 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       initialIndex: SyllabusBookCategory.tabs.indexOf(initial),
     );
     _browseQuery = TextEditingController();
-    unawaited(_loadCatalog());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
+      unawaited(_loadCatalog());
+    });
   }
 
   @override
@@ -137,13 +150,44 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
     await _downloadCloudBook(item);
   }
 
+  int _localBookStamp(SyllabusBooksState local) {
+    int stamp = local.all.length;
+    for (final SyllabusBook book in local.all) {
+      stamp = Object.hash(stamp, book.id);
+    }
+    return stamp;
+  }
+
   List<_BrowseEntry> _browseEntriesFor(
     SyllabusBookCategory category,
     SyllabusBooksState local,
   ) {
-    final List<_BrowseEntry> entries = <_BrowseEntry>[];
-    final List<ServerSyllabusCatalogItem> cloud =
-        _catalog?.items ?? const <ServerSyllabusCatalogItem>[];
+    final int catalogId = identityHashCode(_catalog);
+    final String queryText = _browseQuery.text;
+    final int stamp = _localBookStamp(local);
+    if (_entryBuckets == null ||
+        _entryBucketCatalog != catalogId ||
+        _entryBucketQuery != queryText ||
+        _entryBucketDownload != _downloadingId ||
+        _entryBucketStamp != stamp) {
+      _entryBucketCatalog = catalogId;
+      _entryBucketQuery = queryText;
+      _entryBucketDownload = _downloadingId;
+      _entryBucketStamp = stamp;
+      _entryBuckets = _buildEntryBuckets(local);
+    }
+    return _entryBuckets![category.index];
+  }
+
+  List<List<_BrowseEntry>> _buildEntryBuckets(SyllabusBooksState local) {
+    final List<List<_BrowseEntry>> buckets = List<List<_BrowseEntry>>.generate(
+      SyllabusBookCategory.tabs.length,
+      (_) => <_BrowseEntry>[],
+      growable: false,
+    );
+    final Set<String> localIds = <String>{
+      for (final SyllabusBook book in local.all) book.id,
+    };
     final String query = _browseQuery.text.trim().toLowerCase();
     final List<String> tokens = query
         .split(RegExp(r'\s+'))
@@ -157,24 +201,24 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       }
       return true;
     }
+
+    final List<ServerSyllabusCatalogItem> cloud =
+        _catalog?.items ?? const <ServerSyllabusCatalogItem>[];
     for (final ServerSyllabusCatalogItem item in cloud) {
       final SyllabusBookCategory bucket = classifySyllabusBookCategory(
         title: item.title,
         examTag: item.examTag,
         kind: item.kind,
       );
-      if (bucket != category) continue;
-      final bool downloaded = local.bookById(item.id) != null;
+      final bool downloaded = localIds.contains(item.id);
       final bool busy = _downloadingId == item.id;
       final String tag =
           item.examTag.isNotEmpty ? item.examTag : item.kind.labelCn;
       final String subtitle = downloaded
           ? '$tag · 已在书架'
           : '$tag · ${item.wordCount} ${item.unitLabel}';
-      if (!matches('$item.title $subtitle')) {
-        continue;
-      }
-      entries.add(
+      if (!matches('$item.title $subtitle')) continue;
+      buckets[bucket.index].add(
         _BrowseEntry(
           title: item.title,
           subtitle: subtitle,
@@ -185,36 +229,51 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
         ),
       );
     }
-    entries.sort(
-      (_BrowseEntry a, _BrowseEntry b) => a.title.compareTo(b.title),
-    );
-    for (final LilinjiCategory cat in widget.selectForStudy ? const <LilinjiCategory>[] : kLilinjiCategories) {
-      if (kLilinjiCloudMirroredPaths.contains(cat.path)) continue;
-      final SyllabusBookCategory bucket = classifySyllabusBookCategory(
-        title: cat.title,
-        examTag: cat.tag,
-        path: cat.path,
-      );
-      if (bucket != category) continue;
-      final String subtitle = '${cat.tag} · 打开书架';
-      if (!matches('${cat.title} $subtitle')) {
-        continue;
-      }
-      entries.add(
-        _BrowseEntry(
-          title: cat.title,
-          subtitle: subtitle,
-          badge: cat.tag,
-          busy: false,
-          onTap: () {
-            context.push(
-              '/words/syllabus/catalog?path=${Uri.encodeComponent(cat.path)}',
-            );
-          },
-        ),
+    for (final List<_BrowseEntry> entries in buckets) {
+      entries.sort(
+        (_BrowseEntry a, _BrowseEntry b) => a.title.compareTo(b.title),
       );
     }
-    return entries;
+    if (!widget.selectForStudy) {
+      for (final LilinjiCategory cat in kLilinjiCategories) {
+        if (kLilinjiCloudMirroredPaths.contains(cat.path)) continue;
+        final SyllabusBookCategory bucket = classifySyllabusBookCategory(
+          title: cat.title,
+          examTag: cat.tag,
+          path: cat.path,
+        );
+        final String subtitle = '${cat.tag} · 打开书架';
+        if (!matches('${cat.title} $subtitle')) continue;
+        buckets[bucket.index].add(
+          _BrowseEntry(
+            title: cat.title,
+            subtitle: subtitle,
+            badge: cat.tag,
+            busy: false,
+            onTap: () {
+              context.push(
+                '/words/syllabus/catalog?path=${Uri.encodeComponent(cat.path)}',
+              );
+            },
+          ),
+        );
+      }
+    }
+    return buckets;
+  }
+
+  Map<String, String> _coverUrls() {
+    final int catalogId = identityHashCode(_catalog);
+    final Map<String, String>? cached = _coverById;
+    if (cached != null && _coverCatalogId == catalogId) return cached;
+    final Map<String, String> next = <String, String>{
+      for (final ServerSyllabusCatalogItem item
+          in _catalog?.items ?? const <ServerSyllabusCatalogItem>[])
+        if (item.coverUrl.isNotEmpty) item.id: item.coverUrl,
+    };
+    _coverCatalogId = catalogId;
+    _coverById = next;
+    return next;
   }
 
   Future<void> _import(BuildContext context) async {
@@ -353,6 +412,12 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.words,
+        title: '课程',
+      );
+    }
     final WordBookLibraryTheme theme = WordBookLibraryTheme.of(context);
     final SyllabusBooksState state = ref.watch(syllabusBooksProvider);
     final ExamProfile examProfile = ref.watch(examProfileProvider);
@@ -532,11 +597,7 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
                       selectForStudy: widget.selectForStudy,
                       books: books,
                       state: state,
-                      coverById: <String, String>{
-                        for (final ServerSyllabusCatalogItem item
-                            in _catalog?.items ?? const <ServerSyllabusCatalogItem>[])
-                          if (item.coverUrl.isNotEmpty) item.id: item.coverUrl,
-                      },
+                      coverById: _coverUrls(),
                       emptyLabel: '本地暂无词书，从下方挑一本',
                       onOpen: (SyllabusBook book) =>
                           unawaited(_startBook(book)),
@@ -696,6 +757,9 @@ class _CategoryBookList extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 36),
       itemCount: entries.length,
+      cacheExtent: 320,
+      addAutomaticKeepAlives: false,
+      addRepaintBoundaries: true,
       separatorBuilder: (_, __) => const SizedBox(height: 10),
       itemBuilder: (BuildContext context, int index) {
         return _BrowseRow(theme: theme, entry: entries[index]);
@@ -843,28 +907,31 @@ class _MyShelf extends StatelessWidget {
                       style: TextStyle(color: theme.chip, fontSize: 13),
                     ),
                   )
-                : SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: <Widget>[
-                        for (int i = 0; i < books.length; i++) ...<Widget>[
-                          if (i > 0) const SizedBox(width: 14),
-                          _ShelfBook(
-                            book: books[i],
-                            coverUrl: coverById[books[i].id] ?? books[i].coverUrl,
-                            selectForStudy: selectForStudy && !isSceneMemoryBookId(books[i].id),
-                            learned: state.learnedCount(books[i].id),
-                            active: state.activeBookId == books[i].id,
-                            onOpen: () => onOpen(books[i]),
-                            onStart: () => onStart(books[i]),
-                            onDelete: books[i].builtin ||
-                                    isSceneMemoryBookId(books[i].id)
-                                ? null
-                                : () => onDelete(books[i]),
-                          ),
-                        ],
-                      ],
+                : SizedBox(
+                    height: 196,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: books.length,
+                      cacheExtent: 200,
+                      addAutomaticKeepAlives: false,
+                      addRepaintBoundaries: true,
+                      separatorBuilder: (_, __) => const SizedBox(width: 14),
+                      itemBuilder: (BuildContext context, int i) {
+                        final SyllabusBook book = books[i];
+                        return _ShelfBook(
+                          book: book,
+                          coverUrl: coverById[book.id] ?? book.coverUrl,
+                          selectForStudy:
+                              selectForStudy && !isSceneMemoryBookId(book.id),
+                          learned: state.learnedCount(book.id),
+                          active: state.activeBookId == book.id,
+                          onOpen: () => onOpen(book),
+                          onStart: () => onStart(book),
+                          onDelete: book.builtin || isSceneMemoryBookId(book.id)
+                              ? null
+                              : () => onDelete(book),
+                        );
+                      },
                     ),
                   ),
           ),

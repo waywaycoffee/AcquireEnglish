@@ -19,6 +19,7 @@ import '../../player/presentation/player_subtitle_loader.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/data/offline_word_dictionary.dart';
 import '../data/reading_catalog.dart';
@@ -53,11 +54,14 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   int _filter = 0;
   String? _downloadingId;
   String _searchQuery = '';
+  bool _paintReady = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _paintReady = true);
       // Warm ECDICT + frequency lexicon before the user opens a book.
       unawaited(ref.read(offlineWordDictionaryProvider).ensureLoaded());
       unawaited(ref.read(readingFrequencyLexiconProvider.future));
@@ -862,6 +866,12 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.reading,
+        title: '阅读',
+      );
+    }
     ref.watch(readingCoverSyncProvider);
     ref.watch(readingColdStartProvider);
     final ReadingLibraryState state = ref.watch(readingLibraryProvider);

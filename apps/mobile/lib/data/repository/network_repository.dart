@@ -37,8 +37,12 @@ class NetworkRepository extends _$NetworkRepository {
           requestBody: true,
           logPrint: (Object object) {
             /// Prefer using developer.log for better logging in Flutter
-            /// and secure logging practices.
-            developer.log(object.toString());
+            /// and secure logging practices. Truncate so a 1000-book catalog
+            /// body is not copied onto the UI isolate during a tab open.
+            final String text = object.toString();
+            developer.log(
+              text.length > 1500 ? '${text.substring(0, 1500)}…' : text,
+            );
           },
         ),
       )

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
@@ -18,6 +19,10 @@ import '../domain/reading_shelf_prune.dart';
 const String kReadingLibraryKey = 'reading_library_v1';
 const String kReadingProgressKey = 'reading_progress_v1';
 const String kReadingShelfDropSeedsKey = 'reading_shelf_drop_seeds_v2';
+const int _kSyncReadingJsonChars = 48 * 1024;
+
+/// JSON decode only — doc mapping yields back on the caller isolate.
+Object? decodeReadingLibraryJson(String raw) => jsonDecode(raw);
 const List<String> kBuiltinReadingAssetPaths = <String>[
   'assets/reading/a1_morning_walk.json',
   'assets/reading/a1_tech_robot.json',
@@ -118,7 +123,7 @@ class ReadingLibraryNotifier extends Notifier<ReadingLibraryState> {
         // Missing in tests.
       }
     }
-    final List<ReadingDoc> userDocs = _loadUserDocs();
+    final List<ReadingDoc> userDocs = await _loadUserDocs();
     final Map<String, ReadingProgress> progress = _loadProgress();
     if (!ref.mounted) return;
     final List<ReadingDoc> enrichedUser = <ReadingDoc>[
@@ -172,23 +177,30 @@ class ReadingLibraryNotifier extends Notifier<ReadingLibraryState> {
     await box.put(flagKey, '1');
   }
 
-  List<ReadingDoc> _loadUserDocs() {
+  Future<List<ReadingDoc>> _loadUserDocs() async {
     if (!Hive.isBoxOpen('prefs')) return const <ReadingDoc>[];
     final String? raw = Hive.box<String>('prefs').get(_libraryKey);
     if (raw == null || raw.isEmpty) return const <ReadingDoc>[];
     try {
-      final Object? decoded = jsonDecode(raw);
+      final Object? decoded = raw.length > _kSyncReadingJsonChars
+          ? await compute(decodeReadingLibraryJson, raw)
+          : jsonDecode(raw);
       if (decoded is! List) return const <ReadingDoc>[];
       final List<ReadingDoc> docs = <ReadingDoc>[];
-      for (final Object? item in decoded) {
-        if (item is! Map) continue;
-        final ReadingDoc doc = ReadingDoc.fromJson(
-          Map<String, dynamic>.from(item),
-        );
-        if (doc.id.isEmpty) continue;
-        if (doc.hasBody ||
-            (doc.contentHash != null && doc.contentHash!.isNotEmpty)) {
-          docs.add(doc);
+      for (int i = 0; i < decoded.length; i++) {
+        final Object? item = decoded[i];
+        if (item is Map) {
+          final ReadingDoc doc = ReadingDoc.fromJson(
+            Map<String, dynamic>.from(item),
+          );
+          if (doc.id.isNotEmpty &&
+              (doc.hasBody ||
+                  (doc.contentHash != null && doc.contentHash!.isNotEmpty))) {
+            docs.add(doc);
+          }
+        }
+        if (i % 3 == 2) {
+          await Future<void>.delayed(Duration.zero);
         }
       }
       return docs;

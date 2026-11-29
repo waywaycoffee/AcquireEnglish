@@ -70,13 +70,24 @@ class LearningHomeScreen extends StatefulWidget {
 class _LearningHomeGateState extends State<LearningHomeScreen> {
   late bool _deferHeavy;
 
+  /// 推荐 / 配置 are separate rail pages. Paint the shell first so the tap
+  /// is not stuck behind the dashboard's provider reads.
+  bool _holdFirstFrame = false;
+
   @override
   void initState() {
     super.initState();
     _deferHeavy =
         readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
+    _holdFirstFrame = !_deferHeavy &&
+        (widget.focusVocab || widget.tab != HomeInpageTab.study);
     if (_deferHeavy) {
       sessionBetaNoticeDismissed.addListener(_revealAfterNotice);
+    } else if (_holdFirstFrame) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() => _holdFirstFrame = false);
+      });
     }
   }
 
@@ -97,7 +108,7 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_deferHeavy) {
+    if (_deferHeavy || _holdFirstFrame) {
       final HomeInpageTab tab = widget.focusVocab
           ? HomeInpageTab.settings
           : widget.tab;

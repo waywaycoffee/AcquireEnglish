@@ -48,6 +48,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../import_course/data/bilibili_episode_prepare.dart';
 import '../../import_course/data/subtitle_source_policy.dart';
 import '../../subtitle_completion/cloud_subtitle_job_tracker.dart';
@@ -132,6 +133,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   String query = '';
   bool editMode = false;
   bool showScrollToTop = false;
+  bool _paintReady = false;
   Timer? _biliSearchDebounce;
   bool _biliSearching = false;
   String _biliSearchFor = '';
@@ -169,6 +171,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     _restoreBrowsePrefs();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      setState(() => _paintReady = true);
       _applyIplusCefrDefault();
     });
     queryController = TextEditingController()
@@ -468,8 +471,109 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
   }
 
+  Widget _gridCourseCard(LibraryCourseMatch match, bool hasActiveQuery) {
+    return _LibraryCourseMatchShell(
+      match: match,
+      showEpisodeHint: hasActiveQuery,
+      onDownloadCollection: editMode
+          ? null
+          : () => unawaited(_confirmCollectionDownload(match.course)),
+      child: LibraryCourseCard(
+        course: match.course,
+        selected: selectedCourseIds.contains(match.course.id),
+        selectionMode: editMode,
+        onTap: () => _handleCourseTap(match.course),
+        onResourceDirectory: () => _showResourceDirectory(match.course),
+        onContextMenu: (Offset position) => _showCourseContextMenu(
+          course: match.course,
+          globalPosition: position,
+        ),
+      ),
+    );
+  }
+
+  Widget _virtualCourseRow({
+    required int index,
+    required List<LibraryCourseMatch> matches,
+    required bool grid,
+    required bool feed,
+    required int columns,
+    required double tileWidth,
+    required double gap,
+    required bool hasActiveQuery,
+  }) {
+    if (feed) {
+      final LibraryCourseMatch match = matches[index];
+      return _LibraryCourseMatchShell(
+        match: match,
+        showEpisodeHint: hasActiveQuery,
+        darkSurface: true,
+        onDownloadCollection: editMode
+            ? null
+            : () => unawaited(_confirmCollectionDownload(match.course)),
+        child: LibraryFeedCard(
+          course: match.course,
+          index: index,
+          onTap: () => _handleCourseTap(match.course),
+          onContextMenu: (Offset position) => _showCourseContextMenu(
+            course: match.course,
+            globalPosition: position,
+          ),
+        ),
+      );
+    }
+    if (!grid) {
+      final LibraryCourseMatch match = matches[index];
+      return Padding(
+        padding: EdgeInsets.only(top: index == 0 ? 0 : 14),
+        child: _LibraryCourseMatchShell(
+          match: match,
+          showEpisodeHint: hasActiveQuery,
+          onDownloadCollection: editMode
+              ? null
+              : () => unawaited(_confirmCollectionDownload(match.course)),
+          child: LibraryCourseListItem(
+            course: match.course,
+            selected: selectedCourseIds.contains(match.course.id),
+            selectionMode: editMode,
+            onTap: () => _handleCourseTap(match.course),
+            onResourceDirectory: () => _showResourceDirectory(match.course),
+            onContextMenu: (Offset position) => _showCourseContextMenu(
+              course: match.course,
+              globalPosition: position,
+            ),
+          ),
+        ),
+      );
+    }
+    final int start = index * columns;
+    return Padding(
+      padding: EdgeInsets.only(bottom: gap),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          for (int column = 0; column < columns; column++) ...<Widget>[
+            if (column > 0) SizedBox(width: gap),
+            SizedBox(
+              width: tileWidth,
+              child: start + column >= matches.length
+                  ? const SizedBox.shrink()
+                  : _gridCourseCard(matches[start + column], hasActiveQuery),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (!_paintReady) {
+      return const TabSwitchPlaceholder(
+        destination: AppNavDestination.library,
+        title: '视频',
+      );
+    }
     ref.watch(bilibiliCoverRefreshProvider);
     final bool compact = context.isPadCompact;
     final double pagePadding = context.padPagePadding;
@@ -1565,13 +1669,29 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 final int episodeHitCount = browsedCourses
                     .where((LibraryCourseMatch match) => match.matchedByEpisode)
                     .length;
+                final bool courseGrid =
+                    viewMode == LibraryCourseViewMode.grid ||
+                    viewMode == LibraryCourseViewMode.compact;
+                final bool courseFeed =
+                    !courseGrid && viewMode != LibraryCourseViewMode.rows;
+                final int courseColumns = courseGrid ? gridColumns : 1;
+                final int courseRowCount = browsedCourses.isEmpty
+                    ? 0
+                    : (browsedCourses.length + courseColumns - 1) ~/
+                          courseColumns;
 
                 return Stack(
                   children: <Widget>[
-                    ListView(
+                    CustomScrollView(
                   controller: listScrollController,
-                  padding: EdgeInsets.all(pagePadding),
-                  children: <Widget>[
+                  cacheExtent: 480,
+                  slivers: <Widget>[
+                    SliverPadding(
+                      padding: EdgeInsets.all(pagePadding),
+                      sliver: SliverMainAxisGroup(
+                        slivers: <Widget>[
+                          SliverList(
+                            delegate: SliverChildListDelegate(<Widget>[
                 if (shelfTab == LibraryShelfTab.youtube) ...<Widget>[
                   Material(
                     color: const Color(0xFF0F172A),
@@ -1848,112 +1968,72 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   _EmptyLibraryState(
                     query: query,
                     youtubeShelf: shelfTab == LibraryShelfTab.youtube,
-                  )
-                else if (viewMode == LibraryCourseViewMode.grid ||
-                    viewMode == LibraryCourseViewMode.compact)
-                  Wrap(
-                    spacing: gridGap,
-                    runSpacing: gridGap,
-                    children: browsedCourses
-                        .map((LibraryCourseMatch match) {
-                          return SizedBox(
-                            width: gridItemWidth,
-                            child: _LibraryCourseMatchShell(
-                              match: match,
-                              showEpisodeHint: hasActiveQuery,
-                              onDownloadCollection: editMode ? null : () => unawaited(
-                                _confirmCollectionDownload(match.course),
-                              ),
-                              child: LibraryCourseCard(
-                                course: match.course,
-                                selected: selectedCourseIds.contains(
-                                  match.course.id,
-                                ),
-                                selectionMode: editMode,
-                                onTap: () => _handleCourseTap(match.course),
-                                onResourceDirectory: () =>
-                                    _showResourceDirectory(match.course),
-                                onContextMenu: (Offset position) =>
-                                    _showCourseContextMenu(
-                                      course: match.course,
-                                      globalPosition: position,
-                                    ),
-                              ),
-                            ),
-                          );
-                        })
-                        .toList(growable: false),
-                  )
-                else if (viewMode == LibraryCourseViewMode.rows)
-                  Column(
-                    children: <Widget>[
-                      for (int i = 0; i < browsedCourses.length; i++) ...<Widget>[
-                        if (i > 0) const SizedBox(height: 14),
-                        _LibraryCourseMatchShell(
-                          match: browsedCourses[i],
-                          showEpisodeHint: hasActiveQuery,
-                          onDownloadCollection: editMode ? null : () => unawaited(
-                            _confirmCollectionDownload(browsedCourses[i].course),
+                  ),
+                            ]),
                           ),
-                          child: LibraryCourseListItem(
-                            course: browsedCourses[i].course,
-                            selected: selectedCourseIds.contains(
-                              browsedCourses[i].course.id,
-                            ),
-                            selectionMode: editMode,
-                            onTap: () =>
-                                _handleCourseTap(browsedCourses[i].course),
-                            onResourceDirectory: () => _showResourceDirectory(
-                              browsedCourses[i].course,
-                            ),
-                            onContextMenu: (Offset position) =>
-                                _showCourseContextMenu(
-                                  course: browsedCourses[i].course,
-                                  globalPosition: position,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  )
-                else
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppDesignTokens.softWhite,
-                      borderRadius: const BorderRadius.all(Radius.circular(24)),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Column(
-                        children: <Widget>[
-                          for (int i = 0; i < browsedCourses.length; i++)
-                            _LibraryCourseMatchShell(
-                              match: browsedCourses[i],
-                              showEpisodeHint: hasActiveQuery,
-                              onDownloadCollection: editMode ? null : () => unawaited(
-                                _confirmCollectionDownload(browsedCourses[i].course),
-                              ),
-                              darkSurface: true,
-                              child: LibraryFeedCard(
-                                course: browsedCourses[i].course,
-                                index: i,
-                                onTap: () => _handleCourseTap(
-                                  browsedCourses[i].course,
-                                ),
-                                onContextMenu: (Offset position) =>
-                                    _showCourseContextMenu(
-                                      course: browsedCourses[i].course,
-                                      globalPosition: position,
+                          if (courseRowCount > 0)
+                            courseFeed
+                                ? DecoratedSliver(
+                                    decoration: BoxDecoration(
+                                      color: AppDesignTokens.softWhite,
+                                      borderRadius: const BorderRadius.all(
+                                        Radius.circular(24),
+                                      ),
                                     ),
-                              ),
-                            ),
+                                    sliver: SliverPadding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 8,
+                                      ),
+                                      sliver: SliverList(
+                                        delegate: SliverChildBuilderDelegate(
+                                          (BuildContext context, int index) {
+                                            return _virtualCourseRow(
+                                              index: index,
+                                              matches: browsedCourses,
+                                              grid: false,
+                                              feed: true,
+                                              columns: 1,
+                                              tileWidth: contentWidth,
+                                              gap: 0,
+                                              hasActiveQuery: hasActiveQuery,
+                                            );
+                                          },
+                                          childCount: courseRowCount,
+                                          addAutomaticKeepAlives: false,
+                                          addRepaintBoundaries: true,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : SliverList(
+                                    delegate: SliverChildBuilderDelegate(
+                                      (BuildContext context, int index) {
+                                        return _virtualCourseRow(
+                                          index: index,
+                                          matches: browsedCourses,
+                                          grid: courseGrid,
+                                          feed: false,
+                                          columns: courseColumns,
+                                          tileWidth: courseGrid
+                                              ? gridItemWidth
+                                              : contentWidth,
+                                          gap: courseGrid ? gridGap : 14,
+                                          hasActiveQuery: hasActiveQuery,
+                                        );
+                                      },
+                                      childCount: courseRowCount,
+                                      addAutomaticKeepAlives: false,
+                                      addRepaintBoundaries: true,
+                                    ),
+                                  ),
+                          const SliverToBoxAdapter(
+                            child: SizedBox(height: 88),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 88),
-                ],
-              ),
+                  ],
+                ),
                     if (showScrollToTop)
                       Positioned(
                         right: pagePadding,

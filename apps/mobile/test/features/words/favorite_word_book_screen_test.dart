@@ -23,6 +23,7 @@ void main() {
           child: const MaterialApp(home: FavoriteWordBookScreen()),
         ),
       );
+      await tester.pump();
       expect(find.text('情景记忆'), findsWidgets);
       expect(find.text('fabric'), findsOneWidget);
       expect(find.text('It is time to get up.'), findsOneWidget);
