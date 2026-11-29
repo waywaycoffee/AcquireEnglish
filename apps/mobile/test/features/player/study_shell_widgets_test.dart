@@ -13,6 +13,46 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('StudyModeActiveHeader only appears off subtitles', (
+    WidgetTester tester,
+  ) async {
+    StudyModeTab mode = StudyModeTab.subtitles;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StatefulBuilder(
+          builder: (BuildContext context, StateSetter setState) {
+            return Scaffold(
+              body: Column(
+                children: <Widget>[
+                  StudyModeActiveHeader(
+                    value: mode,
+                    onBackToSubtitles: () =>
+                        setState(() => mode = StudyModeTab.subtitles),
+                  ),
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => mode = StudyModeTab.dictation),
+                    child: const Text('open-dictation'),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('study-mode-back-subtitles')), findsNothing);
+
+    await tester.tap(find.text('open-dictation'));
+    await tester.pumpAndSettle();
+    expect(find.text('听写'), findsOneWidget);
+    expect(find.byKey(const Key('study-mode-back-subtitles')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('study-mode-back-subtitles')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('study-mode-back-subtitles')), findsNothing);
+  });
+
   testWidgets('StudyModeTabs switches among study modes', (
     WidgetTester tester,
   ) async {

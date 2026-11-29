@@ -120,6 +120,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         _playbackMode = result.playbackMode;
         _state = result.degraded ? DhGuideState.degraded : DhGuideState.explaining;
       });
+      unawaited(_speakNarration());
     } on GuidedLessonQuotaException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -159,7 +160,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         setState(() {
           _session = updated;
           _state = DhGuideState.finished;
-          _lastScoreLabel = score == null ? null : '本句 ${score.round()} 分';
+          _lastScoreLabel = score == null
+              ? null
+              : _coachFeedbackLine(score, passed: passed);
         });
         unawaited(
           TodayJourneyStore(
@@ -174,9 +177,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         _session = updated;
         _index = next;
         _state = DhGuideState.explaining;
-        _lastScoreLabel = score == null ? null : '本句 ${score.round()} 分';
+        _lastScoreLabel = score == null
+            ? null
+            : _coachFeedbackLine(score, passed: passed);
         _pullbackHint = '';
       });
+      unawaited(_speakNarration());
     } catch (_) {
       // Offline / error: still advance locally so the outline can finish.
       final int next = _index + 1;
@@ -189,8 +195,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           _index = next;
           _state = DhGuideState.explaining;
         });
+        unawaited(_speakNarration());
       }
     }
+  }
+
+  String _coachFeedbackLine(double score, {bool? passed}) {
+    if (passed == true || score >= 85) {
+      return '老师听到了，说得很自然，我们继续下一段。';
+    }
+    if (score >= 70) {
+      return '不错，再跟老师多练一口就会更顺。';
+    }
+    return '没关系，先听示范，再用自己的话说一遍。';
   }
 
   Future<void> _loadTodayAfterFinish() async {
@@ -218,6 +235,36 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     } finally {
       if (mounted) setState(() => _speaking = false);
     }
+  }
+
+  Future<void> _speakNarration() async {
+    final DhSegment? seg = _current;
+    if (seg == null) return;
+    final String spoken = seg.narration.trim().isNotEmpty
+        ? seg.narration.trim()
+        : (seg.question?.prompt.trim().isNotEmpty ?? false)
+            ? seg.question!.prompt.trim()
+            : seg.demoText.trim();
+    if (spoken.isEmpty || _speaking) return;
+    setState(() => _speaking = true);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(spoken);
+    } catch (_) {
+    } finally {
+      if (mounted) setState(() => _speaking = false);
+    }
+  }
+
+  String _interactionCue(DhSegment seg) {
+    if (seg.kind == 'shadow') {
+      return '跟着老师把这句话说出来';
+    }
+    if (seg.kind == 'quiz' || seg.question != null) {
+      final String prompt = seg.question?.prompt.trim() ?? '';
+      if (prompt.isNotEmpty) return prompt;
+      return '用英语回应老师刚才说的内容';
+    }
+    return '听完后，用自己的话跟老师说一句';
   }
 
   Future<void> _onPractice() async {
@@ -375,16 +422,16 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (_state == DhGuideState.finished) {
       final Map<String, dynamic>? today = _todayAfter;
       final String todayLine = today == null
-          ? '跟读成绩已回写。可以返回内容页，或去 AI 导师继续深挖。'
-          : '今日记录：精讲节点 ${today['dh_nodes'] ?? 0}，'
-              ' 完成会话 ${today['dh_sessions'] ?? 0}。'
-              '${today['guided_done'] == true ? ' 口语轨道已勾选。' : ''}';
+          ? '刚才都是和老师的语音互动。可以回去继续学内容，或接着和导师开口聊。'
+          : '今日一起练了 ${today['dh_nodes'] ?? 0} 段，'
+              '完成 ${today['dh_sessions'] ?? 0} 次对话。'
+              '${today['guided_done'] == true ? ' 口语轨道已推进。' : ''}';
       return _MessagePane(
-        title: '本次讲解完成',
+        title: '这节互动课先到这里',
         body: todayLine,
-        actionLabel: '去 AI 导师深挖本篇',
+        actionLabel: '继续和导师语音聊',
         onAction: _openTutor,
-        secondaryLabel: '关闭',
+        secondaryLabel: '先结束',
         onSecondary: () => Navigator.of(context).pop(),
       );
     }
@@ -397,8 +444,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         onAction: () => Navigator.of(context).pop(),
       );
     }
+    final bool interactive = seg.needsResponse;
+    final String cue = _interactionCue(seg);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: <Widget>[
         if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
           Container(
@@ -411,7 +460,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
               border: Border.all(color: AppDesignTokens.borderGray),
             ),
             child: Text(
-              '当前为文字板书讲解（预生成视频未命中）。模式：${_playbackMode.isEmpty ? 'degraded' : _playbackMode}',
+              '老师正在用语音板书陪你练（视频暂未命中'
+              '${_playbackMode.isEmpty ? '' : ' · $_playbackMode'}）。全程请听我说、再开口。',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontSize: 13,
@@ -421,69 +471,119 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           ),
         ],
         Text(
-          seg.title,
+          seg.title.isEmpty ? '和老师对话' : seg.title,
           style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w900,
-            color: AppDesignTokens.textPrimary,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: AppDesignTokens.textSecondary,
           ),
         ),
-        const SizedBox(height: 10),
-        Text(
-          seg.narration,
-          style: TextStyle(
-            fontSize: 16,
-            height: 1.5,
-            color: AppDesignTokens.textPrimary,
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppDesignTokens.appWhite,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(6),
+                  topRight: Radius.circular(18),
+                  bottomLeft: Radius.circular(18),
+                  bottomRight: Radius.circular(18),
+                ),
+                border: Border.all(
+                  color: AppDesignTokens.borderGray.withValues(alpha: 0.85),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.record_voice_over_rounded,
+                          size: 18,
+                          color: AppDesignTokens.navAccent,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          _speaking ? '老师正在说…' : '老师说',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: AppDesignTokens.navAccent,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      seg.narration.isEmpty ? cue : seg.narration,
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.5,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                    if (seg.demoText.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 10),
+                      Text(
+                        seg.demoText,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          height: 1.4,
+                          color: AppDesignTokens.brandTeal,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
         if (seg.board.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 14),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppDesignTokens.borderGray),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                for (final String line in seg.board)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: seg.board
+                .map(
+                  (String line) => Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.appWhite,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: AppDesignTokens.borderGray),
+                    ),
                     child: Text(
-                      '· $line',
+                      line,
                       style: TextStyle(
                         color: AppDesignTokens.textSecondary,
-                        height: 1.35,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-              ],
-            ),
-          ),
-        ],
-        if (seg.demoText.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 16),
-          Text(
-            seg.demoText,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: AppDesignTokens.primaryBlue,
-              height: 1.4,
-            ),
+                )
+                .toList(growable: false),
           ),
         ],
         if (_lastScoreLabel != null) ...<Widget>[
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Text(
             _lastScoreLabel!,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppDesignTokens.brandGreenDark,
               fontWeight: FontWeight.w700,
+              height: 1.35,
             ),
           ),
         ],
@@ -491,50 +591,115 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 8),
           Text(
             _pullbackHint,
-            style: const TextStyle(color: AppDesignTokens.orange),
+            style: TextStyle(
+              color: AppDesignTokens.orange,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
-        const SizedBox(height: 16),
+        if (interactive) ...<Widget>[
+          const SizedBox(height: 18),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '轮到你了',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.navAccent,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  cue,
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 1.4,
+                    fontWeight: FontWeight.w700,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '这不是试卷，像上课一样开口回应老师即可。',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 18),
         OutlinedButton.icon(
-          onPressed: _speaking ? null : () => unawaited(_speakDemo()),
+          onPressed: _speaking ? null : () => unawaited(_speakNarration()),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppDesignTokens.textPrimary,
             side: BorderSide(color: AppDesignTokens.borderGray),
             padding: const EdgeInsets.symmetric(vertical: 12),
           ),
           icon: Icon(
-            _speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
+            _speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
           ),
-          label: Text(_speaking ? '播放中…' : '听示范'),
+          label: Text(_speaking ? '老师正说…' : '再听老师说一遍'),
         ),
         const SizedBox(height: 10),
-        if (seg.needsResponse)
-          FilledButton(
-            onPressed: _onPractice,
+        if (seg.demoText.isNotEmpty && seg.demoText != seg.narration)
+          OutlinedButton.icon(
+            onPressed: _speaking ? null : () => unawaited(_speakDemo()),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppDesignTokens.textPrimary,
+              side: BorderSide(color: AppDesignTokens.borderGray),
+              padding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            icon: const Icon(Icons.record_voice_over_outlined),
+            label: const Text('听示范句'),
+          ),
+        if (seg.demoText.isNotEmpty && seg.demoText != seg.narration)
+          const SizedBox(height: 10),
+        if (interactive)
+          FilledButton.icon(
+            onPressed: () => unawaited(_onPractice()),
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
               foregroundColor: AppDesignTokens.onAccent,
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
-            child: Text(seg.kind == 'shadow' ? '开始跟读' : '作答'),
+            icon: const Icon(Icons.mic_rounded),
+            label: Text(
+              seg.kind == 'shadow' ? '开口跟老师说' : '开口回应老师',
+            ),
           )
         else
-          FilledButton(
+          FilledButton.icon(
             onPressed: () => unawaited(_advance()),
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
               foregroundColor: AppDesignTokens.onAccent,
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
-            child: const Text('下一段'),
+            icon: const Icon(Icons.arrow_forward_rounded),
+            label: const Text('继续听下一段'),
           ),
         if (widget.mode == 'duplex') ...<Widget>[
           const SizedBox(height: 16),
           TextField(
             controller: _duplexInput,
             decoration: InputDecoration(
-              labelText: '课中提问（受限双工）',
-              hintText: '只问与当前素材相关的问题',
+              labelText: '课中插话（仍围绕本课）',
+              hintText: '用口语问老师一句与当前素材相关的话',
               filled: true,
               fillColor: AppDesignTokens.appWhite,
             ),
@@ -543,7 +708,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () => unawaited(_onDuplexSubmit()),
-            child: const Text('发送提问'),
+            child: const Text('跟老师说这句'),
           ),
         ],
       ],

@@ -4246,10 +4246,10 @@ class PadPortraitPlayerScreenState
                             ),
                           if (!bingeMode && !_isFullscreenOpen) ...<Widget>[
                             SizedBox(height: compactPlayer ? 4 : 8),
-                            StudyModeTabs(
+                            StudyModeActiveHeader(
                               value: _studyTab,
-                              onChanged: (StudyModeTab tab) => _selectStudyTab(
-                                tab,
+                              onBackToSubtitles: () => _selectStudyTab(
+                                StudyModeTab.subtitles,
                                 courseContext,
                                 activeLine,
                               ),
@@ -4652,10 +4652,13 @@ class PadPortraitPlayerScreenState
             state.visibleLine ?? _emptySubtitleLine;
         return Column(
           children: <Widget>[
-            StudyModeTabs(
+            StudyModeActiveHeader(
               value: _studyTab,
-              onChanged: (tab) =>
-                  _selectStudyTab(tab, courseContext, activeLine),
+              onBackToSubtitles: () => _selectStudyTab(
+                StudyModeTab.subtitles,
+                courseContext,
+                activeLine,
+              ),
             ),
             Expanded(
               child: _buildStudyTabBody(

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../navigation/presentation/app_nav_rail.dart';
 import '../../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
+import '../../../navigation/presentation/sidebar_collapsed_provider.dart';
 import '../../../onboarding/presentation/feature_tour_keys.dart';
 import '../../../onboarding/presentation/feature_tour_overlay.dart';
 import '../../../onboarding/presentation/feature_tour_provider.dart';
@@ -11,7 +12,7 @@ import '../continue_learning_button.dart';
 import 'app_design_tokens.dart';
 import 'pad_sidebar.dart';
 
-class PadScaffold extends ConsumerWidget {
+class PadScaffold extends ConsumerStatefulWidget {
   const PadScaffold({
     required this.currentDestination,
     required this.body,
@@ -21,6 +22,7 @@ class PadScaffold extends ConsumerWidget {
     this.showNavigation = true,
     this.showContinueLearning = true,
     this.backgroundColor,
+    this.autoCollapseSidebar,
   });
 
   final AppNavDestination currentDestination;
@@ -35,42 +37,91 @@ class PadScaffold extends ConsumerWidget {
   /// Flat canvas override (e.g. library parchment). Skips bubble backdrop.
   final Color? backgroundColor;
 
+  /// When null, non-home module destinations auto-collapse the left rail.
+  /// Home 学习/推荐/配置 keep the learner's last expand/collapse choice.
+  final bool? autoCollapseSidebar;
+
+  static bool isHomeHubDestination(AppNavDestination destination) {
+    return destination == AppNavDestination.home ||
+        destination == AppNavDestination.homeRecommend ||
+        destination == AppNavDestination.homeConfig;
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PadScaffold> createState() => _PadScaffoldState();
+}
+
+class _PadScaffoldState extends ConsumerState<PadScaffold> {
+  AppNavDestination? _collapsedForDestination;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeAutoCollapse());
+  }
+
+  @override
+  void didUpdateWidget(covariant PadScaffold oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentDestination != widget.currentDestination ||
+        oldWidget.autoCollapseSidebar != widget.autoCollapseSidebar ||
+        oldWidget.showNavigation != widget.showNavigation) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeAutoCollapse());
+    }
+  }
+
+  bool get _shouldAutoCollapse {
+    if (!widget.showNavigation) return false;
+    if (widget.autoCollapseSidebar != null) {
+      return widget.autoCollapseSidebar!;
+    }
+    return !PadScaffold.isHomeHubDestination(widget.currentDestination);
+  }
+
+  void _maybeAutoCollapse() {
+    if (!mounted || !_shouldAutoCollapse) return;
+    if (_collapsedForDestination == widget.currentDestination) return;
+    _collapsedForDestination = widget.currentDestination;
+    ref.read(sidebarCollapsedProvider.notifier).setCollapsed(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
     final bool useIconRail = size.width < 840;
-    final Color scaffoldColor = backgroundColor ?? AppDesignTokens.softWhite;
+    final Color scaffoldColor =
+        widget.backgroundColor ?? AppDesignTokens.softWhite;
     final bool tourActive = ref.watch(
       featureTourProvider.select((FeatureTourState state) => state.active),
     );
     final Widget content = _PadBackdrop(
-      flatColor: backgroundColor,
+      flatColor: widget.backgroundColor,
       child: Column(
         children: <Widget>[
-          if (topBar != null) topBar!,
-          Expanded(child: RepaintBoundary(child: body)),
+          if (widget.topBar != null) widget.topBar!,
+          Expanded(child: RepaintBoundary(child: widget.body)),
         ],
       ),
     );
 
     final Widget scaffold = Scaffold(
       backgroundColor: scaffoldColor,
-      floatingActionButton: showContinueLearning
+      floatingActionButton: widget.showContinueLearning
           ? const ContinueLearningButton()
           : null,
       body: SafeArea(
         top: false,
         bottom: false,
-        child: showNavigation
+        child: widget.showNavigation
             ? CollapsibleSidebarLayout(
                 forceExpanded: tourActive,
                 sidebar: useIconRail
                     ? AppNavRail(
                         key: tourActive ? FeatureTourKeys.bottomNav : null,
-                        current: currentDestination,
+                        current: widget.currentDestination,
                         attachTourKeys: tourActive,
                       )
-                    : PadSidebar(current: currentDestination),
+                    : PadSidebar(current: widget.currentDestination),
                 content: content,
               )
             : content,

@@ -30,6 +30,8 @@ extension StudyModeTabLabel on StudyModeTab {
   }
 }
 
+/// Full mode strip — kept for tests / rare embeds. Live player uses
+/// [StudyModeActiveHeader] so subtitle tools are not duplicated as top tabs.
 class StudyModeTabs extends StatelessWidget {
   const StudyModeTabs({
     required this.value,
@@ -97,6 +99,77 @@ class StudyModeTabs extends StatelessWidget {
             }).toList(growable: false),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shown only when a non-subtitle study mode is open. Subtitle list already
+/// carries 听写 / 练习 / 跟读 entry points — no parallel top tab strip.
+class StudyModeActiveHeader extends StatelessWidget {
+  const StudyModeActiveHeader({
+    required this.value,
+    required this.onBackToSubtitles,
+    super.key,
+  });
+
+  final StudyModeTab value;
+  final VoidCallback onBackToSubtitles;
+
+  @override
+  Widget build(BuildContext context) {
+    if (value == StudyModeTab.subtitles) {
+      return const SizedBox.shrink();
+    }
+    final StudyShellColors colors = StudyShellColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 6, 12, 4),
+      child: Row(
+        children: <Widget>[
+          Material(
+            color: colors.chipIdle,
+            borderRadius: BorderRadius.circular(999),
+            child: InkWell(
+              key: const Key('study-mode-back-subtitles'),
+              borderRadius: BorderRadius.circular(999),
+              onTap: onBackToSubtitles,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(
+                      Icons.chevron_left_rounded,
+                      size: 18,
+                      color: colors.textSecondary,
+                    ),
+                    const SizedBox(width: 2),
+                    Text(
+                      '字幕',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              value.label,
+              key: ValueKey<String>('study-mode-active-${value.name}'),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: colors.textPrimary,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

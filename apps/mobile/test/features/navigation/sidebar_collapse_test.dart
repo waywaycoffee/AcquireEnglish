@@ -1,5 +1,7 @@
 import 'package:common_learn_english/features/navigation/presentation/collapsible_sidebar_layout.dart';
+import 'package:common_learn_english/features/navigation/presentation/navigation_destination.dart';
 import 'package:common_learn_english/features/navigation/presentation/sidebar_collapsed_provider.dart';
+import 'package:common_learn_english/features/shared/presentation/pad/pad_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,5 +53,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsNothing);
     expect(find.text('content'), findsOneWidget);
+  });
+
+  testWidgets('PadScaffold auto-collapses on non-home modules', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MediaQuery(
+          data: MediaQueryData(size: Size(390, 844), disableAnimations: true),
+          child: MaterialApp(
+            home: PadScaffold(
+              currentDestination: AppNavDestination.library,
+              showContinueLearning: false,
+              body: Center(child: Text('module-body')),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(container.read(sidebarCollapsedProvider), isTrue);
+    expect(find.text('module-body'), findsOneWidget);
   });
 }

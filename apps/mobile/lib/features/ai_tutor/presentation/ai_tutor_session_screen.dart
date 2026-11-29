@@ -217,7 +217,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'system',
-            text: '已结束一轮精讲跟读 · 可继续文字追问或生成练习',
+            text: '刚才是一轮语音互动课 · 可以继续开口聊，或让我再带你练一句',
           ),
         );
       }
@@ -225,13 +225,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _scrollToEnd();
   }
 
-  Future<void> _generateQuiz() async {
+  Future<void> _startVoiceChallenge() async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       await _loop().saveQuizItem(
         sourceMaterialId: _focus.materialId,
-        stem: '用自己的话解释「${_focus.materialId}」并造一句英文。',
+        stem: '开口互动：向导师解释「${_focus.materialId}」并用它说一句生活里的英文。',
         answer: _focus.materialId,
         itemType: 'open',
       );
@@ -240,11 +240,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           _ChatTurn(
             role: 'assistant',
-            text: '已生成练习并写入学习环：用自己的话解释「${_focus.materialId}」并造一句英文。',
+            text: '来，像上课一样开口：用自己的话跟我解释「${_focus.materialId}」，'
+                '再造一句你会真用到的英文。别当试卷，说给我听就行。',
           ),
         );
         _busy = false;
       });
+      await _openGuided(announce: false);
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -252,7 +254,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'assistant',
-            text: '题目写入失败，请先登录后重试。',
+            text: '这轮互动暂时开不了，请先登录后再试。我们仍可以继续语音聊。',
           ),
         );
       });
@@ -428,7 +430,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           ),
                         ),
                         child: const Text(
-                          '继续精讲 / 跟读',
+                          '继续语音课',
                           style: TextStyle(fontWeight: FontWeight.w800),
                         ),
                       ),
@@ -440,7 +442,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                             ? null
                             : () => unawaited(
                                   _send(
-                                    '请用中文简要讲解 ${_focus.materialId} 的核心用法，并给一句跟读例句。',
+                                    '请用口语风格简要讲解 ${_focus.materialId} 的核心用法，并给我一句可以马上开口说的例句。',
                                   ),
                                 ),
                         style: OutlinedButton.styleFrom(
@@ -453,7 +455,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           ),
                         ),
                         child: const Text(
-                          '文字追问',
+                          '追问老师',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -461,8 +463,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                     const SizedBox(width: 8),
                     Expanded(
                       child: OutlinedButton(
-                        onPressed:
-                            _busy ? null : () => unawaited(_generateQuiz()),
+                        onPressed: _busy
+                            ? null
+                            : () => unawaited(_startVoiceChallenge()),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppDesignTokens.textPrimary,
                           side: BorderSide(color: AppDesignTokens.borderGray),
@@ -473,7 +476,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           ),
                         ),
                         child: const Text(
-                          '生成练习',
+                          '开口互动',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -495,7 +498,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           enabled: !_busy,
                           style: TextStyle(color: AppDesignTokens.textPrimary),
                           decoration: InputDecoration(
-                            hintText: '继续问这位数字人导师…',
+                            hintText: '跟导师说一句，或打字追问…',
                             hintStyle: TextStyle(
                               color: AppDesignTokens.textSecondary,
                             ),
