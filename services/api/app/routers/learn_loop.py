@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
+from app.services import deeptutor
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 from app.services.llm_env import resolve_deepseek
@@ -219,6 +220,39 @@ async def touch_tutor(
         raise HTTPException(404, "导师会话不存在") from exc
 
 
+async def _legacy_tutor_reply(
+    llm: dict[str, str], messages: list[dict[str, str]],
+) -> tuple[str, str, str]:
+    reply, source, model = "", "fallback", ""
+    try:
+        async with httpx.AsyncClient(timeout=45.0) as client:
+            response = await client.post(
+                f"{llm['base']}/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {llm['key']}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": llm["model"],
+                    "temperature": 0.4,
+                    "max_tokens": 700,
+                    "messages": messages,
+                },
+            )
+            response.raise_for_status()
+            payload = response.json()
+        reply = str(
+            (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
+            or ""
+        ).strip()
+        if reply:
+            source = "deepseek"
+            model = llm["model"]
+    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
+        reply = ""
+    return reply, source, model
+
+
 @router.post("/tutor/ask")
 async def tutor_ask(
     body: TutorAskIn,
@@ -240,11 +274,12 @@ async def tutor_ask(
         )
         session_id = str(started.get("session_id") or "")
 
-    llm = resolve_deepseek()
+    tutor_endpoint = deeptutor.endpoint()
+    llm = {} if tutor_endpoint else resolve_deepseek()
     reply = ""
     source = "fallback"
     model = ""
-    if llm.get("key"):
+    if tutor_endpoint or llm.get("key"):
         context_bits = []
         if body.material_type or body.material_id:
             context_bits.append(
@@ -260,32 +295,15 @@ async def tutor_ask(
             if role in {"user", "assistant"} and content:
                 messages.append({"role": role, "content": content[:1500]})
         messages.append({"role": "user", "content": message[:2000]})
-        try:
-            async with httpx.AsyncClient(timeout=45.0) as client:
-                response = await client.post(
-                    f"{llm['base']}/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {llm['key']}",
-                        "Content-Type": "application/json",
-                    },
-                    json={
-                        "model": llm["model"],
-                        "temperature": 0.4,
-                        "max_tokens": 700,
-                        "messages": messages,
-                    },
-                )
-                response.raise_for_status()
-                payload = response.json()
-            reply = str(
-                (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
-                or ""
-            ).strip()
-            if reply:
-                source = "deepseek"
-                model = llm["model"]
-        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
-            reply = ""
+        if tutor_endpoint:
+            try:
+                reply = await deeptutor.ask(tutor_endpoint, messages)
+            except deeptutor.DeepTutorUnavailable as exc:
+                raise HTTPException(503, "DeepTutor 暂时无法答疑，请稍后重试") from exc
+            source = "deeptutor"
+            model = "deeptutor/chat"
+        else:
+            reply, source, model = await _legacy_tutor_reply(llm, messages)
 
     if not reply:
         reply = _tutor_fallback_reply(

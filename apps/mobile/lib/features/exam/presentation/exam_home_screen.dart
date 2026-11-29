@@ -81,6 +81,12 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
       showContinueLearning: false,
       topBar: PadTopBar(
         title: '考试备考',
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => context.push('/reading/nce-player?demo=1'),
+            child: const Text('新概念英语'),
+          ),
+        ],
         description: family == null
             ? '先选目标，再进入教材与专项页签'
             : '${family.label} · CEFR ${profile.resolvedCefr}'

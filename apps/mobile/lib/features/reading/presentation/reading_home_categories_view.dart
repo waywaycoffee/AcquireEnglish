@@ -503,6 +503,20 @@ class _ReadingHomeCategoriesViewState
       ),
       // 5 · 故事 / 童话
       _railHeader(ReadingDiscoverRail.stories),
+      ListTile(
+        leading: const Icon(Icons.touch_app_outlined),
+        title: const Text('互动点读绘本'),
+        subtitle: const Text('点页面上的单词或听整页朗读'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/reading/tapbooks'),
+      ),
+      ListTile(
+        leading: const Icon(Icons.subtitles_outlined),
+        title: const Text('新概念英语'),
+        subtitle: const Text('句子点读 · 演示课'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/reading/nce-player?demo=1'),
+      ),
       _catalogSection(
         title: '儿童绘本',
         entries: _pictureBooks,
