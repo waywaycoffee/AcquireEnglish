@@ -354,6 +354,7 @@ class PadPortraitPlayerScreenState
   bool _skipSilenceOn = false;
   bool _earPolishOn = false;
   bool _dictationPracticeOn = true;
+  int _subtitleSearchCursor = -1;
   final TextEditingController _transcriptSearchController =
       TextEditingController();
 
@@ -364,6 +365,7 @@ class PadPortraitPlayerScreenState
     _studyTab = switch (widget.videoPlanActivity) {
       'words' => StudyModeTab.wordCards,
       'practice' => StudyModeTab.practice,
+      'shadowing' || 'shadow' || 'dub' || 'dubbing' => StudyModeTab.shadowing,
       _ => StudyModeTab.subtitles,
     };
     Future.microtask(() async {
@@ -1305,6 +1307,13 @@ class PadPortraitPlayerScreenState
             unawaited(_openOralCoach(resource, state.activeLine));
           } else {
             _showMessage('本集暂无可用于交流的英文字幕');
+          }
+        } else if (widget.videoPlanActivity == 'shadowing' ||
+            widget.videoPlanActivity == 'shadow' ||
+            widget.videoPlanActivity == 'dub' ||
+            widget.videoPlanActivity == 'dubbing') {
+          if (state.hasLines) {
+            _enterShadowingMode();
           }
         }
       });
@@ -3326,6 +3335,38 @@ class PadPortraitPlayerScreenState
       return;
     }
 
+    // 跳过句间空白：当前句结束后若与下一句间隔 >800ms，直接跳到下一句头。
+    if (wasPlaying &&
+        _skipSilenceOn &&
+        state.hasLines &&
+        !state.isLooping &&
+        !state.pauseAtSentenceEnd &&
+        _loopSettings.mode == StudyLoopMode.off) {
+      final int idx = state.activeLineIndex;
+      if (idx >= 0 && idx < state.lines.length - 1) {
+        final PlayerSubtitleLine current = state.lines[idx];
+        final int nextIdx = _favoritesOnly
+            ? _nearestFavoriteLineIndex(from: idx, forward: true)
+            : idx + 1;
+        if (nextIdx > idx) {
+          final PlayerSubtitleLine next = state.lines[nextIdx];
+          final int gap = next.startMs - current.endMs;
+          if (gap > 800 && position.inMilliseconds >= current.endMs) {
+            final Duration target = Duration(milliseconds: next.startMs);
+            setState(() {
+              state.selectLine(nextIdx);
+              _videoPosition = target;
+              state.positionMs = next.startMs;
+            });
+            _syncTranscriptReader();
+            unawaited(_videoPlayer?.seek(target));
+            _recordCurrentSentenceStudy();
+            return;
+          }
+        }
+      }
+    }
+
     final int prevWord = state.currentWordIndex;
     final int ms = position.inMilliseconds;
     loopRestarted = state.restartLoopAtTimestamp(ms);
@@ -4258,24 +4299,7 @@ class PadPortraitPlayerScreenState
                     position: _videoPosition,
                     duration: _videoDuration,
                     searchController: _transcriptSearchController,
-                    onSearchChanged: (String q) {
-                      setState(() {});
-                      if (q.trim().isEmpty) return;
-                      final int hit = state.lines.indexWhere(
-                        (PlayerSubtitleLine line) =>
-                            line.english.toLowerCase().contains(
-                              q.toLowerCase(),
-                            ) ||
-                            line.chinese.contains(q.trim()),
-                      );
-                      if (hit >= 0) {
-                        setState(() {
-                          _studyTab = StudyModeTab.subtitles;
-                          state.activeLineIndex = hit;
-                          _subtitleLocateEpoch += 1;
-                        });
-                      }
-                    },
+                    onSearchChanged: _handleSubtitleSearchChanged,
                     onSelectSubtitleMode: _handleSetSubtitleMode,
                     onCycleSpeed: _handleCycleSpeed,
                     onSpeedSelected: _handleSpeedSelected,
@@ -4333,8 +4357,14 @@ class PadPortraitPlayerScreenState
                         }
                       }());
                     },
-                    onToggleFavoritesOnly: () =>
-                        setState(() => _favoritesOnly = !_favoritesOnly),
+                    onToggleFavoritesOnly: () {
+                      setState(() => _favoritesOnly = !_favoritesOnly);
+                      _showMessage(
+                        _favoritesOnly
+                            ? '仅收藏句：上下句只跳收藏'
+                            : '已关闭仅收藏句',
+                      );
+                    },
                     onToggleAutoSegment: () {
                       setState(() => _autoSegmentOn = !_autoSegmentOn);
                       if (!_autoSegmentOn) return;
@@ -4353,8 +4383,8 @@ class PadPortraitPlayerScreenState
                         ? () => _enterShadowingMode()
                         : () => _showMessage('当前没有可跟读的字幕'),
                     onOpenSettings: _handleOpenLoopSheet,
-                    onToggleRepeat: _handleOpenLoopSheet,
-                    onToggleAbLoop: _handleOpenLoopSheet,
+                    onToggleRepeat: _handleToggleSentenceLoop,
+                    onToggleAbLoop: _handleToggleAbLoop,
                     onToggleHardsubMosaic: _studyTab == StudyModeTab.coach
                         ? (_) {}
                         : _setHardsubMosaicEnabled,
@@ -4869,8 +4899,9 @@ class PadPortraitPlayerScreenState
               ? null
               : () => _handleAssessLine(state.activeLineIndex),
           onUpgradeToCoach: () {
-            setState(() => _studyTab = StudyModeTab.coach);
+            unawaited(_openOralCoach(courseContext, state.activeLine));
           },
+          onOpenReview: () => _openEpisodeReview(),
           isSentenceBookmarked:
               state.hasLines && _isLineBookmarked(state.activeLineIndex),
           onBookmarkSentence: state.hasLines
@@ -4943,7 +4974,58 @@ class PadPortraitPlayerScreenState
           },
         );
       case StudyModeTab.coach:
-        return const SizedBox.shrink();
+        // Coach opens as a modal (press-hold simplex). Keep a bridge panel
+        // so the study tab never looks like a dead end.
+        final StudyShellColors coachColors = StudyShellColors.of(context);
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.record_voice_over_rounded,
+                  color: coachColors.accent,
+                  size: 36,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '数字人按住开口',
+                  style: TextStyle(
+                    color: coachColors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '围绕当前句练习，松开结束；不走全双工抢话',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: coachColors.textSecondary,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: coachColors.accent,
+                    foregroundColor: coachColors.accentOn,
+                  ),
+                  onPressed: () =>
+                      unawaited(_openOralCoach(courseContext, activeLine)),
+                  icon: const Icon(Icons.mic_rounded, size: 18),
+                  label: const Text('打开数字人'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: _openEpisodeReview,
+                  child: const Text('本集进复习'),
+                ),
+              ],
+            ),
+          ),
+        );
       case StudyModeTab.dictation:
         if (!_dictationPracticeOn) {
           final StudyShellColors colors = StudyShellColors.of(context);
@@ -5097,6 +5179,10 @@ class PadPortraitPlayerScreenState
             if (step == StudyPlanStep.watch) {
               unawaited(_markEpisodeWatched());
               _studyPlanDone.add(StudyPlanStep.watch);
+            }
+            if (step == StudyPlanStep.review) {
+              _studyPlanDone.add(StudyPlanStep.review);
+              _openEpisodeReview();
             }
           },
         );
@@ -5303,6 +5389,21 @@ class PadPortraitPlayerScreenState
   }
 
   void _handlePreviousLine() {
+    if (_favoritesOnly) {
+      final int prev = _nearestFavoriteLineIndex(
+        from: state.activeLineIndex,
+        forward: false,
+      );
+      if (prev < 0) {
+        _showMessage('没有上一句收藏');
+        return;
+      }
+      _goToLine(prev);
+      _recordCurrentSentenceStudy();
+      _lastTrackedVideoPosition = _currentVideoPosition();
+      _applyPlaybackMode();
+      return;
+    }
     setState(state.previousLine);
     _syncTranscriptReader();
     _seekToActiveLine();
@@ -5317,12 +5418,41 @@ class PadPortraitPlayerScreenState
   }
 
   void _handleNextLine() {
+    if (_favoritesOnly) {
+      final int next = _nearestFavoriteLineIndex(
+        from: state.activeLineIndex,
+        forward: true,
+      );
+      if (next < 0) {
+        _showMessage('没有下一句收藏');
+        return;
+      }
+      _goToLine(next);
+      _recordCurrentSentenceStudy();
+      _lastTrackedVideoPosition = _currentVideoPosition();
+      _applyPlaybackMode();
+      return;
+    }
     setState(state.nextLine);
     _syncTranscriptReader();
     _seekToActiveLine();
     _recordCurrentSentenceStudy();
     _lastTrackedVideoPosition = _currentVideoPosition();
     _applyPlaybackMode();
+  }
+
+  int _nearestFavoriteLineIndex({required int from, required bool forward}) {
+    if (!state.hasLines) return -1;
+    if (forward) {
+      for (int i = from + 1; i < state.lines.length; i++) {
+        if (_isLineBookmarked(i)) return i;
+      }
+      return -1;
+    }
+    for (int i = from - 1; i >= 0; i--) {
+      if (_isLineBookmarked(i)) return i;
+    }
+    return -1;
   }
 
   void _enterShadowingMode() {
@@ -5506,12 +5636,132 @@ class PadPortraitPlayerScreenState
   }
 
   void _handleToggleLoop() {
-    setState(state.toggleLoop);
+    _handleToggleSentenceLoop();
+  }
+
+  void _handleToggleSentenceLoop() {
+    final bool enabling =
+        _loopSettings.mode != StudyLoopMode.sentence && !state.isLooping;
+    setState(() {
+      if (enabling) {
+        _loopSettings = _loopSettings.copyWith(
+          mode: StudyLoopMode.sentence,
+          clearAb: true,
+        );
+        state.isLooping = true;
+        _loopCompleted = 0;
+        _loopIntervalPending = false;
+      } else {
+        _loopSettings = _loopSettings.copyWith(mode: StudyLoopMode.off);
+        state.isLooping = false;
+        _loopCompleted = 0;
+        _loopIntervalPending = false;
+      }
+    });
     _syncTranscriptReader();
     _showMessage(state.isLooping ? '已开启单句循环' : '已关闭单句循环');
     if (state.isLooping && state.hasLines) {
       _seekToActiveLine();
     }
+  }
+
+  void _handleToggleAbLoop() {
+    final int now = _videoPosition.inMilliseconds;
+    if (_loopSettings.mode == StudyLoopMode.ab && _loopSettings.hasAbRange) {
+      setState(() {
+        _loopSettings = const StudyLoopSettings();
+        state.isLooping = false;
+        _loopCompleted = 0;
+        _loopIntervalPending = false;
+      });
+      _syncTranscriptReader();
+      _showMessage('已关闭 A-B 复读');
+      return;
+    }
+    if (_loopSettings.mode == StudyLoopMode.ab &&
+        _loopSettings.abStartMs != null &&
+        _loopSettings.abEndMs == null) {
+      final int start = _loopSettings.abStartMs!;
+      if (now <= start + 200) {
+        _showMessage('请先播放到 A 点之后，再点 AB 设 B');
+        return;
+      }
+      setState(() {
+        _loopSettings = _loopSettings.copyWith(abEndMs: now);
+        state.isLooping = false;
+        _loopCompleted = 0;
+      });
+      _syncTranscriptReader();
+      _showMessage('已设 B 点，开始 A-B 复读');
+      unawaited(() async {
+        final Duration target = Duration(milliseconds: start);
+        setState(() {
+          _videoPosition = target;
+          state.positionMs = start;
+          state.isPlaying = true;
+        });
+        await _videoPlayer?.seek(target);
+        await _videoPlayer?.play();
+      }());
+      return;
+    }
+    setState(() {
+      _loopSettings = StudyLoopSettings(
+        mode: StudyLoopMode.ab,
+        abStartMs: now,
+      );
+      state.isLooping = false;
+      _loopCompleted = 0;
+      _loopIntervalPending = false;
+    });
+    _syncTranscriptReader();
+    _showMessage('已设 A 点，再点 AB 设 B 点');
+  }
+
+  void _openEpisodeReview() {
+    if (!mounted) return;
+    final String episodeId = widget.episodeId.trim();
+    final String path = episodeId.isEmpty
+        ? '${SGRoute.reviewSession.route}?due=1'
+        : '${SGRoute.reviewSession.route}?due=1&sourceEpisode=${Uri.encodeQueryComponent(episodeId)}';
+    context.push(path);
+  }
+
+  void _handleSubtitleSearchChanged(String q) {
+    setState(() {});
+    final String needle = q.trim();
+    if (needle.isEmpty) {
+      _subtitleSearchCursor = -1;
+      return;
+    }
+    final String lower = needle.toLowerCase();
+    final List<int> hits = <int>[];
+    for (int i = 0; i < state.lines.length; i++) {
+      final PlayerSubtitleLine line = state.lines[i];
+      if (line.english.toLowerCase().contains(lower) ||
+          line.chinese.contains(needle)) {
+        hits.add(i);
+      }
+    }
+    if (hits.isEmpty) {
+      _subtitleSearchCursor = -1;
+      _showMessage('未找到匹配字幕');
+      return;
+    }
+    int nextPos = 0;
+    if (_subtitleSearchCursor >= 0) {
+      final int currentAt = hits.indexOf(_subtitleSearchCursor);
+      nextPos = currentAt < 0 ? 0 : (currentAt + 1) % hits.length;
+    }
+    final int hit = hits[nextPos];
+    _subtitleSearchCursor = hit;
+    setState(() {
+      _studyTab = StudyModeTab.subtitles;
+      state.activeLineIndex = hit;
+      _subtitleLocateEpoch += 1;
+    });
+    _seekToActiveLine();
+    _showMessage('字幕命中 ${nextPos + 1}/${hits.length}');
   }
 
   Future<void> _handleOpenLoopSheet() async {

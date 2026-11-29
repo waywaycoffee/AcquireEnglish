@@ -26,6 +26,7 @@
 | 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
 | 视频模块 | `design/video-module/video-module-confirm.pen` | `confirm/01–02` · 归档 `final-script-book/vocab-freq/export-pdf` · **已落地**：01 精选主页（VIP 磨耳朵条 / 搜索+本地文件 / 2 列缩略图标题压图 / 双语·仅英角标 / TED·演讲）· 02 `/library/local-files`（存储进度条 `df` 实测、Tab 计数、导入外部资源、大小·时间）· 04 台词本（搜索台词 / 时间戳 / 逐句听写·练习 / 绿「字幕词汇」红「导出 PDF」）· 05 `/subtitle-vocab` 字幕词汇（词频·估算考级·按水平置顶生词·导出 CSV）· 06 PDF 预览（附录·字幕词汇、确认导出 PDF、PDF 内中文走内置 ZCOOL 字体）· 03 播放器仅「更多 › 台词本」轻改。**未完成**：考级标签为词频带估算（无官方 CET/IELTS 词表）；逐句「练习」进跟读但不跳到该句录音；本地文件行「⋮」菜单与分辨率未做 |
+| 视频学习路径（竞品对照） | PRD：`docs/product/competitor-feature-comparison.md` · `docs/product/video-learning-path-prd.md` | **M1 已开工**：看→跟读→开口（按住单工）→进复习无断路径；复读/AB 一键、跳过空白、仅收藏句、字幕搜索循环命中；复习卡「跟读这句」 |
 | 英语之旅下一步 | — | `exports/english-journey-next/` · **已落地** TodayActivity「下一步」面板 |
 | 成长页可视化 | （本对话确认稿） | `exports/growth/01_*` · **已落地** |
 | 成长勋章系统 | （本对话确认稿） | `exports/growth/02–04_*` · **已落地** |

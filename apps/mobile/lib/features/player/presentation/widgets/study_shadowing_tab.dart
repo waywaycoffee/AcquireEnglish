@@ -101,6 +101,7 @@ class StudyShadowingTab extends ConsumerStatefulWidget {
     this.onDubPlaybackRequested,
     this.onExportShareRequested,
     this.onUpgradeToCoach,
+    this.onOpenReview,
     this.isSentenceBookmarked = false,
     this.onBookmarkSentence,
     super.key,
@@ -123,6 +124,9 @@ class StudyShadowingTab extends ConsumerStatefulWidget {
 
   /// Promote the current line into AI oral-coach dialogue (P1).
   final VoidCallback? onUpgradeToCoach;
+
+  /// Jump into unified daily review for this episode (watch→speak→review).
+  final VoidCallback? onOpenReview;
 
   /// Favorite current sentence into the sentence library (pattern cards).
   final bool isSentenceBookmarked;
@@ -1191,13 +1195,38 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                     ),
                   ),
                 ),
-              if (widget.onUpgradeToCoach != null)
+              if (widget.onUpgradeToCoach != null ||
+                  widget.onOpenReview != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: OutlinedButton.icon(
-                    onPressed: widget.onUpgradeToCoach,
-                    icon: const Icon(Icons.record_voice_over_outlined, size: 18),
-                    label: const Text('跟读完成 · 升格对话'),
+                  child: Row(
+                    children: <Widget>[
+                      if (widget.onUpgradeToCoach != null)
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: widget.onUpgradeToCoach,
+                            icon: const Icon(
+                              Icons.record_voice_over_outlined,
+                              size: 18,
+                            ),
+                            label: const Text('开口巩固'),
+                          ),
+                        ),
+                      if (widget.onUpgradeToCoach != null &&
+                          widget.onOpenReview != null)
+                        const SizedBox(width: 8),
+                      if (widget.onOpenReview != null)
+                        Expanded(
+                          child: FilledButton.tonalIcon(
+                            onPressed: widget.onOpenReview,
+                            icon: const Icon(
+                              Icons.replay_circle_filled_outlined,
+                              size: 18,
+                            ),
+                            label: const Text('进复习'),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
 

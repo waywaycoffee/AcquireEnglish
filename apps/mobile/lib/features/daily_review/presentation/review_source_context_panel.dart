@@ -144,7 +144,7 @@ class _ReviewSourceContextPanelState
     );
   }
 
-  void _openFullPlayer() {
+  void _openFullPlayer({bool shadowing = false}) {
     final String? episodeId = widget.source.episodeId?.trim();
     if (episodeId == null || episodeId.isEmpty) return;
     if (episodeId.startsWith('reading:')) {
@@ -161,6 +161,7 @@ class _ReviewSourceContextPanelState
         if (time != null && time.isNotEmpty) 'startTime': time,
         'autoplay': '1',
         'loop': 'sentence',
+        if (shadowing) 'activity': 'shadowing',
       },
     );
   }
@@ -357,6 +358,11 @@ class _ReviewSourceContextPanelState
                         ? '打开原文'
                         : '打开原片',
                   ),
+                ),
+              if (hasVideo)
+                TextButton(
+                  onPressed: () => _openFullPlayer(shadowing: true),
+                  child: const Text('跟读这句'),
                 ),
             ],
           ),
