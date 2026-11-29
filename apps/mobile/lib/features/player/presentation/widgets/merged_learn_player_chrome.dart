@@ -276,7 +276,7 @@ class _ToolChipRow extends StatelessWidget {
           _Chip(
             colors: colors,
             icon: Icons.menu_book_outlined,
-            label: '台词本',
+            label: '更多 › 台词本',
             onTap: onOpenScriptBook,
           ),
           _Chip(

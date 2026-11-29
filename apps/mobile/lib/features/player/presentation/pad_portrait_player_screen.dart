@@ -82,6 +82,7 @@ import 'bilingual_subtitle_pipeline.dart';
 import 'embedded_subtitle_reference.dart';
 import 'full_transcript_reader.dart';
 import 'script_book_screen.dart';
+import 'subtitle_vocab_freq_screen.dart';
 import 'widgets/merged_learn_player_chrome.dart';
 import 'learning_resume_provider.dart';
 import 'manual_subtitle_guard.dart';
@@ -4283,15 +4284,35 @@ class PadPortraitPlayerScreenState
                           lines: state.lines,
                         );
                         if (!mounted || action == null) return;
-                        if (action == 'dictation') {
+                        final List<String> parts = action.split(':');
+                        final int? lineIndex =
+                            parts.length > 1 ? int.tryParse(parts[1]) : null;
+                        if (lineIndex != null &&
+                            lineIndex >= 0 &&
+                            lineIndex < state.lines.length) {
+                          setState(() => state.activeLineIndex = lineIndex);
+                        }
+                        if (parts.first == 'dictation') {
                           setState(() {
                             _dictationPracticeOn = true;
                             _studyTab = StudyModeTab.dictation;
                           });
                           _showMessage('已进入听写练习');
-                        } else if (action == 'vocab') {
+                        } else if (parts.first == 'practice') {
+                          if (state.hasLines) {
+                            _enterShadowingMode();
+                          } else {
+                            _showMessage('当前没有可跟读的字幕');
+                          }
+                        } else if (parts.first == 'vocab') {
                           if (!context.mounted) return;
-                          context.push('/vocab?tab=scene');
+                          context.push(
+                            SubtitleVocabFreqScreen.route,
+                            extra: SubtitleVocabFreqArgs(
+                              title: course?.title ?? '',
+                              lines: state.lines,
+                            ),
+                          );
                         }
                       }());
                     },

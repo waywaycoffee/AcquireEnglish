@@ -1592,6 +1592,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 });
               },
               onOpenShelves: () => setState(() => showVideoHome = false),
+              onSearch: () {
+                setState(() => showVideoHome = false);
+                _selectShelf(LibraryShelfTab.bilibili);
+              },
+              onOpenFiles: widget.selectForStudy
+                  ? null
+                  : () => context.push(LocalFilesHubScreen.route),
+              onOpenVip: () => context.push('/ear-grind'),
+              onOpenChannel: (String id) {
+                setState(() => showVideoHome = false);
+                _selectShelf(
+                  id == 'youtube'
+                      ? LibraryShelfTab.youtube
+                      : LibraryShelfTab.bilibili,
+                );
+              },
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

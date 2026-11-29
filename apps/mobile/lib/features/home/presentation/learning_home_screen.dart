@@ -151,7 +151,7 @@ class _StartupHomeShell extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const ShellTopChrome(searchHint: '搜索视频'),
+                const ShellTopChrome(searchHint: '搜索视频', filesLabeled: true),
                 Text(
                   'ACQUIRE ENGLISH',
                   style: TextStyle(
@@ -491,7 +491,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          const ShellTopChrome(searchHint: '搜索视频'),
+                          const ShellTopChrome(searchHint: '搜索视频', filesLabeled: true),
                           const SizedBox(height: 2),
                           Text(
                             'ACQUIRE ENGLISH',

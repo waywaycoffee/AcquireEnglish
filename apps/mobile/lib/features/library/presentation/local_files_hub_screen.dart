@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../import_course/presentation/import_course_screen.dart';
 import '../../import_course/presentation/netdisk_import_sheet.dart';
@@ -33,21 +35,129 @@ class _LocalMediaRow {
     required this.name,
     required this.meta,
     required this.sideLabel,
+    this.path = '',
+    this.formatTag = '',
+    this.bytes,
+    this.modified,
   });
 
   final _MediaKind kind;
   final String name;
+
+  /// e.g. `00:08:42` / `双语` — shown after the format badge.
   final String meta;
   final String sideLabel;
+  final String path;
+  final String formatTag;
+  final int? bytes;
+  final DateTime? modified;
+
+  _LocalMediaRow withStat(FileStat st) => _LocalMediaRow(
+        kind: kind,
+        name: name,
+        meta: meta,
+        sideLabel: sideLabel,
+        path: path,
+        formatTag: formatTag,
+        bytes: st.size,
+        modified: st.modified,
+      );
+}
+
+String _formatBytes(int bytes) {
+  if (bytes >= 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
+  }
+  if (bytes >= 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  return '${(bytes / 1024).toStringAsFixed(1)} KB';
+}
+
+String _formatModified(DateTime t) {
+  final DateTime now = DateTime.now();
+  final DateTime today = DateTime(now.year, now.month, now.day);
+  final DateTime day = DateTime(t.year, t.month, t.day);
+  final String hm = DateFormat('HH:mm').format(t);
+  final int diff = today.difference(day).inDays;
+  if (diff == 0) return '今天 $hm';
+  if (diff == 1) return '昨天 $hm';
+  return DateFormat('MM-dd HH:mm').format(t);
+}
+
+/// Used / total device storage in bytes via `df` (best effort).
+Future<(int used, int total)?> probeDeviceStorage() async {
+  try {
+    final ProcessResult r = await Process.run('df', <String>[
+      '-k',
+      Platform.isAndroid ? '/storage/emulated/0' : '/',
+    ]);
+    if (r.exitCode != 0) return null;
+    final List<String> rows = '${r.stdout}'
+        .trim()
+        .split('\n')
+        .where((String l) => l.trim().isNotEmpty)
+        .toList();
+    if (rows.length < 2) return null;
+    final List<String> cols = rows.last.trim().split(RegExp(r'\s+'));
+    if (cols.length < 4) return null;
+    final int? total = int.tryParse(cols[1]);
+    final int? used = int.tryParse(cols[2]);
+    if (total == null || used == null || total <= 0) return null;
+    return (used * 1024, total * 1024);
+  } catch (_) {
+    return null;
+  }
 }
 
 class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
   _FilesTab _tab = _FilesTab.all;
+  (int used, int total)? _storage;
+  Map<String, FileStat> _stats = const <String, FileStat>{};
+  String _statKey = '';
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(probeDeviceStorage().then((v) {
+      if (mounted) setState(() => _storage = v);
+    }));
+  }
+
+  Future<void> _loadStats(List<_LocalMediaRow> rows) async {
+    final Map<String, FileStat> next = <String, FileStat>{};
+    for (final _LocalMediaRow r in rows.take(400)) {
+      if (r.path.isEmpty || r.path.startsWith('http')) continue;
+      try {
+        final FileStat st = await File(r.path).stat();
+        if (st.type == FileSystemEntityType.file) next[r.path] = st;
+      } catch (_) {}
+    }
+    if (mounted) setState(() => _stats = next);
+  }
 
   @override
   Widget build(BuildContext context) {
     final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
-    final List<_LocalMediaRow> rows = _collectRows(courses);
+    final List<_LocalMediaRow> baseRows = _collectRows(courses);
+    final String key = baseRows.map((_LocalMediaRow r) => r.path).join('|');
+    if (key != _statKey) {
+      _statKey = key;
+      unawaited(_loadStats(baseRows));
+    }
+    final List<_LocalMediaRow> rows = baseRows
+        .map(
+          (_LocalMediaRow r) =>
+              _stats[r.path] == null ? r : r.withStat(_stats[r.path]!),
+        )
+        .toList(growable: false);
+    final int videoCount =
+        rows.where((_LocalMediaRow r) => r.kind == _MediaKind.video).length;
+    final int subtitleCount = rows.length - videoCount;
+    final int mediaBytes = rows.fold<int>(
+      0,
+      (int a, _LocalMediaRow r) => a + (r.bytes ?? 0),
+    );
     final List<_LocalMediaRow> filtered = rows.where((_LocalMediaRow r) {
       return switch (_tab) {
         _FilesTab.all => true,
@@ -104,6 +214,18 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              '导入外部资源',
+              key: const ValueKey<String>('hub-import-section'),
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
           _SourceRow(
             onNetdisk: () => unawaited(showNetdiskImportSheet(context, ref)),
             onAlbum: () => openImportCourseExperience(context),
@@ -112,10 +234,17 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
             onPc: () => openImportCourseExperience(context),
           ),
           const SizedBox(height: 14),
-          _StorageCard(fileCount: rows.length),
+          _StorageCard(
+            fileCount: rows.length,
+            mediaBytes: mediaBytes,
+            storage: _storage,
+          ),
           const SizedBox(height: 14),
           _TabStrip(
             tab: _tab,
+            allCount: rows.length,
+            videoCount: videoCount,
+            subtitleCount: subtitleCount,
             onChanged: (_FilesTab t) => setState(() => _tab = t),
           ),
           const SizedBox(height: 8),
@@ -168,26 +297,39 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
         final bool hasVideo =
             (ep.videoAsset ?? '').isNotEmpty && !ep.videoMissing;
         if (hasVideo) {
+          final String asset = ep.videoAsset!;
+          final String ext = asset.toLowerCase().contains('.mkv')
+              ? 'MKV'
+              : asset.toLowerCase().contains('.mov')
+              ? 'MOV'
+              : 'MP4';
           out.add(
             _LocalMediaRow(
               kind: _MediaKind.video,
-              name: base.toLowerCase().endsWith('.mp4') ? base : '$base.mp4',
-              meta: 'MP4 · ${ep.durationMinutes} 分钟',
+              name: base.toLowerCase().endsWith('.${ext.toLowerCase()}')
+                  ? base
+                  : '$base.${ext.toLowerCase()}',
+              meta: '${ep.durationMinutes} 分钟',
               sideLabel: course.sourceLabel,
+              path: asset,
+              formatTag: ext,
             ),
           );
         }
         if (ep.hasEnglishSubtitles || ep.hasChineseSubtitles) {
           final String stem = base.replaceAll(
-            RegExp(r'\.mp4$', caseSensitive: false),
+            RegExp(r'\.(mp4|mkv|mov)$', caseSensitive: false),
             '',
           );
           out.add(
             _LocalMediaRow(
               kind: _MediaKind.subtitle,
               name: '$stem.srt',
-              meta: 'SRT · ${ep.hasEnglishSubtitles && ep.hasChineseSubtitles ? "双语" : ep.hasEnglishSubtitles ? "英" : "中"}',
+              meta:
+                  '${ep.hasEnglishSubtitles && ep.hasChineseSubtitles ? "双语" : ep.hasEnglishSubtitles ? "英" : "中"}字幕',
               sideLabel: course.sourceLabel,
+              path: ep.enSubtitleAsset ?? ep.cnSubtitleAsset ?? '',
+              formatTag: 'SRT',
             ),
           );
         }
@@ -263,13 +405,28 @@ class _SourceRow extends StatelessWidget {
 }
 
 class _StorageCard extends StatelessWidget {
-  const _StorageCard({required this.fileCount});
+  const _StorageCard({
+    required this.fileCount,
+    required this.mediaBytes,
+    required this.storage,
+  });
 
   final int fileCount;
+  final int mediaBytes;
+  final (int used, int total)? storage;
 
   @override
   Widget build(BuildContext context) {
+    final (int used, int total)? st = storage;
+    final double? ratio = st == null ? null : (st.$1 / st.$2).clamp(0.0, 1.0);
+    const String headline = '本地存储';
+    final String detail = st == null
+        ? (mediaBytes > 0
+              ? '片库占用 ${_formatBytes(mediaBytes)} · $fileCount 个条目'
+              : '已收录 $fileCount 个视频/字幕条目')
+        : '${_formatBytes(st.$1)} / ${_formatBytes(st.$2)}';
     return Container(
+      key: const ValueKey<String>('hub-storage-card'),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
@@ -292,18 +449,19 @@ class _StorageCard extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
+            flex: 3,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '本地片库',
+                  headline,
                   style: TextStyle(
                     color: AppDesignTokens.textPrimary,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 Text(
-                  '已收录 $fileCount 个视频/字幕条目',
+                  detail,
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     fontSize: 12,
@@ -313,6 +471,23 @@ class _StorageCard extends StatelessWidget {
               ],
             ),
           ),
+          if (ratio != null) ...<Widget>[
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 2,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  key: const ValueKey<String>('hub-storage-bar'),
+                  value: ratio,
+                  minHeight: 8,
+                  color: AppDesignTokens.navAccent,
+                  backgroundColor: AppDesignTokens.borderGray,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(width: 10),
           Icon(Icons.folder_outlined, color: AppDesignTokens.textSecondary),
         ],
       ),
@@ -321,9 +496,18 @@ class _StorageCard extends StatelessWidget {
 }
 
 class _TabStrip extends StatelessWidget {
-  const _TabStrip({required this.tab, required this.onChanged});
+  const _TabStrip({
+    required this.tab,
+    required this.onChanged,
+    required this.allCount,
+    required this.videoCount,
+    required this.subtitleCount,
+  });
 
   final _FilesTab tab;
+  final int allCount;
+  final int videoCount;
+  final int subtitleCount;
   final ValueChanged<_FilesTab> onChanged;
 
   @override
@@ -361,9 +545,9 @@ class _TabStrip extends StatelessWidget {
 
     return Row(
       children: <Widget>[
-        chip(_FilesTab.all, '全部'),
-        chip(_FilesTab.video, '视频'),
-        chip(_FilesTab.subtitle, '字幕'),
+        chip(_FilesTab.all, '全部 $allCount'),
+        chip(_FilesTab.video, '视频 $videoCount'),
+        chip(_FilesTab.subtitle, '字幕 $subtitleCount'),
       ],
     );
   }
@@ -377,6 +561,14 @@ class _FileTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool video = row.kind == _MediaKind.video;
+    final Color badgeBg =
+        video ? AppDesignTokens.navAccent : AppDesignTokens.softGray;
+    final Color badgeFg = video ? Colors.white : AppDesignTokens.textPrimary;
+    final String sizeText = row.bytes == null ? '' : _formatBytes(row.bytes!);
+    final String sideTop = sizeText.isEmpty ? row.sideLabel : sizeText;
+    final String sideBottom = row.modified == null
+        ? (sizeText.isEmpty ? '' : row.sideLabel)
+        : _formatModified(row.modified!);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
@@ -385,14 +577,12 @@ class _FileTile extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: video
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.softGray,
+              color: badgeBg,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               video ? Icons.play_arrow_rounded : Icons.subtitles_outlined,
-              color: video ? Colors.white : AppDesignTokens.textPrimary,
+              color: badgeFg,
             ),
           ),
           const SizedBox(width: 12),
@@ -409,26 +599,68 @@ class _FileTile extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  row.meta,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+                const SizedBox(height: 3),
+                Row(
+                  children: <Widget>[
+                    if (row.formatTag.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: badgeBg,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          row.formatTag,
+                          style: TextStyle(
+                            color: badgeFg,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        '· ${row.meta}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            row.sideLabel,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Text(
+                sideTop,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (sideBottom.isNotEmpty)
+                Text(
+                  sideBottom,
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
           ),
         ],
       ),

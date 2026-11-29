@@ -2,10 +2,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
+import '../domain/subtitle_vocab_freq.dart';
 import 'widgets/study_shell_tokens.dart';
 
 class PdfExportLine {
@@ -23,6 +25,7 @@ class PdfExportPreviewScreen extends StatefulWidget {
     this.subtitleDate = '2026.11.27',
     this.heroAsset,
     this.lines = const <PdfExportLine>[],
+    this.vocabAppendix = const <SubtitleVocabEntry>[],
   });
 
   static const String route = '/pdf-export-preview';
@@ -31,6 +34,9 @@ class PdfExportPreviewScreen extends StatefulWidget {
   final String subtitleDate;
   final String? heroAsset;
   final List<PdfExportLine> lines;
+
+  /// 附录 · 字幕词汇（词频）— appended after the script when non-empty.
+  final List<SubtitleVocabEntry> vocabAppendix;
 
   @override
   State<PdfExportPreviewScreen> createState() => _PdfExportPreviewScreenState();
@@ -69,43 +75,40 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
     ];
   }
 
+  Future<PdfFont> _cjkFont(double size) async {
+    try {
+      final ByteData data = await rootBundle.load(
+        'assets/fonts/ZCOOLKuaiLe-Regular.ttf',
+      );
+      return PdfTrueTypeFont(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        size,
+      );
+    } catch (_) {
+      return PdfStandardFont(PdfFontFamily.helvetica, size);
+    }
+  }
+
   Future<void> _exportPdf() async {
     if (_exporting) return;
     setState(() => _exporting = true);
     try {
       final PdfDocument document = PdfDocument();
       PdfPage page = document.pages.add();
-      final PdfFont titleFont = PdfStandardFont(
-        PdfFontFamily.helvetica,
-        16,
-        style: PdfFontStyle.bold,
-      );
-      final PdfFont bodyFont = PdfStandardFont(
+      final PdfFont titleFont = await _cjkFont(16);
+      final PdfFont bodyEn = PdfStandardFont(
         PdfFontFamily.helvetica,
         11 * _fontScale,
       );
-      final PdfFont metaFont = PdfStandardFont(PdfFontFamily.helvetica, 9);
+      final PdfFont bodyCn = await _cjkFont(11 * _fontScale);
+      final PdfFont metaFont = await _cjkFont(9);
       double y = 0;
-      page.graphics.drawString(
-        'AcquireEnglish / AiKuai Script Book',
-        titleFont,
-        bounds: Rect.fromLTWH(0, y, page.getClientSize().width, 24),
-      );
-      y += 28;
-      page.graphics.drawString(
-        '${widget.title} · ${widget.subtitleDate}',
-        metaFont,
-        bounds: Rect.fromLTWH(0, y, page.getClientSize().width, 18),
-      );
-      y += 22;
-      for (int i = 0; i < _lines.length; i++) {
-        final PdfExportLine line = _lines[i];
-        final String text = _bilingual
-            ? '${i + 1}. ${line.english}\n    ${line.chinese}'
-            : '${i + 1}. ${line.english}';
-        final Size size = bodyFont.measureString(
+
+      void draw(String text, PdfFont font, {double gap = 4}) {
+        final double width = page.getClientSize().width;
+        final Size size = font.measureString(
           text,
-          layoutArea: Size(page.getClientSize().width, 200),
+          layoutArea: Size(width, 400),
         );
         if (y + size.height > page.getClientSize().height - 24) {
           page = document.pages.add();
@@ -113,15 +116,36 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
         }
         page.graphics.drawString(
           text,
-          bodyFont,
-          bounds: Rect.fromLTWH(
-            0,
-            y,
-            page.getClientSize().width,
-            size.height + 8,
-          ),
+          font,
+          bounds: Rect.fromLTWH(0, y, width, size.height + 4),
         );
-        y += size.height + 12;
+        y += size.height + gap;
+      }
+
+      draw('AcquireEnglish · 爱快英语台词本', titleFont, gap: 6);
+      draw('${widget.title} · ${widget.subtitleDate}', metaFont, gap: 14);
+      for (int i = 0; i < _lines.length; i++) {
+        final PdfExportLine line = _lines[i];
+        draw('${i + 1}. ${line.english}', bodyEn, gap: _bilingual ? 2 : 10);
+        if (_bilingual && line.chinese.isNotEmpty) {
+          draw('     ${line.chinese}', bodyCn, gap: 10);
+        }
+      }
+      if (widget.vocabAppendix.isNotEmpty) {
+        y += 8;
+        draw('附录 · 字幕词汇（词频）', titleFont, gap: 8);
+        for (final SubtitleVocabEntry v in widget.vocabAppendix) {
+          draw(
+            '${v.word}  x${v.count}'
+            '${v.examTag.isEmpty ? '' : '  [${v.examTag}]'}'
+            '${v.isNew ? '  *' : ''}',
+            bodyEn,
+            gap: 1,
+          );
+          if (v.gloss.isNotEmpty) {
+            draw('     ${v.gloss}', bodyCn, gap: 8);
+          }
+        }
       }
       final List<int> bytes = await document.save();
       document.dispose();
@@ -226,16 +250,24 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
 
     return Scaffold(
       backgroundColor: colors.background,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _openAdjust,
-        backgroundColor: colors.surfaceRaised,
-        foregroundColor: colors.textPrimary,
-        icon: Icon(Icons.tune_rounded, color: colors.accent),
-        label: Text(
-          'Adjust',
-          style: TextStyle(
-            color: colors.textPrimary,
-            fontWeight: FontWeight.w800,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton(
+            key: const ValueKey<String>('pdf-confirm-export'),
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.accent,
+              foregroundColor: colors.accentOn,
+              minimumSize: const Size.fromHeight(50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            onPressed: _exporting ? null : _exportPdf,
+            child: Text(
+              _exporting ? '导出中…' : '确认导出 PDF',
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            ),
           ),
         ),
       ),
@@ -264,10 +296,12 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: _exporting ? null : _exportPdf,
-                    child: Text(
-                      _exporting ? '导出中…' : '导出',
+                  TextButton.icon(
+                    key: const ValueKey<String>('pdf-adjust'),
+                    onPressed: _openAdjust,
+                    icon: Icon(Icons.tune_rounded, color: colors.accent, size: 18),
+                    label: Text(
+                      '调整',
                       style: TextStyle(
                         color: colors.accent,
                         fontWeight: FontWeight.w800,
@@ -279,7 +313,7 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
             ),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 children: <Widget>[
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -376,6 +410,48 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                       fontScale: _fontScale,
                     ),
                     const SizedBox(height: 14),
+                  ],
+                  if (widget.vocabAppendix.isNotEmpty) ...<Widget>[
+                    Divider(color: colors.border),
+                    const SizedBox(height: 8),
+                    Text(
+                      '附录 · 字幕词汇（词频）',
+                      key: const ValueKey<String>('pdf-vocab-appendix'),
+                      style: TextStyle(
+                        color: colors.accent,
+                        fontSize: 16 * _fontScale,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    for (final SubtitleVocabEntry v in widget.vocabAppendix)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              '${v.word} · 出现${v.count}次'
+                              '${v.examTag.isEmpty ? '' : ' · ${v.examTag}'}'
+                              '${v.isNew ? ' · 生词' : ''}',
+                              style: TextStyle(
+                                color: colors.textPrimary,
+                                fontSize: 14 * _fontScale,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            if (v.gloss.isNotEmpty)
+                              Text(
+                                v.gloss,
+                                style: TextStyle(
+                                  color: colors.textSecondary,
+                                  fontSize: 13 * _fontScale,
+                                  height: 1.35,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                   ],
                 ],
               ),

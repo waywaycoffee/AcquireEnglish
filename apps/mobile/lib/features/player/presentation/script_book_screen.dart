@@ -1,9 +1,19 @@
+import 'dart:async';
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../reading/data/reading_gloss.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/data/offline_word_dictionary.dart';
+import '../../words/presentation/learner_level_provider.dart';
+import '../domain/subtitle_vocab_freq.dart';
 import 'pdf_export_preview_screen.dart';
 import 'player_mock_state.dart';
+import 'subtitle_vocab_freq_screen.dart';
+import 'subtitle_vocab_loader.dart';
 import 'widgets/study_shell_tokens.dart';
 
 /// 台词本 — AE charcoal+coral (approved: ref-script-book-approved.png).
@@ -33,6 +43,7 @@ class ScriptBookScreen extends StatefulWidget {
 class _ScriptBookScreenState extends State<ScriptBookScreen> {
   final TextEditingController _search = TextEditingController();
   String _query = '';
+  int _tab = 0; // 0 台词 · 1 听写
 
   @override
   void dispose() {
@@ -50,6 +61,8 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
               index: e.key + 1,
               english: e.value.english,
               chinese: e.value.chinese,
+              startMs: e.value.startMs,
+              endMs: e.value.endMs,
             ),
           )
           .toList(growable: false);
@@ -126,10 +139,80 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
         .toList(growable: false);
   }
 
+  String _stamp(_ScriptLine line) {
+    final int ms = line.startMs ?? (line.index - 1) * 4000;
+    final int s = ms ~/ 1000;
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(s ~/ 3600)}:${two((s % 3600) ~/ 60)}:${two(s % 60)}';
+  }
+
+  List<PlayerSubtitleLine> get _playerLines {
+    if (widget.lines.isNotEmpty) return widget.lines;
+    return _demoLines
+        .map(
+          (_ScriptLine l) => PlayerSubtitleLine(
+            startTime: _stamp(l),
+            english: l.english,
+            chinese: l.chinese,
+            startMs: l.startMs ?? (l.index - 1) * 4000,
+            endMs: (l.startMs ?? (l.index - 1) * 4000) + 3500,
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  void _openVocab() {
+    unawaited(
+      openSubtitleVocabFreqScreen(
+        context,
+        title: '${widget.courseTitleZh} · ${widget.episodeTitleZh}',
+        lines: _playerLines,
+      ),
+    );
+  }
+
+  Future<void> _openPdf(List<_ScriptLine> lines) async {
+    List<SubtitleVocabEntry> vocab = const <SubtitleVocabEntry>[];
+    try {
+      final ProviderContainer container = ProviderScope.containerOf(
+        context,
+        listen: false,
+      );
+      final ReadingFrequencyLexicon lexicon = await container.read(
+        readingFrequencyLexiconProvider.future,
+      );
+      vocab = await buildSubtitleVocabAsync(
+        lexicon: lexicon,
+        dictionary: container.read(offlineWordDictionaryProvider),
+        threshold: container.read(adaptiveReadingFreqThresholdProvider),
+        englishLines: _demoLines.map((_ScriptLine l) => l.english),
+      );
+    } catch (_) {
+      // No ProviderScope (previews) or offline data missing → no appendix.
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => PdfExportPreviewScreen(
+          title: '${widget.courseTitleZh} · ${widget.episodeTitleZh}',
+          lines: lines
+              .map(
+                (_ScriptLine l) =>
+                    PdfExportLine(english: l.english, chinese: l.chinese),
+              )
+              .toList(growable: false),
+          vocabAppendix: vocab.take(40).toList(growable: false),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final List<_ScriptLine> lines = _filtered;
+    const Color vocabGreen = Color(0xFF2E9B4F);
+    const Color pdfRed = Color(0xFFD94B45);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -138,74 +221,43 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 16, 8),
+              padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
               child: Row(
                 children: <Widget>[
                   IconButton(
+                    tooltip: '返回',
                     onPressed: () => context.pop(),
-                    icon: Icon(Icons.arrow_back_rounded, color: colors.accent),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          'AcquireEnglish',
-                          style: TextStyle(
-                            color: colors.accent,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                        Text(
-                          'Script Book',
-                          style: TextStyle(
-                            color: colors.textPrimary,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        Text(
-                          '台词本',
-                          style: TextStyle(
-                            color: colors.accent,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
+                    icon: Icon(
+                      Icons.arrow_back_rounded,
+                      color: colors.textPrimary,
                     ),
                   ),
-                  Icon(Icons.menu_book_outlined, color: colors.accent, size: 28),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: <Widget>[
                   Expanded(
                     child: Container(
-                      height: 44,
+                      height: 40,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color: colors.surfaceRaised,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: colors.border),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Row(
                         children: <Widget>[
-                          Icon(Icons.search_rounded, color: colors.textMuted),
-                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.search_rounded,
+                            color: colors.textMuted,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 6),
                           Expanded(
                             child: TextField(
+                              key: const ValueKey<String>('script-search'),
                               controller: _search,
-                              onChanged: (String v) => setState(() => _query = v),
+                              onChanged: (String v) =>
+                                  setState(() => _query = v),
                               style: TextStyle(color: colors.textPrimary),
                               decoration: InputDecoration(
                                 border: InputBorder.none,
-                                hintText: 'Search scripts…',
+                                hintText: '搜索台词',
                                 hintStyle: TextStyle(color: colors.textMuted),
                                 isDense: true,
                               ),
@@ -215,267 +267,235 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Container(
-                    height: 44,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: colors.accent),
-                    ),
-                    child: Row(
-                      children: <Widget>[
-                        Icon(Icons.tune_rounded, color: colors.accent, size: 18),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Filter',
-                          style: TextStyle(
-                            color: colors.accent,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
+                  const SizedBox(width: 10),
+                  Text(
+                    '台词本',
+                    style: TextStyle(
+                      color: colors.accent,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                children: <Widget>[
-                  Container(
-                    decoration: BoxDecoration(
-                      color: colors.card,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: colors.border),
-                    ),
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        Row(
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+              child: Text(
+                '${widget.courseTitleZh} · ${widget.episodeTitleZh} · ${lines.length} 句',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colors.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Row(
+              children: <Widget>[
+                for (final (int i, IconData icon, String label) in <(int, IconData, String)>[
+                  (0, Icons.format_list_bulleted_rounded, '台词'),
+                  (1, Icons.edit_note_rounded, '听写'),
+                ])
+                  Expanded(
+                    child: InkWell(
+                      key: ValueKey<String>('script-tab-$i'),
+                      onTap: () => setState(() => _tab = i),
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Column(
                           children: <Widget>[
-                            Icon(Icons.menu_book_rounded, color: colors.accent),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    '${widget.courseTitle} – ${widget.episodeTitle}',
-                                    style: TextStyle(
-                                      color: colors.textPrimary,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  Text(
-                                    '${widget.courseTitleZh} – ${widget.episodeTitleZh}',
-                                    style: TextStyle(
-                                      color: colors.textSecondary,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colors.surfaceRaised,
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
-                                children: <Widget>[
-                                  Container(
-                                    width: 6,
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: colors.accent,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    '${lines.length} lines',
-                                    style: TextStyle(
-                                      color: colors.textSecondary,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        for (final _ScriptLine line in lines) ...<Widget>[
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
-                                SizedBox(
-                                  width: 28,
-                                  child: Text(
-                                    '${line.index}.',
-                                    style: TextStyle(
-                                      color: colors.textMuted,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
+                                Icon(
+                                  icon,
+                                  size: 20,
+                                  color: _tab == i
+                                      ? colors.textPrimary
+                                      : colors.textMuted,
                                 ),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text(
-                                        line.english,
-                                        style: TextStyle(
-                                          color: colors.textPrimary,
-                                          fontStyle: FontStyle.italic,
-                                          fontWeight: FontWeight.w600,
-                                          height: 1.35,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        line.chinese,
-                                        style: TextStyle(
-                                          color: colors.textSecondary,
-                                          height: 1.3,
-                                        ),
-                                      ),
-                                    ],
+                                const SizedBox(width: 4),
+                                Text(
+                                  label,
+                                  style: TextStyle(
+                                    color: _tab == i
+                                        ? colors.textPrimary
+                                        : colors.textMuted,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          Divider(height: 1, color: colors.border),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _ActionTile(
-                          colors: colors,
-                          icon: Icons.translate_rounded,
-                          label: '字幕词汇 / Vocabulary',
-                          onTap: () {
-                            Navigator.of(context).pop('vocab');
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _ActionTile(
-                          colors: colors,
-                          icon: Icons.picture_as_pdf_outlined,
-                          label: '导出PDF / Export PDF',
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => PdfExportPreviewScreen(
-                                  title:
-                                      '${widget.courseTitleZh} · ${widget.episodeTitleZh}',
-                                  lines: lines
-                                      .map(
-                                        (_ScriptLine l) => PdfExportLine(
-                                          english: l.english,
-                                          chinese: l.chinese,
-                                        ),
-                                      )
-                                      .toList(growable: false),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: colors.card,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: colors.border),
-                    ),
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Icon(Icons.edit_note_rounded, color: colors.accent),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                '听写练习 / Dictation Practice',
-                                style: TextStyle(
-                                  color: colors.textPrimary,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                            Icon(
-                              Icons.chevron_right_rounded,
-                              color: colors.textMuted,
+                            const SizedBox(height: 6),
+                            Container(
+                              height: 2,
+                              color: _tab == i
+                                  ? colors.accent
+                                  : Colors.transparent,
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Listen, type, and improve.',
-                          style: TextStyle(
-                            color: colors.accent,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13,
-                          ),
-                        ),
-                        Text(
-                          'Listen to the line and type what you hear.',
-                          style: TextStyle(
-                            color: colors.textSecondary,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: colors.accent,
-                            foregroundColor: colors.accentOn,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          onPressed: () {
-                            Navigator.of(context).pop('dictation');
-                          },
-                          child: const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            Divider(height: 1, color: colors.border),
+            Expanded(
+              child: _tab == 1
+                  ? _DictationPane(
+                      colors: colors,
+                      onStart: () => Navigator.of(context).pop('dictation'),
+                    )
+                  : lines.isEmpty
+                  ? Center(
+                      child: Text(
+                        '没有匹配的台词',
+                        style: TextStyle(color: colors.textSecondary),
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      itemCount: lines.length,
+                      separatorBuilder: (_, __) =>
+                          Divider(height: 1, color: colors.border),
+                      itemBuilder: (BuildContext context, int i) {
+                        final _ScriptLine line = lines[i];
+                        return Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Text(
-                                '开始练习 / Start Practicing',
-                                style: TextStyle(fontWeight: FontWeight.w800),
+                              Row(
+                                children: <Widget>[
+                                  Text(
+                                    '${line.index}',
+                                    style: TextStyle(
+                                      color: colors.textMuted,
+                                      fontStyle: FontStyle.italic,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: Text(
+                                      _stamp(line),
+                                      style: TextStyle(
+                                        color: colors.textMuted,
+                                        fontSize: 11,
+                                        fontFeatures: const <FontFeature>[
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              SizedBox(width: 6),
-                              Icon(Icons.arrow_forward_rounded, size: 18),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: Text(
+                                  line.english,
+                                  style: TextStyle(
+                                    color: colors.textPrimary,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                              if (line.chinese.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 2,
+                                    right: 8,
+                                  ),
+                                  child: Text(
+                                    line.chinese,
+                                    style: TextStyle(
+                                      color: colors.textSecondary,
+                                      height: 1.3,
+                                    ),
+                                  ),
+                                ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: <Widget>[
+                                  _LineAction(
+                                    key: ValueKey<String>(
+                                      'line-dictate-${line.index}',
+                                    ),
+                                    colors: colors,
+                                    icon: Icons.mic_none_rounded,
+                                    label: '听写',
+                                    onTap: () => Navigator.of(context)
+                                        .pop('dictation:${line.index - 1}'),
+                                  ),
+                                  _LineAction(
+                                    key: ValueKey<String>(
+                                      'line-practice-${line.index}',
+                                    ),
+                                    colors: colors,
+                                    icon: Icons.headphones_rounded,
+                                    label: '练习',
+                                    onTap: () => Navigator.of(context)
+                                        .pop('practice:${line.index - 1}'),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
+                        );
+                      },
+                    ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: FilledButton(
+                      key: const ValueKey<String>('script-vocab-cta'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: vocabGreen,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                      ],
+                      ),
+                      onPressed: _openVocab,
+                      child: const Text(
+                        '字幕词汇',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      key: const ValueKey<String>('script-pdf-cta'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: pdfRed,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                      onPressed: () => unawaited(_openPdf(lines)),
+                      child: const Text(
+                        '导出 PDF',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -493,19 +513,24 @@ class _ScriptLine {
     required this.index,
     required this.english,
     required this.chinese,
+    this.startMs,
+    this.endMs,
   });
 
   final int index;
   final String english;
   final String chinese;
+  final int? startMs;
+  final int? endMs;
 }
 
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({
+class _LineAction extends StatelessWidget {
+  const _LineAction({
     required this.colors,
     required this.icon,
     required this.label,
     required this.onTap,
+    super.key,
   });
 
   final StudyShellColors colors;
@@ -515,41 +540,86 @@ class _ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    return TextButton.icon(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: colors.textSecondary,
+        minimumSize: const Size(0, 32),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      icon: Icon(icon, size: 18),
+      label: Text(label, style: const TextStyle(fontSize: 12)),
+    );
+  }
+}
+
+class _DictationPane extends StatelessWidget {
+  const _DictationPane({required this.colors, required this.onStart});
+
+  final StudyShellColors colors;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: <Widget>[
+        Container(
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            color: colors.card,
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: colors.border),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Icon(icon, color: colors.accent, size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: colors.accent,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
+              Row(
+                children: <Widget>[
+                  Icon(Icons.edit_note_rounded, color: colors.accent),
+                  const SizedBox(width: 8),
+                  Text(
+                    '听写练习',
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '听一句，写一句，逐句对比错词。',
+                style: TextStyle(color: colors.textSecondary, fontSize: 12),
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const ValueKey<String>('script-dictation-start'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.accent,
+                  foregroundColor: colors.accentOn,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: onStart,
+                child: const Text(
+                  '开始听写',
+                  style: TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }
 
-/// Returns `dictation` / `vocab` when the user picks those actions.
+/// Returns `dictation[:idx]` / `practice[:idx]` when the user picks per-line
+/// or tab actions. 字幕词汇 / 导出 PDF open in-place.
 Future<String?> openScriptBookScreen(
   BuildContext context, {
   String courseTitle = 'The Crown',

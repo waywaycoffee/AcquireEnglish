@@ -66,6 +66,7 @@ import '../features/import_course/presentation/local_files_import_screen.dart';
 import '../features/library/presentation/local_files_hub_screen.dart';
 import '../features/player/presentation/pdf_export_preview_screen.dart';
 import '../features/player/presentation/script_book_screen.dart';
+import '../features/player/presentation/subtitle_vocab_freq_screen.dart';
 import '../features/learner_model/domain/learner_skill_profile.dart';
 import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
@@ -936,6 +937,16 @@ GoRouter goRouter(Ref ref) {
       path: ScriptBookScreen.route,
       builder: (BuildContext context, GoRouterState state) =>
           const ScriptBookScreen(),
+    ).fade(),
+    GoRoute(
+      path: SubtitleVocabFreqScreen.route,
+      builder: (BuildContext context, GoRouterState state) {
+        final Object? extra = state.extra;
+        final SubtitleVocabFreqArgs args = extra is SubtitleVocabFreqArgs
+            ? extra
+            : const SubtitleVocabFreqArgs();
+        return SubtitleVocabFreqScreen(title: args.title, lines: args.lines);
+      },
     ).fade(),
     GoRoute(
       path: PdfExportPreviewScreen.route,

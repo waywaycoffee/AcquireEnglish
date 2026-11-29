@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import 'pad/app_design_tokens.dart';
 
+/// 本地文件 hub (frame 02). `/local-files` stays the import deep-link.
+const String kLocalFilesHubRoute = '/library/local-files';
+
 /// Pencil shell header: search field + local-files (+ optional notifications).
 class ShellTopChrome extends StatelessWidget {
   const ShellTopChrome({
@@ -69,13 +72,13 @@ class ShellTopChrome extends StatelessWidget {
           const SizedBox(width: 4),
           if (filesLabeled)
             _LabeledFilesButton(
-              onTap: onFilesTap ?? () => context.push('/local-files'),
+              onTap: onFilesTap ?? () => context.push(kLocalFilesHubRoute),
             )
           else
             _ChromeIconButton(
               icon: Icons.folder_outlined,
               tooltip: '本地文件',
-              onTap: onFilesTap ?? () => context.push('/local-files'),
+              onTap: onFilesTap ?? () => context.push(kLocalFilesHubRoute),
             ),
           if (showNotifications)
             _ChromeIconButton(
