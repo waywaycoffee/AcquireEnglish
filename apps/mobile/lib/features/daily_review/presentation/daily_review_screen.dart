@@ -53,6 +53,9 @@ import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../../words/presentation/word_review_settings_sheet.dart';
 import '../../words/presentation/widgets/word_root_breakdown_panel.dart';
+import '../../word_guard/domain/word_guard_collectibles.dart';
+import '../../word_guard/presentation/word_guard_bag_sheet.dart';
+import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../micro_review/presentation/micro_review_controller.dart';
 import '../data/missed_review_book.dart';
 import '../data/review_session_draft.dart';
@@ -2751,11 +2754,30 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
           keys.isNotEmpty && keys.every(_completedKeys.contains);
       if (nowFinished && !wasFinished) {
         playSuccessSfx(SuccessSfxKind.complete);
+        unawaited(_grantWordGuardSessionClear());
       } else {
         playSuccessSfx(SuccessSfxKind.nudge);
       }
     }
     unawaited(_persistDraft());
+  }
+
+  Future<void> _grantWordGuardSessionClear() async {
+    final WordGuardEarnResult earn = await ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .onReviewSessionClear();
+    if (!mounted || !earn.changed) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          earn.message.isEmpty ? '复习通关奖励已入账森林背包' : earn.message,
+        ),
+        action: SnackBarAction(
+          label: '背包',
+          onPressed: () => unawaited(showWordGuardBagSheet(context)),
+        ),
+      ),
+    );
   }
 
   Future<SpellStageResult?> _runSpellStage(ReviewSource source) async {

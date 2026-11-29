@@ -24,6 +24,7 @@ import '../../vocab/data/vocab_goal_store.dart';
 import '../../words/domain/sm2_scheduler.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
+import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -1129,6 +1130,10 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
     } else if (rating == fsrs.Rating.good || rating == fsrs.Rating.easy) {
       await missed.clearKey(key);
       unawaited(_earnReviewPoints(key: key, rating: rating));
+      // Word Guard Forest: candy / pet shards from everyday review.
+      unawaited(
+        ref.read(wordGuardCollectiblesProvider.notifier).onReviewGood(),
+      );
     }
     // Keep the words-page streak in sync with the authoritative FSRS path.
     await ref.read(wordBookProvider.notifier).bumpReviewStreak();

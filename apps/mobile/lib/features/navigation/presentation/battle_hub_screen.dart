@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../community/presentation/study_desk_screen.dart';
 import '../../community/presentation/study_pk_screen.dart';
@@ -6,16 +7,22 @@ import '../../community/presentation/study_play_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../word_guard/domain/word_guard_collectibles.dart';
+import '../../word_guard/presentation/word_guard_bag_sheet.dart';
+import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../word_guard/presentation/word_guard_play_screen.dart';
 import 'navigation_destination.dart';
 
 /// Top-level 对战 hub — real destinations already exist under community;
 /// this screen is the bottom-nav entry that wires them together.
-class BattleHubScreen extends StatelessWidget {
+class BattleHubScreen extends ConsumerWidget {
   const BattleHubScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final WordGuardCollectiblesState bag =
+        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardPetDef pet = petDef(bag.equippedPet);
     return PadScaffold(
       currentDestination: AppNavDestination.battle,
       showContinueLearning: false,
@@ -31,6 +38,44 @@ class BattleHubScreen extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w700,
               color: AppDesignTokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Material(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(18),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => showWordGuardBagSheet(context),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Text(pet.emoji, style: const TextStyle(fontSize: 28)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '森林背包 · ${pet.name}出战\n'
+                        '🍬${bag.candy}  ✨${bag.shards}  🛡${bag.itemCount(WordGuardItemId.shieldCharm)}'
+                        ' · 复习答对可收集',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          height: 1.35,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 16),

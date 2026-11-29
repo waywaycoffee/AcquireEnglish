@@ -1,18 +1,52 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import 'word_guard_bag_sheet.dart';
+import 'word_guard_collectibles_provider.dart';
 import 'word_guard_play_screen.dart';
 
 /// End-of-run summary: stats + 复盘 / 再来 / 返回.
-class WordGuardResultScreen extends StatelessWidget {
+class WordGuardResultScreen extends ConsumerStatefulWidget {
   const WordGuardResultScreen({required this.result, super.key});
 
   final WordGuardResult result;
 
   @override
+  ConsumerState<WordGuardResultScreen> createState() =>
+      _WordGuardResultScreenState();
+}
+
+class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
+  String? _earnHint;
+  bool _granted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_grantIfCleared());
+  }
+
+  Future<void> _grantIfCleared() async {
+    if (_granted || !widget.result.cleared) return;
+    _granted = true;
+    final WordGuardEarnResult earn = await ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .onForestClear(correctCount: widget.result.correctCount);
+    if (!mounted || !earn.changed) return;
+    setState(() => _earnHint = earn.message);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final WordGuardResult result = widget.result;
     final bool cleared = result.cleared;
+    final WordGuardCollectiblesState bag =
+        ref.watch(wordGuardCollectiblesProvider);
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       body: SafeArea(
@@ -81,7 +115,25 @@ class WordGuardResultScreen extends StatelessWidget {
                   color: AppDesignTokens.textSecondary,
                 ),
               ),
-              const SizedBox(height: 20),
+              if (_earnHint != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  _earnHint!,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 8),
+              Text(
+                '🍬 ${bag.candy}  ·  ✨ ${bag.shards}  ·  🛡 ${bag.itemCount(WordGuardItemId.shieldCharm)}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 12),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
@@ -125,6 +177,13 @@ class WordGuardResultScreen extends StatelessWidget {
                 ),
               ),
               const Spacer(),
+              _ActionButton(
+                label: '森林背包',
+                icon: Icons.inventory_2_outlined,
+                primary: false,
+                onTap: () => unawaited(showWordGuardBagSheet(context)),
+              ),
+              const SizedBox(height: 10),
               if (result.wrongWords.isNotEmpty) ...<Widget>[
                 _ActionButton(
                   label: '复盘错题',

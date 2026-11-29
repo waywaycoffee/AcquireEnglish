@@ -14,7 +14,10 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
+import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import 'word_guard_bag_sheet.dart';
+import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
 
 /// In-battle screen: barrier HP + listen-and-pick quiz (placeholder forest art).
@@ -209,14 +212,29 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     });
 
     if (ok) {
-      _correct += 1;
-      if (_laneProgress > 0) _laneProgress -= 1;
+      setState(() {
+        _correct += 1;
+        if (_laneProgress > 0) _laneProgress -= 1;
+      });
       unawaited(_gradeListen(card, good: true));
     } else {
-      _wrong.add(card);
-      _barrier =
-          (_barrier - WordGuardPlayScreen.wrongPenalty).clamp(0, WordGuardPlayScreen.barrierMax);
-      _laneProgress = (_laneProgress + 1).clamp(0, 5);
+      final bool shielded = await ref
+          .read(wordGuardCollectiblesProvider.notifier)
+          .consumeItem(WordGuardItemId.shieldCharm);
+      if (!mounted) return;
+      setState(() {
+        _wrong.add(card);
+        if (!shielded) {
+          _barrier = (_barrier - WordGuardPlayScreen.wrongPenalty)
+              .clamp(0, WordGuardPlayScreen.barrierMax);
+          _laneProgress = (_laneProgress + 1).clamp(0, 5);
+        }
+      });
+      if (shielded) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('护盾符抵消了一次答错')),
+        );
+      }
       unawaited(_gradeListen(card, good: false));
     }
 
@@ -303,6 +321,13 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
             color: AppDesignTokens.textPrimary,
           ),
         ),
+        actions: <Widget>[
+          IconButton(
+            tooltip: '森林背包',
+            onPressed: () => unawaited(showWordGuardBagSheet(context)),
+            icon: const Icon(Icons.inventory_2_outlined),
+          ),
+        ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -318,11 +343,22 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
                           barrierMax: WordGuardPlayScreen.barrierMax,
                           index: _index,
                           total: _deck.length,
+                          shields: ref
+                              .watch(wordGuardCollectiblesProvider)
+                              .itemCount(WordGuardItemId.shieldCharm),
                         ),
                       ),
                       Expanded(
                         flex: 5,
-                        child: _ForestArena(laneProgress: _laneProgress),
+                        child: _ForestArena(
+                          laneProgress: _laneProgress,
+                          allyEmoji: petDef(
+                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
+                          ).emoji,
+                          allyName: petDef(
+                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
+                          ).name,
+                        ),
                       ),
                       Expanded(
                         flex: 6,
@@ -349,12 +385,14 @@ class _HudBar extends StatelessWidget {
     required this.barrierMax,
     required this.index,
     required this.total,
+    required this.shields,
   });
 
   final int barrier;
   final int barrierMax;
   final int index;
   final int total;
+  final int shields;
 
   @override
   Widget build(BuildContext context) {
@@ -377,6 +415,17 @@ class _HudBar extends StatelessWidget {
                       color: AppDesignTokens.textPrimary,
                     ),
                   ),
+                  if (shields > 0) ...<Widget>[
+                    const SizedBox(width: 8),
+                    Text(
+                      '🛡×$shields',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 6),
@@ -430,9 +479,15 @@ class _HudBar extends StatelessWidget {
 }
 
 class _ForestArena extends StatelessWidget {
-  const _ForestArena({required this.laneProgress});
+  const _ForestArena({
+    required this.laneProgress,
+    required this.allyEmoji,
+    required this.allyName,
+  });
 
   final int laneProgress;
+  final String allyEmoji;
+  final String allyName;
 
   @override
   Widget build(BuildContext context) {
@@ -473,12 +528,12 @@ class _ForestArena extends StatelessWidget {
                 ],
               ),
             ),
-            // Ally pedestal (left)
+            // Ally pedestal (left) — equipped pet from review collectibles.
             Align(
               alignment: const Alignment(-0.72, 0.55),
               child: _Pedestal(
-                emoji: '🐸',
-                label: '守卫蛙',
+                emoji: allyEmoji,
+                label: allyName,
                 hp: '120',
                 def: '35',
               ),
@@ -487,8 +542,8 @@ class _ForestArena extends StatelessWidget {
             Align(
               alignment: const Alignment(0.72, 0.55),
               child: _Pedestal(
-                emoji: '🍄',
-                label: '臭臭菇',
+                emoji: '👾',
+                label: '臭臭怪',
                 hp: '110',
                 def: '30',
               ),
