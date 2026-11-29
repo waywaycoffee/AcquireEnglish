@@ -184,7 +184,14 @@ class SceneWordRecognizer {
       }
     }
     if (cloud.isEmpty) {
-      return seed;
+      // Prefer any usable seed; otherwise finish with on-device labels so the
+      // photo sheet is never stuck empty after a cloud outage.
+      if (seed.isNotEmpty) return seed;
+      try {
+        return await recognize(imagePath, settings: settings, limit: limit);
+      } catch (_) {
+        return const <SceneWordLabel>[];
+      }
     }
     final List<SceneWordLabel> out = await Future.wait(
       <Future<SceneWordLabel>>[

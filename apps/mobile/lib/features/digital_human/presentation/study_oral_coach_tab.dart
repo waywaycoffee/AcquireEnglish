@@ -5373,9 +5373,14 @@ class _ScenePhotoRecognizeHostState
       final List<SceneWordLabel> refinedRaw = await ref
           .read(sceneWordRecognizerProvider)
           .refineWithCloud(widget.imagePath, settings: settings, seed: seed);
-      final List<SceneWordLabel> refined = await widget.filterLabels(
-        refinedRaw,
-      );
+      List<SceneWordLabel> refined = await widget.filterLabels(refinedRaw);
+      if (refined.isEmpty && seed.isEmpty) {
+        // Cloud returned nothing usable — surface on-device labels if any.
+        final List<SceneWordLabel> local = await ref
+            .read(sceneWordRecognizerProvider)
+            .recognize(widget.imagePath, settings: settings);
+        refined = await widget.filterLabels(local);
+      }
       if (!mounted) return;
       setState(() {
         _labels = refined;
@@ -5383,15 +5388,35 @@ class _ScenePhotoRecognizeHostState
         _refining = false;
         _hint = refined.isEmpty
             ? '没有可学词（已会词已隐藏），可重拍。'
-            : '已云端精修 ${refined.length} 个词；点标注可收藏。';
+            : '已识别 ${refined.length} 个词；点标注可收藏。';
       });
       widget.onLabelsChanged(refined);
     } catch (error) {
       if (!mounted) return;
-      setState(() {
-        _refining = false;
-        _hint = '云端精修失败，仍可用端上结果。${error.toString()}';
-      });
+      try {
+        final LearningSettingsState settings =
+            ref.read(learningSettingsProvider);
+        final List<SceneWordLabel> local = await ref
+            .read(sceneWordRecognizerProvider)
+            .recognize(widget.imagePath, settings: settings);
+        final List<SceneWordLabel> filtered = await widget.filterLabels(local);
+        if (!mounted) return;
+        setState(() {
+          _labels = filtered;
+          _refining = false;
+          _refined = filtered.isNotEmpty;
+          _hint = filtered.isEmpty
+              ? '云端识词失败，端上也没有标出词。请重拍或检查登录。'
+              : '云端精修失败，已用端上快标 ${filtered.length} 个词。';
+        });
+        widget.onLabelsChanged(filtered);
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _refining = false;
+          _hint = '识词失败，请检查登录与网络后重试。';
+        });
+      }
     }
   }
 

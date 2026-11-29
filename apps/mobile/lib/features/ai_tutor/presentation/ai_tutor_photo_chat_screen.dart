@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/scene_word_recognizer.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
@@ -30,37 +31,34 @@ class AiTutorPhotoChatScreen extends ConsumerStatefulWidget {
 
 class _AiTutorPhotoChatScreenState
     extends ConsumerState<AiTutorPhotoChatScreen> {
-  static const List<SceneWordLabel> _demoLabels = <SceneWordLabel>[
-    SceneWordLabel(
-      word: 'notebook',
-      chinese: '笔记本',
-      anchorX: 0.28,
-      anchorY: 0.42,
-    ),
-    SceneWordLabel(
-      word: 'cup',
-      chinese: '杯子',
-      anchorX: 0.72,
-      anchorY: 0.38,
-    ),
-    SceneWordLabel(
-      word: 'pen',
-      chinese: '笔',
-      anchorX: 0.48,
-      anchorY: 0.62,
-    ),
-  ];
-
   String? _imagePath;
-  List<SceneWordLabel> _labels = _demoLabels;
-  final Set<String> _saved = <String>{'cup', 'notebook', 'pen'};
+  List<SceneWordLabel> _labels = const <SceneWordLabel>[];
+  final Set<String> _saved = <String>{};
   bool _busy = false;
-  int _freeUsed = 1;
+  String _status = '';
+  int _freeUsed = 0;
   static const int _freeQuota = 3;
+
+  void _toast(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: AppDesignTokens.appWhite,
+      ),
+    );
+  }
 
   Future<void> _pick(ImageSource source) async {
     if (_busy) return;
-    setState(() => _busy = true);
+    if (_freeUsed >= _freeQuota) {
+      _toast('今日免费识词次数已用完，明天再来或开通会员后继续。');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _status = '打开相机/相册…';
+    });
     try {
       final XFile? shot = await ImagePicker().pickImage(
         source: source,
@@ -68,38 +66,89 @@ class _AiTutorPhotoChatScreenState
         imageQuality: 88,
       );
       if (shot == null) {
-        if (mounted) setState(() => _busy = false);
+        if (mounted) {
+          setState(() {
+            _busy = false;
+            _status = '';
+          });
+        }
         return;
-      }
-      List<SceneWordLabel> labels = _demoLabels;
-      try {
-        labels = await ref.read(sceneWordRecognizerProvider).recognize(
-              shot.path,
-              settings: ref.read(learningSettingsProvider),
-            );
-        if (labels.isEmpty) labels = _demoLabels;
-      } catch (_) {
-        labels = _demoLabels;
       }
       if (!mounted) return;
       setState(() {
         _imagePath = shot.path;
+        _labels = const <SceneWordLabel>[];
+        _saved.clear();
+        _status = '正在识别画面里的单词…';
+      });
+
+      final LearningSettingsState settings =
+          ref.read(learningSettingsProvider);
+      final SceneWordRecognizer recognizer =
+          ref.read(sceneWordRecognizerProvider);
+      List<SceneWordLabel> labels = const <SceneWordLabel>[];
+      String status = '';
+
+      final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+      if (loggedIn) {
+        try {
+          labels = await recognizer.refineWithCloud(
+            shot.path,
+            settings: settings,
+            seed: const <SceneWordLabel>[],
+          );
+          status = labels.isEmpty
+              ? '没有识别到可学的词，换个角度再拍一次'
+              : '已识别 ${labels.length} 个词，点标签可保留';
+        } catch (error) {
+          // Cloud failed — try on-device so the feature still works offline.
+          try {
+            labels = await recognizer.recognize(
+              shot.path,
+              settings: settings,
+            );
+            status = labels.isEmpty
+                ? '云端识词暂不可用，端上也没标出词，请重拍'
+                : '云端暂不可用，已用端上快标 ${labels.length} 个词';
+          } catch (_) {
+            status = '识词失败，请检查登录与网络后重试';
+            _toast('识词失败：${error.toString()}');
+          }
+        }
+      } else {
+        try {
+          labels = await recognizer.recognize(
+            shot.path,
+            settings: settings,
+          );
+          status = labels.isEmpty
+              ? '未标出单词。登录后可用云端精修。'
+              : '端上快标 ${labels.length} 个词；登录后识别更准';
+        } catch (error) {
+          status = '端上识词失败，请检查相机权限后重试';
+          _toast('识词失败：${error.toString()}');
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
         _labels = labels;
         _saved
           ..clear()
           ..addAll(labels.take(3).map((SceneWordLabel l) => l.word));
-        _freeUsed = (_freeUsed + 1).clamp(1, _freeQuota);
+        if (labels.isNotEmpty) {
+          _freeUsed = (_freeUsed + 1).clamp(0, _freeQuota);
+        }
+        _status = status;
         _busy = false;
       });
     } catch (_) {
       if (mounted) {
-        setState(() => _busy = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('无法打开相机/相册，请检查权限后重试'),
-            backgroundColor: AppDesignTokens.appWhite,
-          ),
-        );
+        setState(() {
+          _busy = false;
+          _status = '';
+        });
+        _toast('无法打开相机/相册，请检查权限后重试');
       }
     }
   }
@@ -233,34 +282,44 @@ class _AiTutorPhotoChatScreenState
                             ],
                           ),
                         ),
-                      for (final SceneWordLabel label in _labels)
-                        Positioned(
-                          left: (label.anchorX.clamp(0.08, 0.85)) *
-                              MediaQuery.sizeOf(context).width *
-                              0.55,
-                          top: (label.anchorY.clamp(0.1, 0.8)) * 180,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppDesignTokens.navAccent
-                                  .withValues(alpha: 0.88),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: AppDesignTokens.navAccent,
-                                width: 1.2,
+                      if (_imagePath != null)
+                        for (final SceneWordLabel label in _labels)
+                          Positioned(
+                            left: (label.anchorX.clamp(0.08, 0.85)) *
+                                MediaQuery.sizeOf(context).width *
+                                0.55,
+                            top: (label.anchorY.clamp(0.1, 0.8)) * 180,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppDesignTokens.navAccent
+                                    .withValues(alpha: 0.88),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: AppDesignTokens.navAccent,
+                                  width: 1.2,
+                                ),
+                              ),
+                              child: Text(
+                                label.chinese.isEmpty
+                                    ? label.word
+                                    : '${label.word} · ${label.chinese}',
+                                style: TextStyle(
+                                  color: AppDesignTokens.onAccent,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
-                            child: Text(
-                              label.word,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 12,
-                              ),
-                            ),
+                          ),
+                      if (_busy)
+                        ColoredBox(
+                          color: Colors.black.withValues(alpha: 0.35),
+                          child: const Center(
+                            child: CircularProgressIndicator(),
                           ),
                         ),
                     ],
@@ -279,14 +338,26 @@ class _AiTutorPhotoChatScreenState
                   ),
                   child: Text(
                     '今日免费 $_freeUsed/$_freeQuota 次',
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: AppDesignTokens.onAccent,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
               ),
+              if (_status.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  _status,
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               Container(
                 width: double.infinity,
