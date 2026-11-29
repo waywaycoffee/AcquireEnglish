@@ -216,10 +216,13 @@ class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
                             ),
                             const SizedBox(height: 16),
                             FilledButton(
-                              onPressed: () => setState(() {
-                                _dismissed = true;
-                                _visible = false;
-                              }),
+                              onPressed: () {
+                                setState(() {
+                                  _dismissed = true;
+                                  _visible = false;
+                                });
+                                sessionBetaNoticeDismissed.value = true;
+                              },
                               child: const Text('我知道了'),
                             ),
                           ],

@@ -12,6 +12,10 @@ final ValueNotifier<bool> sessionSplashDoneListenable = ValueNotifier<bool>(
   false,
 );
 
+final ValueNotifier<bool> sessionBetaNoticeDismissed = ValueNotifier<bool>(
+  false,
+);
+
 bool readSessionSplashDone() => _sessionSplashDone;
 
 void markSessionSplashDone() {
