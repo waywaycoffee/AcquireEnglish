@@ -1,0 +1,14 @@
+# Design hub conversation
+
+User standing preference: **design work is discussed and confirmed in the dedicated design chat** (the thread where `docs/DESIGN_HUB.md` was gathered), not scattered across unrelated coding chats.
+
+## Required
+
+1. Keep `docs/DESIGN_HUB.md` as the inventory of `.pen` sources and export folders under `apps/mobile/design/` and `design/`.
+2. Still follow `design-image-confirm.mdc`: every draft needs **images in chat** before visual approval.
+3. When starting or revising UI design, open/update the hub inventory and **post the export screenshots in the active design conversation** for sign-off.
+4. Do not treat a new `.pen` file alone as the design archive; the hub + chat images are the source of truth for “what we agreed”.
+
+## Scope
+
+Applies to Pencil / mock / home / reading / review / exam / oral / video / avatar visual work.
