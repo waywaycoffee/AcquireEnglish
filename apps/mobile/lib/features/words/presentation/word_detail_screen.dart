@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../library/presentation/course_directory_relink.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -334,23 +335,52 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                         .toggleFavorite(entry.word),
                   ),
                   WordContextProgress(word: entry.word, showDetails: true),
-                  if (entry.favorite) ...<Widget>[
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      OutlinedButton.icon(
                         onPressed: () {
-                          final GoRouter router = GoRouter.of(context);
-                          Navigator.of(context, rootNavigator: true).pop();
-                          router.push(
-                            '${SGRoute.reviewSession.route}?practice=1&kind=word&focus=${Uri.encodeComponent(entry.word)}',
+                          final String lemma = entry.word.trim().toLowerCase();
+                          unawaited(
+                            showGuidedLessonLayer(
+                              context,
+                              materialType: 'word',
+                              materialId: lemma.isEmpty ? 'library' : lemma,
+                            ),
                           );
                         },
-                        icon: const Icon(Icons.style_rounded),
-                        label: const Text('复习此词'),
+                        icon: const Icon(Icons.record_voice_over_rounded),
+                        label: const Text('数字人精讲'),
                       ),
-                    ),
-                  ],
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          final GoRouter router = GoRouter.of(context);
+                          final String lemma = entry.word.trim().toLowerCase();
+                          Navigator.of(context, rootNavigator: true).pop();
+                          router.push(
+                            '/ai-tutor?material=${Uri.encodeComponent(lemma)}'
+                            '&type=word',
+                          );
+                        },
+                        icon: const Icon(Icons.school_rounded),
+                        label: const Text('问导师'),
+                      ),
+                      if (entry.favorite)
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            final GoRouter router = GoRouter.of(context);
+                            Navigator.of(context, rootNavigator: true).pop();
+                            router.push(
+                              '${SGRoute.reviewSession.route}?practice=1&kind=word&focus=${Uri.encodeComponent(entry.word)}',
+                            );
+                          },
+                          icon: const Icon(Icons.style_rounded),
+                          label: const Text('复习此词'),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   Builder(
                     builder: (BuildContext context) {

@@ -12,6 +12,7 @@ enum TodayLearningStep {
   video('看视频'),
   reviewWords('复习单词'),
   reading('阅读书籍'),
+  guidedOrTutor('数字人/导师'),
   photoChat('拍照聊天');
 
   const TodayLearningStep(this.label);
@@ -445,6 +446,13 @@ class TodayJourneyStore {
       next['lastTrack'] = lastTrack.name;
     }
     await _write(next);
+  }
+
+  /// PRD M4: guided lesson / AI tutor counts toward today's oral track.
+  bool get oralTrackDone => _read()['oralTrackDone'] == true;
+
+  Future<void> markOralTrackDone() async {
+    await _write(<String, Object?>{..._read(), 'oralTrackDone': true});
   }
 
   /// Copy today's quotas onto [other] (typically tomorrow) for continuity.

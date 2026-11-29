@@ -112,6 +112,22 @@ SyllabusBookCategory classifySyllabusBookCategory({
     return SyllabusBookCategory.career;
   }
 
+  // Whole Cambridge shelf (curated) before single-exam tokens.
+  if (_matches(hay, const <String>['cambridge', 'cae', 'cpe'])) {
+    return SyllabusBookCategory.abroad;
+  }
+  // YLE / KET → 小学；PET → 初中；FCE → 出国.
+  if (_matches(hay, const <String>['ket', 'yle', 'movers', 'flyers', 'starters'])) {
+    return SyllabusBookCategory.primary;
+  }
+  if (_matches(hay, const <String>['pet']) &&
+      !_matches(hay, const <String>['pets'])) {
+    return SyllabusBookCategory.junior;
+  }
+  if (_matches(hay, const <String>['fce'])) {
+    return SyllabusBookCategory.abroad;
+  }
+
   if (_matches(hay, const <String>[
     'toefl',
     '托福',
@@ -123,8 +139,17 @@ SyllabusBookCategory classifySyllabusBookCategory({
     '出国',
     '留学',
     '国际英语',
+    'word atlas',
+    '词光',
+    'atlas',
   ])) {
     return SyllabusBookCategory.abroad;
+  }
+
+  // 新概念青少版 → 小学；经典新概念册次 → 大学
+  if (_matches(hay, const <String>['青少版', 'nce-yle']) ||
+      (hay.contains('新概念') && hay.contains('入门'))) {
+    return SyllabusBookCategory.primary;
   }
 
   if (_matches(hay, const <String>[

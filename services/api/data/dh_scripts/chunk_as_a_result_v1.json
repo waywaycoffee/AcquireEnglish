@@ -1,0 +1,53 @@
+{
+  "script_id": "chunk_as_a_result_v1",
+  "material_type": "chunk",
+  "material_id": "as_a_result",
+  "title": "语块精讲 · as a result",
+  "version": 1,
+  "status": "published",
+  "mode_default": "simplex",
+  "duration_hint_sec": 200,
+  "segments": [
+    {
+      "node_id": "intro",
+      "kind": "explain",
+      "title": "认识 as a result",
+      "narration": "as a result 用来引出结果，相当于「因此 / 结果」。常放在句首，后面加逗号。",
+      "board": ["as a result = 因此", "常置于句首"],
+      "demo_text": "As a result, we finished early.",
+      "demo_audio_url": "",
+      "video_url": ""
+    },
+    {
+      "node_id": "shadow1",
+      "kind": "shadow",
+      "title": "跟读例句",
+      "narration": "请跟读：As a result, we finished early.",
+      "board": ["跟读目标 ≥ 80 分"],
+      "demo_text": "As a result, we finished early.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "请跟读这句话",
+        "reference": "As a result, we finished early.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "outro",
+      "kind": "summary",
+      "title": "小结",
+      "narration": "记住 as a result 表结果。可与 therefore / so 对比，去 AI 导师深挖。",
+      "board": ["下一步：对比 therefore / so"],
+      "demo_text": "",
+      "demo_audio_url": "",
+      "video_url": "",
+      "next_action": {
+        "type": "open_tutor",
+        "label": "去 AI 导师深挖本篇",
+        "material_id": "as_a_result"
+      }
+    }
+  ]
+}

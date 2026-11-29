@@ -62,6 +62,8 @@ from app.routers import (
     grammar_analyze,
     podcast,
     story_from_words,
+    digital_human,
+    learn_loop,
     review_cloud,
     review_sync,
     rewards,
@@ -168,6 +170,8 @@ app.include_router(scene_recognize.router, prefix="/api")
 app.include_router(livekit.router, prefix="/api")
 app.include_router(oral_match.router, prefix="/api")
 app.include_router(pronunciation_assessment.router, prefix="/api")
+app.include_router(digital_human.router, prefix="/api")
+app.include_router(learn_loop.router, prefix="/api")
 app.include_router(assets.router, prefix="/api")
 app.include_router(commerce.router, prefix="/api")
 app.include_router(netdisk.router, prefix="/api")

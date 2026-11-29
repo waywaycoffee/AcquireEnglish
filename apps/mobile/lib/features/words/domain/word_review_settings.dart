@@ -14,6 +14,9 @@ enum WordPracticeMode {
 
   /// Confusable / near-miss discrimination (辨异).
   contrast,
+
+  /// Illustration + cloze sentence (看图补句 · Word Atlas).
+  picture,
 }
 
 extension WordPracticeModeX on WordPracticeMode {
@@ -23,6 +26,7 @@ extension WordPracticeModeX on WordPracticeMode {
     WordPracticeMode.spell => '拼写',
     WordPracticeMode.speak => '发音跟读',
     WordPracticeMode.contrast => '辨异',
+    WordPracticeMode.picture => '看图补句',
   };
 
   String get hint => switch (this) {
@@ -31,6 +35,7 @@ extension WordPracticeModeX on WordPracticeMode {
     WordPracticeMode.spell => '根据中文释义默写英文单词',
     WordPracticeMode.speak => '听示范后跟读，再自评',
     WordPracticeMode.contrast => '对比易混词，分清形义差异',
+    WordPracticeMode.picture => '看插画补全例句中的单词',
   };
 
   static WordPracticeMode? tryParse(String? raw) {
@@ -45,6 +50,8 @@ extension WordPracticeModeX on WordPracticeMode {
         return WordPracticeMode.speak;
       case 'contrast':
         return WordPracticeMode.contrast;
+      case 'picture':
+        return WordPracticeMode.picture;
       default:
         return null;
     }

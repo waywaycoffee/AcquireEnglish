@@ -14,6 +14,7 @@ class PhraseCard extends StatelessWidget {
     required this.onDelete,
     required this.onMarkForReview,
     required this.onOpenSource,
+    this.onGuidedLesson,
     super.key,
   });
 
@@ -24,6 +25,9 @@ class PhraseCard extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onMarkForReview;
   final VoidCallback onOpenSource;
+
+  /// PRD: 语块/句子详情唤起「数字人精讲」.
+  final VoidCallback? onGuidedLesson;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +63,13 @@ class PhraseCard extends StatelessWidget {
         SizedBox(width: 180, child: _SourceMeta(phrase: phrase)),
         const SizedBox(width: 12),
         SizedBox(width: 112, child: _ReviewStatus(phrase: phrase)),
+        if (onGuidedLesson != null) ...<Widget>[
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: onGuidedLesson,
+            child: const Text('数字人精讲'),
+          ),
+        ],
         const SizedBox(width: 6),
         _PhraseMenu(
           onEdit: onEdit,
@@ -89,6 +100,11 @@ class PhraseCard extends StatelessWidget {
                 children: <Widget>[
                   _SourceMeta(phrase: phrase),
                   _ReviewStatus(phrase: phrase),
+                  if (onGuidedLesson != null)
+                    TextButton(
+                      onPressed: onGuidedLesson,
+                      child: const Text('数字人精讲'),
+                    ),
                 ],
               ),
             ],

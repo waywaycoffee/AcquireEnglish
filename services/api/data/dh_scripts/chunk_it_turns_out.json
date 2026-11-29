@@ -1,0 +1,79 @@
+{
+  "script_id": "chunk_it_turns_out_v1",
+  "material_type": "chunk",
+  "material_id": "it_turns_out",
+  "title": "语块精讲 · it turns out",
+  "version": 1,
+  "status": "published",
+  "mode_default": "simplex",
+  "duration_hint_sec": 240,
+  "segments": [
+    {
+      "node_id": "intro",
+      "kind": "explain",
+      "title": "认识这个语块",
+      "narration": "今天我们学一个很常用的语块：it turns out。它常用来表达「结果发现」「原来是」。听我先示范一遍。",
+      "board": ["it turns out = 原来 / 结果发现", "后接 that 从句或名词短语"],
+      "demo_text": "It turns out that he was right.",
+      "demo_audio_url": "",
+      "video_url": ""
+    },
+    {
+      "node_id": "demo1",
+      "kind": "shadow",
+      "title": "跟读例句 1",
+      "narration": "请跟我读：It turns out that he was right.",
+      "board": ["跟读目标 ≥ 80 分"],
+      "demo_text": "It turns out that he was right.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "请跟读这句话",
+        "reference": "It turns out that he was right.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "explain2",
+      "kind": "explain",
+      "title": "换个场景",
+      "narration": "再看第二条例句。这里 it turns out 后面直接接名词短语：It turns out a misunderstanding.",
+      "board": ["也可以：it turns out + 名词"],
+      "demo_text": "It turns out a misunderstanding.",
+      "demo_audio_url": "",
+      "video_url": ""
+    },
+    {
+      "node_id": "quiz1",
+      "kind": "quiz",
+      "title": "轻提问",
+      "narration": "想一想：如果要说「结果发现我错了」，你会怎么说？",
+      "board": ["It turns out that I was wrong."],
+      "demo_text": "It turns out that I was wrong.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "用 it turns out 表达「结果发现我错了」",
+        "reference": "It turns out that I was wrong.",
+        "score_mode": "text",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "outro",
+      "kind": "summary",
+      "title": "小结",
+      "narration": "今天记住：it turns out 用来引出「原来如此」。课后可以去 AI 导师继续深挖相近语块。",
+      "board": ["下一步：去 AI 导师对比 run out / turn out"],
+      "demo_text": "",
+      "demo_audio_url": "",
+      "video_url": "",
+      "next_action": {
+        "type": "open_tutor",
+        "label": "去 AI 导师深挖本篇",
+        "material_id": "it_turns_out"
+      }
+    }
+  ]
+}

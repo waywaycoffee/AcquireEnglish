@@ -18,6 +18,9 @@ from app.services.user_assets import list_active_entitlements, user_has_module_a
 FREE_CAPS: dict[str, dict] = {
     "reading_article": {"period": "day", "limit": 1, "title": "精读篇数"},
     "ai_explain": {"period": "week", "limit": 2, "title": "AI 精讲"},
+    # Guided digital-human lessons (PRD M2); shares free AI-explain economy.
+    "dh_guided_lesson": {"period": "day", "limit": 2, "title": "数字人精讲"},
+    "tutor_session": {"period": "day", "limit": 3, "title": "AI 导师会话"},
     "coach_minutes": {"period": "week", "limit": 10, "title": "外教对话分钟"},
     # Soft free duplex try; paid explore tier uses MODULE_DEFS duplex_minutes_day.
     "duplex_minutes": {"period": "day", "limit": 5, "title": "全双工分钟"},
@@ -48,6 +51,8 @@ PAID_MODULE_CAPS: dict[str, dict[str, int]] = {
 METRIC_MODULE_HINT: dict[str, list[str]] = {
     "reading_article": ["reading", "exam"],
     "ai_explain": ["reading", "exam"],
+    "dh_guided_lesson": ["digital_human", "reading", "exam"],
+    "tutor_session": ["digital_human", "reading", "exam"],
     "coach_minutes": ["video", "exam", "digital_human"],
     "duplex_minutes": ["digital_human"],
     "video_lesson": ["video"],
@@ -59,6 +64,8 @@ METRIC_MODULE_HINT: dict[str, list[str]] = {
 METRIC_TO_PAID_KEY: dict[str, str] = {
     "reading_article": "articles",
     "ai_explain": "ai_explain",
+    "dh_guided_lesson": "dh_guided_day",
+    "tutor_session": "tutor_sessions_day",
     "coach_minutes": "coach_minutes",
     "duplex_minutes": "duplex_minutes_day",
     "video_lesson": "video_lessons",
@@ -128,7 +135,13 @@ async def _arena_extra(db: AsyncSession, user_id: int) -> int:
 
 
 def _paid_period_for_metric(metric: str) -> str:
-    if metric in ("duplex_minutes", "arena_match", "upload"):
+    if metric in (
+        "duplex_minutes",
+        "arena_match",
+        "upload",
+        "dh_guided_lesson",
+        "tutor_session",
+    ):
         return "day"
     if metric == "coach_minutes":
         return "month"
@@ -275,6 +288,8 @@ async def quotas_snapshot(
     metrics = [
         "reading_article",
         "ai_explain",
+        "dh_guided_lesson",
+        "tutor_session",
         "coach_minutes",
         "duplex_minutes",
         "upload",

@@ -44,20 +44,80 @@ enum SyllabusBookKind {
 }
 
 class SyllabusWord {
-  const SyllabusWord({required this.word, this.gloss = ''});
+  const SyllabusWord({
+    required this.word,
+    this.gloss = '',
+    this.ipa = '',
+    this.cefr = '',
+    this.topic = '',
+    this.example = '',
+    this.exampleZh = '',
+    this.imageUrl = '',
+    this.audioUk = '',
+    this.audioUs = '',
+    this.audioEx = '',
+  });
 
   factory SyllabusWord.fromJson(Map<String, dynamic> json) => SyllabusWord(
     word: '${json['word'] ?? ''}'.trim().toLowerCase(),
     gloss: '${json['gloss'] ?? ''}'.trim(),
+    ipa: '${json['ipa'] ?? json['uk'] ?? ''}'.trim(),
+    cefr: '${json['cefr'] ?? ''}'.trim(),
+    topic: '${json['topic'] ?? ''}'.trim(),
+    example: '${json['example'] ?? json['exampleEn'] ?? ''}'.trim(),
+    exampleZh: '${json['exampleZh'] ?? ''}'.trim(),
+    imageUrl: '${json['image'] ?? json['imageUrl'] ?? ''}'.trim(),
+    audioUk: '${json['audioUk'] ?? ''}'.trim(),
+    audioUs: '${json['audioUs'] ?? ''}'.trim(),
+    audioEx: '${json['audioEx'] ?? ''}'.trim(),
   );
 
   final String word;
   final String gloss;
 
-  Map<String, Object?> toJson() => <String, Object?>{
-    'word': word,
-    'gloss': gloss,
-  };
+  /// Optional Word Atlas / illustrated lexicon fields (ignored when empty).
+  final String ipa;
+  final String cefr;
+  final String topic;
+  final String example;
+  final String exampleZh;
+  final String imageUrl;
+  final String audioUk;
+  final String audioUs;
+  final String audioEx;
+
+  bool get hasIllustration => imageUrl.isNotEmpty;
+  bool get hasAudio =>
+      audioUk.isNotEmpty || audioUs.isNotEmpty || audioEx.isNotEmpty;
+  bool get hasExample => example.isNotEmpty;
+
+  /// Prefer UK recording, then US, then example audio.
+  String get preferredAudioUrl {
+    if (audioUk.isNotEmpty) return audioUk;
+    if (audioUs.isNotEmpty) return audioUs;
+    return audioEx;
+  }
+
+  Map<String, Object?> toJson() {
+    final Map<String, Object?> out = <String, Object?>{
+      'word': word,
+      'gloss': gloss,
+    };
+    void put(String key, String value) {
+      if (value.isNotEmpty) out[key] = value;
+    }
+
+    put('ipa', ipa);
+    put('cefr', cefr);
+    put('topic', topic);
+    put('example', example);
+    put('exampleZh', exampleZh);
+    put('image', imageUrl);
+    put('audioUk', audioUk);
+    put('audioUs', audioUs);
+    put('audioEx', audioEx);
+    return out;
+  }
 }
 
 class SyllabusBook {

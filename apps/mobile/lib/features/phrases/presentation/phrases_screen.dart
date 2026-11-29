@@ -14,6 +14,7 @@ import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../shared/presentation/pill_segmented_control.dart';
 import 'phrase_book_provider.dart';
 import 'widgets/phrase_card.dart';
@@ -173,6 +174,22 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
                       },
                       onOpenSource: () =>
                           _jumpToSource(context, catalog, phrase),
+                      onGuidedLesson: () {
+                        // Demo anchor: sample script uses it_turns_out; fall
+                        // back to phrase id so API can 404 with clear UX.
+                        final String materialId = phrase.english
+                                .toLowerCase()
+                                .contains('turns out')
+                            ? 'it_turns_out'
+                            : phrase.id;
+                        unawaited(
+                          showGuidedLessonLayer(
+                            context,
+                            materialType: 'chunk',
+                            materialId: materialId,
+                          ),
+                        );
+                      },
                     );
                   },
                 ),

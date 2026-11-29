@@ -44,6 +44,9 @@ import '../../reading/data/reading_gloss.dart';
 import '../../words/presentation/learner_level_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
+import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
+import '../../words/presentation/widgets/atlas/atlas_listen_pick.dart';
+import '../../words/presentation/widgets/atlas/atlas_picture_cloze.dart';
 import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
@@ -1649,6 +1652,13 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     final bool speakStage = word && mode == WordPracticeMode.speak;
     final bool listenStage = word && mode == WordPracticeMode.listen;
     final bool contrastStage = word && mode == WordPracticeMode.contrast;
+    final bool pictureStage = word && mode == WordPracticeMode.picture;
+    final List<String> atlasOptions = (listenStage || pictureStage)
+        ? _choices.putIfAbsent(
+            '${source.key}:atlas',
+            () => _atlasWordOptions(source),
+          )
+        : const <String>[];
     final List<ConfusablePair> contrastPairs = contrastStage
         ? confusablePairsFor(source.question)
         : const <ConfusablePair>[];
@@ -1680,10 +1690,13 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         !speakStage &&
         !listenStage &&
         !contrastStage &&
+        !pictureStage &&
         source.english.trim().isNotEmpty &&
         sentenceContainsWord(source.english, source.question);
     final String frontText = listenStage && !_revealed
         ? '♪ 听音识词'
+        : pictureStage && !_revealed
+        ? '看图补句'
         : contrastStage && !_revealed
         ? '辨异：选出正确用法对应的词'
         : speakStage
@@ -1759,10 +1772,28 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
             ),
             SizedBox(height: fillViewport && compactPhone ? 12 : 18),
             if (word &&
+                source.hasIllustration &&
+                (pictureStage ||
+                    (!_revealed && mode == WordPracticeMode.recognize) ||
+                    _revealed)) ...<Widget>[
+              AtlasIllustrationCard(
+                word: source.question,
+                imageUrl: source.imageUrl,
+                gloss: _revealed ? answer : '',
+                showWord: _revealed ||
+                    (!listenStage && !pictureStage && !useCloze),
+                height: pictureStage ? 160 : 190,
+              ),
+              SizedBox(height: sectionGap),
+            ],
+            if (word &&
                 (_revealed ||
-                    (!listenStage && !useCloze && !contrastStage)))
+                    (!listenStage &&
+                        !useCloze &&
+                        !contrastStage &&
+                        !pictureStage)))
               _wordPhonicsSurface(source.question, expandByDefault: false)
-            else
+            else if (!pictureStage || _revealed)
               SelectableText(
                 frontText,
                 textAlign: TextAlign.center,
@@ -1978,6 +2009,42 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                     onPressed: () => setState(() => _revealed = true),
                     child: const Text('暂无易混对，直接看解析'),
                   ),
+              ] else if (pictureStage &&
+                  (source.hasIllustration || source.hasClozeExample) &&
+                  atlasOptions.length >= 2) ...<Widget>[
+                AtlasPictureCloze(
+                  word: source.question,
+                  imageUrl: source.imageUrl,
+                  sentence: source.exampleEn.isNotEmpty
+                      ? source.exampleEn
+                      : source.english,
+                  sentenceZh: source.exampleZh.isNotEmpty
+                      ? source.exampleZh
+                      : source.chinese,
+                  options: atlasOptions,
+                  onCorrect: () => setState(() => _revealed = true),
+                  onWrong: () => unawaited(
+                    _grade(source, record, fsrs.Rating.again),
+                  ),
+                ),
+              ] else if (listenStage && atlasOptions.length >= 2) ...<Widget>[
+                AtlasListenPick(
+                  target: source.question,
+                  options: atlasOptions,
+                  playing: _speaking,
+                  onPlay: () => unawaited(_playWord(source)),
+                  onCorrect: () => setState(() => _revealed = true),
+                  onWrong: () => unawaited(
+                    _grade(source, record, fsrs.Rating.again),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  key: const Key('daily-review-slash-listen'),
+                  onPressed: _saving ? null : () => _slashFamiliar(source),
+                  icon: const Icon(Icons.content_cut_rounded, size: 18),
+                  label: const Text('熟悉，直接斩掉'),
+                ),
               ] else if (listenStage) ...<Widget>[
                 FilledButton.tonalIcon(
                   onPressed: _speaking ? null : () => _playWord(source),
@@ -2706,6 +2773,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
               prompt: preferListen
                   ? SpellPromptKind.listen
                   : SpellPromptKind.meaning,
+              imageUrl: source.imageUrl,
               onListen: () => unawaited(_playWord(source, silent: true)),
             ),
           ),
@@ -3117,6 +3185,33 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     } catch (_) {}
   }
 
+  /// Distractors for Word Atlas listen-pick / picture-cloze (same book pool).
+  List<String> _atlasWordOptions(ReviewSource source) {
+    final String target = source.question.trim();
+    if (target.isEmpty) return const <String>[];
+    final List<String> pool = <String>[];
+    final Set<String> seen = <String>{target.toLowerCase()};
+    final List<String> keyParts = source.key.split(':');
+    final String bookId = source.key.startsWith('syllabus:') && keyParts.length > 1
+        ? keyParts[1]
+        : '';
+    final SyllabusBooksState books = ref.read(syllabusBooksProvider);
+    final Iterable<SyllabusWord> candidates = bookId.isEmpty
+        ? books.all.expand((SyllabusBook b) => b.words)
+        : (books.bookById(bookId)?.words ?? const <SyllabusWord>[]);
+    for (final SyllabusWord entry in candidates) {
+      final String w = entry.word.trim();
+      if (w.isEmpty || !seen.add(w.toLowerCase())) continue;
+      if ((w.length - target.length).abs() > 4) continue;
+      pool.add(w);
+      if (pool.length >= 24) break;
+    }
+    pool.shuffle();
+    final List<String> options = <String>[target, ...pool.take(3)];
+    options.shuffle();
+    return options;
+  }
+
   List<String> _meaningChoices(ReviewSource source, String rawAnswer) {
     final String answer = rawAnswer.trim();
     if (answer.isEmpty) return const <String>[];
@@ -3192,15 +3287,19 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     }
     final FoundationMediaItem? foundation = _foundationMediaFor(source);
     final String? foundationAudio = foundation?.audioUrl;
-    // Prefer real foundation recordings; otherwise go straight to Aliyun TTS
-    // (skip public-lexicon eSpeak — quality is too low for card open).
-    if (foundationAudio != null && foundationAudio.isNotEmpty) {
+    final String? atlasAudio =
+        source.hasRemoteAudio ? source.audioUrl.trim() : null;
+    final String? recorded = (foundationAudio != null && foundationAudio.isNotEmpty)
+        ? foundationAudio
+        : (atlasAudio != null && atlasAudio.isNotEmpty ? atlasAudio : null);
+    // Prefer real foundation / Word Atlas recordings; otherwise Aliyun TTS.
+    if (recorded != null) {
       setState(() => _speaking = true);
       try {
         _speech = ref.read(wordPronunciationServiceProvider);
         await _speech!.speak(
           source.question,
-          recordedUrl: foundationAudio,
+          recordedUrl: recorded,
           allowSynthesisFallback: true,
           forceCloud: true,
           rate: 1.0,

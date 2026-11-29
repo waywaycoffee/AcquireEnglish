@@ -80,6 +80,8 @@ import '../features/learning/presentation/learning_review_screen.dart';
 import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
+import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
+import '../features/learn_loop/presentation/learning_goal_screen.dart';
 import '../features/digital_human/presentation/digital_human_coach_screen.dart';
 import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
 import '../features/words/presentation/server_syllabus_catalog_screen.dart';
@@ -884,6 +886,23 @@ GoRouter goRouter(Ref ref) {
           ),
         );
       },
+    ).fade(),
+    GoRoute(
+      path: AppNavDestination.aiTutor.route,
+      builder: (BuildContext context, GoRouterState state) {
+        final String material =
+            state.uri.queryParameters['material']?.trim() ?? '';
+        final String type = state.uri.queryParameters['type']?.trim() ?? '';
+        return AiTutorScreen(
+          materialId: material,
+          materialType: type,
+        );
+      },
+    ).fade(),
+    GoRoute(
+      path: '/learning-goal',
+      builder: (BuildContext context, GoRouterState state) =>
+          const LearningGoalScreen(),
     ).fade(),
     GoRoute(
       path: '/peer-oral',

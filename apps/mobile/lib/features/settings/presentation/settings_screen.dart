@@ -123,6 +123,19 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           SizedBox(height: context.padSectionGap),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.flag_rounded,
+                color: AppDesignTokens.brandGreen,
+              ),
+              title: const Text('学习目标'),
+              subtitle: const Text('考试/阶段目标 · 用于选材难度（不自动推定）'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/learning-goal'),
+            ),
+          ),
+          SizedBox(height: context.padSectionGap),
           SettingsGroupCard(
             title: '爱快账号',
             icon: Icons.person_rounded,

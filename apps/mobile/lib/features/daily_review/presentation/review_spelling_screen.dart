@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 
+import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
 import '../domain/weakest_rating.dart';
 
 enum SpellPromptKind {
@@ -28,6 +29,7 @@ class ReviewSpellingScreen extends StatefulWidget {
     this.prompt = SpellPromptKind.meaning,
     this.onListen,
     this.fillMissingLetters = false,
+    this.imageUrl = '',
     super.key,
   });
 
@@ -36,6 +38,9 @@ class ReviewSpellingScreen extends StatefulWidget {
   final SpellPromptKind prompt;
   final VoidCallback? onListen;
   final bool fillMissingLetters;
+
+  /// Optional Word Atlas illustration shown above the prompt.
+  final String imageUrl;
 
   @override
   State<ReviewSpellingScreen> createState() => _ReviewSpellingScreenState();
@@ -118,6 +123,15 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: <Widget>[
+          if (widget.imageUrl.trim().isNotEmpty) ...<Widget>[
+            AtlasIllustrationCard(
+              word: widget.word,
+              imageUrl: widget.imageUrl,
+              showWord: false,
+              height: 160,
+            ),
+            const SizedBox(height: 16),
+          ],
           Text(
             listen
                 ? '听发音，默写英文单词'

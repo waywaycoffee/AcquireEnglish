@@ -178,6 +178,42 @@ void main() {
         ),
         SyllabusBookCategory.abroad,
       );
+      expect(
+        classifySyllabusBookCategory(
+          title: '剑桥 KET·PET·FCE',
+          examTag: 'CAMBRIDGE',
+          path: '__curated__/cambridge',
+        ),
+        SyllabusBookCategory.abroad,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: 'KET核心词 巧记速练',
+          examTag: 'KET',
+        ),
+        SyllabusBookCategory.primary,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: 'PET核心词 巧记速练',
+          examTag: 'PET',
+        ),
+        SyllabusBookCategory.junior,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '新概念英语青少版1A',
+          examTag: 'NCE-YLE',
+        ),
+        SyllabusBookCategory.primary,
+      );
+      expect(
+        classifySyllabusBookCategory(
+          title: '新概念英语第二册（新版）',
+          examTag: 'NCE2',
+        ),
+        SyllabusBookCategory.college,
+      );
     });
 
     test('unknown title soft-falls back to 大学', () {
