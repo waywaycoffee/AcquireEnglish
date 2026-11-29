@@ -692,14 +692,14 @@ class _ChunkTrunk extends ConsumerWidget {
       ),
       data: (VocabChunkGraph graph) {
         final Map<String, bool> litByText = <String, bool>{};
-        bool isLit(String text) =>
-            litByText.putIfAbsent(text, () => _chunkLit(text));
+        bool cachedIsLit(String text) =>
+            litByText.putIfAbsent(text, () => isLit(text));
         final Map<VocabChunkSceneGroup, int> litByGroup =
             <VocabChunkSceneGroup, int>{};
         int litAll = 0;
         for (final VocabChunkSceneGroup g in graph.groups) {
           final int count = g.chunks
-              .where((VocabChunkItem c) => isLit(c.text))
+              .where((VocabChunkItem c) => cachedIsLit(c.text))
               .length;
           litByGroup[g] = count;
           litAll += count;
@@ -718,7 +718,7 @@ class _ChunkTrunk extends ConsumerWidget {
                 litCount: litByGroup[g] ?? 0,
                 open: expanded.contains('chunk:${g.sceneId}'),
                 onToggle: () => onToggle('chunk:${g.sceneId}'),
-                isLit: isLit,
+                isLit: cachedIsLit,
                 onLight: (String text) {
                   ref.read(vocabChunkMasteryProvider.notifier).light(text);
                 },
