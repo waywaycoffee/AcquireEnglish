@@ -50,6 +50,7 @@ import '../features/authentication/presentation/register/register_screen.dart';
 import '../features/daily_review/presentation/daily_review_screen.dart';
 import '../features/growth/presentation/growth_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
+import '../features/home/presentation/home_inpage_tabs.dart';
 import '../features/home/presentation/learning_home_screen.dart';
 import '../features/import_course/presentation/import_course_screen.dart';
 import '../features/import_course/presentation/local_files_import_screen.dart';
@@ -490,11 +491,41 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: SGRoute.home.route,
-      builder: (BuildContext context, GoRouterState state) =>
-          LearningHomeScreen(
-            focusVocab: state.uri.queryParameters['focus'] == 'vocab',
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        final bool focusVocab =
+            state.uri.queryParameters['focus'] == 'vocab';
+        return FadeTransitionPage(
+          key: state.pageKey,
+          child: LearningHomeScreen(
+            tab: focusVocab ? HomeInpageTab.settings : HomeInpageTab.study,
+            focusVocab: focusVocab,
           ),
-    ).fade(),
+        );
+      },
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'recommend',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return FadeTransitionPage(
+              key: state.pageKey,
+              child: const LearningHomeScreen(tab: HomeInpageTab.recommend),
+            );
+          },
+        ),
+        GoRoute(
+          path: 'config',
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            return FadeTransitionPage(
+              key: state.pageKey,
+              child: const LearningHomeScreen(
+                tab: HomeInpageTab.settings,
+                focusVocab: true,
+              ),
+            );
+          },
+        ),
+      ],
+    ),
     GoRoute(
       path: SGRoute.library.route,
       name: SGRoute.library.name,
@@ -556,7 +587,7 @@ GoRouter goRouter(Ref ref) {
       path: SGRoute.review.route,
       name: SGRoute.review.name,
       redirect: (BuildContext context, GoRouterState state) =>
-          '${SGRoute.home.route}?focus=vocab',
+          '${SGRoute.home.route}/config',
     ),
     GoRoute(
       path: SGRoute.vocabularyPlacement.route,
