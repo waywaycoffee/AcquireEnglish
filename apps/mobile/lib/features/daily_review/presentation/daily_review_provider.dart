@@ -185,14 +185,18 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
             answer: entry.gloss,
             english: book.isPatternBook || book.isFoundationBook
                 ? entry.word
-                : '',
+                : (entry.example.isNotEmpty ? entry.example : ''),
             chinese: book.isPatternBook || book.isFoundationBook
                 ? entry.gloss
-                : '',
+                : (entry.exampleZh.isNotEmpty ? entry.exampleZh : ''),
             sourceLabel: isSceneMemoryBookId(book.id)
                 ? '情景记忆 · ${entry.word}'
                 : '词书 · ${book.title} · ${book.examTag}',
             origin: isSceneMemoryBookId(book.id) ? 'scene_memory' : 'syllabus',
+            imageUrl: entry.imageUrl,
+            exampleEn: entry.example,
+            exampleZh: entry.exampleZh,
+            audioUrl: entry.preferredAudioUrl,
           ),
   ];
 

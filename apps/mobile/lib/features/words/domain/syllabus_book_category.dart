@@ -139,6 +139,9 @@ SyllabusBookCategory classifySyllabusBookCategory({
     '出国',
     '留学',
     '国际英语',
+    'word atlas',
+    '词光',
+    'atlas',
   ])) {
     return SyllabusBookCategory.abroad;
   }

@@ -66,6 +66,10 @@ class ReviewSource {
     this.legacyDue,
     this.legacyReviewCount = 0,
     this.engagementScore = 0,
+    this.imageUrl = '',
+    this.exampleEn = '',
+    this.exampleZh = '',
+    this.audioUrl = '',
   });
 
   final String key;
@@ -87,6 +91,16 @@ class ReviewSource {
   final List<ReviewSourceLink> relatedSources;
   /// Higher = more historical study time / focus; used to order due reviews.
   final int engagementScore;
+
+  /// Optional illustrated lexicon media (Word Atlas etc.).
+  final String imageUrl;
+  final String exampleEn;
+  final String exampleZh;
+  final String audioUrl;
+
+  bool get hasIllustration => imageUrl.trim().isNotEmpty;
+  bool get hasRemoteAudio => audioUrl.trim().isNotEmpty;
+  bool get hasClozeExample => exampleEn.trim().isNotEmpty;
 
   ReviewSource forContext({String? label, String? episode}) {
     final ReviewSourceLink? link = relatedSources
@@ -122,6 +136,10 @@ class ReviewSource {
       legacyDue: legacyDue,
       legacyReviewCount: legacyReviewCount,
       engagementScore: engagementScore,
+      imageUrl: imageUrl,
+      exampleEn: exampleEn,
+      exampleZh: exampleZh,
+      audioUrl: audioUrl,
     );
   }
 
