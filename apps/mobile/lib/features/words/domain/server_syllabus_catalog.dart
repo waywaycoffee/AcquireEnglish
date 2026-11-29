@@ -26,9 +26,11 @@ class ServerSyllabusCatalogItem {
     required this.url,
     this.bytes = 0,
     this.coverUrl = '',
+    this.marketplace = SyllabusMarketplace.empty,
   });
 
   factory ServerSyllabusCatalogItem.fromJson(Map<String, dynamic> json) {
+    final Object? marketRaw = json['marketplace'] ?? json['commerce'];
     return ServerSyllabusCatalogItem(
       id: '${json['id'] ?? ''}'.trim(),
       title: '${json['title'] ?? ''}'.trim(),
@@ -39,6 +41,9 @@ class ServerSyllabusCatalogItem {
       url: '${json['url'] ?? ''}'.trim(),
       bytes: (json['bytes'] as num?)?.toInt() ?? 0,
       coverUrl: '${json['coverUrl'] ?? json['cover_url'] ?? ''}'.trim(),
+      marketplace: marketRaw is Map
+          ? SyllabusMarketplace.fromJson(Map<String, dynamic>.from(marketRaw))
+          : SyllabusMarketplace.empty,
     );
   }
 
@@ -51,6 +56,9 @@ class ServerSyllabusCatalogItem {
   final String url;
   final int bytes;
   final String coverUrl;
+
+  /// Present when the book JSON carries a marketplace stub. Not a purchase.
+  final SyllabusMarketplace marketplace;
 
   String get unitLabel => switch (kind) {
     SyllabusBookKind.pattern => '句型',

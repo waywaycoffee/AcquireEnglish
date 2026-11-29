@@ -367,6 +367,7 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
     required String title,
     required String rawText,
     SyllabusBookKind kind = SyllabusBookKind.word,
+    String sourceType = '',
   }) async {
     final List<SyllabusWord> words = parseSyllabusImport(
       rawText,
@@ -401,6 +402,7 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
         words: words,
         builtin: false,
         kind: kind,
+        sourceType: sourceType,
       ),
     );
   }

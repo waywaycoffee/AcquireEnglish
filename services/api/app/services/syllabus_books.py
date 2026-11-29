@@ -10,6 +10,7 @@ import threading
 from pathlib import Path
 
 from app.config import settings
+from app.services.aewb_vocab import marketplace_stub
 
 log = logging.getLogger(__name__)
 
@@ -107,7 +108,7 @@ def cover_url_for_book(book_id: str) -> str:
 
 def catalog_entry(payload: dict, *, path: Path) -> dict:
     book_id = str(payload.get("id") or path.stem).strip()
-    return {
+    entry = {
         "id": book_id,
         "title": str(payload.get("title") or book_id).strip(),
         "kind": _kind_of(payload),
@@ -118,6 +119,10 @@ def catalog_entry(payload: dict, *, path: Path) -> dict:
         "url": f"{_public_base()}/api/syllabus/books/{book_id}",
         "coverUrl": cover_url_for_book(book_id),
     }
+    market = marketplace_stub(payload)
+    if market:
+        entry["marketplace"] = market
+    return entry
 
 
 def _json_unescape(raw: str) -> str:
@@ -179,7 +184,7 @@ def _scan_book(path: Path, st: os.stat_result) -> dict:
     book_id = str(meta.get("id") or path.stem).strip()
     if not book_id:
         return blank
-    return {
+    record = {
         "mtime_ns": st.st_mtime_ns,
         "size": st.st_size,
         "id": book_id,
@@ -189,6 +194,10 @@ def _scan_book(path: Path, st: os.stat_result) -> dict:
         "disclaimer": str(meta.get("disclaimer") or "").strip(),
         "wordCount": count,
     }
+    market = marketplace_stub(meta)
+    if market:
+        record["marketplace"] = market
+    return record
 
 
 def _book_files(root: Path) -> list[tuple[Path, os.stat_result]]:
@@ -264,7 +273,7 @@ def _emit(record: dict, size: int) -> dict | None:
     book_id = str(record.get("id") or "").strip()
     if not book_id or int(record.get("wordCount") or 0) <= 0:
         return None
-    return {
+    item = {
         "id": book_id,
         "title": str(record.get("title") or book_id).strip(),
         "kind": str(record.get("kind") or "word"),
@@ -275,6 +284,10 @@ def _emit(record: dict, size: int) -> dict | None:
         "url": f"{_public_base()}/api/syllabus/books/{book_id}",
         "coverUrl": cover_url_for_book(book_id),
     }
+    market = record.get("marketplace")
+    if isinstance(market, dict):
+        item["marketplace"] = market
+    return item
 
 
 def _list_catalog_locked(*, refresh: bool) -> list[dict]:

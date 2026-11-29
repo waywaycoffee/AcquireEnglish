@@ -13,6 +13,7 @@ import '../../digital_human/domain/learning_scenario.dart';
 import '../../digital_human/domain/scene_word_label.dart';
 import '../../words/domain/foundation_media.dart';
 import '../../words/domain/server_syllabus_catalog.dart';
+import '../../words/domain/aewb_book.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
@@ -5207,5 +5208,35 @@ class AcquireApiClient {
       wrongItemCount: (body['wrong_item_count'] as num?)?.toInt() ?? 0,
       dueReviewCount: (body['due_review_count'] as num?)?.toInt() ?? 0,
     );
+  }
+
+  /// Authenticated ECS gloss for a transcript the learner already has.
+  /// Falls back on the device when this throws.
+  Future<AewbVocabDraft> vocabFromText({
+    required String text,
+    String title = '',
+    int limit = 400,
+  }) async {
+    final String excerpt = text.length > kAewbAiExcerptChars
+        ? text.substring(0, kAewbAiExcerptChars)
+        : text;
+    final Response<dynamic> response = await _dio.post(
+      Endpoints.wordbookVocabFromText,
+      data: <String, dynamic>{
+        'text': excerpt,
+        if (title.isNotEmpty) 'title': title,
+        'limit': limit,
+      },
+      options: Options(
+        extra: _noCache.extra,
+        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 20),
+      ),
+    );
+    final Object? data = response.data;
+    if (data is! Map) {
+      throw const FormatException('词书释义返回格式不正确');
+    }
+    return AewbVocabDraft.fromJson(Map<String, dynamic>.from(data));
   }
 }

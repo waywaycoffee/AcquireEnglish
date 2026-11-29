@@ -61,7 +61,7 @@ class SyllabusWord {
   factory SyllabusWord.fromJson(Map<String, dynamic> json) => SyllabusWord(
     word: '${json['word'] ?? ''}'.trim().toLowerCase(),
     gloss: '${json['gloss'] ?? ''}'.trim(),
-    ipa: '${json['ipa'] ?? json['uk'] ?? ''}'.trim(),
+    ipa: '${json['ipa'] ?? json['phonetic'] ?? json['uk'] ?? ''}'.trim(),
     cefr: '${json['cefr'] ?? ''}'.trim(),
     topic: '${json['topic'] ?? ''}'.trim(),
     example: '${json['example'] ?? json['exampleEn'] ?? ''}'.trim(),
@@ -120,6 +120,64 @@ class SyllabusWord {
   }
 }
 
+/// Future word-book marketplace metadata. A positive [priceCents] is a list
+/// price only — the app does not sell individual books from this object.
+class SyllabusMarketplace {
+  const SyllabusMarketplace({
+    this.bookId = '',
+    this.author = '',
+    this.license = '',
+    this.sku = '',
+    this.priceCents = 0,
+    this.currency = 'CNY',
+  });
+
+  static const SyllabusMarketplace empty = SyllabusMarketplace();
+
+  factory SyllabusMarketplace.fromJson(Map<String, dynamic>? json) {
+    if (json == null || json.isEmpty) return empty;
+    final Object? rawPrice = json['priceCents'] ?? json['price_cents'];
+    final int price = rawPrice is num
+        ? rawPrice.toInt()
+        : int.tryParse('${rawPrice ?? ''}'.trim()) ?? 0;
+    final String currency = '${json['currency'] ?? 'CNY'}'.trim();
+    return SyllabusMarketplace(
+      bookId: '${json['bookId'] ?? json['book_id'] ?? ''}'.trim(),
+      author: '${json['author'] ?? ''}'.trim(),
+      license: '${json['license'] ?? ''}'.trim(),
+      sku: '${json['sku'] ?? ''}'.trim(),
+      priceCents: price.clamp(0, 1000000).toInt(),
+      currency: currency.isEmpty ? 'CNY' : currency,
+    );
+  }
+
+  final String bookId;
+  final String author;
+  final String license;
+  final String sku;
+  final int priceCents;
+  final String currency;
+
+  bool get isBlank =>
+      bookId.isEmpty &&
+      author.isEmpty &&
+      license.isEmpty &&
+      sku.isEmpty &&
+      priceCents <= 0;
+
+  /// List price for a later marketplace. Never starts a checkout.
+  bool get hasListPrice => priceCents > 0;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'bookId': bookId,
+    'author': author,
+    'license': license.isEmpty ? 'personal' : license,
+    'sku': sku,
+    'priceCents': priceCents,
+    'currency': currency.isEmpty ? 'CNY' : currency,
+  };
+}
+
 class SyllabusBook {
   const SyllabusBook({
     required this.id,
@@ -130,6 +188,9 @@ class SyllabusBook {
     this.builtin = true,
     this.kind = SyllabusBookKind.word,
     this.coverUrl = '',
+    this.marketplace = SyllabusMarketplace.empty,
+    this.sourceType = '',
+    this.sourceNote = '',
   });
 
   factory SyllabusBook.fromJson(
@@ -150,6 +211,18 @@ class SyllabusBook {
         }
       }
     }
+    final Object? source = json['source'];
+    String sourceType = '${json['sourceType'] ?? ''}'.trim();
+    String sourceNote = '${json['sourceNote'] ?? ''}'.trim();
+    if (source is Map) {
+      if (sourceType.isEmpty) {
+        sourceType = '${source['type'] ?? ''}'.trim();
+      }
+      if (sourceNote.isEmpty) {
+        sourceNote = '${source['note'] ?? source['title'] ?? ''}'.trim();
+      }
+    }
+    final Object? marketRaw = json['marketplace'] ?? json['commerce'];
     return SyllabusBook(
       id: '${json['id'] ?? ''}'.trim(),
       title: '${json['title'] ?? ''}'.trim(),
@@ -159,6 +232,11 @@ class SyllabusBook {
       builtin: json['builtin'] as bool? ?? builtin,
       kind: SyllabusBookKind.fromName('${json['kind'] ?? ''}'),
       coverUrl: '${json['coverUrl'] ?? json['cover_url'] ?? ''}'.trim(),
+      marketplace: marketRaw is Map
+          ? SyllabusMarketplace.fromJson(Map<String, dynamic>.from(marketRaw))
+          : SyllabusMarketplace.empty,
+      sourceType: sourceType,
+      sourceNote: sourceNote,
     );
   }
 
@@ -170,6 +248,9 @@ class SyllabusBook {
   final bool builtin;
   final SyllabusBookKind kind;
   final String coverUrl;
+  final SyllabusMarketplace marketplace;
+  final String sourceType;
+  final String sourceNote;
 
   int get wordCount => words.length;
 
@@ -186,6 +267,9 @@ class SyllabusBook {
     bool? builtin,
     SyllabusBookKind? kind,
     String? coverUrl,
+    SyllabusMarketplace? marketplace,
+    String? sourceType,
+    String? sourceNote,
   }) {
     return SyllabusBook(
       id: id ?? this.id,
@@ -196,6 +280,9 @@ class SyllabusBook {
       builtin: builtin ?? this.builtin,
       kind: kind ?? this.kind,
       coverUrl: coverUrl ?? this.coverUrl,
+      marketplace: marketplace ?? this.marketplace,
+      sourceType: sourceType ?? this.sourceType,
+      sourceNote: sourceNote ?? this.sourceNote,
     );
   }
 
@@ -207,6 +294,9 @@ class SyllabusBook {
     'builtin': builtin,
     'kind': kind.storageName,
     if (coverUrl.isNotEmpty) 'coverUrl': coverUrl,
+    if (!marketplace.isBlank) 'marketplace': marketplace.toJson(),
+    if (sourceType.isNotEmpty) 'sourceType': sourceType,
+    if (sourceNote.isNotEmpty) 'sourceNote': sourceNote,
     'words': words.map((SyllabusWord w) => w.toJson()).toList(),
   };
 }
