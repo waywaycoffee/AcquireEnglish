@@ -313,6 +313,15 @@ dependencies {
     // Bundled ML Kit API + native pipeline; model assets fetched from official CDN.
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    // Explicit compile classpath: GeneratedPluginRegistrant references
+    // FlutterLocalNotificationsPlugin; raced builds previously shipped an
+    // incomplete :flutter_local_notifications jar that omitted the main class.
+    implementation(project(":flutter_local_notifications"))
+}
+
+// Ensure the plugin jar is fully bundled before app javac (prod release).
+tasks.matching { it.name == "compileProdReleaseJavaWithJavac" }.configureEach {
+    dependsOn(":flutter_local_notifications:bundleLibCompileToJarRelease")
 }
 
 kotlin {

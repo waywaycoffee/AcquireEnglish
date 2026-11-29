@@ -89,7 +89,9 @@ dependencies:
   flutter_secure_storage: ^10.3.4
   youtube_explode_dart: ^3.1.0
   workmanager: ^0.10.10
-  flutter_local_notifications: ^23.0.0
+  # Pin exact: raced AGP builds left an incomplete plugin jar without
+  # FlutterLocalNotificationsPlugin on prodReleaseCompileClasspath.
+  flutter_local_notifications: 23.0.4
   flutter_webrtc: ^1.6.3
   qr_flutter: ^4.1.0
   gal: ^2.3.3

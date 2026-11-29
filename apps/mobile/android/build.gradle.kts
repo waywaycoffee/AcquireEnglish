@@ -20,6 +20,16 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// AGP 9.3 lintVital + JDK 17: CommentDetector crashes with
+// NoSuchMethodError List.removeLast() (Java 21 API) inside camera_android_camerax.
+subprojects {
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
