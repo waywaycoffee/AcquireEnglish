@@ -45,7 +45,6 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   bool _basicBusy = false;
   Map<String, dynamic>? _today;
   late TutorFocusMaterial _focus;
-  List<TutorFocusMaterial> _starters = TutorFocusMaterial.catalog;
 
   LearnLoopClient _loop() => LearnLoopClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
@@ -108,7 +107,6 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
               );
             }
             if (next.isNotEmpty) {
-              _starters = next;
               final bool stillValid = next.any(
                 (TutorFocusMaterial m) =>
                     m.materialId == _focus.materialId &&
