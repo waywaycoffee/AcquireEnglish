@@ -142,6 +142,10 @@ class AppNavRail extends StatelessWidget {
         current.route.startsWith('/discover')) {
       return true;
     }
+    if (item == AppNavDestination.battle &&
+        current.route.startsWith('/battle')) {
+      return true;
+    }
     // 学习 / 推荐 / 配置 are sibling rail columns — do not cross-highlight.
     return false;
   }

@@ -29,7 +29,12 @@ void main() {
     expect(AppNavDestination.library.label, '视频');
     expect(AppNavDestination.discover.showInNav, isTrue);
     expect(AppNavDestination.discover.showInBottomNav, isFalse);
-    expect(AppNavDestination.battle.showInNav, isFalse);
+    expect(AppNavDestination.battle.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.battle),
+      isTrue,
+    );
     expect(AppNavDestination.exam.showInNav, isFalse);
   });
 

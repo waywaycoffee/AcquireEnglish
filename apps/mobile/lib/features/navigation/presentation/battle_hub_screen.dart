@@ -28,14 +28,14 @@ class BattleHubScreen extends ConsumerWidget {
       currentDestination: AppNavDestination.battle,
       showContinueLearning: false,
       topBar: const PadTopBar(
-        title: '学习对战',
-        description: '打卡比武与单词 PK',
+        title: 'Battle',
+        description: 'Word Guard · desk PK · check-in',
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: <Widget>[
           Text(
-            '和同桌比一比最近学的词，或者一起打卡大比武。没有同桌也能先寻找练习搭子。',
+            'Guard the forest, PK recent words, or find a desk partner.',
             style: TextStyle(
               fontWeight: FontWeight.w700,
               color: AppDesignTokens.textSecondary,
