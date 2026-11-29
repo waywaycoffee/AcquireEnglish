@@ -45,11 +45,12 @@ void main() {
     expect(videoCourseSubtitleBadge(_course('a', en: false, cn: false)), isNull);
   });
 
-  testWidgets('video home: chrome, VIP strip, TED 演讲, callbacks', (
+  testWidgets('video home: Pencil chrome, 随便逛, TED grid, callbacks', (
     WidgetTester tester,
   ) async {
     int files = 0;
-    int vip = 0;
+    int search = 0;
+    final List<String> browse = <String>[];
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(brightness: Brightness.dark),
@@ -58,25 +59,39 @@ void main() {
             courses: <LibraryCourseData>[
               _course('TED Talk: Power'),
               _course('Only EN', cn: false),
+              _course('Airport Dialogue'),
             ],
             onOpenCourse: (_) {},
             onMore: (_) {},
-            onOpenShelves: () {},
-            onSearch: () {},
+            onSearch: () => search++,
             onOpenFiles: () => files++,
-            onOpenVip: () => vip++,
+            onBrowseChannel: (VideoCasualBrowseChannel ch) =>
+                browse.add(ch.name),
           ),
         ),
       ),
     );
-    expect(find.text('VIP 磨耳朵精选'), findsOneWidget);
+    expect(find.text('VIP 磨耳朵精选'), findsNothing);
+    expect(find.text('频道书架 ›'), findsNothing);
+    expect(find.text('视频'), findsOneWidget);
+    expect(find.text('精选'), findsOneWidget);
+    expect(find.text('随便逛'), findsOneWidget);
+    expect(find.text('B站'), findsOneWidget);
+    expect(find.text('YouTube'), findsOneWidget);
+    expect(find.text('美剧'), findsOneWidget);
     expect(find.text('TED / 演讲'), findsOneWidget);
+    expect(find.text('口语实战'), findsOneWidget);
     expect(find.text('本地文件'), findsOneWidget);
+    expect(find.text('双语'), findsWidgets);
     expect(find.text('仅英'), findsWidgets);
     await tester.tap(find.byKey(const ValueKey<String>('video-home-files')));
-    await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-strip')));
+    await tester.tap(find.byKey(const ValueKey<String>('video-home-search')));
+    await tester.tap(
+      find.byKey(const ValueKey<String>('video-home-browse-drama')),
+    );
     expect(files, 1);
-    expect(vip, 1);
+    expect(search, 1);
+    expect(browse, <String>['drama']);
   });
 
   testWidgets('script book: CN labels, timestamps, CTAs, line actions', (

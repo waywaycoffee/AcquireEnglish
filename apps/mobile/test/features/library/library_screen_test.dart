@@ -148,7 +148,7 @@ void main() {
     },
   );
 
-  testWidgets('video shelf opens 油管 and 美剧 catalogs from the tabs', (
+  testWidgets('video home 随便逛 opens B站 / YouTube / 美剧 without a second nav', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -161,31 +161,35 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('随便逛'), findsOneWidget);
+    expect(find.text('精选'), findsOneWidget);
+    expect(find.text('本地文件'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('video-channel-tab-bilibili')),
-      findsOneWidget,
+      findsNothing,
     );
-    expect(find.text('油管'), findsOneWidget);
-    expect(find.text('美剧'), findsOneWidget);
 
     await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-drama')),
+      find.byKey(const ValueKey<String>('video-home-browse-drama')),
     );
     await tester.pump();
     expect(find.text('精选片单'), findsOneWidget);
     expect(find.text('老友记'), findsOneWidget);
     expect(find.text('摩登家庭'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('video-channel-tab-youtube')),
+      findsNothing,
+    );
+
+    await tester.tap(find.byTooltip('返回视频'));
+    await tester.pump();
+    expect(find.text('随便逛'), findsOneWidget);
 
     await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-youtube')),
+      find.byKey(const ValueKey<String>('video-home-browse-youtube')),
     );
     await tester.pump();
     expect(find.textContaining('英语教育类片单'), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-bilibili')),
-    );
-    await tester.pumpAndSettle();
   });
 
   testWidgets('library detail cover play entry opens player', (

@@ -120,6 +120,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   late bool showDetail;
   late bool showImport;
   late bool showVideoHome;
+  VideoHomeCategory? _homeCategoryFilter;
+  bool _returnToVideoHome = true;
   late LibraryShelfTab shelfTab;
   final ImportCourseFlowController importFlowController =
       ImportCourseFlowController();
@@ -245,6 +247,18 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       editMode = false;
       selectedCourseIds.clear();
       showDetail = false;
+    });
+  }
+
+  void _backToVideoHome() {
+    setState(() {
+      showVideoHome = true;
+      showDetail = false;
+      showImport = false;
+      _homeCategoryFilter = null;
+      _returnToVideoHome = true;
+      query = '';
+      queryController.clear();
     });
   }
 
@@ -590,6 +604,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       identityHashCode(courses),
       identityHashCode(difficultyState),
       showVideoHome,
+      _homeCategoryFilter?.id,
+      _returnToVideoHome,
       showDetail,
       showImport,
       shelfTab.index,
@@ -637,6 +653,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final bool catalogWork = !showVideoHome || showDetail || showImport;
     final List<LibraryCourseData> shelfCourses = catalogWork
         ? courses.where((LibraryCourseData course) {
+            if (_homeCategoryFilter != null) {
+              return _homeCategoryFilter!.match(course);
+            }
             final bool isDrama = looksLikeDramaCourse(course);
             final bool isYoutube = looksLikeYoutubeCourse(course);
             switch (shelfTab) {
@@ -684,37 +703,41 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       showContinueLearning: !widget.selectForStudy,
       showNavigation: !widget.selectForStudy,
       currentDestination: AppNavDestination.library,
-      topBar: PadTopBar(
+      topBar: showVideoHome
+          ? null
+          : PadTopBar(
         title: showImport
             ? '导入影视'
             : showDetail
             ? selectedCourse.title
-            : showVideoHome
-            ? '视频'
-            : switch (shelfTab) {
-                LibraryShelfTab.bilibili => 'B站',
-                LibraryShelfTab.englishBrowse => '全英可逛',
-                LibraryShelfTab.drama => '美剧',
-                LibraryShelfTab.youtube => '油管',
-                LibraryShelfTab.dubbing => '配音',
-              },
+            : _homeCategoryFilter?.title ??
+                switch (shelfTab) {
+                  LibraryShelfTab.bilibili =>
+                    widget.selectForStudy ? 'B站' : '随便逛 · B站',
+                  LibraryShelfTab.englishBrowse => '全英可逛',
+                  LibraryShelfTab.drama =>
+                    widget.selectForStudy ? '美剧' : '随便逛 · 美剧',
+                  LibraryShelfTab.youtube =>
+                    widget.selectForStudy ? '油管' : '随便逛 · YouTube',
+                  LibraryShelfTab.dubbing => '配音',
+                },
         subtitle: showImport
             ? '影视库'
             : showDetail
             ? activeEpisode == null
                   ? '暂无剧集'
                   : '第 ${activeEpisode.numberStr} 集'
-            : showVideoHome
-            ? '精选 · B站 / YouTube'
-            : '影视库',
+            : _homeCategoryFilter != null
+            ? '精选栏目'
+            : '随便逛',
         description: widget.selectForStudy
             ? '点视频加入今日计划（可多选）'
             : showImport
             ? '把本地视频和字幕整理成新的学习片库。'
             : showDetail || !roomyTopBar
             ? null
-            : showVideoHome
-            ? '每日精选横滑 · 点更多进频道书架'
+            : _homeCategoryFilter != null
+            ? '官方精选 · 返回视频主页'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -760,11 +783,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               )
             : showDetail
             ? Tooltip(
-                message: '返回影视库',
+                message: _returnToVideoHome ? '返回视频' : '返回影视库',
                 child: TextButton(
                   onPressed: () {
                     setState(() {
                       showDetail = false;
+                      if (_returnToVideoHome) {
+                        showVideoHome = true;
+                        _homeCategoryFilter = null;
+                      }
                     });
                   },
                   style: TextButton.styleFrom(
@@ -783,7 +810,26 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   child: const Icon(Icons.arrow_back_rounded, size: 18),
                 ),
               )
-            : null,
+            : Tooltip(
+                message: '返回视频',
+                child: TextButton(
+                  onPressed: _backToVideoHome,
+                  style: TextButton.styleFrom(
+                    backgroundColor: AppDesignTokens.appWhite,
+                    foregroundColor: AppDesignTokens.brandGreenDark,
+                    minimumSize: const Size(44, 44),
+                    padding: EdgeInsets.zero,
+                    side: BorderSide(
+                      color: AppDesignTokens.borderGray,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: const Icon(Icons.arrow_back_rounded, size: 18),
+                ),
+              ),
         trailing: showDetail
             ? _LibraryDetailTopStatus(
                 courseMeta:
@@ -1607,68 +1653,68 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ],
             )
           : showVideoHome
-          ? VideoHomeCategoriesView(
-              courses: courses,
-              onOpenCourse: (LibraryCourseData course) {
-                setState(() {
-                  selectedCourse = course;
-                  selectedEpisodeId =
-                      course.episodes.isEmpty ? '' : course.episodes.first.id;
-                  showDetail = true;
-                  showVideoHome = false;
-                });
-              },
-              onMore: (VideoHomeCategory cat) {
-                setState(() {
-                  showVideoHome = false;
-                  shelfTab = cat.id == 'ted'
-                      ? LibraryShelfTab.youtube
-                      : LibraryShelfTab.bilibili;
-                });
-              },
-              onOpenShelves: () => setState(() => showVideoHome = false),
-              onSearch: () {
-                setState(() => showVideoHome = false);
-                _selectShelf(LibraryShelfTab.bilibili);
-              },
-              onOpenFiles: widget.selectForStudy
-                  ? null
-                  : () => context.push(LocalFilesHubScreen.route),
-              onOpenVip: () => context.push('/ear-grind'),
-              onOpenChannel: (String id) {
-                setState(() => showVideoHome = false);
-                _selectShelf(
-                  id == 'youtube'
-                      ? LibraryShelfTab.youtube
-                      : LibraryShelfTab.bilibili,
-                );
-              },
+          ? SafeArea(
+              bottom: false,
+              child: VideoHomeCategoriesView(
+                courses: courses,
+                onOpenCourse: (LibraryCourseData course) {
+                  setState(() {
+                    _returnToVideoHome = true;
+                    showVideoHome = false;
+                  });
+                  _handleCourseTap(course);
+                },
+                onMore: (VideoHomeCategory cat) {
+                  setState(() {
+                    showVideoHome = false;
+                    showDetail = false;
+                    _homeCategoryFilter = cat;
+                    _returnToVideoHome = false;
+                    shelfTab = LibraryShelfTab.bilibili;
+                  });
+                },
+                onSearch: () {
+                  setState(() {
+                    showVideoHome = false;
+                    _homeCategoryFilter = null;
+                    _returnToVideoHome = false;
+                  });
+                  _selectShelf(LibraryShelfTab.bilibili);
+                },
+                onOpenFiles: widget.selectForStudy
+                    ? null
+                    : () => context.push(LocalFilesHubScreen.route),
+                onBrowseChannel: (VideoCasualBrowseChannel channel) {
+                  setState(() {
+                    showVideoHome = false;
+                    _homeCategoryFilter = null;
+                    _returnToVideoHome = false;
+                  });
+                  _selectShelf(
+                    switch (channel) {
+                      VideoCasualBrowseChannel.bilibili =>
+                        LibraryShelfTab.bilibili,
+                      VideoCasualBrowseChannel.youtube =>
+                        LibraryShelfTab.youtube,
+                      VideoCasualBrowseChannel.drama => LibraryShelfTab.drama,
+                    },
+                  );
+                },
+              ),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                VideoChannelTabs(
-                  selected: shelfTab,
-                  onSelected: (LibraryShelfTab tab) {
-                    setState(() => showVideoHome = false);
-                    _selectShelf(tab);
-                  },
-                  showDubbing: !widget.selectForStudy,
-                  onOpenFiles: widget.selectForStudy
-                      ? null
-                      : () => context.push(LocalFilesHubScreen.route),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () => setState(() => showVideoHome = true),
-                      icon: const Icon(Icons.home_outlined, size: 18),
-                      label: const Text('返回精选主页'),
-                    ),
+                if (widget.selectForStudy)
+                  VideoChannelTabs(
+                    selected: shelfTab,
+                    onSelected: (LibraryShelfTab tab) {
+                      setState(() => showVideoHome = false);
+                      _selectShelf(tab);
+                    },
+                    showDubbing: false,
+                    onOpenFiles: null,
                   ),
-                ),
                 Expanded(
                   child: shelfTab == LibraryShelfTab.drama
                       ? DramaHubScreen(
@@ -1924,7 +1970,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                if (shelfTab == LibraryShelfTab.bilibili) ...<Widget>[
+                if (shelfTab == LibraryShelfTab.bilibili &&
+                    _homeCategoryFilter == null) ...<Widget>[
                   // Keep import actions on their own full-width row so B站 is
                   // never clipped by the phone's right edge. Same entry as 首页.
                   if (!widget.selectForStudy) CourseImportActionButtons(

@@ -38,7 +38,7 @@ enum AppNavDestination {
     route: '/library',
     label: '视频',
     title: '视频学习',
-    subtitle: '精选 · B站 / YouTube；浏览课程、集数进度与本地文件。',
+    subtitle: '精选栏目 · 随便逛 B站 / YouTube / 美剧 · 本地文件。',
     icon: LucideIcons.clapperboard,
     activeIcon: LucideIcons.clapperboard,
   ),
