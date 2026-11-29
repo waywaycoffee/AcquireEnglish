@@ -1,0 +1,9 @@
+name: pdfrx
+description: Harmony-only stub; real pdfrx needs Dart 3.13+ and a PDFium native hook that does not support OHOS yet.
+version: 0.0.1
+publish_to: none
+environment:
+  sdk: ^3.0.0
+dependencies:
+  flutter:
+    sdk: flutter

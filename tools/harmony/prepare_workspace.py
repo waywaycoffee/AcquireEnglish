@@ -21,6 +21,8 @@ def prepare():
     text+='\n# Harmony-only plugin implementations; Android/iOS keep the original profile.\ndependency_overrides:\n'
     for name, version in manifest.get('compatibility_overrides', {}).items():
         text += f'  {name}: {version}\n'
+    for name, path in manifest.get('path_overrides', {}).items():
+        text += f'  {name}:\n    path: {path}\n'
     for name,spec in manifest['overrides'].items():
         text+=f'  {name}:\n    git:\n      url: {spec["url"]}\n      ref: {spec["ref"]}\n'
         if 'path' in spec:text+=f'      path: {spec["path"]}\n'
