@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('sidebar rail order matches feature-entry-map IA', () {
+  test('sidebar rail order includes community as primary', () {
     expect(
       AppNavDestination.sidebarRailDestinations.map(
         (AppNavDestination d) => d.label,
@@ -17,7 +17,7 @@ void main() {
         '视频',
         '导师',
         '阅读',
-        '语法',
+        '社区',
         '收藏',
         '成长',
       ],
@@ -25,7 +25,8 @@ void main() {
     expect(AppNavDestination.settings.label, '我的');
     expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
-    expect(AppNavDestination.discover.showInNav, isFalse);
+    expect(AppNavDestination.discover.showInNav, isTrue);
+    expect(AppNavDestination.discover.showInBottomNav, isFalse);
     expect(AppNavDestination.battle.showInNav, isFalse);
     expect(AppNavDestination.exam.showInNav, isFalse);
   });
@@ -50,6 +51,7 @@ void main() {
     expect(find.byType(BottomNavigationBar), findsNothing);
     expect(find.text('学习'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
+    expect(find.text('社区'), findsOneWidget);
     expect(find.text('我的'), findsOneWidget);
   });
 }

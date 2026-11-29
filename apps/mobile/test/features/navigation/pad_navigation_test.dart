@@ -189,11 +189,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Legacy FloatingBottomNav mirrors primary rail IA (design mock 7).
+    // Legacy FloatingBottomNav mirrors primary rail IA (社区 is primary).
     expect(find.text('学习'), findsOneWidget);
     expect(find.text('词汇'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
-    expect(find.text('社区'), findsNothing);
     expect(find.text('对战'), findsNothing);
     expect(find.text('应试'), findsNothing);
 

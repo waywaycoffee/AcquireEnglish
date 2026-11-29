@@ -118,7 +118,7 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
     final bool compact = width < 1180;
     final double windowControlsInset =
         defaultTargetPlatform == TargetPlatform.macOS ? 28 : 0;
-    // Same primary IA as phone AppNavRail (design mock 7).
+    // Same primary IA as phone AppNavRail (incl. 社区 primary).
     final List<AppNavDestination> items =
         AppNavDestination.sidebarRailDestinations;
 
@@ -201,7 +201,9 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
                   ),
                   itemBuilder: (BuildContext context, int index) {
                     final AppNavDestination destination = items[index];
-                    final bool selected = destination == widget.current;
+                    final bool selected = destination == widget.current ||
+                        (destination == AppNavDestination.discover &&
+                            widget.current.route.startsWith('/discover'));
 
                     return InkWell(
                       borderRadius: BorderRadius.circular(24),
