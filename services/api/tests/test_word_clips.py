@@ -18,10 +18,20 @@ def test_search_apple_hit() -> None:
     assert body["hit"] is True
     clip = body["clip"]
     assert clip["video_id"]
+    assert clip["video_url"], "MVP sample relative path should resolve to a stream URL"
+    assert "mvp_sample" in clip["video_url"] or clip["video_url"].startswith("http")
     assert 5.0 <= float(clip["clip_duration"]) <= 10.0
     assert "apple" in clip["subtitle_context"]["target_word"].lower() or "apple" in clip[
         "subtitle_context"
     ]["target_sentence"].lower()
+
+
+def test_resolve_video_url_passthrough() -> None:
+    assert word_clip_store._resolve_video_url("") == ""  # noqa: SLF001
+    assert (
+        word_clip_store._resolve_video_url("https://cdn.example/a.mp4")  # noqa: SLF001
+        == "https://cdn.example/a.mp4"
+    )
 
 
 def test_search_unknown_no_match() -> None:

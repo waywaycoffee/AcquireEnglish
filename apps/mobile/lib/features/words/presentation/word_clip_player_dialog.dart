@@ -288,13 +288,21 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
                   SizedBox(
                     height: videoH,
                     child: ColoredBox(
-                      color: const Color(0xFF0B0D12),
+                      color: AppDesignTokens.isDark
+                          ? const Color(0xFF0B0D12)
+                          : const Color(0xFF12141A),
                       child: _loading
-                          ? const Center(child: CircularProgressIndicator())
+                          ? Center(
+                              child: CircularProgressIndicator(
+                                color: AppDesignTokens.brandGreen,
+                                strokeWidth: 2.5,
+                              ),
+                            )
                           : (_degraded || _controller == null)
                               ? _StaticClipPane(
                                   clip: clip,
                                   error: _error,
+                                  emptyUrl: !clip.hasStream,
                                 )
                               : Video(controller: _controller!),
                     ),
@@ -382,36 +390,55 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
 
 /// Empty `video_url` / load failure: keep context readable in the 16:9 pane.
 class _StaticClipPane extends StatelessWidget {
-  const _StaticClipPane({required this.clip, this.error});
+  const _StaticClipPane({
+    required this.clip,
+    this.error,
+    this.emptyUrl = false,
+  });
 
   final WordClipHit clip;
   final String? error;
+  final bool emptyUrl;
 
   @override
   Widget build(BuildContext context) {
+    const Color onPane = Color(0xFFF3F4F6);
+    const Color onPaneMuted = Color(0xFF9AA0AE);
+    final String banner = error ??
+        (emptyUrl
+            ? '暂无教学视频文件 · 仅显示语境字幕（不计入 FSRS）'
+            : '暂无画面 · 静态语境（不计入 FSRS）');
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Text(
-            error ?? '暂无画面 · 静态语境（不计入 FSRS）',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white54, fontSize: 12),
+          Icon(
+            emptyUrl ? Icons.videocam_off_outlined : Icons.subtitles_off_outlined,
+            color: onPaneMuted,
+            size: 28,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          Text(
+            banner,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: onPaneMuted, fontSize: 12, height: 1.35),
+          ),
+          const SizedBox(height: 14),
           if (clip.before.trim().isNotEmpty)
             Text(
               clip.before,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white54, height: 1.35),
+              style: const TextStyle(color: onPaneMuted, height: 1.35),
             ),
           const SizedBox(height: 8),
           Text(
-            clip.targetSentence.isEmpty ? widgetWordFallback(clip) : clip.targetSentence,
+            clip.targetSentence.isEmpty
+                ? widgetWordFallback(clip)
+                : clip.targetSentence,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Colors.white,
+              color: onPane,
               fontSize: 17,
               fontWeight: FontWeight.w700,
               height: 1.4,
@@ -422,7 +449,7 @@ class _StaticClipPane extends StatelessWidget {
             Text(
               clip.after,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white54, height: 1.35),
+              style: const TextStyle(color: onPaneMuted, height: 1.35),
             ),
           ],
         ],
