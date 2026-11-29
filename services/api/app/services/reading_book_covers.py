@@ -55,15 +55,22 @@ def normalize_title(title: str) -> str:
     """Strip bilingual display wrappers for Open Library search."""
     text = (title or "").strip()
     text = _TITLE_PAREN.sub("", text)
-    text = text.replace("’", "'").replace("‘", "'").replace("ʼ", "'")
+    text = (
+        text.replace("’", "'")
+        .replace("‘", "'")
+        .replace("ʼ", "'")
+        .replace("ë", "e")
+        .replace("é", "e")
+    )
     text = re.sub(r"\s+", " ", text).strip(" -–—")
     return text
 
 
 def cover_key(*, title: str, author: str = "", doc_id: str = "") -> str:
-    # Title-only key so shelf docs (with/without author) share one ECS file.
+    # Title-only key so shelf docs (with/without author) share one file.
+    # ``p:`` is the pictorial generation (blank cloth bindings used ``t:``).
     del author, doc_id
-    raw = f"t:{normalize_title(title).lower()}"
+    raw = f"p:{normalize_title(title).lower()}"
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:20]
     return digest
 
@@ -364,5 +371,35 @@ FEATURED_CLASSICS: list[dict[str, str]] = [
         "doc_id": "se:herman-melville/moby-dick",
         "title": "Moby Dick",
         "author": "Herman Melville",
+    },
+    {
+        "doc_id": "se:jules-verne/twenty-thousand-leagues-under-the-seas",
+        "title": "Twenty Thousand Leagues Under the Seas",
+        "author": "Jules Verne",
+    },
+    {
+        "doc_id": "se:jack-london/the-call-of-the-wild",
+        "title": "The Call of the Wild",
+        "author": "Jack London",
+    },
+    {
+        "doc_id": "se:louisa-may-alcott/little-women",
+        "title": "Little Women",
+        "author": "Louisa May Alcott",
+    },
+    {
+        "doc_id": "se:charlotte-bronte/jane-eyre",
+        "title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+    },
+    {
+        "doc_id": "se:oscar-wilde/the-picture-of-dorian-gray",
+        "title": "The Picture of Dorian Gray",
+        "author": "Oscar Wilde",
+    },
+    {
+        "doc_id": "se:h-g-wells/the-war-of-the-worlds",
+        "title": "The War of the Worlds",
+        "author": "H. G. Wells",
     },
 ]

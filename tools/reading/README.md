@@ -2,9 +2,10 @@
 
 ## Classic book covers
 
-Featured Standard Ebooks jackets are resolved via Open Library and stored on
-ECS under `media/reading/covers/`. Guangzhou ECS often cannot reach
-openlibrary.org — seed from this PC:
+Featured Standard Ebooks jackets are pictorial Open Library covers (not blank
+cloth bindings) stored on ECS / OSS under `media/reading/covers/`. Keys use
+the `p:` title hash. Guangzhou ECS often cannot reach openlibrary.org — seed
+from this PC:
 
 ```powershell
 python tools/reading/seed_book_covers.py --upload

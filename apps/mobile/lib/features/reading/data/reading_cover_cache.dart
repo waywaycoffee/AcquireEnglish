@@ -6,6 +6,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../constants/endpoints.dart';
+import '../domain/reading_title_zh.dart';
 
 /// Device-side jacket cache for reading shelf covers.
 ///
@@ -19,31 +20,61 @@ final Map<String, String> _memoryLocalByKey = <String, String>{};
 String? _coversRoot;
 final Map<String, Future<String?>> _inflight = <String, Future<String?>>{};
 
-/// Known ECS cover keys for featured classics (from media/reading/covers/index.json).
+/// Pictorial cover keys (`p:` title hash) from media/reading/covers/index.json.
+/// Blank cloth bindings used an older `t:` generation and must not be reused.
 const Map<String, String> kFeaturedReadingCoverKeys = <String, String>{
-  'the wonderful wizard of oz': 'cdc9ad096923711e194f',
-  'pride and prejudice': 'd3904b9776ead26b01c2',
-  'frankenstein': 'c9fd3a9a67de456fb7ff',
-  'dracula': '6497c62337f89a2b3a9c',
-  "alice's adventures in wonderland": '6ee2f0077d8ac64b8620',
-  'the adventures of sherlock holmes': '1c0a4de6819fe6d953bb',
-  'a christmas carol': '0fb46357804fddadcae6',
-  'treasure island': '940750d00df635ba7cfa',
-  "gulliver's travels": '1303e9ddce713b826eb2',
-  'adventures of huckleberry finn': '3ad1a3adb516fbf40a7c',
-  'moby dick': '118362294f236540d583',
+  'the wonderful wizard of oz': 'f78810b62852f92cd447',
+  '绿野仙踪': 'f78810b62852f92cd447',
+  'pride and prejudice': 'd7eb514022c72793574f',
+  '傲慢与偏见': 'd7eb514022c72793574f',
+  'frankenstein': 'd5b6470792097cce488b',
+  '弗兰肯斯坦': 'd5b6470792097cce488b',
+  'dracula': '3b0379b15a53e5f4979c',
+  '德古拉': '3b0379b15a53e5f4979c',
+  "alice's adventures in wonderland": '0ad87ab0c9efd6418cef',
+  '爱丽丝漫游奇境': '0ad87ab0c9efd6418cef',
+  'the adventures of sherlock holmes': '61061030b52a423ef1cc',
+  '福尔摩斯探案集': '61061030b52a423ef1cc',
+  'a christmas carol': 'c3a01b571e32124ae326',
+  '圣诞颂歌': 'c3a01b571e32124ae326',
+  'treasure island': 'c010f2287a1bb0b00231',
+  '金银岛': 'c010f2287a1bb0b00231',
+  "gulliver's travels": '2edce47870e988fe567e',
+  '格列佛游记': '2edce47870e988fe567e',
+  'adventures of huckleberry finn': 'bbcd4717f86210d8399a',
+  '哈克贝利·费恩历险记': 'bbcd4717f86210d8399a',
+  'moby dick': '74bf8a7dd9b9a99ebbde',
+  '白鲸': '74bf8a7dd9b9a99ebbde',
+  'twenty thousand leagues under the seas': 'df6b36bbf1c793d76c3a',
+  'twenty thousand leagues under the sea': 'df6b36bbf1c793d76c3a',
+  '海底两万里': 'df6b36bbf1c793d76c3a',
+  'the call of the wild': '2716bc32d4cbf97a376e',
+  '野性的呼唤': '2716bc32d4cbf97a376e',
+  'little women': 'bdae150d506905d2855c',
+  '小妇人': 'bdae150d506905d2855c',
+  'jane eyre': 'f31e9bc83be6bb3e900e',
+  '简·爱': 'f31e9bc83be6bb3e900e',
+  'the picture of dorian gray': 'f7665fcc198960190590',
+  '道林·格雷的画像': 'f7665fcc198960190590',
+  'the war of the worlds': '2ba384d5bef4533c4bf0',
+  '世界大战': '2ba384d5bef4533c4bf0',
 };
 
-/// Stable relative cover path for Wizard of Oz (seeded on ECS).
+/// Stable relative cover path for Wizard of Oz (seeded on ECS / OSS).
 const String kWizardOfOzCoverRelative =
-    '/media/reading/covers/cdc9ad096923711e194f.jpg';
+    '/media/reading/covers/f78810b62852f92cd447.jpg';
 
 String? featuredReadingCoverRelativeForTitle(String title) {
-  final String normalized = title
+  // Curly apostrophes (Alice’s / Gulliver’s) and bilingual wrappers must
+  // match the straight-ASCII keys below.
+  final String normalized = normalizeReadingTitleKey(title)
+      .replaceAll('‘', "'")
+      .replaceAll('ʼ', "'")
+      .replaceAll('ë', 'e')
+      .replaceAll('é', 'e')
       .replaceAll(RegExp(r'[\(（][^\)）]*[\)）]'), '')
-      .trim()
-      .toLowerCase()
-      .replaceAll(RegExp(r'\s+'), ' ');
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
   if (normalized.isEmpty) {
     return null;
   }

@@ -20,11 +20,14 @@ Future<void> _syncCovers(Ref ref, List<ReadingDoc> all) async {
   final ReadingLibraryNotifier library =
       ref.read(readingLibraryProvider.notifier);
 
-  // 1) Instant backfill for featured classics already seeded on ECS.
+  // 1) Pin featured classics to the current pictorial jackets. Replace a
+  // previously saved cloth / placeholder URL when the seeded file changes.
   for (final ReadingDoc d in all) {
-    if (d.coverUrl.trim().isNotEmpty) continue;
-    final String? relative = featuredReadingCoverRelativeForTitle(d.title);
+    final String? relative =
+        featuredReadingCoverRelativeForTitle(d.title) ??
+        featuredReadingCoverRelativeForTitle(d.titleZh);
     if (relative == null) continue;
+    if (d.coverUrl.trim() == relative) continue;
     await library.updateCoverUrl(d.id, relative);
   }
   if (!ref.mounted) return;
