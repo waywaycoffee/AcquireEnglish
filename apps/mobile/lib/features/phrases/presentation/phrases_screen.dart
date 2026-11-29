@@ -60,9 +60,16 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
     final List<PhraseEntry> filtered = _filterPhrases(phrases);
 
     return PadScaffold(
-      currentDestination: AppNavDestination.home,
+      currentDestination: AppNavDestination.phrases,
+      showContinueLearning: false,
       topBar: PadTopBar(
         title: '短语库',
+        description: '手动添加与 Anki 导出（收藏页签主入口为情景记忆）',
+        leading: IconButton(
+          tooltip: '返回情景记忆',
+          onPressed: () => context.go(AppNavDestination.phrases.route),
+          icon: const Icon(Icons.arrow_back_rounded),
+        ),
         actions: const <Widget>[AnkiExportButton()],
         trailing: Row(
           mainAxisSize: MainAxisSize.min,

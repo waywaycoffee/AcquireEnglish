@@ -84,7 +84,7 @@ class LevelVocabBookModules extends ConsumerWidget {
                 coverAsset: Assets.wordBookSceneMemory,
                 onTap: () {
                   if (scene == null) {
-                    context.push('/words?favorites=1');
+                    context.push('/phrases');
                     return;
                   }
                   context.push(syllabusBookBrowseRoute(kSceneMemoryBookId));

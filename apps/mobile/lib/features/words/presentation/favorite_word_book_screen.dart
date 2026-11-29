@@ -3,39 +3,30 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../../../router/app_router.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../daily_review/presentation/review_clip_player_sheet.dart';
 import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
+import '../../membership/presentation/pro_member_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
-import '../domain/vocab_card_kind.dart';
 import '../../player/presentation/ocr_subtitle_sampler.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../sync/data/user_assets_service.dart';
+import '../../sync/presentation/user_assets_provider.dart';
+import '../domain/syllabus_book.dart';
 import '../domain/word_review_settings.dart';
 import 'word_book_provider.dart';
 import 'word_video_relink.dart';
 
-class _FavoriteColors {
-  const _FavoriteColors({required this.dark});
-
-  final bool dark;
-  /// Coral AE shell — aligned with home / AppDesignTokens.
-  Color get background =>
-      dark ? const Color(0xFF1A1C20) : const Color(0xFFF5F7F9);
-  Color get surface => dark ? const Color(0xFF22252E) : const Color(0xFFFFFFFF);
-  Color get accentSurface =>
-      dark ? const Color(0xFF3D2A28) : const Color(0xFFCCFBF1);
-  Color get accent => dark ? const Color(0xFFF26D5B) : const Color(0xFF0D9488);
-  Color get text => dark ? const Color(0xFFF3F4F6) : const Color(0xFF12141A);
-  Color get secondary =>
-      dark ? const Color(0xFF9AA0AE) : const Color(0xFF667085);
-}
-
-/// The saved word book contains exactly the words the learner bookmarked.
+/// 《情景记忆》— favorites hub for words / phrases / sentences with source.
 class FavoriteWordBookScreen extends ConsumerStatefulWidget {
   const FavoriteWordBookScreen({super.key});
 
@@ -47,40 +38,38 @@ class FavoriteWordBookScreen extends ConsumerStatefulWidget {
 class _FavoriteWordBookScreenState
     extends ConsumerState<FavoriteWordBookScreen> {
   String _query = '';
-  String _sourceQuery = '';
   String _kind = '全部';
   String _scene = '全部场景';
-  DateTimeRange? _range;
 
-  bool _matches(String text, String query) => query
-      .trim()
-      .toLowerCase()
-      .split(RegExp(r'\s+'))
-      .every(text.toLowerCase().contains);
-
-  bool _matchesDate(DateTime? date) {
-    final DateTimeRange? range = _range;
-    if (range == null) return true;
-    if (date == null) return false;
-    final DateTime day = DateUtils.dateOnly(date.toLocal());
-    return !day.isBefore(range.start) && !day.isAfter(range.end);
+  bool _matches(String text, String query) {
+    final String q = query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    return q
+        .split(RegExp(r'\s+'))
+        .every((String part) => text.toLowerCase().contains(part));
   }
 
-  bool _matchesSource(String scene, String title) =>
-      (_scene == '全部场景' || _scene == scene) && _matches(title, _sourceQuery);
-
-  Future<void> _pickDateRange() async {
-    final DateTimeRange? range = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
-      initialDateRange: _range,
-    );
-    if (mounted && range != null) setState(() => _range = range);
+  String _sceneForPhrase(PhraseEntry phrase) {
+    final String id = phrase.episodeId ?? '';
+    if (id.startsWith('scene:') || phrase.course == '数字人识物') {
+      return '拍照';
+    }
+    if (id.startsWith('reading:') || phrase.course.startsWith('阅读')) {
+      return '阅读';
+    }
+    if (id.isNotEmpty) return '视频';
+    return '其他';
   }
 
-  @override
-  Widget build(BuildContext context) {
+  String _sceneForWord(WordOccurrence? source) {
+    if (source == null) return '其他';
+    if (source.mediaKind == '文章') return '阅读';
+    final String kind = source.mediaKind.trim();
+    if (kind.isEmpty) return '视频';
+    return kind;
+  }
+
+  List<_SavedItem> _buildItems() {
     final List<_SavedItem> items = <_SavedItem>[];
     for (final WordEntry word in ref.watch(wordBookProvider)) {
       if (!word.favorite) continue;
@@ -90,74 +79,277 @@ class _FavoriteWordBookScreenState
         VocabCardKind.pattern => '句子',
       };
       if (_kind != '全部' && _kind != kind) continue;
-      if (!_matches('${word.word} ${word.primaryGloss}', _query)) continue;
+      final WordOccurrence? source = word.occurrences.firstOrNull;
+      final String scene = _sceneForWord(source);
+      if (_scene != '全部场景' && _scene != scene) continue;
+      final String sourceLabel = source == null
+          ? ''
+          : '${source.course} · ${source.episode}';
+      final String sentence = source?.earliestContext?.sentence ??
+          source?.sentence ??
+          '';
+      if (!_matches(
+        '${word.word} ${word.primaryGloss} $sourceLabel $sentence',
+        _query,
+      )) {
+        continue;
+      }
       final DateTime? date = word.collectedAtMs == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(word.collectedAtMs!);
-      if (!_matchesDate(date)) continue;
-      final sources = word.occurrences.where(
-        (item) => _matchesSource(
-          item.mediaKind == '文章' ? '阅读' : item.mediaKind,
-          '${item.course} ${item.episode} ${item.videoFileName ?? ''}',
+      items.add(
+        _SavedItem(
+          title: word.word,
+          translation: word.primaryGloss,
+          kind: kind,
+          scene: scene,
+          source: sourceLabel,
+          sentence: sentence,
+          date: date,
+          word: word.word,
+          phrase: null,
         ),
       );
-      final WordOccurrence? source = sources.firstOrNull;
-      if (source == null &&
-          (_scene != '全部场景' || _sourceQuery.trim().isNotEmpty))
-        continue;
-      items.add((
-        title: word.word,
-        translation: word.primaryGloss,
-        kind: kind,
-        source: source == null ? '' : '${source.course} · ${source.episode}',
-        date: date,
-        word: word.word,
-      ));
     }
     for (final PhraseEntry phrase in ref.watch(phraseBookProvider)) {
       final String kind =
           reviewKindForPhraseEntry(phrase) == ReviewKind.sentence ? '句子' : '短语';
       if (_kind != '全部' && _kind != kind) continue;
-      if (!_matches('${phrase.english} ${phrase.chinese}', _query)) continue;
-      final String id = phrase.episodeId ?? '';
-      final String scene = id.startsWith('scene:') || phrase.course == '数字人识物'
-          ? '拍照'
-          : id.startsWith('reading:') || phrase.course.startsWith('阅读')
-          ? '阅读'
-          : id.isNotEmpty
-          ? '视频'
-          : '其他';
-      if (!_matchesSource(scene, '${phrase.course} ${phrase.episode}'))
+      final String scene = _sceneForPhrase(phrase);
+      if (_scene != '全部场景' && _scene != scene) continue;
+      final String sourceLabel = <String>[
+        phrase.course,
+        phrase.episode,
+      ].where((String name) => name.isNotEmpty).join(' · ');
+      if (!_matches(
+        '${phrase.english} ${phrase.chinese} $sourceLabel',
+        _query,
+      )) {
         continue;
+      }
       final DateTime? date = DateTime.tryParse(phrase.collectedAt ?? '');
-      if (!_matchesDate(date)) continue;
-      items.add((
-        title: phrase.english,
-        translation: phrase.chinese,
-        kind: kind,
-        source: [
-          phrase.course,
-          phrase.episode,
-        ].where((name) => name.isNotEmpty).join(' · '),
-        date: date,
-        word: null,
-      ));
+      items.add(
+        _SavedItem(
+          title: phrase.english,
+          translation: phrase.chinese,
+          kind: kind,
+          scene: scene,
+          source: sourceLabel,
+          sentence: phrase.english,
+          date: date,
+          word: null,
+          phrase: phrase,
+        ),
+      );
     }
     items.sort(
-      (a, b) => (b.date?.millisecondsSinceEpoch ?? 0).compareTo(
-        a.date?.millisecondsSinceEpoch ?? 0,
-      ),
+      (_SavedItem a, _SavedItem b) => (b.date?.millisecondsSinceEpoch ?? 0)
+          .compareTo(a.date?.millisecondsSinceEpoch ?? 0),
     );
+    return items;
+  }
 
+  Future<void> _startMemorize() async {
+    final UserAssetsSnapshot? assets =
+        ref.read(userAssetsProvider).asData?.value;
+    if (!isProMembership(assets?.activeMembership)) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (BuildContext ctx) => AlertDialog(
+          backgroundColor: AppDesignTokens.appWhite,
+          title: Text(
+            '《情景记忆》开始背',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
+          content: Text(
+            '浏览收藏与回看原句免费。把《情景记忆》放进遗忘曲线复习是高级功能，开通后可开始背。',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('继续浏览'),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppDesignTokens.brandGreen,
+                foregroundColor: AppDesignTokens.onAccent,
+              ),
+              onPressed: () {
+                Navigator.pop(ctx);
+                context.push(SGRoute.membership.route);
+              },
+              child: const Text('了解会员'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    if (!mounted) return;
+    await context.push(
+      '${SGRoute.reviewSession.route}'
+      '?deck=syllabus&book=${Uri.encodeComponent(kSceneMemoryBookId)}&learn=1',
+    );
+  }
+
+  void _openItem(_SavedItem item) {
+    if (item.word != null) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => FavoriteWordDetailScreen(word: item.word!),
+        ),
+      );
+      return;
+    }
+    final PhraseEntry? phrase = item.phrase;
+    if (phrase == null) return;
+    unawaited(_showPhraseSheet(item, phrase));
+  }
+
+  Future<void> _showPhraseSheet(_SavedItem item, PhraseEntry phrase) async {
+    final List<LibraryCourseData> catalog = ref.read(libraryCatalogProvider);
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  item.kind,
+                  style: TextStyle(
+                    color: AppDesignTokens.brandGreen,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  item.title,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                if (item.translation.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text(
+                    item.translation,
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                ],
+                if (item.source.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 10),
+                  Text(
+                    item.source,
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.brandGreen,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    _jumpPhraseSource(catalog, phrase);
+                  },
+                  icon: const Icon(Icons.place_outlined),
+                  label: const Text('回现场'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _jumpPhraseSource(
+    List<LibraryCourseData> catalog,
+    PhraseEntry phrase,
+  ) {
+    final String? episodeId = phrase.episodeId;
+    if (episodeId != null && episodeId.startsWith('reading:')) {
+      final String docId = episodeId.substring('reading:'.length);
+      if (docId.isNotEmpty) {
+        context.push('/reading/${Uri.encodeComponent(docId)}');
+        return;
+      }
+    }
+    final String? resolved = _resolveEpisodeId(catalog, phrase);
+    if (resolved == null || resolved.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('原视频不可用，已保留原句。')),
+      );
+      return;
+    }
+    context.pushNamed(
+      SGRoute.player.name,
+      pathParameters: <String, String>{'episodeId': resolved},
+      queryParameters: <String, String>{
+        'startTime': phrase.startTime ?? phrase.time,
+        'autoplay': '1',
+      },
+    );
+  }
+
+  String? _resolveEpisodeId(
+    List<LibraryCourseData> catalog,
+    PhraseEntry phrase,
+  ) {
+    if (phrase.episodeId != null &&
+        catalog.any(
+          (LibraryCourseData course) => course.episodes.any(
+            (LibraryEpisodeItem episode) => episode.id == phrase.episodeId,
+          ),
+        )) {
+      return phrase.episodeId;
+    }
+    for (final LibraryCourseData course in catalog) {
+      if (course.title != phrase.course) continue;
+      for (final LibraryEpisodeItem episode in course.episodes) {
+        if (phrase.episode.contains(episode.numberStr)) return episode.id;
+      }
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<_SavedItem> items = _buildItems();
     final MaterialLocalizations locale = MaterialLocalizations.of(context);
+
     return PadScaffold(
-      currentDestination: AppNavDestination.home,
+      currentDestination: AppNavDestination.phrases,
       topBar: PadTopBar(
         title: '情景记忆',
-        description: '收藏词自动生成的词书 · 单词、短语和句子',
+        description: '视频 · 阅读 · 拍照收藏，可回原句',
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => context.push('/phrases/library'),
+            style: TextButton.styleFrom(
+              foregroundColor: AppDesignTokens.textSecondary,
+            ),
+            child: const Text('短语库'),
+          ),
+        ],
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         itemCount: items.isEmpty ? 2 : items.length + 1,
         itemBuilder: (BuildContext context, int index) {
           if (index == 0) {
@@ -165,111 +357,66 @@ class _FavoriteWordBookScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 TextField(
-                  onChanged: (value) => setState(() => _query = value),
-                  decoration: const InputDecoration(
-                    labelText: '搜单词、短语或句子',
-                    prefixIcon: Icon(Icons.search),
+                  onChanged: (String value) => setState(() => _query = value),
+                  style: TextStyle(color: AppDesignTokens.textPrimary),
+                  decoration: InputDecoration(
+                    hintText: '搜单词、短语、句子或来源',
+                    hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                    filled: true,
+                    fillColor: AppDesignTokens.appWhite,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide(color: AppDesignTokens.borderGray),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide(color: AppDesignTokens.borderGray),
+                    ),
                   ),
                 ),
-                TextField(
-                  onChanged: (value) => setState(() => _sourceQuery = value),
-                  decoration: const InputDecoration(
-                    labelText: '按来源名称搜索',
-                    hintText: '输入部分视频名或文章名',
-                    prefixIcon: Icon(Icons.video_library_outlined),
-                  ),
+                const SizedBox(height: 12),
+                _ChipRow(
+                  labels: const <String>['全部', '单词', '短语', '句子'],
+                  selected: _kind,
+                  onSelect: (String value) => setState(() => _kind = value),
                 ),
-                Wrap(
-                  spacing: 12,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: <Widget>[
-                    DropdownButton<String>(
-                      value: _kind,
-                      onChanged: (value) => setState(() => _kind = value!),
-                      items: [
-                        for (final label in ['全部', '单词', '短语', '句子'])
-                          DropdownMenuItem(value: label, child: Text(label)),
-                      ],
-                    ),
-                    DropdownButton<String>(
-                      value: _scene,
-                      onChanged: (value) => setState(() => _scene = value!),
-                      items: [
-                        for (final label in [
-                          '全部场景',
-                          '拍照',
-                          '视频',
-                          '阅读',
-                          '书籍',
-                          '其他',
-                        ])
-                          DropdownMenuItem(value: label, child: Text(label)),
-                      ],
-                    ),
-                    ActionChip(
-                      avatar: const Icon(Icons.date_range, size: 16),
-                      label: Text(
-                        _range == null
-                            ? '收藏时间'
-                            : '${locale.formatShortDate(_range!.start)} – ${locale.formatShortDate(_range!.end)}',
-                      ),
-                      onPressed: _pickDateRange,
-                    ),
-                    if (_range != null)
-                      IconButton(
-                        tooltip: '清除时间筛选',
-                        onPressed: () => setState(() => _range = null),
-                        icon: const Icon(Icons.close),
-                      ),
-                  ],
-                ),
-                Text('${items.length} 条收藏'),
                 const SizedBox(height: 8),
+                _ChipRow(
+                  labels: const <String>[
+                    '全部场景',
+                    '视频',
+                    '阅读',
+                    '拍照',
+                    '其他',
+                  ],
+                  selected: _scene,
+                  onSelect: (String value) => setState(() => _scene = value),
+                ),
+                const SizedBox(height: 14),
+                _StartStrip(
+                  count: items.length,
+                  onStart: items.isEmpty ? null : () => unawaited(_startMemorize()),
+                ),
+                const SizedBox(height: 14),
               ],
             );
           }
-          if (items.isEmpty) return const ListTile(title: Text('没有匹配的收藏'));
+          if (items.isEmpty) {
+            return const _EmptyState();
+          }
           final _SavedItem item = items[index - 1];
-          return Card(
-            child: ListTile(
-              title: Text(item.title),
-              subtitle: Text(
-                <String>[
-                  if (item.translation.isNotEmpty) item.translation,
-                  [
-                    if (item.source.isNotEmpty) item.source,
-                    if (item.date != null)
-                      locale.formatShortDate(item.date!.toLocal()),
-                  ].join(' · '),
-                ].where((line) => line.isNotEmpty).join('\n'),
-              ),
-              trailing: Text(item.kind),
-              onTap: () {
-                if (item.word != null) {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          FavoriteWordDetailScreen(word: item.word!),
-                    ),
-                  );
-                } else {
-                  showDialog<void>(
-                    context: context,
-                    builder: (BuildContext context) => AlertDialog(
-                      title: Text(item.kind),
-                      content: SingleChildScrollView(
-                        child: SelectableText(
-                          [
-                            item.title,
-                            item.translation,
-                            item.source,
-                          ].where((line) => line.isNotEmpty).join('\n\n'),
-                        ),
-                      ),
-                    ),
-                  );
-                }
-              },
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _MemoryCard(
+              item: item,
+              dateLabel: item.date == null
+                  ? ''
+                  : locale.formatShortDate(item.date!.toLocal()),
+              onTap: () => _openItem(item),
             ),
           );
         },
@@ -278,14 +425,303 @@ class _FavoriteWordBookScreenState
   }
 }
 
-typedef _SavedItem = ({
-  String title,
-  String translation,
-  String kind,
-  String source,
-  DateTime? date,
-  String? word,
-});
+class _ChipRow extends StatelessWidget {
+  const _ChipRow({
+    required this.labels,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  final List<String> labels;
+  final String selected;
+  final ValueChanged<String> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: <Widget>[
+          for (final String label in labels) ...<Widget>[
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                selected: selected == label,
+                label: Text(label),
+                onSelected: (_) => onSelect(label),
+                selectedColor: AppDesignTokens.selectedSurface,
+                checkmarkColor: AppDesignTokens.brandGreen,
+                labelStyle: TextStyle(
+                  color: selected == label
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
+                backgroundColor: AppDesignTokens.appWhite,
+                side: BorderSide(
+                  color: selected == label
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.borderGray,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _StartStrip extends StatelessWidget {
+  const _StartStrip({required this.count, required this.onStart});
+
+  final int count;
+  final VoidCallback? onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.selectedSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppDesignTokens.brandGreen.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '$count 条收藏',
+                  style: TextStyle(
+                    color: AppDesignTokens.brandGreen,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(
+                  '点词可看场景 · 开始背为高级功能',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          FilledButton(
+            onPressed: onStart,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppDesignTokens.brandGreen,
+              foregroundColor: AppDesignTokens.onAccent,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            ),
+            child: const Text('开始背'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MemoryCard extends StatelessWidget {
+  const _MemoryCard({
+    required this.item,
+    required this.dateLabel,
+    required this.onTap,
+  });
+
+  final _SavedItem item;
+  final String dateLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    _Tag(label: item.kind),
+                    const SizedBox(width: 6),
+                    _Tag(label: item.scene, soft: true),
+                    const Spacer(),
+                    if (dateLabel.isNotEmpty)
+                      Text(
+                        dateLabel,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  item.title,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    height: 1.2,
+                  ),
+                ),
+                if (item.translation.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    item.translation,
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                ],
+                if (item.sentence.isNotEmpty &&
+                    item.sentence != item.title) ...<Widget>[
+                  const SizedBox(height: 10),
+                  Text(
+                    item.sentence,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+                if (item.source.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(
+                    item.source,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.brandGreen,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag({required this.label, this.soft = false});
+
+  final String label;
+  final bool soft;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: soft ? AppDesignTokens.infoSoft : AppDesignTokens.successSoft,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: soft ? AppDesignTokens.primaryBlue : AppDesignTokens.brandGreen,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  const _EmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(18, 28, 18, 28),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Column(
+        children: <Widget>[
+          Icon(
+            Icons.auto_stories_outlined,
+            size: 36,
+            color: AppDesignTokens.textSecondary,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '还没有情景收藏',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontWeight: FontWeight.w900,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '在视频里点词、阅读里收藏句子，或拍照识词后，都会出现在这里，并可回看原句。',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SavedItem {
+  const _SavedItem({
+    required this.title,
+    required this.translation,
+    required this.kind,
+    required this.scene,
+    required this.source,
+    required this.sentence,
+    required this.date,
+    required this.word,
+    required this.phrase,
+  });
+
+  final String title;
+  final String translation;
+  final String kind;
+  final String scene;
+  final String source;
+  final String sentence;
+  final DateTime? date;
+  final String? word;
+  final PhraseEntry? phrase;
+}
 
 int favoriteWordReviewCount(WordEntry word, Map<String, ReviewRecord> records) {
   final int current = WordPracticeMode.values.fold<int>(
@@ -340,22 +776,29 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
         .watch(wordBookProvider)
         .where((WordEntry item) => item.word == word && item.favorite)
         .firstOrNull;
-    final _FavoriteColors colors = _FavoriteColors(
-      dark: Theme.of(context).brightness == Brightness.dark,
-    );
     if (entry == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('情景记忆')),
-        body: const Center(child: Text('这个词已从情景记忆移除。')),
+        backgroundColor: AppDesignTokens.softWhite,
+        appBar: AppBar(
+          title: const Text('情景记忆'),
+          backgroundColor: AppDesignTokens.softWhite,
+          foregroundColor: AppDesignTokens.textPrimary,
+        ),
+        body: Center(
+          child: Text(
+            '这个词已从情景记忆移除。',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          ),
+        ),
       );
     }
     final int scenes = favoriteWordSceneCount(entry);
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
         title: const Text('收藏词详情'),
-        backgroundColor: colors.background,
-        foregroundColor: colors.text,
+        backgroundColor: AppDesignTokens.softWhite,
+        foregroundColor: AppDesignTokens.textPrimary,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
@@ -364,7 +807,7 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
             entry.word,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w800,
-              color: colors.text,
+              color: AppDesignTokens.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
@@ -373,19 +816,24 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
               if ((entry.phonetic ?? '').isNotEmpty) entry.phonetic!,
               if (entry.primaryGloss.isNotEmpty) entry.primaryGloss,
             ].join('   '),
-            style: TextStyle(color: colors.secondary),
+            style: TextStyle(color: AppDesignTokens.textSecondary),
           ),
           const SizedBox(height: 16),
-          Card(
-            color: colors.accentSurface,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                '见过 $scenes 个场景',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: colors.accent,
-                ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.navAccentSoft,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
+              ),
+            ),
+            child: Text(
+              '见过 $scenes 个场景',
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppDesignTokens.navAccent,
               ),
             ),
           ),
@@ -394,11 +842,15 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
             '见过的场景',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
-              color: colors.text,
+              color: AppDesignTokens.textPrimary,
             ),
           ),
           const SizedBox(height: 10),
-          if (scenes == 0) const Text('这个词暂无带时间轴的场景。'),
+          if (scenes == 0)
+            Text(
+              '这个词暂无带时间轴的场景。',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
           for (final ({WordOccurrence occurrence, WordContext scene}) item
               in favoriteWordDistinctScenes(entry))
             Padding(
@@ -429,65 +881,75 @@ class _FavoriteSceneCard extends ConsumerWidget {
         ? videos.single.episode.videoAsset
         : null;
     final int? positionMs = WordOccurrence.contextStartMs(scene);
-    final _FavoriteColors colors = _FavoriteColors(
-      dark: Theme.of(context).brightness == Brightness.dark,
-    );
-    return Card(
-      color: colors.surface,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            if (videoPath != null && positionMs != null) ...<Widget>[
-              _SceneFrame(
-                key: ValueKey<String>('$videoPath:$positionMs'),
-                videoPath: videoPath,
-                positionMs: positionMs,
-              ),
-              const SizedBox(height: 10),
-            ],
-            Text(
-              '${occurrence.course} · ${occurrence.episode} · ${scene.time}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: colors.secondary),
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (videoPath != null && positionMs != null) ...<Widget>[
+            _SceneFrame(
+              key: ValueKey<String>('$videoPath:$positionMs'),
+              videoPath: videoPath,
+              positionMs: positionMs,
             ),
-            const SizedBox(height: 6),
-            Text(
-              scene.sentence,
-              style: TextStyle(fontWeight: FontWeight.w700, color: colors.text),
-            ),
-            if (scene.chinese.isNotEmpty)
-              Text(scene.chinese, style: TextStyle(color: colors.secondary)),
-            if (videoPath != null && positionMs != null)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(foregroundColor: colors.accent),
-                  onPressed: () => showReviewClipPlayerSheet(
-                    context,
-                    title: '${occurrence.course} · ${scene.time}',
-                    videoPath: videoPath,
-                    startMs: favoriteSceneClipStartMs(positionMs),
-                    durationMs: 4000,
-                  ),
-                  icon: const Icon(Icons.play_circle_outline_rounded),
-                  label: Text(
-                    '从时间点播放 4 秒',
-                    style: TextStyle(color: colors.accent),
-                  ),
-                ),
-              )
-            else
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: Text('原视频不可用，已保留原句和时间点。'),
-              ),
+            const SizedBox(height: 10),
           ],
-        ),
+          Text(
+            '${occurrence.course} · ${occurrence.episode} · ${scene.time}',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            scene.sentence,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+          if (scene.chinese.isNotEmpty)
+            Text(
+              scene.chinese,
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
+          if (videoPath != null && positionMs != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: AppDesignTokens.brandGreen,
+                ),
+                onPressed: () => showReviewClipPlayerSheet(
+                  context,
+                  title: '${occurrence.course} · ${scene.time}',
+                  videoPath: videoPath,
+                  startMs: favoriteSceneClipStartMs(positionMs),
+                  durationMs: 4000,
+                ),
+                icon: const Icon(Icons.play_circle_outline_rounded),
+                label: const Text('从时间点播放 4 秒'),
+              ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                '原视频不可用，已保留原句和时间点。',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -538,19 +1000,24 @@ class _SceneFrameState extends State<_SceneFrame> {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(12),
-    child: AspectRatio(
-      aspectRatio: 16 / 9,
-      child: image != null
-          ? Image.memory(image!, fit: BoxFit.cover)
-          : ColoredBox(
-              color: Theme.of(context).colorScheme.surfaceContainerHigh,
-              child: Center(
-                child: loading
-                    ? const CircularProgressIndicator()
-                    : const Text('暂无时间点截图'),
-              ),
-            ),
-    ),
-  );
+        borderRadius: BorderRadius.circular(12),
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: image != null
+              ? Image.memory(image!, fit: BoxFit.cover)
+              : ColoredBox(
+                  color: AppDesignTokens.softGray,
+                  child: Center(
+                    child: loading
+                        ? const CircularProgressIndicator(strokeWidth: 2)
+                        : Text(
+                            '暂无时间点截图',
+                            style: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                          ),
+                  ),
+                ),
+        ),
+      );
 }

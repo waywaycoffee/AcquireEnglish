@@ -71,8 +71,8 @@ enum AppNavDestination {
   phrases(
     route: '/phrases',
     label: '收藏',
-    title: '收藏',
-    subtitle: '回顾收藏过的句子、表达与视频摘录。',
+    title: '情景记忆',
+    subtitle: '情景记忆：词句带回现场。',
     icon: Icons.bookmark_border_rounded,
     activeIcon: Icons.bookmark_rounded,
     showInBottomNav: false,

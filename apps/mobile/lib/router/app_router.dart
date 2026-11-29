@@ -676,6 +676,11 @@ GoRouter goRouter(Ref ref) {
     GoRoute(
       path: SGRoute.phrases.route,
       builder: (BuildContext context, GoRouterState state) =>
+          const FavoriteWordBookScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/phrases/library',
+      builder: (BuildContext context, GoRouterState state) =>
           const PhrasesScreen(),
     ).fade(),
     GoRoute(
@@ -684,6 +689,7 @@ GoRouter goRouter(Ref ref) {
         final bool favoritesOnly =
             state.uri.queryParameters['favorites'] == '1' ||
             state.uri.queryParameters['favorites'] == 'true';
+        // Legacy deep link →《情景记忆》hub (also the 收藏 tab).
         if (favoritesOnly) {
           return const FavoriteWordBookScreen();
         }

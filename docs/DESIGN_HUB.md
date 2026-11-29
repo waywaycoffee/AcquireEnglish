@@ -12,7 +12,7 @@
 | 学习首页 | （多轮导出） | `exports/learning-home-preview/` · `home-v3/` · `home-themes/` · `home-neutral/` · `learning-home-polished/` |
 | 词书封面 | `apps/mobile/design/home_vocab_book_covers.pen` | `exports/vocab-book-covers/` |
 | 词书库 | `apps/mobile/design/word_book_library.pen` | （打开中 / 待导出确认） |
-| 收藏词本 | `apps/mobile/design/favorite_word_book.pen` · `favorite_word_book_light.pen` | `*_preview.svg` |
+| 收藏词本 / 情景记忆 | `apps/mobile/design/favorite_word_book.pen` · `favorite_word_book_light.pen` | `*_preview.svg` · `exports/scene-memory/01_list_dark.jpg` · `02_detail_dark.jpg`（收藏页签整页） |
 | 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … `review_rules/` · `review-hub-entry/` · `review-design/` |
 | 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01_home.png` … `exam_prep_04_report.png` |
 | 阅读书架 | `apps/mobile/design/reading_bookshelf.pen` | `exports/reading_bookshelf/` |
