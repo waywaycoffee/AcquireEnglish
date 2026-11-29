@@ -98,8 +98,17 @@ Future<void> launchWordClipForCard(
   if (!context.mounted) return;
 
   if (clip == null) {
+    final String msg = missMessage ?? '暂时找不到影视例句';
+    final bool hideHint = (_missStreak[key] ?? 0) >= 2;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(missMessage ?? '暂时找不到影视例句')),
+      SnackBar(
+        backgroundColor: AppDesignTokens.appWhite,
+        content: Text(
+          hideHint ? '$msg（已隐藏影视例句入口）' : msg,
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
     );
     return;
   }

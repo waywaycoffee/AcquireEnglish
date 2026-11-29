@@ -18,8 +18,12 @@ def test_search_apple_hit() -> None:
     assert body["hit"] is True
     clip = body["clip"]
     assert clip["video_id"]
-    assert clip["video_url"], "MVP sample relative path should resolve to a stream URL"
-    assert "mvp_sample" in clip["video_url"] or clip["video_url"].startswith("http")
+    assert clip["video_url"], "teaching clip relative path should resolve to a stream URL"
+    assert (
+        "teach_apple_01" in clip["video_url"]
+        or "mvp_sample" in clip["video_url"]
+        or clip["video_url"].startswith("http")
+    )
     assert 5.0 <= float(clip["clip_duration"]) <= 10.0
     assert "apple" in clip["subtitle_context"]["target_word"].lower() or "apple" in clip[
         "subtitle_context"
@@ -71,3 +75,28 @@ def test_view_requires_auth() -> None:
         },
     )
     assert res.status_code == 401
+
+
+def test_search_copyright_blocked() -> None:
+    word_clip_store._db_path().unlink(missing_ok=True)  # noqa: SLF001
+    res = client.get(
+        "/api/words/clips/search",
+        params={"word": "xenograft", "level": "雅思"},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["hit"] is False
+    assert body["reason_code"] == "COPYRIGHT_BLOCKED"
+
+
+def test_search_level_mismatch() -> None:
+    word_clip_store._db_path().unlink(missing_ok=True)  # noqa: SLF001
+    # "opinion" only in 雅思 seed; 小学 soft-group excludes 雅思.
+    res = client.get(
+        "/api/words/clips/search",
+        params={"word": "opinion", "level": "小学"},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["hit"] is False
+    assert body["reason_code"] == "LEVEL_MISMATCH"

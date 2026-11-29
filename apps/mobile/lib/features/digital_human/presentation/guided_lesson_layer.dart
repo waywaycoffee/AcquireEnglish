@@ -14,6 +14,8 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/presentation/word_book_provider.dart';
+import '../../words/presentation/word_clip_launch.dart';
 import '../data/guided_lesson_client.dart';
 import '../domain/guided_lesson.dart';
 
@@ -413,6 +415,28 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     );
   }
 
+  /// Prefer word-material id; else first single-token English board line.
+  String get _clipWordHint {
+    if (widget.materialType.trim().toLowerCase() == 'word') {
+      final String mid = normalizeWord(widget.materialId);
+      if (mid.isNotEmpty) return mid;
+    }
+    final DhSegment? seg = _current;
+    if (seg == null) return '';
+    for (final String line in seg.board) {
+      final String lemma = _boardLemma(line);
+      if (lemma.isNotEmpty) return lemma;
+    }
+    return '';
+  }
+
+  static String _boardLemma(String line) {
+    final String t = line.trim();
+    final Match? m = RegExp(r"^[A-Za-z][A-Za-z'-]{1,24}$").firstMatch(t);
+    if (m == null) return '';
+    return normalizeWord(m.group(0)!);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -623,27 +647,83 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             runSpacing: 8,
             children: seg.board
                 .map(
-                  (String line) => Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
+                  (String line) {
+                    final String lemma = _boardLemma(line);
+                    final bool clipable = lemma.isNotEmpty &&
+                        wordClipBadgeVisible(lemma);
+                    return Material(
                       color: AppDesignTokens.appWhite,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: AppDesignTokens.borderGray),
-                    ),
-                    child: Text(
-                      line,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(999),
+                        onTap: clipable
+                            ? () => unawaited(
+                                  launchWordClipForCard(
+                                    context,
+                                    ref,
+                                    word: lemma,
+                                  ),
+                                )
+                            : null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: AppDesignTokens.borderGray,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                line,
+                                style: TextStyle(
+                                  color: AppDesignTokens.textSecondary,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (clipable) ...<Widget>[
+                                const SizedBox(width: 4),
+                                Icon(
+                                  Icons.movie_filter_outlined,
+                                  size: 14,
+                                  color: AppDesignTokens.brandTeal,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 )
                 .toList(growable: false),
+          ),
+        ],
+        if (_clipWordHint.isNotEmpty &&
+            wordClipBadgeVisible(_clipWordHint)) ...<Widget>[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => unawaited(
+              launchWordClipForCard(
+                context,
+                ref,
+                word: _clipWordHint,
+              ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppDesignTokens.brandTeal,
+              side: BorderSide(color: AppDesignTokens.borderGray),
+              backgroundColor: AppDesignTokens.appWhite,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            icon: const Icon(Icons.movie_filter_outlined),
+            label: Text('看影视例句 · $_clipWordHint'),
           ),
         ],
         if (_lastScoreLabel != null) ...<Widget>[

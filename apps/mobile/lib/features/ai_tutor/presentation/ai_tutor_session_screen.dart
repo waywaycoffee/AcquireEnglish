@@ -12,6 +12,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../words/presentation/word_clip_launch.dart';
 import '../domain/tutor_focus_material.dart';
 
 class _ChatTurn {
@@ -397,6 +398,20 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         selected: chip.materialId == _focus.materialId,
                         onTap: () => _selectChip(chip),
                       ),
+                    if (_focus.materialType == 'word' &&
+                        wordClipBadgeVisible(_focus.materialId))
+                      _Pill(
+                        label: '看影视例句',
+                        selected: false,
+                        accent: true,
+                        onTap: () => unawaited(
+                          launchWordClipForCard(
+                            context,
+                            ref,
+                            word: _focus.materialId,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -746,14 +761,22 @@ class _Pill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.accent = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final bool accent;
 
   @override
   Widget build(BuildContext context) {
+    final Color fg = selected
+        ? AppDesignTokens.onAccent
+        : (accent ? AppDesignTokens.brandTeal : AppDesignTokens.textPrimary);
+    final Color border = selected
+        ? AppDesignTokens.navAccent
+        : (accent ? AppDesignTokens.brandTeal : AppDesignTokens.borderGray);
     return Material(
       color: selected ? AppDesignTokens.navAccent : AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(20),
@@ -764,18 +787,12 @@ class _Pill extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: selected
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.borderGray,
-            ),
+            border: Border.all(color: border),
           ),
           child: Text(
             label,
             style: TextStyle(
-              color: selected
-                  ? AppDesignTokens.onAccent
-                  : AppDesignTokens.textPrimary,
+              color: fg,
               fontWeight: FontWeight.w700,
               fontSize: 12,
             ),

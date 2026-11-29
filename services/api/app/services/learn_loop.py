@@ -129,6 +129,8 @@ _EVENT_LEVEL_HINT: dict[str, tuple[str, float]] = {
     "tutor_word_marked": ("vocab", 0.8),
     "tutor_note_saved": ("writing", 0.5),
     "reading_explain": ("reading", 0.6),
+    # Word-card film/teaching clip first complete (strategy A).
+    "video_context_study": ("vocab", 0.7),
 }
 
 
@@ -213,6 +215,13 @@ def _fsrs_hint(event_type: str, payload: dict[str, Any]) -> dict[str, Any] | Non
             "action": "upsert_review",
             "lemma": lemma or material or str(payload.get("item_id") or "quiz"),
             "grade": "good" if correct else "again",
+            "source": event_type,
+        }
+    if event_type == "video_context_study" and lemma:
+        return {
+            "action": "upsert_review",
+            "lemma": lemma,
+            "grade": "good",
             "source": event_type,
         }
     return None
