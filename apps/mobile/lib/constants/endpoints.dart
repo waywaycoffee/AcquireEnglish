@@ -199,6 +199,10 @@ class Endpoints {
   static const String readingNcePlayerManifest =
       'api/reading/nce-player/manifest';
 
+  /// Word-card film / teaching clip search (PRD 影视语境片段).
+  static const String wordsClipsSearch = 'api/words/clips/search';
+  static const String wordsClipsView = 'api/words/clips/view';
+
   /// Aliyun DashScope (Qwen Audio) TTS — voices list + speech synthesis.
   static const String readingVoices = 'api/reading/voices';
   static const String readingSpeech = 'api/reading/speech';

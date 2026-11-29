@@ -12,6 +12,7 @@ import '../../digital_human/domain/scene_word_label.dart';
 import '../../words/domain/foundation_media.dart';
 import '../../words/domain/server_syllabus_catalog.dart';
 import '../../words/domain/syllabus_book.dart';
+import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
 import '../../writing/domain/writing_models.dart';
@@ -3620,6 +3621,52 @@ class AcquireApiClient {
       rethrow;
     }
     return null;
+  }
+
+  /// Search one teaching/licensed clip for a vocabulary card.
+  Future<WordClipSearchResult> searchWordClip({
+    required String word,
+    String level = '初中',
+  }) async {
+    final Response<dynamic> response = await _dio.get(
+      Endpoints.wordsClipsSearch,
+      queryParameters: <String, dynamic>{
+        'word': word.trim(),
+        'level': level,
+        'limit': 1,
+      },
+    );
+    final Object? data = response.data;
+    if (data is Map<String, dynamic>) {
+      return WordClipSearchResult.fromJson(data);
+    }
+    if (data is Map) {
+      return WordClipSearchResult.fromJson(Map<String, dynamic>.from(data));
+    }
+    return const WordClipSearchResult(hit: false, reasonCode: 'NO_MATCH');
+  }
+
+  Future<Map<String, dynamic>> reportWordClipView({
+    required String word,
+    required String videoId,
+    required double clipStart,
+    required double clipEnd,
+    required bool isComplete,
+  }) async {
+    final Response<dynamic> response = await _dio.post(
+      Endpoints.wordsClipsView,
+      data: <String, dynamic>{
+        'word': word.trim(),
+        'video_id': videoId,
+        'clip_start': clipStart,
+        'clip_end': clipEnd,
+        'is_complete': isComplete,
+      },
+    );
+    final Object? data = response.data;
+    if (data is Map<String, dynamic>) return data;
+    if (data is Map) return Map<String, dynamic>.from(data);
+    return <String, dynamic>{'ok': false};
   }
 
   /// Demo sentence-player manifest (nce-flow kernel; no TTS pack required).

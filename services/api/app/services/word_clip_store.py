@@ -1,0 +1,520 @@
+"""SQLite-backed word → film/teaching clip index (PRD: 单词卡影视语境片段).
+
+Internal/MVP uses a seeded teaching corpus + optional cleared rows.
+Formal ES can replace the lookup without changing the HTTP contract.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import threading
+import time
+from pathlib import Path
+from typing import Any
+
+from app.config import settings
+
+_LOCK = threading.Lock()
+_WORD_RE = re.compile(r"[a-zA-Z']+")
+
+# Teaching short scenes (license cleared). video_url may be empty → client static degrade.
+_SEED: list[dict[str, Any]] = [
+    {
+        "video_id": "teach_weekend_01",
+        "video_title": "教学短片 · Weekend Plans",
+        "video_url": "",
+        "sentence_text": "I usually get up at eight on weekends.",
+        "prev_text": "Do you have any plans for the weekend?",
+        "next_text": "Sometimes I go hiking with my friends.",
+        "start_ts": 12.0,
+        "end_ts": 18.5,
+        "level": "初中",
+        "cefr": "A2",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_weekend_01",
+        "video_title": "教学短片 · Weekend Plans",
+        "video_url": "",
+        "sentence_text": "Sometimes I watch English movies at home.",
+        "prev_text": "I usually get up at eight on weekends.",
+        "next_text": "I like relaxing on weekends.",
+        "start_ts": 19.0,
+        "end_ts": 25.0,
+        "level": "初中",
+        "cefr": "A2",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_school_01",
+        "video_title": "教学短片 · At School",
+        "video_url": "",
+        "sentence_text": "My friend and I walk to school every morning.",
+        "prev_text": "The alarm rings at seven.",
+        "next_text": "We talk about our favorite subjects.",
+        "start_ts": 8.0,
+        "end_ts": 14.5,
+        "level": "小学",
+        "cefr": "A1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_school_01",
+        "video_title": "教学短片 · At School",
+        "video_url": "",
+        "sentence_text": "The teacher asks us to open our books.",
+        "prev_text": "Class begins at eight thirty.",
+        "next_text": "Today we learn new English words.",
+        "start_ts": 30.0,
+        "end_ts": 36.0,
+        "level": "小学",
+        "cefr": "A1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_apple_01",
+        "video_title": "教学短片 · Fruit Market",
+        "video_url": "",
+        "sentence_text": "She picks a red apple from the basket.",
+        "prev_text": "The market is busy this morning.",
+        "next_text": "It looks fresh and sweet.",
+        "start_ts": 5.0,
+        "end_ts": 11.0,
+        "level": "小学",
+        "cefr": "A1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_travel_01",
+        "video_title": "教学短片 · Travel Talk",
+        "video_url": "",
+        "sentence_text": "We look forward to visiting the museum tomorrow.",
+        "prev_text": "Our tickets are ready.",
+        "next_text": "Please take care of your passport.",
+        "start_ts": 40.0,
+        "end_ts": 47.0,
+        "level": "高中",
+        "cefr": "B1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_travel_01",
+        "video_title": "教学短片 · Travel Talk",
+        "video_url": "",
+        "sentence_text": "Please take care of your passport.",
+        "prev_text": "We look forward to visiting the museum tomorrow.",
+        "next_text": "The hotel is near the station.",
+        "start_ts": 47.0,
+        "end_ts": 52.5,
+        "level": "高中",
+        "cefr": "B1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_pet_01",
+        "video_title": "教学短片 · Daily Habits",
+        "video_url": "",
+        "sentence_text": "I relax myself by listening to soft music.",
+        "prev_text": "After a long day I need a break.",
+        "next_text": "Then I go to bed early.",
+        "start_ts": 22.0,
+        "end_ts": 28.5,
+        "level": "PET",
+        "cefr": "B1",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_ielts_01",
+        "video_title": "教学短片 · Opinion Practice",
+        "video_url": "",
+        "sentence_text": "In my opinion, reading every day builds vocabulary.",
+        "prev_text": "People learn languages in different ways.",
+        "next_text": "Practice makes progress more visible.",
+        "start_ts": 15.0,
+        "end_ts": 22.0,
+        "level": "雅思",
+        "cefr": "B2",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+    {
+        "video_id": "teach_happy_01",
+        "video_title": "教学短片 · Feelings",
+        "video_url": "",
+        "sentence_text": "I feel happy when I finish my homework early.",
+        "prev_text": "Today the exercises were not hard.",
+        "next_text": "My parents smile at me.",
+        "start_ts": 10.0,
+        "end_ts": 16.5,
+        "level": "初中",
+        "cefr": "A2",
+        "license_status": "cleared",
+        "source_type": "teaching_clip",
+    },
+]
+
+
+def _db_path() -> Path:
+    root = Path(getattr(settings, "media_cache_dir", "") or "media")
+    path = root / "word_clips" / "index.sqlite3"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _tokens(text: str) -> list[str]:
+    return [m.group(0).lower() for m in _WORD_RE.finditer(text or "")]
+
+
+def _lemma(word: str) -> str:
+    w = (word or "").strip().lower()
+    if w.endswith("'s"):
+        w = w[:-2]
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    # boxes / watches / dishes — not apples (that must become apple).
+    if len(w) > 4 and (
+        w.endswith("xes")
+        or w.endswith("zes")
+        or w.endswith("ches")
+        or w.endswith("shes")
+    ):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    if len(w) > 5 and w.endswith("ing"):
+        stem = w[:-3]
+        return stem if len(stem) >= 3 else w
+    if len(w) > 4 and w.endswith("ed"):
+        return w[:-2]
+    return w
+
+
+def _ensure_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS clip_index (
+          doc_id TEXT PRIMARY KEY,
+          video_id TEXT NOT NULL,
+          video_title TEXT NOT NULL,
+          video_url TEXT NOT NULL DEFAULT '',
+          sentence_text TEXT NOT NULL,
+          prev_text TEXT NOT NULL DEFAULT '',
+          next_text TEXT NOT NULL DEFAULT '',
+          word_tokens TEXT NOT NULL,
+          start_ts REAL NOT NULL,
+          end_ts REAL NOT NULL,
+          level TEXT NOT NULL,
+          cefr TEXT NOT NULL,
+          license_status TEXT NOT NULL,
+          source_type TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS clip_view (
+          user_id INTEGER NOT NULL,
+          word TEXT NOT NULL,
+          video_id TEXT NOT NULL,
+          clip_start REAL NOT NULL,
+          clip_end REAL NOT NULL,
+          is_complete INTEGER NOT NULL DEFAULT 0,
+          view_count INTEGER NOT NULL DEFAULT 0,
+          fsrs_written INTEGER NOT NULL DEFAULT 0,
+          updated_at REAL NOT NULL,
+          PRIMARY KEY (user_id, word, video_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_clip_level ON clip_index(level, license_status);
+        """
+    )
+
+
+def _seed_if_empty(conn: sqlite3.Connection) -> None:
+    row = conn.execute("SELECT COUNT(*) FROM clip_index").fetchone()
+    if row and int(row[0]) > 0:
+        return
+    for i, item in enumerate(_SEED):
+        tokens = _tokens(item["sentence_text"])
+        doc_id = f"{item['video_id']}:{i}"
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO clip_index(
+              doc_id, video_id, video_title, video_url, sentence_text, prev_text,
+              next_text, word_tokens, start_ts, end_ts, level, cefr,
+              license_status, source_type
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (
+                doc_id,
+                item["video_id"],
+                item["video_title"],
+                item.get("video_url") or "",
+                item["sentence_text"],
+                item.get("prev_text") or "",
+                item.get("next_text") or "",
+                json.dumps(tokens, ensure_ascii=False),
+                float(item["start_ts"]),
+                float(item["end_ts"]),
+                item["level"],
+                item["cefr"],
+                item["license_status"],
+                item["source_type"],
+            ),
+        )
+    conn.commit()
+
+
+def _connect() -> sqlite3.Connection:
+    conn = sqlite3.connect(str(_db_path()), check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    _ensure_schema(conn)
+    _seed_if_empty(conn)
+    return conn
+
+
+def _clamp_clip(start: float, end: float) -> tuple[float, float, float]:
+    start = max(0.0, float(start))
+    end = max(start + 0.5, float(end))
+    duration = end - start
+    if duration < 5.0:
+        end = start + 5.0
+        duration = 5.0
+    if duration > 10.0:
+        end = start + 10.0
+        duration = 10.0
+    return round(start, 1), round(end, 1), round(duration, 1)
+
+
+def _level_ok(row_level: str, want: str) -> bool:
+    want_n = (want or "").strip()
+    row_n = (row_level or "").strip()
+    if not want_n or want_n in {"全部", "all", "ALL"}:
+        return True
+    if row_n == want_n:
+        return True
+    # Soft groups for MVP seed coverage.
+    groups = {
+        "小学": {"小学", "初中"},
+        "初中": {"小学", "初中", "高中"},
+        "高中": {"初中", "高中", "PET", "KET"},
+        "KET": {"初中", "KET", "PET"},
+        "PET": {"高中", "PET", "KET"},
+        "雅思": {"高中", "雅思", "托福", "PET"},
+        "托福": {"高中", "雅思", "托福"},
+    }
+    return row_n in groups.get(want_n, {want_n})
+
+
+def search_clip(
+    *,
+    word: str,
+    level: str,
+    user_id: int | None = None,
+) -> dict[str, Any]:
+    lemma = _lemma(word)
+    if not lemma:
+        return {"hit": False, "reason_code": "NO_MATCH", "clip": None}
+
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT * FROM clip_index
+                WHERE license_status = 'cleared'
+                """
+            ).fetchall()
+            candidates: list[sqlite3.Row] = []
+            level_hits = 0
+            for row in rows:
+                tokens = json.loads(row["word_tokens"] or "[]")
+                if not isinstance(tokens, list):
+                    tokens = []
+                # Match query lemma against surface forms and lemmatized tokens
+                # (e.g. movies → movie, weekends → weekend).
+                surface = {str(t).lower() for t in tokens} | set(
+                    _tokens(row["sentence_text"])
+                )
+                lemmas = {_lemma(t) for t in surface}
+                if lemma not in surface and lemma not in lemmas:
+                    continue
+                level_hits += 1
+                if _level_ok(row["level"], level):
+                    candidates.append(row)
+
+            if not candidates:
+                if level_hits > 0:
+                    return {
+                        "hit": False,
+                        "reason_code": "LEVEL_MISMATCH",
+                        "clip": None,
+                    }
+                # Check if any blocked-only match exists
+                blocked = conn.execute(
+                    """
+                    SELECT 1 FROM clip_index
+                    WHERE license_status != 'cleared' AND word_tokens LIKE ?
+                    LIMIT 1
+                    """,
+                    (f'%"{lemma}"%',),
+                ).fetchone()
+                if blocked:
+                    return {
+                        "hit": False,
+                        "reason_code": "COPYRIGHT_BLOCKED",
+                        "clip": None,
+                    }
+                return {"hit": False, "reason_code": "NO_MATCH", "clip": None}
+
+            # Prefer unseen clips for this user.
+            seen: set[str] = set()
+            if user_id is not None:
+                for r in conn.execute(
+                    "SELECT video_id FROM clip_view WHERE user_id=? AND word=?",
+                    (int(user_id), lemma),
+                ):
+                    seen.add(str(r["video_id"]))
+            candidates.sort(
+                key=lambda r: (
+                    1 if str(r["video_id"]) in seen else 0,
+                    abs(float(r["end_ts"]) - float(r["start_ts"]) - 7.0),
+                )
+            )
+            best = candidates[0]
+            start, end, duration = _clamp_clip(best["start_ts"], best["end_ts"])
+            sentence = str(best["sentence_text"])
+            # Prefer full surface token (weekends) over bare lemma substring (weekend).
+            lower = sentence.lower()
+            idx = -1
+            surface = lemma
+            for tok in _tokens(sentence):
+                if tok == lemma or _lemma(tok) == lemma:
+                    pos = lower.find(tok)
+                    if pos >= 0:
+                        idx = pos
+                        surface = tok
+                        break
+            if idx < 0:
+                idx = lower.find(lemma)
+                surface = lemma if idx >= 0 else lemma
+            target = sentence[idx : idx + len(surface)] if idx >= 0 else surface
+            before_part = sentence[:idx] if idx >= 0 else ""
+            after_part = sentence[idx + len(target) :] if idx >= 0 else sentence
+            return {
+                "hit": True,
+                "reason_code": None,
+                "clip": {
+                    "video_id": best["video_id"],
+                    "video_title": best["video_title"],
+                    "video_url": best["video_url"] or "",
+                    "clip_start": start,
+                    "clip_end": end,
+                    "clip_duration": duration,
+                    "subtitle_context": {
+                        "before": best["prev_text"] or "",
+                        "target_sentence": sentence,
+                        "target_word": target,
+                        "target_prefix": before_part,
+                        "target_suffix": after_part,
+                        "after": best["next_text"] or "",
+                    },
+                    "cefr": best["cefr"],
+                    "source_type": best["source_type"],
+                    "level": best["level"],
+                },
+            }
+        finally:
+            conn.close()
+
+
+def record_view(
+    *,
+    user_id: int,
+    word: str,
+    video_id: str,
+    clip_start: float,
+    clip_end: float,
+    is_complete: bool,
+) -> dict[str, Any]:
+    lemma = _lemma(word)
+    video_id = (video_id or "").strip()
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                """
+                SELECT * FROM clip_view
+                WHERE user_id=? AND word=? AND video_id=?
+                """,
+                (int(user_id), lemma, video_id),
+            ).fetchone()
+            first_fsrs = False
+            if row is None:
+                fsrs_written = 1 if is_complete else 0
+                first_fsrs = bool(is_complete)
+                conn.execute(
+                    """
+                    INSERT INTO clip_view(
+                      user_id, word, video_id, clip_start, clip_end,
+                      is_complete, view_count, fsrs_written, updated_at
+                    ) VALUES (?,?,?,?,?,?,?,?,?)
+                    """,
+                    (
+                        int(user_id),
+                        lemma,
+                        video_id,
+                        float(clip_start),
+                        float(clip_end),
+                        1 if is_complete else 0,
+                        1,
+                        fsrs_written,
+                        now,
+                    ),
+                )
+                view_count = 1
+            else:
+                view_count = int(row["view_count"]) + 1
+                fsrs_written = int(row["fsrs_written"] or 0)
+                if is_complete and fsrs_written == 0:
+                    first_fsrs = True
+                    fsrs_written = 1
+                conn.execute(
+                    """
+                    UPDATE clip_view SET
+                      clip_start=?, clip_end=?,
+                      is_complete=MAX(is_complete, ?),
+                      view_count=?,
+                      fsrs_written=?,
+                      updated_at=?
+                    WHERE user_id=? AND word=? AND video_id=?
+                    """,
+                    (
+                        float(clip_start),
+                        float(clip_end),
+                        1 if is_complete else 0,
+                        view_count,
+                        fsrs_written,
+                        now,
+                        int(user_id),
+                        lemma,
+                        video_id,
+                    ),
+                )
+            conn.commit()
+            return {
+                "ok": True,
+                "word": lemma,
+                "video_id": video_id,
+                "view_count": view_count,
+                "is_first_fsrs": first_fsrs,
+                "trigger_type": "video_context_study" if first_fsrs else None,
+            }
+        finally:
+            conn.close()
