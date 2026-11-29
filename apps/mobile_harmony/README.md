@@ -37,7 +37,7 @@ Hvigor 不允许项目绝对路径包含中文。当前仓库路径含“程序�
 
 ## 仍需完成的适配
 
-- media_kit / media_kit_video 的鸿蒙播放器实现及音视频网络播放。
+- 视频/音频：鸿蒙 profile 把 `media_kit` / `media_kit_video` 换成 `tools/harmony/stubs/` 里基于 `video_player_ohos`（AVPlayer）的 shim，本地文件与网络 URL 可播；仍缺内嵌软字幕轨、mpv 属性调优、截图、ABR/轨道切换、PiP。
 - flutter_webrtc / livekit_client 版本兼容、音频会话与双工对话。
 - SQLite 原生库装载、OCR 替换、后台任务、通知和悬浮窗的鸿蒙实现或明确的产品降级。
 - record 与 flutter_tts 已配置鸿蒙 fork，需验证 API 差异、权限申请、音频输出和 ECS 朗读优先策略。

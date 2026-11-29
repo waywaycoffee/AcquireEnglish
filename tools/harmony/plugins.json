@@ -72,9 +72,21 @@
       "url": "https://gitcode.com/CPF-Flutter/flutter_packages.git",
       "ref": "36a61d9c960cf4ed4b684475332e18e194e5be9f",
       "path": "packages/url_launcher/url_launcher"
+    },
+    "video_player": {
+      "url": "https://gitcode.com/CPF-Flutter/flutter_packages.git",
+      "ref": "99532ec5923ef466776a60345537f308adc5ef25",
+      "path": "packages/video_player/video_player"
+    },
+    "video_player_ohos": {
+      "url": "https://gitcode.com/CPF-Flutter/flutter_packages.git",
+      "ref": "99532ec5923ef466776a60345537f308adc5ef25",
+      "path": "packages/video_player/video_player_ohos"
     }
   },
   "path_overrides": {
-    "pdfrx": "../../tools/harmony/stubs/pdfrx"
+    "pdfrx": "../../tools/harmony/stubs/pdfrx",
+    "media_kit": "../../tools/harmony/stubs/media_kit",
+    "media_kit_video": "../../tools/harmony/stubs/media_kit_video"
   }
 }

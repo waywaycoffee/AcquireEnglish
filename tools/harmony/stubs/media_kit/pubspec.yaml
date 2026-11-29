@@ -1,0 +1,19 @@
+name: media_kit
+description: >-
+  Harmony-only drop-in for the media_kit API subset used by AcquireEnglish.
+  Upstream media_kit needs libmpv (no OHOS build, MediaKit.ensureInitialized
+  throws "Unsupported operating system: ohos"), so this shim maps Player onto
+  the OHOS AVPlayer-backed video_player plugin.
+version: 1.2.6
+publish_to: none
+environment:
+  sdk: ^3.0.0
+  flutter: ">=3.3.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  video_player_platform_interface: any
