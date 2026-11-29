@@ -55,8 +55,8 @@ enum AppNavDestination {
   aiTutor(
     route: '/ai-tutor',
     label: '导师',
-    title: 'AI 导师',
-    subtitle: '数字人语音答疑、精讲跟读、出题与今日学习环。',
+    title: '导师 · 数字人',
+    subtitle: '同一素材：精讲跟读 + 文字答疑；数字人形象与答疑同表面。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
   ),

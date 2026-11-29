@@ -401,12 +401,12 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
                     ref
                         .read(learningSettingsProvider.notifier)
                         .setDigitalHumanId(selected.id);
-                    // Photo learning lives in the digital-human module.
-                    await context.push('/digital-human?sceneMenu=1');
+                    // Photo 识词 is tutor · DH surface (not a free-chat side door).
+                    await context.push('/ai-tutor/photo');
                     if (mounted) await _refreshVoices();
                   },
                   icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                  label: const Text('拍照聊天'),
+                  label: const Text('拍照识词'),
                 ),
               ),
               const SizedBox(width: 8),

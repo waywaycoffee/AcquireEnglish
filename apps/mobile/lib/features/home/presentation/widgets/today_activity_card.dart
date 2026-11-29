@@ -531,7 +531,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                   _readingPursuit()!.route,
             TodayLearningStep.guidedOrTutor =>
               '/ai-tutor?material=it_turns_out&type=chunk',
-            TodayLearningStep.photoChat => '/digital-human?sceneMenu=1',
+            TodayLearningStep.photoChat => '/ai-tutor/photo',
           };
           await context.push(route);
         }
@@ -790,8 +790,8 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_camera_outlined),
-                title: const Text('拍照聊天'),
-                onTap: () => Navigator.pop(sheetContext, '/digital-human?sceneMenu=1'),
+                title: const Text('拍照识词'),
+                onTap: () => Navigator.pop(sheetContext, '/ai-tutor/photo'),
               ),
             ],
           ),
@@ -912,9 +912,9 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                     ),
                   ),
                 TextButton.icon(
-                  onPressed: () => context.push('/digital-human?sceneMenu=1'),
+                  onPressed: () => context.push('/ai-tutor/photo'),
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('拍照聊天'),
+                  label: const Text('拍照识词'),
                 ),
                 if (todayVideos.isNotEmpty)
                   Text(

@@ -91,6 +91,9 @@ import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
 import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
+import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
+import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
+import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
 import '../features/learn_loop/presentation/learning_goal_screen.dart';
 import '../features/digital_human/presentation/digital_human_coach_screen.dart';
 import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
@@ -891,6 +894,30 @@ GoRouter goRouter(Ref ref) {
       path: '/learning-goal',
       builder: (BuildContext context, GoRouterState state) =>
           const LearningGoalScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/ai-tutor/session',
+      builder: (BuildContext context, GoRouterState state) {
+        return AiTutorSessionScreen(
+          materialId: state.uri.queryParameters['material']?.trim() ?? '',
+          materialType: state.uri.queryParameters['type']?.trim() ?? '',
+          initialMode: state.uri.queryParameters['mode']?.trim() ?? 'guided',
+        );
+      },
+    ).fade(),
+    GoRoute(
+      path: '/ai-tutor/materials',
+      builder: (BuildContext context, GoRouterState state) {
+        return AiTutorMaterialPickerScreen(
+          materialId: state.uri.queryParameters['material']?.trim() ?? '',
+          materialType: state.uri.queryParameters['type']?.trim() ?? '',
+        );
+      },
+    ).fade(),
+    GoRoute(
+      path: '/ai-tutor/photo',
+      builder: (BuildContext context, GoRouterState state) =>
+          const AiTutorPhotoChatScreen(),
     ).fade(),
     GoRoute(
       path: '/peer-oral',

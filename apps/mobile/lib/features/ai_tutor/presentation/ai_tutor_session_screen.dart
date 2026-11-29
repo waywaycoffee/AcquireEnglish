@@ -1,0 +1,875 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../authentication/presentation/auth_session.dart';
+import '../../digital_human/data/digital_human_catalog.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
+import '../../navigation/presentation/navigation_destination.dart';
+import '../../settings/presentation/settings_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../domain/tutor_focus_material.dart';
+
+class _ChatTurn {
+  const _ChatTurn({required this.role, required this.text});
+  final String role; // user | assistant | system
+  final String text;
+}
+
+/// Fused session: DH stage + chat (Pencil confirm-ai-tutor-session).
+/// Actions: 精讲 / 追问 / 练习 only — no 学习目标.
+class AiTutorSessionScreen extends ConsumerStatefulWidget {
+  const AiTutorSessionScreen({
+    this.materialId = '',
+    this.materialType = '',
+    this.initialMode = 'guided',
+    super.key,
+  });
+
+  final String materialId;
+  final String materialType;
+
+  /// `guided` | `ask`
+  final String initialMode;
+
+  @override
+  ConsumerState<AiTutorSessionScreen> createState() =>
+      _AiTutorSessionScreenState();
+}
+
+class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
+    with SingleTickerProviderStateMixin {
+  final TextEditingController _input = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+  final List<_ChatTurn> _turns = <_ChatTurn>[];
+
+  late TutorFocusMaterial _focus;
+  late List<TutorFocusMaterial> _chips;
+  late AnimationController _pulse;
+  String? _tutorSessionId;
+  bool _busy = false;
+  bool _askMode = false;
+  bool _stagePaused = false;
+  int _nodeIndex = 2;
+  static const int _nodeTotal = 4;
+
+  LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    _focus = TutorFocusMaterial.resolve(
+      materialId: widget.materialId,
+      materialType: widget.materialType,
+    );
+    _chips = <TutorFocusMaterial>[
+      _focus,
+      ...TutorFocusMaterial.catalog.where(
+        (TutorFocusMaterial m) => m.materialId != _focus.materialId,
+      ),
+    ].take(3).toList(growable: false);
+    _askMode = widget.initialMode.trim() == 'ask';
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    )..repeat(reverse: true);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_boot());
+    });
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _boot() async {
+    try {
+      final Map<String, dynamic> started = await _loop().startTutorSession(
+        materialId: _focus.materialId,
+        intent: _focus.materialType,
+      );
+      _tutorSessionId = '${started['session_id'] ?? ''}'.trim();
+    } catch (_) {}
+
+    if (!mounted) return;
+    setState(() {
+      _turns
+        ..clear()
+        ..add(
+          _ChatTurn(
+            role: 'assistant',
+            text: _askMode
+                ? '已锚定 ${_focus.focusLine}。你可以追问用法、对比近义或求例句。'
+                : '${_focus.materialId} = ${_focus.subtitle.isEmpty ? '核心用法见精讲层' : _focus.subtitle}。'
+                    '例如：It turns out she was right. 请跟读。',
+          ),
+        );
+      if (!_askMode) {
+        _turns.add(
+          const _ChatTurn(
+            role: 'system',
+            text: '已进入精讲层 · 可随时切回文字答疑',
+          ),
+        );
+      }
+    });
+
+    if (!_askMode) {
+      // Soft-start guided overlay so home→session keeps DH+精讲 fused.
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      if (mounted) await _openGuided(announce: false);
+    }
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent + 80,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Future<void> _send([String? preset]) async {
+    final String text = (preset ?? _input.text).trim();
+    if (text.isEmpty || _busy) return;
+    setState(() {
+      _busy = true;
+      _askMode = true;
+      _turns.add(_ChatTurn(role: 'user', text: text));
+    });
+    _input.clear();
+    _scrollToEnd();
+
+    final List<Map<String, String>> history = _turns
+        .where((_ChatTurn t) => t.role == 'user' || t.role == 'assistant')
+        .map(
+          (_ChatTurn t) => <String, String>{
+            'role': t.role,
+            'content': t.text,
+          },
+        )
+        .toList(growable: false);
+
+    try {
+      final Map<String, dynamic> res = await _loop().askTutor(
+        message: text,
+        sessionId: _tutorSessionId ?? '',
+        materialId: _focus.materialId,
+        materialType: _focus.materialType,
+        history: history.length > 1
+            ? history.sublist(0, history.length - 1)
+            : const <Map<String, String>>[],
+      );
+      final String reply = '${res['reply'] ?? ''}'.trim();
+      final String sid = '${res['session_id'] ?? ''}'.trim();
+      if (sid.isNotEmpty) _tutorSessionId = sid;
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply,
+          ),
+        );
+        _busy = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '评测服务暂未开通或网络异常，请稍后重试。也可先继续精讲跟读。',
+          ),
+        );
+        _busy = false;
+      });
+    }
+    _scrollToEnd();
+  }
+
+  Future<void> _openGuided({bool announce = true}) async {
+    await showGuidedLessonLayer(
+      context,
+      materialType: _focus.materialType,
+      materialId: _focus.materialId,
+    );
+    if (!mounted) return;
+    setState(() {
+      _askMode = false;
+      _nodeIndex = (_nodeIndex % _nodeTotal) + 1;
+      if (announce) {
+        _turns.add(
+          const _ChatTurn(
+            role: 'system',
+            text: '已结束一轮精讲跟读 · 可继续文字追问或生成练习',
+          ),
+        );
+      }
+    });
+    _scrollToEnd();
+  }
+
+  Future<void> _generateQuiz() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _loop().saveQuizItem(
+        sourceMaterialId: _focus.materialId,
+        stem: '用自己的话解释「${_focus.materialId}」并造一句英文。',
+        answer: _focus.materialId,
+        itemType: 'open',
+      );
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: '已生成练习并写入学习环：用自己的话解释「${_focus.materialId}」并造一句英文。',
+          ),
+        );
+        _busy = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '题目写入失败，请先登录后重试。',
+          ),
+        );
+      });
+    }
+    _scrollToEnd();
+  }
+
+  void _selectChip(TutorFocusMaterial item) {
+    if (item.materialId == _focus.materialId) return;
+    setState(() {
+      _focus = item;
+      _turns.add(
+        _ChatTurn(role: 'system', text: '已切换共用焦点：${item.label}'),
+      );
+    });
+    _scrollToEnd();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final DigitalHumanPersona persona =
+        ref.watch(learningSettingsProvider).selectedDigitalHuman;
+    final String personaName =
+        tutorPersonaDisplayName(persona.id, persona.displayName);
+
+    return PadScaffold(
+      currentDestination: AppNavDestination.aiTutor,
+      showContinueLearning: false,
+      backgroundColor: AppDesignTokens.softWhite,
+      body: ColoredBox(
+        color: AppDesignTokens.softWhite,
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+                child: Row(
+                  children: <Widget>[
+                    IconButton(
+                      tooltip: '返回',
+                      onPressed: () {
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go('/ai-tutor');
+                        }
+                      },
+                      icon: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 18,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '导师 · 数字人',
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(
+                            '焦点： ${_focus.focusLine}',
+                            style: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: _DhStage(
+                  pulse: _pulse,
+                  assetPath: persona.assetPath,
+                  personaName: personaName,
+                  focus: _focus,
+                  nodeIndex: _nodeIndex,
+                  nodeTotal: _nodeTotal,
+                  paused: _stagePaused,
+                  onTogglePause: () {
+                    setState(() => _stagePaused = !_stagePaused);
+                  },
+                  onShadow: () => unawaited(_openGuided()),
+                  onBoardFallback: () {
+                    setState(() {
+                      _turns.add(
+                        const _ChatTurn(
+                          role: 'system',
+                          text: '已切文字板书降级 · 可继续在下方文字答疑',
+                        ),
+                      );
+                      _askMode = true;
+                    });
+                    _scrollToEnd();
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    _Pill(
+                      label: _askMode ? '精讲' : '精讲 ✓',
+                      selected: !_askMode,
+                      onTap: () {
+                        setState(() => _askMode = false);
+                        unawaited(_openGuided());
+                      },
+                    ),
+                    _Pill(
+                      label: _askMode ? '答疑进行中' : '答疑',
+                      selected: _askMode,
+                      onTap: () => setState(() => _askMode = true),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    for (final TutorFocusMaterial chip in _chips)
+                      _Pill(
+                        label: chip.focusLine,
+                        selected: chip.materialId == _focus.materialId,
+                        onTap: () => _selectChip(chip),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  itemCount: _turns.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return _Bubble(
+                      turn: _turns[index],
+                      personaAsset: persona.assetPath,
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: FilledButton(
+                        onPressed:
+                            _busy ? null : () => unawaited(_openGuided()),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppDesignTokens.navAccent,
+                          foregroundColor: AppDesignTokens.onAccent,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          '继续精讲 / 跟读',
+                          style: TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _busy
+                            ? null
+                            : () => unawaited(
+                                  _send(
+                                    '请用中文简要讲解 ${_focus.materialId} 的核心用法，并给一句跟读例句。',
+                                  ),
+                                ),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppDesignTokens.textPrimary,
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          '文字追问',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed:
+                            _busy ? null : () => unawaited(_generateQuiz()),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppDesignTokens.textPrimary,
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          '生成练习',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  child: Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: TextField(
+                          controller: _input,
+                          minLines: 1,
+                          maxLines: 4,
+                          enabled: !_busy,
+                          style: TextStyle(color: AppDesignTokens.textPrimary),
+                          decoration: InputDecoration(
+                            hintText: '继续问这位数字人导师…',
+                            hintStyle: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                            filled: true,
+                            fillColor: AppDesignTokens.appWhite,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: BorderSide(
+                                color: AppDesignTokens.borderGray,
+                              ),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: BorderSide(
+                                color: AppDesignTokens.borderGray,
+                              ),
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                          ),
+                          onSubmitted: (_) => unawaited(_send()),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(
+                        onPressed: _busy ? null : () => unawaited(_send()),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppDesignTokens.navAccent,
+                          foregroundColor: AppDesignTokens.onAccent,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text('发送'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DhStage extends StatelessWidget {
+  const _DhStage({
+    required this.pulse,
+    required this.assetPath,
+    required this.personaName,
+    required this.focus,
+    required this.nodeIndex,
+    required this.nodeTotal,
+    required this.paused,
+    required this.onTogglePause,
+    required this.onShadow,
+    required this.onBoardFallback,
+  });
+
+  final Animation<double> pulse;
+  final String assetPath;
+  final String personaName;
+  final TutorFocusMaterial focus;
+  final int nodeIndex;
+  final int nodeTotal;
+  final bool paused;
+  final VoidCallback onTogglePause;
+  final VoidCallback onShadow;
+  final VoidCallback onBoardFallback;
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 16 / 10,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            ColoredBox(color: AppDesignTokens.softGray),
+            AnimatedBuilder(
+              animation: pulse,
+              builder: (BuildContext context, Widget? child) {
+                final double scale = 1.0 + (paused ? 0 : pulse.value * 0.012);
+                return Transform.scale(scale: scale, child: child);
+              },
+              child: Image.asset(
+                assetPath,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.15),
+                errorBuilder:
+                    (BuildContext context, Object error, StackTrace? st) {
+                  return ColoredBox(
+                    color: AppDesignTokens.navAccentSoft,
+                    child: Icon(
+                      Icons.person_rounded,
+                      size: 80,
+                      color: AppDesignTokens.navAccent,
+                    ),
+                  );
+                },
+              ),
+            ),
+            Positioned(
+              left: 12,
+              top: 12,
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.navAccent,
+                  shape: BoxShape.circle,
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.mic_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 52,
+              child: Center(
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '精讲节点 $nodeIndex/$nodeTotal · 共用素材 ${focus.materialId}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                color: Colors.black.withValues(alpha: 0.62),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.volume_up_rounded,
+                      size: 18,
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                    const Spacer(),
+                    TextButton.icon(
+                      onPressed: onTogglePause,
+                      icon: Icon(
+                        paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                      label: Text(
+                        paused ? '继续' : '暂停',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: onShadow,
+                      icon: const Icon(
+                        Icons.record_voice_over_rounded,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                      label: const Text(
+                        '跟读',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: onBoardFallback,
+                      icon: const Icon(
+                        Icons.view_agenda_outlined,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                      label: const Text(
+                        '板书降级',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 12,
+              top: 12,
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: 0,
+                  child: Text(personaName),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppDesignTokens.navAccent : AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: selected
+                  ? AppDesignTokens.navAccent
+                  : AppDesignTokens.borderGray,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: selected
+                  ? AppDesignTokens.onAccent
+                  : AppDesignTokens.textPrimary,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.turn, required this.personaAsset});
+
+  final _ChatTurn turn;
+  final String personaAsset;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool mine = turn.role == 'user';
+    final bool system = turn.role == 'system';
+    if (system) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Center(
+          child: Text(
+            turn.text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final Color bg = mine
+        ? AppDesignTokens.navAccent.withValues(alpha: 0.22)
+        : AppDesignTokens.appWhite;
+
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            if (!mine) ...<Widget>[
+              ClipOval(
+                child: Image.asset(
+                  personaAsset,
+                  width: 28,
+                  height: 28,
+                  fit: BoxFit.cover,
+                  errorBuilder:
+                      (BuildContext context, Object error, StackTrace? st) {
+                    return CircleAvatar(
+                      radius: 14,
+                      backgroundColor: AppDesignTokens.navAccentSoft,
+                      child: Icon(
+                        Icons.person,
+                        size: 16,
+                        color: AppDesignTokens.navAccent,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Container(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.72,
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppDesignTokens.borderGray),
+                ),
+                child: Text(
+                  turn.text,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    height: 1.45,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
