@@ -10,11 +10,7 @@ import '../../../router/app_router.dart';
 import '../../../utils/url_utils.dart';
 import '../../authentication/presentation/account_hub_sheet.dart';
 import '../../authentication/presentation/auth_session.dart';
-import '../../exam/domain/exam_profile.dart';
-import '../../exam/presentation/exam_profile_provider.dart';
 import '../../home/presentation/product_feedback_sheet.dart';
-import '../../membership/presentation/pro_member_badge.dart';
-import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/data/aliyun_speech_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -24,7 +20,6 @@ import '../../micro_review/presentation/micro_review_controller.dart';
 import '../../debug/demo_seed_service.dart';
 import '../../idle_jobs/idle_job_queue.dart';
 import '../../idle_jobs/idle_job_scheduler.dart';
-import '../../sync/data/user_assets_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
@@ -38,15 +33,14 @@ import 'invite_promo_sheet.dart';
 import '../../home/presentation/widgets/theme_widget.dart';
 import 'bilibili_login_sheet.dart';
 import 'cloud_subtitle_library_screen.dart';
-import '../../onboarding/data/feature_tour_prefs.dart';
 import '../../onboarding/presentation/auth_sources_settings_screen.dart';
-import '../../onboarding/presentation/feature_tour_provider.dart';
 import 'learning_preferences_screen.dart';
 import 'settings_provider.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
 import '../domain/app_legal_info.dart';
 import 'widgets/api_usage_card.dart';
 import 'widgets/pronunciation_settings_card.dart';
+import 'widgets/settings_account_membership_cards.dart';
 import 'widgets/settings_group_card.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -58,8 +52,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _paintReady = false;
-  Widget? _cachedRail;
-  int? _railSig;
 
   @override
   void initState() {
@@ -108,25 +100,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         _showMessage(context, next.message!);
       }
     });
-    final bool railActive = RailBranchActive.of(context);
-    final int railSig = Object.hash(
-      identityHashCode(settings),
-      developerMode,
-      identityHashCode(ttsEngines),
-      identityHashCode(ttsVoices),
-      identityHashCode(updateState),
-      identityHashCode(appVersion),
-      identityHashCode(authSession),
-      compact,
-    );
-    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
-      return _cachedRail!;
-    }
-    _railSig = railSig;
 
-    final Widget built = PadScaffold(
+    return PadScaffold(
       currentDestination: AppNavDestination.settings,
-      topBar: const PadTopBar(title: '爱快英语', subtitle: '我的'),
+      topBar: const PadTopBar(title: 'AcquireEnglish', subtitle: '我的'),
       body: ListView(
         padding: EdgeInsets.all(context.padPagePadding),
         children: <Widget>[
@@ -140,33 +117,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           SizedBox(height: compact ? 6 : 8),
           Text(
-            '先登录账号，再管理学习体验',
+            '账号 · 会员 · 学习体验',
             style: TextStyle(
               fontSize: compact ? 14 : 15,
               color: AppDesignTokens.textSecondary,
             ),
           ),
           SizedBox(height: context.padSectionGap),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.workspace_premium_rounded),
-              title: const Text('Pro 会员中心'),
-              subtitle: const Text('会员状态 · 权益套餐 · 微信支付 · 我的订单'),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  const ProMemberBadgeIfActive(compact: true),
-                  const SizedBox(width: 6),
-                  const Icon(Icons.chevron_right),
-                ],
-              ),
-              onTap: () => context.push(SGRoute.membership.route),
-            ),
-          ),
+          const SettingsAccountHeroCard(),
+          SizedBox(height: compact ? 12 : 14),
+          const SettingsMembershipCard(),
           SizedBox(height: context.padSectionGap),
           SettingsGroupCard(
-            title: '爱快账号',
-            icon: Icons.person_rounded,
+            title: '学习',
+            icon: Icons.school_outlined,
             children: <Widget>[
               if (developerMode)
                 _InputRow(
@@ -183,22 +147,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         .setCloudApiBaseUrl(value);
                   },
                 ),
-              if (authSession.isLoggedIn) ...<Widget>[
+              _ActionRow(
+                title: '学习偏好',
+                description: '级别 · 标签 · 每日课程',
+                icon: Icons.tune_rounded,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) =>
+                          const LearningPreferencesScreen(),
+                    ),
+                  );
+                },
+              ),
+              if (authSession.isLoggedIn)
                 _ActionRow(
-                  title: authSession.displayName.isEmpty
-                      ? authSession.email
-                      : authSession.displayName,
-                  description: () {
-                    final String serial = authSession.memberNo.trim();
-                    final String base = authSession.displayName.isEmpty
-                        ? '已登录，可同步学习进度与词库。'
-                        : '${authSession.email}\n已登录，可同步学习进度与词库。';
-                    if (serial.isEmpty) return base;
-                    return '$base\n注册序号 $serial';
-                  }(),
-                  icon: Icons.verified_user_rounded,
-                  onTap: () => showAccountHubSheet(context, ref),
+                  title: '口语错题复习',
+                  description: '陪练纠错与待复习表达',
+                  icon: Icons.record_voice_over_rounded,
+                  onTap: () => context.push(SGRoute.learningReview.route),
                 ),
+              if (authSession.isLoggedIn) ...<Widget>[
                 _ActionRow(
                   title: '使用积分',
                   description: '分享配音到微信朋友圈可获得积分（每日上限）。',
@@ -229,46 +198,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   description: '专属邀请码；查看成功注册用户数与推广积分。',
                   icon: Icons.qr_code_2_rounded,
                   onTap: () => showInvitePromoSheet(context, ref),
-                ),
-                _ActionRow(
-                  title: '试用资产 / 陪练额度',
-                  description: '查看余额、会员与口语陪练剩余分钟。',
-                  icon: Icons.account_balance_wallet_rounded,
-                  onTap: () async {
-                    try {
-                      final UserAssetsSnapshot snap =
-                          await ref.read(userAssetsServiceProvider).fetch();
-                      if (!context.mounted) {
-                        return;
-                      }
-                      final String membership =
-                          (snap.activeMembership ?? '').trim().isEmpty
-                          ? '无'
-                          : snap.activeMembership!;
-                      _showMessage(
-                        context,
-                        '余额 ${snap.balanceCredits} 分 · '
-                        '陪练 ${snap.coachMinutes} 分钟 · '
-                        '会员 $membership · '
-                        '词库 ${snap.vocabCount} · '
-                        '关联课 ${snap.linkCourseCount}',
-                      );
-                    } catch (error) {
-                      if (!context.mounted) {
-                        return;
-                      }
-                      _showMessage(
-                        context,
-                        '无法获取资产：${'$error'.replaceFirst('Exception: ', '')}',
-                      );
-                    }
-                  },
-                ),
-                _ActionRow(
-                  title: '口语错题 / 复习',
-                  description: '查看陪练纠错与待复习表达。',
-                  icon: Icons.record_voice_over_rounded,
-                  onTap: () => context.push(SGRoute.learningReview.route),
                 ),
                 _ActionRow(
                   title: '退出登录',
@@ -311,7 +240,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           SizedBox(height: context.padSectionGap),
           const SettingsGroupCard(
-            title: '外观',
+            title: '体验',
             icon: Icons.palette_rounded,
             children: <Widget>[
               Padding(
@@ -326,15 +255,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
           SizedBox(height: context.padSectionGap),
           SettingsGroupCard(
-            title: '更多入口',
-            icon: Icons.apps_rounded,
+            title: '素材与授权',
+            icon: Icons.link_rounded,
             children: <Widget>[
               _ActionRow(
-                title: '学习社区',
-                description: '素材协作、热门榜、同桌与输出互评',
-                icon: Icons.groups_outlined,
-                onTap: () => context.go(AppNavDestination.discover.route),
+                title: '授权与素材来源',
+                description: 'B站 · YouTube · 网盘',
+                icon: Icons.link_rounded,
+                onTap: () => context.push(AuthSourcesSettingsScreen.route),
               ),
+              _ActionRow(
+                title: '电视横屏学习',
+                description: '大屏 / 遥控器：继续学习与精听（横屏）',
+                icon: Icons.tv_rounded,
+                onTap: () => context.go('/tv'),
+              ),
+            ],
+          ),
+          SizedBox(height: context.padSectionGap),
+          SettingsGroupCard(
+            title: '更多',
+            icon: Icons.apps_rounded,
+            children: <Widget>[
               _ActionRow(
                 title: '学习对战',
                 description: '打卡比武与单词 PK',
@@ -343,7 +285,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
               _ActionRow(
                 title: '考试备考',
-                description: '专项、模考、错题本与社区真题',
+                description: '专项 · 模考 · 错题本',
                 icon: Icons.school_outlined,
                 onTap: () => context.go(AppNavDestination.exam.route),
               ),
@@ -357,69 +299,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           SizedBox(height: context.padSectionGap),
           SettingsGroupCard(
-            title: '课程与偏好',
-            icon: Icons.tune_rounded,
-            children: <Widget>[
-              _ActionRow(
-                title: '考试目标（可选）',
-                description: () {
-                  final ExamProfile p = ref.watch(examProfileProvider);
-                  return p.hasExamTarget
-                      ? '当前：${p.family!.label} · 点此更换或清除'
-                      : '统一在日常习得；可选考试目标用于专项与模考';
-                }(),
-                icon: Icons.school_outlined,
-                onTap: () => context.push('/exam/select'),
-              ),
-              _ActionRow(
-                title: '学习偏好 / 每日课程',
-                description: '按级别与标签每日后台更新推荐课',
-                icon: Icons.chevron_right_rounded,
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext context) =>
-                          const LearningPreferencesScreen(),
-                    ),
-                  );
-                },
-              ),
-              _ActionRow(
-                title: '电视横屏学习',
-                description: '大屏 / 遥控器：继续学习与精听（横屏）',
-                icon: Icons.tv_rounded,
-                onTap: () => context.go('/tv'),
-              ),
-              _ActionRow(
-                title: '授权与素材来源',
-                description: '哔哩哔哩、YouTube、网盘授权与导入',
-                icon: Icons.link_rounded,
-                onTap: () => context.push(AuthSourcesSettingsScreen.route),
-              ),
-              _ActionRow(
-                title: '重看功能引导',
-                description: '再次高亮首页「最近看过」与底栏主要入口',
-                icon: Icons.tour_outlined,
-                onTap: () async {
-                  await resetHomeFeatureTourSeen();
-                  if (!context.mounted) return;
-                  context.go('/home');
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    ref.read(featureTourProvider.notifier).start(force: true);
-                  });
-                },
-              ),
-              _ActionRow(
-                title: '软件优化建议',
-                description: '功能建议、体验优化、卡顿问题 → 仅运营可见',
-                icon: Icons.lightbulb_outline,
-                onTap: () => showProductFeedbackSheet(context, ref),
-              ),
-            ],
-          ),
-          SizedBox(height: context.padSectionGap),
-          SettingsGroupCard(
-            title: '播放',
+            title: '播放与字幕',
             icon: Icons.play_circle_rounded,
             children: <Widget>[
               _SelectRow(
@@ -510,8 +390,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           SizedBox(height: compact ? 20 : 24),
           SettingsGroupCard(
-            title: '学习',
-            icon: Icons.school_outlined,
+            title: '朗读与提醒',
+            icon: Icons.record_voice_over_rounded,
             children: <Widget>[
               _SwitchRow(
                 title: '开启单词高亮',
@@ -723,16 +603,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
           SizedBox(height: compact ? 20 : 24),
           SettingsGroupCard(
-            title: 'B 站账号',
+            title: 'B站账号',
             icon: Icons.live_tv_rounded,
             children: <Widget>[
               _ActionRow(
-                title: settings.isBilibiliLoggedIn ? '扫码重新登录' : '扫码登录哔哩哔哩',
+                title: settings.isBilibiliLoggedIn ? '扫码重新登录' : 'B站账号',
                 description: settings.isBilibiliLoggedIn
                     ? (settings.bilibiliUserId.isEmpty
-                          ? '已登录：可用于拉取官方字幕与缓存视频。'
-                          : '已登录 UID ${settings.bilibiliUserId}：可用于拉取官方字幕与缓存视频。')
-                    : '推荐：手机哔哩哔哩 App 扫码，确认后自动保存登录态。',
+                          ? '已登录 · 学习素材'
+                          : '已登录 · UID ${settings.bilibiliUserId}')
+                    : '扫码登录 · 学习素材',
                 icon: Icons.qr_code_2_rounded,
                 onTap: () async {
                   final bool ok = await showBilibiliLoginSheet(context, ref);
@@ -1170,7 +1050,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
           SizedBox(height: compact ? 20 : 24),
           SettingsGroupCard(
-            title: '系统',
+            title: '数据与系统',
             icon: Icons.settings_system_daydream_rounded,
             children: <Widget>[
               _ActionRow(
@@ -1298,41 +1178,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
           SizedBox(height: compact ? 20 : 24),
           SettingsGroupCard(
-            title: '关于',
+            title: '关于与帮助',
             icon: Icons.info_outline_rounded,
             children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      AppLegalInfo.appDisplayName,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '开发公司：${AppLegalInfo.companyName}',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '包名 ${AppLegalInfo.packageName}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppDesignTokens.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
+              _ActionRow(
+                title: '软件优化建议',
+                description: '功能建议、体验优化、卡顿问题',
+                icon: Icons.lightbulb_outline,
+                onTap: () => showProductFeedbackSheet(context, ref),
               ),
               _ActionRow(
                 title: '关于爱快英语',
@@ -1354,7 +1207,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ],
           ),
-          SizedBox(height: compact ? 20 : 24),
+          SizedBox(height: compact ? 16 : 18),
+          Center(
+            child: Text(
+              '学习目标 → 首页 · 配置（不在此页）',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          SizedBox(height: compact ? 16 : 18),
           Center(
             child: GestureDetector(
               onTap: () {
@@ -1385,8 +1249,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
       ),
     );
-    _cachedRail = built;
-    return built;
   }
 
   Future<void> _confirmReset(BuildContext context, WidgetRef ref) async {

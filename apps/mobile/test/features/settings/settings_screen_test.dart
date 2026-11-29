@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:common_learn_english/features/settings/data/pronunciation_credentials.dart';
+import 'package:common_learn_english/features/settings/presentation/developer_mode_provider.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_screen.dart';
 import 'package:common_learn_english/features/settings/presentation/widgets/pronunciation_settings_card.dart';
@@ -28,6 +29,7 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
+      container.read(developerModeProvider.notifier).enable();
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -243,16 +245,24 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SettingsScreen())),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
     );
     await tester.pumpAndSettle();
 
     expect(find.text('我的'), findsWidgets);
-    expect(find.text('爱快账号'), findsOneWidget);
     expect(find.text('登录账号'), findsOneWidget);
-    expect(find.text('播放'), findsOneWidget);
-    expect(find.text('学习').last, findsOneWidget);
+    expect(find.text('Pro 会员'), findsOneWidget);
+    expect(find.text('播放与字幕'), findsOneWidget);
+    expect(find.text('朗读与提醒'), findsOneWidget);
+    expect(find.text('学习目标 → 首页 · 配置（不在此页）'), findsOneWidget);
+    expect(find.text('考试目标（可选）'), findsNothing);
     expect(find.text('默认字幕模式'), findsOneWidget);
     expect(find.text('单词高亮样式'), findsOneWidget);
     expect(find.text('单词高亮边框粗细'), findsOneWidget);
@@ -278,8 +288,14 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SettingsScreen())),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -301,8 +317,14 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SettingsScreen())),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -320,8 +342,14 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SettingsScreen())),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -342,22 +370,27 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: <Override>[
-          learningSettingsProvider.overrideWith(
-            () => _TestLearningSettingsNotifier(
-              LearningSettingsState.defaults().copyWith(
-                translationProvider: 'DeepSeek',
-                translationModel: 'deepseek-v4-flash',
-                availableTranslationModels: const <String>[
-                  'deepseek-v4-flash',
-                  'deepseek-v4-pro',
-                ],
-              ),
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        learningSettingsProvider.overrideWith(
+          () => _TestLearningSettingsNotifier(
+            LearningSettingsState.defaults().copyWith(
+              translationProvider: 'DeepSeek',
+              translationModel: 'deepseek-v4-flash',
+              availableTranslationModels: const <String>[
+                'deepseek-v4-flash',
+                'deepseek-v4-pro',
+              ],
             ),
           ),
-        ],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
         child: const MaterialApp(home: SettingsScreen()),
       ),
     );
@@ -375,8 +408,14 @@ void main() {
     tester.view.physicalSize = const Size(1366, 8000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(developerModeProvider.notifier).enable();
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SettingsScreen())),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
     );
     await tester.pumpAndSettle();
     await _scrollToTranslationSettings(tester);
@@ -446,7 +485,7 @@ void main() {
 Future<void> _scrollToTranslationSettings(WidgetTester tester) async {
   for (
     int index = 0;
-    index < 4 && find.text('翻译来源').evaluate().isEmpty;
+    index < 8 && find.text('翻译来源').evaluate().isEmpty;
     index++
   ) {
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));

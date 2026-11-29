@@ -22,7 +22,7 @@ enum AppNavDestination {
     route: '/home/config',
     label: '配置',
     title: '学习配置',
-    subtitle: '词书、水平测试与学习伙伴形象。',
+    subtitle: '词书、学习目标、水平测试与数字人。',
     icon: Icons.tune_outlined,
     activeIcon: Icons.tune,
   ),
