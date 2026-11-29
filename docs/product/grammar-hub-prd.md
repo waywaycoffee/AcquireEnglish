@@ -170,12 +170,25 @@ Dart 加载：`grammarClubGraphProvider`（`features/grammar/data/grammar_club_g
 - 快捷入口：知识图谱 · 情景袋 · 今日语法练习 · AI 解析  
 - 空态：尚无遭遇时展示系统典型骨架 + CTA「去看视频 / 阅读，遇见第一句」
 
-### P2 知识图谱 `/grammar/graph`
+### P2 知识图谱 `/grammar/graph`（可缩放细枝）
 
-- 暗底力导向 / 分层图：中心「句子」→ 词类 / 成分 / 从句三簇  
-- 节点点按进入详情；双指缩放、拖动画布  
-- 图例：灰=未掌握，浅绿=进行中，亮绿=已掌握  
-- 底部抽屉：当前选中节点一句话说明 +「去练习」
+确认图：`exports/grammar-hub/grammar_graph_01_overview_zoomable.jpg` · `grammar_graph_02_zoomed_mastery.jpg`
+
+- **双指缩放 + 拖拽平移**；右下角 `+` / `−` 与「当前缩放 %」  
+- 缩小时：三簇总览（初级简单句 / 中级复句 / 高级简化倒装），只看篇章级掌握  
+- **放大后**：可见章节下每个 `##` 小节节点（如「何时该使用 that？」），圆环显示掌握度；灰 / 浅绿 / 亮绿  
+- 点选节点 → 底部抽屉定义 +「去练习」；已掌握边变绿  
+- 数据：`grammar_club_graph.json` 的 `section` / `related` / `sequence` 边  
+
+### P2b 目录知识 `/grammar` 主列表（与图谱并列）
+
+确认图：`exports/grammar-hub/grammar_catalog_01_parts_tree.jpg` · `grammar_catalog_02_chapter_sections.jpg`
+
+- **目录 ≠ 图谱**：目录是树状大纲（篇 → 章 → 小节），图谱是可缩放关系网  
+- 顶栏切换芯片：`目录` | `图谱`  
+- 篇折叠卡片（1–11 / 12–15 / 16–22）+ 章行掌握环  
+- 点进章 → 小节列表（标绿 / 进行中 / 未掌握）+「开始练习本章」  
+- 脚注：结构来自语法俱乐部；原文外链  
 
 ### P3 知识点详情 `/grammar/node/:id`
 
