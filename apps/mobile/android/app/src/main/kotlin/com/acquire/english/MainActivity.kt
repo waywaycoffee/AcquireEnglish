@@ -25,6 +25,7 @@ import androidx.core.content.FileProvider
 import androidx.documentfile.provider.DocumentFile
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
@@ -68,6 +69,20 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
         ConcurrentHashMap<String, AtomicBoolean>()
     /// Fullscreen video sets this true; otherwise every resume forces portrait.
     private var allowLandscapeFullscreen: Boolean = false
+
+    override fun getCachedEngineId(): String? {
+        return if (FlutterEngineCache.getInstance()
+                .get(AcquireEnglishApplication.ENGINE_ID) != null
+        ) {
+            AcquireEnglishApplication.ENGINE_ID
+        } else {
+            null
+        }
+    }
+
+    override fun shouldDestroyEngineWithHost(): Boolean {
+        return false
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Hard default: portrait. Fullscreen video may temporarily request landscape.
