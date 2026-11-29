@@ -282,6 +282,11 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
   }
 }
 
+/// Pencil video-home / learning-home recommend: 2-column cover cards.
+///
+/// Matches `design/video-module/video-module-confirm.pen` frame 01 and the
+/// `_RecommendTabPreview` cover grid (learning-home polished hierarchy).
+/// Reserve / download stay available via long-press — not trailing chrome.
 class DailyRecommendSection extends ConsumerWidget {
   const DailyRecommendSection({this.limit, super.key});
 
@@ -302,6 +307,72 @@ class DailyRecommendSection extends ConsumerWidget {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
+  Future<void> _showItemActions(
+    BuildContext context,
+    WidgetRef ref,
+    AcquireDailyFeedItemDto item,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (BuildContext sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  item.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                BilibiliCollectionReservation(
+                  key: ValueKey<String>('home-reserve-sheet-${item.watchUrl}'),
+                  source: item.watchUrl,
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    Icons.download_rounded,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                  title: Text(
+                    '下载合集全部视频',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    unawaited(
+                      downloadBilibiliCollectionForWatchUrl(
+                        context,
+                        ref,
+                        watchUrl: item.watchUrl,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
@@ -311,7 +382,7 @@ class DailyRecommendSection extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppDesignTokens.appWhite,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: AppDesignTokens.borderGray),
         ),
         child: Column(
@@ -339,98 +410,168 @@ class DailyRecommendSection extends ConsumerWidget {
         ),
       );
     }
-    final Iterable<AcquireDailyFeedItemDto> items = limit == null ? feed : feed.take(limit!);
-    return Column(
-      children: items
-          .map(
-            (AcquireDailyFeedItemDto item) {
-              final String duration = _formatDuration(item.durationSec);
-              final String tags = item.tags.isEmpty
-                  ? 'B站'
-                  : item.tags.join(' · ');
-              final String subtitle = <String>[
-                if (item.author.isNotEmpty) item.author,
-                if (duration.isNotEmpty) duration,
-                tags,
-              ].join(' · ');
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: ListTile(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: AppDesignTokens.borderGray),
+    final List<AcquireDailyFeedItemDto> items =
+        (limit == null ? feed : feed.take(limit!)).toList(growable: false);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        const double gap = 10;
+        final double cardWidth = (constraints.maxWidth - gap) / 2;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: <Widget>[
+            for (final AcquireDailyFeedItemDto item in items)
+              SizedBox(
+                width: cardWidth,
+                child: _RecommendVideoCoverCard(
+                  item: item,
+                  durationLabel: _formatDuration(item.durationSec),
+                  onTap: () => unawaited(
+                    openEnglishBrowsePreview(context, ref, item: item),
                   ),
-                  tileColor: AppDesignTokens.appWhite,
-                  leading: item.coverUrl == null || item.coverUrl!.isEmpty
-                      ? const CircleAvatar(
-                          backgroundColor: Color(0xFFFB7299),
+                  onLongPress: () => unawaited(
+                    _showItemActions(context, ref, item),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _RecommendVideoCoverCard extends StatelessWidget {
+  const _RecommendVideoCoverCard({
+    required this.item,
+    required this.durationLabel,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final AcquireDailyFeedItemDto item;
+  final String durationLabel;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final String meta = <String>[
+      if (item.author.isNotEmpty) item.author,
+      if (durationLabel.isNotEmpty) durationLabel,
+    ].join(' · ');
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        borderRadius: BorderRadius.circular(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            AspectRatio(
+              aspectRatio: 16 / 10,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    if (item.coverUrl == null || item.coverUrl!.isEmpty)
+                      ColoredBox(
+                        color: AppDesignTokens.borderGray,
+                        child: Icon(
+                          Icons.play_circle_fill_rounded,
+                          color: AppDesignTokens.navAccent,
+                          size: 36,
+                        ),
+                      )
+                    else
+                      Image.network(
+                        item.coverUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => ColoredBox(
+                          color: AppDesignTokens.borderGray,
                           child: Icon(
-                            Icons.play_arrow_rounded,
-                            color: Colors.white,
-                          ),
-                        )
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            item.coverUrl!,
-                            width: 56,
-                            height: 56,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const SizedBox(
-                              width: 56,
-                              height: 56,
-                              child: ColoredBox(
-                                color: Color(0xFFFFE4EC),
-                                child: Icon(
-                                  Icons.play_arrow_rounded,
-                                  color: Color(0xFFFB7299),
-                                ),
-                              ),
-                            ),
+                            Icons.play_circle_fill_rounded,
+                            color: AppDesignTokens.navAccent,
+                            size: 36,
                           ),
                         ),
-                  title: Text(
-                    item.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  subtitle: Text(
-                    subtitle.isEmpty
-                        ? '点此试看本集 · 右侧下载合集'
-                        : '$subtitle · 点此试看本集',
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      BilibiliCollectionReservation(
-                        key: ValueKey<String>('home-reserve-${item.watchUrl}'),
-                        source: item.watchUrl,
                       ),
-                      IconButton(
-                        tooltip: '下载合集全部视频',
-                        icon: const Icon(Icons.download_rounded),
-                        onPressed: () {
-                          unawaited(
-                            downloadBilibiliCollectionForWatchUrl(
-                              context,
-                              ref,
-                              watchUrl: item.watchUrl,
-                            ),
-                          );
-                        },
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: <Color>[
+                            Color(0x00000000),
+                            Color(0x99000000),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
-                  onTap: () {
-                    // Same as 全英可逛: online preview first, then ask if liked.
-                    unawaited(openEnglishBrowsePreview(context, ref, item: item));
-                  },
+                    ),
+                    Positioned(
+                      left: 8,
+                      top: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppDesignTokens.brandGreenDark
+                              .withValues(alpha: 0.92),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          item.tags.isEmpty ? 'i+1' : item.tags.first,
+                          style: const TextStyle(
+                            color: AppDesignTokens.onAccent,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 8,
+                      right: 8,
+                      bottom: 8,
+                      child: Text(
+                        item.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFFF5F5F5),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          height: 1.25,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            },
-          )
-          .toList(growable: false),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+              child: Text(
+                meta.isEmpty ? '点此试看 · 长按更多' : '$meta · 长按更多',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

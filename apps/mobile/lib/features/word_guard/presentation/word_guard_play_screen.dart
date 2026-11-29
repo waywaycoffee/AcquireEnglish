@@ -1070,7 +1070,7 @@ class _ErrorBody extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('返回对战'),
+              child: const Text('返回 Battle'),
             ),
           ],
         ),

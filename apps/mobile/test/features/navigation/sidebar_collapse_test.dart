@@ -22,17 +22,20 @@ Widget _app() => const ProviderScope(
 );
 
 void main() {
-  testWidgets('handle hides and shows sidebar, and persists', (
+  testWidgets('long-press collapses; edge handle restores and persists', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
+    // Open rail: no floating orphan handle (Pencil shell).
+    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsNothing);
 
-    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
+    await tester.longPress(find.text('sidebar'));
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsNothing);
+    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsOneWidget);
     expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(kSidebarCollapsedPrefsKey), isTrue);
@@ -40,6 +43,7 @@ void main() {
     await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
+    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsNothing);
     expect(prefs.getBool(kSidebarCollapsedPrefsKey), isFalse);
   });
 

@@ -260,7 +260,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               ),
               const SizedBox(height: 10),
               _ActionButton(
-                label: '返回对战',
+                label: '返回 Battle',
                 icon: Icons.shield_outlined,
                 primary: false,
                 onTap: () {
