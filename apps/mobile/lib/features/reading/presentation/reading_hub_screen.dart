@@ -16,6 +16,7 @@ import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
 import '../../membership/presentation/member_access_actions.dart';
 import '../../membership/presentation/premium_gate.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
@@ -57,6 +58,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   String? _downloadingId;
   String _searchQuery = '';
   bool _paintReady = false;
+  Widget? _cachedRail;
+  int? _railSig;
 
   @override
   void initState() {
@@ -903,9 +906,21 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     ref.watch(readingColdStartProvider);
     final ReadingLibraryState state = ref.watch(readingLibraryProvider);
     ref.watch(readingNetdiskShelfProvider);
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      identityHashCode(state),
+      _filter,
+      _downloadingId,
+      _searchQuery,
+      widget.selectForStudy,
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
     final List<ReadingDoc> books = _filteredBooks(state);
 
-    return PadScaffold(
+    final Widget built = PadScaffold(
       currentDestination: AppNavDestination.reading,
       showContinueLearning: false,
       body: !state.ready
@@ -937,6 +952,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
               onMoreActions: () => unawaited(_showMoreActions()),
             ),
     );
+    _cachedRail = built;
+    return built;
   }
 }
 

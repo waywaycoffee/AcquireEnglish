@@ -246,14 +246,6 @@ GoRouter goRouter(Ref ref) {
       },
     ).fade(),
     GoRoute(
-      path: '/grammar',
-      builder: (BuildContext context, GoRouterState state) {
-        final int tab =
-            state.uri.queryParameters['tab'] == 'graph' ? 1 : 0;
-        return GrammarHubScreen(initialTab: tab);
-      },
-    ).fade(),
-    GoRoute(
       path: '/grammar/topic/:id',
       builder: (BuildContext context, GoRouterState state) {
         final String id =
@@ -688,17 +680,6 @@ GoRouter goRouter(Ref ref) {
       path: '/phrases/library',
       builder: (BuildContext context, GoRouterState state) =>
           const PhrasesScreen(),
-    ).fade(),
-    GoRoute(
-      path: '/vocab',
-      builder: (BuildContext context, GoRouterState state) {
-        final int tab = switch (state.uri.queryParameters['tab']) {
-          'scene' => 1,
-          'chunk' => 2,
-          _ => 0,
-        };
-        return VocabHubScreen(initialTab: tab);
-      },
     ).fade(),
     GoRoute(
       path: SGRoute.words.route,
@@ -1188,6 +1169,41 @@ StatefulShellRoute _primaryRailShell() {
             path: SGRoute.settings.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(state, const SettingsScreen());
+            },
+          ),
+        ],
+      ),
+      // 词汇 / 语法 used to be sibling fade routes. context.go() left this
+      // shell and disposed every kept-alive catalog. They stay on the rail.
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/vocab',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              final int tab = switch (state.uri.queryParameters['tab']) {
+                'scene' => 1,
+                'chunk' => 2,
+                _ => 0,
+              };
+              return _railPage(
+                state,
+                VocabHubScreen(initialTab: tab),
+              );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/grammar',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              final int tab =
+                  state.uri.queryParameters['tab'] == 'graph' ? 1 : 0;
+              return _railPage(
+                state,
+                GrammarHubScreen(initialTab: tab),
+              );
             },
           ),
         ],

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_ce/hive.dart';
 
 import '../../../router/app_router.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_plan_materials.dart';
@@ -20,9 +21,7 @@ import '../../import_course/presentation/bilibili_collection_reservation.dart';
 import '../../import_course/data/direct_video_collection_download.dart';
 import '../../import_course/data/netdisk_drama_reservation.dart';
 import '../../import_course/data/netdisk_local_download.dart';
-import '../../import_course/domain/bilibili_import.dart';
 import '../../shared/presentation/media/cover_image.dart';
-import '../../drama/domain/drama_course.dart';
 import '../../drama/presentation/drama_hub_screen.dart';
 import '../domain/episode_local_ready.dart';
 import '../../membership/domain/content_access.dart';
@@ -134,6 +133,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   bool editMode = false;
   bool showScrollToTop = false;
   bool _paintReady = false;
+  Widget? _cachedRail;
+  int? _railSig;
   Timer? _biliSearchDebounce;
   bool _biliSearching = false;
   String _biliSearchFor = '';
@@ -578,6 +579,41 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final bool compact = context.isPadCompact;
     final double pagePadding = context.padPagePadding;
     final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
+    final VideoDifficultyState difficultyState = ref.watch(
+      videoDifficultyProvider,
+    );
+    final bool canContinueLearning =
+        ref.watch(continueLearningTargetProvider) != null;
+    final bool roomyTopBar = MediaQuery.sizeOf(context).width >= 1180;
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hashAll(<Object?>[
+      identityHashCode(courses),
+      identityHashCode(difficultyState),
+      showVideoHome,
+      showDetail,
+      showImport,
+      shelfTab.index,
+      query,
+      courseSort.index,
+      cefrFilter,
+      viewMode.index,
+      editMode,
+      showScrollToTop,
+      selectedCourse.id,
+      selectedEpisodeId,
+      episodeSort,
+      canContinueLearning,
+      roomyTopBar,
+      compact,
+      _biliSearching,
+      _biliHits.length,
+      _biliSearchError,
+      widget.selectForStudy,
+    ]);
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
     if (!appliedInitialSelection) {
       if (widget.initialCourseId != null) {
         for (final LibraryCourseData course in courses) {
@@ -598,41 +634,44 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     );
     selectedCourse = currentCourse;
 
-    final VideoDifficultyState difficultyState =
-        ref.watch(videoDifficultyProvider);
-    final List<LibraryCourseData> shelfCourses = courses.where((
-      LibraryCourseData course,
-    ) {
-      final bool isDrama = looksLikeDramaCourse(course);
-      final bool isYoutube = looksLikeYoutubeCourse(course);
-      switch (shelfTab) {
-        case LibraryShelfTab.drama:
-          return isDrama;
-        case LibraryShelfTab.youtube:
-          return isYoutube;
-        case LibraryShelfTab.bilibili:
-          return !isDrama && !isYoutube;
-        case LibraryShelfTab.englishBrowse:
-        case LibraryShelfTab.dubbing:
-          return false;
-      }
-    }).toList(growable: false);
-    final List<LibraryCourseMatch> browsedCourses = browseLibraryCourses(
-      courses: shelfCourses,
-      query: query,
-      sort: courseSort,
-      cefrFilter: cefrFilter,
-      difficultyByCourseId: difficultyState.byCourseId,
-    );
+    final bool catalogWork = !showVideoHome || showDetail || showImport;
+    final List<LibraryCourseData> shelfCourses = catalogWork
+        ? courses.where((LibraryCourseData course) {
+            final bool isDrama = looksLikeDramaCourse(course);
+            final bool isYoutube = looksLikeYoutubeCourse(course);
+            switch (shelfTab) {
+              case LibraryShelfTab.drama:
+                return isDrama;
+              case LibraryShelfTab.youtube:
+                return isYoutube;
+              case LibraryShelfTab.bilibili:
+                return !isDrama && !isYoutube;
+              case LibraryShelfTab.englishBrowse:
+              case LibraryShelfTab.dubbing:
+                return false;
+            }
+          }).toList(growable: false)
+        : const <LibraryCourseData>[];
+    final List<LibraryCourseMatch> browsedCourses = catalogWork
+        ? browseLibraryCourses(
+            courses: shelfCourses,
+            query: query,
+            sort: courseSort,
+            cefrFilter: cefrFilter,
+            difficultyByCourseId: difficultyState.byCourseId,
+          )
+        : const <LibraryCourseMatch>[];
     final List<LibraryCourseData> filteredCourses = browsedCourses
         .map((LibraryCourseMatch match) => match.course)
         .toList(growable: false);
-    selectedCourseIds.removeWhere(
-      (String id) => !courses.any((LibraryCourseData course) => course.id == id),
-    );
-    final List<LibraryEpisodeItem> visibleEpisodes = _visibleEpisodes(
-      selectedCourse,
-    );
+    if (catalogWork) {
+      selectedCourseIds.removeWhere(
+        (String id) => !courses.any((LibraryCourseData course) => course.id == id),
+      );
+    }
+    final List<LibraryEpisodeItem> visibleEpisodes = showDetail
+        ? _visibleEpisodes(selectedCourse)
+        : const <LibraryEpisodeItem>[];
     final LibraryEpisodeItem? activeEpisode = visibleEpisodes.isEmpty
         ? null
         : visibleEpisodes.firstWhere(
@@ -640,11 +679,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             orElse: () => visibleEpisodes.first,
           );
 
-    final bool canContinueLearning =
-        ref.watch(continueLearningTargetProvider) != null;
-    // Compact PadTopBar height cannot fit a second description line.
-    final bool roomyTopBar = MediaQuery.sizeOf(context).width >= 1180;
-    return PadScaffold(
+    final Widget built = PadScaffold(
       // Always show: morphs to「补字幕」while fill jobs run (detail + list).
       showContinueLearning: !widget.selectForStudy,
       showNavigation: !widget.selectForStudy,
@@ -2078,6 +2113,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ],
             ),
     );
+    _cachedRail = built;
+    return built;
   }
 
   Future<void> _showResourceDirectory(LibraryCourseData course) async {

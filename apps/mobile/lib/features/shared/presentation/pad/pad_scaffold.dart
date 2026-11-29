@@ -39,13 +39,15 @@ class PadScaffold extends ConsumerWidget {
     final Size size = MediaQuery.sizeOf(context);
     final bool useIconRail = size.width < 840;
     final Color scaffoldColor = backgroundColor ?? AppDesignTokens.softWhite;
-    final FeatureTourState tour = ref.watch(featureTourProvider);
+    final bool tourActive = ref.watch(
+      featureTourProvider.select((FeatureTourState state) => state.active),
+    );
     final Widget content = _PadBackdrop(
       flatColor: backgroundColor,
       child: Column(
         children: <Widget>[
           if (topBar != null) topBar!,
-          Expanded(child: body),
+          Expanded(child: RepaintBoundary(child: body)),
         ],
       ),
     );
@@ -62,10 +64,10 @@ class PadScaffold extends ConsumerWidget {
           children: <Widget>[
             if (showNavigation)
               useIconRail
-                  ? AppNavRail(
-                      key: tour.active ? FeatureTourKeys.bottomNav : null,
+                    ? AppNavRail(
+                      key: tourActive ? FeatureTourKeys.bottomNav : null,
                       current: currentDestination,
-                      attachTourKeys: tour.active,
+                      attachTourKeys: tourActive,
                     )
                   : PadSidebar(current: currentDestination),
             Expanded(child: content),
@@ -74,7 +76,7 @@ class PadScaffold extends ConsumerWidget {
       ),
     );
 
-    if (!tour.active) {
+    if (!tourActive) {
       return scaffold;
     }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -30,6 +31,8 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
   final Set<int> _loadingChapters = <int>{};
   final Map<int, GrammarChapterDetail> _chapterCache =
       <int, GrammarChapterDetail>{};
+  Widget? _cachedRail;
+  int? _railSig;
 
   @override
   void initState() {
@@ -85,9 +88,25 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
     final AsyncValue<GrammarClubGraph> outlineAsync =
         ref.watch(grammarClubOutlineProvider);
     final Map<String, double> mastery = ref.watch(grammarMasteryProvider);
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      identityHashCode(knowledgeAsync),
+      identityHashCode(outlineAsync),
+      identityHashCode(mastery),
+      _tab,
+      _levelFilter,
+      _examOnly,
+      _expanded.join('|'),
+      _chapterCache.length,
+      _loadingChapters.length,
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
     final int lit = mastery.values.where((double v) => v >= 0.6).length;
 
-    return PadScaffold(
+    final Widget built = PadScaffold(
       currentDestination: AppNavDestination.grammar,
       showContinueLearning: false,
       backgroundColor: GrammarTheme.bg,
@@ -226,6 +245,8 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
         ],
       ),
     );
+    _cachedRail = built;
+    return built;
   }
 }
 

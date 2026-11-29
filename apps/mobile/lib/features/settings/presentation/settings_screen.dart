@@ -14,6 +14,7 @@ import '../../exam/domain/exam_profile.dart';
 import '../../exam/presentation/exam_profile_provider.dart';
 import '../../home/presentation/product_feedback_sheet.dart';
 import '../../membership/presentation/pro_member_badge.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/data/aliyun_speech_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -57,6 +58,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _paintReady = false;
+  Widget? _cachedRail;
+  int? _railSig;
 
   @override
   void initState() {
@@ -105,8 +108,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         _showMessage(context, next.message!);
       }
     });
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      identityHashCode(settings),
+      developerMode,
+      identityHashCode(ttsEngines),
+      identityHashCode(ttsVoices),
+      identityHashCode(updateState),
+      identityHashCode(appVersion),
+      identityHashCode(authSession),
+      compact,
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
 
-    return PadScaffold(
+    final Widget built = PadScaffold(
       currentDestination: AppNavDestination.settings,
       topBar: const PadTopBar(title: '爱快英语', subtitle: '我的'),
       body: ListView(
@@ -1367,6 +1385,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
       ),
     );
+    _cachedRail = built;
+    return built;
   }
 
   Future<void> _confirmReset(BuildContext context, WidgetRef ref) async {
