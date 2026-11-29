@@ -109,6 +109,12 @@ class AdaptivePlacementEngine {
   /// Consecutive corrects that were clearly below the live estimate.
   int easyCorrectStreak = 0;
 
+  /// Lemmas answered correctly (definite「已掌握」seeds).
+  final List<String> knownFromTest = <String>[];
+
+  /// Lemmas marked wrong or 「不认识」(must stay dark / extinguish).
+  final List<String> missedFromTest = <String>[];
+
   /// Posterior mean guessing rate (0–1).
   double get meanGuessRate => _scorer.meanGuess;
 
@@ -211,8 +217,10 @@ class AdaptivePlacementEngine {
       stretchProbes += 1;
     }
 
+    final String lemma = question.word.trim().toLowerCase();
     switch (kind) {
       case PlacementAnswerKind.correct:
+        if (lemma.isNotEmpty) knownFromTest.add(lemma);
         maxCorrectRank = maxCorrectRank == null
             ? question.rank
             : math.max(maxCorrectRank!, question.rank);
@@ -222,11 +230,13 @@ class AdaptivePlacementEngine {
           easyCorrectStreak = 0;
         }
       case PlacementAnswerKind.wrong:
+        if (lemma.isNotEmpty) missedFromTest.add(lemma);
         easyCorrectStreak = 0;
         minIncorrectRank = minIncorrectRank == null
             ? question.rank
             : math.min(minIncorrectRank!, question.rank);
       case PlacementAnswerKind.unknown:
+        if (lemma.isNotEmpty) missedFromTest.add(lemma);
         easyCorrectStreak = 0;
     }
 
@@ -328,8 +338,10 @@ List<PlacementBandPool> parsePlacementBands(List<Map<String, dynamic>> raw) {
   for (final Map<String, dynamic> band in raw) {
     final List<Map<String, dynamic>> items =
         (band['items'] as List<dynamic>? ?? const <dynamic>[])
-            .whereType<Map>()
-            .map((Map row) => Map<String, dynamic>.from(row))
+            .whereType<Map<dynamic, dynamic>>()
+            .map(
+              (Map<dynamic, dynamic> row) => Map<String, dynamic>.from(row),
+            )
             .toList(growable: false);
     if (items.isEmpty) continue;
     final int size = (band['size'] as num?)?.toInt() ?? items.length;
