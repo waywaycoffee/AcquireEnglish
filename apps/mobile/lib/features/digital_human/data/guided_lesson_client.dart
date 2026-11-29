@@ -8,11 +8,28 @@ class GuidedLessonStartResult {
     required this.session,
     required this.script,
     this.pregenVideoKey = '',
+    this.playbackMode = 'degraded',
+    this.videoUrl = '',
+    this.audioUrl = '',
+    this.degraded = true,
+    this.quotaRemaining,
   });
 
   final DhSession session;
   final DhScript script;
   final String pregenVideoKey;
+  final String playbackMode;
+  final String videoUrl;
+  final String audioUrl;
+  final bool degraded;
+  final int? quotaRemaining;
+}
+
+class GuidedLessonQuotaException implements Exception {
+  GuidedLessonQuotaException([this.message = '评测服务暂未开通或今日次数已用完']);
+  final String message;
+  @override
+  String toString() => message;
 }
 
 class GuidedLessonClient {
@@ -45,29 +62,47 @@ class GuidedLessonClient {
     String mode = 'simplex',
     String? scriptId,
   }) async {
-    final Response<dynamic> response = await _dio.post<dynamic>(
-      Uri.parse(_apiBaseUrl)
-          .resolve('api/digital-human/sessions/start')
-          .toString(),
-      data: <String, Object?>{
-        'material_type': materialType,
-        'material_id': materialId,
-        'mode': mode,
-        if (scriptId != null && scriptId.isNotEmpty) 'script_id': scriptId,
-      },
-      options: Options(headers: _headers),
-    );
-    final Map<String, dynamic> map = _asMap(response.data);
-    final Object? sessionRaw = map['session'];
-    final Object? scriptRaw = map['script'];
-    if (sessionRaw is! Map || scriptRaw is! Map) {
-      throw StateError('讲解会话响应异常');
+    try {
+      final Response<dynamic> response = await _dio.post<dynamic>(
+        Uri.parse(_apiBaseUrl)
+            .resolve('api/digital-human/sessions/start')
+            .toString(),
+        data: <String, Object?>{
+          'material_type': materialType,
+          'material_id': materialId,
+          'mode': mode,
+          if (scriptId != null && scriptId.isNotEmpty) 'script_id': scriptId,
+        },
+        options: Options(headers: _headers),
+      );
+      final Map<String, dynamic> map = _asMap(response.data);
+      final Object? sessionRaw = map['session'];
+      final Object? scriptRaw = map['script'];
+      if (sessionRaw is! Map || scriptRaw is! Map) {
+        throw StateError('讲解会话响应异常');
+      }
+      final Object? quotaRaw = map['quota'];
+      int? remaining;
+      if (quotaRaw is Map && quotaRaw['remaining'] is num) {
+        remaining = (quotaRaw['remaining'] as num).toInt();
+      }
+      return GuidedLessonStartResult(
+        session: DhSession.fromJson(Map<String, dynamic>.from(sessionRaw)),
+        script: DhScript.fromJson(Map<String, dynamic>.from(scriptRaw)),
+        pregenVideoKey: '${map['pregen_video_key'] ?? ''}',
+        playbackMode: '${map['playback_mode'] ?? 'degraded'}',
+        videoUrl: '${map['video_url'] ?? ''}',
+        audioUrl: '${map['audio_url'] ?? ''}',
+        degraded: map['degraded'] == true ||
+            '${map['playback_mode'] ?? ''}' == 'degraded',
+        quotaRemaining: remaining,
+      );
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 402) {
+        throw GuidedLessonQuotaException();
+      }
+      rethrow;
     }
-    return GuidedLessonStartResult(
-      session: DhSession.fromJson(Map<String, dynamic>.from(sessionRaw)),
-      script: DhScript.fromJson(Map<String, dynamic>.from(scriptRaw)),
-      pregenVideoKey: '${map['pregen_video_key'] ?? ''}',
-    );
   }
 
   Future<DhSession> completeNode({

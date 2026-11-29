@@ -47,6 +47,11 @@ if [[ -f "$ROOT/data/free_trial_seeds.json" ]]; then
   echo "==> Sync permanent free-trial seed catalog"
   rsync -az "$ROOT/data/free_trial_seeds.json" "$HOST:$PATH_REMOTE/data/free_trial_seeds.json"
 fi
+if [[ -d "$ROOT/data/dh_scripts" ]]; then
+  echo "==> Sync digital-human guided scripts"
+  ssh "$HOST" "mkdir -p '$PATH_REMOTE/data/dh_scripts'"
+  rsync -az "$ROOT/data/dh_scripts/" "$HOST:$PATH_REMOTE/data/dh_scripts/"
+fi
 
 echo "==> restart systemd (skip pip unless FORCE_PIP=1; remote venv is py3.14 and pip may hang)"
 if [[ "${FORCE_PIP:-0}" == "1" ]]; then

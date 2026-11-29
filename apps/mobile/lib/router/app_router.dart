@@ -79,6 +79,7 @@ import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
 import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
+import '../features/learn_loop/presentation/learning_goal_screen.dart';
 import '../features/digital_human/presentation/digital_human_coach_screen.dart';
 import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
 import '../features/words/presentation/server_syllabus_catalog_screen.dart';
@@ -840,6 +841,11 @@ GoRouter goRouter(Ref ref) {
           materialType: type,
         );
       },
+    ).fade(),
+    GoRoute(
+      path: '/learning-goal',
+      builder: (BuildContext context, GoRouterState state) =>
+          const LearningGoalScreen(),
     ).fade(),
     GoRoute(
       path: '/peer-oral',

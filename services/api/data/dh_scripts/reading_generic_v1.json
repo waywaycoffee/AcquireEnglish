@@ -1,0 +1,69 @@
+{
+  "script_id": "reading_generic_v1",
+  "material_type": "reading",
+  "material_id": "generic",
+  "title": "阅读精讲 · 本段导读",
+  "version": 1,
+  "status": "published",
+  "mode_default": "simplex",
+  "duration_hint_sec": 210,
+  "segments": [
+    {
+      "node_id": "intro",
+      "kind": "explain",
+      "title": "先抓主句",
+      "narration": "读一段文字时，先找谁做了什么。主句清楚了，细节才好挂上去。",
+      "board": ["Who + did what?", "先主句，后修饰"],
+      "demo_text": "The story begins with a small problem.",
+      "demo_audio_url": "",
+      "video_url": ""
+    },
+    {
+      "node_id": "shadow1",
+      "kind": "shadow",
+      "title": "跟读示范句",
+      "narration": "请跟读：The story begins with a small problem.",
+      "board": ["跟读目标 ≥ 80 分"],
+      "demo_text": "The story begins with a small problem.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "请跟读这句话",
+        "reference": "The story begins with a small problem.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "quiz1",
+      "kind": "quiz",
+      "title": "轻提问",
+      "narration": "如果要说「故事从一个小问题开始」，你会怎么说？",
+      "board": ["The story begins with a small problem."],
+      "demo_text": "The story begins with a small problem.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "用英文表达「故事从一个小问题开始」",
+        "reference": "The story begins with a small problem.",
+        "score_mode": "text",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "outro",
+      "kind": "summary",
+      "title": "小结",
+      "narration": "回到原文，用同样的方法找主句。需要段落问答可以去 AI 导师。",
+      "board": ["下一步：AI 导师精读本篇"],
+      "demo_text": "",
+      "demo_audio_url": "",
+      "video_url": "",
+      "next_action": {
+        "type": "open_tutor",
+        "label": "去 AI 导师精读",
+        "material_id": "generic"
+      }
+    }
+  ]
+}

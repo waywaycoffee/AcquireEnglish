@@ -7,6 +7,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -35,6 +36,12 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   late final WebViewController _controller;
   bool _ready = false;
   String _status = '正在加载 AI 导师…';
+  String? _tutorSessionId;
+
+  LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
 
   @override
   void initState() {
@@ -52,6 +59,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
         NavigationDelegate(
           onPageFinished: (_) {
             unawaited(_injectContext());
+            unawaited(_ensureTutorSession());
             if (mounted) {
               setState(() {
                 _ready = true;
@@ -62,6 +70,19 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
         ),
       )
       ..loadHtmlString(_harnessHtml);
+  }
+
+  Future<void> _ensureTutorSession() async {
+    if (_tutorSessionId != null) return;
+    try {
+      final Map<String, dynamic> started = await _loop().startTutorSession(
+        materialId: widget.materialId,
+        intent: widget.materialType.isEmpty ? 'general' : widget.materialType,
+      );
+      _tutorSessionId = '${started['session_id'] ?? ''}';
+    } catch (_) {
+      // Quota / offline: harness still usable locally.
+    }
   }
 
   Future<void> _injectContext() async {
@@ -115,14 +136,56 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       if (event == 'quizGenerated' ||
           event == 'wordMarked' ||
           event == 'noteSaved') {
+        unawaited(_persistBridgeEvent(event, map));
         if (!mounted) return;
-        setState(() => _status = '已收到：$event');
+        setState(() => _status = '已同步：$event');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('导师回传 $event（已预留入库）')),
+          SnackBar(content: Text('已写入学习事件：$event')),
         );
       }
     } catch (_) {
       // Ignore malformed bridge payloads.
+    }
+  }
+
+  Future<void> _persistBridgeEvent(
+    String event,
+    Map<String, dynamic> map,
+  ) async {
+    final LearnLoopClient client = _loop();
+    final String materialId =
+        '${map['material_id'] ?? widget.materialId}'.trim();
+    try {
+      if (event == 'quizGenerated') {
+        final Object? items = map['items'];
+        final Map<String, dynamic>? first = items is List && items.isNotEmpty
+            ? (items.first is Map
+                ? Map<String, dynamic>.from(items.first as Map)
+                : null)
+            : null;
+        await client.saveQuizItem(
+          sourceMaterialId: materialId,
+          stem: '${first?['stem'] ?? map['stem'] ?? 'tutor quiz'}',
+          answer: '${first?['answer'] ?? map['answer'] ?? ''}',
+        );
+        return;
+      }
+      final String type = switch (event) {
+        'wordMarked' => 'tutor_word_marked',
+        'noteSaved' => 'tutor_note_saved',
+        _ => 'tutor_event',
+      };
+      await client.postEvent(
+        module: 'tutor',
+        eventType: type,
+        payload: <String, Object?>{
+          'material_id': materialId,
+          'word': '${map['word'] ?? ''}',
+          'session_id': _tutorSessionId ?? '',
+        },
+      );
+    } catch (_) {
+      // Best-effort sync.
     }
   }
 

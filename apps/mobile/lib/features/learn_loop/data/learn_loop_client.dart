@@ -1,0 +1,146 @@
+import 'package:dio/dio.dart';
+
+import '../../../constants/endpoints.dart';
+
+class LearnLoopClient {
+  LearnLoopClient({
+    Dio? dio,
+    String apiBaseUrl = Endpoints.baseUrl,
+    this.authToken = '',
+  })  : _apiBaseUrl = Endpoints.normalizeBaseUrl(apiBaseUrl),
+        _dio = dio ??
+            Dio(
+              BaseOptions(
+                connectTimeout: const Duration(seconds: 20),
+                receiveTimeout: const Duration(seconds: 45),
+              ),
+            );
+
+  final Dio _dio;
+  final String _apiBaseUrl;
+  final String authToken;
+
+  Map<String, String> get _headers => <String, String>{
+        'Accept': 'application/json',
+        if (authToken.trim().isNotEmpty)
+          'Authorization': 'Bearer ${authToken.trim()}',
+      };
+
+  Future<Map<String, dynamic>> postEvent({
+    required String module,
+    required String eventType,
+    Map<String, Object?>? payload,
+    String? eventId,
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/events').toString(),
+      data: <String, Object?>{
+        'module': module,
+        'event_type': eventType,
+        if (payload != null) 'payload': payload,
+        if (eventId != null && eventId.isNotEmpty) 'event_id': eventId,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> levels() async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/levels').toString(),
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<List<Map<String, dynamic>>> goalCatalog() async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/goals/catalog').toString(),
+      options: Options(headers: _headers),
+    );
+    final Map<String, dynamic> map = _asMap(response.data);
+    final Object? items = map['items'];
+    if (items is! List) return const <Map<String, dynamic>>[];
+    return items
+        .whereType<Map<dynamic, dynamic>>()
+        .map(Map<String, dynamic>.from)
+        .toList(growable: false);
+  }
+
+  Future<Map<String, dynamic>> myGoal() async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/goals/me').toString(),
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> setGoal({
+    required String goalCode,
+    bool confirmed = true,
+    String stage = '',
+    String grade = '',
+  }) async {
+    final Response<dynamic> response = await _dio.put<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/goals/me').toString(),
+      data: <String, Object?>{
+        'goal_code': goalCode,
+        'confirmed': confirmed,
+        if (stage.isNotEmpty) 'stage': stage,
+        if (grade.isNotEmpty) 'grade': grade,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> startTutorSession({
+    String materialId = '',
+    String intent = 'general',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/sessions').toString(),
+      data: <String, Object?>{
+        'material_id': materialId,
+        'intent': intent,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> today() async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/today').toString(),
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> saveQuizItem({
+    required String sourceMaterialId,
+    required String stem,
+    String answer = '',
+    String itemType = 'mcq',
+    String level = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/quiz-items').toString(),
+      data: <String, Object?>{
+        'source_material_id': sourceMaterialId,
+        'stem': stem,
+        'answer': answer,
+        'item_type': itemType,
+        if (level.isNotEmpty) 'level': level,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Map<String, dynamic> _asMap(Object? data) {
+    if (data is Map<String, dynamic>) return data;
+    if (data is Map) return Map<String, dynamic>.from(data);
+    throw StateError('unexpected response');
+  }
+}

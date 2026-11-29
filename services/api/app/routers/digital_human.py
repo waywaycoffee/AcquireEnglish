@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
 from app.services import digital_human_scripts as dh
+from app.services import learn_loop as loop
+from app.services.commerce.quotas import QuotaExhausted, consume_quota
 
 router = APIRouter(prefix="/digital-human", tags=["digital-human"])
 
@@ -47,13 +51,15 @@ async def get_script(
     script = dh.load_script(script_id)
     if script is None:
         raise HTTPException(404, "讲解脚本不存在或未发布")
-    return script
+    media = dh.resolve_playback_media(script)
+    return {**script, **media}
 
 
 @router.post("/sessions/start")
 async def start_session(
     body: AnchorIn,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ) -> dict:
     script = dh.resolve_script(
         material_type=body.material_type,
@@ -65,19 +71,50 @@ async def start_session(
             404,
             "该素材暂无讲解脚本，请先在内容页选择已配置的素材",
         )
+    try:
+        quota = await consume_quota(
+            db,
+            int(user.id),
+            "dh_guided_lesson",
+            module_code="digital_human",
+        )
+    except QuotaExhausted as exc:
+        raise HTTPException(
+            status_code=402,
+            detail={
+                "code": "quota_exhausted",
+                "message": "评测服务暂未开通或今日次数已用完，请稍后重试",
+                "quota": exc.status,
+            },
+        ) from exc
     session = dh.start_session(
         user_id=int(user.id),
         script=script,
         mode=body.mode,
     )
+    media = dh.resolve_playback_media(script)
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="dh",
+        event_type="dh_session_start",
+        payload={
+            "session_id": session["session_id"],
+            "script_id": script.get("script_id"),
+            "material_id": script.get("material_id"),
+            "playback_mode": media.get("playback_mode"),
+        },
+        event_id=f"dh_start_{session['session_id']}",
+    )
     return {
         "session": session,
         "script": script,
-        "pregen_video_key": dh.pregen_video_key(
-            str(script.get("material_type") or ""),
-            str(script.get("material_id") or ""),
-            int(script.get("version") or 1),
-        ),
+        "quota": {
+            "remaining": quota.get("remaining"),
+            "limit": quota.get("limit"),
+            "tier": quota.get("tier"),
+        },
+        **media,
     }
 
 
@@ -97,6 +134,7 @@ async def complete_node(
     session_id: str,
     body: CompleteNodeIn,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ) -> dict:
     session = dh.get_session(session_id)
     if session is None or int(session.get("user_id") or 0) != int(user.id):
@@ -110,6 +148,66 @@ async def complete_node(
         )
     except KeyError as exc:
         raise HTTPException(404, "讲解会话不存在") from exc
+
+    script_id = str(updated.get("script_id") or "")
+    if body.score is not None:
+        passed = (
+            bool(body.is_passed)
+            if body.is_passed is not None
+            else float(body.score) >= 80
+        )
+        await loop.upsert_dh_read(
+            db,
+            user_id=int(user.id),
+            script_id=script_id,
+            node_id=body.node_id,
+            score=float(body.score),
+            is_passed=passed,
+        )
+        await loop.ingest_event(
+            db,
+            user_id=int(user.id),
+            module="dh",
+            event_type="dh_read_score",
+            payload={
+                "session_id": session_id,
+                "script_id": script_id,
+                "node_id": body.node_id,
+                "score": body.score,
+                "is_passed": passed,
+                "material_id": updated.get("material_id"),
+            },
+            event_id=f"dh_read_{session_id}_{body.node_id}_{int(body.score)}",
+        )
+    else:
+        await loop.ingest_event(
+            db,
+            user_id=int(user.id),
+            module="dh",
+            event_type="dh_node_complete",
+            payload={
+                "session_id": session_id,
+                "script_id": script_id,
+                "node_id": body.node_id,
+                "material_id": updated.get("material_id"),
+            },
+            event_id=f"dh_node_{session_id}_{body.node_id}",
+        )
+
+    if updated.get("ended_at"):
+        await loop.ingest_event(
+            db,
+            user_id=int(user.id),
+            module="dh",
+            event_type="dh_session_complete",
+            payload={
+                "session_id": session_id,
+                "script_id": script_id,
+                "material_id": updated.get("material_id"),
+                "completed_nodes": updated.get("completed_nodes"),
+            },
+            event_id=f"dh_done_{session_id}",
+        )
     return updated
 
 

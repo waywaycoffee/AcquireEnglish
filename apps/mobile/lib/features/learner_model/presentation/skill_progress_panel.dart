@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../constants/feature_flags.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/learner_skill_profile.dart';
@@ -15,6 +16,35 @@ class SkillProgressPanel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // PRD M4 gray: hide numeric CEFR / radar until learnerLevelVizEnabled.
+    if (!learnerLevelVizEnabled) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '学习目标',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '水平估计仅用于内部选材，暂不展示数值与雷达。可先确认考试目标。',
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            onPressed: () => context.push('/learning-goal'),
+            child: const Text('设定学习目标'),
+          ),
+        ],
+      );
+    }
     final LearnerSkillProfile profile = ref.watch(learnerSkillProfileProvider);
     final List<ProbeAttempt> probes = ref
         .read(learnerSkillProfileProvider.notifier)

@@ -82,6 +82,7 @@ def resolve_script(
             return hit
     mid = (material_id or "").strip().lower()
     mtype = (material_type or "").strip().lower()
+    type_fallback: dict[str, Any] | None = None
     for path in scripts_root().glob("*.json"):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -91,11 +92,42 @@ def resolve_script(
             continue
         if str(payload.get("status") or "") != "published":
             continue
-        if str(payload.get("material_id") or "").lower() != mid:
+        ptype = str(payload.get("material_type") or "").lower()
+        pid = str(payload.get("material_id") or "").lower()
+        if mtype and ptype and ptype != mtype:
             continue
-        if mtype and str(payload.get("material_type") or "").lower() != mtype:
-            continue
-        return payload
+        if pid == mid:
+            return payload
+        # Type-level generic scripts (e.g. reading/generic, word/library).
+        if type_fallback is None and pid in {"generic", "*", "default"}:
+            type_fallback = payload
+        if (
+            type_fallback is None
+            and mtype == "word"
+            and pid
+            and (mid == pid or mid.startswith(pid) or pid in mid)
+        ):
+            type_fallback = payload
+    if type_fallback is not None:
+        # Clone so callers can stamp the real material_id without mutating file.
+        cloned = dict(type_fallback)
+        if mid:
+            cloned = {**cloned, "material_id": material_id}
+        return cloned
+    # Last resort: any published script of the same material_type.
+    if mtype:
+        for path in scripts_root().glob("*.json"):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(payload, dict):
+                continue
+            if str(payload.get("status") or "") != "published":
+                continue
+            if str(payload.get("material_type") or "").lower() != mtype:
+                continue
+            return {**payload, "material_id": material_id or payload.get("material_id")}
     return None
 
 
@@ -223,4 +255,46 @@ def _catalog_row(payload: dict[str, Any]) -> dict[str, Any]:
         "version": version,
         "segment_count": len(payload.get("segments") or []),
         "pregen_video_key": pregen_video_key(mtype, mid, version),
+    }
+
+
+def resolve_playback_media(script: dict[str, Any]) -> dict[str, Any]:
+    """Pregen OSS hit → realtime URL on script → text/board degrade (PRD M2)."""
+    version = int(script.get("version") or 1)
+    mtype = str(script.get("material_type") or "")
+    mid = str(script.get("material_id") or "")
+    key = pregen_video_key(mtype, mid, version)
+    video_url = ""
+    audio_url = ""
+    mode = "degraded"  # text + board only
+    # Explicit URLs on script win as "realtime" fallback.
+    for seg in script.get("segments") or []:
+        if not isinstance(seg, dict):
+            continue
+        if not video_url and str(seg.get("video_url") or "").strip():
+            video_url = str(seg.get("video_url")).strip()
+        if not audio_url and str(seg.get("demo_audio_url") or "").strip():
+            audio_url = str(seg.get("demo_audio_url")).strip()
+    try:
+        from app.services.oss_storage import public_url_for_relative
+
+        pregen = public_url_for_relative(key)
+        if pregen:
+            video_url = pregen
+            mode = "pregen"
+    except Exception:  # noqa: BLE001 — optional OSS
+        pass
+    if mode != "pregen":
+        if video_url:
+            mode = "realtime"
+        elif audio_url:
+            mode = "audio"
+        else:
+            mode = "degraded"
+    return {
+        "playback_mode": mode,
+        "pregen_video_key": key,
+        "video_url": video_url,
+        "audio_url": audio_url,
+        "degraded": mode == "degraded",
     }

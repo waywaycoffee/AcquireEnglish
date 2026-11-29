@@ -1861,3 +1861,131 @@ class CurriculumVocabExtend(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class LearnEvent(Base):
+    """Unified learning event stream (PRD ik_learn_event)."""
+
+    __tablename__ = "learn_events"
+    __table_args__ = (Index("ix_learn_events_user_created", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    module: Mapped[str] = mapped_column(String(32), index=True)  # dh | tutor | …
+    event_type: Mapped[str] = mapped_column(String(64), index=True)
+    payload_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+
+class DhReadRecord(Base):
+    """Digital-human follow-read scores (PRD ik_dh_read_record); best score wins."""
+
+    __tablename__ = "dh_read_records"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "script_id", "node_id", name="uq_dh_read_user_script_node"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    script_id: Mapped[str] = mapped_column(String(120), index=True)
+    node_id: Mapped[str] = mapped_column(String(80), index=True)
+    score: Mapped[float] = mapped_column(Float, default=0)
+    is_passed: Mapped[int] = mapped_column(Integer, default=0)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class TutorSessionRow(Base):
+    """AI tutor session summary (PRD ik_tutor_session)."""
+
+    __tablename__ = "tutor_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    material_id: Mapped[str] = mapped_column(String(120), default="", index=True)
+    intent: Mapped[str] = mapped_column(String(64), default="general")
+    turns: Mapped[int] = mapped_column(Integer, default=0)
+    meta_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class QuizItemRow(Base):
+    """AI-generated quiz items (PRD ik_quiz_item)."""
+
+    __tablename__ = "quiz_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    source_material_id: Mapped[str] = mapped_column(String(120), default="", index=True)
+    item_type: Mapped[str] = mapped_column(String(32), default="mcq")
+    stem: Mapped[str] = mapped_column(Text, default="")
+    answer: Mapped[str] = mapped_column(Text, default="")
+    level: Mapped[str] = mapped_column(String(16), default="")
+    payload_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class UserLevelRow(Base):
+    """Six-dimension learner level estimate (PRD ik_user_level)."""
+
+    __tablename__ = "user_levels"
+    __table_args__ = (
+        UniqueConstraint("user_id", "dimension", name="uq_user_level_dim"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    dimension: Mapped[str] = mapped_column(String(32), index=True)
+    score: Mapped[float] = mapped_column(Float, default=50.0)
+    confidence: Mapped[float] = mapped_column(Float, default=0.2)
+    sample_count: Mapped[int] = mapped_column(Integer, default=0)
+    goal_code: Mapped[str] = mapped_column(String(32), default="")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class UserLearningGoal(Base):
+    """Exam / stage goal for radar target layer (PRD §8.5)."""
+
+    __tablename__ = "user_learning_goals"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Suggested from registration; not used for recommendation until confirmed.
+    suggested_goal_code: Mapped[str] = mapped_column(String(32), default="")
+    goal_code: Mapped[str] = mapped_column(String(32), default="")
+    confirmed: Mapped[int] = mapped_column(Integer, default=0)
+    locked_by_parent: Mapped[int] = mapped_column(Integer, default=0)
+    stage: Mapped[str] = mapped_column(String(32), default="")
+    grade: Mapped[str] = mapped_column(String(32), default="")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

@@ -104,6 +104,8 @@ MODULE_DEFS: list[dict] = [
             "doc_libraries": 5,
             "doc_max_mb": 20,
             "coach_minutes": 120,
+            "dh_guided_day": 20,
+            "tutor_sessions_day": 30,
         },
         "features": {
             "custom_digital_human": True,

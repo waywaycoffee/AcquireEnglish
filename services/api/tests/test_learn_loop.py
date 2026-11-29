@@ -1,0 +1,139 @@
+"""Learn-loop + guided-lesson quota wiring (PRD M2–M4)."""
+
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///./test_learn_loop.db")
+os.environ.setdefault("AUTH_SMS_MOCK", "true")
+
+import pytest
+import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+
+import app.models  # noqa: F401
+from app.database import Base, engine
+from app.main import app as fastapi_app
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def _prepare_db():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.drop_all)
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+
+
+async def _sms_token(client: AsyncClient, phone: str = "13900002222") -> str:
+    send = await client.post("/api/auth/sms/send", json={"phone": phone})
+    assert send.status_code == 200, send.text
+    code = send.json().get("debug_code") or "123456"
+    login = await client.post(
+        "/api/auth/sms/login",
+        json={"phone": phone, "code": code},
+    )
+    assert login.status_code == 200, login.text
+    return login.json()["access_token"]
+
+
+@pytest.mark.asyncio
+async def test_goal_levels_and_events():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client)
+        headers = {"Authorization": f"Bearer {token}"}
+
+        catalog = await client.get("/api/learn-loop/goals/catalog", headers=headers)
+        assert catalog.status_code == 200
+        assert any(i["code"] == "cet4" for i in catalog.json()["items"])
+
+        put = await client.put(
+            "/api/learn-loop/goals/me",
+            headers=headers,
+            json={"goal_code": "cet4", "confirmed": True},
+        )
+        assert put.status_code == 200
+        assert put.json()["goal_code"] == "cet4"
+
+        ev = await client.post(
+            "/api/learn-loop/events",
+            headers=headers,
+            json={
+                "module": "dh",
+                "event_type": "dh_read_score",
+                "payload": {"score": 88, "material_id": "it_turns_out"},
+            },
+        )
+        assert ev.status_code == 200
+        assert ev.json()["deduped"] is False
+
+        levels = await client.get("/api/learn-loop/levels", headers=headers)
+        assert levels.status_code == 200
+        body = levels.json()
+        assert body["viz_allowed"] is False
+        dims = {d["dimension"] for d in body["dimensions"]}
+        assert dims >= {
+            "vocab",
+            "listening",
+            "reading",
+            "speaking",
+            "writing",
+            "grammar",
+        }
+        speaking = next(d for d in body["dimensions"] if d["dimension"] == "speaking")
+        assert speaking["sample_count"] >= 1
+
+        today = await client.get("/api/learn-loop/today", headers=headers)
+        assert today.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_guided_start_consumes_quota_and_degrades():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client, phone="13900003333")
+        headers = {"Authorization": f"Bearer {token}"}
+        start = await client.post(
+            "/api/digital-human/sessions/start",
+            headers=headers,
+            json={
+                "material_type": "chunk",
+                "material_id": "it_turns_out",
+                "mode": "simplex",
+            },
+        )
+        assert start.status_code == 200, start.text
+        data = start.json()
+        assert data["session"]["session_id"]
+        assert data.get("playback_mode") in {
+            "pregen",
+            "realtime",
+            "audio",
+            "degraded",
+        }
+        assert "quota" in data
+
+        # Reading generic fallback by type
+        reading = await client.post(
+            "/api/digital-human/sessions/start",
+            headers=headers,
+            json={
+                "material_type": "reading",
+                "material_id": "doc_any_123",
+                "mode": "simplex",
+            },
+        )
+        assert reading.status_code == 200, reading.text
+        assert reading.json()["script"]["script_id"] == "reading_generic_v1"
+
+
+@pytest.mark.asyncio
+async def test_reading_generic_resolve_unit():
+    from app.services import digital_human_scripts as dh
+
+    script = dh.resolve_script(material_type="reading", material_id="book_xyz")
+    assert script is not None
+    assert script["script_id"] == "reading_generic_v1"
+    assert script["material_id"] == "book_xyz"
+    media = dh.resolve_playback_media(script)
+    assert media["playback_mode"] in {"pregen", "realtime", "audio", "degraded"}

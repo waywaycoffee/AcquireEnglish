@@ -5,10 +5,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/oral_coach_pipeline_client.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../membership/domain/oral_doc_library.dart';
 import '../../membership/domain/oral_explore_entitlements.dart';
 import '../../player/data/pronunciation_providers.dart';
@@ -57,6 +59,95 @@ class _ReadingDigitalHumanBallHostState
   Offset _offset = const Offset(18, 140);
 
   Future<void> _openSheet() async {
+    if (!mounted) return;
+    final String? action = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      showDragHandle: true,
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  '本篇学习',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  leading: Icon(
+                    Icons.record_voice_over_rounded,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                  title: Text(
+                    '数字人精讲',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  subtitle: Text(
+                    '素材锚定讲解 · 跟读回写',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'guided'),
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.school_rounded,
+                    color: AppDesignTokens.primaryBlue,
+                  ),
+                  title: Text(
+                    '问 AI 导师',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  subtitle: Text(
+                    '精读问答 · 出题与笔记',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'tutor'),
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                  title: Text(
+                    '口头提问（自由问）',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'ask'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (!mounted || action == null) return;
+    if (action == 'guided') {
+      await showGuidedLessonLayer(
+        context,
+        materialType: 'reading',
+        materialId: widget.doc.id,
+      );
+      return;
+    }
+    if (action == 'tutor') {
+      context.push(
+        '/ai-tutor?material=${Uri.encodeComponent(widget.doc.id)}'
+        '&type=reading',
+      );
+      return;
+    }
+    await _openAskSheet();
+  }
+
+  Future<void> _openAskSheet() async {
     final OralExploreSnapshot explore =
         await ref.read(oralExploreSnapshotProvider.future);
     final bool allowed = await OralDocLibraryStore.registerDoc(
@@ -79,6 +170,7 @@ class _ReadingDigitalHumanBallHostState
     final ReadingPageQuizBundle? bundle =
         await showModalBottomSheet<ReadingPageQuizBundle>(
       context: context,
+      backgroundColor: AppDesignTokens.appWhite,
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,

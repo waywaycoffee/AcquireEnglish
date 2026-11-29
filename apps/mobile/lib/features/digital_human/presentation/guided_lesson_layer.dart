@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
+import '../../daily_path/data/today_journey_store.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -66,6 +68,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   String? _lastScoreLabel;
   final TextEditingController _duplexInput = TextEditingController();
   String _pullbackHint = '';
+  bool _degraded = false;
+  String _playbackMode = '';
 
   @override
   void initState() {
@@ -103,9 +107,17 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         _script = result.script;
         _session = result.session;
         _index = 0;
-        _state = DhGuideState.explaining;
+        _degraded = result.degraded;
+        _playbackMode = result.playbackMode;
+        _state = result.degraded ? DhGuideState.degraded : DhGuideState.explaining;
       });
-    } catch (e) {
+    } on GuidedLessonQuotaException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _state = DhGuideState.pendingAnchor;
+        _error = e.message;
+      });
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _state = DhGuideState.pendingAnchor;
@@ -140,6 +152,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
           _state = DhGuideState.finished;
           _lastScoreLabel = score == null ? null : '本句 ${score.round()} 分';
         });
+        unawaited(
+          TodayJourneyStore(
+            ref.read(studyAccountProvider),
+            DateTime.now(),
+          ).markOralTrackDone(),
+        );
         return;
       }
       setState(() {
@@ -181,7 +199,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       episodeId: 'dh:${_script?.scriptId ?? ''}:${seg.nodeId}',
       onResult: (PronunciationAssessmentResult result) {
         final double score =
-            (result.suggestedScore ?? result.accuracy).toDouble();
+            (result.suggestedScore ?? result.accuracy ?? 0).toDouble();
         final bool passed = score >= (q?.passScore ?? 80);
         setState(() => _state = DhGuideState.feedback);
         unawaited(_advance(score: score, passed: passed));
@@ -304,8 +322,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_state == DhGuideState.pendingAnchor) {
+      final bool quota = (_error ?? '').contains('次数') ||
+          (_error ?? '').contains('暂未开通');
       return _MessagePane(
-        title: '暂无讲解脚本',
+        title: quota ? '今日次数已用完' : '暂无讲解脚本',
         body: _error ?? '请先在内容页选择已配置的素材。',
         actionLabel: '返回',
         onAction: () => Navigator.of(context).pop(),
@@ -333,6 +353,26 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
       children: <Widget>[
+        if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppDesignTokens.borderGray),
+            ),
+            child: Text(
+              '当前为文字板书讲解（预生成视频未命中）。模式：${_playbackMode.isEmpty ? 'degraded' : _playbackMode}',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 13,
+                height: 1.35,
+              ),
+            ),
+          ),
+        ],
         Text(
           seg.title,
           style: TextStyle(

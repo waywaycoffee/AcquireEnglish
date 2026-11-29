@@ -1,0 +1,53 @@
+{
+  "script_id": "word_library_v1",
+  "material_type": "word",
+  "material_id": "library",
+  "title": "单词精讲 · library",
+  "version": 1,
+  "status": "published",
+  "mode_default": "simplex",
+  "duration_hint_sec": 180,
+  "segments": [
+    {
+      "node_id": "intro",
+      "kind": "explain",
+      "title": "认识 library",
+      "narration": "library 是图书馆，也可以指资料库。今天我们把它放进句子里练一练。",
+      "board": ["library = 图书馆 / 资料库", "a school library"],
+      "demo_text": "I borrowed a book from the library.",
+      "demo_audio_url": "",
+      "video_url": ""
+    },
+    {
+      "node_id": "shadow1",
+      "kind": "shadow",
+      "title": "跟读例句",
+      "narration": "请跟我读：I borrowed a book from the library.",
+      "board": ["跟读目标 ≥ 80 分"],
+      "demo_text": "I borrowed a book from the library.",
+      "demo_audio_url": "",
+      "video_url": "",
+      "question": {
+        "prompt": "请跟读这句话",
+        "reference": "I borrowed a book from the library.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }
+    },
+    {
+      "node_id": "outro",
+      "kind": "summary",
+      "title": "小结",
+      "narration": "记住：go to the library / school library。可以去 AI 导师继续扩词。",
+      "board": ["下一步：问导师相近词 bookstore / museum"],
+      "demo_text": "",
+      "demo_audio_url": "",
+      "video_url": "",
+      "next_action": {
+        "type": "open_tutor",
+        "label": "去 AI 导师深挖本词",
+        "material_id": "library"
+      }
+    }
+  ]
+}
