@@ -1,14 +1,16 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/learn_loop_client.dart';
 
-/// Exam / stage goal picker (PRD §8.5). Targets are not auto-inferred.
+/// Exam / stage goal picker — Home › 配置 › 学习目标 (Pencil confirm).
 class LearningGoalScreen extends ConsumerStatefulWidget {
   const LearningGoalScreen({super.key});
 
@@ -23,6 +25,18 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
   String _selected = '';
   bool _confirmed = false;
   bool _saving = false;
+
+  static const List<Map<String, String>> _fallbackGoals =
+      <Map<String, String>>[
+    <String, String>{'code': 'zhongkao', 'title': '中考'},
+    <String, String>{'code': 'gaokao', 'title': '高考'},
+    <String, String>{'code': 'cet4', 'title': '四级'},
+    <String, String>{'code': 'cet6', 'title': '六级'},
+    <String, String>{'code': 'ielts', 'title': 'IELTS'},
+    <String, String>{'code': 'toefl', 'title': 'TOEFL'},
+    <String, String>{'code': 'ket', 'title': 'KET'},
+    <String, String>{'code': 'pet', 'title': 'PET'},
+  ];
 
   LearnLoopClient _client() => LearnLoopClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
@@ -46,7 +60,11 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
       final Map<String, dynamic> mine = await client.myGoal();
       if (!mounted) return;
       setState(() {
-        _catalog = catalog;
+        _catalog = catalog.isEmpty
+            ? _fallbackGoals
+                .map(Map<String, dynamic>.from)
+                .toList(growable: false)
+            : catalog;
         _selected = '${mine['goal_code'] ?? ''}'.trim();
         _confirmed = mine['confirmed'] == true;
         _loading = false;
@@ -55,13 +73,36 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '请先登录后再设定学习目标。';
+        _catalog = _fallbackGoals
+            .map(Map<String, dynamic>.from)
+            .toList(growable: false);
+        _error = ref.read(authSessionProvider).isLoggedIn
+            ? null
+            : '请先登录后再设定学习目标。';
       });
     }
   }
 
-  Future<void> _save() async {
+  String _shortTitle(Map<String, dynamic> row) {
+    final String code = '${row['code'] ?? ''}'.trim();
+    final String title = '${row['title'] ?? code}'.trim();
+    return switch (code) {
+      'cet4' => '四级',
+      'cet6' => '六级',
+      'ielts' => 'IELTS',
+      'toefl' => 'TOEFL',
+      _ => title.length > 8 ? code.toUpperCase() : title,
+    };
+  }
+
+  Future<void> _save({required bool popAfter}) async {
     if (_selected.isEmpty || _saving) return;
+    if (!ref.read(authSessionProvider).isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('请先登录后再保存学习目标')),
+      );
+      return;
+    }
     setState(() => _saving = true);
     try {
       await _client().setGoal(goalCode: _selected);
@@ -73,6 +114,13 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('学习目标已确认，将用于选材难度（不自动改目标）')),
       );
+      if (popAfter && mounted) {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go('/home/config');
+        }
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -82,111 +130,368 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
     }
   }
 
+  void _later() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home/config');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final Color accent = AppDesignTokens.navAccent;
+    final Color ink = AppDesignTokens.textPrimary;
+    final Color muted = AppDesignTokens.textSecondary;
+    final Color card = AppDesignTokens.appWhite;
+    final Color border = AppDesignTokens.borderGray;
+
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
-        backgroundColor: AppDesignTokens.appWhite,
-        foregroundColor: AppDesignTokens.textPrimary,
-        title: const Text('学习目标'),
+        backgroundColor: AppDesignTokens.softWhite,
+        foregroundColor: ink,
         elevation: 0,
+        title: Text(
+          '学习目标',
+          style: TextStyle(color: ink, fontWeight: FontWeight.w800),
+        ),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      _error!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppDesignTokens.textSecondary),
-                    ),
-                  ),
-                )
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-                  children: <Widget>[
-                    Text(
-                      '选择考试或阶段目标后，系统用它映射雷达目标层；不会根据成绩自动改目标。',
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        height: 1.45,
-                      ),
-                    ),
-                    if (_confirmed && _selected.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 12),
+          : Column(
+              children: <Widget>[
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                    children: <Widget>[
                       Text(
-                        '当前已确认：$_selected',
-                        style: const TextStyle(
-                          color: AppDesignTokens.brandGreen,
-                          fontWeight: FontWeight.w700,
+                        '考试目标会映射到辅导选材，不会自动替你推定水平',
+                        style: TextStyle(
+                          color: muted,
+                          height: 1.45,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: card,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: border),
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: AppDesignTokens.navAccentSoft,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(
+                                Icons.face_retouching_natural_rounded,
+                                color: accent,
+                                size: 28,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                '来自配置 · 影响导师选材',
+                                style: TextStyle(
+                                  color: ink,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (_error != null) ...<Widget>[
+                        const SizedBox(height: 12),
+                        Text(
+                          _error!,
+                          style: TextStyle(color: AppDesignTokens.dangerText),
+                        ),
+                      ],
+                      if (_confirmed && _selected.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 12),
+                        Text(
+                          '当前已确认：$_selected',
+                          style: TextStyle(
+                            color: accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 18),
+                      Text(
+                        '我的目标',
+                        style: TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: <Widget>[
+                          for (final Map<String, dynamic> row in _catalog)
+                            _GoalChip(
+                              label: _shortTitle(row),
+                              selected: '${row['code'] ?? ''}' == _selected,
+                              accent: accent,
+                              ink: ink,
+                              card: card,
+                              border: border,
+                              onTap: () => setState(
+                                () => _selected = '${row['code'] ?? ''}',
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 22),
+                      Text(
+                        '目标层说明',
+                        style: TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                        decoration: BoxDecoration(
+                          color: card,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: border),
+                        ),
+                        child: Column(
+                          children: <Widget>[
+                            Text(
+                              '水平雷达图暂未对全体开放，达到灰度条件后再显示。本页只设定目标，不展示真实分数。',
+                              style: TextStyle(
+                                color: muted,
+                                height: 1.45,
+                                fontSize: 13,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            SizedBox(
+                              height: 140,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: <Widget>[
+                                  CustomPaint(
+                                    size: const Size(140, 140),
+                                    painter: _RadarPlaceholderPainter(
+                                      color: border,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.lock_rounded,
+                                    color: ink.withValues(alpha: 0.85),
+                                    size: 36,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '雷达预览 · 即将开放',
+                              style: TextStyle(
+                                color: muted,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                    const SizedBox(height: 16),
-                    ..._catalog.map((Map<String, dynamic> row) {
-                      final String code = '${row['code'] ?? ''}';
-                      final String title = '${row['title'] ?? code}';
-                      final bool selected = code == _selected;
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Material(
-                          color: AppDesignTokens.appWhite,
-                          borderRadius: BorderRadius.circular(14),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () => setState(() => _selected = code),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 14,
-                              ),
-                              decoration: BoxDecoration(
+                  ),
+                ),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                    child: Column(
+                      children: <Widget>[
+                        SizedBox(
+                          width: double.infinity,
+                          height: 50,
+                          child: FilledButton(
+                            onPressed: _selected.isEmpty || _saving
+                                ? null
+                                : () => unawaited(_save(popAfter: true)),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: accent,
+                              foregroundColor: AppDesignTokens.onAccent,
+                              disabledBackgroundColor:
+                                  accent.withValues(alpha: 0.35),
+                              shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: selected
-                                      ? AppDesignTokens.brandGreen
-                                      : AppDesignTokens.borderGray,
-                                  width: selected ? 1.6 : 1,
-                                ),
                               ),
-                              child: Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Text(
-                                      title,
-                                      style: TextStyle(
-                                        color: AppDesignTokens.textPrimary,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                  if (selected)
-                                    const Icon(
-                                      Icons.check_circle_rounded,
-                                      color: AppDesignTokens.brandGreen,
-                                    ),
-                                ],
+                            ),
+                            child: Text(
+                              _saving ? '保存中…' : '保存并返回配置',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
                               ),
                             ),
                           ),
                         ),
-                      );
-                    }),
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _selected.isEmpty || _saving ? null : _save,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppDesignTokens.brandGreen,
-                        foregroundColor: AppDesignTokens.onAccent,
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      child: Text(_saving ? '保存中…' : '确认目标'),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: OutlinedButton(
+                            onPressed: _later,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: accent,
+                              side: BorderSide(color: accent),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            child: const Text(
+                              '稍后再说',
+                              style: TextStyle(fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          '选定数字人可在配置页另一项设置',
+                          style: TextStyle(color: muted, fontSize: 12),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
+              ],
+            ),
     );
   }
+}
+
+class _GoalChip extends StatelessWidget {
+  const _GoalChip({
+    required this.label,
+    required this.selected,
+    required this.accent,
+    required this.ink,
+    required this.card,
+    required this.border,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final Color accent;
+  final Color ink;
+  final Color card;
+  final Color border;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: card,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          width: 76,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? accent : border,
+              width: selected ? 1.6 : 1,
+            ),
+          ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Center(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: ink,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+              if (selected)
+                Positioned(
+                  right: -2,
+                  top: -2,
+                  child: Icon(Icons.check_circle, size: 16, color: accent),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RadarPlaceholderPainter extends CustomPainter {
+  const _RadarPlaceholderPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset center = Offset(size.width / 2, size.height / 2);
+    final double radius = size.width * 0.42;
+    final Paint stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    for (int ring = 1; ring <= 3; ring++) {
+      final Path path = Path();
+      for (int i = 0; i < 5; i++) {
+        final double angle = -math.pi / 2 + (i * 2 * math.pi / 5);
+        final double rr = radius * ring / 3;
+        final Offset point = Offset(
+          center.dx + rr * math.cos(angle),
+          center.dy + rr * math.sin(angle),
+        );
+        if (i == 0) {
+          path.moveTo(point.dx, point.dy);
+        } else {
+          path.lineTo(point.dx, point.dy);
+        }
+      }
+      path.close();
+      canvas.drawPath(path, stroke);
+    }
+    for (int i = 0; i < 5; i++) {
+      final double angle = -math.pi / 2 + (i * 2 * math.pi / 5);
+      canvas.drawLine(
+        center,
+        Offset(
+          center.dx + radius * math.cos(angle),
+          center.dy + radius * math.sin(angle),
+        ),
+        stroke,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _RadarPlaceholderPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

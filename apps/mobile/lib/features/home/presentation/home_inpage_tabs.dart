@@ -291,6 +291,15 @@ class _SettingsTabPreview extends StatelessWidget {
           icon: Icons.menu_book_rounded,
           title: '设置词书',
           subtitle: '单词 / 短语 / 句型词书',
+          cta: '去配置',
+        ),
+        const SizedBox(height: 10),
+        _ConfigTile(
+          colors: colors,
+          icon: Icons.flag_rounded,
+          title: '学习目标',
+          subtitle: '考试 / 阶段目标 · 用于选材难度',
+          cta: '去设置',
         ),
         const SizedBox(height: 10),
         _ConfigTile(
