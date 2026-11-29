@@ -759,6 +759,54 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                               ),
                             ],
                           HomeInpageTab.settings => <Widget>[
+                              text('学习目标', 16, bold: true),
+                              const SizedBox(height: 8),
+                              Material(
+                                key: const Key('home-learning-goal'),
+                                color: surface,
+                                borderRadius: BorderRadius.circular(16),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(16),
+                                  onTap: () => context.push('/learning-goal'),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 14,
+                                    ),
+                                    child: Row(
+                                      children: <Widget>[
+                                        Icon(
+                                          Icons.flag_rounded,
+                                          color: accent,
+                                          size: 22,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              text('考试 / 阶段目标', 15, bold: true),
+                                              const SizedBox(height: 2),
+                                              text(
+                                                '用于选材难度，不会根据成绩自动改目标',
+                                                12,
+                                                color: muted,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.chevron_right,
+                                          color: accent,
+                                          size: 20,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
                               text('设置词书', 16, bold: true),
                               const SizedBox(height: 8),
                               const LevelVocabBookModules(),
