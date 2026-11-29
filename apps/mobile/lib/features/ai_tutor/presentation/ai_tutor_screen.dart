@@ -11,6 +11,7 @@ import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
@@ -64,8 +65,21 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() => _paintReady = true);
+      // Confirmed tutor home shows the left rail; expand if previously hidden.
+      unawaited(_ensureSidebarExpanded());
       unawaited(_boot());
     });
+  }
+
+  /// Expand rail and re-assert after SharedPreferences may load a saved collapse.
+  Future<void> _ensureSidebarExpanded() async {
+    final SidebarCollapsedNotifier notifier =
+        ref.read(sidebarCollapsedProvider.notifier);
+    await notifier.setCollapsed(false);
+    // Prefs load is async; a second pass wins the race without touching PadScaffold.
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    if (!mounted) return;
+    await notifier.setCollapsed(false);
   }
 
   Future<void> _boot() async {
@@ -305,7 +319,10 @@ class _HeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool wide = MediaQuery.sizeOf(context).width >= 720;
+    // Phone landscape / foldables: side-by-side like the confirmed mock.
+    // Portrait phones still stack, but keep a taller avatar stage.
+    final Size size = MediaQuery.sizeOf(context);
+    final bool wide = size.width >= 600;
     final Widget avatar = _AvatarStage(
       assetPath: persona.assetPath,
       personaName: personaName,
@@ -340,7 +357,10 @@ class _HeroCard extends StatelessWidget {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                SizedBox(height: 220, child: avatar),
+                SizedBox(
+                  height: (size.height * 0.28).clamp(200.0, 280.0),
+                  child: avatar,
+                ),
                 panel,
               ],
             ),
