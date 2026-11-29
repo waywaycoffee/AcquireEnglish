@@ -14,6 +14,7 @@ class WordBookLibraryTheme {
     required this.accent,
     required this.onAccent,
     required this.chip,
+    required this.success,
   });
 
   final Color canvas;
@@ -26,6 +27,9 @@ class WordBookLibraryTheme {
   final Color onAccent;
   final Color chip;
 
+  /// Downloaded / on-shelf badge (teal, readable on cover art).
+  final Color success;
+
   /// Coral AE dark (matches home / learn player).
   static const WordBookLibraryTheme dark = WordBookLibraryTheme(
     canvas: Color(0xFF1A1C20),
@@ -37,6 +41,7 @@ class WordBookLibraryTheme {
     accent: Color(0xFFF26D5B),
     onAccent: Color(0xFFFFFFFF),
     chip: Color(0xFF3D2A28),
+    success: Color(0xFF40C4AA),
   );
 
   /// Light twin (teal accent — same as app light shell).
@@ -50,6 +55,7 @@ class WordBookLibraryTheme {
     accent: Color(0xFF0D9488),
     onAccent: Color(0xFFFFFFFF),
     chip: Color(0xFFCCFBF1),
+    success: Color(0xFF0F766E),
   );
 
   static WordBookLibraryTheme of(BuildContext context) {
