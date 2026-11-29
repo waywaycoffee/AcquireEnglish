@@ -128,8 +128,40 @@ def test_nce_player_serves_curriculum_manifest():
     assert data["source"] == "nce_curriculum"
     assert data["sentences"]
     assert data["lessonId"] == "nce-b4-l1"
+    # No licensed audio in drop yet → play path stays text / Web Speech.
+    assert data.get("tapRead") in {"none", "play_only", "live"}
+    assert data.get("hasMedia") is False
 
     # doc_id path (auth required on /manifest — use curriculum route for anon smoke;
     # parse helper is covered below).
     assert nce.parse_nce_doc_id("nce-b2-l15") == (2, 15)
     assert nce.make_nce_doc_id(1, 3) == "nce-b1-l3"
+
+
+def test_nce_audio_rel_normalizes_to_reading_namespace():
+    assert (
+        nce.normalize_lesson_audio_rel(1, "audio/001.mp3")
+        == "nce/nce-book1/audio/001.mp3"
+    )
+    assert (
+        nce.normalize_lesson_audio_rel(2, "nce/nce-book2/audio/015.wav")
+        == "nce/nce-book2/audio/015.wav"
+    )
+    pack = {
+        "schemaVersion": 1,
+        "book": 1,
+        "lesson": 1,
+        "title": "Excuse Me!",
+        "mode": "timeline",
+        "audioRel": "audio/001.mp3",
+        "tapRead": "play_only",
+        "sentences": [
+            {"id": "0", "en": "Excuse me!", "cn": "对不起！", "start": 0, "end": 0},
+        ],
+    }
+    manifest = nce.lesson_to_player_manifest(pack)
+    assert manifest["audioRel"] == "nce/nce-book1/audio/001.mp3"
+    assert manifest["ossKey"] == "media/reading/nce/nce-book1/audio/001.mp3"
+    assert manifest["hasMedia"] is True
+    assert manifest["tapRead"] == "play_only"
+    assert manifest["mode"] == "timeline"

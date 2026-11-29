@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 36,
+  "title": "Where..",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Dove ERB?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "[o—] Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "RE HD A io] RG",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "7 seven",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Ww",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "wt",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "sitting near",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "jumping off",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "9 nine",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "10 ten 11 eleven 12 twelve",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "RW)",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "mas.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "WES i,",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "WANA ere |",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "flying over",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "ra)",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "sittingon",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "reading in",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p74"
+}

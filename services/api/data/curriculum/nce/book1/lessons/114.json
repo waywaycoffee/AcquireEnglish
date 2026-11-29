@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 114,
+  "title": "I’ve gotnone. RLF ©",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "f=} Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "SS i REHM",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Have you got any I haven’t got any. I haven’t any either.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "chocolate? T’ve got no chocolate. Neither have I.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "I’ve got none.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Have you got any I haven’t got any. l haven’t any either.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "envelopes? I’ve got no envelopes. Neither have I.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "I’ve got none.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Have you got any I've got some.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "cake?",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "x y",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Have you got any I’ve got some. So have I.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "biscuits?",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p234"
+}

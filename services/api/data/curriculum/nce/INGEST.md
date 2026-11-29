@@ -5,7 +5,19 @@
 **Status (2026-11-29):** authorized local drop under `docs/教材/新概念` was extracted into
 `services/api/data/curriculum/nce/book{1,2,4}/` (Book 3 source missing from the drop).
 Re-run: `python tools/nce_curriculum/extract_licensed_drop.py --drop "docs/教材/新概念"`.
-Audio still not packaged — upload to OSS `media/reading/nce/` later.
+Gap fill: `python tools/nce_curriculum/fill_gaps_from_drop.py --drop "docs/教材/新概念"`.
+
+**Audio (2026-11-29):** the same drop still has **no mp3/wav/lrc**. Inventory + wire + OSS stage:
+
+```powershell
+python tools/nce_curriculum/ingest_audio.py --drop "docs/教材/新概念" --dry-run
+# when licensed audio arrives (layout A/B below):
+python tools/nce_curriculum/ingest_audio.py --drop "path\to\audio" --stage tmp/nce_audio_stage --apply
+python tools/nce_curriculum/ingest_audio.py --stage tmp/nce_audio_stage --upload
+```
+
+OSS keys: `media/reading/nce/nce-book{N}/audio/{lesson:03d}.mp3` (Range-friendly progressive MP3; never in APK).
+点读 is **live** only with audio + sentence timings; whole-lesson audio alone is **play_only**.
 
 ## Do not put media in the APK
 

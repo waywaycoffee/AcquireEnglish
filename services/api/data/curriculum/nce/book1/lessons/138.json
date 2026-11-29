@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 138,
+  "title": "if... M8:",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "[a=] Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "TREFBAAMM .",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Gg ae) Sr",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "If you break this window, If you don’t hurry,",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "you'll have to pay for it! ~ we’ li miss the train.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "If he falls, If it rains tomorrow,",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "he’ I hurt himself. we won’t go to the seaside.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "If you feel better, If he sells that car,",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "you can get up. he can buy a new one.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p282"
+}

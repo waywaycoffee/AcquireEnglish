@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 65,
+  "title": "Notababy *#—-*KRF",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "l=} Listen to the tape then answer this question.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Does Jill take the key to the front door?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "TRE, ABGSAM. SRHRASNAN HH?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "FATHER : What are you going to do 1",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "this evening, Jill?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "JILL: I’m going to meet some friends, Dad.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "FATHER: You mustn't come home late. 2",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "You must be home at half past ten.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "JILL: I can’t get home so early, Dad!",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "JILL : Can I have the key",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "to the front door, please?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "FATHER : No, you can’t.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "MOTHER : Jill’s eighteen years old, Tom.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "She’s not a baby.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Give her the key.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "She always comes home early.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "FATHER : Oh, all right!",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "FATHER: Here you are. 5",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "But you mustn’t come home . 5 ES",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "after a quarter past eleven. Wy)",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "Do you hear?",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "JILL : Yes, Dad. ze]",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "JILL: Thanks, Mum. 6",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "MOTHER : That’s all right. Sp)",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "Goodbye. y",
+      "cn": ""
+    },
+    {
+      "id": "25",
+      "en": "Enjoy yourself! ..",
+      "cn": ""
+    },
+    {
+      "id": "26",
+      "en": "JILL : We always enjoy ourselves, Mum.",
+      "cn": ""
+    },
+    {
+      "id": "27",
+      "en": "Bye-bye.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p132"
+}

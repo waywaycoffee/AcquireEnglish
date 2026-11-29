@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 33,
+  "title": "A fine day fax",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "[=] Listen fo the tape then answer this question. Where is the Jones family?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "KKF, AEDS YM RB RAEM LB?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "{t is a fine day today.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "There are some clouds in the sky,",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "but the sun is shining.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Mr. Jones is with his family.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "They are walking over the bridge.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "There are some boats on the river.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Mr. Jones and his wife are looking at them.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Sally is looking at a big ship",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "The ship is going under the bridge.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Tim is looking at an aeroplane.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "The aeroplane is flying over the river.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p68"
+}

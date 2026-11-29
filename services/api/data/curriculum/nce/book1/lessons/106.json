@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 106,
+  "title": "| want you/him/her/them to...",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "RE / te ee He",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Ait oe / tel",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "= Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "FREE AMR «",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "break it drive it lose it cut yourself",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p218"
+}
