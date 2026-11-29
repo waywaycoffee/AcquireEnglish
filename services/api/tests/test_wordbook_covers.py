@@ -44,3 +44,20 @@ def test_registry_cover_attaches_without_rewriting_words(monkeypatch, tmp_path):
     header = sb.book_path("cet4_core").read_text(encoding="utf-8")[:240]
     assert '"coverUrl"' not in header
     assert wc.cover_url_for("missing_book_id") == ""
+    reg.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "items": {
+                    "cet4_core": {
+                        "relative": "wordbook-covers/cet4_core.jpg",
+                        "coverUrl": "",
+                        "source": "miss",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    wc.reset_cover_cache()
+    assert wc.cover_url_for("cet4_core") == ""

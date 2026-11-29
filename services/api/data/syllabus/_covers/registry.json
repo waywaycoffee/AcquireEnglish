@@ -82,9 +82,7 @@
       "source": "ai",
       "title": "四级核心",
       "examTag": "CET4",
-      "bytes": 18986,
-      "updated": 1795921723.0605195,
-      "score": 0
+      "bytes": 18986
     },
     "cet6_core": {
       "relative": "wordbook-covers/cet6_core.jpg",
@@ -92,33 +90,31 @@
       "source": "ai",
       "title": "六级核心",
       "examTag": "CET6",
-      "bytes": 19097,
-      "updated": 1795921725.8424327,
-      "score": 0
+      "bytes": 19097
     },
     "chunks_conversational_1000": {
       "relative": "wordbook-covers/chunks_conversational_1000.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/chunks_conversational_1000.jpg",
+      "source": "ai",
       "title": "口语常用语块 1000",
       "examTag": "CHUNK",
-      "updated": 1795921246.7375476
+      "bytes": 30188
     },
     "chunks_phonics_cvc": {
       "relative": "wordbook-covers/chunks_phonics_cvc.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/chunks_phonics_cvc.jpg",
+      "source": "ai",
       "title": "自然拼读 · CVC 语块",
       "examTag": "CVC",
-      "updated": 1795921247.1560566
+      "bytes": 26859
     },
     "chunks_programmer_weekly": {
       "relative": "wordbook-covers/chunks_programmer_weekly.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/chunks_programmer_weekly.jpg",
+      "source": "ai",
       "title": "程序员每周十句",
       "examTag": "WEEKLY",
-      "updated": 1795921247.5620189
+      "bytes": 22270
     },
     "chunks_phonics_cvce": {
       "relative": "wordbook-covers/chunks_phonics_cvce.jpg",
@@ -126,9 +122,7 @@
       "source": "ai",
       "title": "自然拼读 · CVCe（Magic e）",
       "examTag": "CVCe",
-      "bytes": 30069,
-      "updated": 1795921731.1948886,
-      "score": 0
+      "bytes": 30069
     },
     "chunks_programmer_speak": {
       "relative": "wordbook-covers/chunks_programmer_speak.jpg",
@@ -136,9 +130,7 @@
       "source": "ai",
       "title": "程序员口语句型（Crazily Speak）",
       "examTag": "SPEAK",
-      "bytes": 39784,
-      "updated": 1795921734.2215424,
-      "score": 0
+      "bytes": 39784
     },
     "curriculum_k12": {
       "relative": "wordbook-covers/curriculum_k12.jpg",
@@ -146,9 +138,7 @@
       "source": "ai",
       "title": "义务教育课标适配",
       "examTag": "K12",
-      "bytes": 26131,
-      "updated": 1795921738.5220568,
-      "score": 0
+      "bytes": 26131
     },
     "chunks_superword_safe": {
       "relative": "wordbook-covers/chunks_superword_safe.jpg",
@@ -156,9 +146,7 @@
       "source": "ai",
       "title": "短句习语精选",
       "examTag": "IDIOM",
-      "bytes": 22041,
-      "updated": 1795921742.39229,
-      "score": 0
+      "bytes": 22041
     },
     "daily_patterns": {
       "relative": "wordbook-covers/daily_patterns.jpg",
@@ -166,9 +154,7 @@
       "source": "ai",
       "title": "日常口语句型",
       "examTag": "PATTERN",
-      "bytes": 23966,
-      "updated": 1795921745.336301,
-      "score": 0
+      "bytes": 23966
     },
     "fce_core": {
       "relative": "wordbook-covers/fce_core.jpg",
@@ -176,9 +162,7 @@
       "source": "ai",
       "title": "剑桥 FCE 适配",
       "examTag": "FCE",
-      "bytes": 21948,
-      "updated": 1795921747.82553,
-      "score": 0
+      "bytes": 21948
     },
     "foundation_ipa_48": {
       "relative": "wordbook-covers/foundation_ipa_48.jpg",
@@ -186,9 +170,7 @@
       "source": "ai",
       "title": "国际音标 48 音素",
       "examTag": "IPA48",
-      "bytes": 23910,
-      "updated": 1795921752.6347134,
-      "score": 0
+      "bytes": 23910
     },
     "foundation_ipa_cmudict_phones": {
       "relative": "wordbook-covers/foundation_ipa_cmudict_phones.jpg",
@@ -196,9 +178,7 @@
       "source": "ai",
       "title": "CMUdict 音素 ↔ IPA",
       "examTag": "CMU",
-      "bytes": 24120,
-      "updated": 1795921754.7408009,
-      "score": 0
+      "bytes": 24120
     },
     "foundation_ipa_sheffield_listening": {
       "relative": "wordbook-covers/foundation_ipa_sheffield_listening.jpg",
@@ -206,9 +186,7 @@
       "source": "ai",
       "title": "IPA 听辨路线（Sheffield）",
       "examTag": "LISTEN",
-      "bytes": 32777,
-      "updated": 1795921758.8700848,
-      "score": 0
+      "bytes": 32777
     },
     "foundation_phonics_categories": {
       "relative": "wordbook-covers/foundation_phonics_categories.jpg",
@@ -216,9 +194,7 @@
       "source": "ai",
       "title": "自然拼读 · 16 类路线图",
       "examTag": "MAP",
-      "bytes": 30231,
-      "updated": 1795921770.4698977,
-      "score": 0
+      "bytes": 30231
     },
     "foundation_ipa_vowel_drill": {
       "relative": "wordbook-covers/foundation_ipa_vowel_drill.jpg",
@@ -226,9 +202,7 @@
       "source": "ai",
       "title": "IPA 元音听辨卡",
       "examTag": "VOWEL",
-      "bytes": 25108,
-      "updated": 1795921762.4001064,
-      "score": 0
+      "bytes": 25108
     },
     "foundation_phonics_combos": {
       "relative": "wordbook-covers/foundation_phonics_combos.jpg",
@@ -236,9 +210,7 @@
       "source": "ai",
       "title": "自然拼读 · 字母组合",
       "examTag": "COMBO",
-      "bytes": 27614,
-      "updated": 1795921766.4082732,
-      "score": 0
+      "bytes": 27614
     },
     "foundation_ipa_crash_course": {
       "relative": "wordbook-covers/foundation_ipa_crash_course.jpg",
@@ -246,9 +218,7 @@
       "source": "ai",
       "title": "IPA Crash Course 课纲",
       "examTag": "IPACourse",
-      "bytes": 29342,
-      "updated": 1795921777.309916,
-      "score": 0
+      "bytes": 29342
     },
     "foundation_phonics_helper_course": {
       "relative": "wordbook-covers/foundation_phonics_helper_course.jpg",
@@ -256,9 +226,7 @@
       "source": "ai",
       "title": "自然拼读 · 拼音迁移课纲",
       "examTag": "PINYIN",
-      "bytes": 32652,
-      "updated": 1795921774.1185641,
-      "score": 0
+      "bytes": 32652
     },
     "foundation_phonics_irregulars": {
       "relative": "wordbook-covers/foundation_phonics_irregulars.jpg",
@@ -266,9 +234,7 @@
       "source": "ai",
       "title": "自然拼读 · 例外规则",
       "examTag": "EXCEPT",
-      "bytes": 27622,
-      "updated": 1795921782.2694995,
-      "score": 0
+      "bytes": 27622
     },
     "foundation_phonics_word_groups": {
       "relative": "wordbook-covers/foundation_phonics_word_groups.jpg",
@@ -276,9 +242,7 @@
       "source": "ai",
       "title": "自然拼读 · 拼写练习词",
       "examTag": "SPELL",
-      "bytes": 29170,
-      "updated": 1795921785.8173225,
-      "score": 0
+      "bytes": 29170
     },
     "foundation_phonics_rules_100": {
       "relative": "wordbook-covers/foundation_phonics_rules_100.jpg",
@@ -286,9 +250,7 @@
       "source": "ai",
       "title": "自然拼读 · 100+ 规则",
       "examTag": "RULES",
-      "bytes": 30156,
-      "updated": 1795921786.6689653,
-      "score": 0
+      "bytes": 30156
     },
     "foundation_phonics_sentences": {
       "relative": "wordbook-covers/foundation_phonics_sentences.jpg",
@@ -296,9 +258,7 @@
       "source": "ai",
       "title": "自然拼读 · 跟读例句",
       "examTag": "PHONICS",
-      "bytes": 28705,
-      "updated": 1795921793.843797,
-      "score": 0
+      "bytes": 28705
     },
     "gaokao_core": {
       "relative": "wordbook-covers/gaokao_core.jpg",
@@ -306,9 +266,7 @@
       "source": "ai",
       "title": "高考核心",
       "examTag": "GK",
-      "bytes": 17456,
-      "updated": 1795921793.2218876,
-      "score": 0
+      "bytes": 17456
     },
     "highfreq_1000": {
       "relative": "wordbook-covers/highfreq_1000.jpg",
@@ -316,9 +274,7 @@
       "source": "ai",
       "title": "常用 1000 词",
       "examTag": "HF1K",
-      "bytes": 20188,
-      "updated": 1795921797.6736066,
-      "score": 0
+      "bytes": 20188
     },
     "highfreq_2000": {
       "relative": "wordbook-covers/highfreq_2000.jpg",
@@ -326,9 +282,7 @@
       "source": "ai",
       "title": "常用 2000 词",
       "examTag": "HF2K",
-      "bytes": 20918,
-      "updated": 1795921801.4141712,
-      "score": 0
+      "bytes": 20918
     },
     "ielts_core": {
       "relative": "wordbook-covers/ielts_core.jpg",
@@ -336,9 +290,7 @@
       "source": "ai",
       "title": "雅思核心",
       "examTag": "IELTS",
-      "bytes": 18494,
-      "updated": 1795921804.9357016,
-      "score": 0
+      "bytes": 18494
     },
     "highfreq_3000": {
       "relative": "wordbook-covers/highfreq_3000.jpg",
@@ -346,9 +298,7 @@
       "source": "ai",
       "title": "常用 3000 词",
       "examTag": "HF3K",
-      "bytes": 20093,
-      "updated": 1795921812.1553574,
-      "score": 0
+      "bytes": 20093
     },
     "junior_high_core": {
       "relative": "wordbook-covers/junior_high_core.jpg",
@@ -356,9 +306,7 @@
       "source": "ai",
       "title": "初中核心",
       "examTag": "JH",
-      "bytes": 18149,
-      "updated": 1795921809.2074666,
-      "score": 0
+      "bytes": 18149
     },
     "kaoyan_core": {
       "relative": "wordbook-covers/kaoyan_core.jpg",
@@ -366,9 +314,7 @@
       "source": "ai",
       "title": "考研核心",
       "examTag": "KY",
-      "bytes": 18125,
-      "updated": 1795921813.35435,
-      "score": 0
+      "bytes": 18125
     },
     "lilinji_00402371f2e2123f": {
       "relative": "wordbook-covers/lilinji_00402371f2e2123f.jpg",
@@ -376,9 +322,7 @@
       "source": "ai",
       "title": "2020黄皮书考研二大纲词汇背诵宝典",
       "examTag": "KY",
-      "bytes": 39664,
-      "updated": 1795921818.531893,
-      "score": 0
+      "bytes": 39664
     },
     "ket_core": {
       "relative": "wordbook-covers/ket_core.jpg",
@@ -386,313 +330,311 @@
       "source": "ai",
       "title": "剑桥 KET 适配",
       "examTag": "KET",
-      "bytes": 23229,
-      "updated": 1795921819.881811,
-      "score": 0
+      "bytes": 23229
     },
     "lilinji_00785e3e3e4dea29": {
       "relative": "wordbook-covers/lilinji_00785e3e3e4dea29.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_00785e3e3e4dea29.jpg",
+      "source": "ai",
       "title": "星火最新高考词汇必背乱序版",
       "examTag": "GK",
-      "updated": 1795921257.8907464
+      "bytes": 36176
     },
     "lilinji_00b3608774069e1b": {
       "relative": "wordbook-covers/lilinji_00b3608774069e1b.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_00b3608774069e1b.jpg",
+      "source": "ai",
       "title": "十天搞定考研词汇便携版（第3版）",
       "examTag": "KY",
-      "updated": 1795921258.458187
+      "bytes": 37714
     },
     "lilinji_0087134689093e27": {
       "relative": "wordbook-covers/lilinji_0087134689093e27.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0087134689093e27.jpg",
+      "source": "ai",
       "title": "新托福听力词汇小伴侣",
       "examTag": "TOEFL",
-      "updated": 1795921258.7718408
+      "bytes": 28594
     },
     "lilinji_00c2f7859625093a": {
       "relative": "wordbook-covers/lilinji_00c2f7859625093a.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_00c2f7859625093a.jpg",
+      "source": "ai",
       "title": "BMC-SAT核心单词顺序版",
       "examTag": "SAT",
-      "updated": 1795921258.8435392
+      "bytes": 32254
     },
     "lilinji_01527b61f65bf5c2": {
       "relative": "wordbook-covers/lilinji_01527b61f65bf5c2.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_01527b61f65bf5c2.jpg",
+      "source": "ai",
       "title": "2021恋练有词考研英语词汇",
       "examTag": "KY",
-      "updated": 1795921259.6125522
+      "bytes": 35852
     },
     "lilinji_00ed64cacb69e41d": {
       "relative": "wordbook-covers/lilinji_00ed64cacb69e41d.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_00ed64cacb69e41d.jpg",
+      "source": "ai",
       "title": "人教版一年级起点二年级上",
       "examTag": "PEP",
-      "updated": 1795921259.8892806
+      "bytes": 29880
     },
     "lilinji_01773c8c0480b20b": {
       "relative": "wordbook-covers/lilinji_01773c8c0480b20b.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_01773c8c0480b20b.jpg",
+      "source": "ai",
       "title": "六级词汇便携版",
       "examTag": "CET6",
-      "updated": 1795921259.9883275
+      "bytes": 26620
     },
     "lilinji_01b7e2f99b0c50df": {
       "relative": "wordbook-covers/lilinji_01b7e2f99b0c50df.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_01b7e2f99b0c50df.jpg",
+      "source": "ai",
       "title": "湘少版三年级起点三年级下",
       "examTag": "PEP",
-      "updated": 1795921260.2945018
+      "bytes": 31054
     },
     "lilinji_02dd4b41495cd152": {
       "relative": "wordbook-covers/lilinji_02dd4b41495cd152.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_02dd4b41495cd152.jpg",
+      "source": "ai",
       "title": "新世纪大学英语综合教程1（第二版）",
       "examTag": "COLLEGE",
-      "updated": 1795921260.6398938
+      "bytes": 39033
     },
     "lilinji_037852ddf6bb9890": {
       "relative": "wordbook-covers/lilinji_037852ddf6bb9890.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_037852ddf6bb9890.jpg",
+      "source": "ai",
       "title": "考研词汇乱序便携版",
       "examTag": "KY",
-      "updated": 1795921261.044673
+      "bytes": 27636
     },
     "lilinji_0380c56c23f3b7c9": {
       "relative": "wordbook-covers/lilinji_0380c56c23f3b7c9.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0380c56c23f3b7c9.jpg",
+      "source": "ai",
       "title": "北师大版三年级起点六年级上",
       "examTag": "PEP",
-      "updated": 1795921261.384665
+      "bytes": 33012
     },
     "lilinji_03a350f15221bdda": {
       "relative": "wordbook-covers/lilinji_03a350f15221bdda.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_03a350f15221bdda.jpg",
+      "source": "ai",
       "title": "大学生英语竞赛C类本科生核心词汇2000",
       "examTag": "COLLEGE",
-      "updated": 1795921261.6515386
+      "bytes": 46678
     },
     "lilinji_04aef6bf88392e5e": {
       "relative": "wordbook-covers/lilinji_04aef6bf88392e5e.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_04aef6bf88392e5e.jpg",
+      "source": "ai",
       "title": "六级词汇分频精讲速记",
       "examTag": "CET6",
-      "updated": 1795921262.0130057
+      "bytes": 30271
     },
     "lilinji_0532c1dff727ceab": {
       "relative": "wordbook-covers/lilinji_0532c1dff727ceab.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0532c1dff727ceab.jpg",
+      "source": "ai",
       "title": "北师大版高中英语选修模块10",
       "examTag": "SH",
-      "updated": 1795921262.7269819
+      "bytes": 35742
     },
     "lilinji_052cb5d62f1d44c7": {
       "relative": "wordbook-covers/lilinji_052cb5d62f1d44c7.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_052cb5d62f1d44c7.jpg",
+      "source": "ai",
       "title": "托业词汇正序版",
       "examTag": "TOEIC",
-      "updated": 1795921263.1304586
+      "bytes": 23400
     },
     "lilinji_0567aa8ddf4fb27b": {
       "relative": "wordbook-covers/lilinji_0567aa8ddf4fb27b.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0567aa8ddf4fb27b.jpg",
+      "source": "ai",
       "title": "职称英语考试词汇袋着走",
       "examTag": "OTHER",
-      "updated": 1795921263.9074361
+      "bytes": 34766
     },
     "lilinji_0637cae09701bcfa": {
       "relative": "wordbook-covers/lilinji_0637cae09701bcfa.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0637cae09701bcfa.jpg",
+      "source": "ai",
       "title": "郭崇兴考研精读版",
       "examTag": "KY",
-      "updated": 1795921264.2470963
+      "bytes": 27537
     },
     "lilinji_0577ff3843a95eed": {
       "relative": "wordbook-covers/lilinji_0577ff3843a95eed.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0577ff3843a95eed.jpg",
+      "source": "ai",
       "title": "星火抗遗忘高考词汇3500",
       "examTag": "GK",
-      "updated": 1795921264.2664893
+      "bytes": 31562
     },
     "lilinji_057e6c91fe135ef2": {
       "relative": "wordbook-covers/lilinji_057e6c91fe135ef2.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_057e6c91fe135ef2.jpg",
+      "source": "ai",
       "title": "广东版三年级起点四年级下",
       "examTag": "PEP",
-      "updated": 1795921264.605577
+      "bytes": 30983
     },
     "lilinji_06c760bf820dd33d": {
       "relative": "wordbook-covers/lilinji_06c760bf820dd33d.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_06c760bf820dd33d.jpg",
+      "source": "ai",
       "title": "思思大王考研单词一笑而过（第2版）",
       "examTag": "KY",
-      "updated": 1795921265.1000967
+      "bytes": 39100
     },
     "lilinji_071a44d2d9ba5a52": {
       "relative": "wordbook-covers/lilinji_071a44d2d9ba5a52.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_071a44d2d9ba5a52.jpg",
+      "source": "ai",
       "title": "考拉进阶4级词汇周计划",
       "examTag": "CET6",
-      "updated": 1795921265.4367502
+      "bytes": 31534
     },
     "lilinji_066a2a486112bacb": {
       "relative": "wordbook-covers/lilinji_066a2a486112bacb.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_066a2a486112bacb.jpg",
+      "source": "ai",
       "title": "鲁科版五四学制四年级下册",
       "examTag": "PEP",
-      "updated": 1795921265.4635847
+      "bytes": 32821
     },
     "lilinji_074663625a993b7a": {
       "relative": "wordbook-covers/lilinji_074663625a993b7a.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_074663625a993b7a.jpg",
+      "source": "ai",
       "title": "2017陈正康考研分频第2版",
       "examTag": "KY",
-      "updated": 1795921265.8273141
+      "bytes": 35551
     },
     "lilinji_0783a59820ad37f8": {
       "relative": "wordbook-covers/lilinji_0783a59820ad37f8.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0783a59820ad37f8.jpg",
+      "source": "ai",
       "title": "人教版高中英语5 - 必修",
       "examTag": "SH",
-      "updated": 1795921266.1684241
+      "bytes": 29000
     },
     "lilinji_079ed5cc2f76e2e3": {
       "relative": "wordbook-covers/lilinji_079ed5cc2f76e2e3.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_079ed5cc2f76e2e3.jpg",
+      "source": "ai",
       "title": "21世纪大学英语综合教程3（S版）",
       "examTag": "COLLEGE",
-      "updated": 1795921266.9234388
+      "bytes": 38679
     },
     "lilinji_078d03311218557a": {
       "relative": "wordbook-covers/lilinji_078d03311218557a.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_078d03311218557a.jpg",
+      "source": "ai",
       "title": "北京版一年级起点三年级上",
       "examTag": "PEP",
-      "updated": 1795921267.1071699
+      "bytes": 30344
     },
     "lilinji_0846e0292269e5c3": {
       "relative": "wordbook-covers/lilinji_0846e0292269e5c3.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0846e0292269e5c3.jpg",
+      "source": "ai",
       "title": "2020刘晓艳你还在背“单”词吗",
       "examTag": "KY",
-      "updated": 1795921268.2244833
+      "bytes": 38957
     },
     "lilinji_096c64e3b4971abc": {
       "relative": "wordbook-covers/lilinji_096c64e3b4971abc.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_096c64e3b4971abc.jpg",
+      "source": "ai",
       "title": "2015华研专四词汇突破8000",
       "examTag": "TEM4",
-      "updated": 1795921268.6214342
+      "bytes": 32695
     },
     "lilinji_088519ad5efdc1be": {
       "relative": "wordbook-covers/lilinji_088519ad5efdc1be.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_088519ad5efdc1be.jpg",
+      "source": "ai",
       "title": "英语（一）自学教程",
       "examTag": "COLLEGE",
-      "updated": 1795921268.7128599
+      "bytes": 24472
     },
     "lilinji_092a3926918ecdc4": {
       "relative": "wordbook-covers/lilinji_092a3926918ecdc4.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_092a3926918ecdc4.jpg",
+      "source": "ai",
       "title": "2020华研考研英语一念念不忘基础本",
       "examTag": "KY",
-      "updated": 1795921268.9661567
+      "bytes": 40128
     },
     "lilinji_098883abdde2e8de": {
       "relative": "wordbook-covers/lilinji_098883abdde2e8de.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_098883abdde2e8de.jpg",
+      "source": "ai",
       "title": "2019考研英语词汇红宝书",
       "examTag": "KY",
-      "updated": 1795921269.8241074
+      "bytes": 30616
     },
     "lilinji_0af14b3d0825eb73": {
       "relative": "wordbook-covers/lilinji_0af14b3d0825eb73.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0af14b3d0825eb73.jpg",
+      "source": "ai",
       "title": "鲁科版五四学制三年级下册",
       "examTag": "PEP",
-      "updated": 1795921270.1422212
+      "bytes": 33396
     },
     "lilinji_09fc969164bafd7e": {
       "relative": "wordbook-covers/lilinji_09fc969164bafd7e.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_09fc969164bafd7e.jpg",
+      "source": "ai",
       "title": "专八词汇正序版",
       "examTag": "TEM8",
-      "updated": 1795921270.1564217
+      "bytes": 22929
     },
     "lilinji_0a43ab54cdc6b69e": {
       "relative": "wordbook-covers/lilinji_0a43ab54cdc6b69e.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0a43ab54cdc6b69e.jpg",
+      "source": "ai",
       "title": "沪教版牛津英语九年级上册",
       "examTag": "JH",
-      "updated": 1795921270.5248609
+      "bytes": 33266
     },
     "lilinji_0b0e7e67d5323e4c": {
       "relative": "wordbook-covers/lilinji_0b0e7e67d5323e4c.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0b0e7e67d5323e4c.jpg",
+      "source": "ai",
       "title": "2017恋练有词考研词组背多分",
       "examTag": "KY",
-      "updated": 1795921271.016057
+      "bytes": 36331
     },
     "lilinji_0b3a5fd30795a233": {
       "relative": "wordbook-covers/lilinji_0b3a5fd30795a233.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0b3a5fd30795a233.jpg",
+      "source": "ai",
       "title": "JOIN版剑桥小学英语三年级上册",
       "examTag": "PEP",
-      "updated": 1795921271.3630302
+      "bytes": 36552
     },
     "lilinji_0af82782d046ea16": {
       "relative": "wordbook-covers/lilinji_0af82782d046ea16.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0af82782d046ea16.jpg",
+      "source": "ai",
       "title": "人教版三年级起点五年级上",
       "examTag": "PEP",
-      "updated": 1795921271.4837294
+      "bytes": 34738
     },
     "lilinji_0c016634dff0ea50": {
       "relative": "wordbook-covers/lilinji_0c016634dff0ea50.jpg",
-      "coverUrl": "",
-      "source": "miss",
+      "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/lilinji_0c016634dff0ea50.jpg",
+      "source": "ai",
       "title": "2019恋练有词考研英语词汇",
       "examTag": "KY",
-      "updated": 1795921272.035534
+      "bytes": 33662
     },
     "lilinji_0c0d66a612bf99b3": {
       "relative": "wordbook-covers/lilinji_0c0d66a612bf99b3.jpg",
