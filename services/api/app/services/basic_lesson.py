@@ -1,0 +1,548 @@
+"""AI 导师基础课：一次 DeepSeek → scene JSON → 数字人节点脚本."""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import uuid
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from app.services import basic_lesson_store as store
+from app.services.llm_env import resolve_deepseek
+
+log = logging.getLogger(__name__)
+
+_PROMPT = """你是爱快英语 AI 导师的课件编排器。根据给定素材与目标词，生成一节「基础课」课件。
+
+# 硬性约束
+1. 只输出 JSON，不要 Markdown 围栏或闲聊。
+2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice。
+3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
+4. 讲解用简洁中文，例句用英文；不要编造与素材无关的长文。
+5. 目标词尽量出现在 board / demo_text / reference 中。
+
+# 输出格式
+{{
+  "title": "今日基础课标题",
+  "goal": "本节学习目标（一句中文）",
+  "scene_list": [
+    {{
+      "id": "s1",
+      "type": "lecture",
+      "mic_state": "off",
+      "title": "认识用法",
+      "narration": "中文讲解旁白",
+      "board": ["要点1", "要点2"],
+      "demo_text": "English example sentence."
+    }},
+    {{
+      "id": "s2",
+      "type": "quiz_spoken",
+      "mic_state": "on",
+      "title": "跟读",
+      "narration": "请跟读这句。",
+      "board": ["跟读 ≥ 80"],
+      "demo_text": "English example sentence.",
+      "question": {{
+        "prompt": "请跟读这句话",
+        "reference": "English example sentence.",
+        "score_mode": "pronunciation",
+        "pass_score": 80
+      }}
+    }}
+  ]
+}}
+"""
+
+
+def _today() -> str:
+    return datetime.now(timezone.utc).astimezone().date().isoformat()
+
+
+def parse_assign_date(raw: str | None) -> str:
+    if not raw or not str(raw).strip():
+        return _today()
+    text = str(raw).strip()
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError:
+        return _today()
+
+
+def _norm_words(words: list[str] | None) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for item in words or []:
+        w = re.sub(r"[^a-zA-Z'-]+", "", str(item or "").strip().lower())
+        if len(w) < 2 or w in seen:
+            continue
+        seen.add(w)
+        out.append(w)
+        if len(out) >= 12:
+            break
+    return out
+
+
+def adapt_scenes_to_dh_script(
+    *,
+    lesson_id: str,
+    title: str,
+    material_type: str,
+    material_id: str,
+    scene_list: list[dict[str, Any]],
+    words: list[str],
+    source: str = "deepseek",
+    goal: str = "",
+) -> dict[str, Any]:
+    """Map doc scene_list → existing DH segments (lecture→explain, spoken→shadow/quiz)."""
+    scenes = [s for s in scene_list if isinstance(s, dict)]
+    if not scenes:
+        scenes = _fallback_scenes(
+            material_type=material_type,
+            material_id=material_id,
+            words=words,
+        )
+        source = "fallback"
+
+    segments: list[dict[str, Any]] = []
+    for i, raw in enumerate(scenes):
+        stype = str(raw.get("type") or raw.get("kind") or "lecture").strip().lower()
+        mic = str(raw.get("mic_state") or "off").strip().lower()
+        if mic not in {"on", "off"}:
+            mic = "on" if stype in {"quiz_spoken", "quiz_choice", "shadow", "quiz"} else "off"
+
+        if stype in {"lecture", "explain", "summary"}:
+            kind = "summary" if stype == "summary" else "explain"
+            if mic == "on":
+                kind = "shadow"
+        elif stype in {"quiz_spoken", "shadow"}:
+            kind = "shadow"
+        elif stype in {"quiz_choice", "quiz"}:
+            kind = "quiz"
+        else:
+            kind = "explain" if mic == "off" else "shadow"
+
+        node_id = str(raw.get("id") or raw.get("node_id") or f"scene_{i + 1}").strip()
+        node_id = re.sub(r"[^a-zA-Z0-9_\-]+", "_", node_id)[:80] or f"scene_{i + 1}"
+        title_s = str(raw.get("title") or "").strip()[:80] or f"环节 {i + 1}"
+        narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
+        demo_text = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
+        board_raw = raw.get("board")
+        board: list[str] = []
+        if isinstance(board_raw, list):
+            board = [str(x).strip()[:120] for x in board_raw if str(x).strip()][:8]
+        elif isinstance(board_raw, str) and board_raw.strip():
+            board = [board_raw.strip()[:120]]
+
+        audio_url = str(
+            raw.get("audio_url") or raw.get("demo_audio_url") or ""
+        ).strip()
+
+        question = None
+        q_raw = raw.get("question")
+        if isinstance(q_raw, dict):
+            reference = str(
+                q_raw.get("reference") or demo_text or ""
+            ).strip()[:500]
+            prompt = str(q_raw.get("prompt") or "").strip()[:400]
+            if not prompt and kind in {"shadow", "quiz"}:
+                prompt = "请跟读这句话" if kind == "shadow" else "用英语回答"
+            if reference or prompt:
+                question = {
+                    "prompt": prompt or "请开口练习",
+                    "reference": reference or demo_text,
+                    "score_mode": str(q_raw.get("score_mode") or "pronunciation"),
+                    "pass_score": int(q_raw.get("pass_score") or 80),
+                }
+        elif kind in {"shadow", "quiz"} and (demo_text or narration):
+            question = {
+                "prompt": "请跟读这句话" if kind == "shadow" else "用英语回答",
+                "reference": demo_text or narration[:200],
+                "score_mode": "pronunciation" if kind == "shadow" else "text",
+                "pass_score": 80,
+            }
+
+        if not narration:
+            narration = title_s if kind == "explain" else f"请完成：{title_s}"
+
+        seg: dict[str, Any] = {
+            "node_id": node_id,
+            "kind": kind,
+            "title": title_s,
+            "narration": narration,
+            "board": board,
+            "demo_text": demo_text,
+            "demo_audio_url": audio_url,
+            "video_url": str(raw.get("video_url") or "").strip(),
+            "mic_state": mic,
+        }
+        if question:
+            seg["question"] = question
+        segments.append(seg)
+
+    # Ensure last node is summary-ish when missing.
+    kinds = {str(s.get("kind")) for s in segments}
+    if "summary" not in kinds and len(segments) >= 3:
+        mid = material_id or "today"
+        segments.append(
+            {
+                "node_id": "outro",
+                "kind": "summary",
+                "title": "小结",
+                "narration": f"今天围绕「{mid}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
+                "board": (words[:4] if words else [mid]),
+                "demo_text": "",
+                "demo_audio_url": "",
+                "video_url": "",
+                "mic_state": "off",
+                "next_action": {
+                    "type": "open_tutor",
+                    "label": "继续文字答疑",
+                    "material_id": material_id,
+                },
+            }
+        )
+
+    return {
+        "script_id": lesson_id,
+        "lesson_id": lesson_id,
+        "material_type": material_type or "chunk",
+        "material_id": material_id or "today_basic",
+        "title": title or "今日基础课",
+        "version": 1,
+        "status": "published",
+        "mode_default": "simplex",
+        "duration_hint_sec": max(180, 45 * len(segments)),
+        "source": source,
+        "goal": goal,
+        "target_words": words,
+        "scene_list": scenes,
+        "segments": segments,
+    }
+
+
+def _fallback_scenes(
+    *,
+    material_type: str,
+    material_id: str,
+    words: list[str],
+) -> list[dict[str, Any]]:
+    mid = (material_id or "today").strip() or "today"
+    label = mid.replace("_", " ")
+    focus = words[0] if words else label
+    example = f"It turns out that {focus} matters." if "turn" in mid else (
+        f"I use '{focus}' in daily English."
+    )
+    if material_type == "word":
+        example = f"Remember the word '{focus}' and use it today."
+    board = [f"{focus} · 今日焦点"] + [w for w in words[:4] if w != focus]
+    return [
+        {
+            "id": "s1",
+            "type": "lecture",
+            "mic_state": "off",
+            "title": "认识今日焦点",
+            "narration": f"今天的基础课围绕「{label}」。先听懂用法，再开口跟读。",
+            "board": board,
+            "demo_text": example,
+        },
+        {
+            "id": "s2",
+            "type": "quiz_spoken",
+            "mic_state": "on",
+            "title": "跟读例句",
+            "narration": "请跟我读这一句。",
+            "board": ["跟读目标 ≥ 80 分"],
+            "demo_text": example,
+            "question": {
+                "prompt": "请跟读这句话",
+                "reference": example,
+                "score_mode": "pronunciation",
+                "pass_score": 80,
+            },
+        },
+        {
+            "id": "s3",
+            "type": "lecture",
+            "mic_state": "off",
+            "title": "换个说法",
+            "narration": f"把「{focus}」放进你自己的生活场景里说一遍，先听示范。",
+            "board": [f"用 {focus} 造一句"],
+            "demo_text": f"Today I practiced {focus}.",
+        },
+        {
+            "id": "s4",
+            "type": "quiz_spoken",
+            "mic_state": "on",
+            "title": "开口练习",
+            "narration": "现在轮到你说：用今天的焦点造一句英文。",
+            "board": ["说完即可继续"],
+            "demo_text": f"Today I practiced {focus}.",
+            "question": {
+                "prompt": f"用 {focus} 说一句英文",
+                "reference": f"Today I practiced {focus}.",
+                "score_mode": "pronunciation",
+                "pass_score": 70,
+            },
+        },
+        {
+            "id": "s5",
+            "type": "lecture",
+            "mic_state": "off",
+            "title": "小结",
+            "narration": f"记住「{label}」的核心用法，明天基础课我们继续巩固。",
+            "board": board[:3],
+            "demo_text": "",
+        },
+    ]
+
+
+def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
+    if not isinstance(payload, dict):
+        return None
+    title = str(payload.get("title") or "").strip()[:80] or "今日基础课"
+    goal = str(payload.get("goal") or "").strip()[:200]
+    scenes = payload.get("scene_list") or payload.get("scenes") or []
+    if not isinstance(scenes, list) or len(scenes) < 3:
+        return None
+    cleaned: list[dict[str, Any]] = []
+    for i, row in enumerate(scenes[:8]):
+        if not isinstance(row, dict):
+            continue
+        stype = str(row.get("type") or "lecture").strip().lower()
+        if stype not in {"lecture", "quiz_spoken", "quiz_choice", "explain", "shadow", "quiz", "summary"}:
+            stype = "lecture"
+        cleaned.append(
+            {
+                "id": str(row.get("id") or f"s{i + 1}")[:40],
+                "type": stype,
+                "mic_state": str(row.get("mic_state") or ("on" if "quiz" in stype else "off")),
+                "title": str(row.get("title") or f"环节 {i + 1}")[:80],
+                "narration": str(row.get("narration") or "")[:2000],
+                "board": row.get("board") if isinstance(row.get("board"), list) else [],
+                "demo_text": str(row.get("demo_text") or "")[:500],
+                "question": row.get("question") if isinstance(row.get("question"), dict) else None,
+                "audio_url": str(row.get("audio_url") or "").strip(),
+            }
+        )
+    if len(cleaned) < 3:
+        return None
+    return {"title": title, "goal": goal, "scene_list": cleaned}
+
+
+async def _call_deepseek(
+    *,
+    material_type: str,
+    material_id: str,
+    words: list[str],
+    level: str,
+    extra_context: str,
+) -> dict[str, Any] | None:
+    llm = resolve_deepseek()
+    if not llm.get("key"):
+        return None
+    user_msg = (
+        f"material_type={material_type}\n"
+        f"material_id={material_id}\n"
+        f"level={level or 'zhongkao'}\n"
+        f"target_words={json.dumps(words, ensure_ascii=False)}\n"
+        f"extra={extra_context[:800]}\n"
+        "请生成今日基础课 scene_list。"
+    )
+    try:
+        async with httpx.AsyncClient(timeout=50.0) as client:
+            response = await client.post(
+                f"{llm['base']}/chat/completions",
+                headers={"Authorization": f"Bearer {llm['key']}"},
+                json={
+                    "model": llm["model"],
+                    "temperature": 0.45,
+                    "max_tokens": 1800,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": _PROMPT},
+                        {"role": "user", "content": user_msg},
+                    ],
+                },
+            )
+            response.raise_for_status()
+            content = response.json()["choices"][0]["message"]["content"]
+        return _normalize_llm_payload(json.loads(content))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("basic_lesson DeepSeek failed: %s", exc)
+        return None
+
+
+async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str, Any]:
+    """Best-effort lecture TTS → OSS course/lessons/...; never fails the lesson."""
+    from app.config import settings
+
+    if not (settings.dashscope_api_key or "").strip():
+        return script
+    try:
+        from app.services.oss_storage import oss_configured, put_file, public_url_for_relative
+        from app.services.reading_aliyun import QwenAudioTts
+    except Exception:  # noqa: BLE001
+        return script
+
+    segments = script.get("segments")
+    if not isinstance(segments, list):
+        return script
+
+    tts = QwenAudioTts(settings.dashscope_api_key)
+    use_oss = oss_configured()
+    cache_root = Path(settings.media_cache_dir).expanduser() / "course" / "lessons" / lesson_id
+    cache_root.mkdir(parents=True, exist_ok=True)
+
+    for i, seg in enumerate(segments):
+        if not isinstance(seg, dict):
+            continue
+        if str(seg.get("demo_audio_url") or "").strip():
+            continue
+        kind = str(seg.get("kind") or "")
+        # Prefer pregen for lecture narrations; shadow demo optional.
+        text = ""
+        if kind in {"explain", "summary"}:
+            text = str(seg.get("narration") or "").strip()
+        elif kind in {"shadow", "quiz"}:
+            text = str(seg.get("demo_text") or "").strip()
+        if len(text) < 4:
+            continue
+        # Cap length for latency.
+        text = text[:280]
+        rel = f"course/lessons/{lesson_id}/scene_{i + 1}.mp3"
+        local = cache_root / f"scene_{i + 1}.mp3"
+        try:
+            await tts.synthesize(text, str(local))
+            if not local.is_file() or local.stat().st_size < 64:
+                continue
+            url = ""
+            if use_oss:
+                put_file(rel, local, content_type="audio/mpeg")
+                url = public_url_for_relative(rel) or ""
+            if not url:
+                # Local media serve fallback.
+                base = (settings.media_public_base or "").rstrip("/")
+                url = f"{base}/media/{rel}" if base else ""
+            if url:
+                seg["demo_audio_url"] = url
+        except Exception as exc:  # noqa: BLE001
+            log.info("basic_lesson TTS skip scene %s: %s", i + 1, exc)
+            continue
+    return script
+
+
+async def generate_basic_lesson(
+    *,
+    user_id: int,
+    material_type: str = "chunk",
+    material_id: str = "",
+    words: list[str] | None = None,
+    level: str = "",
+    extra_context: str = "",
+    assign_date: str | None = None,
+    force_regenerate: bool = False,
+    with_tts: bool = True,
+) -> dict[str, Any]:
+    day = parse_assign_date(assign_date)
+    mtype = (material_type or "chunk").strip()[:40] or "chunk"
+    mid = (material_id or "today_basic").strip()[:120] or "today_basic"
+    word_list = _norm_words(words)
+    if mid and mid not in word_list and re.search(r"[a-zA-Z]", mid):
+        # Use material id tokens as soft focus when client sent no words.
+        token = re.sub(r"[^a-zA-Z'-]+", " ", mid).strip().lower()
+        for part in token.split():
+            if part not in word_list and len(part) >= 2:
+                word_list.append(part)
+            if len(word_list) >= 6:
+                break
+
+    if not force_regenerate:
+        cached = store.get_today_lesson(
+            user_id=user_id,
+            assign_date=day,
+            material_type=mtype,
+            material_id=mid,
+        )
+        if cached and cached.get("script"):
+            script = cached["script"]
+            return {
+                "lesson_id": cached["lesson_id"],
+                "script_id": cached["lesson_id"],
+                "title": cached.get("title") or script.get("title") or "今日基础课",
+                "assign_date": day,
+                "material_type": mtype,
+                "material_id": mid,
+                "script": script,
+                "scene_list": cached.get("scene_list") or script.get("scene_list") or [],
+                "words": cached.get("words") or word_list,
+                "source": cached.get("source") or "cache",
+                "cached": True,
+            }
+
+    llm_payload = await _call_deepseek(
+        material_type=mtype,
+        material_id=mid,
+        words=word_list,
+        level=level,
+        extra_context=extra_context,
+    )
+    source = "deepseek"
+    if llm_payload is None:
+        source = "fallback"
+        llm_payload = {
+            "title": f"今日基础课 · {mid}",
+            "goal": f"能听懂并跟读「{mid}」相关例句",
+            "scene_list": _fallback_scenes(
+                material_type=mtype,
+                material_id=mid,
+                words=word_list,
+            ),
+        }
+
+    lesson_id = f"basic_{uuid.uuid4().hex[:16]}"
+    script = adapt_scenes_to_dh_script(
+        lesson_id=lesson_id,
+        title=str(llm_payload.get("title") or f"今日基础课 · {mid}"),
+        material_type=mtype,
+        material_id=mid,
+        scene_list=list(llm_payload.get("scene_list") or []),
+        words=word_list,
+        source=source,
+        goal=str(llm_payload.get("goal") or ""),
+    )
+
+    if with_tts:
+        script = await _maybe_attach_tts(script, lesson_id)
+
+    saved = store.save_lesson(
+        lesson_id=lesson_id,
+        user_id=user_id,
+        assign_date=day,
+        material_type=mtype,
+        material_id=mid,
+        title=str(script.get("title") or "今日基础课"),
+        script=script,
+        scene_list=list(script.get("scene_list") or llm_payload.get("scene_list") or []),
+        words=word_list,
+        source=source,
+    )
+    return {
+        "lesson_id": lesson_id,
+        "script_id": lesson_id,
+        "title": saved.get("title") or script.get("title"),
+        "assign_date": day,
+        "material_type": mtype,
+        "material_id": mid,
+        "script": script,
+        "scene_list": saved.get("scene_list") or [],
+        "words": word_list,
+        "source": source,
+        "cached": False,
+        "goal": script.get("goal") or "",
+    }

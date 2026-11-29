@@ -9,6 +9,7 @@ import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/guided_lesson_client.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../navigation/presentation/sidebar_collapsed_provider.dart';
@@ -41,6 +42,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   bool _paintReady = false;
   bool _booting = true;
   bool _preferGuided = true;
+  bool _basicBusy = false;
   Map<String, dynamic>? _today;
   late TutorFocusMaterial _focus;
   List<TutorFocusMaterial> _starters = TutorFocusMaterial.catalog;
@@ -150,6 +152,53 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     unawaited(context.push(uri.toString()));
   }
 
+  Future<void> _startTodayBasicLesson() async {
+    if (_basicBusy) return;
+    final String token = ref.read(authSessionProvider).accessToken.trim();
+    if (token.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('请先登录后再开始今日基础课')),
+      );
+      return;
+    }
+    setState(() => _basicBusy = true);
+    try {
+      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
+        materialType: _focus.materialType,
+        materialId: _focus.materialId,
+        words: <String>[_focus.materialId],
+        extraContext: _focus.label,
+        withTts: true,
+      );
+      final String scriptId =
+          '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
+      if (!mounted) return;
+      if (scriptId.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('基础课生成失败，请稍后重试')),
+        );
+        return;
+      }
+      await showGuidedLessonLayer(
+        context,
+        materialType: _focus.materialType,
+        materialId: _focus.materialId,
+        scriptId: scriptId,
+      );
+      if (!mounted) return;
+      await _refreshToday();
+    } catch (e) {
+      if (!mounted) return;
+      final String msg = '$e'.contains('402') || '$e'.contains('quota')
+          ? '评测服务暂未开通或今日次数已用完，请稍后重试'
+          : '基础课暂不可用，请稍后重试';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } finally {
+      if (mounted) setState(() => _basicBusy = false);
+    }
+  }
+
   void _openMaterials() {
     unawaited(
       context.push(
@@ -250,6 +299,10 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       },
                       onChangeFocus: _openMaterials,
                       onStart: () => _openSession(guidedFirst: _preferGuided),
+                      onStartBasic: _basicBusy
+                          ? null
+                          : () => unawaited(_startTodayBasicLesson()),
+                      basicBusy: _basicBusy,
                     ),
                     const SizedBox(height: 14),
                     _TodayLoopStrip(
@@ -306,6 +359,8 @@ class _HeroCard extends StatelessWidget {
     required this.onToggleMode,
     required this.onChangeFocus,
     required this.onStart,
+    this.onStartBasic,
+    this.basicBusy = false,
   });
 
   final DigitalHumanPersona persona;
@@ -316,6 +371,8 @@ class _HeroCard extends StatelessWidget {
   final ValueChanged<bool> onToggleMode;
   final VoidCallback onChangeFocus;
   final VoidCallback onStart;
+  final VoidCallback? onStartBasic;
+  final bool basicBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -334,6 +391,8 @@ class _HeroCard extends StatelessWidget {
       onToggleMode: onToggleMode,
       onChangeFocus: onChangeFocus,
       onStart: onStart,
+      onStartBasic: onStartBasic,
+      basicBusy: basicBusy,
     );
 
     return Container(
@@ -450,6 +509,8 @@ class _FocusPanel extends StatelessWidget {
     required this.onToggleMode,
     required this.onChangeFocus,
     required this.onStart,
+    this.onStartBasic,
+    this.basicBusy = false,
   });
 
   final TutorFocusMaterial focus;
@@ -457,6 +518,8 @@ class _FocusPanel extends StatelessWidget {
   final ValueChanged<bool> onToggleMode;
   final VoidCallback onChangeFocus;
   final VoidCallback onStart;
+  final VoidCallback? onStartBasic;
+  final bool basicBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -547,24 +610,51 @@ class _FocusPanel extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: onStart,
+              onPressed: basicBusy ? null : onStartBasic,
               style: FilledButton.styleFrom(
                 backgroundColor: AppDesignTokens.navAccent,
                 foregroundColor: AppDesignTokens.onAccent,
+                disabledBackgroundColor:
+                    AppDesignTokens.navAccent.withValues(alpha: 0.45),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
-              child: const Text(
-                '开始今日辅导',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+              child: Text(
+                basicBusy ? '正在生成今日基础课…' : '开始今日基础课',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: onStart,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppDesignTokens.textPrimary,
+                side: BorderSide(color: AppDesignTokens.borderGray),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(
+                preferGuided ? '素材精讲跟读' : '文字答疑',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
               ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            '同一素材同时驱动精讲跟读与文字答疑，不是脱离数字人的纯聊天。',
+            '基础课：云端一次生成课件 → 数字人逐段讲解跟读。精讲/答疑仍锚定同一焦点素材。',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 11,

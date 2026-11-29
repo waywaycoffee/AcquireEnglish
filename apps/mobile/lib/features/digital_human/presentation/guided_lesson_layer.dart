@@ -172,6 +172,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             DateTime.now(),
           ).markOralTrackDone(),
         );
+        unawaited(_emitBasicLessonComplete());
         unawaited(_loadTodayAfterFinish());
         return;
       }
@@ -220,6 +221,32 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       ).today();
       if (!mounted) return;
       setState(() => _todayAfter = today);
+    } catch (_) {}
+  }
+
+  Future<void> _emitBasicLessonComplete() async {
+    final DhScript? script = _script;
+    final DhSession? session = _session;
+    if (script == null) return;
+    final String sid = script.scriptId;
+    // Generated basic lessons use ids like basic_xxxxxxxx.
+    if (!sid.startsWith('basic_')) return;
+    try {
+      await LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      ).postEvent(
+        module: 'tutor',
+        eventType: 'basic_lesson_complete',
+        eventId: 'basic_done_${session?.sessionId ?? sid}',
+        payload: <String, Object?>{
+          'lesson_id': sid,
+          'script_id': sid,
+          'material_id': script.materialId,
+          'material_type': script.materialType,
+          'session_id': session?.sessionId ?? '',
+        },
+      );
     } catch (_) {}
   }
 
@@ -287,7 +314,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (spoken.isEmpty || _speaking) return;
     setState(() => _speaking = true);
     try {
-      await _speakUtterance(spoken);
+      // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
+      final String? recorded = (seg.kind == 'explain' || seg.kind == 'summary') &&
+              seg.demoAudioUrl.trim().isNotEmpty
+          ? seg.demoAudioUrl.trim()
+          : null;
+      await _speakUtterance(spoken, recordedUrl: recorded);
     } catch (_) {
     } finally {
       if (mounted) setState(() => _speaking = false);
