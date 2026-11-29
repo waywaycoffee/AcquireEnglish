@@ -736,7 +736,6 @@ class _ReadingHomeCategoriesViewState
 }
 
 class _SectionHeader extends StatelessWidget {
-class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.title,
     this.onMore,

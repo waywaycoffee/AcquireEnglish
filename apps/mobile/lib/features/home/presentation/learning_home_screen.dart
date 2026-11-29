@@ -12,6 +12,7 @@ import '../../drama/data/drama_cover_cache.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../onboarding/presentation/feature_tour_provider.dart';
 import '../../onboarding/presentation/onboarding_provider.dart'; // readOnboardingCompletedSync
 import '../../onboarding/data/feature_tour_prefs.dart';
@@ -27,6 +28,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
+import 'learning_dashboard_provider.dart';
 import 'widgets/today_activity_card.dart';
 import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
