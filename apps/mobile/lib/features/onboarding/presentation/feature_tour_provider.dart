@@ -26,8 +26,8 @@ class FeatureTourStepCopy {
 const List<FeatureTourStepCopy> kFeatureTourCopy =
     <FeatureTourStepCopy>[
   FeatureTourStepCopy(
-    title: '最近看过',
-    body: '看过的视频和文章会出现在这里，方便接着上次继续学。',
+    title: '今日复习 · 近期看过',
+    body: '到期复习、错题和场景掌握都在这里；下方近期看过可接着续播续读。',
   ),
   FeatureTourStepCopy(
     title: '视频',

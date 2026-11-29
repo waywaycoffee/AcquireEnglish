@@ -7,24 +7,17 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
 import '../../daily_review/domain/daily_review.dart';
-import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../digital_human/presentation/digital_human_picker.dart';
 import '../../drama/data/drama_cover_cache.dart';
-import '../../exam/domain/exam_profile.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../learner_model/domain/learner_skill_profile.dart';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
-import '../../library/presentation/library_catalog_provider.dart';
-import '../../library/presentation/library_mock_data.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../onboarding/presentation/auth_guide_keys.dart';
-import '../../onboarding/presentation/feature_tour_keys.dart';
 import '../../onboarding/presentation/feature_tour_provider.dart';
 import '../../onboarding/presentation/onboarding_provider.dart'; // readOnboardingCompletedSync
 import '../../onboarding/data/feature_tour_prefs.dart';
-import '../../player/presentation/learning_resume_provider.dart';
 import '../../reading/data/reading_iplus1.dart';
 import '../../reading/domain/reading_doc.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
@@ -39,11 +32,9 @@ import '../../sync/presentation/daily_feed_provider.dart';
 import '../../words/presentation/estimated_vocabulary_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
-import 'learning_dashboard_provider.dart';
 import 'widgets/today_activity_card.dart';
-import 'pad_home_screen.dart' show DailyRecommendSection, RecentCourses;
+import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
-import 'widgets/continue_learning_poster.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/level_vocab_book_modules.dart';
 
@@ -328,37 +319,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
-    // Catalog progress writes must not rebuild the whole home. Watch the
-    // episode id and the recent-course id order, then read the objects.
-    final String? resumeEpisodeId = ref.watch(
-      continueLearningTargetProvider.select(
-        (ContinueLearningTarget? target) => target?.episode.id,
-      ),
-    );
-    final ContinueLearningTarget? video = resumeEpisodeId == null
-        ? null
-        : ref.read(continueLearningTargetProvider);
-    final String recentCourseIds = ref.watch(
-      recentLearningCoursesProvider.select(
-        (List<LibraryCourseData> courses) =>
-            courses.take(8).map((LibraryCourseData c) => c.id).join(','),
-      ),
-    );
-    final List<LibraryCourseData> recentCourses = () {
-      final List<LibraryCourseData> studied = ref
-          .read(recentLearningCoursesProvider)
-          .where(
-            (LibraryCourseData course) =>
-                course.lastStudiedAtMs != null || course.progressPercent > 0,
-          )
-          .toList(growable: true);
-      // Always surface the resume target even if lastStudiedAtMs wasn't written.
-      if (video != null &&
-          !studied.any((LibraryCourseData c) => c.id == video.course.id)) {
-        studied.insert(0, video.course);
-      }
-      return studied.take(8).toList(growable: false);
-    }();
     final AcquirePreferencesDto prefs = ref.watch(learningPreferencesProvider);
     final int? vocabulary = ref.watch(estimatedVocabularyProvider);
     final PlacementRow placement = ref.watch(vocabularyPlacementProvider);
@@ -686,28 +646,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 20),
                               KeyedSubtree(
                                 key: _vocabKey,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    text('今日复习', 16, bold: true),
-                                    const SizedBox(height: 4),
-                                    text(
-                                      '词汇复习计数 + 视频场景掌握度（复习模块稍后单独设计）',
-                                      12,
-                                      color: muted,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    const TodayPathCard(),
-                                    const SizedBox(height: 8),
-                                    section(
-                                      text(
-                                        '视频场景练习掌握度 · 占位结构已就绪',
-                                        13,
-                                        color: muted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                child: const TodayPathCard(),
                               ),
                               const SizedBox(height: 20),
                               Row(
@@ -729,62 +668,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                     color: muted,
                                   ),
                                 ],
-                              ),
-                              const SizedBox(height: 16),
-                              text('最近看过', 16, bold: true),
-                              const SizedBox(height: 10),
-                              KeyedSubtree(
-                                key: FeatureTourKeys.recentWatched,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    if (readingLibrary.continueDoc != null) ...<Widget>[
-                                      Card(
-                                        child: ListTile(
-                                          leading: Icon(
-                                            Icons.menu_book_rounded,
-                                            color: accent,
-                                          ),
-                                          title: Text(
-                                            readingLibrary
-                                                .continueDoc!.displayTitle,
-                                          ),
-                                          subtitle: const Text('继续阅读'),
-                                          trailing:
-                                              const Icon(Icons.chevron_right),
-                                          onTap: () => context.push(
-                                            '/reading/${Uri.encodeComponent(readingLibrary.continueDoc!.id)}',
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                    ],
-                                    if (recentCourses.isEmpty &&
-                                        readingLibrary.continueDoc == null)
-                                      section(
-                                        text(
-                                          '还没有最近记录。看完视频或打开文章后会出现在这里。',
-                                          13,
-                                          color: muted,
-                                        ),
-                                      )
-                                    else if (recentCourses.isNotEmpty)
-                                      RecentCourses(
-                                        key: ValueKey<String>(recentCourseIds),
-                                        courses: recentCourses,
-                                        onTap: (LibraryCourseData course) =>
-                                            context.push(
-                                          Uri(
-                                            path: '/library',
-                                            queryParameters: <String, String>{
-                                              'courseId': course.id,
-                                            },
-                                          ).toString(),
-                                        ),
-                                      ),
-                                  ],
-                                ),
                               ),
                               const SizedBox(height: 16),
                               text('今日学习日志', 16, bold: true),

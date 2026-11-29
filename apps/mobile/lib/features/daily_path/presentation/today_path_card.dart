@@ -2,474 +2,464 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/app_router.dart';
+import '../../authentication/presentation/auth_session.dart';
+import '../../daily_review/data/memory_item_store.dart';
+import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
-import '../../digital_human/data/today_learned_words.dart';
-import '../../digital_human/presentation/digital_human_coach_screen.dart';
-import '../../digital_human/presentation/today_story_launch.dart';
-import '../../phrases/presentation/phrase_book_provider.dart';
+import '../../exam/data/exam_error_book_store.dart';
+import '../../exam/presentation/exam_profile_provider.dart';
+import '../../home/presentation/pad_home_screen.dart' show RecentCourses;
+import '../../home/presentation/widgets/home_membership_section.dart';
+import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
+import '../../onboarding/presentation/feature_tour_keys.dart';
+import '../../player/domain/episode_clip_due.dart';
+import '../../player/presentation/learning_resume_provider.dart';
+import '../../reading/data/reading_gloss.dart';
+import '../../reading/domain/reading_doc.dart';
+import '../../reading/presentation/reading_library_provider.dart';
+import '../../review_hub/presentation/review_hub_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../../words/presentation/word_book_provider.dart';
-import '../domain/today_pickups.dart';
+import '../../sync/data/user_assets_service.dart';
+import '../../sync/presentation/user_assets_provider.dart';
+import '../../words/domain/word_review_settings.dart';
+import '../../words/presentation/learner_level_provider.dart';
+import '../../words/presentation/word_review_settings_provider.dart';
+import '../domain/scene_mastery.dart';
+import '../domain/today_review_summary.dart';
 import '../domain/today_task.dart';
-import 'daily_path_runner.dart';
+import 'course_plan_provider.dart';
 import 'today_path_provider.dart';
 
+/// Home · 学习 ·「今日复习」merged card (due · 错题 · 场景掌握 · 近期看过).
 class TodayPathCard extends ConsumerWidget {
   const TodayPathCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final TodayPathState path = ref.watch(todayPathProvider);
-    final int dueWords = path.tasks
-        .where((TodayTask task) => task.kind == TodayTaskKind.vocabDue)
-        .fold(0, (int total, TodayTask task) => total + task.count);
-    final int dueClips = path.tasks
-        .where((TodayTask task) => task.kind == TodayTaskKind.clipDue)
-        .fold(0, (int total, TodayTask task) => total + task.count);
-    final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final Color accent = dark ? const Color(0xFFB7D894) : const Color(0xFF284F39);
-    final Color ink = dark ? const Color(0xFFEEEEEE) : const Color(0xFF292929);
-    final Color muted = dark ? const Color(0xFFAAAAAA) : const Color(0xFF737373);
-    final Color surface = dark ? const Color(0xFF242424) : Colors.white;
+    final DailyReviewState review = ref.watch(dailyReviewProvider);
+    final List<ReviewSource> sources = ref.watch(reviewSourcesProvider);
+    final int newQuota = ref.watch(
+      wordReviewSettingsProvider.select(
+        (WordReviewSettings s) => s.dailyNewLimit,
+      ),
+    );
+    final DateTime now = DateTime.now();
+    final ReviewPlan plan = reviewPlanForLearnerLevel(
+      state: review.withLimit(newQuota.clamp(0, 100)),
+      sources: sources,
+      now: now,
+      threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
+      lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+    );
+    final TodayReviewDueCounts dueCounts = countDueByKind(
+      due: plan.due,
+      sources: sources,
+    );
+    final int clipDue = countDueClips(
+      memoryItems: ref.watch(memoryItemStoreProvider),
+      records: review.records,
+      now: now,
+    );
+    final int effectiveClips =
+        clipDue > 0 ? clipDue : dueCounts.clips;
 
-    if (path.status == TodayPathStatus.idle && !path.hasActiveCourse) {
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: surface,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
+    final String? familyId = ref.watch(examProfileProvider).familyId;
+    final int examErrors = () {
+      final List<ExamErrorItem> all = ref.watch(examErrorBookProvider);
+      if (familyId == null || familyId.isEmpty) {
+        return all.length;
+      }
+      return all
+          .where(
+            (ExamErrorItem e) =>
+                e.familyId == familyId || e.familyId.isEmpty,
+          )
+          .length;
+    }();
+
+    final SceneMasterySnapshot mastery = computeSceneMastery(
+      plans: ref.watch(coursePlanProvider).plans,
+      memoryItems: ref.watch(memoryItemStoreProvider),
+      records: review.records,
+      now: now,
+    );
+
+    final int overdueCount = path.tasks
+        .where((TodayTask t) => t.overdue && !t.doneToday)
+        .length;
+
+    final ContinueLearningTarget? video = ref.watch(
+      continueLearningTargetProvider,
+    );
+    final List<LibraryCourseData> recentCourses = () {
+      final List<LibraryCourseData> studied = ref
+          .watch(recentLearningCoursesProvider)
+          .where(
+            (LibraryCourseData course) =>
+                course.lastStudiedAtMs != null || course.progressPercent > 0,
+          )
+          .toList(growable: true);
+      if (video != null &&
+          !studied.any((LibraryCourseData c) => c.id == video.course.id)) {
+        studied.insert(0, video.course);
+      }
+      return studied.take(8).toList(growable: false);
+    }();
+    final ReadingDoc? continueDoc =
+        ref.watch(readingLibraryProvider).continueDoc;
+
+    final bool loggedIn = ref.watch(authSessionProvider).isLoggedIn;
+    final Map<String, dynamic>? trial =
+        ref.watch(homeTrialProvider).asData?.value;
+    final UserAssetsSnapshot? assets =
+        ref.watch(userAssetsProvider).asData?.value;
+    final bool inTrial = trial?['in_trial'] == true;
+    final bool isMember =
+        (assets?.activeMembership ?? '').trim().isNotEmpty;
+    // FSRS memory path is monthly; after known trial expiry, CTA soft-gates.
+    // Fail open when trial status has not loaded yet.
+    final bool fsrsGated =
+        loggedIn && trial != null && !inTrial && !isMember;
+
+    final bool hasSessionDue =
+        dueCounts.hasSessionDue || effectiveClips > 0;
+    final bool hasAnySignal = hasSessionDue ||
+        examErrors > 0 ||
+        !mastery.isEmpty ||
+        overdueCount > 0;
+
+    final Color ink = AppDesignTokens.textPrimary;
+    final Color muted = AppDesignTokens.textSecondary;
+    final Color card = AppDesignTokens.appWhite;
+    final Color border = AppDesignTokens.borderGray;
+    final Color accent = AppDesignTokens.navAccent;
+    final Color track = AppDesignTokens.softGray;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          InkWell(
+            onTap: () => _openDetail(context),
+            borderRadius: BorderRadius.circular(8),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    '今日复习',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: ink,
+                    ),
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: accent, size: 22),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '到期 · 单词 ${dueCounts.words} · 短语 ${dueCounts.phrases} · 句子 ${dueCounts.sentences}',
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.35,
+              fontWeight: FontWeight.w600,
+              color: ink,
+            ),
+          ),
+          if (effectiveClips > 0 || examErrors > 0) ...<Widget>[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                if (effectiveClips > 0)
+                  _Chip(
+                    label: '剧句 $effectiveClips',
+                    background: track,
+                    foreground: ink,
+                  ),
+                if (examErrors > 0)
+                  _Chip(
+                    label: '错题 $examErrors',
+                    background: accent,
+                    foreground: AppDesignTokens.onAccent,
+                    onTap: () => context.push('/exam/errorbook'),
+                  ),
+              ],
+            ),
+          ],
+          if (!mastery.isEmpty) ...<Widget>[
+            const SizedBox(height: 14),
             Text(
-              '今日复习',
+              '场景掌握',
               style: TextStyle(
-                fontSize: 17,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: ink,
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              dueWords == 0 && dueClips == 0
-                  ? '今天还没有要复习的。看一段视频、读一篇或拍一张，学到的会出现在这里。'
-                  : '到期复习在上面开始。今天从视频、阅读、拍照收回的内容列在下面。',
-              style: TextStyle(fontSize: 13, color: muted, height: 1.4),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: mastery.ratio.clamp(0, 1),
+                minHeight: 8,
+                color: accent,
+                backgroundColor: track,
+              ),
             ),
-            if (path.tasks.isNotEmpty) ...<Widget>[
-              Text(
-                  dueClips > 0
-                      ? '到期：单词 $dueWords · 剧句 $dueClips'
-                      : '到期：单词 $dueWords 条',
-                  style: TextStyle(fontSize: 12, color: muted)),
-              const SizedBox(height: 12),
-              _taskPreview(context, ref, path, accent, ink, muted),
-              const SizedBox(height: 12),
-              _primaryButton(context, ref, path, accent, dark),
-            ],
-            const SizedBox(height: 8),
-            const _TodayReturnSection(),
-            _reviewShortcuts(context, accent, muted),
-          ],
-        ),
-      );
-    }
-
-    final String statusLabel = switch (path.status) {
-      TodayPathStatus.pending => '待开始',
-      TodayPathStatus.inProgress => '进行中',
-      TodayPathStatus.completed => '今日已完成',
-      TodayPathStatus.overdue => '有逾期',
-      TodayPathStatus.ended => '已结束',
-      TodayPathStatus.idle => '待开启',
-    };
-
-    final String cta = switch (path.status) {
-      TodayPathStatus.completed => '今日已完成',
-      TodayPathStatus.inProgress => '继续',
-      TodayPathStatus.overdue => '开始逾期复习',
-      TodayPathStatus.ended => '查看',
-      _ => path.doneCount > 0 ? '学下一节' : '开始',
-    };
-
-    final double progress =
-        path.total == 0 ? 0 : path.doneCount / path.total;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: surface,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  path.courseTitle.isEmpty ? '今日复习' : path.courseTitle,
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: ink,
-                  ),
-                ),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  statusLabel,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: accent,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            path.total == 0
-                ? '今日暂无任务'
-                : '今日共 ${path.total} 项 · 已完成 ${path.doneCount}',
-            style: TextStyle(fontSize: 13, color: muted),
-          ),
-          if (dueWords > 0 || dueClips > 0) ...<Widget>[
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Text(
-              dueClips > 0
-                  ? '到期：单词 $dueWords · 剧句 $dueClips'
-                  : '到期：单词 $dueWords 条',
+              mastery.label,
               style: TextStyle(fontSize: 12, color: muted),
             ),
-          ],
-          if (path.total > 0) ...<Widget>[
+          ] else if (!hasAnySignal) ...<Widget>[
             const SizedBox(height: 10),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: progress.clamp(0, 1),
-                minHeight: 6,
-                color: accent,
-                backgroundColor:
-                    dark ? const Color(0xFF444444) : const Color(0xFFE5E5E5),
+            Text(
+              loggedIn
+                  ? '今日已清空。看一点视频或学几个词，复习会出现在这里。'
+                  : '登录后同步复习进度；也可先从下方近期内容续播。',
+              style: TextStyle(fontSize: 12, height: 1.4, color: muted),
+            ),
+          ],
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: accent,
+                foregroundColor: AppDesignTokens.onAccent,
+                disabledBackgroundColor: accent.withValues(alpha: 0.35),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onPressed: () => _onPrimaryCta(
+                context: context,
+                ref: ref,
+                loggedIn: loggedIn,
+                fsrsGated: fsrsGated,
+                hasSessionDue: hasSessionDue,
+                examErrors: examErrors,
+                masteryEmpty: mastery.isEmpty,
+                masteryComplete: !mastery.isEmpty &&
+                    mastery.mastered >= mastery.total,
+              ),
+              child: Text(
+                _ctaLabel(
+                  loggedIn: loggedIn,
+                  fsrsGated: fsrsGated,
+                  hasSessionDue: hasSessionDue,
+                  examErrors: examErrors,
+                  masteryEmpty: mastery.isEmpty,
+                  masteryComplete: !mastery.isEmpty &&
+                      mastery.mastered >= mastery.total,
+                ),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+          if (overdueCount > 0) ...<Widget>[
+            const SizedBox(height: 8),
+            Center(
+              child: Text(
+                '有 $overdueCount 项逾期',
+                style: TextStyle(fontSize: 12, color: muted),
               ),
             ),
           ],
           const SizedBox(height: 14),
-          _primaryButton(
-            context,
-            ref,
-            path,
-            accent,
-            dark,
-            label: cta,
-            enabled: path.next != null,
+          Divider(height: 1, color: border),
+          const SizedBox(height: 12),
+          KeyedSubtree(
+            key: FeatureTourKeys.recentWatched,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '近期看过',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: ink,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (continueDoc != null) ...<Widget>[
+                  Material(
+                    color: track,
+                    borderRadius: BorderRadius.circular(12),
+                    child: ListTile(
+                      dense: true,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
+                      leading: Icon(
+                        Icons.menu_book_rounded,
+                        color: accent,
+                      ),
+                      title: Text(
+                        continueDoc.displayTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: ink,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '继续阅读',
+                        style: TextStyle(fontSize: 11, color: muted),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: muted,
+                        size: 18,
+                      ),
+                      onTap: () => context.push(
+                        '/reading/${Uri.encodeComponent(continueDoc.id)}',
+                      ),
+                    ),
+                  ),
+                  if (recentCourses.isNotEmpty) const SizedBox(height: 8),
+                ],
+                if (recentCourses.isEmpty && continueDoc == null)
+                  Text(
+                    '暂无近期内容',
+                    style: TextStyle(fontSize: 12, color: muted),
+                  )
+                else if (recentCourses.isNotEmpty)
+                  RecentCourses(
+                    courses: recentCourses,
+                    onTap: (LibraryCourseData course) => context.push(
+                      Uri(
+                        path: '/library',
+                        queryParameters: <String, String>{
+                          'courseId': course.id,
+                        },
+                      ).toString(),
+                    ),
+                  ),
+              ],
+            ),
           ),
-          if (path.tasks.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 14),
-            _taskPreview(context, ref, path, accent, ink, muted),
-          ],
-          const SizedBox(height: 8),
-          const _TodayReturnSection(),
-          _reviewShortcuts(context, accent, muted),
         ],
       ),
     );
   }
 
-  /// Legacy review hub entry points (FSRS session + syllabus bookshelf).
-  Widget _reviewShortcuts(BuildContext context, Color accent, Color muted) {
-    return Row(
-      children: <Widget>[
-        TextButton(
-          onPressed: () => context.push('/review/session?practice=1'),
-          style: TextButton.styleFrom(
-            foregroundColor: accent,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-          ),
-          child: const Text('自由练习'),
-        ),
-        Text('·', style: TextStyle(color: muted)),
-        TextButton(
-          onPressed: () => context.push('/words/syllabus'),
-          style: TextButton.styleFrom(
-            foregroundColor: accent,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-          ),
-          child: const Text('词书架'),
-        ),
-      ],
-    );
+  static String _ctaLabel({
+    required bool loggedIn,
+    required bool fsrsGated,
+    required bool hasSessionDue,
+    required int examErrors,
+    required bool masteryEmpty,
+    required bool masteryComplete,
+  }) {
+    if (!loggedIn) return '登录后同步复习';
+    if (fsrsGated && hasSessionDue) return '开通后继续复习';
+    if (hasSessionDue) return '开始复习';
+    if (examErrors > 0) return '去错题本';
+    if (!masteryEmpty && !masteryComplete) return '巩固场景';
+    if (!hasSessionDue) return '今日已清空 · 自由练习';
+    return '去学一点';
   }
 
-  Widget _primaryButton(
-    BuildContext context,
-    WidgetRef ref,
-    TodayPathState path,
-    Color accent,
-    bool dark, {
-    String? label,
-    bool enabled = true,
+  static void _onPrimaryCta({
+    required BuildContext context,
+    required WidgetRef ref,
+    required bool loggedIn,
+    required bool fsrsGated,
+    required bool hasSessionDue,
+    required int examErrors,
+    required bool masteryEmpty,
+    required bool masteryComplete,
   }) {
-    return SizedBox(
-      width: double.infinity,
-      child: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: accent,
-          foregroundColor: dark ? const Color(0xFF203A27) : Colors.white,
-          disabledBackgroundColor: accent.withValues(alpha: 0.35),
-        ),
-        onPressed: !enabled || path.next == null
-            ? null
-            : () => openTodayPathTask(context, ref, path.next!),
-        child: Text(label ?? '开始'),
+    if (!loggedIn) {
+      context.push(SGRoute.login.route);
+      return;
+    }
+    if (fsrsGated && hasSessionDue) {
+      context.push(SGRoute.membership.route);
+      return;
+    }
+    if (hasSessionDue) {
+      context.push('/review/session?due=1');
+      return;
+    }
+    if (examErrors > 0) {
+      context.push('/exam/errorbook');
+      return;
+    }
+    if (!masteryEmpty && !masteryComplete) {
+      context.push('/review/session?due=1&kind=clip');
+      return;
+    }
+    context.push('/review/session?practice=1');
+  }
+
+  static void _openDetail(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ReviewHubScreen(),
       ),
     );
   }
-
-  Widget _taskPreview(
-    BuildContext context,
-    WidgetRef ref,
-    TodayPathState path,
-    Color accent,
-    Color ink,
-    Color muted,
-  ) {
-    bool isVideoPractice(TodayTask task) =>
-        task.kind == TodayTaskKind.videoWords ||
-        task.kind == TodayTaskKind.videoPractice;
-    final List<TodayTask> show = <TodayTask>[
-      ...path.tasks.where(isVideoPractice),
-      ...path.tasks.where((TodayTask task) => !isVideoPractice(task)).take(4),
-    ];
-    final int more = path.tasks.length - show.length;
-    return Column(
-      children: <Widget>[
-        ...show.map((TodayTask t) {
-          return ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              t.doneToday
-                  ? Icons.check_circle
-                  : (t.overdue
-                      ? Icons.warning_amber_rounded
-                      : Icons.radio_button_unchecked),
-              color: t.doneToday
-                  ? accent
-                  : (t.overdue ? Colors.orange : muted),
-              size: 22,
-            ),
-            title: Text(
-              t.title,
-              style: TextStyle(
-                fontSize: 14,
-                color: ink,
-                decoration:
-                    t.doneToday ? TextDecoration.lineThrough : null,
-              ),
-            ),
-            subtitle: t.subtitle.isEmpty
-                ? null
-                : Text(t.subtitle, style: TextStyle(fontSize: 12, color: muted)),
-            onTap: t.doneToday
-                ? null
-                : () => openTodayPathTask(context, ref, t),
-          );
-        }),
-        if (more > 0)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              '还有 $more 项',
-              style: TextStyle(fontSize: 12, color: muted),
-            ),
-          ),
-      ],
-    );
-  }
 }
 
-class _TodayReturnSection extends ConsumerStatefulWidget {
-  const _TodayReturnSection();
+class _Chip extends StatelessWidget {
+  const _Chip({
+    required this.label,
+    required this.background,
+    required this.foreground,
+    this.onTap,
+  });
 
-  @override
-  ConsumerState<_TodayReturnSection> createState() =>
-      _TodayReturnSectionState();
-}
-
-class _TodayReturnSectionState extends ConsumerState<_TodayReturnSection> {
-  bool _storyBusy = false;
+  final String label;
+  final Color background;
+  final Color foreground;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final List<TodayPickup> rows = todayPickups(
-      words: ref.watch(wordBookProvider),
-      phrases: ref.watch(phraseBookProvider),
-    );
-    final bool canStory = rows.isNotEmpty ||
-        todayLearnedLemmas(
-          review: ref.watch(dailyReviewProvider),
-          favorites: ref.watch(wordBookProvider),
-        ).isNotEmpty;
-    final TodayPickup? photo = rows
-        .where((TodayPickup row) => row.kind == TodayPickupKind.photo)
-        .firstOrNull;
-    if (rows.isEmpty && !canStory) return const SizedBox.shrink();
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color muted = AppDesignTokens.textSecondary;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        if (rows.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 12),
-          Text(
-            '今天收回来',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 4),
-          for (final TodayPickup row in rows)
-            _row(context, row, ink, muted),
-        ],
-        if (photo != null || canStory) ...<Widget>[
-          const SizedBox(height: 8),
-          Text(
-            '数字人巩固',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              if (photo != null)
-                OutlinedButton(
-                  onPressed: () => _teachPhoto(photo),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: ink,
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  child: const Text('用词根讲拍照词'),
-                ),
-              if (canStory)
-                OutlinedButton(
-                  onPressed: _storyBusy
-                      ? null
-                      : () => openTodayWordsStory(
-                            context: context,
-                            ref: ref,
-                            onBusy: (bool busy) {
-                              if (mounted) setState(() => _storyBusy = busy);
-                            },
-                          ),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: ink,
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  child: Text(_storyBusy ? '正在生成故事…' : '今日故事跟读'),
-                ),
-            ],
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _row(
-    BuildContext context,
-    TodayPickup row,
-    Color ink,
-    Color muted,
-  ) {
-    final String kind = switch (row.kind) {
-      TodayPickupKind.video => '视频',
-      TodayPickupKind.reading => '阅读',
-      TodayPickupKind.photo => '拍照',
-      TodayPickupKind.chunk => '语块',
-    };
-    return InkWell(
-      onTap: () => _open(context, row),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: <Widget>[
-            SizedBox(
-              width: 42,
-              child: Text(kind, style: TextStyle(fontSize: 13, color: muted)),
-            ),
-            Expanded(
-              child: Text(
-                row.detail,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13, color: ink),
-              ),
-            ),
-            Icon(Icons.chevron_right, size: 18, color: muted),
-          ],
+    final Widget child = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: foreground,
         ),
       ),
     );
-  }
-
-  void _open(BuildContext context, TodayPickup row) {
-    switch (row.kind) {
-      case TodayPickupKind.video:
-        final String episodeId = row.episodeId.trim();
-        if (episodeId.isEmpty) return;
-        final String time = Uri.encodeQueryComponent(row.startTime);
-        context.push(
-          '/episodes/${Uri.encodeComponent(episodeId)}'
-          '?autoplay=1&loop=sentence'
-          '${row.startTime.isEmpty ? '' : '&startTime=$time'}',
-        );
-        return;
-      case TodayPickupKind.reading:
-        if (row.docId.isEmpty) {
-          context.push('/reading');
-          return;
-        }
-        context.push('/reading/${Uri.encodeComponent(row.docId)}');
-        return;
-      case TodayPickupKind.photo:
-        _teachPhoto(row);
-        return;
-      case TodayPickupKind.chunk:
-        context.push('/learn/chunks');
-        return;
-    }
-  }
-
-  void _teachPhoto(TodayPickup photo) {
-    final String lesson = photo.teachLines.join('\n');
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => DigitalHumanCoachScreen(
-          guidedLesson: true,
-          lessonTitle: '拍照词',
-          lessonText: 'Teach these photo words one by one. '
-              'Give the meaning and one short English sentence to shadow. '
-              'Do not invent a root. If a root is only a guess, label it as a guess.\n'
-              '$lesson',
-          practiceRole: 'learner',
-        ),
+    if (onTap == null) return child;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: child,
       ),
     );
   }
