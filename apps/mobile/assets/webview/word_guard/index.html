@@ -16,7 +16,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;i
 <script>
 /**
  * Word Guard Forest shell — remixed from OpenGame Lane Turret (nexu-io/opengame).
- * Host mode: Flutter drives combat via window.AcquireWordGuard; quiz stays native.
+ * Host mode: Flutter drives combat; labeled monsters are tap-to-answer choices.
  */
 const META = {
   id: 'word-guard-forest',
@@ -178,6 +178,68 @@ function pointer(e) {
   return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
 }
 
+function hitTestPickEnemy(p) {
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const e = enemies[i];
+    if (!e.pickId) continue;
+    const w = e.kind === 2 ? 56 : 50, h = 52;
+    if (Math.abs(p.x - e.x) < w * 0.55 && Math.abs(p.y - e.y) < h * 0.55) return e;
+  }
+  return null;
+}
+
+function stripChoiceMarks() {
+  for (const e of enemies) {
+    delete e.pickId;
+    delete e.label;
+    delete e.isChoice;
+    delete e.isTarget;
+    if (e.baseSpeed != null) e.speed = e.baseSpeed;
+  }
+  choiceRound = [];
+  pickRoundActive = false;
+  lastTappedEnemy = null;
+}
+
+function presentChoicesInner(options) {
+  if (!Array.isArray(options) || !options.length) return;
+  stripChoiceMarks();
+  choiceRound = options.slice();
+  const lanes = [60, 180, 300];
+  let assigned = 0;
+  const prefer = enemies.filter(e => !e.pickId).sort((a, b) => b.y - a.y);
+  for (const e of prefer) {
+    if (assigned >= options.length) break;
+    const opt = options[assigned++];
+    e.pickId = opt.id;
+    e.label = opt.label;
+    e.isChoice = true;
+    e.baseSpeed = e.speed;
+    e.speed = CHOICE_SPEED;
+    e.y = Math.max(200, Math.min(e.y, 380));
+  }
+  while (assigned < options.length) {
+    const opt = options[assigned];
+    const lane = assigned % 3;
+    enemies.push({
+      x: lanes[lane],
+      y: 175 + assigned * 42,
+      hp: 1,
+      max: 1,
+      kind: assigned % 3,
+      flash: 0,
+      speed: CHOICE_SPEED,
+      baseSpeed: CHOICE_SPEED,
+      pickId: opt.id,
+      label: opt.label,
+      isChoice: true,
+    });
+    assigned++;
+  }
+  pickRoundActive = true;
+  notifyHost('choices', { count: options.length });
+}
+
 canvas.addEventListener('pointerdown', e => {
   e.preventDefault();
   if (activePointer !== null) return;
@@ -185,6 +247,14 @@ canvas.addEventListener('pointerdown', e => {
   const p = pointer(e);
   if (p.x > 302 && p.y < 58) { muted = !muted; return; }
   if (hostDriven) {
+    const hit = hitTestPickEnemy(p);
+    if (hit) {
+      hit.flash = 0.45;
+      lastTappedEnemy = hit;
+      tone(420);
+      notifyHost('pick', { id: hit.pickId, label: hit.label });
+      return;
+    }
     activePointer = e.pointerId;
     canvas.setPointerCapture(e.pointerId);
     px = p.x; py = p.y;
@@ -214,8 +284,10 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
   });
 
 let explosions = [], turret, enemies, bullets, cards, choices, wave, waveTime, spawned, fire, health, power, rate, spread, kills, upgrades, boostT = 0;
+let pickRoundActive = false, lastTappedEnemy = null, choiceRound = [];
 const HOST_FIRE_BASE = 0.62;
 const HOST_FIRE_BOOST = 0.12;
+const CHOICE_SPEED = 26;
 
 function init() {
   explosions = [];
@@ -455,6 +527,19 @@ function draw() {
     const idx = 4 + (e.kind || 0);
     const w = e.kind === 2 ? 53 : e.kind === 1 ? 49 : 41;
     if (!sprite(idx, e.x - w / 2, e.y - 22, w, 43)) drawEnemyFallback(e);
+    if (e.isChoice) {
+      c.save();
+      c.strokeStyle = '#8fe6bd';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.ellipse(e.x, e.y, w * 0.52, 28, 0, 0, Math.PI * 2);
+      c.stroke();
+      c.restore();
+    }
+    if (e.label) {
+      const fs = e.label.length > 10 ? 10 : e.label.length > 6 ? 12 : 13;
+      text(e.label, e.x, e.y + 30, fs, '#fff8e8');
+    }
     if (e.flash > 0) {
       c.save();
       c.globalAlpha = e.flash * 5;
@@ -582,18 +667,51 @@ window.AcquireWordGuard = {
     spawnEnemy(2);
     notifyHost('ready', snapshot());
   },
+  presentChoices(options) {
+    try {
+      const opts = typeof options === 'string' ? JSON.parse(options) : options;
+      presentChoicesInner(opts);
+    } catch (_) {}
+  },
+  clearChoices() {
+    stripChoiceMarks();
+  },
+  setRound(payload) {
+    try {
+      const r = typeof payload === 'string' ? JSON.parse(payload) : payload;
+      if (r && r.options) presentChoicesInner(r.options);
+    } catch (_) {}
+  },
   onCorrect() {
     if (phase !== 'playing') start();
     wake();
     boostT = 1.35;
-    damageNearest(power + 2);
-    score += 15;
+    if (lastTappedEnemy && !lastTappedEnemy.dead) {
+      const t = lastTappedEnemy;
+      t.hp = 0;
+      t.dead = true;
+      kills++;
+      score += 15;
+      explosions.push({ x: t.x, y: t.y, t: 0 });
+      impact(t.x, t.y, '#8fe6bd', 28);
+      pop(T('命中!', 'TAGGED!'), t.x, t.y - 24, '#8fe6bd');
+      lastTappedEnemy = null;
+    } else {
+      damageNearest(power + 2);
+      score += 15;
+    }
+    stripChoiceMarks();
     pop(T('火力强化!', 'BOOST!'), 180, 248, '#8fe6bd');
     notifyHost('correct', snapshot());
   },
   onWrong() {
     if (phase !== 'playing') start();
     wake();
+    if (lastTappedEnemy) {
+      lastTappedEnemy.flash = 0.35;
+      lastTappedEnemy = null;
+    }
+    stripChoiceMarks();
     spawnEnemy(2);
     spawnEnemy(1);
     spawnEnemy(0);

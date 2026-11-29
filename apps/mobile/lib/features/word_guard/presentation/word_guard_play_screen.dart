@@ -23,7 +23,19 @@ import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
 
-enum _QuizKind { listen, meaning }
+enum _QuizKind { listen, enToZh, zhToEn }
+
+class _RoundChoice {
+  const _RoundChoice({
+    required this.id,
+    required this.label,
+    required this.correct,
+  });
+
+  final String id;
+  final String label;
+  final bool correct;
+}
 
 /// In-battle screen: OpenGame WebView arena + listen / meaning quiz.
 class WordGuardPlayScreen extends ConsumerStatefulWidget {
@@ -52,6 +64,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   final Random _rng = Random();
   List<WordGuardCard> _deck = <WordGuardCard>[];
   List<String> _options = <String>[];
+  List<_RoundChoice> _roundChoices = <_RoundChoice>[];
   int _index = 0;
   int _correct = 0;
   int _barrier = WordGuardPlayScreen.barrierMax;
@@ -155,6 +168,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
           setState(() {});
         case 'lost':
           unawaited(_finish(cleared: false));
+        case 'pick':
+          final String id = '${raw['id'] ?? ''}';
+          final String label = '${raw['label'] ?? ''}';
+          unawaited(_onArenaPick(id: id, label: label));
         case 'barrier':
           final Object? h = raw['health'];
           if (h is num) {
@@ -215,6 +232,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         "window.AcquireWordGuard && window.AcquireWordGuard.setAlly('$ally');",
       );
       await _syncArenaHealth();
+      if (_current != null) {
+        _prepareRound(_current!);
+        await _pushRoundToArena();
+      }
       if (mounted) setState(() => _arenaReady = true);
     } catch (_) {
       if (!mounted) return;
@@ -241,6 +262,47 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     await _runArena('setHealth($_gameHealth)');
   }
 
+  Future<void> _pushRoundToArena() async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena || !_hostEnabled || _roundChoices.isEmpty) {
+      return;
+    }
+    try {
+      final List<Map<String, String>> payload = _roundChoices
+          .map(
+            ( _RoundChoice o) => <String, String>{
+              'id': o.id,
+              'label': o.label,
+            },
+          )
+          .toList(growable: false);
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.presentChoices(${jsonEncode(payload)});',
+      );
+    } catch (_) {}
+  }
+
+  void _syncRoundChoices(WordGuardCard card) {
+    _roundChoices = _options
+        .map(
+          (String label) => _RoundChoice(
+            id: label,
+            label: label,
+            correct: _isCorrectOption(label, card),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  bool _isCorrectOption(String option, WordGuardCard card) {
+    return switch (_quizKind) {
+      _QuizKind.listen => option.trim().toLowerCase() == card.lemma.trim().toLowerCase(),
+      _QuizKind.enToZh => option.trim() ==
+          (card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim()),
+      _QuizKind.zhToEn => option.trim().toLowerCase() == card.lemma.trim().toLowerCase(),
+    };
+  }
+
   Future<void> _bootstrap() async {
     final List<WordGuardCard>? forced = widget.forcedDeck;
     if (forced != null && forced.isNotEmpty) {
@@ -250,10 +312,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         _deck = deck;
         _bookTitle = widget.bookTitle.isEmpty ? '错题复盘' : widget.bookTitle;
         _loading = false;
-        _quizKind = _QuizKind.listen;
-        _options = _buildLemmaOptions(_deck.first.lemma);
+        _prepareRound(_deck.first);
       });
-      unawaited(_speakCurrent());
+      unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
       return;
     }
 
@@ -307,21 +368,35 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
       _loading = false;
       _loadError = deck.length < 4 ? '词太少，请先选词书或收藏单词' : null;
       if (_loadError == null) {
-        _quizKind = _QuizKind.listen;
-        _options = _buildLemmaOptions(deck.first.lemma);
+        _prepareRound(deck.first);
       }
     });
-    if (_loadError == null) unawaited(_speakCurrent());
+    if (_loadError == null) {
+      unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
+    }
+  }
+
+  Future<void> _afterRoundPrepared({required bool speak}) async {
+    if (_arenaReady && _hostEnabled) {
+      await _pushRoundToArena();
+    }
+    if (speak) await _speakCurrent();
   }
 
   void _prepareRound(WordGuardCard card) {
-    // Alternate listen / meaning so both PRD modes stay in the loop.
-    _quizKind = _index.isEven ? _QuizKind.listen : _QuizKind.meaning;
-    if (_quizKind == _QuizKind.listen) {
-      _options = _buildLemmaOptions(card.lemma);
-    } else {
-      _options = _buildMeaningOptions(card);
+    _quizKind = switch (_index % 3) {
+      0 => _QuizKind.listen,
+      1 => _QuizKind.enToZh,
+      _ => _QuizKind.zhToEn,
+    };
+    switch (_quizKind) {
+      case _QuizKind.listen:
+      case _QuizKind.zhToEn:
+        _options = _buildLemmaOptions(card.lemma);
+      case _QuizKind.enToZh:
+        _options = _buildMeaningOptions(card);
     }
+    _syncRoundChoices(card);
   }
 
   List<WordGuardCard> _fallbackDeck() {
@@ -409,17 +484,24 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     if (mounted) setState(() => _speaking = false);
   }
 
+  Future<void> _onArenaPick({required String id, required String label}) async {
+    if (!_useWebArena) return;
+    final String pick = id.isNotEmpty ? id : label;
+    await _resolvePick(pick);
+  }
+
   Future<void> _onPick(String option) async {
+    await _resolvePick(option);
+  }
+
+  Future<void> _resolvePick(String option) async {
     if (_answering || _current == null) return;
     final WordGuardCard card = _current!;
-    final bool ok;
-    if (_quizKind == _QuizKind.listen) {
-      ok = option.trim().toLowerCase() == card.lemma.trim().toLowerCase();
-    } else {
-      final String target =
-          card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim();
-      ok = option.trim() == target;
-    }
+    final bool ok = _roundChoices.any(
+      ( _RoundChoice c) =>
+          (c.id == option || c.label == option) && c.correct,
+    ) ||
+        _isCorrectOption(option, card);
     setState(() {
       _answering = true;
       _picked = option;
@@ -478,9 +560,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
       _pickedCorrect = false;
       _prepareRound(_deck[next]);
     });
-    if (_quizKind == _QuizKind.listen) {
-      unawaited(_speakCurrent());
-    }
+    unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
   }
 
   Future<void> _gradeListen(WordGuardCard card, {required bool good}) async {
@@ -560,39 +640,34 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
           ? const Center(child: CircularProgressIndicator())
           : _loadError != null
               ? _ErrorBody(message: _loadError!)
-              : LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) {
-                    final double skillH =
-                        (constraints.maxHeight * 0.38).clamp(200.0, 280.0);
-                    return Stack(
-                      fit: StackFit.expand,
-                      children: <Widget>[
-                        Positioned.fill(
-                          bottom: skillH,
-                          child: _useWebArena && _arenaController != null
-                              ? _OpenGameArena(
-                                  controller: _arenaController!,
-                                  ready: _arenaReady,
-                                )
-                              : _ForestArena(
-                                  laneProgress: _laneProgress,
-                                  ally: petDef(
-                                    ref
-                                        .watch(wordGuardCollectiblesProvider)
-                                        .equippedPet,
-                                  ),
-                                ),
-                        ),
-                        Positioned(
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          child: SafeArea(
-                            bottom: false,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.fromLTRB(10, 4, 10, 0),
-                              child: _HudBar(
+              : Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    Positioned.fill(
+                      child: _useWebArena && _arenaController != null
+                          ? _OpenGameArena(
+                              controller: _arenaController!,
+                              ready: _arenaReady,
+                            )
+                          : _ForestArena(
+                              laneProgress: _laneProgress,
+                              ally: petDef(
+                                ref.watch(wordGuardCollectiblesProvider).equippedPet,
+                              ),
+                            ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              _HudBar(
                                 barrier: _barrier,
                                 barrierMax: WordGuardPlayScreen.barrierMax,
                                 index: _index,
@@ -603,32 +678,37 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
                                     .watch(wordGuardCollectiblesProvider)
                                     .itemCount(WordGuardItemId.shieldCharm),
                               ),
-                            ),
+                              const SizedBox(height: 6),
+                              _CompactRoundPrompt(
+                                kind: _quizKind,
+                                promptLemma: _current?.lemma ?? '',
+                                promptGloss: _current?.gloss ?? '',
+                                speaking: _speaking,
+                                locked: _answering,
+                                onPlay: () => unawaited(_speakCurrent()),
+                              ),
+                            ],
                           ),
                         ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          height: skillH,
-                          child: SafeArea(
-                            top: false,
-                            child: _QuizPanel(
-                              kind: _quizKind,
-                              promptLemma: _current?.lemma ?? '',
-                              options: _options,
-                              speaking: _speaking,
-                              picked: _picked,
-                              pickedCorrect: _pickedCorrect,
-                              locked: _answering,
-                              onPlay: () => unawaited(_speakCurrent()),
-                              onPick: (String o) => unawaited(_onPick(o)),
-                            ),
+                      ),
+                    ),
+                    if (!_useWebArena)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: SafeArea(
+                          top: false,
+                          child: _FallbackMonsterOptions(
+                            options: _options,
+                            locked: _answering,
+                            picked: _picked,
+                            pickedCorrect: _pickedCorrect,
+                            onPick: (String o) => unawaited(_onPick(o)),
                           ),
                         ),
-                      ],
-                    );
-                  },
+                      ),
+                  ],
                 ),
     );
   }
@@ -948,118 +1028,175 @@ class _Pedestal extends StatelessWidget {
   }
 }
 
-class _QuizPanel extends StatelessWidget {
-  const _QuizPanel({
+class _CompactRoundPrompt extends StatelessWidget {
+  const _CompactRoundPrompt({
     required this.kind,
     required this.promptLemma,
-    required this.options,
+    required this.promptGloss,
     required this.speaking,
-    required this.picked,
-    required this.pickedCorrect,
     required this.locked,
     required this.onPlay,
-    required this.onPick,
   });
 
   final _QuizKind kind;
   final String promptLemma;
-  final List<String> options;
+  final String promptGloss;
   final bool speaking;
-  final String? picked;
-  final bool pickedCorrect;
   final bool locked;
   final VoidCallback onPlay;
+
+  String get _modeLabel => switch (kind) {
+        _QuizKind.listen => '听音辨词',
+        _QuizKind.enToZh => '英译中',
+        _QuizKind.zhToEn => '中译英',
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final Color hudBg = AppDesignTokens.appWhite.withValues(alpha: 0.9);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: hudBg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Icon(Icons.pets_rounded,
+                          size: 15, color: AppDesignTokens.brandGreen),
+                      const SizedBox(width: 4),
+                      Text(
+                        _modeLabel,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: AppDesignTokens.successSoft,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '点中正确的怪物',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: AppDesignTokens.brandGreenDark,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  if (kind == _QuizKind.listen)
+                    Text(
+                      '听发音，点对应英文怪',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    )
+                  else if (kind == _QuizKind.enToZh)
+                    Text(
+                      promptLemma,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    )
+                  else
+                    Text(
+                      promptGloss.trim().isEmpty ? promptLemma : promptGloss,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (kind == _QuizKind.listen)
+              Material(
+                color: AppDesignTokens.successSoft,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: speaking || locked ? null : onPlay,
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Icon(
+                      speaking
+                          ? Icons.volume_up_rounded
+                          : Icons.hearing_rounded,
+                      size: 24,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// When WebView fails, keep a slim answer row (canvas still primary).
+class _FallbackMonsterOptions extends StatelessWidget {
+  const _FallbackMonsterOptions({
+    required this.options,
+    required this.locked,
+    required this.picked,
+    required this.pickedCorrect,
+    required this.onPick,
+  });
+
+  final List<String> options;
+  final bool locked;
+  final String? picked;
+  final bool pickedCorrect;
   final ValueChanged<String> onPick;
 
   @override
   Widget build(BuildContext context) {
-    final bool listen = kind == _QuizKind.listen;
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(8, 4, 8, 6),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite.withValues(alpha: 0.95),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        border: Border.all(color: AppDesignTokens.borderGray),
-        boxShadow: AppDesignTokens.toyCardShadow,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        alignment: WrapAlignment.center,
         children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(Icons.bolt_rounded,
-                  size: 16, color: AppDesignTokens.yellow),
-              const SizedBox(width: 4),
-              Text(
-                listen ? '⚡ 火力技能 · 听音辨词' : '⚡ 火力技能 · 看义选词',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  color: AppDesignTokens.textPrimary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          if (listen)
-            Material(
-              color: AppDesignTokens.successSoft,
-              shape: const CircleBorder(),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: speaking || locked ? null : onPlay,
-                child: SizedBox(
-                  width: 52,
-                  height: 52,
-                  child: Icon(
-                    speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
-                    size: 28,
-                    color: AppDesignTokens.brandGreen,
-                  ),
-                ),
-              ),
-            )
-          else
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.successSoft,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                promptLemma,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                  color: AppDesignTokens.textPrimary,
-                ),
-              ),
+          for (final String opt in options)
+            _OptionChip(
+              label: opt,
+              selected: picked == opt,
+              correct: picked == opt && pickedCorrect,
+              wrong: picked == opt && !pickedCorrect,
+              onTap: locked ? null : () => onPick(opt),
             ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: GridView.count(
-              crossAxisCount: 2,
-              mainAxisSpacing: 6,
-              crossAxisSpacing: 6,
-              childAspectRatio: 2.65,
-              physics: const NeverScrollableScrollPhysics(),
-              children: <Widget>[
-                for (final String opt in options)
-                  _OptionChip(
-                    label: opt,
-                    selected: picked == opt,
-                    correct: picked == opt && pickedCorrect,
-                    wrong: picked == opt && !pickedCorrect,
-                    onTap: locked ? null : () => onPick(opt),
-                  ),
-              ],
-            ),
-          ),
         ],
       ),
     );
@@ -1101,25 +1238,28 @@ class _OptionChip extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
-        child: Stack(
-          children: <Widget>[
-            Center(
-              child: Text(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Text(
                 label,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: fg,
                 ),
               ),
-            ),
-            if (correct)
-              const Positioned(
-                top: 6,
-                right: 8,
-                child: Icon(Icons.check_circle, size: 18, color: AppDesignTokens.brandGreen),
-              ),
-          ],
+              if (correct)
+                const Positioned(
+                  top: -4,
+                  right: -6,
+                  child: Icon(Icons.check_circle,
+                      size: 16, color: AppDesignTokens.brandGreen),
+                ),
+            ],
+          ),
         ),
       ),
     );
