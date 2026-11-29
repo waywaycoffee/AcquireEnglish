@@ -274,6 +274,9 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
 }
 
 K12TextbookStage? _stageForFamily(String familyId) {
+  if (familyId == 'nce' || familyId.startsWith('nce')) {
+    return K12TextbookStage.curriculum;
+  }
   if (familyId.startsWith('k12_g')) return K12TextbookStage.primary;
   if (familyId.startsWith('k12_j') || familyId == 'zhongkao') {
     return K12TextbookStage.junior;
@@ -422,6 +425,10 @@ class _EmptyTargetBody extends StatelessWidget {
               (label: '小学', route: '/reading/textbooks?stage=primary'),
               (label: '初中', route: '/reading/textbooks?stage=junior'),
               (label: '高中', route: '/reading/textbooks?stage=senior'),
+              (
+                label: '新概念',
+                route: '/reading/textbooks?stage=curriculum&grade=nce',
+              ),
               (label: '四六级', route: '/exam/select?track=cet'),
               (
                 label: '考研',

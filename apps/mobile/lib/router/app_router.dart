@@ -75,8 +75,10 @@ import '../features/tv/presentation/tv_home_screen.dart';
 import '../features/course_decompose/presentation/material_course_edit_screen.dart';
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
+import '../features/reading/domain/nce_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
 import '../features/reading/presentation/nce_sentence_player_screen.dart';
+import '../features/reading/presentation/nce_textbook_outline_screen.dart';
 import '../features/reading/presentation/tap_picture_book_shelf_screen.dart';
 import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
@@ -775,6 +777,21 @@ GoRouter goRouter(Ref ref) {
           initialGradeId: grade.isEmpty ? null : grade,
           initialStage: stage,
         );
+      },
+    ).fade(),
+    GoRoute(
+      path: '/reading/textbooks/nce/:book',
+      builder: (BuildContext context, GoRouterState state) {
+        final int bookNumber =
+            int.tryParse(state.pathParameters['book'] ?? '') ?? 0;
+        final NceTextbookBook? book = nceTextbookByNumber(bookNumber);
+        if (book == null) {
+          return const K12TextbookShelfScreen(
+            initialStage: K12TextbookStage.curriculum,
+            initialGradeId: 'nce',
+          );
+        }
+        return NceTextbookOutlineScreen(book: book);
       },
     ).fade(),
     GoRoute(

@@ -1,4 +1,8 @@
-"""Licensed K12 textbooks: PDF on ECS; lesson audio via OpenList netdisk."""
+"""Licensed K12 textbooks: PDF on ECS; lesson audio via OpenList netdisk.
+
+Also exposes the New Concept English Books 1–4 curriculum catalog
+(metadata only — see data/curriculum/nce/catalog.json).
+"""
 
 from __future__ import annotations
 
@@ -17,6 +21,57 @@ from app.services import content_media as cm
 from app.services.openlist_client import OpenListClient, OpenListError, public_raw_url
 
 router = APIRouter(prefix="/reading/textbooks", tags=["reading-textbooks"])
+
+_NCE_CATALOG = (
+    Path(__file__).resolve().parents[2] / "data" / "curriculum" / "nce" / "catalog.json"
+)
+
+
+def _load_nce_catalog() -> dict[str, Any]:
+    if not _NCE_CATALOG.is_file():
+        return {"version": 1, "count": 0, "books": []}
+    try:
+        data = json.loads(_NCE_CATALOG.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(500, f"新概念目录损坏：{exc}") from exc
+    if not isinstance(data, dict):
+        raise HTTPException(500, "新概念目录格式无效")
+    books = data.get("books")
+    if not isinstance(books, list):
+        books = []
+    data["books"] = books
+    data["count"] = len(books)
+    return data
+
+
+def _nce_list_rows() -> list[dict[str, Any]]:
+    """Shelf rows for grade_id=nce (metadata; has_media=false until licensed pack)."""
+    catalog = _load_nce_catalog()
+    rows: list[dict[str, Any]] = []
+    for raw in catalog.get("books") or []:
+        if not isinstance(raw, dict):
+            continue
+        rows.append(
+            {
+                "book_id": str(raw.get("book_id") or "").strip(),
+                "catalog_id": str(raw.get("catalog_id") or "").strip(),
+                "grade_id": "nce",
+                "stage": "curriculum",
+                "title": raw.get("title"),
+                "title_zh": raw.get("title_zh"),
+                "edition": raw.get("edition"),
+                "volume": raw.get("volume"),
+                "publisher": raw.get("publisher"),
+                "level": raw.get("level") or "A1",
+                "lesson_count": raw.get("lesson_count"),
+                "syllabus_book_id": raw.get("syllabus_book_id"),
+                "band_id": raw.get("band_id"),
+                "has_media": bool(raw.get("has_media")),
+                "cover_url": None,
+                "license_note": catalog.get("disclaimer"),
+            }
+        )
+    return rows
 
 
 def _textbooks_root() -> Path:
@@ -188,6 +243,12 @@ async def _resolve_netdisk_raw(path: str) -> str:
     return raw_url
 
 
+@router.get("/curriculum/nce")
+async def get_nce_curriculum_catalog() -> dict[str, Any]:
+    """Bundled New Concept English Books 1–4 metadata (no lesson bodies)."""
+    return _load_nce_catalog()
+
+
 @router.get("")
 async def list_textbooks(grade_id: str | None = None) -> dict[str, Any]:
     catalog = _load_catalog()
@@ -212,6 +273,19 @@ async def list_textbooks(grade_id: str | None = None) -> dict[str, Any]:
         else:
             item.setdefault("cover_url", None)
         books.append(item)
+    # Curriculum shelf: merge bundled NCE metadata when asking for grade_id=nce
+    # (or when listing everything).
+    if grade_id is None or grade_id == "nce":
+        existing_ids = {
+            str(b.get("catalog_id") or b.get("book_id") or "") for b in books
+        }
+        for row in _nce_list_rows():
+            cid = str(row.get("catalog_id") or "")
+            bid = str(row.get("book_id") or "")
+            if cid in existing_ids or bid in existing_ids:
+                continue
+            if grade_id == "nce" or grade_id is None:
+                books.append(row)
     return {"version": catalog.get("version", 1), "count": len(books), "books": books}
 
 
