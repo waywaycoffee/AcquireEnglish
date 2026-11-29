@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.main import app
-from app.routers.reading_nce_player import pack_to_nce_manifest
+from app.routers.reading_nce_player import enrich_demo_audio, pack_to_nce_manifest
 
 
 def test_pack_to_nce_manifest_segments():
@@ -35,6 +35,31 @@ def test_pack_to_nce_manifest_segments():
     assert out["sentences"][0]["audioUrl"].endswith("a.mp3")
 
 
+def test_enrich_demo_audio_from_rel():
+    sample = {
+        "schemaVersion": 1,
+        "lessonId": "demo-nce-hello",
+        "mode": "segments",
+        "sentences": [
+            {"id": "0", "en": "Good morning.", "cn": "早上好。", "audioUrl": ""},
+        ],
+    }
+    with (
+        patch(
+            "app.routers.reading_nce_player._reading_media_exists",
+            return_value=True,
+        ),
+        patch(
+            "app.routers.reading_nce_player.cm.public_url",
+            return_value="https://example.com/media/reading/nce-demo/demo-nce-hello/0.mp3",
+        ),
+    ):
+        out = enrich_demo_audio(sample)
+    assert out["audioReadyCount"] == 1
+    assert out["sentences"][0]["audioUrl"].endswith("0.mp3")
+    assert out["audioSource"] == "oss"
+
+
 @pytest.mark.asyncio
 async def test_demo_manifest_endpoint():
     transport = ASGITransport(app=app)
@@ -45,6 +70,8 @@ async def test_demo_manifest_endpoint():
     assert data.get("schemaVersion") == 1
     assert isinstance(data.get("sentences"), list)
     assert data["sentences"]
+    assert "audioReadyCount" in data
+    assert data.get("audioSource") in ("oss", "web_speech_fallback")
 
 
 @pytest.mark.asyncio
