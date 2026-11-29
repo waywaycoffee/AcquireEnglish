@@ -1,0 +1,26 @@
+{
+  "note": "豆包 PNG → 规范 webp 命名映射（入库至 apps/mobile/assets/word_guard/）",
+  "mapping": {
+    "豆包.png": "pet_mushroom_scout_portrait_1024.webp",
+    "豆包 (3).png": "pet_mushroom_scout_full_1024.webp",
+    "豆包 (1).png": "icon_shield_charm_512.webp",
+    "豆包 (2).png": "boss_tree_forget_portrait_1024.webp",
+    "豆包 (4).png": "icon_word_candy_512.webp",
+    "豆包 (5).png": "enemy_bat_typo_full_1024.webp",
+    "豆包 (6).png": "pet_cat_frost_portrait_1024.webp",
+    "豆包 (10).png": "pet_cat_frost_full_1024.webp",
+    "豆包 (7).png": "pet_frog_guard_portrait_1024.webp",
+    "豆包 (12).png": "pet_frog_guard_full_1024.webp",
+    "豆包 (8).png": "pet_worm_flame_portrait_1024.webp",
+    "豆包 (9).png": "pet_worm_flame_full_1024.webp",
+    "豆包 (11).png": "enemy_slime_blur_full_1024.webp"
+  },
+  "derived_icons": {
+    "pet_frog_guard_icon_512.webp": "from pet_frog_guard_portrait_1024",
+    "pet_mushroom_scout_icon_512.webp": "from pet_mushroom_scout_portrait_1024",
+    "pet_cat_frost_icon_512.webp": "from pet_cat_frost_portrait_1024",
+    "pet_worm_flame_icon_512.webp": "from pet_worm_flame_portrait_1024",
+    "enemy_bat_typo_icon_512.webp": "from enemy_bat_typo_full_1024",
+    "enemy_slime_blur_icon_512.webp": "from enemy_slime_blur_full_1024"
+  }
+}

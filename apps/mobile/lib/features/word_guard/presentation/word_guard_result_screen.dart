@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import 'word_guard_bag_sheet.dart';
@@ -79,7 +80,19 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Text(ally.emoji, style: const TextStyle(fontSize: 40)),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.asset(
+                              WordGuardAssets.petPortrait(ally.id),
+                              width: 72,
+                              height: 72,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Text(
+                                ally.emoji,
+                                style: const TextStyle(fontSize: 40),
+                              ),
+                            ),
+                          ),
                           const SizedBox(width: 12),
                           Container(
                             width: 108,
@@ -109,7 +122,21 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Text('👾', style: TextStyle(fontSize: 40)),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.asset(
+                              cleared
+                                  ? WordGuardAssets.bossTreeForgetPortrait
+                                  : WordGuardAssets.enemyBatTypoIcon,
+                              width: 72,
+                              height: 72,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const Text(
+                                '👾',
+                                style: TextStyle(fontSize: 40),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 6),

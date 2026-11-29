@@ -34,10 +34,33 @@ document.title = META.zh;
 const W = 360, H = 640;
 let phase = 'ready', elapsed = 0, score = 0, last = 0, shake = 0, muted = false, audio = null;
 let activePointer = null, px = 180, py = 520, flash = 0, hostDriven = false;
-// Canvas-drawn forest shell (Lane Turret LFS sprites not shipped — avoid pointer files).
+// Canvas-drawn forest shell + optional remixed Doubao sprites under ./sprites/
 const art = [];
+function loadImg(src) {
+  const im = new Image();
+  im.src = src;
+  return im;
+}
+const pack = {
+  frog: loadImg('./sprites/pet_frog_guard_portrait_1024.webp'),
+  mushroom: loadImg('./sprites/pet_mushroom_scout_portrait_1024.webp'),
+  cat: loadImg('./sprites/pet_cat_frost_portrait_1024.webp'),
+  worm: loadImg('./sprites/pet_worm_flame_portrait_1024.webp'),
+  bat: loadImg('./sprites/enemy_bat_typo_icon_512.webp'),
+  slime: loadImg('./sprites/enemy_slime_blur_icon_512.webp'),
+  boss: loadImg('./sprites/boss_tree_forget_portrait_1024.webp'),
+};
+let allyKey = 'frog';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let particles = [], labels = [], result = '';
+function drawPacked(im, x, y, w, h) {
+  if (!im || !im.complete || !im.naturalWidth) return false;
+  c.save();
+  c.imageSmoothingEnabled = true;
+  c.drawImage(im, x, y, w, h);
+  c.restore();
+  return true;
+}
 
 function fit() {
   const d = Math.min(devicePixelRatio || 1, 2);
@@ -373,6 +396,12 @@ function update(dt) {
 }
 
 function drawEnemyFallback(e) {
+  const w = e.kind === 2 ? 56 : 48;
+  const h = e.kind === 2 ? 56 : 48;
+  let im = pack.slime;
+  if (e.kind === 0) im = pack.bat;
+  if (e.kind === 2 && e.y < 180) im = pack.boss;
+  if (drawPacked(im, e.x - w / 2, e.y - h / 2, w, h)) return;
   const colors = ['#7dcea0', '#58d68d', '#a569bd'];
   const col = colors[e.kind % 3];
   c.save();
@@ -380,20 +409,15 @@ function drawEnemyFallback(e) {
   c.beginPath();
   c.ellipse(e.x, e.y, 16, 14, 0, 0, Math.PI * 2);
   c.fill();
-  c.fillStyle = '#1a2e24';
-  c.beginPath();
-  c.arc(e.x - 5, e.y - 2, 2.5, 0, Math.PI * 2);
-  c.arc(e.x + 5, e.y - 2, 2.5, 0, Math.PI * 2);
-  c.fill();
   c.restore();
 }
 
 function drawTurretFallback() {
-  // Pixel-ish cannon pedestal
+  const ally = pack[allyKey] || pack.frog;
+  if (drawPacked(ally, turret - 36, 500, 72, 72)) return;
   rect(turret - 18, 560, 36, 28, '#2ecc71');
   rect(turret - 8, 540, 16, 28, '#58d68d');
   circle(turret, 536, 14, '#82e0aa');
-  rect(turret - 3, 510, 6, 28, '#d5f5e3');
 }
 
 function draw() {
@@ -568,11 +592,22 @@ window.AcquireWordGuard = {
   celebrate() {
     phase = 'playing';
     pop(T('通关!', 'CLEARED!'), 180, 300, '#8fe6bd');
+    // Boss flash on clear.
+    spawnEnemy(2);
+    if (enemies.length) {
+      const b = enemies[enemies.length - 1];
+      b.y = 200; b.hp = 1; b.max = 1; b.speed = 0;
+      setTimeout(() => { b.dead = true; impact(b.x, b.y, '#8fe6bd', 40); }, 500);
+    }
     for (let i = 0; i < 4; i++) setTimeout(() => {
       fireVolley();
       burst(80 + i * 60, 280, '#8fe6bd', 16);
     }, i * 110);
     notifyHost('celebrate', snapshot());
+  },
+  setAlly(key) {
+    const k = String(key || 'frog');
+    if (pack[k]) allyKey = k;
   },
   state: () => window.__omGame.state(),
   start, restart,
