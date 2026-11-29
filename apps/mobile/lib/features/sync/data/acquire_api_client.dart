@@ -18,7 +18,7 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
-import '../../reading/domain/serial_manga_chapter.dart';
+import '../../serial_manga/domain/serial_manga_chapter.dart';
 import '../../writing/domain/writing_models.dart';
 
 /// Full catalog (no kind filter). Repeat tab opens must not re-decode it.

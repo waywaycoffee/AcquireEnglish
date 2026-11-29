@@ -121,7 +121,13 @@ class AppNavRail extends StatelessWidget {
       return true;
     }
     if (item == AppNavDestination.reading &&
-        current.route.startsWith('/reading')) {
+        current.route.startsWith('/reading') &&
+        !current.route.startsWith('/reading/serial-manga')) {
+      return true;
+    }
+    if (item == AppNavDestination.serialManga &&
+        (current.route.startsWith('/serial-manga') ||
+            current.route.startsWith('/reading/serial-manga'))) {
       return true;
     }
     if (item == AppNavDestination.exam &&

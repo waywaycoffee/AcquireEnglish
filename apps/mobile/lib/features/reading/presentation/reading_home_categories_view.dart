@@ -18,7 +18,6 @@ import 'reading_book_cover.dart';
 import 'reading_catalog_provider.dart';
 import 'reading_daily_slice_card.dart';
 import 'reading_iplus1_provider.dart';
-import 'serial_manga_today_card.dart';
 
 /// Primary reading landing: video-style **分类横滑封面墙** (category rows).
 /// 立体书 look lives on [ReadingBookCover] cards only; wood oak shelf is cancelled.
@@ -426,11 +425,8 @@ class _ReadingHomeCategoriesViewState
             onOpen: widget.onOpenCatalog,
           ),
       ],
-      // 2 · 今日漫剧 — 词书固定新词 AI 连载（独立于名著今日片）。
-      _railHeader(ReadingDiscoverRail.serialManga),
-      const SizedBox(height: 10),
-      const SerialMangaTodayCard(),
-      // 3 · 今日片 — the serial the learner follows; else start one.
+      // 2 · 今日片 — the serial the learner follows; else start one.
+      // （词书连载漫剧已升为独立模块 `/serial-manga`，不再嵌在阅读首页。）
       _railHeader(ReadingDiscoverRail.serialToday),
       const SizedBox(height: 10),
       if (serial != null)

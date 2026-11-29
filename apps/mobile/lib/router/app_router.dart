@@ -84,7 +84,7 @@ import '../features/reading/presentation/reading_hub_screen.dart';
 import '../features/reading/presentation/reading_library_provider.dart';
 import '../features/reading/presentation/reading_reader_screen.dart';
 import '../features/reading/presentation/reading_slice_end_practice_screen.dart';
-import '../features/reading/presentation/serial_manga_chapter_screen.dart';
+import '../features/serial_manga/presentation/serial_manga_hub_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/learning/presentation/learning_review_screen.dart';
@@ -834,9 +834,8 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: '/reading/serial-manga',
-      builder: (BuildContext context, GoRouterState state) =>
-          const SerialMangaChapterScreen(),
-    ).fade(),
+      redirect: (BuildContext context, GoRouterState state) => '/serial-manga',
+    ),
     GoRoute(
       path: '/reading/slice-practice',
       builder: (BuildContext context, GoRouterState state) {
@@ -1172,6 +1171,16 @@ StatefulShellRoute _primaryRailShell() {
                       state.uri.queryParameters['selectForStudy'] == '1',
                 ),
               );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.serialManga.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const SerialMangaHubScreen());
             },
           ),
         ],

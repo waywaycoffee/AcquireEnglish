@@ -68,6 +68,14 @@ enum AppNavDestination {
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),
+  serialManga(
+    route: '/serial-manga',
+    label: '漫剧',
+    title: '今日漫剧',
+    subtitle: '词书固定新词 · AI 连载校园漫剧。',
+    icon: Icons.auto_stories_outlined,
+    activeIcon: Icons.auto_stories_rounded,
+  ),
   grammar(
     route: '/grammar',
     label: '语法',
@@ -182,7 +190,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·社区·收藏·成长.
+  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·漫剧·社区·收藏·成长.
   /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
   /// 数字人改为内容页唤起；口语陪练仍可深链。对战 / 应试 stay under 我的.
   /// 社区 is primary (2026-11-29); 语法 remains reachable via deep link / 我的.
@@ -195,6 +203,7 @@ enum AppNavDestination {
         library,
         aiTutor,
         reading,
+        serialManga,
         discover,
         phrases,
         growth,

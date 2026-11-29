@@ -3,11 +3,15 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
@@ -18,17 +22,16 @@ import '../../words/presentation/word_detail_screen.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../domain/serial_manga_chapter.dart';
 
-/// Reading-home entry: 词书固定新词 · 今日连载漫剧章节页.
-class SerialMangaChapterScreen extends ConsumerStatefulWidget {
-  const SerialMangaChapterScreen({super.key});
+/// `/serial-manga` — 词书固定新词 · 今日连载漫剧模块首页.
+class SerialMangaHubScreen extends ConsumerStatefulWidget {
+  const SerialMangaHubScreen({super.key});
 
   @override
-  ConsumerState<SerialMangaChapterScreen> createState() =>
-      _SerialMangaChapterScreenState();
+  ConsumerState<SerialMangaHubScreen> createState() =>
+      _SerialMangaHubScreenState();
 }
 
-class _SerialMangaChapterScreenState
-    extends ConsumerState<SerialMangaChapterScreen> {
+class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
   SerialMangaChapter? _chapter;
   String? _error;
   bool _loading = true;
@@ -106,7 +109,6 @@ class _SerialMangaChapterScreenState
       builder: (BuildContext context) => WordDetailDialog(word: lemma),
     );
     if (!mounted) return;
-    // Optional clip after card closes.
     final bool? openClip = await showDialog<bool>(
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
@@ -137,7 +139,7 @@ class _SerialMangaChapterScreenState
         ],
       ),
     );
-    if (openClip == true && mounted) {
+    if ((openClip ?? false) && mounted) {
       await launchWordClipForCard(context, ref, word: lemma);
     }
   }
@@ -146,7 +148,7 @@ class _SerialMangaChapterScreenState
     try {
       final String token = ref.read(authSessionProvider).accessToken;
       await LearnLoopClient(authToken: token).postEvent(
-        module: 'reading',
+        module: 'serial_manga',
         eventType: 'serial_chapter_word_tap',
         payload: <String, Object?>{'lemma': lemma, 'word': lemma},
         eventId:
@@ -183,7 +185,6 @@ class _SerialMangaChapterScreenState
           }
         }
       } else {
-        // Degrade: pronounce target words one by one.
         setState(() {
           _ttsHint = '无英文剧本，改为朗读本章目标词（设备 TTS）。';
         });
@@ -219,7 +220,6 @@ class _SerialMangaChapterScreenState
     for (final SerialMangaVocab v in chapter.targetWords) {
       if (v.word.isEmpty) continue;
       await syllabus.recordLearned(bookId, v.word);
-      // Seed favorite so local FSRS queue can pick the lemma up.
       wordBook.addFavoriteWord(
         rawWord: v.word,
         episodeId: 'serial-manga',
@@ -237,7 +237,7 @@ class _SerialMangaChapterScreenState
     try {
       final String token = ref.read(authSessionProvider).accessToken;
       await LearnLoopClient(authToken: token).postEvent(
-        module: 'reading',
+        module: 'serial_manga',
         eventType: 'serial_chapter_complete',
         payload: <String, Object?>{
           'lemmas': lemmas,
@@ -268,18 +268,12 @@ class _SerialMangaChapterScreenState
   @override
   Widget build(BuildContext context) {
     final SyllabusBook? book = ref.watch(syllabusBooksProvider).activeBook;
-    return Scaffold(
-      backgroundColor: AppDesignTokens.softWhite,
-      appBar: AppBar(
-        backgroundColor: AppDesignTokens.appWhite,
-        foregroundColor: AppDesignTokens.textPrimary,
-        title: Text(
-          '今日漫剧',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
+    return PadScaffold(
+      currentDestination: AppNavDestination.serialManga,
+      showContinueLearning: false,
+      topBar: PadTopBar(
+        title: AppNavDestination.serialManga.title,
+        description: AppNavDestination.serialManga.subtitle,
         actions: <Widget>[
           IconButton(
             tooltip: '重新生成',
@@ -307,7 +301,7 @@ class _SerialMangaChapterScreenState
               message: _error!,
               bookTitle: book?.title,
               onRetry: () => unawaited(_load()),
-              onPickBook: () => Navigator.of(context).maybePop(),
+              onPickBook: () => context.go('/vocab'),
             )
           : _ChapterBody(
               chapter: _chapter!,
@@ -376,7 +370,7 @@ class _ErrorPane extends StatelessWidget {
               foregroundColor: AppDesignTokens.textPrimary,
               side: BorderSide(color: AppDesignTokens.borderGray),
             ),
-            child: const Text('返回去选词书'),
+            child: const Text('去词汇页选词书'),
           ),
         ],
       ),
