@@ -2,6 +2,14 @@
 
 Internal/MVP uses a seeded teaching corpus + optional cleared rows.
 Formal ES can replace the lookup without changing the HTTP contract.
+
+``video_url`` in seeds may be:
+- empty → client static subtitle degrade
+- absolute ``http(s)://…`` → returned as-is
+- media-cache relative (e.g. ``misc/word_clips/mvp_sample.mp4``) → resolved
+  to OSS signed/public URL (or ``MEDIA_PUBLIC_BASE``) at search time
+
+Never ship clip binaries in the APK; see ``docs/WORD_CLIP_MEDIA.md``.
 """
 
 from __future__ import annotations
@@ -19,17 +27,21 @@ from app.config import settings
 _LOCK = threading.Lock()
 _WORD_RE = re.compile(r"[a-zA-Z']+")
 
-# Teaching short scenes (license cleared). video_url may be empty → client static degrade.
+# Placeholder stream for MVP fluency smoke (solid dark frame + silent AAC).
+# Replace per video_id with real teaching clips under the same namespace.
+_MVP_SAMPLE_REL = "misc/word_clips/mvp_sample.mp4"
+
+# Teaching short scenes (license cleared). Relative video_url → resolved at search.
 _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_weekend_01",
         "video_title": "教学短片 · Weekend Plans",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "I usually get up at eight on weekends.",
         "prev_text": "Do you have any plans for the weekend?",
         "next_text": "Sometimes I go hiking with my friends.",
-        "start_ts": 12.0,
-        "end_ts": 18.5,
+        "start_ts": 2.0,
+        "end_ts": 8.0,
         "level": "初中",
         "cefr": "A2",
         "license_status": "cleared",
@@ -38,12 +50,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_weekend_01",
         "video_title": "教学短片 · Weekend Plans",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "Sometimes I watch English movies at home.",
         "prev_text": "I usually get up at eight on weekends.",
         "next_text": "I like relaxing on weekends.",
-        "start_ts": 19.0,
-        "end_ts": 25.0,
+        "start_ts": 3.0,
+        "end_ts": 9.0,
         "level": "初中",
         "cefr": "A2",
         "license_status": "cleared",
@@ -52,12 +64,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_school_01",
         "video_title": "教学短片 · At School",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "My friend and I walk to school every morning.",
         "prev_text": "The alarm rings at seven.",
         "next_text": "We talk about our favorite subjects.",
-        "start_ts": 8.0,
-        "end_ts": 14.5,
+        "start_ts": 1.0,
+        "end_ts": 7.0,
         "level": "小学",
         "cefr": "A1",
         "license_status": "cleared",
@@ -66,12 +78,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_school_01",
         "video_title": "教学短片 · At School",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "The teacher asks us to open our books.",
         "prev_text": "Class begins at eight thirty.",
         "next_text": "Today we learn new English words.",
-        "start_ts": 30.0,
-        "end_ts": 36.0,
+        "start_ts": 4.0,
+        "end_ts": 10.0,
         "level": "小学",
         "cefr": "A1",
         "license_status": "cleared",
@@ -80,7 +92,7 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_apple_01",
         "video_title": "教学短片 · Fruit Market",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "She picks a red apple from the basket.",
         "prev_text": "The market is busy this morning.",
         "next_text": "It looks fresh and sweet.",
@@ -94,12 +106,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_travel_01",
         "video_title": "教学短片 · Travel Talk",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "We look forward to visiting the museum tomorrow.",
         "prev_text": "Our tickets are ready.",
         "next_text": "Please take care of your passport.",
-        "start_ts": 40.0,
-        "end_ts": 47.0,
+        "start_ts": 2.5,
+        "end_ts": 8.5,
         "level": "高中",
         "cefr": "B1",
         "license_status": "cleared",
@@ -108,12 +120,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_travel_01",
         "video_title": "教学短片 · Travel Talk",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "Please take care of your passport.",
         "prev_text": "We look forward to visiting the museum tomorrow.",
         "next_text": "The hotel is near the station.",
-        "start_ts": 47.0,
-        "end_ts": 52.5,
+        "start_ts": 3.5,
+        "end_ts": 9.5,
         "level": "高中",
         "cefr": "B1",
         "license_status": "cleared",
@@ -122,12 +134,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_pet_01",
         "video_title": "教学短片 · Daily Habits",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "I relax myself by listening to soft music.",
         "prev_text": "After a long day I need a break.",
         "next_text": "Then I go to bed early.",
-        "start_ts": 22.0,
-        "end_ts": 28.5,
+        "start_ts": 1.5,
+        "end_ts": 7.5,
         "level": "PET",
         "cefr": "B1",
         "license_status": "cleared",
@@ -136,12 +148,12 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_ielts_01",
         "video_title": "教学短片 · Opinion Practice",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "In my opinion, reading every day builds vocabulary.",
         "prev_text": "People learn languages in different ways.",
         "next_text": "Practice makes progress more visible.",
-        "start_ts": 15.0,
-        "end_ts": 22.0,
+        "start_ts": 2.0,
+        "end_ts": 8.0,
         "level": "雅思",
         "cefr": "B2",
         "license_status": "cleared",
@@ -150,18 +162,44 @@ _SEED: list[dict[str, Any]] = [
     {
         "video_id": "teach_happy_01",
         "video_title": "教学短片 · Feelings",
-        "video_url": "",
+        "video_url": _MVP_SAMPLE_REL,
         "sentence_text": "I feel happy when I finish my homework early.",
         "prev_text": "Today the exercises were not hard.",
         "next_text": "My parents smile at me.",
-        "start_ts": 10.0,
-        "end_ts": 16.5,
+        "start_ts": 4.0,
+        "end_ts": 10.0,
         "level": "初中",
         "cefr": "A2",
         "license_status": "cleared",
         "source_type": "teaching_clip",
     },
 ]
+
+
+def _resolve_video_url(raw: str) -> str:
+    """Turn seed relative paths into streamable absolute URLs."""
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    if text.startswith("http://") or text.startswith("https://"):
+        return text
+    rel = text.lstrip("/")
+    try:
+        from app.services import content_media as cm
+        from app.services import oss_storage
+
+        parts = rel.split("/", 1)
+        if len(parts) == 2 and parts[0] in cm.ALLOWED_NAMESPACES:
+            return cm.public_url(parts[0], parts[1])
+        oss_url = oss_storage.public_url_for_relative(rel)
+        if oss_url:
+            return oss_url
+    except Exception:  # noqa: BLE001
+        pass
+    base = (getattr(settings, "media_public_base", None) or "").rstrip("/")
+    if base:
+        return f"{base}/media/{rel}"
+    return f"/media/{rel}"
 
 
 def _db_path() -> Path:
@@ -235,10 +273,8 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
     )
 
 
-def _seed_if_empty(conn: sqlite3.Connection) -> None:
-    row = conn.execute("SELECT COUNT(*) FROM clip_index").fetchone()
-    if row and int(row[0]) > 0:
-        return
+def _upsert_seeds(conn: sqlite3.Connection) -> None:
+    """Insert/refresh MVP teaching rows so video_url changes apply without wiping views."""
     for i, item in enumerate(_SEED):
         tokens = _tokens(item["sentence_text"])
         doc_id = f"{item['video_id']}:{i}"
@@ -274,7 +310,7 @@ def _connect() -> sqlite3.Connection:
     conn = sqlite3.connect(str(_db_path()), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     _ensure_schema(conn)
-    _seed_if_empty(conn)
+    _upsert_seeds(conn)
     return conn
 
 
@@ -412,7 +448,7 @@ def search_clip(
                 "clip": {
                     "video_id": best["video_id"],
                     "video_title": best["video_title"],
-                    "video_url": best["video_url"] or "",
+                    "video_url": _resolve_video_url(best["video_url"] or ""),
                     "clip_start": start,
                     "clip_end": end,
                     "clip_duration": duration,

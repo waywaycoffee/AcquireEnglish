@@ -46,9 +46,11 @@ PYTHONPATH=/opt/acquireenglish/services/api \
   oral/...
   course/...
   misc/...
+  misc/word_clips/{video_id|mvp_sample}.mp4   # 单词卡教学短片（见 docs/WORD_CLIP_MEDIA.md）
   exam/{family_id}/{sha256[:2]}/{sha256}.ext   # 社区真题资料
   imports/{import_id}/study.m4a   # 外链课缓存，服务端生成
 ```
+
 
 公开基址：`MEDIA_PUBLIC_BASE`（默认 `https://acquireenglish.curlhairai.com`）。  
 启用 OSS 后，manifest 里的播放 URL 优先用 `OSS_PUBLIC_BASE`（或 `https://{bucket}.{endpoint}/…`）。
