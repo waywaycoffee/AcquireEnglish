@@ -2,10 +2,32 @@
 
 from __future__ import annotations
 
+import atexit
 import os
+import tempfile
+import uuid
+from pathlib import Path
 
-os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///./test_learn_loop.db")
-os.environ.setdefault("AUTH_SMS_MOCK", "true")
+# Force (do not setdefault): services/api/.env also defines DATABASE_URL.
+# Temp + pid + uuid avoids parallel agents/pytest stomping a shared file.
+_TEST_DB = (
+    Path(tempfile.gettempdir())
+    / f"test_learn_loop_{os.getpid()}_{uuid.uuid4().hex}.db"
+)
+os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_TEST_DB.as_posix()}"
+os.environ["AUTH_SMS_MOCK"] = "true"
+
+
+def _cleanup_test_db() -> None:
+    for suffix in ("", "-wal", "-shm", "-journal"):
+        path = Path(str(_TEST_DB) + suffix)
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+atexit.register(_cleanup_test_db)
 
 import pytest
 import pytest_asyncio
@@ -16,12 +38,24 @@ from app.database import Base, engine
 from app.main import app as fastapi_app
 
 
+async def _reset_sqlite_schema() -> None:
+    """Recreate schema without drop_all.
+
+    File-backed SQLite + MetaData.drop_all races when the DB file was deleted
+    out-of-band (missing tables mid-FK order → OperationalError), leaving the
+    next create_all / request on a half-built schema.
+    """
+    await engine.dispose()
+    _cleanup_test_db()
+    async with engine.begin() as conn:
+        await conn.run_sync(lambda c: Base.metadata.create_all(c, checkfirst=True))
+
+
 @pytest_asyncio.fixture(autouse=True)
 async def _prepare_db():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
-        await conn.run_sync(Base.metadata.create_all)
+    await _reset_sqlite_schema()
     yield
+    await engine.dispose()
 
 
 async def _sms_token(client: AsyncClient, phone: str = "13900002222") -> str:
