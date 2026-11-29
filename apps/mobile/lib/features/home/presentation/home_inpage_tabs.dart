@@ -418,38 +418,41 @@ class _SettingsTabPreview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Row(
-          children: <Widget>[
-            for (int i = 0; i < 4; i++)
-              Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: i == 0 ? colors.accent : colors.border,
-                      width: i == 0 ? 2.5 : 1,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: <Widget>[
+              for (int i = 0; i < 4; i++)
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: i == 0 ? colors.accent : colors.border,
+                        width: i == 0 ? 2.5 : 1,
+                      ),
+                      color: colors.surfaceRaised,
                     ),
-                    color: colors.surfaceRaised,
-                  ),
-                  child: Icon(
-                    Icons.person_rounded,
-                    color: i == 0 ? colors.accent : colors.textMuted,
+                    child: Icon(
+                      Icons.person_rounded,
+                      color: i == 0 ? colors.accent : colors.textMuted,
+                    ),
                   ),
                 ),
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: colors.accent),
+                ),
+                child: Icon(Icons.add, color: colors.accent),
               ),
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.accent, style: BorderStyle.solid),
-              ),
-              child: Icon(Icons.add, color: colors.accent),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
