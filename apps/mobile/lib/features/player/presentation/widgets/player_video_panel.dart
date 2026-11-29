@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
@@ -88,6 +89,7 @@ class PlayerVideoPanel extends StatefulWidget {
     this.videoLoading = false,
     this.videoDuration = Duration.zero,
     this.videoPosition = Duration.zero,
+    this.playhead,
     this.videoErrorText,
     this.showAiGenerateSubtitles = false,
     this.onGenerateAiSubtitles,
@@ -166,6 +168,10 @@ class PlayerVideoPanel extends StatefulWidget {
   final bool videoLoading;
   final Duration videoDuration;
   final Duration videoPosition;
+
+  /// Live playhead. The scrubber listens here so playback does not rebuild
+  /// the subtitle tree on every position event.
+  final ValueListenable<Duration>? playhead;
   final String? videoErrorText;
   final bool showAiGenerateSubtitles;
   final VoidCallback? onGenerateAiSubtitles;
@@ -519,9 +525,10 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
           return;
         }
         _gestureMode = _PlayerGestureMode.seek;
+        final Duration live =
+            widget.playhead?.value ?? widget.videoPosition;
         _gestureStartProgress =
-            widget.videoPosition.inMilliseconds /
-            widget.videoDuration.inMilliseconds;
+            live.inMilliseconds / widget.videoDuration.inMilliseconds;
       } else {
         _gestureMode = start.dx >= size.width / 2
             ? _PlayerGestureMode.volume
@@ -1010,6 +1017,11 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
                                 fullscreen: widget.isFullscreen,
                                 videoProgress: effectiveProgress,
                                 hasVideoDuration: hasVideoDuration,
+                                playhead: widget.playhead,
+                                clockDuration: widget.videoDuration.isNegative
+                                    ? Duration.zero
+                                    : widget.videoDuration,
+                                pinnedProgress: _gesturePreviewProgress,
                                 currentLabel: hasVideoDuration
                                     ? _formatDuration(widget.videoPosition)
                                     : widget.line.startTime,
@@ -1816,6 +1828,9 @@ class _ControlDock extends StatelessWidget {
     required this.onSeek,
     required this.leadingButtons,
     required this.trailingButtons,
+    this.playhead,
+    this.clockDuration = Duration.zero,
+    this.pinnedProgress,
   });
 
   final bool compact;
@@ -1828,9 +1843,31 @@ class _ControlDock extends StatelessWidget {
   final ValueChanged<double> onSeek;
   final List<Widget> leadingButtons;
   final List<Widget> trailingButtons;
+  final ValueListenable<Duration>? playhead;
+  final Duration clockDuration;
+  final double? pinnedProgress;
 
   @override
   Widget build(BuildContext context) {
+    final ValueListenable<Duration>? head = playhead;
+    if (head == null || pinnedProgress != null) {
+      return _buildDock(videoProgress, currentLabel);
+    }
+    return ValueListenableBuilder<Duration>(
+      valueListenable: head,
+      builder: (BuildContext context, Duration position, Widget? _) {
+        final int durMs = clockDuration.inMilliseconds;
+        final double progress = durMs <= 0
+            ? videoProgress
+            : (position.inMilliseconds / durMs).clamp(0.0, 1.0);
+        final String label =
+            durMs <= 0 ? currentLabel : _formatDuration(position);
+        return _buildDock(progress, label);
+      },
+    );
+  }
+
+  Widget _buildDock(double progress, String label) {
     return Container(
       padding: EdgeInsets.fromLTRB(
         tiny ? 10 : (compact ? 12 : 16),
@@ -1848,7 +1885,7 @@ class _ControlDock extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                currentLabel,
+                label,
                 style: TextStyle(
                   fontSize: tiny ? 10 : 11,
                   fontWeight: FontWeight.w800,
@@ -1891,7 +1928,7 @@ class _ControlDock extends StatelessWidget {
                         clipBehavior: Clip.none,
                         child: Slider(
                           key: const ValueKey<String>('player-seek-slider'),
-                          value: videoProgress.clamp(0.0, 1.0),
+                          value: progress.clamp(0.0, 1.0),
                           onChanged: onSeek,
                         ),
                       ),

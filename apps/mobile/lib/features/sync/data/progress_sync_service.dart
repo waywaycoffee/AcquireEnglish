@@ -83,8 +83,9 @@ class ProgressSyncService {
     bool completed = false,
     Duration minInterval = const Duration(seconds: 2),
   }) async {
-    final String key =
-        '$courseId|$lessonId|${positionSec.round()}|$completed';
+    // Key must not include the playhead second. Position ticks change every
+    // second, which bypassed minInterval and upserted progress ~1Hz.
+    final String key = '$courseId|$lessonId|$completed';
     final DateTime now = DateTime.now().toUtc();
     if (_lastKey == key &&
         _lastPushAt != null &&

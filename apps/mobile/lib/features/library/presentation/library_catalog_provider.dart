@@ -58,6 +58,9 @@ final Provider<List<LibraryCourseData>> recentLearningCoursesProvider =
 
 class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
   String? _lastStudiedCourseId;
+  String? _progressGateEpisodeId;
+  int _progressGatePercent = -1;
+  int _progressGateAtMs = 0;
 
   @override
   List<LibraryCourseData> build() {
@@ -1000,6 +1003,15 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
             .clamp(0, 100);
     final int studiedAtMs =
         (occurredAt ?? DateTime.now()).millisecondsSinceEpoch;
+    // Playback calls this on every position event. Skip the catalog copy and
+    // Hive JSON rewrite until progress moves 5% or 10s, or the episode ends.
+    if (_progressGateEpisodeId == episodeId &&
+        nextProgress < 100 &&
+        _progressGatePercent >= 0 &&
+        nextProgress < _progressGatePercent + 5 &&
+        studiedAtMs - _progressGateAtMs < 10000) {
+      return;
+    }
     bool changed = false;
     final List<LibraryCourseData> updated = state
         .map((LibraryCourseData course) {
@@ -1053,9 +1065,15 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
           );
         })
         .toList(growable: false);
+    if (episodeId != _progressGateEpisodeId ||
+        nextProgress >= _progressGatePercent) {
+      _progressGatePercent = nextProgress;
+    }
+    _progressGateEpisodeId = episodeId;
+    _progressGateAtMs = studiedAtMs;
     if (changed) {
       state = updated;
-      await _persistImportedCourses();
+      await _persistImportedCourses(compact: false);
       // Finished episode + favorited words from it → keep them on FSRS.
       if (nextProgress == 100) {
         try {
@@ -1209,7 +1227,7 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     );
   }
 
-  Future<void> _persistImportedCourses() async {
+  Future<void> _persistImportedCourses({bool compact = true}) async {
     if (!Hive.isBoxOpen('prefs')) {
       return;
     }
@@ -1232,7 +1250,8 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     final String payload = jsonEncode(importedCourses);
     await box.put(_libraryCatalogStorageKey, payload);
     // Catalog JSON rewrites leave dead space; compact when large.
-    if (payload.length > 256 * 1024) {
+    // Progress ticks skip compact — boxing a large catalog stalls playback.
+    if (compact && payload.length > 256 * 1024) {
       try {
         await box.compact();
       } catch (_) {}

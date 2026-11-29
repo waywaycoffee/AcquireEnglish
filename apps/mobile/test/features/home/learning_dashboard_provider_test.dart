@@ -72,4 +72,26 @@ void main() {
     expect(restored.streakDays, 3);
     expect(restored.todayStudyMinutes, 10);
   });
+
+  test('short playback ticks flush once instead of every frame', () async {
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    final LearningActivityNotifier notifier = container.read(
+      learningActivityProvider.notifier,
+    );
+
+    notifier.recordPlayDuration(duration: const Duration(milliseconds: 200));
+    notifier.recordPlayDuration(duration: const Duration(milliseconds: 200));
+    expect(container.read(learningActivityProvider).records.values, isEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 2200));
+    final int ms = container
+        .read(learningActivityProvider)
+        .records
+        .values
+        .fold<int>(
+          0,
+          (int sum, LearningDailyRecord day) => sum + day.studyMilliseconds,
+        );
+    expect(ms, 400);
+  });
 }

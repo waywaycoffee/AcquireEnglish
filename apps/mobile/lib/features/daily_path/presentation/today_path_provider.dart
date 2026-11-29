@@ -38,7 +38,13 @@ class TodayPathNotifier extends Notifier<TodayPathState> {
   @override
   TodayPathState build() {
     ref.watch(coursePlanProvider);
-    ref.watch(continueLearningTargetProvider);
+    // Episode id only. A new ContinueLearningTarget on every catalog
+    // progress write was resynthesizing 今日复习 during playback.
+    ref.watch(
+      continueLearningTargetProvider.select(
+        (ContinueLearningTarget? target) => target?.episode.id,
+      ),
+    );
     ref.watch(lastLearningEpisodeProvider);
     ref.watch(dailyReviewProvider);
     ref.watch(memoryItemStoreProvider);
@@ -47,7 +53,16 @@ class TodayPathNotifier extends Notifier<TodayPathState> {
     ref.watch(readingFrequencyLexiconProvider);
     ref.watch(learningPreferencesProvider);
     ref.watch(readingLibraryProvider);
-    ref.watch(learningActivityProvider);
+    // Sentence keys matter for the path; playhead milliseconds must not.
+    ref.watch(
+      learningActivityProvider.select((LearningActivityState activity) {
+        int learned = 0;
+        for (final LearningDailyRecord day in activity.records.values) {
+          learned += day.learnedSentenceKeys.length;
+        }
+        return learned;
+      }),
+    );
     ref.watch(examProfileProvider);
     ref.watch(examErrorBookProvider);
     ref.watch(examWeaknessProvider);

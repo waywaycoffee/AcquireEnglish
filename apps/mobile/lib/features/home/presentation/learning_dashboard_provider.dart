@@ -99,13 +99,20 @@ int _buildProgressPart({required int value, required int target}) {
 class LearningActivityNotifier extends Notifier<LearningActivityState> {
   Timer? _persistTimer;
   Timer? _studySyncTimer;
+  Timer? _playFlushTimer;
   DateTime? _lastStudySyncAt;
+  int _pendingVideoMs = 0;
+  int _pendingReadingMs = 0;
+  int _pendingVocabMs = 0;
+  int _pendingOtherMs = 0;
+  DateTime? _pendingPlayAt;
 
   @override
   LearningActivityState build() {
     ref.onDispose(() {
       _persistTimer?.cancel();
       _studySyncTimer?.cancel();
+      _playFlushTimer?.cancel();
     });
     return LearningActivityState.fromJson(
       Hive.isBoxOpen('prefs')
@@ -125,24 +132,84 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
     if (category == 'video') {
       ref.read(studyActivityServiceProvider).playback(duration);
     }
-    final DateTime at = occurredAt ?? DateTime.now();
+    // Position ticks are ~100–200ms. Applying each one copies the activity
+    // map and rebuilds home / 今日复习. Buffer those; session-sized chunks
+    // (tests, summaries) still commit immediately.
+    if (duration >= const Duration(seconds: 1)) {
+      _flushPendingPlay();
+      _commitPlayDuration(
+        at: occurredAt ?? DateTime.now(),
+        totalMs: duration.inMilliseconds,
+        videoMs: category == 'video' ? duration.inMilliseconds : 0,
+        readingMs: category == 'reading' ? duration.inMilliseconds : 0,
+        vocabMs: category == 'vocab' ? duration.inMilliseconds : 0,
+      );
+      return;
+    }
+    switch (category) {
+      case 'reading':
+        _pendingReadingMs += duration.inMilliseconds;
+      case 'vocab':
+        _pendingVocabMs += duration.inMilliseconds;
+      case 'video':
+        _pendingVideoMs += duration.inMilliseconds;
+      default:
+        _pendingOtherMs += duration.inMilliseconds;
+    }
+    _pendingPlayAt ??= occurredAt ?? DateTime.now();
+    _playFlushTimer ??= Timer(const Duration(seconds: 2), () {
+      _playFlushTimer = null;
+      _flushPendingPlay();
+    });
+  }
+
+  void _flushPendingPlay() {
+    _playFlushTimer?.cancel();
+    _playFlushTimer = null;
+    final int video = _pendingVideoMs;
+    final int reading = _pendingReadingMs;
+    final int vocab = _pendingVocabMs;
+    final int other = _pendingOtherMs;
+    if (video + reading + vocab + other <= 0) return;
+    _pendingVideoMs = 0;
+    _pendingReadingMs = 0;
+    _pendingVocabMs = 0;
+    _pendingOtherMs = 0;
+    final DateTime at = _pendingPlayAt ?? DateTime.now();
+    _pendingPlayAt = null;
+    _commitPlayDuration(
+      at: at,
+      totalMs: video + reading + vocab + other,
+      videoMs: video,
+      readingMs: reading,
+      vocabMs: vocab,
+    );
+  }
+
+  void _commitPlayDuration({
+    required DateTime at,
+    required int totalMs,
+    required int videoMs,
+    required int readingMs,
+    required int vocabMs,
+  }) {
+    if (totalMs <= 0) return;
     final String dayKey = _dayKey(at);
     final LearningDailyRecord previous =
         state.records[dayKey] ?? LearningDailyRecord.empty(dayKey);
     final int beforeBuckets = previous.studyMilliseconds ~/
         const Duration(minutes: 10).inMilliseconds;
-    final int ms = duration.inMilliseconds;
     _updateDay(at, (LearningDailyRecord record) {
       return record.copyWith(
-        studyMilliseconds: record.studyMilliseconds + ms,
-        videoStudyMilliseconds: category == 'video'
-            ? record.videoStudyMilliseconds + ms
+        studyMilliseconds: record.studyMilliseconds + totalMs,
+        videoStudyMilliseconds: videoMs > 0
+            ? record.videoStudyMilliseconds + videoMs
             : null,
-        readingStudyMilliseconds: category == 'reading'
-            ? record.readingStudyMilliseconds + ms
+        readingStudyMilliseconds: readingMs > 0
+            ? record.readingStudyMilliseconds + readingMs
             : null,
-        vocabStudyMilliseconds: category == 'vocab'
-            ? record.vocabStudyMilliseconds + ms
+        vocabStudyMilliseconds: vocabMs > 0
+            ? record.vocabStudyMilliseconds + vocabMs
             : null,
       );
     });

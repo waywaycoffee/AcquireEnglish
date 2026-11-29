@@ -267,16 +267,27 @@ class PadPortraitPlayerScreenState
   bool _isBootstrapping = true;
   bool _videoIsPlaying = false;
   Duration _videoDuration = Duration.zero;
-  Duration _videoPosition = Duration.zero;
+  Duration _videoPositionValue = Duration.zero;
+  final ValueNotifier<Duration> _playhead = ValueNotifier<Duration>(
+    Duration.zero,
+  );
 
-  /// Throttle progress setState (~5Hz) unless cue/word/loop needs a rebuild.
-  int _lastProgressUiMs = 0;
+  Duration get _videoPosition => _videoPositionValue;
+
+  set _videoPosition(Duration value) {
+    _videoPositionValue = value;
+    if (_playhead.value != value) {
+      _playhead.value = value;
+    }
+  }
+
   int? _scrubTargetMs;
   DateTime? _scrubArmedAt;
   String? _videoErrorText;
   String? _videoAsset;
   double _videoAspectRatio = 16 / 9;
   Duration _lastTrackedVideoPosition = Duration.zero;
+  DateTime? _lastProgressCloudPushAt;
   int _courseWatchedMs = 0;
   int? _courseLastPositionMs;
   int _courseLastSavedMs = 0;
@@ -527,6 +538,7 @@ class PadPortraitPlayerScreenState
 
   @override
   void dispose() {
+    _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
     _aiSubtitleCancellationToken?.cancel();
     _englishFillCancellationToken?.cancel();
@@ -3309,14 +3321,11 @@ class PadPortraitPlayerScreenState
       lineChanged = state.syncWithTimestamp(ms);
     }
     final bool wordChanged = state.currentWordIndex != prevWord;
-    final bool uiDue =
-        lineChanged ||
-        loopRestarted ||
-        wordChanged ||
-        (ms - _lastProgressUiMs).abs() >= 200;
+    // Scrubber listens to [_playhead]. Rebuilding this screen every 200ms
+    // was redrawing the subtitle list and dropping frames.
+    final bool uiDue = lineChanged || loopRestarted || wordChanged;
     _videoPosition = nextPosition;
     if (uiDue) {
-      _lastProgressUiMs = ms;
       setState(() {});
     }
     _syncTranscriptReader();
@@ -4151,6 +4160,7 @@ class PadPortraitPlayerScreenState
                                   videoLoading: _videoLoading,
                                   videoDuration: _videoDuration,
                                   videoPosition: _videoPosition,
+                                  playhead: _playhead,
                                   videoErrorText: _videoErrorText,
                                   showAiGenerateSubtitles:
                                       canGenerateAiSubtitles,
@@ -6687,6 +6697,13 @@ class PadPortraitPlayerScreenState
     if (!_didMarkWatched && position.inSeconds >= 20) {
       unawaited(_markEpisodeWatched());
     }
+    final DateTime now = DateTime.now();
+    if (_lastProgressCloudPushAt != null &&
+        now.difference(_lastProgressCloudPushAt!) <
+            const Duration(seconds: 8)) {
+      return;
+    }
+    _lastProgressCloudPushAt = now;
     final PlayerCourseLookupResult lookup = resolvePlayerCourseForEpisode(
       courses: ref.read(libraryCatalogProvider),
       episodeId: widget.episodeId,
@@ -6702,6 +6719,7 @@ class PadPortraitPlayerScreenState
             courseId: courseId,
             lessonId: widget.episodeId,
             positionSec: position.inMilliseconds / 1000.0,
+            minInterval: const Duration(seconds: 8),
           ),
     );
   }

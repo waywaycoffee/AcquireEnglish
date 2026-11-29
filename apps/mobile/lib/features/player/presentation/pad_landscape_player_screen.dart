@@ -140,9 +140,19 @@ class PadLandscapePlayerScreenState
   bool _isBootstrapping = true;
   bool _videoIsPlaying = false;
   Duration _videoDuration = Duration.zero;
-  Duration _videoPosition = Duration.zero;
-  /// Throttle progress setState (~5Hz) unless cue/word/loop needs a rebuild.
-  int _lastProgressUiMs = 0;
+  Duration _videoPositionValue = Duration.zero;
+  final ValueNotifier<Duration> _playhead = ValueNotifier<Duration>(
+    Duration.zero,
+  );
+
+  Duration get _videoPosition => _videoPositionValue;
+
+  set _videoPosition(Duration value) {
+    _videoPositionValue = value;
+    if (_playhead.value != value) {
+      _playhead.value = value;
+    }
+  }
   int? _scrubTargetMs;
   DateTime? _scrubArmedAt;
   String? _videoErrorText;
@@ -340,6 +350,7 @@ class PadLandscapePlayerScreenState
 
   @override
   void dispose() {
+    _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
     _aiSubtitleCancellationToken?.cancel();
     _englishFillCancellationToken?.cancel();
@@ -2685,13 +2696,9 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       lineChanged = state.syncWithTimestamp(ms);
     }
     final bool wordChanged = state.currentWordIndex != prevWord;
-    final bool uiDue = lineChanged ||
-        loopRestarted ||
-        wordChanged ||
-        (ms - _lastProgressUiMs).abs() >= 200;
+    final bool uiDue = lineChanged || loopRestarted || wordChanged;
     _videoPosition = nextPosition;
     if (uiDue) {
-      _lastProgressUiMs = ms;
       setState(() {});
     }
     _syncTranscriptReader();
@@ -3378,6 +3385,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                               videoLoading: _videoLoading,
                               videoDuration: _videoDuration,
                               videoPosition: _videoPosition,
+                              playhead: _playhead,
                               videoErrorText: _videoErrorText,
                               showAiGenerateSubtitles: canGenerateAiSubtitles,
                               onGenerateAiSubtitles:

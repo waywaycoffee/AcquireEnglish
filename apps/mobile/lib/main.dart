@@ -46,7 +46,7 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   initializeVideoPlayerBackend();
   await initHive();
   // Keep cold-start short so the 8-page 启动页 can paint instead of a black window.
-  await registerDailyFeedBackground();
+  // WorkManager setup used to run here and delayed the first frame.
   await setPreferredOrientations();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
@@ -90,6 +90,7 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   // LiveKit/WebRTC is initialized lazily on first oral-coach connect (see
   // LiveKitOralClient); eager init here caused ANR + SIGKILL on mid-range phones.
   WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(registerDailyFeedBackground());
     unawaited(() async {
       await Future<void>.delayed(const Duration(seconds: 3));
       await _finishAndroidBoot();

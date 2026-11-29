@@ -198,13 +198,25 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
-    final ContinueLearningTarget? video = ref.watch(
-      continueLearningTargetProvider,
+    // Catalog progress writes must not rebuild the whole home. Watch the
+    // episode id and the recent-course id order, then read the objects.
+    final String? resumeEpisodeId = ref.watch(
+      continueLearningTargetProvider.select(
+        (ContinueLearningTarget? target) => target?.episode.id,
+      ),
     );
-    final LearningDashboardStats stats = ref.watch(learningDashboardProvider);
+    final ContinueLearningTarget? video = resumeEpisodeId == null
+        ? null
+        : ref.read(continueLearningTargetProvider);
+    final String recentCourseIds = ref.watch(
+      recentLearningCoursesProvider.select(
+        (List<LibraryCourseData> courses) =>
+            courses.take(8).map((LibraryCourseData c) => c.id).join(','),
+      ),
+    );
     final List<LibraryCourseData> recentCourses = () {
       final List<LibraryCourseData> studied = ref
-          .watch(recentLearningCoursesProvider)
+          .read(recentLearningCoursesProvider)
           .where(
             (LibraryCourseData course) =>
                 course.lastStudiedAtMs != null || course.progressPercent > 0,
@@ -241,13 +253,33 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
       return '$band · 去成长页抽测';
     }();
     final readingLibrary = ref.watch(readingLibraryProvider);
-    final LearningActivityState activity = ref.watch(learningActivityProvider);
+    final ({
+      int words,
+      int phrases,
+      int sentences,
+      int streak,
+      int todayMin,
+      int totalDays,
+      int totalMin,
+    }) activityBits = ref.watch(
+      learningActivityProvider.select(
+        (LearningActivityState activity) => (
+          words: activity.today.savedWordCount,
+          phrases: activity.today.savedPhraseCount,
+          sentences: activity.today.savedSentenceCount,
+          streak: activity.streakDays,
+          todayMin: activity.todayStudyMinutes,
+          totalDays: activity.totalStudyDays,
+          totalMin: activity.totalStudyMinutes,
+        ),
+      ),
+    );
     final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
     final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
         ref.watch(readingIPlus1MatchesProvider);
-    final int wordsToday = activity.today.savedWordCount;
-    final int phrasesToday = activity.today.savedPhraseCount;
-    final int sentencesToday = activity.today.savedSentenceCount;
+    final int wordsToday = activityBits.words;
+    final int phrasesToday = activityBits.phrases;
+    final int sentencesToday = activityBits.sentences;
     final int dailyNewLimit = reviewState.dailyNewLimit;
     final List<ReadingDoc> articles = () {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
@@ -529,12 +561,12 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: text(
-                                      '连续学习 ${stats.streakDays} 天',
+                                      '连续学习 ${activityBits.streak} 天',
                                       13,
                                     ),
                                   ),
                                   text(
-                                    '今日 ${stats.todayStudyMinutes} 分钟',
+                                    '今日 ${activityBits.todayMin} 分钟',
                                     12,
                                     color: muted,
                                   ),
@@ -581,6 +613,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                                       )
                                     else if (recentCourses.isNotEmpty)
                                       RecentCourses(
+                                        key: ValueKey<String>(recentCourseIds),
                                         courses: recentCourses,
                                         onTap: (LibraryCourseData course) =>
                                             context.push(
@@ -602,7 +635,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                               const SizedBox(height: 8),
                               section(
                                 text(
-                                  '累计学习 ${stats.totalStudyDays} 天 · ${stats.totalStudyMinutes} 分钟',
+                                  '累计学习 ${activityBits.totalDays} 天 · ${activityBits.totalMin} 分钟',
                                   14,
                                   bold: true,
                                 ),
