@@ -17,6 +17,7 @@ void main() {
         '视频',
         '导师',
         '阅读',
+        '互动点读',
         '漫剧',
         '社区',
         '收藏',
@@ -52,6 +53,7 @@ void main() {
     expect(find.byType(BottomNavigationBar), findsNothing);
     expect(find.text('学习'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
+    expect(find.text('互动点读'), findsOneWidget);
     expect(find.text('社区'), findsOneWidget);
     expect(find.text('我的'), findsOneWidget);
   });

@@ -1178,6 +1178,15 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
+            path: AppNavDestination.tapReading.route,
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                _railPage(state, const TapPictureBookShelfScreen(asModule: true)),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
             path: AppNavDestination.serialManga.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(state, const SerialMangaHubScreen());

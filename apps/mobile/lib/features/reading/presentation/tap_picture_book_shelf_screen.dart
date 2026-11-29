@@ -4,12 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import 'tap_picture_book_reader_screen.dart';
 
 class TapPictureBookShelfScreen extends ConsumerStatefulWidget {
-  const TapPictureBookShelfScreen({super.key});
+  const TapPictureBookShelfScreen({this.asModule = false, super.key});
+
+  final bool asModule;
 
   @override
   ConsumerState<TapPictureBookShelfScreen> createState() =>
@@ -60,6 +65,17 @@ class _TapPictureBookShelfScreenState
 
   @override
   Widget build(BuildContext context) {
+    if (widget.asModule) {
+      return PadScaffold(
+        currentDestination: AppNavDestination.tapReading,
+        showContinueLearning: false,
+        topBar: const PadTopBar(
+          title: '互动点读',
+          description: '点读绘本 · 单词发音 · 双语朗读',
+        ),
+        body: _buildBody(),
+      );
+    }
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(

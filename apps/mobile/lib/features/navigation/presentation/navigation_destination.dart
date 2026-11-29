@@ -68,6 +68,14 @@ enum AppNavDestination {
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),
+  tapReading(
+    route: '/tapbooks',
+    label: '互动点读',
+    title: '互动点读',
+    subtitle: '点单词听发音，按页听双语朗读。',
+    icon: Icons.touch_app_outlined,
+    activeIcon: Icons.touch_app_rounded,
+  ),
   serialManga(
     route: '/serial-manga',
     label: '漫剧',
@@ -203,6 +211,7 @@ enum AppNavDestination {
         library,
         aiTutor,
         reading,
+        tapReading,
         serialManga,
         discover,
         phrases,

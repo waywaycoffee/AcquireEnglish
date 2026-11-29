@@ -210,7 +210,7 @@ void main() {
     await tester.tap(find.byKey(const Key('bottom-nav-more')));
     await tester.pumpAndSettle();
     expect(find.text('怎么学'), findsOneWidget);
-    expect(find.text('设置'), findsOneWidget);
+    expect(find.text('更多功能'), findsOneWidget);
   });
 
   testWidgets('sidebar companion shows and cycles daily English', (
