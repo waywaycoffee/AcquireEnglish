@@ -207,7 +207,25 @@ VocabularyMasteryCounts computeVocabularyMasteryCounts({
 }) {
   int active = 0;
   int passive = 0;
-  int thorough = 0;
+  final int thorough = _thoroughMasteryLemmas(records, now).length;
+  for (final String lemma in distinctLemmaKeys(records)) {
+    if (isActiveVocabulary(lemma: lemma, records: records, now: now)) {
+      active++;
+    } else if (isPassiveVocabulary(lemma: lemma, records: records, now: now)) {
+      passive++;
+    }
+  }
+  return VocabularyMasteryCounts(
+    activeVocabCount: active,
+    passiveVocabCount: passive,
+    thoroughMasteredCount: thorough,
+  );
+}
+
+Set<String> _thoroughMasteryLemmas(
+  Map<String, ReviewRecord> records,
+  DateTime now,
+) {
   final Set<String> thoroughLemmas = <String>{};
   for (final MapEntry<String, ReviewRecord> item in records.entries) {
     final String? rawLemma = lemmaFromAnyReviewKey(item.key);
@@ -217,23 +235,7 @@ VocabularyMasteryCounts computeVocabularyMasteryCounts({
     final String lemma = normalizeWord(rawLemma);
     if (lemma.isNotEmpty) thoroughLemmas.add(lemma);
   }
-  thorough = thoroughLemmas.length;
-  for (final String lemma in distinctLemmaKeys(records)) {
-    if (isActiveVocabulary(lemma: lemma, records: records, now: now)) {
-      active++;
-    } else if (isPassiveVocabulary(
-      lemma: lemma,
-      records: records,
-      now: now,
-    )) {
-      passive++;
-    }
-  }
-  return VocabularyMasteryCounts(
-    activeVocabCount: active,
-    passiveVocabCount: passive,
-    thoroughMasteredCount: thorough,
-  );
+  return thoroughLemmas;
 }
 
 const int kThoroughMasteryMaintenanceGapDays = 90;
@@ -259,6 +261,8 @@ ReviewPlan filterPlanExcludingThoroughMastery({
   String? activeBookId,
 }) {
   if (activeBookId == null || activeBookId.isEmpty) return plan;
+  final Set<String> mastered = _thoroughMasteryLemmas(records, now);
+  if (mastered.isEmpty) return plan;
 
   bool syllabusForActiveBook(String key) =>
       key.startsWith('syllabus:$activeBookId:');
@@ -272,7 +276,7 @@ ReviewPlan filterPlanExcludingThoroughMastery({
   for (final ReviewRecord record in records.values) {
     final String? lemma = lemmaFromSyllabusKey(record.key);
     if (lemma == null || lemma.isEmpty) continue;
-    if (!isThoroughlyMastered(lemma: lemma, records: records, now: now)) {
+    if (!mastered.contains(normalizeWord(lemma))) {
       continue;
     }
     if (!thoroughMasteryNeedsMaintenance(record, now)) continue;
@@ -296,7 +300,7 @@ ReviewPlan filterPlanExcludingThoroughMastery({
     final String? lemma = lemmaFromSyllabusKey(record.key);
     if (lemma == null) return false;
     if (maintenanceKeys.contains(record.key)) return false;
-    return isThoroughlyMastered(lemma: lemma, records: records, now: now);
+    return mastered.contains(normalizeWord(lemma));
   }
 
   final List<ReviewRecord> due = <ReviewRecord>[
