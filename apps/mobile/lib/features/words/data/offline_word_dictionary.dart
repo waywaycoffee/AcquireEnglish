@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 const String _dictionaryAsset = 'assets/dictionary/ecdict_core.json.gz';
+const String _plainDictionaryAsset = 'assets/dictionary/ecdict_core.json';
 
 final Provider<OfflineWordDictionary> offlineWordDictionaryProvider =
     Provider<OfflineWordDictionary>((Ref ref) => OfflineWordDictionary());
@@ -26,6 +27,10 @@ class OfflineWordDefinition {
 /// Decode gzip+JSON off the UI isolate (opening 绿野仙踪 used to hitch here).
 Map<String, List<String>> decodeEcdictGzipBytes(Uint8List packed) {
   final List<int> jsonBytes = const GZipDecoder().decodeBytes(packed);
+  return _decodeEcdictJsonBytes(jsonBytes);
+}
+
+Map<String, List<String>> _decodeEcdictJsonBytes(List<int> jsonBytes) {
   final Map<String, dynamic> decoded =
       jsonDecode(utf8.decode(jsonBytes)) as Map<String, dynamic>;
   final Map<String, dynamic> rawEntries =
@@ -56,12 +61,29 @@ class OfflineWordDictionary {
     return lookupSync(rawWord);
   }
 
+  Future<Map<String, List<String>>> _loadRaw() async {
+    try {
+      final ByteData packed = await rootBundle.load(_dictionaryAsset);
+      return compute(
+        decodeEcdictGzipBytes,
+        packed.buffer.asUint8List(packed.offsetInBytes, packed.lengthInBytes),
+      );
+    } on FlutterError {
+      final ByteData plain;
+      try {
+        plain = await rootBundle.load(_plainDictionaryAsset);
+      } on FlutterError {
+        return const <String, List<String>>{};
+      }
+      return compute(
+        _decodeEcdictJsonBytes,
+        plain.buffer.asUint8List(plain.offsetInBytes, plain.lengthInBytes),
+      );
+    }
+  }
+
   Future<Map<String, OfflineWordDefinition>> _load() async {
-    final ByteData packed = await rootBundle.load(_dictionaryAsset);
-    final Map<String, List<String>> raw = await compute(
-      decodeEcdictGzipBytes,
-      packed.buffer.asUint8List(),
-    );
+    final Map<String, List<String>> raw = await _loadRaw();
     final Map<String, OfflineWordDefinition> mapped =
         <String, OfflineWordDefinition>{
       for (final MapEntry<String, List<String>> e in raw.entries)
