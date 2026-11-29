@@ -222,6 +222,10 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
 
+# petitparser 7.1.0 uses Dart 3.13 primary constructors that break Flutter 3.50 AOT.
+dependency_overrides:
+  petitparser: 7.0.2
+
 # Use OS SQLite on Windows (winsqlite3.dll) so builds/tests don't download from GitHub.
 hooks:
   user_defines:
