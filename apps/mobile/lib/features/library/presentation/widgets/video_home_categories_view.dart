@@ -145,94 +145,94 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-      children: <Widget>[
-        ShellTopChrome(
-          searchHint: '搜索视频',
-          filesLabeled: true,
-          onSearchTap: onSearch,
-          onFilesTap: onOpenFiles,
-        ),
-        Text(
-          'ACQUIRE ENGLISH',
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.65,
-            color: AppDesignTokens.brandTeal,
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+        children: <Widget>[
+          ShellTopChrome(
+            searchHint: '搜索视频',
+            filesLabeled: true,
+            onSearchTap: onSearch,
+            onFilesTap: onOpenFiles,
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '视频',
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w900,
-            color: AppDesignTokens.textPrimary,
-            height: 1.05,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          '精选 · B站 / YouTube 与本地文件',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            height: 1.3,
-            color: AppDesignTokens.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 12),
-        _ChannelStrip(
-          onFeatured: onOpenShelves,
-          onBilibili: () => onOpenChannel?.call('bilibili'),
-          onYoutube: () => onOpenChannel?.call('youtube'),
-        ),
-        const SizedBox(height: 12),
-        _VipStrip(onTap: onOpenVip),
-        const SizedBox(height: 18),
-        _SectionHeader(
-          title: 'i+1 视频',
-          subtitle: '按你的水平推荐',
-          actionLabel: '更多',
-          onAction: () => onMore(kVideoHomeCategories.first),
-        ),
-        const SizedBox(height: 10),
-        if (feed.isEmpty)
-          _EmptyFeedCard(
-            onOpenPrefs: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const LearningPreferencesScreen(),
-                ),
-              );
-            },
-          )
-        else
-          for (final AcquireDailyFeedItemDto item in feed.take(12))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _FeedVideoListRow(item: item),
+          Text(
+            'ACQUIRE ENGLISH',
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.65,
+              color: AppDesignTokens.brandTeal,
             ),
-        if (libraryItems.isNotEmpty) ...<Widget>[
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '视频',
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w900,
+              color: AppDesignTokens.textPrimary,
+              height: 1.05,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '精选 · B站 / YouTube 与本地文件',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              height: 1.3,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
           const SizedBox(height: 12),
+          _ChannelStrip(
+            onFeatured: onOpenShelves,
+            onBilibili: () => onOpenChannel?.call('bilibili'),
+            onYoutube: () => onOpenChannel?.call('youtube'),
+          ),
+          const SizedBox(height: 12),
+          _VipStrip(onTap: onOpenVip),
+          const SizedBox(height: 18),
           _SectionHeader(
-            title: '片库',
-            subtitle: '已导入课程',
-            actionLabel: '书架',
-            onAction: onOpenShelves,
+            title: 'i+1 视频',
+            subtitle: '按你的水平推荐',
+            actionLabel: '更多',
+            onAction: () => onMore(kVideoHomeCategories.first),
           ),
           const SizedBox(height: 10),
-          for (final LibraryCourseData course in libraryItems)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _CourseVideoListRow(
-                course: course,
-                onOpen: () => onOpenCourse(course),
+          if (feed.isEmpty)
+            _EmptyFeedCard(
+              onOpenPrefs: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LearningPreferencesScreen(),
+                  ),
+                );
+              },
+            )
+          else
+            for (final AcquireDailyFeedItemDto item in feed.take(12))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _FeedVideoListRow(item: item),
               ),
+          if (libraryItems.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 12),
+            _SectionHeader(
+              title: '片库',
+              subtitle: '已导入课程',
+              actionLabel: '书架',
+              onAction: onOpenShelves,
             ),
+            const SizedBox(height: 10),
+            for (final LibraryCourseData course in libraryItems)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _CourseVideoListRow(
+                  course: course,
+                  onOpen: () => onOpenCourse(course),
+                ),
+              ),
+          ],
         ],
-      ],
       ),
     );
   }

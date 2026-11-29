@@ -8,11 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-LibraryEpisodeItem _ep({required bool en, required bool cn}) =>
+LibraryEpisodeItem _ep({
+  required String title,
+  required bool en,
+  required bool cn,
+}) =>
     LibraryEpisodeItem(
       id: 'e1',
       numberStr: '1',
-      title: 'ep',
+      title: title,
       durationMinutes: 5,
       hasChineseSubtitles: cn,
       hasEnglishSubtitles: en,
@@ -36,7 +40,7 @@ LibraryCourseData _course(String title, {bool en = true, bool cn = true}) =>
       totalEpisodes: 1,
       lastStudiedStr: '',
       rating: 4,
-      episodes: <LibraryEpisodeItem>[_ep(en: en, cn: cn)],
+      episodes: <LibraryEpisodeItem>[_ep(title: title, en: en, cn: cn)],
     );
 
 void main() {
@@ -79,7 +83,7 @@ void main() {
     expect(find.text('本地文件'), findsOneWidget);
     expect(find.text('搜索视频'), findsOneWidget);
     expect(find.text('TED Talk: Power'), findsOneWidget);
-    expect(find.textContaining('仅英'), findsWidgets);
+    expect(find.text('点此进入学习'), findsWidgets);
     await tester.tap(find.text('本地文件'));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-strip')));
