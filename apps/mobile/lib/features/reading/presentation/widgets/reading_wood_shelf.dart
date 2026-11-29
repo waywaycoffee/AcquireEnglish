@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../membership/domain/content_access.dart';
 import '../../../membership/presentation/access_tier_badge.dart';
+import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../domain/reading_doc.dart';
 import '../reading_book_cover.dart';
 
@@ -15,6 +16,7 @@ class ReadingWoodShelf extends StatelessWidget {
     required this.onLongPressBook,
     required this.onImport,
     this.maxBooks = 8,
+    this.sliceBadges = const <String, String>{},
     super.key,
   });
 
@@ -23,6 +25,9 @@ class ReadingWoodShelf extends StatelessWidget {
   final ValueChanged<ReadingDoc> onLongPressBook;
   final VoidCallback onImport;
   final int maxBooks;
+
+  /// docId → `12/48` serial-slice badge painted on the cover corner.
+  final Map<String, String> sliceBadges;
 
   static const Color _ink = Color(0xFF3D2914);
   static const String _oakH = 'assets/img/bookshelf/oak_horizontal.jpg';
@@ -75,6 +80,7 @@ class ReadingWoodShelf extends StatelessWidget {
                   onOpenBook: onOpenBook,
                   onLongPressBook: onLongPressBook,
                   onImport: onImport,
+                  sliceBadges: sliceBadges,
                 ),
                 const SizedBox(height: 6),
                 Container(
@@ -137,12 +143,14 @@ class _ShelfRow extends StatelessWidget {
     required this.onOpenBook,
     required this.onLongPressBook,
     required this.onImport,
+    this.sliceBadges = const <String, String>{},
   });
 
   final List<_ShelfSlot> slots;
   final ValueChanged<ReadingDoc> onOpenBook;
   final ValueChanged<ReadingDoc> onLongPressBook;
   final VoidCallback onImport;
+  final Map<String, String> sliceBadges;
 
   @override
   Widget build(BuildContext context) {
@@ -161,6 +169,7 @@ class _ShelfRow extends StatelessWidget {
                           doc: slots[i].doc!,
                           onOpen: onOpenBook,
                           onLongPress: onLongPressBook,
+                          sliceBadge: sliceBadges[slots[i].doc!.id],
                         ))
                   : const SizedBox.shrink(),
             ),
@@ -176,11 +185,13 @@ class _BookSlot extends StatelessWidget {
     required this.doc,
     required this.onOpen,
     required this.onLongPress,
+    this.sliceBadge,
   });
 
   final ReadingDoc doc;
   final ValueChanged<ReadingDoc> onOpen;
   final ValueChanged<ReadingDoc> onLongPress;
+  final String? sliceBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -224,9 +235,49 @@ class _BookSlot extends StatelessWidget {
                       compact: true,
                     ),
                   ),
+                  if (sliceBadge != null)
+                    Positioned(
+                      right: 4,
+                      bottom: 4,
+                      child: ReadingSliceBadge(
+                        text: sliceBadge!,
+                        key: const Key('reading-shelf-slice-badge'),
+                      ),
+                    ),
                 ],
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small coral `12/48` pill for serial-slice progress (cover corner).
+class ReadingSliceBadge extends StatelessWidget {
+  const ReadingSliceBadge({required this.text, super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppDesignTokens.navAccent,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(color: Color(0x66000000), blurRadius: 4),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: AppDesignTokens.onAccent,
+            fontSize: 10,
+            fontWeight: FontWeight.w900,
           ),
         ),
       ),

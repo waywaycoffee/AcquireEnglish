@@ -17,6 +17,8 @@
 | 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **核心已落地** 目标英雄 / 今日备考 / 2×2 |
 | 阅读书架 | `apps/mobile/design/reading_bookshelf.pen` | `exports/reading_bookshelf/` · **核心已落地** 橡木贴图书架 |
 | 电子书阅读 | `apps/mobile/design/reading-ebook.pen` | `exports/reading/` · **核心已落地** Pad chrome |
+| 阅读 · 日更切片 | PRD：`docs/product/reading-daily-slices.md` · 稿 `design/reading/daily-slices/15–16` | **v1 已落地（本地切分）** 长篇 ≥1200 词自动切 400–800 词/片 · 阅读器片内顶栏 `标题 · N/M` · 片尾练习 3 题（`/reading/slice-practice`）· 今日片卡（首页今日学习 + 发现）· 木纹书架 `N/M` 角标 · 读完记今日阅读词数；**未做**：ECS 切分/跨设备同步进度、片尾生词进 FSRS/跟读、连续 2 天弃读救援的缩档推荐、全书完成证书/社区分享；「再读一片」超额仅会员软 CTA 占位 |
+| 阅读 · 发现栏目 | PRD：`docs/product/reading-home-categories.md` | **v1 已落地** 阅读顶 `书架｜发现`（默认书架）· 发现按 刚好 i+1 / 今日片 / 每日一文 / 名著精读 / 故事 / 新闻 / 考试阅读 / 有声 / K12 映射现有片源；**未做**：社区热读、i+1 日更重算与 AI 审校、考试阅读栏目内嵌文章（现为入口卡） |
 | 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
 | AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
 | 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · `docs/grammar_knowledge.json` · ECS 按需 API | `grammar_graph_03–04` · `grammar_catalog_01–02` · **已落地** 左侧导航「语法」+ 知识点/图谱 |

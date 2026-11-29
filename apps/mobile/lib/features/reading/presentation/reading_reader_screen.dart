@@ -39,9 +39,12 @@ import '../../words/presentation/vocab_preview_sheet.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/reading_continuous_tts.dart';
 import '../data/reading_gloss.dart';
+import '../data/reading_slice_store.dart';
 import '../data/reading_tts.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
+import '../domain/reading_series_slice.dart';
+import '../domain/reading_slice_splitter.dart';
 import '../domain/reading_study_mode.dart';
 import 'content_media_provider.dart';
 import 'reading_book_prep_provider.dart';
@@ -52,6 +55,7 @@ import 'reading_chunk_provider.dart';
 import 'reading_digital_human_ball.dart';
 import 'reading_library_provider.dart';
 import 'reading_page_quiz.dart';
+import 'reading_slice_end_practice_screen.dart';
 import 'reading_text_spans.dart';
 import 'reading_vocab_lists_sheet.dart';
 
@@ -59,10 +63,22 @@ const String kReadingSlowModeKey = 'reading_slow_mode_v1';
 const String kReadingSoeEnabledKey = 'reading_soe_enabled_v1';
 
 class ReadingReaderScreen extends ConsumerStatefulWidget {
-  const ReadingReaderScreen({required this.docId, this.initialOffset, super.key});
+  const ReadingReaderScreen({
+    required this.docId,
+    this.initialOffset,
+    this.sliceIndex,
+    this.fullBook = false,
+    super.key,
+  });
 
   final String docId;
   final int? initialOffset;
+
+  /// 0-based serial slice. Null → resume the current slice of a long book.
+  final int? sliceIndex;
+
+  /// Bypass serial slicing and browse the whole book.
+  final bool fullBook;
 
   @override
   ConsumerState<ReadingReaderScreen> createState() =>
@@ -145,6 +161,234 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   List<int?> _chapterIndexByPage = const <int?>[];
   bool _loadingPageQuiz = false;
 
+  // Serial-slice mode (long books): the reader only sees one day-sized slice.
+  ReadingSeriesSlice? _slice;
+  int? _sliceIndex;
+  bool _sliceGatePrompted = false;
+
+  bool get _sliceMode => _slice != null;
+
+  /// Narrow [raw] to the active slice (same id, slice-only plainText) so page
+  /// splitting, lookup offsets, TTS and quiz all stay slice-scoped.
+  ReadingDoc _applySlice(ReadingDoc raw) {
+    if (widget.fullBook) {
+      _slice = null;
+      return raw;
+    }
+    final List<ReadingSeriesSlice> slices = readingSeriesSlicesFor(raw);
+    if (slices.length < 2) {
+      _slice = null;
+      return raw;
+    }
+    if (_sliceIndex == null) {
+      final ReadingSeriesProgress progress =
+          ref.read(readingSliceProvider)[raw.id] ??
+          seedReadingSeriesProgress(
+            doc: raw,
+            slices: slices,
+            legacy: ref.read(readingLibraryProvider).progressFor(raw.id),
+          );
+      final int frontier = progress.currentIndex.clamp(0, slices.length - 1);
+      int idx =
+          widget.sliceIndex ??
+          (widget.initialOffset != null
+              ? readingSliceIndexForOffset(slices, widget.initialOffset!)
+              : frontier);
+      // Sequential unlock: nothing past today's frontier.
+      idx = idx.clamp(0, frontier);
+      final String today = ReadingSeriesProgress.dayKey(DateTime.now());
+      final bool gated =
+          idx == progress.completed &&
+          !progress.finished &&
+          progress.isDailyGated(today);
+      if (gated && idx > 0) {
+        // Today's slice is already done: show it for review, offer extras.
+        idx -= 1;
+        _sliceGatePrompted = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_promptDailyGate(raw, progress));
+        });
+      }
+      _sliceIndex = idx;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(
+          ref
+              .read(readingSliceProvider.notifier)
+              .ensure(doc: raw, slices: slices),
+        );
+      });
+    }
+    final ReadingSeriesSlice slice =
+        slices[_sliceIndex!.clamp(0, slices.length - 1)];
+    _slice = slice;
+    return raw.copyWith(plainText: slice.plainText);
+  }
+
+  /// Current doc as the reader sees it (slice-scoped in slice mode).
+  ReadingDoc? _liveDoc() {
+    final ReadingDoc? raw = ref
+        .read(readingLibraryProvider)
+        .docById(widget.docId);
+    if (raw == null) return null;
+    final ReadingSeriesSlice? slice = _slice;
+    return slice == null ? raw : raw.copyWith(plainText: slice.plainText);
+  }
+
+  Future<void> _promptDailyGate(
+    ReadingDoc raw,
+    ReadingSeriesProgress progress,
+  ) async {
+    if (_sliceGatePrompted || !mounted) return;
+    _sliceGatePrompted = true;
+    final int next = progress.completed + 1;
+    final String? pick = await showDialog<String>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        backgroundColor: AppDesignTokens.appWhite,
+        title: Text(
+          '今天的第 ${progress.completed} 片已读完',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        content: Text(
+          '明天继续第 $next 片，进度不会丢。每天可免费「再读一片」1 次；'
+          '也可以先回看本片或浏览全书。',
+          style: TextStyle(color: AppDesignTokens.textSecondary, height: 1.4),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('full'),
+            child: Text(
+              '浏览全书',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('review'),
+            child: Text(
+              '回看本片',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('extra'),
+            child: Text(
+              '再读一片',
+              style: TextStyle(color: AppDesignTokens.navAccent),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || pick == null) return;
+    final String id = Uri.encodeComponent(raw.id);
+    switch (pick) {
+      case 'full':
+        context.pushReplacement('/reading/$id?full=1');
+      case 'extra':
+        final bool ok = await ref
+            .read(readingSliceProvider.notifier)
+            .grantFreeExtra(raw.id);
+        if (!mounted) return;
+        if (ok) {
+          context.pushReplacement('/reading/$id?slice=${progress.completed}');
+        } else {
+          await showReadingSliceExtraVipSheet(context);
+        }
+      default:
+        break; // review: stay on the finished slice
+    }
+  }
+
+  Future<void> _openSliceEndPractice() async {
+    final ReadingSeriesSlice? slice = _slice;
+    if (slice == null) return;
+    await _stopContinuous();
+    if (!mounted) return;
+    final ReadingSlicePracticeOutcome? outcome = await context
+        .push<ReadingSlicePracticeOutcome>(
+          '/reading/slice-practice'
+          '?docId=${Uri.encodeQueryComponent(widget.docId)}'
+          '&slice=${slice.sliceIndex}',
+        );
+    if (!mounted || outcome == null) return;
+    switch (outcome) {
+      case ReadingSlicePracticeOutcome.done:
+        context.pop();
+      case ReadingSlicePracticeOutcome.nextSlice:
+        context.pushReplacement(
+          '/reading/${Uri.encodeComponent(widget.docId)}'
+          '?slice=${slice.sliceIndex + 1}',
+        );
+    }
+  }
+
+  Widget _buildSliceEndCta() {
+    final ReadingSeriesSlice slice = _slice!;
+    final Color fg = readingForegroundColor(_dark);
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppDesignTokens.navAccentSoft,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                '读完啦 · ${slice.label}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '做 3 道小题巩固一下，今日阅读词数一并记账。',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: fg.withValues(alpha: 0.7),
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('reading-slice-to-practice'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.navAccent,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                onPressed: () => unawaited(_openSliceEndPractice()),
+                child: const Text('完成本片 · 去练习'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSliceProgressBar() {
+    final ReadingSeriesSlice slice = _slice!;
+    final double within = _pages.isEmpty ? 0 : (_pageIndex + 1) / _pages.length;
+    return LinearProgressIndicator(
+      value: within.clamp(0.0, 1.0),
+      minHeight: 3,
+      color: AppDesignTokens.navAccent,
+      backgroundColor: AppDesignTokens.navAccent.withValues(alpha: 0.15),
+      semanticsLabel: '${slice.label} 进度',
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -186,12 +430,24 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               ),
             ),
           ),
-          TextButton(
-            onPressed: _pageIndex >= _pages.length - 1
-                ? null
-                : () => _openPage(doc, _pageIndex + 1),
-            child: const Text('下一节'),
-          ),
+          if (_sliceMode && _pageIndex >= _pages.length - 1)
+            TextButton(
+              onPressed: () => unawaited(_openSliceEndPractice()),
+              child: Text(
+                '去练习',
+                style: TextStyle(
+                  color: AppDesignTokens.navAccent,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            )
+          else
+            TextButton(
+              onPressed: _pageIndex >= _pages.length - 1
+                  ? null
+                  : () => _openPage(doc, _pageIndex + 1),
+              child: const Text('下一节'),
+            ),
         ],
       ),
     );
@@ -313,6 +569,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
     unawaited(_prepareInteractivePage(doc));
+    // Slice mode: whole-book progress only moves when a slice is finished.
+    if (_sliceMode) return;
     unawaited(
       ref.read(readingLibraryProvider.notifier).updateProgress(
         docId: doc.id,
@@ -328,8 +586,13 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // Sync split is fine for short texts; long novels are paged once and cached.
     _pages = splitReadingPages(doc.plainText);
     _chapterIndexByPage = chapterIndexByPage(_pages);
-    final initialOffset = widget.initialOffset;
-    if (initialOffset != null && _pages.isNotEmpty) {
+    final int? sliceStart = _slice?.charStart;
+    final int? initialOffset = sliceStart == null
+        ? widget.initialOffset
+        : (widget.initialOffset == null
+              ? null
+              : widget.initialOffset! - sliceStart);
+    if (initialOffset != null && initialOffset >= 0 && _pages.isNotEmpty) {
       int cursor = 0;
       for (int index = 0; index < _pages.length; index++) {
         final start = doc.plainText.indexOf(_pages[index], cursor);
@@ -346,6 +609,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }
 
   void _restorePageFromProgress(ReadingDoc doc) {
+    if (_sliceMode) {
+      _pageIndex = 0;
+      return;
+    }
     final ReadingProgress? progress = ref
         .read(readingLibraryProvider)
         .progressFor(doc.id);
@@ -456,8 +723,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (!mounted || next == _freqThreshold) return;
     setState(() => _freqThreshold = next);
     _invalidateGlosses(clearCache: true, dropInteractive: false);
-    final ReadingDoc? live =
-        ref.read(readingLibraryProvider).docById(widget.docId);
+    final ReadingDoc? live = _liveDoc();
     if (live != null) unawaited(_ensureGlosses(live));
   }
 
@@ -1101,6 +1367,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
 
   void _scheduleProgressSave(ReadingDoc doc) {
     _saveDebounce?.cancel();
+    if (_sliceMode) return;
     _saveDebounce = Timer(const Duration(milliseconds: 400), () {
       if (!_scroll.hasClients || !mounted) return;
       final double max = _scroll.position.maxScrollExtent;
@@ -1775,11 +2042,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       setState(() => _freqThreshold = next);
       // Keep the page interactive; only refresh glosses (avoid reopen loop).
       _invalidateGlosses(clearCache: true, dropInteractive: false);
-      final ReadingDoc? live = ref.read(readingLibraryProvider).docById(widget.docId);
+      final ReadingDoc? live = _liveDoc();
       if (live != null) unawaited(_ensureGlosses(live));
     });
     final ReadingLibraryState library = ref.watch(readingLibraryProvider);
-    final ReadingDoc? doc = library.docById(widget.docId);
+    final ReadingDoc? rawDoc = library.docById(widget.docId);
+    final ReadingDoc? doc = rawDoc == null ? null : _applySlice(rawDoc);
     if (!library.ready) {
       return PadScaffold(
         currentDestination: AppNavDestination.reading,
@@ -1862,10 +2130,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       showContinueLearning: false,
       showNavigation: false,
       topBar: PadTopBar(
-        title: doc.displayTitle,
+        title: _slice == null
+            ? doc.displayTitle
+            : '${_slice!.topicLabel} · ${_slice!.fraction}',
         trailing: const SizedBox.shrink(),
         description: !useInteractive
             ? '正在打开 · 可先阅读，标注稍后出现'
+            : _slice != null
+            ? '${doc.displayTitle} · 约 ${_slice!.estimatedMinutes} 分钟 · ${_slice!.wordCount} 词'
             : (_mode == ReadingStudyMode.immersion
                 ? '沉浸 · ${_ttsGender.labelCn} · 连续朗读${_slowMode ? ' · 慢读' : ''}$rateLabel'
                 : '精读 · ${_ttsGender.labelCn} · 难词(>$_freqThreshold)${_slowMode ? ' · 慢读' : ''}$rateLabel'),
@@ -1935,6 +2207,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       '/episodes/${Uri.encodeComponent(doc.episodeId!)}',
                     );
                   }
+                case 'slice_full':
+                  context.pushReplacement(
+                    '/reading/${Uri.encodeComponent(widget.docId)}?full=1',
+                  );
+                case 'slice_today':
+                  context.pushReplacement(
+                    '/reading/${Uri.encodeComponent(widget.docId)}',
+                  );
                 case 'course_mode':
                   unawaited(
                     showEnableCourseModeSheet(
@@ -1997,6 +2277,16 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                   child: Text('打开原集'),
                 ),
               const PopupMenuDivider(),
+              if (_sliceMode)
+                const PopupMenuItem<String>(
+                  value: 'slice_full',
+                  child: Text('浏览全书'),
+                )
+              else if (widget.fullBook && isReadingSeriesCandidate(doc))
+                const PopupMenuItem<String>(
+                  value: 'slice_today',
+                  child: Text('回到今日片'),
+                ),
               const PopupMenuItem<String>(
                 value: 'course_mode',
                 child: Text('开启课程学习模式'),
@@ -2005,7 +2295,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           ),
         ],
       ),
-      body: _buildReaderLayout(doc, bg, fg, ReadingDigitalHumanBallHost(
+      body: Column(
+        children: <Widget>[
+          if (_sliceMode) _buildSliceProgressBar(),
+          Expanded(
+            child: _buildReaderLayout(doc, bg, fg, ReadingDigitalHumanBallHost(
         doc: doc,
         focusedSentence: _focusedSentence,
         onPreparePageQuiz: () => _preparePageComprehensionQuiz(doc),
@@ -2186,6 +2480,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       padding: const EdgeInsets.only(top: 20),
                       child: _buildPageNavigation(doc),
                     ),
+                  if (_sliceMode && _pageIndex >= _pages.length - 1)
+                    _buildSliceEndCta(),
                 ],
               ),
             ),
@@ -2225,6 +2521,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           ),
         ),
       ),
+      ),
+          ),
+        ],
       ),
     );
   }

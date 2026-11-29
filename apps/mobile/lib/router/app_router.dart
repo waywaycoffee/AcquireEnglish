@@ -83,6 +83,7 @@ import '../features/reading/presentation/reading_catalog_screen.dart';
 import '../features/reading/presentation/reading_hub_screen.dart';
 import '../features/reading/presentation/reading_library_provider.dart';
 import '../features/reading/presentation/reading_reader_screen.dart';
+import '../features/reading/presentation/reading_slice_end_practice_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/learning/presentation/learning_review_screen.dart';
@@ -847,6 +848,16 @@ GoRouter goRouter(Ref ref) {
       },
     ).fade(),
     GoRoute(
+      path: '/reading/slice-practice',
+      builder: (BuildContext context, GoRouterState state) {
+        final String docId =
+            (state.uri.queryParameters['docId'] ?? '').trim();
+        final int slice =
+            int.tryParse(state.uri.queryParameters['slice'] ?? '') ?? 0;
+        return ReadingSliceEndPracticeScreen(docId: docId, sliceIndex: slice);
+      },
+    ).fade(),
+    GoRoute(
       path: '/reading/:docId',
       builder: (BuildContext context, GoRouterState state) {
         final String docId = Uri.decodeComponent(
@@ -873,6 +884,8 @@ GoRouter goRouter(Ref ref) {
           child: ReadingReaderScreen(
             docId: docId,
             initialOffset: int.tryParse(state.uri.queryParameters['offset'] ?? ''),
+            sliceIndex: int.tryParse(state.uri.queryParameters['slice'] ?? ''),
+            fullBook: state.uri.queryParameters['full'] == '1',
           ),
         );
       },

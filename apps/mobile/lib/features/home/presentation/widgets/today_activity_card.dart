@@ -26,7 +26,9 @@ import '../../../onboarding/domain/onboarding_profile.dart';
 import '../../../onboarding/presentation/focus_recommendation.dart';
 import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../player/presentation/learning_resume_provider.dart';
+import '../../../reading/data/reading_slice_store.dart';
 import '../../../reading/domain/reading_doc.dart';
+import '../../../reading/presentation/reading_daily_slice_card.dart';
 import '../../../reading/presentation/reading_library_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -132,9 +134,12 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     final int vocab = math.max(plan.vocabDone, vocabFromActivity);
     int readingWords = plan.readingWordsDone;
     final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    final String account = ref.read(studyAccountProvider);
     for (final String key in today.readArticleKeys) {
       final ReadingDoc? doc = library.docById(key);
       if (doc == null) continue;
+      // Serial-slice books are credited per finished slice, not by % of book.
+      if (ReadingSliceStore.hasSeries(account, doc.id)) continue;
       final ReadingProgress? progress = library.progressFor(doc.id);
       final double pct = (progress?.percent ?? 0).clamp(0.0, 1.0);
       readingWords = math.max(
@@ -143,7 +148,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       );
     }
     final ReadingDoc? cont = library.continueDoc;
-    if (cont != null) {
+    if (cont != null && !ReadingSliceStore.hasSeries(account, cont.id)) {
       final ReadingProgress? progress = library.progressFor(cont.id);
       final double pct = (progress?.percent ?? 0).clamp(0.0, 1.0);
       readingWords = math.max(readingWords, (cont.wordCount * pct).round());
@@ -333,6 +338,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   JourneyTask? _readingPursuit() {
+    final ReadingActiveSlice? serial = ref.read(readingActiveSliceProvider);
+    if (serial != null && !serial.finished) {
+      return JourneyTask(
+        route:
+            '/reading/${Uri.encodeComponent(serial.doc.id)}'
+            '?slice=${serial.progress.currentIndex}',
+        title: '读${serial.doc.displayTitle} · 第 ${serial.slice.fraction} 片',
+        module: LearnModule.reading,
+      );
+    }
     final ReadingDoc? book = ref.read(readingLibraryProvider).continueDoc;
     if (book != null) {
       return JourneyTask(
@@ -911,6 +926,9 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                     '今日读物 · ${todayReadings.map((JourneyActivity e) => e.title).join(' · ')}',
                     style: TextStyle(color: AppDesignTokens.textSecondary),
                   ),
+                const ReadingDailySliceCard(
+                  margin: EdgeInsets.only(top: 12, bottom: 4),
+                ),
                 if (plan.quotasConfigured) ...<Widget>[
                   const SizedBox(height: 16),
                   _QuotaProgressRow(
