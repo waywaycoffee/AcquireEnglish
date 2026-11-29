@@ -19,6 +19,7 @@ import '../../../words/presentation/word_book_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
 import '../../../words/presentation/word_review_settings_sheet.dart';
 import '../review_recall_theme.dart';
+import 'review_boundary_cards.dart';
 
 /// Shared Pencil 复习区块：今日计划 / 收藏统计 / 今日再见 / 坚持痕迹。
 class ReviewTodaySection extends ConsumerWidget {
@@ -161,20 +162,36 @@ class ReviewTodaySection extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 22),
-        _TodayPlanCard(
-          empty: empty,
-          done: done,
-          due: plan.due.length,
-          newCount: plan.newAvailable,
-          minutes: minutes,
-          ctaLabel: ctaLabel,
-          onCta: onCta,
-          footer: empty
-              ? '点词书封面开背；背过的词会在这里安排复习。'
-              : done
-                  ? '自由练习不改动复习时间，也不消耗新学额度。'
-                  : '先回忆，再核对答案。每条评分后立即保存。',
-        ),
+        if (empty)
+          ReviewBoundaryCard(
+            kind: ReviewBoundaryKind.empty,
+            onPrimary: () => context.push('/library'),
+          )
+        else if (done && !hasDraft)
+          ReviewBoundaryCard(
+            kind: ReviewBoundaryKind.noDue,
+            onPrimary: onCta ?? () {},
+          )
+        else if (hasDraft && !done)
+          ReviewBoundaryCard(
+            kind: ReviewBoundaryKind.interrupted,
+            graded: plan.today.reviews.clamp(0, 99),
+            remaining: plan.due.length.clamp(0, 99),
+            onPrimary: () =>
+                context.push('${SGRoute.reviewSession.route}?due=1'),
+            onSecondary: () => context.go('/home'),
+          )
+        else
+          _TodayPlanCard(
+            empty: empty,
+            done: done,
+            due: plan.due.length,
+            newCount: plan.newAvailable,
+            minutes: minutes,
+            ctaLabel: ctaLabel,
+            onCta: onCta,
+            footer: '先回忆，再核对答案。每条评分后立即保存。',
+          ),
         const SizedBox(height: 14),
         Row(
           children: <Widget>[

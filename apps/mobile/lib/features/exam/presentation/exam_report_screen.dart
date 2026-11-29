@@ -47,6 +47,8 @@ class ExamReportScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('学习报告'),
         backgroundColor: AppDesignTokens.softWhite,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -165,7 +167,7 @@ class ExamReportScreen extends ConsumerWidget {
             child: FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: AppDesignTokens.brandGreen,
-                foregroundColor: Colors.white,
+                foregroundColor: AppDesignTokens.onAccent,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),

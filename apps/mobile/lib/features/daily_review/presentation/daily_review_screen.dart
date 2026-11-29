@@ -26,6 +26,7 @@ import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/domain/subtitle_letter_case.dart';
 import '../../shared/domain/word_lookup_entry.dart';
 import '../../review_hub/presentation/review_recall_theme.dart';
+import '../../review_hub/presentation/widgets/review_boundary_cards.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -2848,18 +2849,23 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         _stageRatings[source.key] = previousStages;
       }
       if (mounted) {
-        await showDialog<void>(
+        await showModalBottomSheet<void>(
           context: context,
-          builder: (BuildContext context) => AlertDialog(
-            title: const Text('这条评分还没有保存'),
-            content: const Text('当前内容仍保留，请关闭提示后重新评分。保存成功前不会计为完成。'),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('返回当前卡片'),
-              ),
-            ],
+          backgroundColor: ReviewRecallTheme.bg,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
+          builder: (BuildContext context) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                child: ReviewBoundaryCard(
+                  kind: ReviewBoundaryKind.saveFailed,
+                  onPrimary: () => Navigator.pop(context),
+                ),
+              ),
+            );
+          },
         );
       }
     } finally {

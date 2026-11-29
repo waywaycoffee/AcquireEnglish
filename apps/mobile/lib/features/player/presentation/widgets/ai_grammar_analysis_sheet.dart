@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../authentication/presentation/auth_session.dart';
+import '../../../settings/presentation/developer_mode_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/data/word_lookup_service.dart';
 import '../../../shared/domain/sentence_grammar_analysis.dart';
@@ -94,7 +95,8 @@ class _AiGrammarAnalysisSheetState
     }
 
     // Prefer ECS DeepSeek (fast + server-side key). Local Ollama is fallback only.
-    if (ref.read(authSessionProvider).isLoggedIn) {
+    final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+    if (loggedIn) {
       final Map<String, dynamic>? cloud = await ref
           .read(acquireApiClientProvider)
           .analyzeSentenceGrammar(sentence: sentence, chinese: chinese);
@@ -103,14 +105,28 @@ class _AiGrammarAnalysisSheetState
           cloud,
           fallbackSentence: sentence,
           sourceLabel: cloud['cached'] == true
-              ? '云端 DeepSeek · 已缓存'
-              : '云端 DeepSeek',
+              ? '云端 · 已缓存'
+              : '云端评测',
         );
         if (parsed.isAvailable) {
           await lookup.putGrammarCache(sentence, parsed);
           return parsed;
         }
       }
+    }
+
+    if (!loggedIn) {
+      return SentenceGrammarAnalysis.unavailable(
+        sentence: sentence,
+        message: '请先登录后使用语法解析。',
+      );
+    }
+
+    if (!ref.read(developerModeProvider)) {
+      return SentenceGrammarAnalysis.unavailable(
+        sentence: sentence,
+        message: '评测服务暂未开通，请稍后重试。',
+      );
     }
 
     return lookup.analyzeSentenceGrammar(
@@ -256,11 +272,14 @@ class _LoadingBody extends StatelessWidget {
       children: <Widget>[
         _SentenceBlock(text: sentence, showChips: false),
         const SizedBox(height: 48),
-        const Center(
+        Center(
           child: SizedBox(
             width: 36,
             height: 36,
-            child: CircularProgressIndicator(strokeWidth: 3),
+            child: CircularProgressIndicator(
+              strokeWidth: 3,
+              color: AppDesignTokens.primaryBlue,
+            ),
           ),
         ),
         const SizedBox(height: 14),
@@ -305,7 +324,7 @@ class _GrammarAnalysisBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  analysis.errorMessage ?? '语法解析暂不可用',
+                  _friendlyGrammarError(analysis.errorMessage),
                   style: TextStyle(
                     fontSize: 15,
                     height: 1.5,
@@ -427,6 +446,33 @@ class _GrammarAnalysisBody extends StatelessWidget {
   }
 }
 
+String _friendlyGrammarError(String? raw) {
+  if (raw == null || raw.trim().isEmpty) {
+    return '语法解析暂不可用，请稍后重试。';
+  }
+  final String message = raw.trim();
+  if (message.contains('请先选择') || message.contains('请先登录')) {
+    return message;
+  }
+  if (message.contains('评测服务暂未开通')) {
+    return message;
+  }
+  if (RegExp(r'设置|API\s*Key|密钥|DeepSeek|Ollama|OpenRouter|SiliconFlow', caseSensitive: false)
+      .hasMatch(message)) {
+    if (message.contains('鉴权') || message.contains('401') || message.contains('403')) {
+      return '请先登录后再试。';
+    }
+    return '评测服务暂未开通，请稍后重试。';
+  }
+  if (message.contains('超时') ||
+      message.contains('不可用') ||
+      message.contains('失败') ||
+      message.contains('忙碌')) {
+    return '请稍后重试。';
+  }
+  return message;
+}
+
 class _NumberedSection {
   const _NumberedSection({
     required this.index,
@@ -496,9 +542,13 @@ class _SentenceBlock extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEEF2FF),
+                      color: AppDesignTokens.infoSoft,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFFC7D2FE)),
+                      border: Border.all(
+                        color: AppDesignTokens.primaryBlue.withValues(
+                          alpha: AppDesignTokens.isDark ? 0.35 : 0.45,
+                        ),
+                      ),
                     ),
                     child: Text(
                       chip,

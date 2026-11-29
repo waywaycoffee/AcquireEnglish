@@ -13,13 +13,14 @@
 | 词书封面 | `apps/mobile/design/home_vocab_book_covers.pen` | `exports/vocab-book-covers/` |
 | 词书库 | `apps/mobile/design/word_book_library.pen` | （打开中 / 待导出确认） |
 | 收藏词本 / 情景记忆 | `apps/mobile/design/favorite_word_book.pen` · `favorite_word_book_light.pen` | `*_preview.svg` · `exports/scene-memory/` · **已落地** `/phrases` + Pad 详情 |
-| 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … · **已落地** `/review` → ReviewHubScreen |
-| 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **已落地** 空态/薄弱卡 |
-| 阅读书架 | `apps/mobile/design/reading_bookshelf.pen` | `exports/reading_bookshelf/` · **已落地** 木架「我的书架」 |
-| 电子书阅读 | `apps/mobile/design/reading-ebook.pen` | `exports/reading/` · **已落地** loading/Pad chrome |
-| 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **已落地** `/study-play` |
-| AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **已落地** `/grammar/analyze` + sheet |
-| 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **已落地** hub/player + CdBallWidget |
+| 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … · **核心已落地** `/review` + R06 边界态 |
+| 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **核心已落地** 目标英雄 / 今日备考 / 2×2 |
+| 阅读书架 | `apps/mobile/design/reading_bookshelf.pen` | `exports/reading_bookshelf/` · **核心已落地** 橡木贴图书架 |
+| 电子书阅读 | `apps/mobile/design/reading-ebook.pen` | `exports/reading/` · **核心已落地** Pad chrome |
+| 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
+| AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
+| 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` | `exports/grammar-hub/` · **待确认后开发** `/grammar` |
+| 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
 | 视频模块 | `design/video-module/video-module-confirm.pen` | 近期对话「数字人导师 PRD」已按此开工 |
 | 英语之旅下一步 | — | `exports/english-journey-next/` · **已落地** TodayActivity「下一步」面板 |

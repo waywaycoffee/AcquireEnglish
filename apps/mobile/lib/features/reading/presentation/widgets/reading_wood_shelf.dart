@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../domain/reading_doc.dart';
 import '../reading_book_cover.dart';
 
-/// Pencil 木制书架：橡木层板 + 封面书脊网格 + 导入槽。
+/// Pencil 木制书架：橡木贴图层板 + 封面网格 + 导入槽。
 class ReadingWoodShelf extends StatelessWidget {
   const ReadingWoodShelf({
     required this.books,
@@ -22,10 +22,9 @@ class ReadingWoodShelf extends StatelessWidget {
   final VoidCallback onImport;
   final int maxBooks;
 
-  static const Color _oak = Color(0xFFC4A574);
-  static const Color _oakDeep = Color(0xFF8B6914);
-  static const Color _oakLight = Color(0xFFE8D4B0);
   static const Color _ink = Color(0xFF3D2914);
+  static const String _oakH = 'assets/img/bookshelf/oak_horizontal.jpg';
+  static const String _oakV = 'assets/img/bookshelf/oak_vertical.jpg';
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +34,6 @@ class ReadingWoodShelf extends StatelessWidget {
       const _ShelfSlot.import(),
     ];
 
-    // 3 shelves × up to 3 slots
     final List<List<_ShelfSlot>> rows = <List<_ShelfSlot>>[];
     for (int i = 0; i < slots.length; i += 3) {
       rows.add(slots.sublist(i, i + 3 > slots.length ? slots.length : i + 3));
@@ -45,75 +43,77 @@ class ReadingWoodShelf extends StatelessWidget {
       rows.add(const <_ShelfSlot>[_ShelfSlot.import()]);
     }
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[_oakLight, _oak, Color(0xFFA67C3D)],
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: _ink.withValues(alpha: 0.28),
-            blurRadius: 16,
-            offset: const Offset(0, 8),
-          ),
-        ],
-        border: Border.all(color: _oakDeep.withValues(alpha: 0.35), width: 2),
-      ),
-      child: Column(
-        children: <Widget>[
-          for (int r = 0; r < rows.length; r++) ...<Widget>[
-            if (r > 0) const SizedBox(height: 8),
-            _ShelfRow(
-              slots: rows[r],
-              onOpenBook: onOpenBook,
-              onLongPressBook: onLongPressBook,
-              onImport: onImport,
-            ),
-            const SizedBox(height: 6),
-            Container(
-              height: 10,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                gradient: LinearGradient(
-                  colors: <Color>[
-                    _oakDeep.withValues(alpha: 0.55),
-                    _oak,
-                    _oakDeep.withValues(alpha: 0.7),
-                  ],
-                ),
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.25),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border.all(color: _ink.withValues(alpha: 0.35), width: 2),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: _ink.withValues(alpha: 0.28),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
             ),
           ],
-          const SizedBox(height: 10),
-          Row(
+          image: const DecorationImage(
+            image: AssetImage(_oakV),
+            fit: BoxFit.cover,
+            opacity: 0.92,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+          child: Column(
             children: <Widget>[
-              Expanded(child: Divider(color: _ink.withValues(alpha: 0.25))),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(
-                  '${books.length} 本',
-                  style: TextStyle(
-                    color: _ink.withValues(alpha: 0.75),
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
+              for (int r = 0; r < rows.length; r++) ...<Widget>[
+                if (r > 0) const SizedBox(height: 8),
+                _ShelfRow(
+                  slots: rows[r],
+                  onOpenBook: onOpenBook,
+                  onLongPressBook: onLongPressBook,
+                  onImport: onImport,
+                ),
+                const SizedBox(height: 6),
+                Container(
+                  height: 12,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    image: const DecorationImage(
+                      image: AssetImage(_oakH),
+                      fit: BoxFit.cover,
+                    ),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.35),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                 ),
+              ],
+              const SizedBox(height: 10),
+              Row(
+                children: <Widget>[
+                  Expanded(child: Divider(color: _ink.withValues(alpha: 0.35))),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Text(
+                      '${books.length} 本',
+                      style: TextStyle(
+                        color: _ink.withValues(alpha: 0.85),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: Divider(color: _ink.withValues(alpha: 0.35))),
+                ],
               ),
-              Expanded(child: Divider(color: _ink.withValues(alpha: 0.25))),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -194,7 +194,7 @@ class _BookSlot extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.35),
+                  color: Colors.black.withValues(alpha: 0.4),
                   blurRadius: 8,
                   offset: const Offset(2, 4),
                 ),
@@ -229,7 +229,7 @@ class _ImportSlot extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         child: CustomPaint(
           painter: _DashedRectPainter(
-            color: const Color(0xFF3D2914).withValues(alpha: 0.45),
+            color: const Color(0xFF3D2914).withValues(alpha: 0.55),
           ),
           child: const Center(
             child: Column(

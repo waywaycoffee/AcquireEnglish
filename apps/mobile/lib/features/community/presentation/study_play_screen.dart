@@ -526,7 +526,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  '查看与更换装扮',
+                  '装扮不影响比武结果',
                   style: TextStyle(color: _PlayTone.muted, fontSize: 12),
                 ),
               ],
@@ -611,7 +611,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                 child: _MetricTile(
                   label: '限速播放',
                   value: '$seconds',
-                  suffix: ' / 600秒',
+                  suffix: ' / 600 秒',
                 ),
               ),
             ],
@@ -642,7 +642,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                 ),
               ),
               Text(
-                '连续 $streak / 7 天',
+                '连续 $streak/7 天',
                 style: const TextStyle(color: _PlayTone.muted, fontSize: 11),
               ),
             ],
@@ -1179,12 +1179,17 @@ class _DatePill extends StatelessWidget {
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: _PlayTone.surface2,
+        color: _PlayTone.blueDim,
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: _PlayTone.blue.withValues(alpha: 0.45)),
       ),
       child: Text(
         label,
-        style: const TextStyle(color: _PlayTone.muted, fontSize: 11),
+        style: const TextStyle(
+          color: _PlayTone.blue,
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
@@ -1238,6 +1243,7 @@ class _MetricTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: _PlayTone.surface2,
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _PlayTone.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(10),

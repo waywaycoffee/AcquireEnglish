@@ -108,11 +108,26 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                  child: _HeroTargetCard(
-                    family: family,
-                    practiced: practiced,
-                    errorCount: errorCount,
-                    accuracy: accuracy,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'ACQUIRE · EXAM',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.6,
+                          color: AppDesignTokens.primaryBlueDark,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _HeroTargetCard(
+                        family: family,
+                        practiced: practiced,
+                        errorCount: errorCount,
+                        accuracy: accuracy,
+                      ),
+                    ],
                   ),
                 ),
                 if (pack != null && pack.missing)
@@ -124,7 +139,35 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
                       onAction: () => context.push('/discover'),
                     ),
                   ),
-                const SizedBox(height: 8),
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        const _ExamSectionTitle('今日备考'),
+                        const SizedBox(height: 10),
+                        _TodayTaskRow(
+                          family: family,
+                          errorCount: errorCount,
+                          weakness: weakness,
+                        ),
+                        const SizedBox(height: 18),
+                        const _ExamSectionTitle('薄弱项'),
+                        const SizedBox(height: 10),
+                        _WeaknessBars(weakness: weakness),
+                        const SizedBox(height: 18),
+                        const _ExamSectionTitle('专项与模考'),
+                        const SizedBox(height: 10),
+                        _ExamQuickGrid(
+                          pack: pack,
+                          errorCount: errorCount,
+                          practiced: practiced,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 Material(
                   color: AppDesignTokens.softWhite,
                   child: TabBar(
@@ -141,6 +184,7 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
                   ),
                 ),
                 Expanded(
+                  flex: 3,
                   child: TabBarView(
                     controller: _tabs,
                     children: <Widget>[
@@ -276,7 +320,7 @@ class _MockTabBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        const _ExamSectionTitle('今日任务'),
+        const _ExamSectionTitle('今日备考'),
         const SizedBox(height: 10),
         _TodayTaskRow(
           family: family,
@@ -615,7 +659,7 @@ class _HeroTargetCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                    color: AppDesignTokens.onAccent,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -855,18 +899,28 @@ class _WeaknessBars extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        '薄弱 ${(items[i].weakScore * 100).round()}%'
-                        '${items[i].errorCount > 0 ? ' · ${items[i].errorCount} 错' : ''}',
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppDesignTokens.textPrimary,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: LinearProgressIndicator(
+                          value: items[i].weakScore.clamp(0.0, 1.0),
+                          minHeight: 10,
+                          backgroundColor: AppDesignTokens.softGray,
+                          color: colors[i % colors.length],
                         ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    if (items[i].errorCount > 0) ...<Widget>[
+                      const SizedBox(width: 10),
+                      Text(
+                        '${items[i].errorCount} 错',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(width: 4),
                     Icon(
                       Icons.chevron_right_rounded,
                       size: 20,
@@ -878,6 +932,126 @@ class _WeaknessBars extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ExamQuickGrid extends StatelessWidget {
+  const _ExamQuickGrid({
+    required this.pack,
+    required this.errorCount,
+    required this.practiced,
+  });
+
+  final ExamPack? pack;
+  final int errorCount;
+  final int practiced;
+
+  @override
+  Widget build(BuildContext context) {
+    final String mockSubtitle = pack != null && pack!.mockMinutes > 0
+        ? '${pack!.mockMinutes} 分钟 · 听读词'
+        : '组卷开考';
+    final String errorSubtitle =
+        errorCount > 0 ? '$errorCount 条 · 筛选再练' : '暂无错题';
+    final String reportSubtitle =
+        practiced > 0 ? '正确率 · 薄弱' : '做题后生成';
+
+    return Column(
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _QuickNavCard(
+                title: '专项训练',
+                subtitle: '听 / 读 / 词 / 语法',
+                route: '/exam/practice',
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _QuickNavCard(
+                title: '限时客观卷',
+                subtitle: mockSubtitle,
+                route: '/exam/mock',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _QuickNavCard(
+                title: '错题本',
+                subtitle: errorSubtitle,
+                route: '/exam/errorbook',
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _QuickNavCard(
+                title: '学习报告',
+                subtitle: reportSubtitle,
+                route: '/exam/report',
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _QuickNavCard extends StatelessWidget {
+  const _QuickNavCard({
+    required this.title,
+    required this.subtitle,
+    required this.route,
+  });
+
+  final String title;
+  final String subtitle;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => context.push(route),
+        child: Ink(
+          decoration: _examSurfaceCard(),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

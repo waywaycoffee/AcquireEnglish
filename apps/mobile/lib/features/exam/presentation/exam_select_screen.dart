@@ -38,6 +38,8 @@ class _ExamSelectScreenState extends ConsumerState<ExamSelectScreen> {
       appBar: AppBar(
         title: const Text('选择考试目标'),
         backgroundColor: AppDesignTokens.softWhite,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
@@ -199,7 +201,7 @@ class _ExamSelectScreenState extends ConsumerState<ExamSelectScreen> {
             child: FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: AppDesignTokens.brandGreen,
-                foregroundColor: Colors.white,
+                foregroundColor: AppDesignTokens.onAccent,
                 disabledBackgroundColor: AppDesignTokens.softGray,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -267,7 +269,7 @@ class _TrackChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
-              color: selected ? Colors.white : AppDesignTokens.textPrimary,
+              color: selected ? AppDesignTokens.onAccent : AppDesignTokens.textPrimary,
             ),
           ),
         ),
@@ -319,7 +321,9 @@ class _EntranceCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
-                  color: emphasize ? Colors.white : AppDesignTokens.textPrimary,
+                  color: emphasize
+                      ? AppDesignTokens.onAccent
+                      : AppDesignTokens.textPrimary,
                 ),
               ),
               const Spacer(),
@@ -393,7 +397,7 @@ class _K12Section extends StatelessWidget {
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: selectedId == f.id
-                              ? Colors.white
+                              ? AppDesignTokens.onAccent
                               : AppDesignTokens.textPrimary,
                         ),
                       ),

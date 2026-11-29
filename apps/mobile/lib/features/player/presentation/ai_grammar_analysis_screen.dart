@@ -27,8 +27,16 @@ class AiGrammarAnalysisScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
         elevation: 0,
-        title: const Text('AI 语法解析'),
+        title: Text(
+          'AI 语法解析',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
