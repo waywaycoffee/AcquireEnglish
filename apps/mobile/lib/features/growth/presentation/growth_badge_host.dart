@@ -1,0 +1,144 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/growth_badge_catalog.dart';
+import 'badge_unlock_celebration.dart';
+import 'growth_badge_controller.dart';
+
+/// App-wide host: unlock celebration + near-complete progress toast.
+class GrowthBadgeHost extends ConsumerStatefulWidget {
+  const GrowthBadgeHost({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  ConsumerState<GrowthBadgeHost> createState() => _GrowthBadgeHostState();
+}
+
+class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
+  bool _celebrationBusy = false;
+  String? _toastShownFor;
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<GrowthBadgeUiState>(growthBadgeControllerProvider, (
+      GrowthBadgeUiState? previous,
+      GrowthBadgeUiState next,
+    ) {
+      final GrowthBadgeView? active = next.activeCelebration;
+      if (active != null && !_celebrationBusy) {
+        _celebrationBusy = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          if (!mounted) return;
+          final String action = await showBadgeUnlockCelebration(
+            context,
+            badge: active,
+          );
+          await ref
+              .read(growthBadgeControllerProvider.notifier)
+              .markCelebrated(active.id);
+          if (!mounted) return;
+          if (action == 'wall') {
+            context.go('${AppNavDestination.growth.route}?badges=1');
+          }
+          setState(() => _celebrationBusy = false);
+          final GrowthBadgeView? nextBadge =
+              ref.read(growthBadgeControllerProvider).activeCelebration;
+          if (nextBadge != null) {
+            // Re-enter listen path for the next queued badge.
+            ref
+                .read(growthBadgeControllerProvider.notifier)
+                .unawaitedReconcile();
+          }
+        });
+      }
+
+      final GrowthBadgeView? hint = next.progressHint;
+      if (hint != null &&
+          !_celebrationBusy &&
+          next.activeCelebration == null &&
+          _toastShownFor != hint.id) {
+        _toastShownFor = hint.id;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          _showProgressToast(hint);
+        });
+      }
+    });
+
+    // Keep controller alive.
+    ref.watch(growthBadgeControllerProvider);
+
+    return widget.child;
+  }
+
+  void _showProgressToast(GrowthBadgeView badge) {
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) {
+      unawaitedAck(badge);
+      return;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppDesignTokens.appWhite,
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: AppDesignTokens.borderGray),
+          ),
+          duration: const Duration(seconds: 4),
+          content: Row(
+            children: <Widget>[
+              Icon(badge.icon, color: AppDesignTokens.brandGreen),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      '勋章进度 · ${badge.title}',
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${badge.progress}/${badge.target} · 再 ${badge.remaining} 步即可点亮',
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: badge.progress / badge.target,
+                        minHeight: 6,
+                        backgroundColor: AppDesignTokens.softGray,
+                        color: AppDesignTokens.brandGreen,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    unawaitedAck(badge);
+  }
+
+  void unawaitedAck(GrowthBadgeView badge) {
+    // ignore: discarded_futures
+    ref.read(growthBadgeControllerProvider.notifier).acknowledgeProgressHint(badge);
+  }
+}

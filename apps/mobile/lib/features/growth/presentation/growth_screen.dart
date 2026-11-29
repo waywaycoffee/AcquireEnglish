@@ -7,14 +7,48 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../domain/growth_badge_catalog.dart';
+import 'growth_badge_controller.dart';
 import 'growth_provider.dart';
 
-class GrowthScreen extends ConsumerWidget {
+class GrowthScreen extends ConsumerStatefulWidget {
   const GrowthScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GrowthScreen> createState() => _GrowthScreenState();
+}
+
+class _GrowthScreenState extends ConsumerState<GrowthScreen> {
+  GrowthBadgeCategory? _category;
+  final GlobalKey _badgeKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      try {
+        final String? badges =
+            GoRouterState.of(context).uri.queryParameters['badges'];
+        if (badges != '1') return;
+        final BuildContext? target = _badgeKey.currentContext;
+        if (target != null) {
+          Scrollable.ensureVisible(
+            target,
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOut,
+          );
+        }
+      } catch (_) {
+        // Tests may mount GrowthScreen without GoRouter.
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final UserGrowth growth = ref.watch(userGrowthProvider);
+    final GrowthBadgeUiState badgeState =
+        ref.watch(growthBadgeControllerProvider);
     return PadScaffold(
       currentDestination: AppNavDestination.growth,
       topBar: const PadTopBar(
@@ -45,7 +79,20 @@ class GrowthScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       _HarvestRow(growth: growth),
                       const SizedBox(height: 16),
-                      _BadgeWall(badges: growth.badges),
+                      KeyedSubtree(
+                        key: _badgeKey,
+                        child: _BadgeWall(
+                          litCount: badgeState.litCount,
+                          total: badgeState.badges.length,
+                          category: _category,
+                          badges: _category == null
+                              ? badgeState.badges
+                              : badgeState.byCategory(_category!),
+                          onCategory: (GrowthBadgeCategory? value) {
+                            setState(() => _category = value);
+                          },
+                        ),
+                      ),
                       const SizedBox(height: 20),
                       const SkillProgressPanel(),
                       const SizedBox(height: 16),
@@ -346,9 +393,19 @@ class _StatTile extends StatelessWidget {
 }
 
 class _BadgeWall extends StatelessWidget {
-  const _BadgeWall({required this.badges});
+  const _BadgeWall({
+    required this.litCount,
+    required this.total,
+    required this.category,
+    required this.badges,
+    required this.onCategory,
+  });
 
-  final List<GrowthBadge> badges;
+  final int litCount;
+  final int total;
+  final GrowthBadgeCategory? category;
+  final List<GrowthBadgeView> badges;
+  final ValueChanged<GrowthBadgeCategory?> onCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -362,12 +419,47 @@ class _BadgeWall extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            '勋章',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
+          Row(
+            children: <Widget>[
+              Text(
+                '成长勋章',
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '已点亮 $litCount/$total',
+                style: TextStyle(
+                  color: AppDesignTokens.brandGreen,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: <Widget>[
+                _CategoryChip(
+                  label: '全部',
+                  selected: category == null,
+                  onTap: () => onCategory(null),
+                ),
+                for (final GrowthBadgeCategory item in GrowthBadgeCategory.values)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: _CategoryChip(
+                      label: item.labelCn,
+                      selected: category == item,
+                      onTap: () => onCategory(item),
+                    ),
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: 12),
@@ -375,7 +467,7 @@ class _BadgeWall extends StatelessWidget {
             spacing: 10,
             runSpacing: 10,
             children: <Widget>[
-              for (final GrowthBadge badge in badges)
+              for (final GrowthBadgeView badge in badges)
                 _BadgeChip(
                   badge: badge,
                   onTap: () => _showBadge(context, badge),
@@ -387,7 +479,7 @@ class _BadgeWall extends StatelessWidget {
     );
   }
 
-  Future<void> _showBadge(BuildContext context, GrowthBadge badge) async {
+  Future<void> _showBadge(BuildContext context, GrowthBadgeView badge) async {
     await showDialog<void>(
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
@@ -428,10 +520,47 @@ class _BadgeWall extends StatelessWidget {
   }
 }
 
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilterChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => onTap(),
+      selectedColor: AppDesignTokens.selectedSurface,
+      checkmarkColor: AppDesignTokens.brandGreen,
+      labelStyle: TextStyle(
+        color: selected
+            ? AppDesignTokens.brandGreen
+            : AppDesignTokens.textSecondary,
+        fontWeight: FontWeight.w700,
+        fontSize: 12,
+      ),
+      backgroundColor: AppDesignTokens.softGray,
+      side: BorderSide(
+        color: selected
+            ? AppDesignTokens.brandGreen
+            : AppDesignTokens.borderGray,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+    );
+  }
+}
+
 class _BadgeChip extends StatelessWidget {
   const _BadgeChip({required this.badge, required this.onTap});
 
-  final GrowthBadge badge;
+  final GrowthBadgeView badge;
   final VoidCallback onTap;
 
   @override
@@ -444,7 +573,7 @@ class _BadgeChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
         child: Ink(
-          width: 76,
+          width: 84,
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           decoration: BoxDecoration(
             color: on ? AppDesignTokens.successSoft : AppDesignTokens.softGray,
@@ -454,15 +583,23 @@ class _BadgeChip extends StatelessWidget {
                   ? AppDesignTokens.brandGreen.withValues(alpha: 0.45)
                   : AppDesignTokens.borderGray,
             ),
+            boxShadow: on
+                ? <BoxShadow>[
+                    BoxShadow(
+                      color: AppDesignTokens.brandGreen.withValues(alpha: 0.22),
+                      blurRadius: 12,
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             children: <Widget>[
               Icon(
-                on ? Icons.workspace_premium_rounded : Icons.lock_outline_rounded,
+                on ? badge.icon : Icons.lock_outline_rounded,
                 color: on
                     ? AppDesignTokens.brandGreen
                     : AppDesignTokens.textSecondary,
-                size: 22,
+                size: 24,
               ),
               const SizedBox(height: 6),
               Text(
@@ -479,14 +616,35 @@ class _BadgeChip extends StatelessWidget {
                   height: 1.15,
                 ),
               ),
-              if (!on)
+              const SizedBox(height: 4),
+              if (on)
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 14,
+                  color: AppDesignTokens.brandGreen,
+                )
+              else ...<Widget>[
                 Text(
-                  '未点亮',
+                  '${badge.progress}/${badge.target}',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     fontSize: 10,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
+                const SizedBox(height: 4),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: badge.target == 0
+                        ? 0
+                        : badge.progress / badge.target,
+                    minHeight: 4,
+                    backgroundColor: AppDesignTokens.borderGray,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
+              ],
             ],
           ),
         ),

@@ -24,6 +24,7 @@
 | 视频模块 | `design/video-module/video-module-confirm.pen` | 近期对话「数字人导师 PRD」已按此开工 |
 | 英语之旅下一步 | — | `exports/english-journey-next/` |
 | 成长页可视化 | （本对话确认稿） | `exports/growth/01_hub_dark.jpg` · 投入轨迹 / 偏好 / 勋章 / 坚持等级副条 |
+| 成长勋章系统 | （本对话确认稿） | `exports/growth/02_badge_wall_dark.jpg` · `03_badge_unlock_dark.jpg` · `04_badge_progress_toast_dark.jpg` |
 | 朋友圈分享 | — | `exports/moments-share/` |
 | 社区 / 一起学 | — | `exports/community-design/` · `together-*/` |
 | 数字人 / 形象 | — | `exports/cartoon-avatar-library/` · `app-avatar-assets/` · `avatar-shop/` · `avatar-templates/` |
