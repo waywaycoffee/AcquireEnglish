@@ -30,8 +30,10 @@ class ReadingWoodShelf extends StatelessWidget {
   final Map<String, String> sliceBadges;
 
   static const Color _ink = Color(0xFF3D2914);
-  static const String _oakH = 'assets/img/bookshelf/oak_horizontal.jpg';
-  static const String _oakV = 'assets/img/bookshelf/oak_vertical.jpg';
+  // Oak plank bitmaps were removed with the cover-wall lock; keep a soft
+  // solid stand-in so leftover widget tests / deep links do not crash.
+  static const Color _plank = Color(0xFF8B6914);
+  static const Color _board = Color(0xFF5C4033);
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +56,7 @@ class ReadingWoodShelf extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       child: DecoratedBox(
         decoration: BoxDecoration(
+          color: _board,
           border: Border.all(color: _ink.withValues(alpha: 0.35), width: 2),
           borderRadius: BorderRadius.circular(18),
           boxShadow: <BoxShadow>[
@@ -63,11 +66,6 @@ class ReadingWoodShelf extends StatelessWidget {
               offset: const Offset(0, 8),
             ),
           ],
-          image: const DecorationImage(
-            image: AssetImage(_oakV),
-            fit: BoxFit.cover,
-            opacity: 0.92,
-          ),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
@@ -86,11 +84,8 @@ class ReadingWoodShelf extends StatelessWidget {
                 Container(
                   height: 12,
                   decoration: BoxDecoration(
+                    color: _plank,
                     borderRadius: BorderRadius.circular(4),
-                    image: const DecorationImage(
-                      image: AssetImage(_oakH),
-                      fit: BoxFit.cover,
-                    ),
                     boxShadow: <BoxShadow>[
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.35),
