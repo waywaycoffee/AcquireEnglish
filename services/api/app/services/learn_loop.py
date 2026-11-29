@@ -205,7 +205,7 @@ def _fsrs_hint(event_type: str, payload: dict[str, Any]) -> dict[str, Any] | Non
     """Stub fan-out for device/cloud FSRS (PRD M4). Client may upsert locally."""
     lemma = str(payload.get("lemma") or payload.get("word") or "").strip()
     material = str(payload.get("material_id") or "").strip()
-    if event_type in ("tutor_word_marked", "dh_read_score") and (lemma or material):
+    if event_type == "tutor_word_marked" and (lemma or material):
         return {
             "action": "upsert_review",
             "lemma": lemma or material,
@@ -250,23 +250,6 @@ def _fsrs_hint(event_type: str, payload: dict[str, Any]) -> dict[str, Any] | Non
             "grade": "good",
             "source": event_type,
         }
-    if event_type in ("basic_lesson_generated", "basic_lesson_complete", "dh_session_complete"):
-        focus = lemma or material or str(payload.get("lesson_id") or "").strip()
-        words = payload.get("words") or payload.get("lemmas") or []
-        if isinstance(words, list) and words:
-            return {
-                "action": "upsert_review_batch",
-                "lemmas": [str(x).strip().lower() for x in words if str(x).strip()][:12],
-                "grade": "good",
-                "source": event_type,
-            }
-        if focus:
-            return {
-                "action": "upsert_review",
-                "lemma": focus,
-                "grade": "good",
-                "source": event_type,
-            }
     return None
 
 

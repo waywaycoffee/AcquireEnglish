@@ -40,6 +40,7 @@ from app.database import Base, engine
 from app.main import app as fastapi_app
 from app.services import basic_lesson
 from app.services import deeptutor
+from app.services import learn_loop
 from app.services.basic_lesson import adapt_scenes_to_dh_script
 
 
@@ -118,6 +119,16 @@ def test_adapt_lecture_and_spoken():
     assert script["segments"][0]["mic_state"] == "off"
     assert script["segments"][1]["mic_state"] == "on"
     assert script["segments"][2]["mic_state"] == "on"
+
+
+@pytest.mark.parametrize(
+    "event",
+    ["basic_lesson_generated", "basic_lesson_complete", "dh_session_complete", "dh_read_score"],
+)
+def test_lesson_activity_without_recall_evidence_does_not_grade_fsrs(event):
+    assert learn_loop._fsrs_hint(
+        event, {"material_id": "1234", "words": ["review"], "score": 96}
+    ) is None
 
 
 @pytest.mark.asyncio
