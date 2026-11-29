@@ -101,7 +101,6 @@ enum AppNavDestination {
     subtitle: '真题资料共享、素材协作、同桌与输出互评。',
     icon: Icons.groups_outlined,
     activeIcon: Icons.groups_rounded,
-    showInNav: false,
     showInBottomNav: false,
   ),
   battle(
@@ -183,9 +182,10 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·语法·收藏·成长.
-  /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
-  /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
+  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·社区·收藏·成长.
+  /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
+  /// 数字人改为内容页唤起；口语陪练仍可深链。对战 / 应试 stay under 我的.
+  /// 社区 is primary (2026-11-29); 语法 remains reachable via deep link / 我的.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
@@ -195,7 +195,7 @@ enum AppNavDestination {
         library,
         aiTutor,
         reading,
-        grammar,
+        discover,
         phrases,
         growth,
       ];
