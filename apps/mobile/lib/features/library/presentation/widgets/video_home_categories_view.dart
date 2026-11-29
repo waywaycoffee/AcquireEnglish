@@ -1,6 +1,17 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../community/data/english_browse_actions.dart';
+import '../../../import_course/data/bilibili_open_or_import.dart';
+import '../../../import_course/presentation/bilibili_collection_reservation.dart';
+import '../../../settings/presentation/learning_preferences_screen.dart';
+import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/shell_top_chrome.dart';
+import '../../../sync/data/acquire_api_client.dart';
+import '../../../sync/presentation/daily_feed_provider.dart';
 import '../library_mock_data.dart';
 
 class VideoHomeCategory {
@@ -66,8 +77,33 @@ String? videoCourseSubtitleBadge(LibraryCourseData course) {
   return null;
 }
 
-/// Frame 01 video home — chrome, VIP strip, 2-up category rails.
-class VideoHomeCategoriesView extends StatelessWidget {
+String _formatDurationSec(double? sec) {
+  if (sec == null || sec <= 0) {
+    return '';
+  }
+  final int total = sec.round();
+  final int m = total ~/ 60;
+  final int s = total % 60;
+  if (m >= 60) {
+    final int h = m ~/ 60;
+    final int mm = m % 60;
+    return '$h:${mm.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+  return '$m:${s.toString().padLeft(2, '0')}';
+}
+
+String _courseWatchUrl(LibraryCourseData course) {
+  for (final LibraryEpisodeItem ep in course.episodes) {
+    final String url = (ep.sourceUrl ?? '').trim();
+    if (url.isNotEmpty) {
+      return url;
+    }
+  }
+  return '';
+}
+
+/// Video module home — search chrome, brand header, vertical i+1 list rows.
+class VideoHomeCategoriesView extends ConsumerWidget {
   const VideoHomeCategoriesView({
     required this.courses,
     required this.onOpenCourse,
@@ -93,28 +129,58 @@ class VideoHomeCategoriesView extends StatelessWidget {
   /// `bilibili` | `youtube`.
   final ValueChanged<String>? onOpenChannel;
 
-  List<LibraryCourseData> _slice(VideoHomeCategory cat) {
-    final List<LibraryCourseData> hit = courses.where(cat.match).toList();
-    if (hit.isEmpty) {
-      return courses.take(8).toList(growable: false);
+  List<LibraryCourseData> _librarySlice() {
+    if (courses.isEmpty) {
+      return const <LibraryCourseData>[];
     }
-    return hit.take(12).toList(growable: false);
+    return courses.take(8).toList(growable: false);
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     AppDesignTokens.brightness = Theme.of(context).brightness;
-    final double screenW = MediaQuery.sizeOf(context).width;
-    // 2-up on phones; wider layouts keep ~3-4 cards in view.
-    final double cardW = screenW < 600
-        ? (screenW - 16 * 2 - 12) / 2
-        : 240.0;
-    final double cardH = cardW * 9 / 16;
+    final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
+    final List<LibraryCourseData> libraryItems = _librarySlice();
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
       children: <Widget>[
-        _HomeChrome(onSearch: onSearch, onOpenFiles: onOpenFiles),
-        const SizedBox(height: 8),
+        ShellTopChrome(
+          searchHint: '搜索视频',
+          filesLabeled: true,
+          onSearchTap: onSearch,
+          onFilesTap: onOpenFiles,
+        ),
+        Text(
+          'ACQUIRE ENGLISH',
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.65,
+            color: AppDesignTokens.brandTeal,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '视频',
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.textPrimary,
+            height: 1.05,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          '精选 · B站 / YouTube 与本地文件',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            height: 1.3,
+            color: AppDesignTokens.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 12),
         _ChannelStrip(
           onFeatured: onOpenShelves,
           onBilibili: () => onOpenChannel?.call('bilibili'),
@@ -122,126 +188,399 @@ class VideoHomeCategoriesView extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _VipStrip(onTap: onOpenVip),
-        const SizedBox(height: 14),
-        for (final VideoHomeCategory cat in kVideoHomeCategories) ...<Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  cat.title,
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 17,
-                  ),
+        const SizedBox(height: 18),
+        _SectionHeader(
+          title: 'i+1 视频',
+          subtitle: '按你的水平推荐',
+          actionLabel: '更多',
+          onAction: () => onMore(kVideoHomeCategories.first),
+        ),
+        const SizedBox(height: 10),
+        if (feed.isEmpty)
+          _EmptyFeedCard(
+            onOpenPrefs: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LearningPreferencesScreen(),
                 ),
-              ),
-              TextButton(
-                onPressed: () => onMore(cat),
-                child: const Text('更多'),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: cardH,
-            child: Builder(
-              builder: (BuildContext context) {
-                final List<LibraryCourseData> items = _slice(cat);
-                return ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: items.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
-                  itemBuilder: (BuildContext context, int i) => _VideoHomeCard(
-                    width: cardW,
-                    course: items[i],
-                    onTap: () => onOpenCourse(items[i]),
-                  ),
-                );
-              },
+              );
+            },
+          )
+        else
+          for (final AcquireDailyFeedItemDto item in feed.take(12))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _FeedVideoListRow(item: item),
             ),
+        if (libraryItems.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          _SectionHeader(
+            title: '片库',
+            subtitle: '已导入课程',
+            actionLabel: '书架',
+            onAction: onOpenShelves,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
+          for (final LibraryCourseData course in libraryItems)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _CourseVideoListRow(
+                course: course,
+                onOpen: () => onOpenCourse(course),
+              ),
+            ),
         ],
       ],
     );
   }
 }
 
-class _HomeChrome extends StatelessWidget {
-  const _HomeChrome({this.onSearch, this.onOpenFiles});
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.subtitle,
+    this.actionLabel,
+    this.onAction,
+  });
 
-  final VoidCallback? onSearch;
-  final VoidCallback? onOpenFiles;
+  final String title;
+  final String subtitle;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: <Widget>[
         Expanded(
-          child: Material(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(22),
-            child: InkWell(
-              key: const ValueKey<String>('video-home-search'),
-              borderRadius: BorderRadius.circular(22),
-              onTap: onSearch,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 17,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (actionLabel != null)
+          TextButton(
+            onPressed: onAction,
+            child: Text(actionLabel!),
+          ),
+      ],
+    );
+  }
+}
+
+class _EmptyFeedCard extends StatelessWidget {
+  const _EmptyFeedCard({required this.onOpenPrefs});
+
+  final VoidCallback onOpenPrefs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '设置兴趣后，这里会按水平推荐 B站英语视频。',
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: onOpenPrefs,
+            child: const Text('去设置兴趣'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeedVideoListRow extends ConsumerWidget {
+  const _FeedVideoListRow({required this.item});
+
+  final AcquireDailyFeedItemDto item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String duration = _formatDurationSec(item.durationSec);
+    final bool verified = item.tags.contains('抽样英语原声');
+    final String voiceStatus = verified ? '英语原声' : '原声待确认';
+    final List<String> metaBits = <String>[
+      if (item.author.isNotEmpty) item.author,
+      if (duration.isNotEmpty) duration,
+      ...item.tags.where(
+        (String t) =>
+            t != '抽样英语原声' &&
+            t != '原声待确认' &&
+            t != '英语原声' &&
+            t != 'followed',
+      ),
+    ];
+    final String meta = metaBits.join(' · ');
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => unawaited(
+          openEnglishBrowsePreview(context, ref, item: item),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: SizedBox(
+                  width: 64,
+                  height: 64,
+                  child: CoverImage(
+                    path: item.coverUrl ?? '',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Icon(
-                      Icons.search_rounded,
-                      size: 20,
-                      color: AppDesignTokens.textSecondary,
-                    ),
-                    const SizedBox(width: 8),
                     Text(
-                      '搜索视频',
+                      item.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w800,
                         fontSize: 14,
+                        height: 1.25,
+                      ),
+                    ),
+                    if (meta.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 4),
+                      Text(
+                        meta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '$voiceStatus · 点此试看本集',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: verified
+                            ? AppDesignTokens.brandGreen
+                            : AppDesignTokens.textSecondary,
                         fontWeight: FontWeight.w600,
+                        fontSize: 12,
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Tooltip(
-          message: '本地文件',
-          child: InkWell(
-            key: const ValueKey<String>('video-home-files'),
-            onTap: onOpenFiles,
-            borderRadius: BorderRadius.circular(12),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Column(
+              const SizedBox(width: 4),
+              Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Icon(
-                    Icons.folder_outlined,
-                    size: 22,
-                    color: AppDesignTokens.textPrimary,
+                  BilibiliCollectionReservation(
+                    key: ValueKey<String>('video-home-reserve-${item.watchUrl}'),
+                    source: item.watchUrl,
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '本地文件',
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
+                  IconButton(
+                    tooltip: '下载合集全部视频',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 36,
+                      minHeight: 36,
                     ),
+                    icon: Icon(
+                      Icons.download_rounded,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                    onPressed: () {
+                      unawaited(
+                        downloadBilibiliCollectionForWatchUrl(
+                          context,
+                          ref,
+                          watchUrl: item.watchUrl,
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
-            ),
+            ],
           ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _CourseVideoListRow extends ConsumerWidget {
+  const _CourseVideoListRow({
+    required this.course,
+    required this.onOpen,
+  });
+
+  final LibraryCourseData course;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String watchUrl = _courseWatchUrl(course);
+    final String? badge = videoCourseSubtitleBadge(course);
+    final String meta = <String>[
+      if (course.sourceLabel.trim().isNotEmpty) course.sourceLabel,
+      if (course.level.trim().isNotEmpty) course.level,
+      if (course.episodes.isNotEmpty) '${course.episodes.length} 集',
+      if (badge != null) badge,
+    ].join(' · ');
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: SizedBox(
+                  width: 64,
+                  height: 64,
+                  child: CoverImage(
+                    path: course.coverImage,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      libraryCourseDisplayTitle(course),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        height: 1.25,
+                      ),
+                    ),
+                    if (meta.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 4),
+                      Text(
+                        meta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '点此进入学习',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (watchUrl.isNotEmpty)
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    BilibiliCollectionReservation(
+                      key: ValueKey<String>('video-home-course-$watchUrl'),
+                      source: watchUrl,
+                    ),
+                    IconButton(
+                      tooltip: '下载合集全部视频',
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 36,
+                        minHeight: 36,
+                      ),
+                      icon: Icon(
+                        Icons.download_rounded,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                      onPressed: () {
+                        unawaited(
+                          downloadBilibiliCollectionForWatchUrl(
+                            context,
+                            ref,
+                            watchUrl: watchUrl,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                )
+              else
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppDesignTokens.textSecondary,
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -345,10 +684,10 @@ class _VipStrip extends StatelessWidget {
                   color: AppDesignTokens.navAccent,
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Text(
+                child: Text(
                   'VIP',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppDesignTokens.onAccent,
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
                   ),
@@ -381,112 +720,6 @@ class _VipStrip extends StatelessWidget {
               Icon(
                 Icons.chevron_right_rounded,
                 color: AppDesignTokens.textSecondary,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _VideoHomeCard extends StatelessWidget {
-  const _VideoHomeCard({
-    required this.width,
-    required this.course,
-    required this.onTap,
-  });
-
-  final double width;
-  final LibraryCourseData course;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final String? badge = videoCourseSubtitleBadge(course);
-    return SizedBox(
-      width: width,
-      child: Material(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(12),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              ColoredBox(
-                color: AppDesignTokens.borderGray.withValues(alpha: 0.35),
-                child: course.coverImage.isEmpty
-                    ? Icon(
-                        Icons.movie_outlined,
-                        color: AppDesignTokens.textSecondary,
-                      )
-                    : Image.network(
-                        course.coverImage,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Icon(
-                          Icons.movie_outlined,
-                          color: AppDesignTokens.textSecondary,
-                        ),
-                      ),
-              ),
-              // Scrim so the title stays readable on any thumbnail.
-              const Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 64,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: <Color>[Color(0x00000000), Color(0xCC000000)],
-                    ),
-                  ),
-                ),
-              ),
-              if (badge != null)
-                Positioned(
-                  left: 8,
-                  top: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: badge == '双语'
-                          ? AppDesignTokens.brandTeal
-                          : const Color(0xFF6B7280),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      badge,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-              Positioned(
-                left: 8,
-                right: 8,
-                bottom: 8,
-                child: Text(
-                  course.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13,
-                    height: 1.2,
-                  ),
-                ),
               ),
             ],
           ),

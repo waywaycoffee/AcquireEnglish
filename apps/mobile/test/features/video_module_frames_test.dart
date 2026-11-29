@@ -5,6 +5,7 @@ import 'package:common_learn_english/features/player/presentation/pdf_export_pre
 import 'package:common_learn_english/features/player/presentation/player_mock_state.dart';
 import 'package:common_learn_english/features/player/presentation/script_book_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 LibraryEpisodeItem _ep({required bool en, required bool cn}) =>
@@ -45,36 +46,44 @@ void main() {
     expect(videoCourseSubtitleBadge(_course('a', en: false, cn: false)), isNull);
   });
 
-  testWidgets('video home: chrome, VIP strip, TED 演讲, callbacks', (
+  testWidgets('video home: chrome, VIP strip, list rows, callbacks', (
     WidgetTester tester,
   ) async {
     int files = 0;
     int vip = 0;
     await tester.pumpWidget(
-      MaterialApp(
-        theme: ThemeData(brightness: Brightness.dark),
-        home: Scaffold(
-          body: VideoHomeCategoriesView(
-            courses: <LibraryCourseData>[
-              _course('TED Talk: Power'),
-              _course('Only EN', cn: false),
-            ],
-            onOpenCourse: (_) {},
-            onMore: (_) {},
-            onOpenShelves: () {},
-            onSearch: () {},
-            onOpenFiles: () => files++,
-            onOpenVip: () => vip++,
+      ProviderScope(
+        child: MaterialApp(
+          theme: ThemeData(brightness: Brightness.dark),
+          home: Scaffold(
+            body: VideoHomeCategoriesView(
+              courses: <LibraryCourseData>[
+                _course('TED Talk: Power'),
+                _course('Only EN', cn: false),
+              ],
+              onOpenCourse: (_) {},
+              onMore: (_) {},
+              onOpenShelves: () {},
+              onSearch: () {},
+              onOpenFiles: () => files++,
+              onOpenVip: () => vip++,
+            ),
           ),
         ),
       ),
     );
     expect(find.text('VIP 磨耳朵精选'), findsOneWidget);
-    expect(find.text('TED / 演讲'), findsOneWidget);
+    expect(find.text('i+1 视频'), findsOneWidget);
+    expect(find.text('按你的水平推荐'), findsOneWidget);
+    expect(find.text('片库'), findsOneWidget);
     expect(find.text('本地文件'), findsOneWidget);
-    expect(find.text('仅英'), findsWidgets);
-    await tester.tap(find.byKey(const ValueKey<String>('video-home-files')));
+    expect(find.text('搜索视频'), findsOneWidget);
+    expect(find.text('TED Talk: Power'), findsOneWidget);
+    expect(find.textContaining('仅英'), findsWidgets);
+    await tester.tap(find.text('本地文件'));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-strip')));
+    await tester.pump();
     expect(files, 1);
     expect(vip, 1);
   });

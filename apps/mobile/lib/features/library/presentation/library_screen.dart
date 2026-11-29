@@ -679,18 +679,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             orElse: () => visibleEpisodes.first,
           );
 
-    final Widget built = PadScaffold(
-      // Always show: morphs to「补字幕」while fill jobs run (detail + list).
-      showContinueLearning: !widget.selectForStudy,
-      showNavigation: !widget.selectForStudy,
-      currentDestination: AppNavDestination.library,
-      topBar: PadTopBar(
+    // Video home draws its own ShellTopChrome + brand header (list-row layout).
+    final Widget? libraryTopBar = showVideoHome && !showImport && !showDetail
+        ? null
+        : PadTopBar(
         title: showImport
             ? '导入影视'
             : showDetail
             ? selectedCourse.title
-            : showVideoHome
-            ? '视频'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B站',
                 LibraryShelfTab.englishBrowse => '全英可逛',
@@ -704,8 +700,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? activeEpisode == null
                   ? '暂无剧集'
                   : '第 ${activeEpisode.numberStr} 集'
-            : showVideoHome
-            ? '精选 · B站 / YouTube'
             : '影视库',
         description: widget.selectForStudy
             ? '点视频加入今日计划（可多选）'
@@ -713,8 +707,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? '把本地视频和字幕整理成新的学习片库。'
             : showDetail || !roomyTopBar
             ? null
-            : showVideoHome
-            ? '每日精选横滑 · 点更多进频道书架'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -791,7 +783,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 episodeName: activeEpisode?.title,
               )
             : null,
-      ),
+      );
+
+    final Widget built = PadScaffold(
+      // Always show: morphs to「补字幕」while fill jobs run (detail + list).
+      showContinueLearning: !widget.selectForStudy,
+      showNavigation: !widget.selectForStudy,
+      currentDestination: AppNavDestination.library,
+      topBar: libraryTopBar,
       body: showImport
           ? ImportCourseFlow(
               controller: importFlowController,
