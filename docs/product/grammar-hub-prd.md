@@ -1,9 +1,10 @@
 # 语法板块 · 产品需求说明（PRD）
 
-> 状态：2026-11-29 **设计稿待确认**（先 PRD + 页面确认图，确认后再开发）  
+> 状态：2026-11-29 **设计稿待确认**；**知识图谱内容源已接入 grammar-club**  
 > 范围：语法脚手架、知识图谱、情景汇聚例句、知识点练习（含主动输出）、掌握进度标绿  
 > 相关：现有 `/grammar/analyze` AI 解析、语法本（无列表页）、`/exam/grammar` 应试刷题、`/phrases` 情景记忆  
-> 设计导出：`apps/mobile/design/exports/grammar-hub/`（确认后回写 DESIGN_HUB）
+> 设计导出：`apps/mobile/design/exports/grammar-hub/`（确认后回写 DESIGN_HUB）  
+> 内容源：[llwslc/grammar-club](https://github.com/llwslc/grammar-club)（《语法俱乐部》22 章 markdown）→ `assets/grammar/grammar_club_graph.json`
 
 ---
 
@@ -72,29 +73,28 @@ flowchart TD
 
 导航：一期不占底栏；入口放在 **学习首页模块格** + 「我的」次级 + AI 解析页「去语法脚手架」。后续可评估 `AppNavDestination`。
 
-### 3.2 脚手架树（一期必做骨架）
+### 3.2 脚手架树（对齐 grammar-club 22 章）
 
-```
-语法脚手架
-├── 词类用法
-│   ├── 名词用法（可数/不可数、所有格、名词作定语…）
-│   ├── 动词用法（时态骨架、情态、非谓语入口…）
-│   ├── 形容词用法（比较级、作定语/表语、顺序…）
-│   ├── 副词用法
-│   └── 介词 / 冠词（轻量）
-├── 句子成分
-│   ├── 主语 · 谓语 · 宾语
-│   ├── 定语 · 状语 · 补语
-│   └── 基本句型（主系表 / 主谓宾 / 双宾 / 复合宾）
-├── 从句
-│   ├── 名词性从句
-│   ├── 定语从句
-│   ├── 状语从句
-│   └── 条件 / 虚拟（二期可加深）
-└── 衔接与篇章（轻量：指代、连接词）
-```
+知识图谱的**细项节点**不手写空壳，而从 [grammar-club](https://github.com/llwslc/grammar-club) 抽取：
 
-每个叶子节点 = **一个知识点（GrammarNode）**，带掌握度 `0…1`。
+| 篇 | 章 | App scaffold 分支 |
+|----|----|-------------------|
+| 初级 · 简单句 | 1–11 | 词类 / 句型成分（时态、不定词、动名词、分词、形副介、一致性…） |
+| 中级 · 复句合句 | 12–15 | 从句（名词 / 副词 / 关系 / 对等） |
+| 高级 · 简化与倒装 | 16–22 | 简化从句通则与练习、倒装 |
+
+抽取规则（见 `tools/grammar_club/extract_graph.py`）：
+
+1. 每章 → `club.chNN` 章节节点  
+2. 每个 `##` 小节（跳过「结语 / Test」）→ `section` 知识点，挂在对应章下  
+3. 小节内英文例句抽 **至多 8 条**作 `system_typical`（用户遭遇优先覆盖）  
+4. 章间 `related` 边（如 关系从句 ↔ 形容词从句简化）用于图谱连线  
+5. **不把全书 markdown 打进 APK**；详情页「深入阅读」外链上游 GitHub / 在线站
+
+种子文件：`apps/mobile/assets/grammar/grammar_club_graph.json`（约 22 章 / 90+ 小节）。  
+Dart 加载：`grammarClubGraphProvider`（`features/grammar/data/grammar_club_graph_loader.dart`）。
+
+每个叶子 / 小节节点 = **GrammarGraphNode**，带掌握度 `0…1`。
 
 ---
 
@@ -199,10 +199,11 @@ flowchart TD
 
 ## 6. 内容与算法（一期）
 
-1. **种子大纲**：内置脚手架 JSON（节点 + 边 + 每点 5 条系统典型句）。  
-2. **遭遇归因**：AI 解析 / 语法本写入时，ECS 或本地规则映射到 `GrammarNode.id`（映射表可维护）。  
-3. **例证修剪**：同节点用户遭遇 >10 时，按「最近 + 高亮完整度」保留展示 10，其余归档。  
-4. **出题**：模板题库按节点 ID 配置；produce 题用句框 + 关键词约束；批改走 `/api/grammar/*` 或 writing 代理。
+1. **种子大纲**：`grammar_club_graph.json`（grammar-club 22 章抽取）= 脚手架 + 图谱节点/边 + 每小节至多 8 条系统典型句。  
+2. **遭遇归因**：AI 解析 / 语法本写入时，映射到 `club.chNN.*` 或 scaffold leaf（映射表可维护）。  
+3. **例证修剪**：同节点用户遭遇优先；展示仍封顶 5–10；系统句仅作占位。  
+4. **出题**：按章节/小节模板出题；produce 题批改走 ECS `/api/grammar/*` 或 writing 代理。  
+5. **版权边界**：App 不内嵌全书；图谱详情可「打开原文」链到 grammar-club。
 
 密钥：仅 ECS；用户文案勿引导填写 DeepSeek 密钥。
 
