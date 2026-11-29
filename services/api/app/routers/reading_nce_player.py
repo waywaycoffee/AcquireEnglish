@@ -18,6 +18,7 @@ from fastapi.responses import FileResponse
 from app.deps import get_current_user
 from app.models import User
 from app.services import content_media as cm
+from app.services import nce_curriculum as nce
 from app.services import reading_speech_cache as rsc
 from app.services import reading_tts_queue as rtq
 
@@ -179,15 +180,21 @@ def enrich_demo_audio(data: dict[str, Any]) -> dict[str, Any]:
     data["audioReadyCount"] = ready
     data["audioTotal"] = len(out)
     data["audioSource"] = "oss" if ready else "web_speech_fallback"
-    if ready:
-        data["subtitle"] = (
-            f"样例课 · {ready}/{len(out)} 句已接 OSS/API 音频（{voice}）"
-        )
-    else:
-        data["subtitle"] = (
-            "样例课（音频未上传；点读将回退 Web Speech。"
-            "本机跑 tools/nce_flow/generate_demo_audio.py 上传后即生效）"
-        )
+    is_demo = str(data.get("source") or "").startswith("demo") or lesson_id.startswith(
+        "demo"
+    )
+    if is_demo:
+        if ready:
+            data["subtitle"] = (
+                f"样例课 · {ready}/{len(out)} 句已接 OSS/API 音频（{voice}）"
+            )
+        else:
+            data["subtitle"] = (
+                "样例课（音频未上传；点读将回退 Web Speech。"
+                "本机跑 tools/nce_flow/generate_demo_audio.py 上传后即生效）"
+            )
+    elif not ready and not str(data.get("subtitle") or "").strip():
+        data["subtitle"] = "课文文本已就绪；音频待 OSS 上传，点读可回退系统朗读"
     return data
 
 
@@ -224,6 +231,24 @@ async def demo_manifest() -> dict[str, Any]:
     return enrich_demo_audio(data)
 
 
+@router.get("/curriculum")
+async def curriculum_manifest(
+    book: int = Query(..., ge=1, le=4),
+    lesson: int = Query(..., ge=1, le=200),
+) -> dict[str, Any]:
+    """Serve an authorized NCE curriculum lesson as an nce-player manifest.
+
+    Audio may be empty until OSS ``media/reading/nce/`` is filled; the H5
+    player falls back to Web Speech for text-only packs.
+    """
+    pack = nce.load_lesson_pack(book, lesson)
+    if pack is None:
+        raise HTTPException(404, "该课课文尚未入库")
+    manifest = nce.lesson_to_player_manifest(pack)
+    # Optional: resolve OSS audioRel under reading/nce/... when present.
+    return enrich_demo_audio(manifest)
+
+
 @router.get("/manifest")
 async def lesson_manifest(
     doc_id: str = Query(..., min_length=1, max_length=220),
@@ -232,8 +257,19 @@ async def lesson_manifest(
     title: str = Query(""),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """Build nce-player manifest from a shared TTS pack on ECS."""
+    """Build nce-player manifest from curriculum pack or shared TTS pack."""
     del user
+    parsed = nce.parse_nce_doc_id(doc_id.strip())
+    if parsed is not None:
+        book, lesson = parsed
+        pack = nce.load_lesson_pack(book, lesson)
+        if pack is None:
+            raise HTTPException(404, "该课课文尚未入库")
+        manifest = nce.lesson_to_player_manifest(pack)
+        if (title or "").strip():
+            manifest["title"] = title.strip()
+        return enrich_demo_audio(manifest)
+
     voice_id = (voice or "").strip() or "longanfengyue"
     pack = rtq.load_shared_pack(
         doc_id=doc_id.strip(),

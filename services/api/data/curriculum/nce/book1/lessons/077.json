@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 77,
+  "title": "Terrible toothache",
+  "titleZh": "要命的牙痛",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "戸w珂 Listen to the tape then answer this question.",
+      "cn": "早上好,克罗夫特先生。"
+    },
+    {
+      "id": "1",
+      "en": "What time of day is it do you think? How do you know?",
+      "cn": "早上好,护士。"
+    },
+    {
+      "id": "2",
+      "en": "Good morning, Mr. Croft.",
+      "cn": "我想见牙科医生。"
+    },
+    {
+      "id": "3",
+      "en": "Good morning, nurse.",
+      "cn": "您约好了吗?"
+    },
+    {
+      "id": "4",
+      "en": "want to see the dentist, please.",
+      "cn": "没有。"
+    },
+    {
+      "id": "5",
+      "en": "Do you have an appointment?",
+      "cn": "急叫?"
+    },
+    {
+      "id": "6",
+      "en": "No J don't.",
+      "cn": "是的,很急。"
+    },
+    {
+      "id": "7",
+      "en": "Is it urgent?",
+      "cn": "我难受极了,牙痛得要命。"
+    },
+    {
+      "id": "8",
+      "en": "Yes, it is.",
+      "cn": "您在4月21日星期一上午10点钟来可以吗?"
+    },
+    {
+      "id": "9",
+      "en": "It's very urgent.",
+      "cn": "我必须现在就见牙科医生,护士。"
+    },
+    {
+      "id": "10",
+      "en": "feel awful.",
+      "cn": "牙科医生这会儿很忙O您下午两点钟来行吗?"
+    },
+    {
+      "id": "11",
+      "en": "have a terrible toothache.",
+      "cn": "那就太晚T O牙科医生现在就不能给我看一下吗?"
+    },
+    {
+      "id": "12",
+      "en": "Can you come at 10 a.m.",
+      "cn": "恐怕不能:克罗夫特先生。"
+    },
+    {
+      "id": "13",
+      "en": "on Monday, April 24th?",
+      "cn": "您就不能等到今天下午了吗。"
+    },
+    {
+      "id": "14",
+      "en": "I must see the dentist now, nurse.",
+      "cn": "我倒是可以等O可是我的牙痛等不了啊!"
+    },
+    {
+      "id": "15",
+      "en": "The dentist is very busy",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "at the moment.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "Can you come at 2 p.m.?",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "That's very late.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Can the dentist see me now?",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "I'm afraid that he can't, Mr. Croft.",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "Can't you wait till this afternoon?",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "I can wait, but my toothache can't!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

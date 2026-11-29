@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 83,
+  "title": "Going on holiday",
+  "titleZh": "度假",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Osa Listen to the tape then answer this question. Where did Sam go for his holiday this year?",
+      "cn": "卡罗尔:你好,萨姆。"
+    },
+    {
+      "id": "1",
+      "en": "Hello, Sam.",
+      "cn": "进米吧。"
+    },
+    {
+      "id": "2",
+      "en": "Come in.",
+      "cn": "汤 姆:你好,萨姆。"
+    },
+    {
+      "id": "3",
+      "en": "Hi, Sam.",
+      "cn": "我们正在吃午饭,你跟我们一起吃午饭好吗?"
+    },
+    {
+      "id": "4",
+      "en": "We're having lunch.",
+      "cn": "萨 姆:不,汤姆,谢谢。"
+    },
+    {
+      "id": "5",
+      "en": "Do you want to have lunch with us?",
+      "cn": "我已经吃过饭了。"
+    },
+    {
+      "id": "6",
+      "en": "No, thank you, Tom.",
+      "cn": "我在12点半吃的。"
+    },
+    {
+      "id": "7",
+      "en": "Fve already had lunch.",
+      "cn": "卡罗尔:那么喝杯咖啡吧。"
+    },
+    {
+      "id": "8",
+      "en": "had lunch at half past twelve.",
+      "cn": "萨 姆:我刚喝了...杯.谢谢。"
+    },
+    {
+      "id": "9",
+      "en": "Have a cup of coffee then. SAM : I've just had a cup, thank you.",
+      "cn": "我是在饭后喝的。"
+    },
+    {
+      "id": "10",
+      "en": "had one after my lunch.",
+      "cn": "汤 姆:我们到客厅里去吧,卡罗尔。"
+    },
+    {
+      "id": "11",
+      "en": "Lets go into the living room, Carol.",
+      "cn": "我们可以在那里喝咖啡。"
+    },
+    {
+      "id": "12",
+      "en": "We can have our coffee ihere.",
+      "cn": "卡罗尔:屋子很乱.请原谅,萨姆。"
+    },
+    {
+      "id": "13",
+      "en": "Excuse the mess, Sam.",
+      "cn": "房间里乱七八糟。"
+    },
+    {
+      "id": "14",
+      "en": "This room's very untidy.",
+      "cn": "我们正在收拾手提箱。"
+    },
+    {
+      "id": "15",
+      "en": "We're packing our suitcases.",
+      "cn": "明天我们就要走 了匚我和汤姆准备去度假。"
+    },
+    {
+      "id": "16",
+      "en": "We're going to leave tomorrow.",
+      "cn": "萨姆:你们真幸运!"
+    },
+    {
+      "id": "17",
+      "en": "Tom and I are going to have a holiday.",
+      "cn": "汤 姆:萨姆,你准备什么时候去度假。"
+    },
+    {
+      "id": "18",
+      "en": "Aren't you lucky!",
+      "cn": "萨 姆:我不知道。"
+    },
+    {
+      "id": "19",
+      "en": "When are you going to",
+      "cn": "今年我已度过假了 °"
+    },
+    {
+      "id": "20",
+      "en": "have a holiday, Sam?",
+      "cn": "长罗尔:你去哪儿了?"
+    },
+    {
+      "id": "21",
+      "en": "I don't know.",
+      "cn": "萨姆:我呆在家里了!"
+    },
+    {
+      "id": "22",
+      "en": "Fve already had my holiday this year.",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "Where did you go?",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "I stayed at home!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

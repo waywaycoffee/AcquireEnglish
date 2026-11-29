@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 44,
+  "title": "Through the forest",
+  "titleZh": "穿过森林",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Mrs.",
+      "cn": "安■斯特林夫人在穿过森林追赶两个男人时,她并没有考虑到所冒的风险O刚才,当她和孩子们正在森林 边上野餐的时候,这两个人冲到她跟前,企图抢走她的手提包。"
+    },
+    {
+      "id": "1",
+      "en": "Anne Sterling did not think of the risk she was taking when she ran through a forest after two men.",
+      "cn": "在争抢中,手提包的带断了,包落入这两个人手 里,他们拔腿跑进了树林O斯特林夫人非常气愤,向着他们追了过去O只追了一会儿便上气不接下气了,但她还 是继续追赶。"
+    },
+    {
+      "id": "2",
+      "en": "They had rushed up to her while she was having a picnic at the edge of a forest with her children and tried to steal her handbag.",
+      "cn": "当她赶上他们时,发现他们已经坐了下来,正翻着包里的东西。"
+    },
+    {
+      "id": "3",
+      "en": "In the struggle, the strap broke and, 5 with the bag in their possession, both men started running through the trees.",
+      "cn": "于是她直冲过去0这两个人吓了一 跳,扔下提包逃跑了 O “这提包带需要修理,”斯特林夫人事后说道,“不过他们什么也没偷走。"
+    },
+    {
+      "id": "4",
+      "en": "Mrs.",
+      "cn": "”"
+    },
+    {
+      "id": "5",
+      "en": "Sterling got so angry that she ran after them.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "She was soon out of breath, but she continued to run.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "When she caught up with them, she saw that they had sat down and were going through",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "the contents of the bag, so she ran straight at them.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "The men got such a fright that they dropped the bag and ran",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "10 away.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "'The strap needs mending/ said Mrs.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Sterling later, 'but they did not steal anything/",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

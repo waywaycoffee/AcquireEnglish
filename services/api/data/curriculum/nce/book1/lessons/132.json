@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 132,
+  "title": "He may be...",
+  "titleZh": "他可能是",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "i r",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "He may have been.・.他可能已经 I'm not sure.我不敢肯定。",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Where's Harry?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "He may be in his room.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "I'm not sure.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Where w山 he go?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "He may go to the cinema.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "I'm not sure.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Why is he late? He may be busy. I'm not sure.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "What is he doing? He may be reading. I'm not sure.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Why was he late?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "He may have been busy.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "What was he doing? He may have been reading.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "fm not sure.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

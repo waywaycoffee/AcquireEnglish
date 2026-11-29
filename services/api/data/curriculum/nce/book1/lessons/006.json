@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 6,
+  "title": "What make is it?",
+  "titleZh": "它是什么牌子的?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Its a Volvo. (Swedish)",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "It's a Peugeot. (French)",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "It's a Mercedes. (German)",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "It's a Mini. (English)",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "It's a Ford. (American)",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "It's a Fiat. (Italian)",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

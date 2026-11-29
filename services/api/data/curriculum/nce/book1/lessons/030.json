@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 30,
+  "title": "What must I do?",
+  "titleZh": "我应该做什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Open shut y°ur",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Sweep the",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Clean the",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Dust the",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Empty the",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Read this",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Sharpen these",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Put on",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Take off your",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Turn on .",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Turn off the",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "ii",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

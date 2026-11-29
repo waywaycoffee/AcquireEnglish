@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 78,
+  "title": "The last one?",
+  "titleZh": "最后一枝吗?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "After reading an article entitled \"Cigarette Smoking and Your Health1 I lit a cigarette to calm my nerves.",
+      "cn": "读完-篇题为《吸烟与健康》的文章之后,我点上了一枝香烟,来镇定一下自己紧张的神经。"
+    },
+    {
+      "id": "1",
+      "en": "I smoked with concentration and pleasure as I was sure that this would be my last cigarette.",
+      "cn": "我聚精会神而 乂愉快地吸着这枝烟。"
+    },
+    {
+      "id": "2",
+      "en": "For a whole week I did not smoke at all and during this time, my wife suffered terribly.",
+      "cn": "因为我确信这是我最后一枝烟了 0整整一个星期我根本没有吸烟o在此期间,我妻子吃尽 了苦头。"
+    },
+    {
+      "id": "3",
+      "en": "I had all the usual symptoms of someone giving up smoking: a bad temper and an enormous appetite.",
+      "cn": "我具备了戒烟者通常表现出来的所有症状:脾气暴躁和食欲旺盛o我的朋友们不断地向我递香烟和雪 茄o每当我从口袋里掏出一包糖果时,他们都毫不掩饰地表现出他们对此感到非常好笑o这样过了 7天以后,我 去参加一次聚会。"
+    },
+    {
+      "id": "4",
+      "en": "My friends kept on offering me cigarettes and cigars.",
+      "cn": "我周围的每个人都在吸烟,我感到非常不自在O当我的老朋友布赖恩极力劝我接受一枝香烟 时,我再也忍不住了。"
+    },
+    {
+      "id": "5",
+      "en": "They made no effort to hide their amusement whenever I produced a packet of sweets from my pocket.",
+      "cn": "我内疚地接过一枝点上,心满意足地抽起来0 一切又都恢复了正常,为此我妻子十分高兴O 不管怎么说,正如布赖恩指出的那样,戒烟是世界上最容易的事情,他自己就已戒了很多次了!"
+    },
+    {
+      "id": "6",
+      "en": "After seven days of this 1 went to a party.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Everybody around me was smoking and I felt extremely uncomfortable.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "When my old friend Brian urged me to accept a cigarette, it was more than I could bear. 1 took one guiltily, lit it and smoked with satisfaction.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "My wife was delighted that things had returned to normal once more.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Anyway, as Brian pointed out, it is the easiest thing in the world to give up smoking.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "He himself has done it lots of times!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

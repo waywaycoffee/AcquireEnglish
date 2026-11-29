@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 62,
+  "title": "Whafs the matter with them?",
+  "titleZh": "他们怎么啦? What must they do?他们该怎么办?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "52nd",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "George has an earache.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "So he must see a doctor.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

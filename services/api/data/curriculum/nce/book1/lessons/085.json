@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 85,
+  "title": "Paris in the spring",
+  "titleZh": "巴黎之春",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "At what time of year did Ken vis什 Paris?",
+      "cn": "乔治:你好,肯。"
+    },
+    {
+      "id": "1",
+      "en": "Hello, Ken.",
+      "cn": "骨:你好,乔治。"
+    },
+    {
+      "id": "2",
+      "en": "Hi, George.",
+      "cn": "乔治:你刚去过龟影院吗?"
+    },
+    {
+      "id": "3",
+      "en": "Have you just been to the cinema? KEN : Yes, I have.",
+      "cn": "肯:是的,我刚去过。"
+    },
+    {
+      "id": "4",
+      "en": "Whafson?",
+      "cn": "乔治:上映什么片子?"
+    },
+    {
+      "id": "5",
+      "en": "Taris in the Spring'.",
+      "cn": "有:《巴黎之春》。"
+    },
+    {
+      "id": "6",
+      "en": "Oh, Fve already seen it.",
+      "cn": "乔治:噢,我已看过了。"
+    },
+    {
+      "id": "7",
+      "en": "saw it",
+      "cn": "我是去年在电视上看的。"
+    },
+    {
+      "id": "8",
+      "en": "on television last year.",
+      "cn": "这是部老片子,但很好。"
+    },
+    {
+      "id": "9",
+      "en": "It's an old film, but it's very good.",
+      "cn": "肯:巴黎是座美丽的城市3"
+    },
+    {
+      "id": "10",
+      "en": "Paris is a beautiful city.",
+      "cn": "乔治:我从未去过。"
+    },
+    {
+      "id": "11",
+      "en": "Fve never been there.",
+      "cn": "肯、你去过吗?"
+    },
+    {
+      "id": "12",
+      "en": "Have you ever been there, Ken? KEN : Yes, I have.",
+      "cn": "柠:是的' 我去过o 4月份我在那儿。"
+    },
+    {
+      "id": "13",
+      "en": "I was there in April.",
+      "cn": "乔治:那是己黎之舂,是吗?"
+    },
+    {
+      "id": "14",
+      "en": "Paris in the spring, eh?",
+      "cn": "肯:是春天,但天气太糟了。"
+    },
+    {
+      "id": "15",
+      "en": "It was spring,",
+      "cn": "一直在卜雨。"
+    },
+    {
+      "id": "16",
+      "en": "but the weather was awful.",
+      "cn": "乔治:就像伦敦一样!"
+    },
+    {
+      "id": "17",
+      "en": "It rained all the time.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Just like London!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 57,
+  "title": "Lesson 57",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Did the woman in jeans hesitate for a moment or not?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Did she enter an expensive shop or not?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "What did she ask to see?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "What did an assistant tell her?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "When did the woman return?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Was she dressed in a fur coat or not?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "What did she make him bring her?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "What did the woman finally buy?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx_exercise"
+}

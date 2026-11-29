@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 53,
+  "title": "An interesting climate",
+  "titleZh": "有趣的气候",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What is the favourite subject of conversation in England?",
+      "cn": "汉斯:你是哪国人?"
+    },
+    {
+      "id": "1",
+      "en": "Where do you come from?",
+      "cn": "吉姆:我是英国人。"
+    },
+    {
+      "id": "2",
+      "en": "I come from England.",
+      "cn": "汉斯:你们国家的气候怎么样?"
+    },
+    {
+      "id": "3",
+      "en": "What's the climate like",
+      "cn": "吉姆:气候温和,但也不总是宜人的。"
+    },
+    {
+      "id": "4",
+      "en": "in your country?",
+      "cn": "吉姆:北部的天气常常寒冷,东部则常常刮风。"
+    },
+    {
+      "id": "5",
+      "en": "It's mild,",
+      "cn": "西部常下雨,南部有时则很暖和。"
+    },
+    {
+      "id": "6",
+      "en": "but it's not always pleasant.",
+      "cn": "汉斯:你最喜欢哪些季节?"
+    },
+    {
+      "id": "7",
+      "en": "The weather's often cold in the North and windy in the East.",
+      "cn": "吉姆:我最喜欢春季和夏季。"
+    },
+    {
+      "id": "8",
+      "en": "It's often wet in the West",
+      "cn": "因为此时白天长而夜晚短,太阳升得早而落得晚。"
+    },
+    {
+      "id": "9",
+      "en": "and sometimes warm in the South.",
+      "cn": ","
+    },
+    {
+      "id": "10",
+      "en": "Which seasons do you like best? JIM : I like spring and summer.",
+      "cn": "吉姆:我不喜欢秋季和冬季。"
+    },
+    {
+      "id": "11",
+      "en": "The days are long and the nights are short.",
+      "cn": "因为此时白天短而夜晚长,太阳升得迟而落得早。"
+    },
+    {
+      "id": "12",
+      "en": "The sun rises early and sets late.",
+      "cn": "虽然我们国家的气候并不很好,但又确实很有意思O天气是我们最喜欢谈论的话题c"
+    },
+    {
+      "id": "13",
+      "en": "I don't like autumn and winter.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "The days are short and the nights are long.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "The sun rises late and sets early.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "Our climate is not very good, but it's certainly interesting. It's our favourite subject of conversation.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

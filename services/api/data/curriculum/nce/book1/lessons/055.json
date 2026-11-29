@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 55,
+  "title": "The Sawyer family",
+  "titleZh": "索耶一家人",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "The Sawyers live at 87 King Street.",
+      "cn": "索耶一家住在国王街87号。"
+    },
+    {
+      "id": "1",
+      "en": "In the morning, Mr. Sawyer goes to work and the children go to school.",
+      "cn": "早上,索耶先生去上班,孩子们去上学。"
+    },
+    {
+      "id": "2",
+      "en": "Their father takes them to school every day.",
+      "cn": "父亲每天送孩子们去上学。"
+    },
+    {
+      "id": "3",
+      "en": "Mrs. Sawyer stays at home every day.",
+      "cn": "索耶夫人每天呆在家里0她料理家务0"
+    },
+    {
+      "id": "4",
+      "en": "-She does the housework.",
+      "cn": "她总是在正午吃午饭O"
+    },
+    {
+      "id": "5",
+      "en": "She always eats her lunch at noon.",
+      "cn": "下午’她总是会见她的朋友。"
+    },
+    {
+      "id": "6",
+      "en": "In the afternoon, she usually sees her friends. They often drink tea together.",
+      "cn": "她们经常在一起喝茶。"
+    },
+    {
+      "id": "7",
+      "en": "In the evening,",
+      "cn": "傍晚,孩子们放学回家。"
+    },
+    {
+      "id": "8",
+      "en": "the children come home from school.",
+      "cn": "他们到家很早。"
+    },
+    {
+      "id": "9",
+      "en": "They arrive home early.",
+      "cn": "索耶先生下班回家。"
+    },
+    {
+      "id": "10",
+      "en": "Mr. Sawyer comes home from work.",
+      "cn": "他到家很晚。"
+    },
+    {
+      "id": "11",
+      "en": "He arrives home late.",
+      "cn": "晚上,孩子们总是做作业,然后去睡觉。"
+    },
+    {
+      "id": "12",
+      "en": "At night,",
+      "cn": "索耶先生总是读报纸,但有时和他的妻子一起看电视"
+    },
+    {
+      "id": "13",
+      "en": "the children always do their homework.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Then they go to bed.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Mr. Sawyer usually reads his newspaper, but sometimes he and his wife watch television.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

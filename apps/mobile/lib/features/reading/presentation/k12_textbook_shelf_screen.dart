@@ -335,7 +335,7 @@ class _K12TextbookShelfScreenState
               border: Border.all(color: AppDesignTokens.borderGray),
             ),
             child: Text(
-              kNceCopyrightNotice,
+              kNceAuthorizedNotice,
               style: TextStyle(
                 fontSize: 12,
                 height: 1.45,

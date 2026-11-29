@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 92,
+  "title": "Asking for trouble",
+  "titleZh": "自找麻烦",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "It must have been about two in the morning when I returned home.",
+      "cn": "我冋到家时、行定已是凌晨两点左右了。"
+    },
+    {
+      "id": "1",
+      "en": "I tried to wake up my wife by ringing the doorbell, but she was fast asleep, so I got a ladder from the shed in the garden, put it against the wall, and began climbing towards the bedroom window.",
+      "cn": "我按响了门铃,试图唤醒我的妻子,但她睡得很熟。"
+    },
+    {
+      "id": "2",
+      "en": "I was 5 almost there when a sarcastic voice below said, ‘I don't think the windows need cleaning at this time of the night?",
+      "cn": "于是.我从花 园的小栅里搬来「•个梯子、把它靠在墙边,开始向卧室的窗口爬去。"
+    },
+    {
+      "id": "3",
+      "en": "I looked down and nearly fell off the ladder when I saw a policeman.",
+      "cn": "快要爬到窗口时,下面...个人用讽刺的口"
+    },
+    {
+      "id": "4",
+      "en": "I immediately regretted answering in the way I did, but I said, 'I enjoy cleaning windows at night.'",
+      "cn": "吻说:”我看不必在夜里这个时候擦窗子吧。"
+    },
+    {
+      "id": "5",
+      "en": "io 'So do 1/ answered the policeman in the same tone.",
+      "cn": "'' 我向下面看去。"
+    },
+    {
+      "id": "6",
+      "en": "'Excuse my interrupting you.",
+      "cn": "当我看清是一个警察时,差一点儿从梯子上掉下 丿\"我回答了他的话,但鸟上又后悔不该那样说,我是这样说的:“我喜欢在夜里擦窗子o ”"
+    },
+    {
+      "id": "7",
+      "en": "I hate to interrupt a",
+      "cn": "“我也是的;警察用同样的声调回答请原谅我打断了您。"
+    },
+    {
+      "id": "8",
+      "en": "man when he's busy working, but would you mind coming with me to the station?'",
+      "cn": "当一个人在忙着干活时,我是不愿意去打断他 的,但请您跟我到警察局去一趟好吗?”"
+    },
+    {
+      "id": "9",
+      "en": "'WcIL I'd prefer to stay here/ I said.",
+      "cn": "“可我更愿意呆在这儿了我说,“您瞧,我忘带钥匙了。"
+    },
+    {
+      "id": "10",
+      "en": "'You see, Tve forgotten my key/ 'Your what?' he called.",
+      "cn": "”"
+    },
+    {
+      "id": "11",
+      "en": "'My key,1 I shouted.",
+      "cn": "“什么? ”他大卢问。"
+    },
+    {
+      "id": "12",
+      "en": "15 Fortunately, the shouting woke up my wife who opened the window just as the policeman had started to climb towards me.",
+      "cn": "“钥匙!\"我喊道-"
+    }
+  ],
+  "source": "student_docx"
+}

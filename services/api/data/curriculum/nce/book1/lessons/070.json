@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 70,
+  "title": "When were they there?",
+  "titleZh": "他们是什么时候在那里的?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "rsasssi Listen to the tope and answer the questions. 听录音并回答问题o",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "ON",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

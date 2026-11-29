@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 12,
+  "title": "Goodbye and good luck",
+  "titleZh": "再见,一路顺风",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Our neighbour, Captain Charles Alison, will sail from Portsmouth tomorrow.",
+      "cn": "我们的邻居查尔斯•艾利森船长明天就要从朴次茅斯启航了 O明天一大早我们将在码头为他送行。"
+    },
+    {
+      "id": "1",
+      "en": "We'll meet him at the harbour early in the morning.",
+      "cn": "他将 乘坐他的“涛波赛”号小艇。"
+    },
+    {
+      "id": "2",
+      "en": "He will be in his small boat, Topsail.",
+      "cn": "“涛波赛”号是艘有名的小艇,它已经多次横渡大西洋。"
+    },
+    {
+      "id": "3",
+      "en": "Topsail is a famous little boat.",
+      "cn": "艾利森船长将于8点 钟启航,因此我们有充裕的时间。"
+    },
+    {
+      "id": "4",
+      "en": "It has sailed across the Atlantic many times.",
+      "cn": "我们将参观他的船,然后和他告别。"
+    },
+    {
+      "id": "5",
+      "en": "Captain Alison will set 5 out at eight o'clock, so well have plenty of time.",
+      "cn": "他要离开两个月,我们真为他感到自豪 他将参加一次重大的横渡大西洋的比赛O"
+    },
+    {
+      "id": "6",
+      "en": "We'll see his boat and then we'll say goodbye to him.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "He will be away for two months.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "We are very proud of him.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "He will take part in an important race across the Atlantic.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

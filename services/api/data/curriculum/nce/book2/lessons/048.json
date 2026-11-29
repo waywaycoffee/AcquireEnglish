@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 48,
+  "title": "Did you want to tell me something?",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Dentists always ask questions when it is impossible for you to answer.",
+      "cn": "牙科医生们总是在你无法作出回答的时候向你提出问题O我的牙科医生刚刚给我拔掉了一颗牙,叫我休息 一会儿。"
+    },
+    {
+      "id": "1",
+      "en": "My dentist had just pulled out one of my teeth and had told me to",
+      "cn": "我想说点什么,但我嘴里塞满了药棉。"
+    },
+    {
+      "id": "2",
+      "en": "rest for a while.",
+      "cn": "他知道我收集火柴盒,于是问我收藏的火柴盒是否在增加。"
+    },
+    {
+      "id": "3",
+      "en": "I tried to say something, but my mouth was full of",
+      "cn": "接 着他又问我的兄弟近来如何,问我是否喜欢伦敦的新工作O作为对这些问题的回答,我不是点头,就是发出奇怪 的声音。"
+    },
+    {
+      "id": "4",
+      "en": "cotton wool.",
+      "cn": "与此同时,我的舌头正在忙着寻找刚拔掉的那颗牙的伤口。"
+    },
+    {
+      "id": "5",
+      "en": "He knew I collected match boxes and asked me whether",
+      "cn": "我突然非常着急起来,但却什么也说不出 来o当那位牙医最后将药棉从我嘴中取出时,我总算有可能告诉他,他拔错了牙。"
+    },
+    {
+      "id": "6",
+      "en": "5 my collection was growing.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "He then asked me how my brother was",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "and whether I liked my new job in London.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "In answer to these questions I either nodded or made strange noises.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Meanwhile, my",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "tongue was busy searching out the hole where the tooth had been.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "I suddenly felt very worried, but could not say anything.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "When the dentist at last removed the cotton wool from my mouth, I was able to tell him that he 10 had pulled out the wrong tooth.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

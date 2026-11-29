@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 10,
+  "title": "Not for jazz",
+  "titleZh": "不适于演奏爵士乐",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "We have an old musical instrument.",
+      "cn": "我家有件古乐器,被称作古钢琴,是1681年德国造的。"
+    },
+    {
+      "id": "1",
+      "en": "It is called a clavichord.",
+      "cn": "我们的这架古钢琴存放在起居室里o我们家有这 件乐器已经很久了,是我祖父在很多年以前买的。"
+    },
+    {
+      "id": "2",
+      "en": "It was made in Germany in 1681.",
+      "cn": "可它最近被一个客人弄坏了,因为她用它来弹奏爵士乐o她 在击琴键时用力过猛,损环了两根琴弦。"
+    },
+    {
+      "id": "3",
+      "en": "Our clavichord is kept in the living room.",
+      "cn": "我父亲大为吃惊,不许我们再动它。"
+    },
+    {
+      "id": "4",
+      "en": "It has belonged to our family for a long time.",
+      "cn": "父亲的一个朋友正在修理这件乐 器。"
+    },
+    {
+      "id": "5",
+      "en": "The instrument was bought by my grandfather many years ago.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Recently it was damaged 5 by a visitor.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "She tried to play jazz on it!",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "She struck the keys too hard and two of the strings were broken.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "My father was shocked.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Now we are not allowed to touch it.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "It is being repaired by a friend of my father's.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

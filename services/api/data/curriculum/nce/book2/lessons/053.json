@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 53,
+  "title": "Hot snake",
+  "titleZh": "触电的蛇",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "At last firemen have put out a big forest fire in California.",
+      "cn": "消防队员们终于扑灭了加利福尼亚的一场森林大火O从那时起,他们一直试图找出起火的原因。"
+    },
+    {
+      "id": "1",
+      "en": "Since then, they have been trying to find out how the fire began.",
+      "cn": "森林火灾 时常由破碎的玻璃或人们随手扔掉的香烟头引起。"
+    },
+    {
+      "id": "2",
+      "en": "Forest fires are often caused by broken glass or by cigarette ends which people carelessly throw away.",
+      "cn": "昨天,消防队员仔细查看了地面,但未能发现碎玻璃c他们 还十分肯定火灾也不是由烟头引起的O然而今天上午,一个消防队员偶然发现了起火的原因O他发现了缠绕在 16,000伏高压线上的一条死蛇。"
+    },
+    {
+      "id": "3",
+      "en": "Yesterday the firemen examined the 5 ground carefully, but were not able to find any broken glass.",
+      "cn": "就这样,他解开了起火之谜O解释很简单,却异乎寸常。"
+    },
+    {
+      "id": "4",
+      "en": "They were also quite sure that a cigarette end did not start the fire.",
+      "cn": "•只鸟把蛇从地上抓"
+    },
+    {
+      "id": "5",
+      "en": "This morning, however, a firemen accidentally discovered the cause.",
+      "cn": "起来然后把它扔到了电线上O于是蛇就缠住了几根电线。"
+    },
+    {
+      "id": "6",
+      "en": "He noticed the remains of a snake which was wound round the",
+      "cn": "当它这样做时,把火花送到了地面,这些火花立刻引 起了 i场大火。"
+    },
+    {
+      "id": "7",
+      "en": "electric wires of a 16,000-volt power line.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "In this way, he was able to solve the mystery.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "The explanation 1 o was simple but very unusual.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "A bird had snatched up the snake from the ground and then dropped it on to the wires.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "The snake then wound itself round the wires.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "When it did so, it sent sparks down to the ground and these immediately started a fire.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

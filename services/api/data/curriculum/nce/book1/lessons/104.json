@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 104,
+  "title": "Too, very, enough",
+  "titleZh": "太、非常、足够",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "==Listen to the tape and answer the questions. 听录音并回答问题o",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "could answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "They were very easy.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "I couldn't answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "They were too difficult.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "The questions were easy enough for me to answer.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "The questions were too difficult for me to answer.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "difficult",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "easy",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "clever",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "answer all the questions stupid H .",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "eat the cakes",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "buy the car",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "fresh",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "stale",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "climb the wall",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "soft",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "hard",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "low",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "sweet",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "high",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "eat the orange",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "sour",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

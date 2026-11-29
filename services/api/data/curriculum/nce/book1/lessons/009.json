@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 9,
+  "title": "How are you today?",
+  "titleZh": "你今天好吗?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Hello, Helen.",
+      "cn": "史蒂文:你好,海伦。"
+    },
+    {
+      "id": "1",
+      "en": "Hi, Steven.",
+      "cn": "."
+    },
+    {
+      "id": "2",
+      "en": "How are you today? HELEN : I'm very well, thank you.",
+      "cn": "海伦:你好,史蒂文。"
+    },
+    {
+      "id": "3",
+      "en": "And you?",
+      "cn": "史蒂文:你今天好吗?"
+    },
+    {
+      "id": "4",
+      "en": "I,m fine, thanks.",
+      "cn": "海伦:很好,谢谢你。"
+    },
+    {
+      "id": "5",
+      "en": "How is Tony?",
+      "cn": "你好吗?"
+    },
+    {
+      "id": "6",
+      "en": "He's fine, thanks.",
+      "cn": "史蒂文:很好,谢谢。"
+    },
+    {
+      "id": "7",
+      "en": "How's Emma?",
+      "cn": "史蒂文:托尼好吗?"
+    },
+    {
+      "id": "8",
+      "en": "She's very well, loo, Helen.",
+      "cn": "'"
+    },
+    {
+      "id": "9",
+      "en": "Goodbye, Helen.",
+      "cn": "海伦:他很好,谢谢。"
+    },
+    {
+      "id": "10",
+      "en": "Nice to see you.",
+      "cn": "埃玛好吗?"
+    },
+    {
+      "id": "11",
+      "en": "Nice to see you, too, Steven.",
+      "cn": "史蒂文:她也很好,海伦。"
+    },
+    {
+      "id": "12",
+      "en": "Goodbye*",
+      "cn": "史蒂文:再见,海伦。"
+    }
+  ],
+  "source": "student_docx"
+}

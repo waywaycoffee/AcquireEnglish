@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 4,
+  "lesson": 38,
+  "title": "Water and the traveler",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Contamination of water supplies is usually due to poor sanitation close to water sources, sewage disposal into the sources themselves, leakage of sewage into distribution systems or contamination with industrial or farm waste.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Even if a piped water supply is safe at its source, it is not always safe by the time it reaches the tap.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Intermittent tap-water supplies should be regarded as particularly suspect.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Travellers on short trips to areas with water supplies of uncertain quality should avoid drinking tap-water, or untreated water from any other source.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "It is best to keep to hot drinks, bottled or canned drinks of well-known brand names-international standards of water treatment are usually followed at bottling plants.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Carbonated drinks are acidic, and slightly safer.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Make sure that all bottles are opened in your presence, and that their rims are clean and dry.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Boiling is always a good way of treating water.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Some hotels supply boiled water on request and this can be used for drinking, or for brushing teeth.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Portable boiling elements that can boil small quantities of water are useful when the right voltage of electricity is available.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Refuse politely any cold drink from an unknown source.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Ice is only as safe as the water from which it is made, and should not be put in drinks unless it is known to be safe.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Drinks can be cooled by placing them on ice rather than adding ice to them.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Alcohol may be a medical disinfectant, but should not be relied upon to sterilize water.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Ethanol is more effective at a concentration of 50-70 percent; below 20 per cent, its bactericidal action is negligible.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Spirits labeled 95 proof contain only about 47 per cent alcohol.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "Beware of methylated alcohol, which is very poisonous, and should never be added to drinking water.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "If no other safe water supply can be obtained, tap water that is too hot to touch can be left to cool and is generally safe to drink.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Those planning a trip to remote areas, or intending to live in countries where drinking is not readily available, should know about the various possible methods for making water safe.",
+      "cn": ""
+    }
+  ],
+  "source": "book4_pdf"
+}

@@ -49,12 +49,12 @@ class K12TextbookEntry {
       ..writeln();
     if (isNceTextbookCatalogId(id)) {
       buf
-        ..writeln(kNceCopyrightNotice)
+        ..writeln(kNceAuthorizedNotice)
         ..writeln()
         ..writeln(
-          'Open this cover to browse Unit / Lesson placeholders, linked vocab '
-          'books, and the sentence player demo. Import licensed lesson text '
-          'when you have rights to use it.',
+          'Open this cover to browse Unit / Lesson outlines, open authorized '
+          'lesson text in the sentence player, and jump to linked vocab books. '
+          'Lesson audio streams from OSS when uploaded (never bundled in the APK).',
         );
     } else {
       buf

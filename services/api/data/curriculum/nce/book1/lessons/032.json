@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 32,
+  "title": "Whafs he/she/it doing?",
+  "titleZh": "他/她/它正在做什么?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Nicola is typing a letter.",
+      "cn": "今天大气好。"
+    },
+    {
+      "id": "1",
+      "en": "She is emptying",
+      "cn": "天空中飘着几朵云、但阳光灿烂。"
+    },
+    {
+      "id": "2",
+      "en": "a basket.",
+      "cn": "琼斯先车同他的家人在一起o 他们正在过桥0"
+    },
+    {
+      "id": "3",
+      "en": "Mr. Richards is opening the window.",
+      "cn": "河\".有,几艘船。"
+    },
+    {
+      "id": "4",
+      "en": "My mother is making",
+      "cn": "琼斯先生和他的妻子正在看这些船。"
+    },
+    {
+      "id": "5",
+      "en": "the bed.",
+      "cn": "莎莉正在观看一艘大船;"
+    },
+    {
+      "id": "6",
+      "en": "Sally is shutting the door.",
+      "cn": "那船正从桥下驶过c"
+    },
+    {
+      "id": "7",
+      "en": "It is eating a bone.",
+      "cn": "蒂姆正望着一架飞机。"
+    },
+    {
+      "id": "8",
+      "en": "My sister is looking",
+      "cn": "飞机正从河上飞过"
+    },
+    {
+      "id": "9",
+      "en": "at a picture.",
+      "cn": "Listen to the tape and answer the questions. 听录音并回答问题。"
+    },
+    {
+      "id": "10",
+      "en": "Jack is reading a magazine.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "He is cleaning his teeth.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "She is dusting the dressing table.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Emma is cooking a meal.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "The cat is drinking its milk.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Tim is sharpening a pencil.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "He is turning on the light.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "The girl is turning off the tap.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "The boy is putting on his shirt.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Mrs. Jones is taking off her coat.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

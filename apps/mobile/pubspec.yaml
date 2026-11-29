@@ -214,6 +214,7 @@ flutter:
     - assets/webview/forest_guard/assets/
     - assets/webview/tutor_papermorph/
     - assets/word_guard/
+    - assets/curriculum/
 
   fonts:
     - family: Nunito

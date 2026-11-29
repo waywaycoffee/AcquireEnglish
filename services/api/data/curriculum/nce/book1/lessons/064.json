@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 64,
+  "title": "Don't ...!",
+  "titleZh": "不要 !",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "You mustiYt...!你不应该",
+      "cn": "父亲:今晚你打算干什么,吉尔? 吉尔:我打算去看几个朋友,爸爸。"
+    }
+  ],
+  "source": "student_docx"
+}

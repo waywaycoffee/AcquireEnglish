@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 50,
+  "title": "Lesson 50",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where did the writer want to go?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Did he know the way or not?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "What did the conductor promise to do?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Did they arrive at the bus terminus or not?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "What did the writer ask?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "I went into the kitchen.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "I turned on the light.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "It was dark.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx_exercise"
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 28,
+  "title": "Where are they?",
+  "titleZh": "它们在哪里?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "There are some cigarettes on the dressing table. They are near that box.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "There are some plates on the cooker. They are clean.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "There are some trousers on the bed.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "They are near that shirt.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "There are some bottles in the refrigerator.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "They are empty.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "There are some shoes on the floor.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "There are some knives on the table.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "They're near the bed.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "They're in that box.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "There are some forks on the shelf.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "They're near those spoons.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "There are some bottles on the cupboard. They're near those tins.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "There are some tickets on the shelf.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "They're in that handbag.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "There are some glasses on the television. They're near those bottles.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

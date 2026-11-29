@@ -222,6 +222,10 @@ class Endpoints {
   static const String readingNcePlayerDemo = 'api/reading/nce-player/demo';
   static const String readingNcePlayerManifest =
       'api/reading/nce-player/manifest';
+  static const String readingNcePlayerCurriculum =
+      'api/reading/nce-player/curriculum';
+  static const String readingNceCurriculum =
+      'api/reading/textbooks/curriculum/nce';
 
   /// Word-card film / teaching clip search (PRD 影视语境片段).
   static const String wordsClipsSearch = 'api/words/clips/search';

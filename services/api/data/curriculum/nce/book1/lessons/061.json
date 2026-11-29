@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 61,
+  "title": "A bad cold",
+  "titleZh": "重感冒",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where's Jimmy?",
+      "cn": "威廉斯先生 威廉斯夫人 威廉斯先生 威廉斯夫人"
+    },
+    {
+      "id": "1",
+      "en": "He's in bed.",
+      "cn": "威廉斯先生 威廉斯夫人 威廉斯先生"
+    },
+    {
+      "id": "2",
+      "en": "What's the matter with him?",
+      "cn": "吉米在哪儿? 他躺在床上。"
+    },
+    {
+      "id": "3",
+      "en": "He feels ill.",
+      "cn": "他怎么啦? 他觉得不舒服"
+    },
+    {
+      "id": "4",
+      "en": "He looks ill.",
+      "cn": "他看上去是病了。"
+    },
+    {
+      "id": "5",
+      "en": "We must call the doctor.",
+      "cn": "我们得去请医生O 是的,一定得请。"
+    },
+    {
+      "id": "6",
+      "en": "Yes, we must.",
+      "cn": "威廉斯先生:你还记得医生的电话号码吗? 威廉斯夫人:记得o是09754 O"
+    },
+    {
+      "id": "7",
+      "en": "Can you remember",
+      "cn": "医 生:把嘴张开,吉米。"
+    },
+    {
+      "id": "8",
+      "en": "the doctor's telephone number? MRS. WILLIAMS : Yes.",
+      "cn": "让我看看你的舌头。"
+    },
+    {
+      "id": "9",
+      "en": "If s 09754.",
+      "cn": "说“啊——”"
+    },
+    {
+      "id": "10",
+      "en": "Open your mouth, Jimmy.",
+      "cn": "威廉斯先生••他得了什么病,医生?"
+    },
+    {
+      "id": "11",
+      "en": "Show me your tongue. Say, 'Ah'.",
+      "cn": "医 生:他得了重感冒,威廉斯先生,因此他必须卧床一周。"
+    },
+    {
+      "id": "12",
+      "en": "Whats the matter with him, doctor?",
+      "cn": "威廉斯夫人 医 生 威廉斯先生"
+    },
+    {
+      "id": "13",
+      "en": "He has a bad cold,",
+      "cn": "对吉米来说,这可是个好消息。"
+    },
+    {
+      "id": "14",
+      "en": "Mr. Williams, so he must stay in bed for a week.",
+      "cn": "好消息?为什么?"
+    },
+    {
+      "id": "15",
+      "en": "That's good news for Jimmy.",
+      "cn": "因为他不喜欢上学。"
+    },
+    {
+      "id": "16",
+      "en": "Good news?",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "Why?",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Because he doesn't like school!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

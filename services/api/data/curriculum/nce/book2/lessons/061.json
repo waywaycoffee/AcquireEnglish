@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 61,
+  "title": "Trouble with the Hubble",
+  "titleZh": "哈勃望远镜的困境",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "The Hubble telescope was launched into space by NASA on April",
+      "cn": "哈勃望远镜于1990年4月20日由国家航空航天局发射升空,耗资10多亿美元。"
+    },
+    {
+      "id": "1",
+      "en": "20, 1990 at a cost of over a billion dollars.",
+      "cn": "从最开始哈勃望远镜 就有问题O它传送给我们的图像很令人失望,因为它的主要镜子有误差。"
+    },
+    {
+      "id": "2",
+      "en": "Right from the start there was trouble with the Hubble.",
+      "cn": "国家航天局准备纠正这一错误•为此 将把4名宇航员送入太空修复望远镜o “奋进”号航天飞机将把宇航员送上哈勃。"
+    },
+    {
+      "id": "3",
+      "en": "The pictures it sent us were very disappointing because its main mirror was faulty!",
+      "cn": "当宇航员进行必要的修复 一匸作时,“奋逬”号上的一只机器手将抓住望远镜并托住它。"
+    },
+    {
+      "id": "4",
+      "en": "NASA is now",
+      "cn": "当然,哈勃位于地球的大气层之外,因此,它很快"
+    },
+    {
+      "id": "5",
+      "en": "5 going to put the telescope right, so it will soon be sending up four astronauts to repair it.",
+      "cn": "就公给我们传送我们所见到过的、有关行星和远距离星系的最清晰的照片0哈勃将告诉我们有关宇宙的年岭和 大小的许多事情。"
+    },
+    {
+      "id": "6",
+      "en": "The shuttle Endeavour will be taking the astronauts to the Hubble.",
+      "cn": "等到你读到这篇文章时.敏锐的哈勃望远镜已经为我们送来了成千上万张精彩的照片-"
+    },
+    {
+      "id": "7",
+      "en": "A robot-arm from the Endeavour will grab the telescope and hold it while the astronauts make the necessary",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "repairs.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Of course, the Hubble is above the earths atmosphere, so it will soon be sending us the clearest io pictures of the stars and distant galaxies that we have ever seen.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "The Hubble will tell us a great deal about the age and size of the universe.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "By the time you read this, the Hubble's eagle eye will have sent us thousands and thousands of wonderful pictures.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

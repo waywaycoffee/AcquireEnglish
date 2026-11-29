@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 40,
+  "title": "What are you going to do?",
+  "titleZh": "你准备做什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I'm going to .. ■我准备",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "What are you going to do with that/those . -.?你准备把那个/那 些......?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

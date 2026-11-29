@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 17,
+  "title": "How do you do?",
+  "titleZh": "你好!",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "r=» Listen to the tape then answer this question.",
+      "cn": "杰克逊先牛:来见见我们的雇员,理查兹先生。"
+    },
+    {
+      "id": "1",
+      "en": "What are Michael Baker and Jeremy Short's jobs?",
+      "cn": "理査兹先生:谢谢,杰克逊先生。"
+    }
+  ],
+  "source": "student_docx"
+}

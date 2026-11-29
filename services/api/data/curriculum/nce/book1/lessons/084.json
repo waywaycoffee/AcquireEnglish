@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 84,
+  "title": "Have you had ・.・?",
+  "titleZh": "你已经 了 口马?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "fruit",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "bananas",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "apples",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "peaches",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "vegetables",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "lettuce",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "cabbage",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "beans",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "peas",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "meat",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "beef",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "lamb",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "steak",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "chicken",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "milk",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "wine",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "beer",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

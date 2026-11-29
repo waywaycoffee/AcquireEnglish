@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 15,
+  "title": "Good news",
+  "titleZh": "佳音",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "The secretary told me that Mr.",
+      "cn": "秘书告诉我说哈姆斯沃斯先生要见我。"
+    },
+    {
+      "id": "1",
+      "en": "Harmsworth would see me.",
+      "cn": "我走进他的办公室,感到非常紧张。"
+    },
+    {
+      "id": "2",
+      "en": "I felt very nervous when I went into his office.",
+      "cn": "我进去的时候,他连头也没 抬。"
+    },
+    {
+      "id": "3",
+      "en": "He did not look up from his desk when I entered.",
+      "cn": "待我坐下后,他说生意非常不景气。"
+    },
+    {
+      "id": "4",
+      "en": "After I had sat down, he said that business was very bad.",
+      "cn": "他还告诉我,公司支付不起这么庞大的工资开支,有20个人已经离 去。"
+    },
+    {
+      "id": "5",
+      "en": "He told me that the firm could not afford to pay such large salaries.",
+      "cn": "我知道这次该轮到我了 O"
+    },
+    {
+      "id": "6",
+      "en": "Twenty people had already left.",
+      "cn": "“哈姆斯沃斯先生;我无力地说。"
+    },
+    {
+      "id": "7",
+      "en": "I knew that my turn had come.",
+      "cn": "“不要打断我的话,”他说。"
+    },
+    {
+      "id": "8",
+      "en": "'Mr.",
+      "cn": "然后他微笑了一下告诉我说,我每年将得到1,000英镑的额外收入0"
+    },
+    {
+      "id": "9",
+      "en": "Harmsworth/ I said in a weak voice.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "'Don't interrupt/ he said.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Then he smiled and told me I would receive an extra thousand pounds a year!",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "News words and expressions 生词 和短语",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "secretary (1.1) /'sekrst^ri/ n.秘书 weak (1.7) /wi:k/ adj.弱的",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "nervous (1.2) /'n3:vas/ adj.精神紧张的 interrupt (1.8) /.mts'rApt/ v.插话,打断",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "afford (1.4) /a'fo:d/ v.负担得起",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

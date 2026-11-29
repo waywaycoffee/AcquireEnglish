@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 67,
+  "title": "Lesson 67",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Did he escape just in time or not?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "When did he return?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Had the volcano become quiet, or was it still active?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Where did he climb this time?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Why did he do so?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "b Managed to can be used like was able to to show that an action has been completed successfully. managed to可以像was able to表示一个成功地完成了的动作.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx_exercise"
+}

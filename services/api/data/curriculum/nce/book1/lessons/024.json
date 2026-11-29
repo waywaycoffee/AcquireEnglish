@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 24,
+  "title": "Give me/him/her/us/them some Which ones?",
+  "titleZh": "给我/他/她/我们/他们 些 Which ones?哪些?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "pens/on the desk",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "spoons/on the table",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "plates on the cupboard",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "cigarettes/on the television",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "bottles/on the dressing table",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "magazines/on the bed",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "newspapers/on the stereo",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

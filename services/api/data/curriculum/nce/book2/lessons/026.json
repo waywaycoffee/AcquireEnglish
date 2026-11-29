@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 26,
+  "title": "The best art critics",
+  "titleZh": "最佳艺术评论家",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "am an art student and I paint a lot of pictures.",
+      "cn": "我是个学艺术的学生,画了很多画O有很多人装成很懂现代艺术的样子,总是告诉你一幅画的“意思”是 什么。"
+    },
+    {
+      "id": "1",
+      "en": "Many people pretend that they understand modem art.",
+      "cn": "、愀,有很多画是什么“意思”也没有的O它们就是些好看的图案.我们喜爱它们就像我们喜欢漂亮 的窗帘布一样。"
+    },
+    {
+      "id": "2",
+      "en": "They always tell you what a picture is,about'.",
+      "cn": "我觉得小孩子们往往比任何人都更能欣赏现代绘画,他们观察到的东西更多。"
+    },
+    {
+      "id": "3",
+      "en": "Of course, many pictures are not 'abouf anything.",
+      "cn": "我的妹妹只有7 岁,但她总能说出我的画是好还是坏o昨天她到我房里来了 e"
+    },
+    {
+      "id": "4",
+      "en": "They are just pretty patterns.",
+      "cn": "“你在干什么呢?”她问o"
+    },
+    {
+      "id": "5",
+      "en": "We like them in the same way that we 5 like pretty curtain material.",
+      "cn": "“我正把这幅画挂到墙上去。"
+    },
+    {
+      "id": "6",
+      "en": "I think that young children often appreciate modern pictures better than anyone else.",
+      "cn": "”我回答说,“这是幅新画,你喜欢吗?” 她用挑剔的目光看了一会儿。"
+    },
+    {
+      "id": "7",
+      "en": "They notice more.",
+      "cn": "“还可以吧。"
+    },
+    {
+      "id": "8",
+      "en": "My sister is only seven, but she always tells me whether my pictures are good or not.",
+      "cn": "”她说,“不过,是不是挂倒了?” 我再次看了看画0她说对了!是挂倒了!"
+    },
+    {
+      "id": "9",
+      "en": "She came into my room",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "yesterday.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "10 'What are you doing?' she asked.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "'I'm hanging this picture on the wall,' I answered.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "‘It's a new one.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Do you like it?'",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "She looked at it critically for a moment.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "'It's all right,' she said, 4but isn't it upside down?' I looked at it again.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "She was right!",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "It was!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

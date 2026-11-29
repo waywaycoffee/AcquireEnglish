@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 19,
+  "title": "Tired and thirsty",
+  "titleZh": "又累又渴",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What's the matter, children?",
+      "cn": "母亲:怎么啦.孩子们"
+    },
+    {
+      "id": "1",
+      "en": "We're tired...",
+      "cn": "女孩:我们累了......"
+    },
+    {
+      "id": "2",
+      "en": "....and thirsty, Mum.",
+      "cn": "男孩:......口也渴,妁妈O"
+    },
+    {
+      "id": "3",
+      "en": "Sit down here.",
+      "cn": "母亲:坐在这儿吧O"
+    },
+    {
+      "id": "4",
+      "en": "Are you all right now?",
+      "cn": "母亲:你们现在好些了吗?"
+    },
+    {
+      "id": "5",
+      "en": "No, we aren't.",
+      "cn": "男孩:不,还没有。"
+    },
+    {
+      "id": "6",
+      "en": "Look!",
+      "cn": "母亲:瞧!有个卖冰淇淋的0"
+    },
+    {
+      "id": "7",
+      "en": "There's an ice cream man.",
+      "cn": "母亲:请拿两份冰淇淋。"
+    },
+    {
+      "id": "8",
+      "en": "Two ice creams please.",
+      "cn": "母亲:拿着,孩子们。"
+    },
+    {
+      "id": "9",
+      "en": "Here you are, children.",
+      "cn": "孩子们:谢谢,妈妈°"
+    },
+    {
+      "id": "10",
+      "en": "Thanks, Mum.",
+      "cn": "女孩:这些冰淇淋真好吃。"
+    },
+    {
+      "id": "11",
+      "en": "These ice creams are nice.",
+      "cn": "母亲:你们现在好了吗。"
+    },
+    {
+      "id": "12",
+      "en": "Are you all right now? CHILDREN : Yes, we are, thank you!",
+      "cn": "孩子们:是的,现在好了,谢谢您!"
+    }
+  ],
+  "source": "student_docx"
+}

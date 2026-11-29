@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 112,
+  "title": "How do they compare?",
+  "titleZh": "它们的比较级和最高级是什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "As ... as 像 一样",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Not as ... as 不像 一样",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "clean",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "smart",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "light",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "new",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "expensive",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "This test is difficult.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "T£^r NO 2.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "U2.N1QX",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "This test is",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "more difficult.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "任 St 23",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "This is the most difficult test I have ever done!",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "This book is",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "This book is less interesting.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "This is the least interesting book I have ever read!",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "interesting.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 10,
+  "title": "Look at...",
+  "titleZh": "看",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "(fat)",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "that policeman!",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "that woman!",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "(thin)",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "(tall)",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "that policewoman!",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "(short)",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "(dirty)",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "that nurse!",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "(hot)",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "(clean)",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Emma!",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "(cold)",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "that milkman!",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "(young)",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "比at housewife!",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "(old)",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "that hairdresser!",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "(busy)",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "(lazy)",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}
