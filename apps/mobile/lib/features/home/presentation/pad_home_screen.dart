@@ -355,77 +355,127 @@ class DailyRecommendSection extends ConsumerWidget {
               ].join(' · ');
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: ListTile(
+                child: Material(
+                  color: AppDesignTokens.appWhite,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                     side: BorderSide(color: AppDesignTokens.borderGray),
                   ),
-                  tileColor: AppDesignTokens.appWhite,
-                  leading: item.coverUrl == null || item.coverUrl!.isEmpty
-                      ? const CircleAvatar(
-                          backgroundColor: Color(0xFFFB7299),
-                          child: Icon(
-                            Icons.play_arrow_rounded,
-                            color: Colors.white,
-                          ),
-                        )
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            item.coverUrl!,
-                            width: 56,
-                            height: 56,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const SizedBox(
-                              width: 56,
-                              height: 56,
-                              child: ColoredBox(
-                                color: Color(0xFFFFE4EC),
-                                child: Icon(
-                                  Icons.play_arrow_rounded,
-                                  color: Color(0xFFFB7299),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    // Same as 全英可逛: online preview first, then ask if liked.
+                    onTap: () {
+                      unawaited(
+                        openEnglishBrowsePreview(context, ref, item: item),
+                      );
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: SizedBox(
+                                  width: 128,
+                                  height: 72,
+                                  child: item.coverUrl == null ||
+                                          item.coverUrl!.isEmpty
+                                      ? const ColoredBox(
+                                          color: Color(0xFFFFE4EC),
+                                          child: Icon(
+                                            Icons.play_arrow_rounded,
+                                            color: Color(0xFFFB7299),
+                                            size: 36,
+                                          ),
+                                        )
+                                      : Image.network(
+                                          item.coverUrl!,
+                                          width: 128,
+                                          height: 72,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (_, __, ___) =>
+                                              const ColoredBox(
+                                            color: Color(0xFFFFE4EC),
+                                            child: Icon(
+                                              Icons.play_arrow_rounded,
+                                              color: Color(0xFFFB7299),
+                                              size: 36,
+                                            ),
+                                          ),
+                                        ),
                                 ),
                               ),
-                            ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      item.title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 15,
+                                        color: AppDesignTokens.textPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      subtitle.isEmpty
+                                          ? '点此试看本集'
+                                          : '$subtitle · 点此试看本集',
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppDesignTokens.textSecondary,
+                                        height: 1.35,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                  title: Text(
-                    item.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  subtitle: Text(
-                    subtitle.isEmpty
-                        ? '点此试看本集 · 右侧下载合集'
-                        : '$subtitle · 点此试看本集',
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      BilibiliCollectionReservation(
-                        key: ValueKey<String>('home-reserve-${item.watchUrl}'),
-                        source: item.watchUrl,
+                          const SizedBox(height: 8),
+                          Row(
+                            children: <Widget>[
+                              const Spacer(),
+                              BilibiliCollectionReservation(
+                                key: ValueKey<String>(
+                                  'home-reserve-${item.watchUrl}',
+                                ),
+                                source: item.watchUrl,
+                              ),
+                              IconButton(
+                                tooltip: '下载合集全部视频',
+                                visualDensity: VisualDensity.compact,
+                                icon: Icon(
+                                  Icons.download_rounded,
+                                  color: AppDesignTokens.textSecondary,
+                                ),
+                                onPressed: () {
+                                  unawaited(
+                                    downloadBilibiliCollectionForWatchUrl(
+                                      context,
+                                      ref,
+                                      watchUrl: item.watchUrl,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      IconButton(
-                        tooltip: '下载合集全部视频',
-                        icon: const Icon(Icons.download_rounded),
-                        onPressed: () {
-                          unawaited(
-                            downloadBilibiliCollectionForWatchUrl(
-                              context,
-                              ref,
-                              watchUrl: item.watchUrl,
-                            ),
-                          );
-                        },
-                      ),
-                    ],
+                    ),
                   ),
-                  onTap: () {
-                    // Same as 全英可逛: online preview first, then ask if liked.
-                    unawaited(openEnglishBrowsePreview(context, ref, item: item));
-                  },
                 ),
               );
             },
