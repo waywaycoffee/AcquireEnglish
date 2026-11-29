@@ -16,6 +16,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../constants/feature_flags.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -1926,6 +1927,28 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     LearningSettingsState settings, {
     String? openingToSpeak,
   }) async {
+    // Product policy: digital-human sessions stay press-and-hold simplex.
+    // Keep this method for optional re-enable behind the feature flag.
+    if (!digitalHumanFullDuplexEnabled) {
+      if (_duplexLive || _liveKit.room != null) {
+        await _stopDuplexMeter(flush: true);
+        await _liveKit.disconnect();
+        if (mounted) {
+          setState(() {
+            _duplexLive = false;
+            _duplexLearnerSpeaking = false;
+            _duplexAgentSpeaking = false;
+            _duplexThinking = false;
+            _status = '按住麦克风说话';
+            _liveKitStatus = '';
+          });
+        }
+      }
+      if (openingToSpeak != null && openingToSpeak.trim().isNotEmpty) {
+        unawaited(_speakCoach(openingToSpeak, settings));
+      }
+      return;
+    }
     if (!await _duplexQuotaAllowsConnect()) {
       if (openingToSpeak != null && openingToSpeak.trim().isNotEmpty) {
         unawaited(_speakCoach(openingToSpeak, settings));
@@ -4447,7 +4470,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                                 ? '数字人将主动教你「${_activeScenario!.title}」情景对话。点上方时钟可换场景。'
                                 : (_talkTopics.isEmpty
                                       ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
-                                      : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或直接说话。')),
+                                      : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。')),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.78),

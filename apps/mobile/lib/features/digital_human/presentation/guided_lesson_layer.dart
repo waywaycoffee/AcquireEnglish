@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../constants/feature_flags.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/data/today_journey_store.dart';
@@ -17,6 +18,9 @@ import '../data/guided_lesson_client.dart';
 import '../domain/guided_lesson.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
+///
+/// Product default is press-and-hold / simplex; full-duplex is gated by
+/// [digitalHumanFullDuplexEnabled].
 Future<void> showGuidedLessonLayer(
   BuildContext context, {
   required String materialType,
@@ -24,6 +28,8 @@ Future<void> showGuidedLessonLayer(
   String mode = 'simplex',
   String? scriptId,
 }) {
+  final String resolvedMode =
+      digitalHumanFullDuplexEnabled && mode == 'duplex' ? 'duplex' : 'simplex';
   return showGeneralDialog<void>(
     context: context,
     barrierColor: Colors.black54,
@@ -35,7 +41,7 @@ Future<void> showGuidedLessonLayer(
       return GuidedLessonLayer(
         materialType: materialType,
         materialId: materialId,
-        mode: mode,
+        mode: resolvedMode,
         scriptId: scriptId,
       );
     },

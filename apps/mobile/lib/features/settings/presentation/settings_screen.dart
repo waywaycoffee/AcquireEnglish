@@ -642,19 +642,28 @@ class SettingsScreen extends ConsumerWidget {
                         .setOralCoachServerUrl(value);
                   },
                 ),
-              _InputRow(
-                title: 'LiveKit 房间地址（可选）',
-                description:
-                    '数字人口语默认按住说话（半双工）。此处仅留给双人练习等可选实时房间；'
-                    '口语 Tab 不会自动开全双工。例如 wss://xxx.livekit.cloud。留空即可。',
-                value: settings.liveKitUrl,
-                hintText: '留空（推荐）',
-                onChanged: (String value) {
-                  ref
-                      .read(learningSettingsProvider.notifier)
-                      .setLiveKitUrl(value);
-                },
-              ),
+              if (digitalHumanFullDuplexEnabled)
+                _InputRow(
+                  title: 'LiveKit 房间地址（可选）',
+                  description:
+                      '仅在开启全双工实验时使用。数字人会话默认仍是按住麦克风（单工）。'
+                      '例如 wss://xxx.livekit.cloud。留空即可。',
+                  value: settings.liveKitUrl,
+                  hintText: '留空（推荐）',
+                  onChanged: (String value) {
+                    ref
+                        .read(learningSettingsProvider.notifier)
+                        .setLiveKitUrl(value);
+                  },
+                )
+              else
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  child: Text(
+                    '数字人会话当前为按住麦克风单工；全双工入口已关闭。',
+                    style: TextStyle(fontSize: 13, height: 1.4),
+                  ),
+                ),
             ],
           ),
           SizedBox(height: compact ? 20 : 24),
