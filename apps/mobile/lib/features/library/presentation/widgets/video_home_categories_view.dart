@@ -142,7 +142,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
     final List<LibraryCourseData> libraryItems = _librarySlice();
 
-    return ListView(
+    return SafeArea(
+      bottom: false,
+      child: ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
       children: <Widget>[
         ShellTopChrome(
@@ -231,6 +233,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             ),
         ],
       ],
+      ),
     );
   }
 }
