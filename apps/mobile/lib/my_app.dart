@@ -20,6 +20,7 @@ import 'features/import_course/presentation/video_download_progress_host.dart';
 import 'features/library/presentation/library_catalog_provider.dart';
 import 'features/library/presentation/library_mock_data.dart';
 import 'features/membership/presentation/free_trial_seed_bootstrap.dart';
+import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/settings/presentation/settings_provider.dart';
 import 'features/shared/presentation/app_orientation.dart';
 import 'features/shared/presentation/pad/app_design_tokens.dart';
@@ -47,13 +48,35 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
+  bool _deferredBootStarted = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // Re-assert portrait after first frame — Xiaomi can ignore early boot calls.
+    // Heavy catalog/ASR/network work waits until 启动页 is dismissed so the
+    // 「进入爱快英语」tap is not racing LiveKit/WebRTC leftovers + FGS init (ANR).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ensureDefaultPortraitOrientation();
+      sessionSplashDoneListenable.addListener(_onSplashDoneForBoot);
+      _onSplashDoneForBoot();
+    });
+  }
+
+  void _onSplashDoneForBoot() {
+    if (!readSessionSplashDone() || _deferredBootStarted) return;
+    _deferredBootStarted = true;
+    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
+    // Let the route transition + 内测须知 paint first.
+    unawaited(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+      if (!mounted) return;
+      _startDeferredBoot();
+    }());
+  }
+
+  void _startDeferredBoot() {
       if (ref.read(authSessionProvider).isLoggedIn) {
         unawaited(syncCloudCatalogAndFeed(ref));
         // Pull Pro / module entitlements early — import quota checks need this
@@ -172,11 +195,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
               }
             },
       );
-    });
   }
 
   @override
   void dispose() {
+    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
     SubtitleCompletionStatusHub.instance.bindSharedApplied(null);
     SubtitleCompletionScheduler.instance.detach();
     unawaited(SubtitleCompletionRuntime.instance.dispose());
