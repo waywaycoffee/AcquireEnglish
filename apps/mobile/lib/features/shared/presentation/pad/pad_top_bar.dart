@@ -94,7 +94,8 @@ class PadTopBar extends ConsumerWidget {
                         ),
                       ),
                     ),
-                  if (subtitle != null) const SizedBox(height: 6),
+                  if (subtitle != null)
+                    SizedBox(height: compact && hasDescription ? 4 : 6),
                   Text(
                     title,
                     maxLines: 1,
@@ -106,7 +107,7 @@ class PadTopBar extends ConsumerWidget {
                     ),
                   ),
                   if (hasDescription) ...<Widget>[
-                    const SizedBox(height: 6),
+                    SizedBox(height: compact && hasDescription ? 4 : 6),
                     Text(
                       description!,
                       maxLines: 1,
