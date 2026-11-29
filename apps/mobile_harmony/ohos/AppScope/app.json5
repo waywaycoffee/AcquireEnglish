@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.acquire.english",
     "vendor": "AcquireEnglish",
-    "versionCode": 309,
-    "versionName": "0.2.286",
+    "versionCode": 316,
+    "versionName": "0.2.293",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }
