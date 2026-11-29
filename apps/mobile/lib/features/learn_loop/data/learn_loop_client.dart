@@ -109,6 +109,46 @@ class LearnLoopClient {
     return _asMap(response.data);
   }
 
+  Future<Map<String, dynamic>> touchTutorSession({
+    required String sessionId,
+    int turnsDelta = 1,
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve(
+            'api/learn-loop/tutor/sessions/${Uri.encodeComponent(sessionId)}/touch',
+          )
+          .toString(),
+      data: <String, Object?>{'turns_delta': turnsDelta},
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> askTutor({
+    required String message,
+    String sessionId = '',
+    String materialId = '',
+    String materialType = '',
+    List<Map<String, String>> history = const <Map<String, String>>[],
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
+      data: <String, Object?>{
+        'message': message,
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (materialType.isNotEmpty) 'material_type': materialType,
+        if (history.isNotEmpty) 'history': history,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 55),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
   Future<Map<String, dynamic>> today() async {
     final Response<dynamic> response = await _dio.get<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/today').toString(),

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,8 +14,16 @@ from app.deps import get_current_user
 from app.models import User
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
+from app.services.llm_env import resolve_deepseek
 
 router = APIRouter(prefix="/learn-loop", tags=["learn-loop"])
+
+_TUTOR_SYSTEM = (
+    "你是爱快英语的 AI 导师，面向中文学习者。"
+    "用简洁中文讲解，必要处夹带英文例句；不要编造用户没给的素材细节。"
+    "若问题适合数字人跟读精讲，在回复末尾用一行提示：可点「数字人精讲」练开口。"
+    "不要输出 Markdown 标题；段落短、可扫读。"
+)
 
 
 class LearnEventIn(BaseModel):
@@ -44,6 +53,14 @@ class TutorTouchIn(BaseModel):
     meta_patch: dict[str, Any] | None = None
 
 
+class TutorAskIn(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    session_id: str = Field(default="", max_length=64)
+    material_id: str = Field(default="", max_length=120)
+    material_type: str = Field(default="", max_length=40)
+    history: list[dict[str, str]] = Field(default_factory=list)
+
+
 class QuizItemIn(BaseModel):
     item_id: str | None = Field(default=None, max_length=64)
     source_material_id: str = Field(default="", max_length=120)
@@ -52,6 +69,36 @@ class QuizItemIn(BaseModel):
     answer: str = Field(default="", max_length=2000)
     level: str = Field(default="", max_length=16)
     payload: dict[str, Any] | None = None
+
+
+def _tutor_fallback_reply(
+    *,
+    message: str,
+    material_id: str,
+    material_type: str,
+) -> str:
+    mid = (material_id or "").strip() or "当前素材"
+    mtype = (material_type or "").strip() or "general"
+    q = (message or "").strip()
+    if "区别" in q or "compare" in q.lower() or "vs" in q.lower():
+        return (
+            f"围绕「{mid}」：先记住核心用法，再对比近义表达的搭配差异。"
+            "举例时各造一句短英文，跟读一遍。可点「数字人精讲」练开口。"
+        )
+    if mtype == "word":
+        return (
+            f"单词「{mid}」：先看词义与搭配，再放进一句生活场景。"
+            "记住拼写后跟读例句。可点「数字人精讲」练开口。"
+        )
+    if mtype == "chunk":
+        return (
+            f"语块「{mid}」常用来组织因果或结果。"
+            "先听懂例句，再口头复述。可点「数字人精讲」练开口。"
+        )
+    return (
+        "我先帮你拆开问题：抓住关键词、对照例句、再开口跟读。"
+        "需要示范跟读时，点「数字人精讲」。"
+    )
 
 
 @router.post("/events")
@@ -170,6 +217,118 @@ async def touch_tutor(
         )
     except KeyError as exc:
         raise HTTPException(404, "导师会话不存在") from exc
+
+
+@router.post("/tutor/ask")
+async def tutor_ask(
+    body: TutorAskIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """ECS DeepSeek proxy for AI-tutor turns (no vendor keys in the App)."""
+    message = (body.message or "").strip()
+    if not message:
+        raise HTTPException(400, "请输入问题")
+
+    session_id = (body.session_id or "").strip()
+    if not session_id:
+        started = await loop.start_tutor_session(
+            db,
+            user_id=int(user.id),
+            material_id=body.material_id,
+            intent=body.material_type or "general",
+        )
+        session_id = str(started.get("session_id") or "")
+
+    llm = resolve_deepseek()
+    reply = ""
+    source = "fallback"
+    model = ""
+    if llm.get("key"):
+        context_bits = []
+        if body.material_type or body.material_id:
+            context_bits.append(
+                f"当前素材：{body.material_type or 'misc'}/{body.material_id or '-'}"
+            )
+        system = _TUTOR_SYSTEM
+        if context_bits:
+            system = system + "\n" + "；".join(context_bits)
+        messages: list[dict[str, str]] = [{"role": "system", "content": system}]
+        for row in body.history[-8:]:
+            role = str(row.get("role") or "").strip().lower()
+            content = str(row.get("content") or "").strip()
+            if role in {"user", "assistant"} and content:
+                messages.append({"role": role, "content": content[:1500]})
+        messages.append({"role": "user", "content": message[:2000]})
+        try:
+            async with httpx.AsyncClient(timeout=45.0) as client:
+                response = await client.post(
+                    f"{llm['base']}/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {llm['key']}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": llm["model"],
+                        "temperature": 0.4,
+                        "max_tokens": 700,
+                        "messages": messages,
+                    },
+                )
+                response.raise_for_status()
+                payload = response.json()
+            reply = str(
+                (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
+                or ""
+            ).strip()
+            if reply:
+                source = "deepseek"
+                model = llm["model"]
+        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
+            reply = ""
+
+    if not reply:
+        reply = _tutor_fallback_reply(
+            message=message,
+            material_id=body.material_id,
+            material_type=body.material_type,
+        )
+        source = "fallback"
+
+    if session_id:
+        try:
+            await loop.touch_tutor_session(
+                db,
+                user_id=int(user.id),
+                session_id=session_id,
+                turns_delta=1,
+                meta_patch={"last_ask": message[:200]},
+            )
+        except KeyError:
+            pass
+
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_ask",
+        payload={
+            "session_id": session_id,
+            "material_id": body.material_id,
+            "material_type": body.material_type,
+            "source": source,
+        },
+    )
+
+    return {
+        "reply": reply,
+        "session_id": session_id,
+        "source": source,
+        "model": model,
+        "suggest_guided_lesson": True,
+        "material_id": body.material_id,
+        "material_type": body.material_type,
+    }
 
 
 @router.post("/quiz-items")

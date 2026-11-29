@@ -137,3 +137,51 @@ async def test_reading_generic_resolve_unit():
     assert script["material_id"] == "book_xyz"
     media = dh.resolve_playback_media(script)
     assert media["playback_mode"] in {"pregen", "realtime", "audio", "degraded"}
+
+
+@pytest.mark.asyncio
+async def test_tutor_ask_and_complete_node_loop():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client, phone="13900004444")
+        headers = {"Authorization": f"Bearer {token}"}
+
+        ask = await client.post(
+            "/api/learn-loop/tutor/ask",
+            headers=headers,
+            json={
+                "message": "it turns out 和 turn out 有什么区别？",
+                "material_id": "it_turns_out",
+                "material_type": "chunk",
+            },
+        )
+        assert ask.status_code == 200, ask.text
+        body = ask.json()
+        assert body.get("reply")
+        assert body.get("session_id")
+        assert body.get("source") in {"deepseek", "fallback"}
+
+        start = await client.post(
+            "/api/digital-human/sessions/start",
+            headers=headers,
+            json={
+                "material_type": "chunk",
+                "material_id": "it_turns_out",
+                "mode": "simplex",
+            },
+        )
+        assert start.status_code == 200, start.text
+        session_id = start.json()["session"]["session_id"]
+        script = start.json()["script"]
+        node_id = script["segments"][0]["node_id"]
+
+        done = await client.post(
+            f"/api/digital-human/sessions/{session_id}/complete-node",
+            headers=headers,
+            json={"node_id": node_id, "score": 86, "is_passed": True},
+        )
+        assert done.status_code == 200, done.text
+
+        today = await client.get("/api/learn-loop/today", headers=headers)
+        assert today.status_code == 200
+        assert today.json()["tutor_done"] is True

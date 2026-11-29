@@ -123,6 +123,7 @@ _EVENT_LEVEL_HINT: dict[str, tuple[str, float]] = {
     "dh_node_complete": ("speaking", 0.4),
     "dh_session_complete": ("speaking", 0.6),
     "tutor_session_start": ("reading", 0.2),
+    "tutor_ask": ("reading", 0.5),
     "tutor_quiz_generated": ("grammar", 0.5),
     "tutor_quiz_answered": ("grammar", 1.0),
     "tutor_word_marked": ("vocab", 0.8),
@@ -533,6 +534,8 @@ async def today_completion(
         elif et == "dh_session_complete":
             dh_sessions += 1
         elif et == "tutor_session_start":
+            tutor_starts += 1
+        elif et == "tutor_ask":
             tutor_starts += 1
         elif et in ("tutor_quiz_generated", "tutor_quiz_answered"):
             tutor_quizzes += 1

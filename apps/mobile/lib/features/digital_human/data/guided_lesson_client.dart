@@ -56,6 +56,24 @@ class GuidedLessonClient {
           'Authorization': 'Bearer ${authToken.trim()}',
       };
 
+  Future<List<Map<String, dynamic>>> listScripts({String? materialType}) async {
+    final Response<dynamic> response = await _dio.get<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/digital-human/scripts').toString(),
+      queryParameters: <String, Object?>{
+        if (materialType != null && materialType.isNotEmpty)
+          'material_type': materialType,
+      },
+      options: Options(headers: _headers),
+    );
+    final Map<String, dynamic> map = _asMap(response.data);
+    final Object? items = map['items'];
+    if (items is! List) return const <Map<String, dynamic>>[];
+    return items
+        .whereType<Map>()
+        .map((Map row) => Map<String, dynamic>.from(row))
+        .toList(growable: false);
+  }
+
   Future<GuidedLessonStartResult> startSession({
     required String materialType,
     required String materialId,
