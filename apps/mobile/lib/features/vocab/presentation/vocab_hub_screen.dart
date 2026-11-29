@@ -700,11 +700,16 @@ class _ChunkTrunk extends ConsumerWidget {
         ),
       ),
       data: (VocabChunkGraph graph) {
+        final Map<String, bool> litByText = <String, bool>{};
+        bool isLit(String text) =>
+            litByText.putIfAbsent(text, () => _chunkLit(text));
+        final Map<VocabChunkSceneGroup, int> litByGroup =
+            <VocabChunkSceneGroup, int>{};
         int litAll = 0;
         for (final VocabChunkSceneGroup g in graph.groups) {
-          for (final VocabChunkItem c in g.chunks) {
-            if (_chunkLit(c.text)) litAll++;
-          }
+          final int count = g.chunks.where((VocabChunkItem c) => isLit(c.text)).length;
+          litByGroup[g] = count;
+          litAll += count;
         }
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
@@ -717,10 +722,10 @@ class _ChunkTrunk extends ConsumerWidget {
             for (final VocabChunkSceneGroup g in graph.groups)
               _ChunkSceneTile(
                 group: g,
-                litCount: g.chunks.where((VocabChunkItem c) => _chunkLit(c.text)).length,
+                litCount: litByGroup[g] ?? 0,
                 open: expanded.contains('chunk:${g.sceneId}'),
                 onToggle: () => onToggle('chunk:${g.sceneId}'),
-                isLit: _chunkLit,
+                isLit: isLit,
               ),
           ],
         );

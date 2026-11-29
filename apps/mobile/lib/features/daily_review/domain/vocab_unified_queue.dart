@@ -208,10 +208,17 @@ VocabularyMasteryCounts computeVocabularyMasteryCounts({
   int active = 0;
   int passive = 0;
   int thorough = 0;
-  for (final String lemma in distinctLemmaKeys(records)) {
-    if (isThoroughlyMastered(lemma: lemma, records: records, now: now)) {
-      thorough++;
+  final Set<String> thoroughLemmas = <String>{};
+  for (final MapEntry<String, ReviewRecord> item in records.entries) {
+    final String? rawLemma = lemmaFromAnyReviewKey(item.key);
+    if (rawLemma == null || !recordShowsThoroughMastery(item.value, now)) {
+      continue;
     }
+    final String lemma = normalizeWord(rawLemma);
+    if (lemma.isNotEmpty) thoroughLemmas.add(lemma);
+  }
+  thorough = thoroughLemmas.length;
+  for (final String lemma in distinctLemmaKeys(records)) {
     if (isActiveVocabulary(lemma: lemma, records: records, now: now)) {
       active++;
     } else if (isPassiveVocabulary(

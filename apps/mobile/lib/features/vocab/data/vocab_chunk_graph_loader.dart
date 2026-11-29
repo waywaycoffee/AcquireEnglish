@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -78,6 +79,10 @@ class VocabChunkGraph {
 
 Future<VocabChunkGraph> loadVocabChunkGraph() async {
   final String raw = await rootBundle.loadString(kVocabChunkSceneAsset);
+  return compute(_decodeVocabChunkGraph, raw);
+}
+
+VocabChunkGraph _decodeVocabChunkGraph(String raw) {
   final Object? decoded = jsonDecode(raw);
   if (decoded is! Map) {
     throw StateError('语块图谱损坏');
