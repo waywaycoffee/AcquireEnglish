@@ -234,3 +234,6 @@ enum AppNavDestination {
           )
           .toList(growable: false);
 }
+
+/// Rail / bottom-bar taps on 视频 should open list-row home, not the legacy shelf.
+const String kLibraryVideoHomeRoute = '/library?v=home';

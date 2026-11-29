@@ -184,7 +184,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           _ChannelStrip(
-            onFeatured: onOpenShelves,
+            onOpenShelfHub: onOpenShelves,
             onBilibili: () => onOpenChannel?.call('bilibili'),
             onYoutube: () => onOpenChannel?.call('youtube'),
           ),
@@ -590,12 +590,13 @@ class _CourseVideoListRow extends ConsumerWidget {
 
 class _ChannelStrip extends StatelessWidget {
   const _ChannelStrip({
-    required this.onFeatured,
+    required this.onOpenShelfHub,
     required this.onBilibili,
     required this.onYoutube,
   });
 
-  final VoidCallback onFeatured;
+  /// 频道书架 › — opens the legacy shelf hub (not the active 「精选」 tab).
+  final VoidCallback onOpenShelfHub;
   final VoidCallback onBilibili;
   final VoidCallback onYoutube;
 
@@ -628,7 +629,7 @@ class _ChannelStrip extends StatelessWidget {
 
     return Row(
       children: <Widget>[
-        item('精选', onFeatured, active: true),
+        item('精选', () {}, active: true),
         dot(),
         item('B站', onBilibili),
         Text(
@@ -638,7 +639,7 @@ class _ChannelStrip extends StatelessWidget {
         item('YouTube', onYoutube),
         const Spacer(),
         InkWell(
-          onTap: onFeatured,
+          onTap: onOpenShelfHub,
           child: Padding(
             padding: const EdgeInsets.all(6),
             child: Text(

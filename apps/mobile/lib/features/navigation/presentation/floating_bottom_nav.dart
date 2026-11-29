@@ -294,7 +294,12 @@ class FloatingBottomNavState extends State<FloatingBottomNav> {
                                           destination == widget.current,
                                       onTap: () {
                                         _dismissHint();
-                                        context.go(destination.route);
+                                        context.go(
+                                          destination ==
+                                                  AppNavDestination.library
+                                              ? kLibraryVideoHomeRoute
+                                              : destination.route,
+                                        );
                                       },
                                     ),
                                   );
