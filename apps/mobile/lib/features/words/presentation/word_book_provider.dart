@@ -785,6 +785,65 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     return true;
   }
 
+  /// Placement / review success: mark lemma as known without forcing favorite.
+  Future<void> markKnownFromMastery(String rawWord) async {
+    final String word = normalizeLexeme(rawWord);
+    if (word.isEmpty) return;
+    final int index = state.indexWhere((WordEntry item) => item.word == word);
+    final int now = DateTime.now().millisecondsSinceEpoch;
+    if (index < 0) {
+      state = <WordEntry>[
+        ...state,
+        WordEntry(
+          word: word,
+          favorite: false,
+          occurrences: const <WordOccurrence>[],
+          mastery: WordMastery.known,
+          updatedAtMs: now,
+          collectedAtMs: now,
+        ),
+      ];
+      await _persist();
+      return;
+    }
+    final WordEntry current = state[index];
+    if (current.mastery.index >= WordMastery.known.index) return;
+    final List<WordEntry> next = <WordEntry>[...state];
+    next[index] = current.copyWith(
+      mastery: WordMastery.known,
+      updatedAtMs: now,
+    );
+    state = next;
+    await _persist();
+  }
+
+  /// Failed recall / wrong use → 熄灭 mastery, pull back into learning.
+  Future<void> extinguishMastery(String rawWord) async {
+    final String word = normalizeLexeme(rawWord);
+    if (word.isEmpty) return;
+    final int index = state.indexWhere((WordEntry item) => item.word == word);
+    if (index < 0) return;
+    final WordEntry current = state[index];
+    if (current.mastery == WordMastery.fresh ||
+        current.mastery == WordMastery.learning) {
+      return;
+    }
+    final int now = DateTime.now().millisecondsSinceEpoch;
+    final List<WordEntry> next = <WordEntry>[...state];
+    next[index] = current.copyWith(
+      mastery: WordMastery.learning,
+      repetitions: 0,
+      intervalDays: 0,
+      dueAtMs: now,
+      updatedAtMs: now,
+      scheduleStatus: current.scheduleStatus == VocabScheduleStatus.archived
+          ? VocabScheduleStatus.active
+          : current.scheduleStatus,
+    );
+    state = next;
+    await _persist();
+  }
+
   /// Keep the word in the book but drop it from the daily queue.
   ///
   /// Syllabus / recommended 「斩掉」often hits lemmas that were never favorited.

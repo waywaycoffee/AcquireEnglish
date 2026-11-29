@@ -14,16 +14,16 @@ import '../../exam/domain/exam_fsrs.dart';
 import '../../exam/domain/exam_profile.dart';
 import '../../exam/presentation/exam_profile_provider.dart';
 import '../../library/presentation/library_catalog_provider.dart';
+import '../../membership/presentation/pro_member_badge.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../sync/presentation/user_assets_provider.dart';
+import '../../vocab/data/vocab_chunk_mastery_store.dart';
+import '../../vocab/data/vocab_goal_store.dart';
 import '../../words/domain/sm2_scheduler.dart';
 import '../../words/domain/syllabus_book.dart';
-import '../../words/domain/vocab_card_kind.dart';
-import '../../words/domain/vocab_entry.dart';
 import '../../words/domain/word_review_settings.dart';
-import '../../membership/presentation/pro_member_badge.dart';
-import '../../sync/presentation/user_assets_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -735,6 +735,17 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
         storageError: next.storageError,
       );
     });
+    if (softGrade == fsrs.Rating.again) {
+      final VocabularyPlacement placement = ref.read(
+        vocabularyPlacementProvider.notifier,
+      );
+      await _extinguishMasteryAfterFail(
+        key: item.key,
+        source: null,
+        placement: placement,
+        account: placement.accountKey,
+      );
+    }
     scheduleCloudBackup();
     return item.key;
   }
@@ -1109,6 +1120,12 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
     );
     if (rating == fsrs.Rating.again) {
       await missed.markMissed(key);
+      await _extinguishMasteryAfterFail(
+        key: key,
+        source: gradedSource,
+        placement: placement,
+        account: account,
+      );
     } else if (rating == fsrs.Rating.good || rating == fsrs.Rating.easy) {
       await missed.clearKey(key);
       unawaited(_earnReviewPoints(key: key, rating: rating));
@@ -1149,11 +1166,93 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
           (PhraseEntry phrase) => phrase.copyWith(
             lastReviewedAt: record.card.lastReview?.toIso8601String(),
             nextReviewAt: record.card.due.toIso8601String(),
-            needsReview: false,
+            needsReview: rating == fsrs.Rating.again,
             reviewCount: record.reviews,
             lapseCount: record.lapses,
+            rating: rating == fsrs.Rating.again
+                ? (phrase.rating > 0 ? phrase.rating - 1 : 0)
+                : phrase.rating,
           ),
         );
+  }
+
+  /// Placement finished → bulk「点亮」likely-known lemmas on goal/active books.
+  Future<int> applyPlacementMasteryLightup() async {
+    final PlacementRow profile = ref.read(vocabularyPlacementProvider);
+    final Set<String> lighted = <String>{
+      for (final dynamic item
+          in profile['learnedWords'] as List<dynamic>? ?? const <dynamic>[])
+        normalizeWord('$item'),
+    }..remove('');
+    if (lighted.isEmpty) return 0;
+
+    final WordBookNotifier words = ref.read(wordBookProvider.notifier);
+    for (final String lemma in lighted) {
+      await words.markKnownFromMastery(lemma);
+    }
+
+    final SyllabusBooksState books = ref.read(syllabusBooksProvider);
+    final SyllabusBooksNotifier booksNotifier =
+        ref.read(syllabusBooksProvider.notifier);
+    final Set<String> bookIds = <String>{
+      if (books.activeBookId.isNotEmpty) books.activeBookId,
+      ref.read(vocabGoalProvider).syllabusBookId,
+    };
+    final DateTime now = ref.read(reviewClockProvider)();
+    int marked = 0;
+    for (final String bookId in bookIds) {
+      final SyllabusBook? book = books.bookById(bookId);
+      if (book == null) continue;
+      final List<String> hits = <String>[
+        for (final SyllabusWord w in book.words)
+          if (lighted.contains(normalizeWord(w.word))) w.word,
+      ];
+      if (hits.isEmpty) continue;
+      await _transaction((DailyReviewState current) {
+        return current.synchronize(_sourcesWithSyllabusBook(book), now);
+      });
+      for (final String lemma in hits) {
+        await booksNotifier.recordLearned(bookId, lemma);
+        marked += 1;
+      }
+      await _transaction((DailyReviewState current) {
+        return seedKnownSyllabusRetests(
+          state: current,
+          book: book,
+          knownLemmas: hits,
+          now: now,
+        );
+      });
+    }
+    scheduleCloudBackup();
+    return marked;
+  }
+
+  Future<void> _extinguishMasteryAfterFail({
+    required String key,
+    required ReviewSource? source,
+    required VocabularyPlacement placement,
+    required String account,
+  }) async {
+    final String? lemma = lemmaFromReviewKey(key) ??
+        (source?.kind == ReviewKind.word
+            ? normalizeWord(source!.question)
+            : null);
+    if (lemma == null || lemma.isEmpty) return;
+
+    await placement.extinguishLearnedWord(lemma, accountAtReview: account);
+    await ref.read(wordBookProvider.notifier).extinguishMastery(lemma);
+    await ref.read(vocabChunkMasteryProvider.notifier).extinguishLemma(lemma);
+
+    final SyllabusBooksState books = ref.read(syllabusBooksProvider);
+    final SyllabusBooksNotifier booksNotifier =
+        ref.read(syllabusBooksProvider.notifier);
+    for (final String bookId in <String>{
+      if (books.activeBookId.isNotEmpty) books.activeBookId,
+      ...books.learnedByBook.keys,
+    }) {
+      await booksNotifier.clearLearned(bookId, lemma);
+    }
   }
 
   Future<void> _earnReviewPoints({

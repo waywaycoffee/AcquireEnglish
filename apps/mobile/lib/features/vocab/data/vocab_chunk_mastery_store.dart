@@ -53,12 +53,12 @@ class VocabChunkMasteryController extends Notifier<Set<String>> {
     await _persist();
   }
 
-  /// Extinguish any stored chunk that contains [lemma] as a whole token.
+  /// Extinguish any stored chunk that contains `lemma` as a whole token.
   Future<int> extinguishLemma(String rawLemma) async {
     final String lemma = rawLemma.trim().toLowerCase();
     if (lemma.isEmpty || state.isEmpty) return 0;
     final RegExp token = RegExp(
-      r'(^|[^a-z])' + RegExp.escape(lemma) + r'([^a-z]|$)',
+      '(^|[^a-z])${RegExp.escape(lemma)}([^a-z]|\$)',
     );
     final Set<String> next = <String>{};
     int removed = 0;

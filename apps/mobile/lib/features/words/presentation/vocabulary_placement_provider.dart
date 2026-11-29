@@ -9,6 +9,8 @@ import 'package:hive_ce/hive.dart';
 import '../../../constants/endpoints.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../domain/placement_mastery.dart';
+import '../domain/vocabulary_placement_adaptive.dart';
 import '../domain/vocabulary_placement_estimate.dart';
 
 typedef PlacementRow = Map<String, dynamic>;
@@ -116,7 +118,13 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
     );
   }
 
-  Future<void> saveEstimate(int estimate, {bool requireRecommendations = true}) async {
+  Future<void> saveEstimate(
+    int estimate, {
+    bool requireRecommendations = true,
+    Iterable<String> knownFromTest = const <String>[],
+    Iterable<String> missedFromTest = const <String>[],
+    List<PlacementBandPool> bands = const <PlacementBandPool>[],
+  }) async {
     final String key = _key;
     final int safeEstimate = estimate.clamp(
       kPlacementEstimateMin,
@@ -138,11 +146,24 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
           .whereType<PlacementRow>()
           .toList(growable: false);
     }
+    final Set<String> lighted = placementLikelyKnownLemmas(
+      estimate: safeEstimate,
+      knownFromTest: knownFromTest,
+      missedFromTest: missedFromTest,
+      bands: bands,
+    );
+    final List<String> missed = <String>{
+      for (final String w in missedFromTest)
+        w.trim().toLowerCase().replaceAll('’', "'"),
+    }.where((String w) => w.isNotEmpty).toList(growable: false);
     final PlacementRow result = <String, dynamic>{
       'estimate': safeEstimate,
       'testedAt': DateTime.now().toUtc().toIso8601String(),
       'start': start,
       'words': words,
+      'learnedWords': lighted.toList(growable: false),
+      'missedWords': missed,
+      'lightedCount': lighted.length,
     };
     if (_key != key) throw StateError('账号已切换');
     if (Hive.isBoxOpen('prefs')) {
@@ -183,9 +204,15 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
           .cast<String>(),
     };
     if (!learned.add(word)) return;
+    final Set<String> missed = <String>{
+      ...(state['missedWords'] as List<dynamic>? ?? const <dynamic>[])
+          .cast<String>(),
+    }..remove(word);
     final PlacementRow result = <String, dynamic>{
       ...state,
       'learnedWords': learned.toList(),
+      'missedWords': missed.toList(),
+      'lightedCount': learned.length,
     };
     state = result;
     if (Hive.isBoxOpen('prefs')) {
@@ -194,6 +221,43 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
       } catch (_) {
         // Updating the estimate must not invalidate a completed review.
       }
+    }
+  }
+
+  /// Evidence that the learner does **not** know this lemma → 熄灭.
+  Future<void> extinguishLearnedWord(
+    String rawWord, {
+    String? accountAtReview,
+  }) async {
+    if (state['estimate'] == null) return;
+    final String key = _key;
+    if (accountAtReview != null && key != accountAtReview) return;
+    final String word = rawWord.trim().toLowerCase().replaceAll('’', "'");
+    if (word.isEmpty) return;
+    final Set<String> learned = <String>{
+      ...(state['learnedWords'] as List<dynamic>? ?? const <dynamic>[])
+          .cast<String>(),
+    };
+    final Set<String> missed = <String>{
+      ...(state['missedWords'] as List<dynamic>? ?? const <dynamic>[])
+          .cast<String>(),
+    };
+    final bool removed = learned.remove(word);
+    missed.add(word);
+    if (!removed && state['missedWords'] is List) {
+      // Still persist missed marker so re-light heuristics skip it.
+    }
+    final PlacementRow result = <String, dynamic>{
+      ...state,
+      'learnedWords': learned.toList(),
+      'missedWords': missed.toList(),
+      'lightedCount': learned.length,
+    };
+    state = result;
+    if (Hive.isBoxOpen('prefs')) {
+      try {
+        await Hive.box<String>('prefs').put(key, jsonEncode(result));
+      } catch (_) {}
     }
   }
 
@@ -290,8 +354,10 @@ class VocabularyPlacement extends Notifier<PlacementRow> {
   List<PlacementRow> _parseListPayload(Object? data) {
     if (data is! List) return const <PlacementRow>[];
     return data
-        .whereType<Map>()
-        .map((Map row) => Map<String, dynamic>.from(row))
+        .whereType<Map<dynamic, dynamic>>()
+        .map(
+          (Map<dynamic, dynamic> row) => Map<String, dynamic>.from(row),
+        )
         .toList(growable: false);
   }
 

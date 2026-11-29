@@ -363,6 +363,21 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
     await _persist();
   }
 
+  /// 熄灭：remove「已掌握」mark so the lemma re-enters learning queues.
+  Future<void> clearLearned(String bookId, String word) async {
+    final String lemma = word.trim().toLowerCase();
+    if (bookId.isEmpty || lemma.isEmpty) return;
+    final Set<String>? bucket = state.learnedByBook[bookId];
+    if (bucket == null || !bucket.contains(lemma)) return;
+    final Map<String, Set<String>> next = <String, Set<String>>{
+      for (final MapEntry<String, Set<String>> e in state.learnedByBook.entries)
+        e.key: Set<String>.from(e.value),
+    };
+    next[bookId]!.remove(lemma);
+    state = state.copyWith(learnedByBook: next);
+    await _persist();
+  }
+
   Future<SyllabusBook?> importBook({
     required String title,
     required String rawText,

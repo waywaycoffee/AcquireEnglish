@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../daily_review/presentation/syllabus_overlap_dialog.dart';
-import '../../exam/domain/exam_fsrs.dart';
 import '../../exam/domain/exam_profile.dart';
 import '../../exam/presentation/exam_profile_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -25,22 +24,43 @@ import '../domain/syllabus_book_category.dart';
 import 'aewb_import_sheet.dart';
 import 'syllabus_book_browse_screen.dart';
 import 'syllabus_books_provider.dart';
-import 'word_book_cover.dart';
+import 'vocab_book_picker_model.dart';
+import 'widgets/goal_shelves_widgets.dart';
 import 'word_book_library_theme.dart';
 
 class SyllabusBooksScreen extends ConsumerStatefulWidget {
-  const SyllabusBooksScreen({super.key, this.initialKind = SyllabusBookKind.word, this.selectForStudy = false});
+  const SyllabusBooksScreen({
+    super.key,
+    this.initialKind = SyllabusBookKind.word,
+    this.selectForStudy = false,
+  });
 
   final SyllabusBookKind initialKind;
   final bool selectForStudy;
 
   @override
-  ConsumerState<SyllabusBooksScreen> createState() => _SyllabusBooksScreenState();
+  ConsumerState<SyllabusBooksScreen> createState() =>
+      _SyllabusBooksScreenState();
 }
 
-class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
+/// Pill order after 「为你推荐」 (original scheme C — horizontal pills, no rail).
+const List<SyllabusBookCategory> _kPillOrder = <SyllabusBookCategory>[
+  SyllabusBookCategory.college,
+  SyllabusBookCategory.senior,
+  SyllabusBookCategory.junior,
+  SyllabusBookCategory.primary,
+  SyllabusBookCategory.intlExam,
+  SyllabusBookCategory.abroad,
+  SyllabusBookCategory.original,
+  SyllabusBookCategory.career,
+  SyllabusBookCategory.pattern,
+  SyllabusBookCategory.phonics,
+];
+
+/// Books previewed per shelf on 「为你推荐」 before 「全部 N 本」.
+const int _kRecommendPreview = 12;
+
+class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
   ServerSyllabusCatalog? _catalog;
   bool _catalogLoading = false;
   String? _catalogError;
@@ -48,29 +68,40 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
   int _catalogRequestVersion = 0;
   late final TextEditingController _browseQuery;
   bool _paintReady = false;
-  List<List<_BrowseEntry>>? _entryBuckets;
-  int _entryBucketStamp = 0;
-  String _entryBucketQuery = '';
-  String? _entryBucketDownload;
-  int _entryBucketCatalog = 0;
-  Map<String, String>? _coverById;
-  int _coverCatalogId = 0;
+  bool _searchOpen = false;
 
-  SyllabusBookCategory get _category =>
-      SyllabusBookCategory.tabs[_tabController.index];
+  /// 0 = 为你推荐, 1.. = [_kPillOrder].
+  int _pill = 0;
+  final Set<String> _expandedGroups = <String>{};
 
-  SyllabusBookKind get _importKind => _category.importKind;
+  SyllabusBookCategory? get _category =>
+      _pill == 0 ? null : _kPillOrder[_pill - 1];
+
+  SyllabusBookKind get _importKind =>
+      _category?.importKind ?? widget.initialKind;
+
+  static String _pillLabel(SyllabusBookCategory c) => switch (c) {
+    SyllabusBookCategory.original => '原版',
+    SyllabusBookCategory.intlExam => '国际测评',
+    _ => c.label,
+  };
+
+  void _selectPill(int index) {
+    setState(() {
+      _pill = index;
+      _expandedGroups.clear();
+    });
+  }
 
   @override
   void initState() {
     super.initState();
-    final SyllabusBookCategory initial =
-        SyllabusBookCategory.fromInitialKind(widget.initialKind);
-    _tabController = TabController(
-      length: SyllabusBookCategory.tabs.length,
-      vsync: this,
-      initialIndex: SyllabusBookCategory.tabs.indexOf(initial),
-    );
+    if (widget.initialKind != SyllabusBookKind.word) {
+      final int at = _kPillOrder.indexOf(
+        SyllabusBookCategory.fromInitialKind(widget.initialKind),
+      );
+      if (at >= 0) _pill = at + 1;
+    }
     _browseQuery = TextEditingController();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -82,7 +113,6 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
   @override
   void dispose() {
     _browseQuery.dispose();
-    _tabController.dispose();
     super.dispose();
   }
 
@@ -146,139 +176,106 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
     }
   }
 
-  Future<void> _openCloudBook(ServerSyllabusCatalogItem item) async {
-    final SyllabusBook? local = ref.read(syllabusBooksProvider).bookById(item.id);
+  List<VocabPickerEntry> _allEntries(SyllabusBooksState state) {
+    return buildVocabPickerEntries(
+      cloud: _catalog?.items ?? const <ServerSyllabusCatalogItem>[],
+      local: state.all,
+      activeBookId: state.activeBookId,
+      learnedCount: state.learnedCount,
+      downloadingId: _downloadingId,
+      folders: widget.selectForStudy
+          ? const <VocabPickerFolder>[]
+          : <VocabPickerFolder>[
+              for (final LilinjiCategory cat in kLilinjiCategories)
+                if (!kLilinjiCloudMirroredPaths.contains(cat.path))
+                  VocabPickerFolder(
+                    path: cat.path,
+                    title: cat.title,
+                    tag: cat.tag,
+                  ),
+            ],
+    );
+  }
+
+  /// Pills with at least one book (plus the selected one).
+  List<SyllabusBookCategory> _visiblePills(List<VocabPickerEntry> all) {
+    return <SyllabusBookCategory>[
+      for (final SyllabusBookCategory c in _kPillOrder)
+        if (c == _category || all.any((VocabPickerEntry e) => e.category == c))
+          c,
+    ];
+  }
+
+  List<VocabPickerGroup> _groupsFor(
+    List<VocabPickerEntry> all,
+    List<SyllabusBookCategory> pills,
+  ) {
+    final String query = _browseQuery.text.trim();
+    if (query.isNotEmpty) {
+      return groupVocabPickerByCategory(filterVocabPickerEntries(all, query));
+    }
+    final SyllabusBookCategory? cat = _category;
+    if (cat != null) {
+      return groupVocabPickerCategory(
+        all.where((VocabPickerEntry e) => e.category == cat).toList(),
+      );
+    }
+    // 为你推荐: one preview shelf per category (active book's category first).
+    VocabPickerEntry? active;
+    for (final VocabPickerEntry e in all) {
+      if (e.active && !e.isFolder) active = e;
+    }
+    final SyllabusBookCategory first =
+        active?.category ??
+        (pills.isNotEmpty ? pills.first : SyllabusBookCategory.college);
+    final List<SyllabusBookCategory> order = <SyllabusBookCategory>[
+      if (pills.contains(first)) first,
+      for (final SyllabusBookCategory c in pills)
+        if (c != first) c,
+    ];
+    return <VocabPickerGroup>[
+      for (final SyllabusBookCategory c in order)
+        VocabPickerGroup(
+          title: c == first && active != null ? '适合你 · ${c.label}' : c.label,
+          entries: all
+              .where((VocabPickerEntry e) => e.category == c)
+              .toList(growable: false),
+        ),
+    ];
+  }
+
+  Future<void> _onCardTap(
+    VocabPickerEntry entry,
+    SyllabusBooksState state,
+  ) async {
+    final String? path = entry.folderPath;
+    if (path != null) {
+      await context.push(
+        '/words/syllabus/catalog?path=${Uri.encodeComponent(path)}',
+      );
+      return;
+    }
+    final SyllabusBook? local = state.bookById(entry.id);
     if (local != null) {
       await _startBook(local);
       return;
     }
-    await _downloadCloudBook(item);
-  }
-
-  int _localBookStamp(SyllabusBooksState local) {
-    int stamp = local.all.length;
-    for (final SyllabusBook book in local.all) {
-      stamp = Object.hash(stamp, book.id);
-    }
-    return stamp;
-  }
-
-  List<_BrowseEntry> _browseEntriesFor(
-    SyllabusBookCategory category,
-    SyllabusBooksState local,
-  ) {
-    final int catalogId = identityHashCode(_catalog);
-    final String queryText = _browseQuery.text;
-    final int stamp = _localBookStamp(local);
-    if (_entryBuckets == null ||
-        _entryBucketCatalog != catalogId ||
-        _entryBucketQuery != queryText ||
-        _entryBucketDownload != _downloadingId ||
-        _entryBucketStamp != stamp) {
-      _entryBucketCatalog = catalogId;
-      _entryBucketQuery = queryText;
-      _entryBucketDownload = _downloadingId;
-      _entryBucketStamp = stamp;
-      _entryBuckets = _buildEntryBuckets(local);
-    }
-    return _entryBuckets![category.index];
-  }
-
-  List<List<_BrowseEntry>> _buildEntryBuckets(SyllabusBooksState local) {
-    final List<List<_BrowseEntry>> buckets = List<List<_BrowseEntry>>.generate(
-      SyllabusBookCategory.tabs.length,
-      (_) => <_BrowseEntry>[],
-      growable: false,
-    );
-    final Set<String> localIds = <String>{
-      for (final SyllabusBook book in local.all) book.id,
-    };
-    final String query = _browseQuery.text.trim().toLowerCase();
-    final List<String> tokens = query
-        .split(RegExp(r'\s+'))
-        .where((String token) => token.isNotEmpty)
-        .toList();
-    bool matches(String haystack) {
-      if (tokens.isEmpty) return true;
-      final String hay = haystack.toLowerCase();
-      for (final String token in tokens) {
-        if (!hay.contains(token)) return false;
-      }
-      return true;
-    }
-
-    final List<ServerSyllabusCatalogItem> cloud =
-        _catalog?.items ?? const <ServerSyllabusCatalogItem>[];
-    for (final ServerSyllabusCatalogItem item in cloud) {
-      final SyllabusBookCategory bucket = classifySyllabusBookCategory(
-        title: item.title,
-        examTag: item.examTag,
-        kind: item.kind,
-      );
-      final bool downloaded = localIds.contains(item.id);
-      final bool busy = _downloadingId == item.id;
-      final String tag =
-          item.examTag.isNotEmpty ? item.examTag : item.kind.labelCn;
-      final String subtitle = downloaded
-          ? '$tag · 已在书架'
-          : '$tag · ${item.wordCount} ${item.unitLabel}';
-      if (!matches('$item.title $subtitle')) continue;
-      buckets[bucket.index].add(
-        _BrowseEntry(
-          title: item.title,
-          subtitle: subtitle,
-          badge: tag,
-          coverUrl: item.coverUrl,
-          busy: busy,
-          onTap: () => unawaited(_openCloudBook(item)),
-        ),
-      );
-    }
-    for (final List<_BrowseEntry> entries in buckets) {
-      entries.sort(
-        (_BrowseEntry a, _BrowseEntry b) => a.title.compareTo(b.title),
-      );
-    }
-    if (!widget.selectForStudy) {
-      for (final LilinjiCategory cat in kLilinjiCategories) {
-        if (kLilinjiCloudMirroredPaths.contains(cat.path)) continue;
-        final SyllabusBookCategory bucket = classifySyllabusBookCategory(
-          title: cat.title,
-          examTag: cat.tag,
-          path: cat.path,
-        );
-        final String subtitle = '${cat.tag} · 打开书架';
-        if (!matches('${cat.title} $subtitle')) continue;
-        buckets[bucket.index].add(
-          _BrowseEntry(
-            title: cat.title,
-            subtitle: subtitle,
-            badge: cat.tag,
-            busy: false,
-            onTap: () {
-              context.push(
-                '/words/syllabus/catalog?path=${Uri.encodeComponent(cat.path)}',
-              );
-            },
-          ),
-        );
+    for (final ServerSyllabusCatalogItem item
+        in _catalog?.items ?? const <ServerSyllabusCatalogItem>[]) {
+      if (item.id == entry.id) {
+        await _downloadCloudBook(item);
+        return;
       }
     }
-    return buckets;
   }
 
-  Map<String, String> _coverUrls() {
-    final int catalogId = identityHashCode(_catalog);
-    final Map<String, String>? cached = _coverById;
-    if (cached != null && _coverCatalogId == catalogId) return cached;
-    final Map<String, String> next = <String, String>{
-      for (final ServerSyllabusCatalogItem item
-          in _catalog?.items ?? const <ServerSyllabusCatalogItem>[])
-        if (item.coverUrl.isNotEmpty) item.id: item.coverUrl,
-    };
-    _coverCatalogId = catalogId;
-    _coverById = next;
-    return next;
+  Future<void> _onCardLongPress(
+    VocabPickerEntry entry,
+    SyllabusBooksState state,
+  ) async {
+    if (!entry.deletable) return;
+    final SyllabusBook? local = state.bookById(entry.id);
+    if (local != null) await _confirmDelete(local);
   }
 
   Future<void> _import(BuildContext context) async {
@@ -543,70 +540,70 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
     final TextEditingController title = TextEditingController(text: suggested);
     final ({String title, bool glossWithAi})? decision =
         await showDialog<({String title, bool glossWithAi})>(
-      context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        backgroundColor: AppDesignTokens.appWhite,
-        title: Text(
-          heading,
-          style: TextStyle(color: AppDesignTokens.textPrimary),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            TextField(
-              controller: title,
-              autofocus: true,
+          context: context,
+          builder: (BuildContext ctx) => AlertDialog(
+            backgroundColor: AppDesignTokens.appWhite,
+            title: Text(
+              heading,
               style: TextStyle(color: AppDesignTokens.textPrimary),
-              decoration: InputDecoration(labelText: label),
             ),
-            if (note.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 12),
-              Text(
-                note,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 13,
-                  height: 1.35,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                TextField(
+                  controller: title,
+                  autofocus: true,
+                  style: TextStyle(color: AppDesignTokens.textPrimary),
+                  decoration: InputDecoration(labelText: label),
                 ),
+                if (note.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 12),
+                  Text(
+                    note,
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 13,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+                if (priceNote.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(
+                    priceNote,
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 13,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('取消'),
+              ),
+              if (offerAi)
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, (
+                    title: title.text.trim(),
+                    glossWithAi: false,
+                  )),
+                  child: const Text('仅导入单词'),
+                ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, (
+                  title: title.text.trim(),
+                  glossWithAi: offerAi,
+                )),
+                child: Text(offerAi ? 'AI 补释义' : '导入'),
               ),
             ],
-            if (priceNote.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 8),
-              Text(
-                priceNote,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 13,
-                  height: 1.35,
-                ),
-              ),
-            ],
-          ],
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('取消'),
           ),
-          if (offerAi)
-            TextButton(
-              onPressed: () => Navigator.pop(
-                ctx,
-                (title: title.text.trim(), glossWithAi: false),
-              ),
-              child: const Text('仅导入单词'),
-            ),
-          FilledButton(
-            onPressed: () => Navigator.pop(
-              ctx,
-              (title: title.text.trim(), glossWithAi: offerAi),
-            ),
-            child: Text(offerAi ? 'AI 补释义' : '导入'),
-          ),
-        ],
-      ),
-    );
+        );
     title.dispose();
     return decision;
   }
@@ -635,9 +632,9 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
 
   void _snack(BuildContext context, String message) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Cover tap = start memorizing this book immediately (new learn).
@@ -649,9 +646,13 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
       return;
     }
     final overlap = await startSyllabusBookSession(
-      ref, context, book, openSession: !widget.selectForStudy,
+      ref,
+      context,
+      book,
+      openSession: !widget.selectForStudy,
     );
-    if (widget.selectForStudy && mounted && overlap != null) context.pop(book.title);
+    if (widget.selectForStudy && mounted && overlap != null)
+      context.pop(book.title);
   }
 
   Future<void> _confirmDelete(SyllabusBook book) async {
@@ -695,21 +696,21 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
     final WordBookLibraryTheme theme = WordBookLibraryTheme.of(context);
     final SyllabusBooksState state = ref.watch(syllabusBooksProvider);
     final ExamProfile examProfile = ref.watch(examProfileProvider);
-    final List<SyllabusBook> raw = state.all;
-    final List<SyllabusBook> matched = examProfile.hasExamTarget
-        ? filterSyllabusForExam(raw, examProfile.family)
-        : raw;
-    final List<SyllabusBook> unordered =
-        matched.isEmpty && examProfile.hasExamTarget ? raw : matched;
-    final List<SyllabusBook> books = <SyllabusBook>[
-      ...unordered.where((SyllabusBook b) => isSceneMemoryBookId(b.id)),
-      ...unordered.where((SyllabusBook b) => !isSceneMemoryBookId(b.id)),
-    ];
-    final String examHint = examProfile.hasExamTarget
-        ? (matched.isEmpty
-            ? '考试目标「${examProfile.family!.label}」：暂无匹配标签，先显示全部。'
-            : '已按考试目标筛选「${examProfile.family!.label}」')
-        : '';
+    final List<VocabPickerEntry> all = state.ready
+        ? _allEntries(state)
+        : const <VocabPickerEntry>[];
+    VocabPickerEntry? active;
+    for (final VocabPickerEntry e in all) {
+      if (e.active && !e.isFolder) {
+        active = e;
+        break;
+      }
+    }
+    final bool searching = _browseQuery.text.trim().isNotEmpty;
+    final List<SyllabusBookCategory> pills = _visiblePills(all);
+    final List<VocabPickerGroup> groups = _groupsFor(all, pills);
+    final SyllabusBookCategory? cat = _category;
+    final int pillSelected = cat == null ? 0 : pills.indexOf(cat) + 1;
 
     return PadScaffold(
       currentDestination: AppNavDestination.words,
@@ -720,579 +721,267 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
         bottom: false,
         child: !state.ready
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            : ListView(
+                key: const ValueKey<String>('vocab-picker-shelves'),
+                padding: const EdgeInsets.only(bottom: 36),
                 children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
-                    child: Row(
-                      children: <Widget>[
-                        IconButton(
-                          onPressed: () => context.pop(),
-                          icon: Icon(
-                            Icons.arrow_back_ios_new_rounded,
-                            size: 20,
-                            color: theme.accent,
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                widget.selectForStudy ? '选择今日词书' : '词书',
-                                style: TextStyle(
-                                  fontFamily: 'serif',
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 2,
-                                  color: theme.title,
-                                ),
-                              ),
-                              Text(
-                                widget.selectForStudy
-                                    ? '点「选这本」设为当前词书'
-                                    : examHint.isNotEmpty
-                                    ? examHint
-                                    : '封面朝外 · 选一本开始背',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: theme.subtitle,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (!widget.selectForStudy) IconButton(
-                          tooltip: '云端书库',
-                          onPressed: () => context.push(
-                            '/words/syllabus/cloud?tab=${Uri.encodeComponent(_importKind.storageName)}',
-                          ),
-                          icon: Icon(
-                            Icons.cloud_download_outlined,
-                            color: theme.accent,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: '导入',
-                          onPressed: () => unawaited(_import(context)),
-                          icon: Icon(
-                            Icons.upload_file_rounded,
-                            color: theme.accent,
-                          ),
-                        ),
-                      ],
-                    ),
+                  _buildHeader(theme),
+                  if (_searchOpen || searching) _buildSearch(theme, searching),
+                  GoalHero(
+                    theme: theme,
+                    active: active,
+                    goalLabel: examProfile.family?.label ?? '',
+                    selectForStudy: widget.selectForStudy,
+                    onContinue: active == null
+                        ? null
+                        : () {
+                            final SyllabusBook? book = state.bookById(
+                              active!.id,
+                            );
+                            if (book != null) unawaited(_startBook(book));
+                          },
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
-                    child: Text(
-                      '开源分类 · 书架浏览',
-                      style: TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: theme.title,
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 96,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: kLilinjiCategories.length.clamp(0, 10),
-                      separatorBuilder: (_, __) => const SizedBox(width: 10),
-                      itemBuilder: (BuildContext context, int i) {
-                        final LilinjiCategory cat = kLilinjiCategories[i];
-                        return Material(
-                          color: theme.card,
-                          borderRadius: BorderRadius.circular(14),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () => context.push(
-                              '/words/syllabus/catalog?path=${Uri.encodeComponent(cat.path)}',
-                            ),
-                            child: Container(
-                              width: 132,
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: theme.wood.withValues(alpha: 0.8),
-                                ),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    cat.tag,
-                                    style: TextStyle(
-                                      color: theme.accent,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  const Spacer(),
-                                  Text(
-                                    cat.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: theme.title,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-                    child: Text(
-                      '我的书架',
-                      style: TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: theme.title,
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: _MyShelf(
+                  if (!searching) ...<Widget>[
+                    GoalPills(
                       theme: theme,
-                      selectForStudy: widget.selectForStudy,
-                      books: books,
-                      state: state,
-                      coverById: _coverUrls(),
-                      emptyLabel: '本地暂无词书，从下方挑一本',
-                      onOpen: (SyllabusBook book) =>
-                          unawaited(_startBook(book)),
-                      onStart: (SyllabusBook book) =>
-                          unawaited(_startBook(book)),
-                      onDelete: (SyllabusBook book) =>
-                          unawaited(_confirmDelete(book)),
-                    ),
-                  ),
-                  Material(
-                    color: theme.canvas,
-                    child: TabBar(
-                      controller: _tabController,
-                      isScrollable: true,
-                      tabAlignment: TabAlignment.start,
-                      labelColor: theme.accent,
-                      unselectedLabelColor: theme.subtitle,
-                      indicatorColor: theme.accent,
-                      labelStyle: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
-                      unselectedLabelStyle: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      tabs: <Tab>[
-                        for (final SyllabusBookCategory cat
-                            in SyllabusBookCategory.tabs)
-                          Tab(text: cat.label),
+                      labels: <String>[
+                        '为你推荐',
+                        for (final SyllabusBookCategory c in pills)
+                          _pillLabel(c),
                       ],
-                    ),
-                  ),
-                  if (_catalogError != null &&
-                      (_catalog?.items.isNotEmpty ?? false))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                      child: TextButton(
-                        onPressed: () =>
-                            unawaited(_loadCatalog(refresh: true)),
-                        child: Text(
-                          '部分书库加载失败，点此重试',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: theme.subtitle,
-                          ),
-                        ),
+                      selected: pillSelected,
+                      onSelect: (int i) => _selectPill(
+                        i == 0 ? 0 : _kPillOrder.indexOf(pills[i - 1]) + 1,
                       ),
                     ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                    child: TextField(
-                      controller: _browseQuery,
-                      onChanged: (_) => setState(() {}),
-                      style: TextStyle(color: theme.title, fontSize: 14),
-                      cursorColor: theme.accent,
-                      decoration: InputDecoration(
-                        isDense: true,
-                        hintText: '搜索词书，如 人教版 七年级',
-                        hintStyle: TextStyle(
-                          color: theme.subtitle,
-                          fontSize: 13,
-                        ),
-                        prefixIcon: Icon(
-                          Icons.search_rounded,
-                          color: theme.subtitle,
-                          size: 20,
-                        ),
-                        filled: true,
-                        fillColor: theme.card,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 10,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: _catalogLoading && _catalog == null
-                        ? const Center(child: CircularProgressIndicator())
-                        : _catalog == null && _catalogError != null
-                            ? Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(24),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      Text(
-                                        _catalogError!,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          color: theme.title,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      FilledButton(
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor: theme.accent,
-                                          foregroundColor: theme.onAccent,
-                                        ),
-                                        onPressed: () => unawaited(
-                                          _loadCatalog(refresh: true),
-                                        ),
-                                        child: const Text('重试'),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              )
-                            : TabBarView(
-                                controller: _tabController,
-                                children: <Widget>[
-                                  for (final SyllabusBookCategory cat
-                                      in SyllabusBookCategory.tabs)
-                                    _CategoryBookList(
-                                      theme: theme,
-                                      emptyLabel: _browseQuery.text.trim().isEmpty
-                                          ? '本分类暂无词书'
-                                          : '没有匹配的词书',
-                                      entries: _browseEntriesFor(cat, state),
-                                    ),
-                                ],
-                              ),
-                  ),
+                    const SizedBox(height: 14),
+                  ],
+                  ..._buildShelves(theme, state, groups, searching: searching),
                 ],
               ),
       ),
     );
   }
-}
 
-class _CategoryBookList extends StatelessWidget {
-  const _CategoryBookList({
-    required this.theme,
-    required this.entries,
-    this.emptyLabel = '本分类暂无词书',
-  });
-
-  final WordBookLibraryTheme theme;
-  final List<_BrowseEntry> entries;
-  final String emptyLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    if (entries.isEmpty) {
-      return Center(
-        child: Text(
-          emptyLabel,
-          style: TextStyle(fontSize: 13, color: theme.subtitle),
-        ),
-      );
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 36),
-      itemCount: entries.length,
-      cacheExtent: 320,
-      addAutomaticKeepAlives: false,
-      addRepaintBoundaries: true,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
-      itemBuilder: (BuildContext context, int index) {
-        return _BrowseRow(theme: theme, entry: entries[index]);
-      },
-    );
-  }
-}
-
-class _BrowseEntry {
-  const _BrowseEntry({
-    required this.title,
-    required this.subtitle,
-    required this.busy,
-    required this.onTap,
-    this.badge = '',
-    this.coverUrl = '',
-  });
-
-  final String title;
-  final String subtitle;
-  final String badge;
-  final String coverUrl;
-  final bool busy;
-  final VoidCallback onTap;
-}
-
-class _BrowseRow extends StatelessWidget {
-  const _BrowseRow({required this.theme, required this.entry});
-
-  final WordBookLibraryTheme theme;
-  final _BrowseEntry entry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: theme.card,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: entry.busy ? null : entry.onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-          child: Row(
-            children: <Widget>[
-              WordBookCover(
-                title: entry.title,
-                badge: entry.badge,
-                coverUrl: entry.coverUrl,
-                width: 42,
-                height: 64,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      entry.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: theme.title,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      entry.subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: theme.subtitle),
-                    ),
-                  ],
-                ),
-              ),
-              if (entry.busy)
-                SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: theme.accent,
-                  ),
-                )
-              else
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: theme.subtitle,
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MyShelf extends StatelessWidget {
-  const _MyShelf({
-    required this.theme,
-    required this.selectForStudy,
-    required this.books,
-    required this.state,
-    required this.coverById,
-    required this.emptyLabel,
-    required this.onOpen,
-    required this.onStart,
-    required this.onDelete,
-  });
-
-  final WordBookLibraryTheme theme;
-  final bool selectForStudy;
-  final List<SyllabusBook> books;
-  final SyllabusBooksState state;
-  final Map<String, String> coverById;
-  final String emptyLabel;
-  final ValueChanged<SyllabusBook> onOpen;
-  final ValueChanged<SyllabusBook> onStart;
-  final ValueChanged<SyllabusBook> onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.wood,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _buildHeader(WordBookLibraryTheme theme) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+      child: Row(
         children: <Widget>[
-          Container(
-            constraints: const BoxConstraints(minHeight: 168),
-            decoration: BoxDecoration(
-              color: theme.woodInner,
-              borderRadius: BorderRadius.circular(10),
+          IconButton(
+            onPressed: () => context.pop(),
+            icon: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 20,
+              color: theme.accent,
             ),
-            padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
-            child: books.isEmpty
-                ? Center(
-                    child: Text(
-                      emptyLabel,
-                      style: TextStyle(color: theme.chip, fontSize: 13),
-                    ),
-                  )
-                : SizedBox(
-                    height: 196,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: books.length,
-                      cacheExtent: 200,
-                      addAutomaticKeepAlives: false,
-                      addRepaintBoundaries: true,
-                      separatorBuilder: (_, __) => const SizedBox(width: 14),
-                      itemBuilder: (BuildContext context, int i) {
-                        final SyllabusBook book = books[i];
-                        return _ShelfBook(
-                          book: book,
-                          coverUrl: coverById[book.id] ?? book.coverUrl,
-                          selectForStudy:
-                              selectForStudy && !isSceneMemoryBookId(book.id),
-                          learned: state.learnedCount(book.id),
-                          active: state.activeBookId == book.id,
-                          onOpen: () => onOpen(book),
-                          onStart: () => onStart(book),
-                          onDelete: book.builtin || isSceneMemoryBookId(book.id)
-                              ? null
-                              : () => onDelete(book),
-                        );
-                      },
-                    ),
-                  ),
           ),
-          const SizedBox(height: 10),
-          Text(
-            books.isEmpty
-                ? '书架空着 · 从下方挑一本下载'
-                : selectForStudy
-                    ? '${books.length} 本'
-                    : '${books.length} 本 · 《情景记忆》点封面浏览 · 其它点封面开始背',
-            style: TextStyle(color: theme.chip, fontSize: 11),
+          Expanded(
+            child: Text(
+              widget.selectForStudy ? '选择今日词书' : '词书',
+              style: TextStyle(
+                fontFamily: 'serif',
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 2,
+                color: theme.title,
+              ),
+            ),
+          ),
+          _HeaderAction(
+            theme: theme,
+            tooltip: '搜索',
+            icon: Icons.search_rounded,
+            onTap: () => setState(() {
+              _searchOpen = !_searchOpen;
+              if (!_searchOpen) _browseQuery.clear();
+            }),
+          ),
+          if (!widget.selectForStudy) ...<Widget>[
+            const SizedBox(width: 8),
+            _HeaderAction(
+              theme: theme,
+              tooltip: '云端书库',
+              icon: Icons.cloud_download_outlined,
+              onTap: () => context.push(
+                '/words/syllabus/cloud?tab=${Uri.encodeComponent(_importKind.storageName)}',
+              ),
+            ),
+          ],
+          const SizedBox(width: 8),
+          _HeaderAction(
+            theme: theme,
+            tooltip: '导入',
+            icon: Icons.add_rounded,
+            onTap: () => unawaited(_import(context)),
           ),
         ],
       ),
     );
   }
+
+  Widget _buildSearch(WordBookLibraryTheme theme, bool searching) {
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: color),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: TextField(
+        key: const ValueKey<String>('vocab-picker-search'),
+        controller: _browseQuery,
+        autofocus: true,
+        onChanged: (_) => setState(_expandedGroups.clear),
+        style: TextStyle(color: theme.title, fontSize: 14),
+        cursorColor: theme.accent,
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: '搜索词书，如 四级 / 人教版',
+          hintStyle: TextStyle(color: theme.subtitle, fontSize: 13),
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            color: theme.subtitle,
+            size: 20,
+          ),
+          suffixIcon: searching
+              ? IconButton(
+                  tooltip: '清除',
+                  icon: Icon(Icons.close_rounded, color: theme.subtitle),
+                  onPressed: () => setState(_browseQuery.clear),
+                )
+              : null,
+          filled: true,
+          fillColor: theme.card,
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          border: border(theme.wood),
+          enabledBorder: border(theme.wood),
+          focusedBorder: border(theme.accent),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildShelves(
+    WordBookLibraryTheme theme,
+    SyllabusBooksState state,
+    List<VocabPickerGroup> groups, {
+    required bool searching,
+  }) {
+    final bool catalogEmpty = _catalog == null;
+    final bool recommend = _category == null && !searching;
+    final Widget? banner = _catalogLoading && catalogEmpty
+        ? const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        : _catalogError != null
+        ? Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    catalogEmpty ? _catalogError! : '部分书库加载失败',
+                    style: TextStyle(fontSize: 12, color: theme.subtitle),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => unawaited(_loadCatalog(refresh: true)),
+                  child: Text('重试', style: TextStyle(color: theme.accent)),
+                ),
+              ],
+            ),
+          )
+        : null;
+    final String emptyText = searching
+        ? '没有匹配的词书'
+        : _category == null
+        ? '书架还空着，点上方分类挑一本下载'
+        : '本分类暂无词书';
+
+    return <Widget>[
+      ?banner,
+      if (groups.isEmpty && !(_catalogLoading && catalogEmpty))
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 36),
+          child: Center(
+            child: Text(
+              emptyText,
+              style: TextStyle(fontSize: 13, color: theme.subtitle),
+            ),
+          ),
+        ),
+      for (final VocabPickerGroup g in groups)
+        _shelf(theme, state, g, recommend: recommend),
+    ];
+  }
+
+  Widget _shelf(
+    WordBookLibraryTheme theme,
+    SyllabusBooksState state,
+    VocabPickerGroup g, {
+    required bool recommend,
+  }) {
+    // 「为你推荐」: preview a category; 「全部 N 本」 jumps to its pill.
+    final SyllabusBookCategory? target = recommend && g.entries.isNotEmpty
+        ? g.entries.first.category
+        : null;
+    final VocabPickerGroup shown =
+        target != null && g.entries.length > _kRecommendPreview
+        ? VocabPickerGroup(
+            title: g.title,
+            entries: g.entries.take(_kRecommendPreview).toList(),
+          )
+        : g;
+    return GoalShelf(
+      key: ValueKey<String>('vocab-shelf-${g.title}'),
+      theme: theme,
+      group: shown,
+      totalCount: target == null ? null : g.entries.length,
+      onSeeAll: target == null
+          ? null
+          : () => _selectPill(_kPillOrder.indexOf(target) + 1),
+      expanded: _expandedGroups.contains(g.title),
+      onToggleExpand: () => setState(() {
+        if (!_expandedGroups.add(g.title)) _expandedGroups.remove(g.title);
+      }),
+      onTap: (VocabPickerEntry e) => unawaited(_onCardTap(e, state)),
+      onLongPress: (VocabPickerEntry e) =>
+          unawaited(_onCardLongPress(e, state)),
+    );
+  }
 }
 
-class _ShelfBook extends StatelessWidget {
-  const _ShelfBook({
-    required this.book,
-    required this.coverUrl,
-    required this.selectForStudy,
-    required this.learned,
-    required this.active,
-    required this.onOpen,
-    required this.onStart,
-    this.onDelete,
+class _HeaderAction extends StatelessWidget {
+  const _HeaderAction({
+    required this.theme,
+    required this.tooltip,
+    required this.icon,
+    required this.onTap,
   });
 
-  final SyllabusBook book;
-  final String coverUrl;
-  final bool selectForStudy;
-  final int learned;
-  final bool active;
-  final VoidCallback onOpen;
-  final VoidCallback onStart;
-  final VoidCallback? onDelete;
+  final WordBookLibraryTheme theme;
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final int remaining = (book.wordCount - learned).clamp(0, book.wordCount);
-    final int pct = book.wordCount == 0
-        ? 0
-        : ((learned / book.wordCount) * 100).round();
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        WordBookCover(
-          title: book.title,
-          badge: book.examTag.isEmpty ? 'WORD' : book.examTag,
-          coverUrl: coverUrl,
-          progressLabel: book.wordCount == 0 ? '' : '$pct%',
-          selected: active,
-          onTap: onOpen,
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: 86,
-          child: FilledButton(
-            onPressed: onStart,
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFF2E6DA),
-              foregroundColor: const Color(0xFF3A2212),
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              minimumSize: const Size(0, 32),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              textStyle: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            child: Text(selectForStudy ? '选这本' : remaining == 0 ? '再背' : '背词'),
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: theme.card,
+        shape: CircleBorder(side: BorderSide(color: theme.wood)),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Icon(icon, color: theme.title, size: 22),
           ),
         ),
-        if (onDelete != null)
-          IconButton(
-            tooltip: '删除',
-            visualDensity: VisualDensity.compact,
-            onPressed: onDelete,
-            icon: const Icon(
-              Icons.delete_outline_rounded,
-              size: 18,
-              color: Color(0xFFE6CFAE),
-            ),
-          ),
-      ],
+      ),
     );
   }
 }

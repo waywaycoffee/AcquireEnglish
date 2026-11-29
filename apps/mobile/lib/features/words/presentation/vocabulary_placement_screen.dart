@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import '../domain/vocabulary_placement_adaptive.dart';
 import '../domain/vocabulary_placement_estimate.dart';
@@ -78,13 +79,40 @@ class _VocabularyPlacementScreenState
     if (_saving) return;
     setState(() => _saving = true);
     try {
+      final AdaptivePlacementEngine? engine = _engine;
       await ref
           .read(vocabularyPlacementProvider.notifier)
           .saveEstimate(
             estimate,
             requireRecommendations: !widget.forJourney,
+            knownFromTest: engine?.knownFromTest ?? const <String>[],
+            missedFromTest: engine?.missedFromTest ?? const <String>[],
+            bands: engine?.bands ?? const <PlacementBandPool>[],
           );
-      if (mounted) setState(() => _estimate = estimate);
+      int lighted = 0;
+      try {
+        lighted = await ref
+            .read(dailyReviewProvider.notifier)
+            .applyPlacementMasteryLightup();
+      } catch (_) {
+        lighted = 0;
+      }
+      if (mounted) {
+        setState(() => _estimate = estimate);
+        final PlacementRow profile = ref.read(vocabularyPlacementProvider);
+        final int knownCount =
+            (profile['lightedCount'] as int?) ??
+            (profile['learnedWords'] as List<dynamic>? ?? const <dynamic>[])
+                .length;
+        final String syncHint =
+            lighted > 0 ? '（词书同步 $lighted）' : '';
+        final String message = knownCount > 0
+            ? '已根据水平先点亮约 $knownCount 个已掌握词$syncHint；复习忘记会自动熄灭。'
+            : '水平已保存。后续学会的词会点亮；忘记会熄灭。';
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(message)),
+        );
+      }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -238,9 +266,10 @@ class _VocabularyPlacementScreenState
                           const SizedBox(height: 8),
                           Text(
                             '从你选择的水平「${level.isEmpty ? '未设置' : level}」起步，'
-                            '四选一 +「不认识」；猜错会压低瞎蒙，不认识不算蒙题。'
-                            '共作答 ${engine.asked} 题。'
-                            '范围 $kPlacementEstimateMin–'
+                            ' 四选一 +「不认识」；猜错会压低瞎蒙，不认识不算蒙题。'
+                            ' 共作答 ${engine.asked} 题。'
+                            ' 保存后会先点亮你多半已掌握的词；复习忘记会熄灭。'
+                            ' 范围 $kPlacementEstimateMin–'
                             '${_formatEstimateCap(kPlacementEstimateMax)}。',
                             textAlign: TextAlign.center,
                           ),
