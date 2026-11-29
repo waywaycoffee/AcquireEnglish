@@ -59,16 +59,16 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     // 「进入爱快英语」tap is not racing LiveKit/WebRTC leftovers + FGS init (ANR).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ensureDefaultPortraitOrientation();
-      sessionSplashDoneListenable.addListener(_onSplashDoneForBoot);
+      sessionBetaNoticeDismissed.addListener(_onSplashDoneForBoot);
       _onSplashDoneForBoot();
     });
   }
 
   void _onSplashDoneForBoot() {
-    if (!readSessionSplashDone() || _deferredBootStarted) return;
+    if (!sessionBetaNoticeDismissed.value || _deferredBootStarted) return;
     _deferredBootStarted = true;
-    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
-    // Let the route transition + 内测须知 paint first.
+    sessionBetaNoticeDismissed.removeListener(_onSplashDoneForBoot);
+    // Let the home screen paint after closing the startup notice.
     unawaited(() async {
       await Future<void>.delayed(const Duration(milliseconds: 800));
       if (!mounted) return;
@@ -199,7 +199,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
+    sessionBetaNoticeDismissed.removeListener(_onSplashDoneForBoot);
     SubtitleCompletionStatusHub.instance.bindSharedApplied(null);
     SubtitleCompletionScheduler.instance.detach();
     unawaited(SubtitleCompletionRuntime.instance.dispose());
