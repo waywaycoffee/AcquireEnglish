@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
-  testWidgets('growth screen keeps its carousel and presents learning loops', (
+  testWidgets('growth screen shows effort visualization and stickiness strip', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(1366, 1024);
@@ -17,22 +17,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('英语成长之旅'), findsOneWidget);
-    expect(find.text('当前等级'), findsOneWidget);
-    expect(find.text('今日成长值'), findsOneWidget);
-    expect(find.text('十日坚持'), findsOneWidget);
-    expect(find.text('年度沟通者'), findsOneWidget);
-    expect(find.text('英语成长冒险 · 当前阶段'), findsOneWidget);
-    expect(find.text('完成今天的一次练习'), findsOneWidget);
-    expect(find.text('回顾收藏过的表达'), findsOneWidget);
-    expect(find.textContaining('先在课程库导入一个本地视频与英文字幕'), findsOneWidget);
-    expect(find.text('英语成长等级'), findsNothing);
+    expect(find.text('成长'), findsWidgets);
+    expect(find.text('本周投入'), findsOneWidget);
+    expect(find.text('学习偏好'), findsOneWidget);
+    expect(find.text('学会单词'), findsOneWidget);
+    expect(find.text('读了文章'), findsOneWidget);
+    expect(find.text('连续打卡'), findsOneWidget);
+    expect(find.text('勋章'), findsOneWidget);
+    expect(find.textContaining('坚持等级 Lv'), findsOneWidget);
+    expect(find.text('英语成长之旅'), findsNothing);
+    expect(find.text('今日成长值'), findsNothing);
   });
 
-  testWidgets('growth screen stacks its Pad content at narrow widths', (
+  testWidgets('growth screen stacks at narrow widths', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(700, 1024);
+    tester.view.physicalSize = const Size(390, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
@@ -41,63 +41,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('英语成长冒险 · 当前阶段'), findsOneWidget);
-    expect(find.text('完成今天的一次练习'), findsOneWidget);
-    expect(find.text('成长勋章'), findsOneWidget);
-  });
-
-  testWidgets('growth carousel switches on horizontal drag', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(1366, 1024);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-
-    await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: GrowthScreen())),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.drag(
-      find.byKey(const Key('growth-level-carousel')),
-      const Offset(-180, 0),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Lv.2 学习路线'), findsOneWidget);
-  });
-
-  testWidgets('today growth items open their corresponding practice area', (
-    WidgetTester tester,
-  ) async {
-    final GoRouter router = GoRouter(
-      initialLocation: '/growth',
-      routes: <RouteBase>[
-        GoRoute(path: '/growth', builder: (_, _) => const GrowthScreen()),
-        GoRoute(
-          path: '/library',
-          builder: (_, _) => const Scaffold(body: Text('library destination')),
-        ),
-        GoRoute(
-          path: '/phrases',
-          builder: (_, _) => const Scaffold(body: Text('phrases destination')),
-        ),
-      ],
-    );
-    await tester.pumpWidget(
-      ProviderScope(child: MaterialApp.router(routerConfig: router)),
-    );
-    await tester.pumpAndSettle();
-
-    final Finder savedPhrases = find
-        .byKey(const Key('growth-value-action-收藏表达'))
-        .first;
-    await tester.ensureVisible(savedPhrases);
-    await tester.pumpAndSettle();
-    await tester.tap(savedPhrases);
-    await tester.pumpAndSettle();
-
-    expect(find.text('phrases destination'), findsOneWidget);
+    expect(find.text('本周投入'), findsOneWidget);
+    expect(find.text('勋章'), findsOneWidget);
   });
 
   testWidgets('a badge explains its condition in a dialog', (
@@ -120,8 +65,37 @@ void main() {
     expect(find.text('首部影片完成'), findsWidgets);
     expect(find.textContaining('获得条件：完成 1 部影片'), findsOneWidget);
     expect(find.textContaining('当前进度：'), findsOneWidget);
-    expect(find.textContaining('建议下一步：在学习页选一集'), findsOneWidget);
+    expect(find.textContaining('建议下一步：'), findsOneWidget);
     expect(find.text('去开始学习'), findsOneWidget);
+  });
+
+  testWidgets('go learn opens the library destination', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final GoRouter router = GoRouter(
+      initialLocation: '/growth',
+      routes: <RouteBase>[
+        GoRoute(path: '/growth', builder: (_, _) => const GrowthScreen()),
+        GoRoute(
+          path: '/library',
+          builder: (_, _) => const Scaffold(body: Text('library destination')),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(child: MaterialApp.router(routerConfig: router)),
+    );
+    await tester.pumpAndSettle();
+
+    final Finder goLearn = find.textContaining('去学习').first;
+    await tester.ensureVisible(goLearn);
+    await tester.pumpAndSettle();
+    await tester.tap(goLearn);
+    await tester.pumpAndSettle();
+    expect(find.text('library destination'), findsOneWidget);
   });
 
   testWidgets('top status chips show the real learning status on tap', (

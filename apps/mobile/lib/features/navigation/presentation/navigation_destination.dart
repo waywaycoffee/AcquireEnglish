@@ -79,11 +79,11 @@ enum AppNavDestination {
   ),
   growth(
     route: '/growth',
-    label: '历史',
-    title: '学习记录',
-    subtitle: '成长轨迹、连续打卡与掌握度（含最近学习）。',
-    icon: Icons.history_rounded,
-    activeIcon: Icons.history_rounded,
+    label: '成长',
+    title: '成长',
+    subtitle: '投入轨迹、分钟偏好、词文收获与勋章；坚持等级另算。',
+    icon: Icons.trending_up_rounded,
+    activeIcon: Icons.trending_up_rounded,
     showInBottomNav: false,
   ),
   discover(
@@ -175,7 +175,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·收藏·历史.
+  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·收藏·成长.
   /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
   /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
   static const List<AppNavDestination> sidebarRailDestinations =
