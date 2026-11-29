@@ -451,6 +451,21 @@ th { color: var(--muted); font-weight: 700; }
   font-size: 13px;
 }
 .tts-detail-grid strong { display: block; margin-top: 2px; color: var(--ink); word-break: break-all; }
+.uploads-filters {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.uploads-row { cursor: pointer; }
+.uploads-row:hover td { background: rgba(47, 93, 58, 0.06); }
+.uploads-row.is-stuck td { background: #fff6f0; }
+.uploads-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 16px;
+  font-size: 13px;
+}
+.uploads-detail-grid strong { display: block; margin-top: 2px; color: var(--ink); word-break: break-all; }
 .fail-reason {
   margin: 10px 0 0;
   padding: 10px 12px;
