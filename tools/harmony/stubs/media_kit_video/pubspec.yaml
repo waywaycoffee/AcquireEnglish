@@ -1,0 +1,14 @@
+name: media_kit_video
+description: >-
+  Harmony-only drop-in for media_kit_video (Video / VideoController). Renders
+  the OHOS video_player texture owned by the media_kit shim Player.
+version: 2.0.1
+publish_to: none
+environment:
+  sdk: ^3.0.0
+  flutter: ">=3.3.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  media_kit: any
+  video_player: any

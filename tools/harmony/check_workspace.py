@@ -43,6 +43,11 @@ def check(require_toolchain=False):
     manifest=json.loads((ROOT/'tools/harmony/plugins.json').read_text(encoding='utf-8'))
     for name,spec in manifest['overrides'].items():
         if not re.fullmatch('[0-9a-f]{40}',spec['ref']):errors.append(f'Unpinned plugin: {name}')
+    # OHOS has no libmpv: media_kit must be swapped for the video_player-backed shim.
+    for name in ['media_kit','media_kit_video']:
+        stub=manifest.get('path_overrides',{}).get(name)
+        if not stub or not (TARGET/stub/'pubspec.yaml').is_file():errors.append(f'Harmony video backend shim missing: {name}')
+    if 'video_player_ohos' not in manifest['overrides'] or 'video_player' not in manifest['overrides']:errors.append('Harmony video_player(_ohos) overrides missing')
     sdk=Path(os.environ.get('FLUTTER_OHOS_HOME',Path.home()/'Library/Developer/AcquireEnglish/flutter-ohos'))
     deveco=Path(os.environ.get('DEVECO_HOME','/Applications/DevEco-Studio.app/Contents'))
     if require_toolchain:
