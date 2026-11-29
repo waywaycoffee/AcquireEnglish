@@ -160,6 +160,7 @@ flutter:
     - assets/courses/
     - assets/translations/
     - assets/data/
+    - assets/data/grammar/
     - assets/data/wordroot/
     - assets/img/
     - assets/img/bookshelf/

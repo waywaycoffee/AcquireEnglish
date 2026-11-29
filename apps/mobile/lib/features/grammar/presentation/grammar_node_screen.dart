@@ -94,7 +94,7 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
         node == null ? 0 : ref.watch(grammarMasteryProvider)[node.id] ?? 0;
 
     return PadScaffold(
-      currentDestination: AppNavDestination.home,
+      currentDestination: AppNavDestination.grammar,
       showContinueLearning: false,
       backgroundColor: GrammarTheme.bg,
       topBar: PadTopBar(

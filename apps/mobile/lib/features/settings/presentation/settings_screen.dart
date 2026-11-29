@@ -308,9 +308,9 @@ class SettingsScreen extends ConsumerWidget {
               ),
               _ActionRow(
                 title: '语法',
-                description: '目录知识 · 可展开知识图谱（按需加载）',
+                description: '初高中知识点 · 依赖路径 · 知识图谱',
                 icon: Icons.account_tree_outlined,
-                onTap: () => context.push('/grammar'),
+                onTap: () => context.go(AppNavDestination.grammar.route),
               ),
             ],
           ),

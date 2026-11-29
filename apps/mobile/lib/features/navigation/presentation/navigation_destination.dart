@@ -68,6 +68,14 @@ enum AppNavDestination {
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),
+  grammar(
+    route: '/grammar',
+    label: '语法',
+    title: '语法',
+    subtitle: '初高中知识点、依赖路径与可展开知识图谱。',
+    icon: Icons.account_tree_outlined,
+    activeIcon: Icons.account_tree_rounded,
+  ),
   phrases(
     route: '/phrases',
     label: '收藏',
@@ -175,7 +183,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·收藏·成长.
+  /// Primary left-rail: 学习·推荐·配置·课程·视频·导师·阅读·语法·收藏·成长.
   /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
   /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
   static const List<AppNavDestination> sidebarRailDestinations =
@@ -187,6 +195,7 @@ enum AppNavDestination {
         library,
         aiTutor,
         reading,
+        grammar,
         phrases,
         growth,
       ];

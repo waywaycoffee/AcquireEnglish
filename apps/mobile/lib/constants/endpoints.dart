@@ -73,6 +73,7 @@ class Endpoints {
   static const String writingGrade = 'api/writing/grade';
   static const String grammarAnalyze = 'api/grammar/analyze';
   static const String grammarGraphOutline = 'api/grammar/graph/outline';
+  static const String grammarGraphKnowledge = 'api/grammar/graph/knowledge';
   static String grammarGraphChapter(int chapter) =>
       'api/grammar/graph/chapters/$chapter';
   static String grammarGraphNode(String nodeId) =>

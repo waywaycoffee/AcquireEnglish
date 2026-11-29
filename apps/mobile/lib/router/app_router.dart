@@ -29,6 +29,7 @@ import '../features/ear_grind/presentation/ear_grind_player_screen.dart';
 import '../features/player/presentation/ai_grammar_analysis_screen.dart';
 import '../features/grammar/presentation/grammar_hub_screen.dart';
 import '../features/grammar/presentation/grammar_node_screen.dart';
+import '../features/grammar/presentation/grammar_topic_screen.dart';
 import '../features/review_hub/presentation/review_hub_screen.dart';
 import '../features/share/presentation/moments_share_screen.dart';
 import '../features/writing/domain/writing_tracks.dart';
@@ -247,6 +248,14 @@ GoRouter goRouter(Ref ref) {
         final int tab =
             state.uri.queryParameters['tab'] == 'graph' ? 1 : 0;
         return GrammarHubScreen(initialTab: tab);
+      },
+    ).fade(),
+    GoRoute(
+      path: '/grammar/topic/:id',
+      builder: (BuildContext context, GoRouterState state) {
+        final String id =
+            Uri.decodeComponent(state.pathParameters['id'] ?? '');
+        return GrammarTopicScreen(topicId: id);
       },
     ).fade(),
     GoRoute(

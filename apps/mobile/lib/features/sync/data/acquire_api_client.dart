@@ -4523,6 +4523,22 @@ class AcquireApiClient {
     }
   }
 
+  /// Curriculum knowledge nodes (level / tags / depends_on / brief).
+  Future<Map<String, dynamic>?> fetchGrammarKnowledge() async {
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.grammarGraphKnowledge,
+        options: Options(extra: _noCache.extra),
+      );
+      final Object? data = response.data;
+      if (data is Map<String, dynamic>) return data;
+      if (data is Map) return Map<String, dynamic>.from(data);
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<WritingGradeResult> gradeWriting({
     required String text,
     String prompt = '',

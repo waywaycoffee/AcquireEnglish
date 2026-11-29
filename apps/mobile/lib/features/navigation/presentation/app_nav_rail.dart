@@ -127,6 +127,10 @@ class AppNavRail extends StatelessWidget {
         current.route.startsWith('/exam')) {
       return true;
     }
+    if (item == AppNavDestination.grammar &&
+        current.route.startsWith('/grammar')) {
+      return true;
+    }
     // 学习 / 推荐 / 配置 are sibling rail columns — do not cross-highlight.
     return false;
   }

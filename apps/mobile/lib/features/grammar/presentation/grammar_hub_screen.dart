@@ -6,11 +6,13 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/grammar_club_graph_loader.dart';
+import '../data/grammar_knowledge_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
+import '../domain/grammar_knowledge.dart';
 import 'grammar_theme.dart';
 
-/// `/grammar` — 目录知识 + 可展开知识图谱（ECS 按需）。
+/// `/grammar` — 知识点目录（knowledge）+ 可展开知识图谱（ECS）。
 class GrammarHubScreen extends ConsumerStatefulWidget {
   const GrammarHubScreen({super.key, this.initialTab = 0});
 
@@ -22,6 +24,8 @@ class GrammarHubScreen extends ConsumerStatefulWidget {
 
 class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
   late int _tab;
+  String _levelFilter = 'all'; // all | junior | senior
+  bool _examOnly = false;
   final Set<String> _expanded = <String>{'scaffold.root', 'part.basic'};
   final Set<int> _loadingChapters = <int>{};
   final Map<int, GrammarChapterDetail> _chapterCache =
@@ -67,44 +71,40 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
       } else {
         _expanded.add(id);
         if (chapter != null) {
-          unawaitedExpand(chapter);
+          // ignore: discarded_futures
+          _expandChapter(chapter);
         }
       }
     });
   }
 
-  void unawaitedExpand(int chapter) {
-    // ignore: discarded_futures
-    _expandChapter(chapter);
-  }
-
   @override
   Widget build(BuildContext context) {
+    final AsyncValue<GrammarKnowledgeCatalog> knowledgeAsync =
+        ref.watch(grammarKnowledgeProvider);
     final AsyncValue<GrammarClubGraph> outlineAsync =
         ref.watch(grammarClubOutlineProvider);
     final Map<String, double> mastery = ref.watch(grammarMasteryProvider);
     final int lit = mastery.values.where((double v) => v >= 0.6).length;
 
     return PadScaffold(
-      currentDestination: AppNavDestination.home,
+      currentDestination: AppNavDestination.grammar,
       showContinueLearning: false,
       backgroundColor: GrammarTheme.bg,
       topBar: PadTopBar(
-        title: _tab == 0 ? '目录知识' : '知识图谱',
+        title: AppNavDestination.grammar.title,
         description: _tab == 0
-            ? '语法俱乐部结构 · 点开进知识点'
+            ? '初高中知识点 · 依赖与考点'
             : '主干 → 支干 → 知识点 · 点击展开',
-        leading: IconButton(
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/home'),
-          icon: const Icon(Icons.arrow_back_rounded, color: GrammarTheme.textPrimary),
-        ),
         actions: <Widget>[
           IconButton(
             tooltip: 'AI 语法解析',
-            onPressed: () => context.push('/grammar/analyze?en=I%20know%20that.'),
-            icon: const Icon(Icons.auto_awesome_outlined,
-                color: GrammarTheme.limeMuted),
+            onPressed: () =>
+                context.push('/grammar/analyze?en=I%20know%20that.'),
+            icon: const Icon(
+              Icons.auto_awesome_outlined,
+              color: GrammarTheme.limeMuted,
+            ),
           ),
         ],
       ),
@@ -125,7 +125,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
                   ),
                 ),
                 _TabChip(
-                  label: '目录',
+                  label: '知识点',
                   selected: _tab == 0,
                   onTap: () => setState(() => _tab = 0),
                 ),
@@ -139,78 +139,113 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
             ),
           ),
           Expanded(
-            child: outlineAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(color: GrammarTheme.lime),
-              ),
-              error: (Object e, _) => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      const Text(
-                        '评测服务暂未开通，请稍后重试',
-                        style: TextStyle(color: GrammarTheme.textSecondary),
-                      ),
-                      const SizedBox(height: 12),
-                      FilledButton(
-                        style: GrammarTheme.primaryButton,
-                        onPressed: () => ref.invalidate(grammarClubOutlineProvider),
-                        child: const Text('重试'),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              data: (GrammarClubGraph graph) {
-                final GrammarTreeNode? tree = graph.tree;
-                if (tree == null) {
-                  return const Center(
-                    child: Text('暂无语法大纲',
-                        style: TextStyle(color: GrammarTheme.textSecondary)),
-                  );
-                }
-                return ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                  children: <Widget>[
-                    if (_tab == 0)
-                      _CatalogBody(
-                        tree: tree,
-                        expanded: _expanded,
-                        mastery: mastery,
-                        chapterCache: _chapterCache,
-                        loadingChapters: _loadingChapters,
-                        onToggle: _toggle,
-                        onOpenNode: (String id) =>
-                            context.push('/grammar/node/${Uri.encodeComponent(id)}'),
-                      )
-                    else
-                      _GraphBody(
-                        tree: tree,
-                        expanded: _expanded,
-                        mastery: mastery,
-                        chapterCache: _chapterCache,
-                        loadingChapters: _loadingChapters,
-                        onToggle: _toggle,
-                        onOpenNode: (String id) =>
-                            context.push('/grammar/node/${Uri.encodeComponent(id)}'),
-                      ),
-                    const SizedBox(height: 16),
-                    Text(
-                      '知识点按需从服务器加载 · ${graph.sourceBook}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: GrammarTheme.textMuted,
-                        fontSize: 11,
+            child: _tab == 0
+                ? knowledgeAsync.when(
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(
+                        color: GrammarTheme.lime,
                       ),
                     ),
-                  ],
-                );
-              },
-            ),
+                    error: (_, __) => _RetryPane(
+                      onRetry: () =>
+                          ref.invalidate(grammarKnowledgeProvider),
+                    ),
+                    data: (GrammarKnowledgeCatalog catalog) =>
+                        _KnowledgeCatalogBody(
+                      catalog: catalog,
+                      mastery: mastery,
+                      levelFilter: _levelFilter,
+                      examOnly: _examOnly,
+                      onLevelChanged: (String v) =>
+                          setState(() => _levelFilter = v),
+                      onExamOnlyChanged: (bool v) =>
+                          setState(() => _examOnly = v),
+                      onOpenTopic: (String id) => context.push(
+                        '/grammar/topic/${Uri.encodeComponent(id)}',
+                      ),
+                    ),
+                  )
+                : outlineAsync.when(
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(
+                        color: GrammarTheme.lime,
+                      ),
+                    ),
+                    error: (_, __) => _RetryPane(
+                      onRetry: () =>
+                          ref.invalidate(grammarClubOutlineProvider),
+                    ),
+                    data: (GrammarClubGraph graph) {
+                      final GrammarTreeNode? tree = graph.tree;
+                      if (tree == null) {
+                        return const Center(
+                          child: Text(
+                            '暂无语法大纲',
+                            style: TextStyle(
+                              color: GrammarTheme.textSecondary,
+                            ),
+                          ),
+                        );
+                      }
+                      return ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
+                        children: <Widget>[
+                          _GraphBody(
+                            tree: tree,
+                            expanded: _expanded,
+                            mastery: mastery,
+                            chapterCache: _chapterCache,
+                            loadingChapters: _loadingChapters,
+                            onToggle: _toggle,
+                            onOpenNode: (String id) => context.push(
+                              '/grammar/node/${Uri.encodeComponent(id)}',
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            '知识点按需从服务器加载 · ${graph.sourceBook}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: GrammarTheme.textMuted,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _RetryPane extends StatelessWidget {
+  const _RetryPane({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const Text(
+              '评测服务暂未开通，请稍后重试',
+              style: TextStyle(color: GrammarTheme.textSecondary),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              style: GrammarTheme.primaryButton,
+              onPressed: onRetry,
+              child: const Text('重试'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -256,41 +291,257 @@ class _TabChip extends StatelessWidget {
   }
 }
 
-class _CatalogBody extends StatelessWidget {
-  const _CatalogBody({
-    required this.tree,
-    required this.expanded,
+class _KnowledgeCatalogBody extends StatelessWidget {
+  const _KnowledgeCatalogBody({
+    required this.catalog,
     required this.mastery,
-    required this.chapterCache,
-    required this.loadingChapters,
-    required this.onToggle,
-    required this.onOpenNode,
+    required this.levelFilter,
+    required this.examOnly,
+    required this.onLevelChanged,
+    required this.onExamOnlyChanged,
+    required this.onOpenTopic,
   });
 
-  final GrammarTreeNode tree;
-  final Set<String> expanded;
+  final GrammarKnowledgeCatalog catalog;
   final Map<String, double> mastery;
-  final Map<int, GrammarChapterDetail> chapterCache;
-  final Set<int> loadingChapters;
-  final void Function(String id, {int? chapter}) onToggle;
-  final ValueChanged<String> onOpenNode;
+  final String levelFilter;
+  final bool examOnly;
+  final ValueChanged<String> onLevelChanged;
+  final ValueChanged<bool> onExamOnlyChanged;
+  final ValueChanged<String> onOpenTopic;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final List<GrammarKnowledgeItem> items = <GrammarKnowledgeItem>[
+      for (final GrammarKnowledgeItem item in catalog.items)
+        if ((levelFilter == 'all' || item.level == levelFilter) &&
+            (!examOnly || item.isExamKey))
+          item,
+    ];
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
       children: <Widget>[
-        for (final GrammarTreeNode part in tree.children)
-          _PartCard(
-            part: part,
-            expanded: expanded,
-            mastery: mastery,
-            chapterCache: chapterCache,
-            loadingChapters: loadingChapters,
-            onToggle: onToggle,
-            onOpenNode: onOpenNode,
-            graphStyle: false,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: <Widget>[
+              _FilterChip(
+                label: '全部',
+                selected: levelFilter == 'all',
+                onTap: () => onLevelChanged('all'),
+              ),
+              const SizedBox(width: 8),
+              _FilterChip(
+                label: '初中',
+                selected: levelFilter == 'junior',
+                onTap: () => onLevelChanged('junior'),
+              ),
+              const SizedBox(width: 8),
+              _FilterChip(
+                label: '高中',
+                selected: levelFilter == 'senior',
+                onTap: () => onLevelChanged('senior'),
+              ),
+              const SizedBox(width: 8),
+              _FilterChip(
+                label: '高频考点',
+                selected: examOnly,
+                onTap: () => onExamOnlyChanged(!examOnly),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '共 ${items.length} 个知识点 · v${catalog.version}',
+          style: const TextStyle(
+            color: GrammarTheme.textMuted,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final GrammarKnowledgeItem item in items)
+          _KnowledgeCard(
+            item: item,
+            mastery: mastery[item.clubChapterId] ?? 0,
+            onTap: () => onOpenTopic(item.id),
           ),
       ],
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? GrammarTheme.limeSoft : GrammarTheme.card,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? GrammarTheme.lime : GrammarTheme.border,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: selected ? GrammarTheme.lime : GrammarTheme.textSecondary,
+              fontWeight: FontWeight.w800,
+              fontSize: 12,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _KnowledgeCard extends StatelessWidget {
+  const _KnowledgeCard({
+    required this.item,
+    required this.mastery,
+    required this.onTap,
+  });
+
+  final GrammarKnowledgeItem item;
+  final double mastery;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: GrammarTheme.card,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: mastery >= 0.6
+                    ? GrammarTheme.lime.withValues(alpha: 0.45)
+                    : GrammarTheme.border,
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                _MasteryDot(value: mastery),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              '${item.chapterNumber.toString().padLeft(2, '0')}  ${item.name}',
+                              style: const TextStyle(
+                                color: GrammarTheme.textPrimary,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            item.levelLabel,
+                            style: const TextStyle(
+                              color: GrammarTheme.lime,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        item.brief,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: GrammarTheme.textSecondary,
+                          fontSize: 12,
+                          height: 1.35,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: <Widget>[
+                          if (item.isExamKey)
+                            const _MiniTag(
+                              label: '高频',
+                              accent: true,
+                            ),
+                          for (final String tag in item.tags.take(3))
+                            _MiniTag(label: tag),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: GrammarTheme.textMuted,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniTag extends StatelessWidget {
+  const _MiniTag({required this.label, this.accent = false});
+
+  final String label;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: accent ? GrammarTheme.limeSoft : GrammarTheme.bg,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: accent ? GrammarTheme.lime.withValues(alpha: 0.4) : GrammarTheme.border,
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: accent ? GrammarTheme.lime : GrammarTheme.textMuted,
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 }
@@ -352,7 +603,6 @@ class _GraphBody extends StatelessWidget {
             loadingChapters: loadingChapters,
             onToggle: onToggle,
             onOpenNode: onOpenNode,
-            graphStyle: true,
           ),
       ],
     );
@@ -368,7 +618,6 @@ class _PartCard extends StatelessWidget {
     required this.loadingChapters,
     required this.onToggle,
     required this.onOpenNode,
-    required this.graphStyle,
   });
 
   final GrammarTreeNode part;
@@ -378,7 +627,6 @@ class _PartCard extends StatelessWidget {
   final Set<int> loadingChapters;
   final void Function(String id, {int? chapter}) onToggle;
   final ValueChanged<String> onOpenNode;
-  final bool graphStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -390,7 +638,9 @@ class _PartCard extends StatelessWidget {
           color: GrammarTheme.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: open ? GrammarTheme.lime.withValues(alpha: 0.45) : GrammarTheme.border,
+            color: open
+                ? GrammarTheme.lime.withValues(alpha: 0.45)
+                : GrammarTheme.border,
           ),
         ),
         child: Column(
@@ -406,7 +656,10 @@ class _PartCard extends StatelessWidget {
               ),
               subtitle: Text(
                 '${part.children.length} 章',
-                style: const TextStyle(color: GrammarTheme.textSecondary, fontSize: 12),
+                style: const TextStyle(
+                  color: GrammarTheme.textSecondary,
+                  fontSize: 12,
+                ),
               ),
               trailing: Icon(
                 open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
@@ -426,7 +679,6 @@ class _PartCard extends StatelessWidget {
                       loadingChapters.contains(ch.chapter),
                   onToggle: onToggle,
                   onOpenNode: onOpenNode,
-                  indented: graphStyle,
                 ),
           ],
         ),
@@ -444,7 +696,6 @@ class _ChapterTile extends StatelessWidget {
     required this.loading,
     required this.onToggle,
     required this.onOpenNode,
-    required this.indented,
   });
 
   final GrammarTreeNode chapter;
@@ -454,7 +705,6 @@ class _ChapterTile extends StatelessWidget {
   final bool loading;
   final void Function(String id, {int? chapter}) onToggle;
   final ValueChanged<String> onOpenNode;
-  final bool indented;
 
   @override
   Widget build(BuildContext context) {
@@ -463,10 +713,7 @@ class _ChapterTile extends StatelessWidget {
     return Column(
       children: <Widget>[
         ListTile(
-          contentPadding: EdgeInsets.only(
-            left: indented ? 28 : 16,
-            right: 12,
-          ),
+          contentPadding: const EdgeInsets.only(left: 28, right: 12),
           onTap: () => onToggle(chapter.id, chapter: chapter.chapter),
           leading: _MasteryDot(value: m),
           title: Text(
@@ -487,17 +734,16 @@ class _ChapterTile extends StatelessWidget {
                   ),
                 )
               : Icon(
-                  open ? Icons.expand_less_rounded : Icons.chevron_right_rounded,
+                  open
+                      ? Icons.expand_less_rounded
+                      : Icons.chevron_right_rounded,
                   color: GrammarTheme.textMuted,
                 ),
         ),
         if (open && detail != null)
           for (final GrammarGraphNode section in detail!.children)
             ListTile(
-              contentPadding: EdgeInsets.only(
-                left: indented ? 48 : 36,
-                right: 12,
-              ),
+              contentPadding: const EdgeInsets.only(left: 48, right: 12),
               dense: true,
               onTap: () => onOpenNode(section.id),
               leading: _MasteryDot(value: mastery[section.id] ?? 0, size: 14),

@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "top_schema": "义务教育英语课程标准（2022版）三级 / 高中英语课程标准",
+    "source_base": "github.com/llwslc/grammar-club（旋元佑《语法俱乐部》22章目录）",
+    "notice": "本文件仅包含知识点结构，不含 grammar-club 原文；抓取原文、例句前须自行核对版权。"
+  },
+  "grammar_list": [
+    {
+      "id": "grammar-basic-sentence-complement",
+      "name": "基本句型及补语",
+      "level": "junior",
+      "parent_id": null,
+      "depends_on": [],
+      "tags": ["句法", "写作常用"],
+      "brief": "英语五大基本句型，理解主语、谓语、宾语、补语成分，是所有句子的基础",
+      "source_ref": "chapter-01",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-noun-phrase-article",
+      "name": "名词词组与冠词",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["词法", "冠词", "完形高频", "改错高频"],
+      "brief": "名词词组构成；可数/不可数名词；a/an/the、零冠词用法",
+      "source_ref": "chapter-02",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-tense",
+      "name": "动词时态",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["时态", "句法", "完形高频", "写作常用"],
+      "brief": "时态表达动作时间与状态；初中八大时态、高中拓展完成进行时",
+      "source_ref": "chapter-03",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-infinitive",
+      "name": "不定词短语（不定式）",
+      "level": "senior",
+      "parent_id": "grammar-tense",
+      "depends_on": ["grammar-tense", "grammar-basic-sentence-complement"],
+      "tags": ["非谓语", "句法", "改错高频"],
+      "brief": "to do 不定式，可充当主语、宾语、定语、状语、补语",
+      "source_ref": "chapter-04",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-gerund",
+      "name": "动名词",
+      "level": "senior",
+      "parent_id": "grammar-infinitive",
+      "depends_on": ["grammar-tense", "grammar-infinitive"],
+      "tags": ["非谓语", "句法", "易混辨析"],
+      "brief": "doing 动名词，具名词属性，作主语、宾语；需区分不定式与动名词",
+      "source_ref": "chapter-05",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-participle",
+      "name": "分词",
+      "level": "senior",
+      "parent_id": "grammar-gerund",
+      "depends_on": ["grammar-tense", "grammar-gerund"],
+      "tags": ["非谓语", "句法", "完形高频", "改错高频"],
+      "brief": "现在分词 doing、过去分词 done，具形容词副词属性，作定语、状语、补语",
+      "source_ref": "chapter-06",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-adjective",
+      "name": "形容词",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["词法", "形容词副词", "比较等级"],
+      "brief": "形容词修饰名词；原级、比较级、最高级，以及多个形容词的排序规则",
+      "source_ref": "chapter-07",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-adverb",
+      "name": "副词",
+      "level": "junior",
+      "parent_id": "grammar-adjective",
+      "depends_on": ["grammar-adjective"],
+      "tags": ["词法", "形容词副词", "比较等级"],
+      "brief": "副词修饰动词、形容词、其他副词；副词位置与比较等级变化",
+      "source_ref": "chapter-08",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-mood",
+      "name": "语气（情态与虚拟基础）",
+      "level": "senior",
+      "parent_id": "grammar-tense",
+      "depends_on": ["grammar-tense"],
+      "tags": ["情态动词", "虚拟语气", "句法"],
+      "brief": "陈述语气、祈使语气、虚拟语气；情态动词 can/may/must/should 等",
+      "source_ref": "chapter-09",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-preposition",
+      "name": "介系词（介词）",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["词法", "介词", "完形高频", "改错高频"],
+      "brief": "介词后接名词构成介词短语；时间、地点、方式介词的固定搭配",
+      "source_ref": "chapter-10",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-subject-verb-agreement",
+      "name": "主语动词一致性（主谓一致）",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement", "grammar-noun-phrase-article"],
+      "tags": ["主谓一致", "改错高频"],
+      "brief": "谓语动词单复数跟随主语；就近原则、就远原则、集合名词规则",
+      "source_ref": "chapter-11",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-noun-clause",
+      "name": "名词从句",
+      "level": "senior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement", "grammar-tense"],
+      "tags": ["从句", "句法", "完形高频", "写作常用"],
+      "brief": "从句充当名词成分：主语从句、宾语从句、表语从句、同位语从句",
+      "source_ref": "chapter-12",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-adverbial-clause",
+      "name": "副词从句（状语从句）",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["从句", "句法", "连词", "完形高频"],
+      "brief": "时间、条件、原因、让步、结果、目的状语从句；主将从现",
+      "source_ref": "chapter-13",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-relative-clause",
+      "name": "关系从句（定语从句）",
+      "level": "senior",
+      "parent_id": "grammar-adverbial-clause",
+      "depends_on": ["grammar-adverbial-clause", "grammar-noun-clause"],
+      "tags": ["从句", "句法", "完形高频", "写作常用"],
+      "brief": "修饰名词的形容词性从句；关系代词 that/which/who/whose、关系副词 when/where/why",
+      "source_ref": "chapter-14",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-coordinate-clause",
+      "name": "对等连接词与对等从句（并列句）",
+      "level": "junior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement"],
+      "tags": ["句法", "连词", "写作常用"],
+      "brief": "and/but/or/so 等对等连词连接独立简单句，构成并列句",
+      "source_ref": "chapter-15",
+      "is_exam_key": true
+    },
+    {
+      "id": "grammar-clause-reduction-general",
+      "name": "从属从句简化的通则",
+      "level": "senior",
+      "parent_id": "grammar-relative-clause",
+      "depends_on": ["grammar-relative-clause", "grammar-noun-clause", "grammar-adverbial-clause"],
+      "tags": ["从句", "省略", "特殊句式"],
+      "brief": "从句简化核心规则：主从主语一致、省略重复主语与 be 动词，转为非谓语形式",
+      "source_ref": "chapter-16",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-adjective-clause-reduction",
+      "name": "形容词从句简化（定语从句简化）",
+      "level": "senior",
+      "parent_id": "grammar-clause-reduction-general",
+      "depends_on": ["grammar-clause-reduction-general", "grammar-relative-clause"],
+      "tags": ["从句", "省略", "非谓语"],
+      "brief": "定语从句简化为分词短语、不定式短语，属高级写作句式",
+      "source_ref": "chapter-17",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-noun-clause-reduction",
+      "name": "名词从句简化",
+      "level": "senior",
+      "parent_id": "grammar-clause-reduction-general",
+      "depends_on": ["grammar-clause-reduction-general", "grammar-noun-clause"],
+      "tags": ["从句", "省略", "非谓语"],
+      "brief": "主语、宾语名词从句简化为动名词短语、不定式短语",
+      "source_ref": "chapter-18",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-adverbial-clause-reduction-1",
+      "name": "副词从句简化之一",
+      "level": "senior",
+      "parent_id": "grammar-clause-reduction-general",
+      "depends_on": ["grammar-clause-reduction-general", "grammar-adverbial-clause"],
+      "tags": ["从句", "省略", "非谓语"],
+      "brief": "时间、条件、原因状语从句的简化规则",
+      "source_ref": "chapter-19",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-adverbial-clause-reduction-2",
+      "name": "副词从句简化之二",
+      "level": "senior",
+      "parent_id": "grammar-adverbial-clause-reduction-1",
+      "depends_on": ["grammar-adverbial-clause-reduction-1"],
+      "tags": ["从句", "省略", "非谓语"],
+      "brief": "让步、比较、目的状语从句的简化，以及保留连词的场景",
+      "source_ref": "chapter-20",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-clause-reduction-practice",
+      "name": "简化从句综合练习",
+      "level": "senior",
+      "parent_id": "grammar-adverbial-clause-reduction-2",
+      "depends_on": [
+        "grammar-adverbial-clause-reduction-2",
+        "grammar-noun-clause-reduction",
+        "grammar-adjective-clause-reduction"
+      ],
+      "tags": ["从句", "易混辨析"],
+      "brief": "各类从句简化的综合辨析、改错与长难句拆解训练",
+      "source_ref": "chapter-21",
+      "is_exam_key": false
+    },
+    {
+      "id": "grammar-inversion",
+      "name": "倒装句",
+      "level": "senior",
+      "parent_id": "grammar-basic-sentence-complement",
+      "depends_on": ["grammar-basic-sentence-complement", "grammar-adverbial-clause"],
+      "tags": ["倒装", "特殊句式", "改错高频"],
+      "brief": "部分倒装与完全倒装；否定词前置、only+状语、so/such、比较级倒装等场景",
+      "source_ref": "chapter-22",
+      "is_exam_key": true
+    }
+  ]
+}

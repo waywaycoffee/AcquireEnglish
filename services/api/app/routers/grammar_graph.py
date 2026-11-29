@@ -21,6 +21,10 @@ def _outline_path() -> Path:
     return _DATA_ROOT / "outline.json"
 
 
+def _knowledge_path() -> Path:
+    return _DATA_ROOT / "knowledge.json"
+
+
 def _chapter_path(chapter: int) -> Path:
     return _DATA_ROOT / "chapters" / f"{chapter:02d}.json"
 
@@ -33,12 +37,29 @@ def _load_outline() -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def _load_knowledge() -> dict:
+    path = _knowledge_path()
+    if not path.is_file():
+        raise FileNotFoundError(str(path))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 @lru_cache(maxsize=32)
 def _load_chapter(chapter: int) -> dict:
     path = _chapter_path(chapter)
     if not path.is_file():
         raise FileNotFoundError(str(path))
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+@router.get("/knowledge")
+def grammar_graph_knowledge() -> dict:
+    """Curriculum node list: level / depends_on / tags / brief (no book prose)."""
+    try:
+        return _load_knowledge()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail="语法图谱暂未开通") from exc
 
 
 @router.get("/outline")
