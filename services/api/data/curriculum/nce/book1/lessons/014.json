@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 14,
+  "title": "What colour’s your. ..? #RAY----- BtAReN?",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "= Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "FREHASAM.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "umbrella black car blue",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "shirt white coat grey",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "60 Oe",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "case brown carpet",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "tie orange",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "hat grey and black dog brown and white",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p30"
+}

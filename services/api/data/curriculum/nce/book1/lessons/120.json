@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 120,
+  "title": "Ithad already happened. TR ARET",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "1 asked the price of the car,",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "He gave us our exercise books",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "after he had corrected them.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "She had finished the housework",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "before she went out.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p246"
+}

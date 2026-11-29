@@ -2,7 +2,7 @@
   "book_id": "nce-book2",
   "book_number": 2,
   "lesson_count_expected": 96,
-  "lesson_count_with_text": 90,
+  "lesson_count_with_text": 93,
   "has_media": false,
   "audio_namespace": "media/reading/nce/nce-book2/audio",
   "lessons": [
@@ -270,8 +270,8 @@
       "seq": 27,
       "lesson": 27,
       "unit": 4,
-      "title": "A wet night",
-      "title_zh": "雨夜",
+      "title": "Lesson 27",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -342,9 +342,9 @@
       "unit": 5,
       "title": "Lesson 34",
       "title_zh": "",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/034.json"
     },
     {
       "seq": 35,
@@ -582,9 +582,9 @@
       "unit": 8,
       "title": "Lesson 58",
       "title_zh": "",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/058.json"
     },
     {
       "seq": 59,
@@ -842,9 +842,9 @@
       "unit": 11,
       "title": "Lesson 84",
       "title_zh": "",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/084.json"
     },
     {
       "seq": 85,

@@ -93,11 +93,30 @@ def ingest_stats() -> dict[str, Any]:
     }
 
 
+def normalize_lesson_audio_rel(book: int, audio_rel: str) -> str:
+    """Map pack-relative ``audio/001.mp3`` → reading-relative OSS path."""
+    rel = (audio_rel or "").replace("\\", "/").strip().lstrip("/")
+    if not rel:
+        return ""
+    if rel.startswith("media/reading/"):
+        rel = rel[len("media/reading/") :]
+    if rel.startswith("reading/"):
+        rel = rel[len("reading/") :]
+    if rel.startswith("nce/"):
+        return rel
+    # Package-relative under book folder (INGEST.md layout A).
+    return f"nce/nce-book{int(book)}/{rel.lstrip('/')}"
+
+
 def lesson_to_player_manifest(pack: dict[str, Any]) -> dict[str, Any]:
     book = int(pack.get("book") or 0)
     lesson = int(pack.get("lesson") or 0)
+    lesson_audio_rel = normalize_lesson_audio_rel(
+        book, str(pack.get("audioRel") or pack.get("audio_rel") or "")
+    )
     sentences_in = pack.get("sentences") if isinstance(pack.get("sentences"), list) else []
     sentences: list[dict[str, Any]] = []
+    timed = 0
     for i, row in enumerate(sentences_in):
         if not isinstance(row, dict):
             continue
@@ -105,14 +124,20 @@ def lesson_to_player_manifest(pack: dict[str, Any]) -> dict[str, Any]:
         if not en:
             continue
         audio = str(row.get("audioUrl") or row.get("audio_url") or "").strip()
-        audio_rel = str(row.get("audioRel") or "").strip()
+        audio_rel = normalize_lesson_audio_rel(
+            book, str(row.get("audioRel") or row.get("audio_rel") or "")
+        )
+        start = float(row.get("start") or 0)
+        end = float(row.get("end") or 0)
+        if end > start:
+            timed += 1
         sentences.append(
             {
                 "id": str(row.get("id") if row.get("id") is not None else i),
                 "en": en,
                 "cn": str(row.get("cn") or ""),
-                "start": float(row.get("start") or 0),
-                "end": float(row.get("end") or 0),
+                "start": start,
+                "end": end,
                 "audioUrl": audio,
                 "audioRel": audio_rel,
                 "ready": bool(audio),
@@ -121,6 +146,20 @@ def lesson_to_player_manifest(pack: dict[str, Any]) -> dict[str, Any]:
     title = str(pack.get("title") or f"Lesson {lesson}").strip()
     title_zh = str(pack.get("titleZh") or pack.get("title_zh") or "").strip()
     display = f"{title}" if not title_zh else f"{title} · {title_zh}"
+    has_sentence_audio = any(bool(s.get("audioRel") or s.get("audioUrl")) for s in sentences)
+    has_media = bool(lesson_audio_rel) or has_sentence_audio
+    # live = whole-lesson (or per-sentence) audio + usable timings for seek
+    tap_read = str(pack.get("tapRead") or pack.get("tap_read") or "").strip()
+    if not tap_read:
+        if has_media and timed >= max(1, len(sentences) // 2):
+            tap_read = "live"
+        elif has_media:
+            tap_read = "play_only"
+        else:
+            tap_read = "none"
+    mode = str(pack.get("mode") or "").strip()
+    if not mode:
+        mode = "timeline" if lesson_audio_rel else "segments"
     return {
         "schemaVersion": 1,
         "lessonId": make_nce_doc_id(book, lesson),
@@ -129,14 +168,19 @@ def lesson_to_player_manifest(pack: dict[str, Any]) -> dict[str, Any]:
         "lesson": lesson,
         "title": display,
         "subtitle": f"新概念英语 第{book}册 · Lesson {lesson}",
-        "mode": str(pack.get("mode") or "segments"),
+        "mode": mode,
         "langMode": str(pack.get("langMode") or "bi"),
         "audioUrl": str(pack.get("audioUrl") or ""),
+        "audioRel": lesson_audio_rel,
+        "ossKey": str(pack.get("ossKey") or pack.get("oss_key") or (
+            f"media/reading/{lesson_audio_rel}" if lesson_audio_rel else ""
+        )),
         "sentences": sentences,
         "source": "nce_curriculum",
         "audioReadyCount": sum(1 for s in sentences if s.get("ready")),
         "audioTotal": len(sentences),
-        "hasMedia": False,
+        "hasMedia": has_media,
+        "tapRead": tap_read,
     }
 
 

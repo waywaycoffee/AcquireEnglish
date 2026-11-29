@@ -2,7 +2,7 @@
   "book_id": "nce-book1",
   "book_number": 1,
   "lesson_count_expected": 144,
-  "lesson_count_with_text": 112,
+  "lesson_count_with_text": 131,
   "has_media": false,
   "audio_namespace": "media/reading/nce/nce-book1/audio",
   "lessons": [
@@ -10,21 +10,21 @@
       "seq": 1,
       "lesson": 1,
       "unit": 1,
-      "title": "Excuse me!",
-      "title_zh": "对不起!",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Lesson 1",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/001.json"
     },
     {
       "seq": 2,
       "lesson": 2,
       "unit": 1,
-      "title": "Is this your・..?",
-      "title_zh": "这是你的 吗?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Is this your... ? ix#¢RH---- 13?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 3,
+      "lesson_rel": "lessons/002.json"
     },
     {
       "seq": 3,
@@ -120,11 +120,11 @@
       "seq": 12,
       "lesson": 12,
       "unit": 1,
-      "title": "Whose is this ... ? This is my/your/his/her...",
-      "title_zh": "这 是谁的?这是我的/你的/他的/她的•... Whose is that ...? That is my/your/his/her ...那 是谁的?那是我的/你的/他的/她的...",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Whose is this . . . ? This is my/your/his/her . . .",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/012.json"
     },
     {
       "seq": 13,
@@ -140,11 +140,11 @@
       "seq": 14,
       "lesson": 14,
       "unit": 2,
-      "title": "What colours your...?",
-      "title_zh": "你的 是什么颜色的?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "What colour’s your. ..? #RAY----- BtAReN?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/014.json"
     },
     {
       "seq": 15,
@@ -200,11 +200,11 @@
       "seq": 20,
       "lesson": 20,
       "unit": 2,
-      "title": "Look at them!",
-      "title_zh": "看看他/它们!",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Look at them! 8#h ei!",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 7,
+      "lesson_rel": "lessons/020.json"
     },
     {
       "seq": 21,
@@ -330,28 +330,28 @@
       "seq": 33,
       "lesson": 33,
       "unit": 3,
-      "title": "A fine day",
-      "title_zh": "晴天",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "A fine day fax",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/033.json"
     },
     {
       "seq": 34,
       "lesson": 34,
       "unit": 3,
-      "title": "What arc they doing?",
-      "title_zh": "他们在做什么?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": ". What are they doing? Hi] ita?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/034.json"
     },
     {
       "seq": 35,
       "lesson": 35,
       "unit": 3,
-      "title": "Our village",
-      "title_zh": "我们的村庄",
+      "title": "Lesson 35",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -360,11 +360,11 @@
       "seq": 36,
       "lesson": 36,
       "unit": 3,
-      "title": "Where ...?......",
-      "title_zh": "在哪里?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Where..",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/036.json"
     },
     {
       "seq": 37,
@@ -430,8 +430,8 @@
       "seq": 43,
       "lesson": 43,
       "unit": 4,
-      "title": "Hurry",
-      "title_zh": "叩!快点!",
+      "title": "Lesson 43",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -440,11 +440,11 @@
       "seq": 44,
       "lesson": 44,
       "unit": 4,
-      "title": "Are there any ...?",
-      "title_zh": "有些 吗? Is there any ...?有些 吗?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Are there any.",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 33,
+      "lesson_rel": "lessons/044.json"
     },
     {
       "seq": 45,
@@ -650,18 +650,18 @@
       "seq": 65,
       "lesson": 65,
       "unit": 6,
-      "title": "Not a baby",
-      "title_zh": "不是一个孩子",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Notababy *#—-*KRF",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 28,
+      "lesson_rel": "lessons/065.json"
     },
     {
       "seq": 66,
       "lesson": 66,
       "unit": 6,
-      "title": "What's the time?",
-      "title_zh": "几点钟?",
+      "title": "Lesson 66",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -670,11 +670,11 @@
       "seq": 67,
       "lesson": 67,
       "unit": 6,
-      "title": "The weekend",
-      "title_zh": "周末",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": ". The weekend Ax",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 25,
+      "lesson_rel": "lessons/067.json"
     },
     {
       "seq": 68,
@@ -780,8 +780,8 @@
       "seq": 78,
       "lesson": 78,
       "unit": 7,
-      "title": "When did you・..?",
-      "title_zh": "你什么时候 ?",
+      "title": "Lesson 78",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -820,11 +820,11 @@
       "seq": 82,
       "lesson": 82,
       "unit": 7,
-      "title": "I had ..",
-      "title_zh": "我吃(喝、从事)了",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Thad... BM (WB. MH) To",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/082.json"
     },
     {
       "seq": 83,
@@ -880,11 +880,11 @@
       "seq": 88,
       "lesson": 88,
       "unit": 8,
-      "title": "Lesson 88",
+      "title": "Have you... yet? #734: 7B?",
       "title_zh": "",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "has_text": true,
+      "sentence_count": 26,
+      "lesson_rel": "lessons/088.json"
     },
     {
       "seq": 89,
@@ -1000,11 +1000,11 @@
       "seq": 100,
       "lesson": 100,
       "unit": 9,
-      "title": "He says that .・・ She says that ・・・ They say that...",
-      "title_zh": "他/她/他们说......",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "He says that... She says that... They say that...",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 21,
+      "lesson_rel": "lessons/100.json"
     },
     {
       "seq": 101,
@@ -1030,8 +1030,8 @@
       "seq": 103,
       "lesson": 103,
       "unit": 9,
-      "title": "The French test",
-      "title_zh": "法语考试",
+      "title": "Lesson 103",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -1060,11 +1060,11 @@
       "seq": 106,
       "lesson": 106,
       "unit": 9,
-      "title": "I want you/him/her/them to...",
+      "title": "| want you/him/her/them to...",
       "title_zh": "",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/106.json"
     },
     {
       "seq": 107,
@@ -1080,18 +1080,18 @@
       "seq": 108,
       "lesson": 108,
       "unit": 9,
-      "title": "How do they compare?",
-      "title_zh": "它们的比较级和最高级是什么?",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "How do they compare? G/M LRN RSRETA?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/108.json"
     },
     {
       "seq": 109,
       "lesson": 109,
       "unit": 10,
-      "title": "A good idea",
-      "title_zh": "好主意",
+      "title": "Lesson 109",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -1140,18 +1140,18 @@
       "seq": 114,
       "lesson": 114,
       "unit": 10,
-      "title": "Ive got none.",
-      "title_zh": "我没有。",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "I’ve gotnone. RLF ©",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/114.json"
     },
     {
       "seq": 115,
       "lesson": 115,
       "unit": 10,
-      "title": "Knock, knock!",
-      "title_zh": "敲敲门!",
+      "title": "Lesson 115",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -1200,11 +1200,11 @@
       "seq": 120,
       "lesson": 120,
       "unit": 10,
-      "title": "It had already happened.",
-      "title_zh": "它已经发生了。",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "Ithad already happened. TR ARET",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/120.json"
     },
     {
       "seq": 121,
@@ -1220,8 +1220,8 @@
       "seq": 122,
       "lesson": 122,
       "unit": 11,
-      "title": "Who (whom), which and that",
-      "title_zh": "关系代词",
+      "title": "Lesson 122",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -1370,8 +1370,8 @@
       "seq": 137,
       "lesson": 137,
       "unit": 12,
-      "title": "A pleasant dream",
-      "title_zh": "美好的梦",
+      "title": "Lesson 137",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null
@@ -1380,11 +1380,11 @@
       "seq": 138,
       "lesson": 138,
       "unit": 12,
-      "title": "If...",
-      "title_zh": "如果",
-      "has_text": false,
-      "sentence_count": 0,
-      "lesson_rel": null
+      "title": "if... M8:",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/138.json"
     },
     {
       "seq": 139,
@@ -1400,8 +1400,8 @@
       "seq": 140,
       "lesson": 140,
       "unit": 12,
-      "title": "He wants to know if/why/what/when",
-      "title_zh": "他想知道是否/为什么/什么/什么时候",
+      "title": "Lesson 140",
+      "title_zh": "",
       "has_text": false,
       "sentence_count": 0,
       "lesson_rel": null

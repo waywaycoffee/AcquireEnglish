@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 82,
+  "title": "Thad... BM (WB. MH) To",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Thad... BM (WB. MH) To",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "[==>] Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "HRA AM AM",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "shy)",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "ae",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "dinner",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "a bath",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "a party",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "a lesson",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "a holiday",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "a good time",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p170"
+}
