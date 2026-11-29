@@ -61,6 +61,15 @@ Duration pronunciationEndGraceFor(String text) {
   return Duration(milliseconds: ms);
 }
 
+/// FlutterTts completion can stall on some OEMs; wait long enough for full
+/// guided-lesson narrations (often 15–40s) instead of a fixed 8s cut-off.
+Duration pronunciationSpeakTimeoutFor(String text) {
+  final int len = text.trim().length;
+  // ~10 chars/sec + headroom; guided Chinese lines need well above 8s.
+  final int ms = (8000 + len * 140).clamp(12000, 90000);
+  return Duration(milliseconds: ms);
+}
+
 class WordPronunciationException implements Exception {
   const WordPronunciationException([this.message = '朗读失败，请检查设备 TTS。']);
 
@@ -453,7 +462,9 @@ class WordPronunciationTtsClient {
     _activeSpeakCompleter = completer;
     await _ensureTtsCallSucceeded(_client.speak(normalizedText));
     try {
-      await completer.future.timeout(const Duration(seconds: 8));
+      await completer.future.timeout(
+        pronunciationSpeakTimeoutFor(normalizedText),
+      );
     } on TimeoutException {
       await _client.stop();
     } finally {

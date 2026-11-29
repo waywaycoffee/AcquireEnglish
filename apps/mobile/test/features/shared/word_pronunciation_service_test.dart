@@ -18,6 +18,20 @@ void main() {
     );
   });
 
+  test('pronunciationSpeakTimeoutFor covers long guided narrations', () {
+    expect(pronunciationSpeakTimeoutFor('hi').inSeconds, greaterThanOrEqualTo(12));
+    final String longZh =
+        '今天我们学一个很常用的语块：it turns out。它常用来表达「结果发现」「原来是」。听我先示范一遍。';
+    expect(
+      pronunciationSpeakTimeoutFor(longZh).inSeconds,
+      greaterThan(8),
+    );
+    expect(
+      pronunciationSpeakTimeoutFor(longZh * 4).inSeconds,
+      lessThanOrEqualTo(90),
+    );
+  });
+
   test('uses native Android TTS channel before plugin fallback', () async {
     const MethodChannel channel = MethodChannel('test_native_tts');
     final List<MethodCall> calls = <MethodCall>[];

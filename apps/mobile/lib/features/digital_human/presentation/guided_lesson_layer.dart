@@ -221,6 +221,41 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     } catch (_) {}
   }
 
+  String _ttsLanguageFor(String text) {
+    return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
+  }
+
+  Future<void> _speakUtterance(String text, {String? recordedUrl}) async {
+    final String spoken = text.trim();
+    if (spoken.isEmpty) return;
+    await ref.read(wordPronunciationServiceProvider).speak(
+          spoken,
+          language: _ttsLanguageFor(spoken),
+          recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
+              ? null
+              : recordedUrl.trim(),
+        );
+  }
+
+  bool _shouldAutoSpeakDemo(DhSegment seg) {
+    final String demo = seg.demoText.trim();
+    if (demo.isEmpty) return false;
+    final String narration = seg.narration.trim();
+    final bool promised = narration.contains('示范') ||
+        narration.contains('听我先') ||
+        narration.contains('请听我') ||
+        narration.toLowerCase().contains('listen');
+    if (promised) return true;
+    final String narrationLower = narration.toLowerCase();
+    final String demoLower = demo.toLowerCase();
+    // Shadow/quiz: skip second pass when narration already ends on the model.
+    if (seg.kind == 'shadow' || seg.kind == 'quiz') {
+      return !narrationLower.endsWith(demoLower);
+    }
+    // Explain nodes: speak demo when it is not already inside narration.
+    return narrationLower != demoLower && !narrationLower.contains(demoLower);
+  }
+
   Future<void> _speakDemo() async {
     final DhSegment? seg = _current;
     final String text = (seg?.demoText.isNotEmpty ?? false)
@@ -229,7 +264,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (text.trim().isEmpty || _speaking) return;
     setState(() => _speaking = true);
     try {
-      await ref.read(wordPronunciationServiceProvider).speak(text);
+      await _speakUtterance(text, recordedUrl: seg?.demoAudioUrl);
     } catch (_) {
       // Local TTS may be unavailable; text board remains usable.
     } finally {
@@ -237,7 +272,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     }
   }
 
-  Future<void> _speakNarration() async {
+  /// Voice-first segment driver: narration → demo (if promised/available) →
+  /// open mic for shadow/quiz, or auto-advance after a 示范 handoff.
+  Future<void> _speakNarration({bool chain = true}) async {
     final DhSegment? seg = _current;
     if (seg == null) return;
     final String spoken = seg.narration.trim().isNotEmpty
@@ -248,10 +285,43 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (spoken.isEmpty || _speaking) return;
     setState(() => _speaking = true);
     try {
-      await ref.read(wordPronunciationServiceProvider).speak(spoken);
+      await _speakUtterance(spoken);
     } catch (_) {
     } finally {
       if (mounted) setState(() => _speaking = false);
+    }
+    if (!chain || !mounted) return;
+    await _continueAfterNarration(seg);
+  }
+
+  Future<void> _continueAfterNarration(DhSegment seg) async {
+    if (!mounted || !identical(seg, _current)) return;
+
+    final bool promisedDemo = seg.narration.contains('示范') ||
+        seg.narration.contains('听我先') ||
+        seg.narration.contains('请听我');
+    bool playedDemo = false;
+    if (_shouldAutoSpeakDemo(seg)) {
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      if (!mounted || !identical(seg, _current) || _speaking) return;
+      await _speakDemo();
+      playedDemo = true;
+    }
+
+    if (!mounted || !identical(seg, _current)) return;
+
+    if (seg.needsResponse) {
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      if (!mounted || !identical(seg, _current) || _speaking) return;
+      await _onPractice();
+      return;
+    }
+
+    // 「听我先示范一遍」 must not stall on an explain node after the demo.
+    if (promisedDemo && (playedDemo || seg.demoText.trim().isNotEmpty)) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (!mounted || !identical(seg, _current) || _speaking) return;
+      await _advance();
     }
   }
 
@@ -644,7 +714,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         ],
         const SizedBox(height: 18),
         OutlinedButton.icon(
-          onPressed: _speaking ? null : () => unawaited(_speakNarration()),
+          onPressed: _speaking
+              ? null
+              : () => unawaited(_speakNarration(chain: false)),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppDesignTokens.textPrimary,
             side: BorderSide(color: AppDesignTokens.borderGray),
