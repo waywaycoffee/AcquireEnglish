@@ -4046,11 +4046,21 @@ class AcquireApiClient {
 
   Future<Map<String, dynamic>?> readingIllustrationsManifest({
     required String docId,
+    String title = '',
+    String titleZh = '',
+    String sourcePath = '',
+    String sourceLabel = '',
   }) async {
     try {
       final Response<dynamic> response = await _dio.get(
         Endpoints.readingIllustrationsManifest,
-        queryParameters: <String, dynamic>{'doc_id': docId.trim()},
+        queryParameters: <String, dynamic>{
+          'doc_id': docId.trim(),
+          if (title.trim().isNotEmpty) 'title': title.trim(),
+          if (titleZh.trim().isNotEmpty) 'title_zh': titleZh.trim(),
+          if (sourcePath.trim().isNotEmpty) 'source_path': sourcePath.trim(),
+          if (sourceLabel.trim().isNotEmpty) 'source_label': sourceLabel.trim(),
+        },
         options: Options(
           receiveTimeout: const Duration(seconds: 40),
           extra: const <String, Object>{

@@ -110,8 +110,11 @@ int? parseRomanNumeral(String raw) {
 int? parseReadingChapterIndex(String text) {
   final String trimmed = text.trimLeft();
   if (trimmed.isEmpty) return null;
+  // Dart rejects (?im) inline flags ("Invalid group"). Flags belong on the constructor.
   final RegExp re = RegExp(
-    r'(?im)^(chapter|chapitre)\s+([IVXLCDM]+|\d+)\b',
+    r'^(chapter|chapitre)\s+([IVXLCDM]+|\d+)\b',
+    caseSensitive: false,
+    multiLine: true,
   );
   final RegExpMatch? m = re.firstMatch(trimmed);
   if (m == null) return null;

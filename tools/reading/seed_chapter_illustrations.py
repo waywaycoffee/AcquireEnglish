@@ -49,6 +49,25 @@ def doc_slug(doc_id: str) -> str:
     return f"{safe}-{digest}" if safe else digest
 
 
+def catalog_stable_doc_id(source_id: str) -> str:
+    """Same as ReadingCatalogEntry.stableDocId / API catalog_stable_doc_id."""
+    digest = hashlib.sha1((source_id or "").encode("utf-8")).hexdigest()[:16]
+    return f"catalog_{digest}"
+
+
+def index_alias_ids(doc_id: str) -> list[str]:
+    """Shelf ids that should point at this package in index.json."""
+    sid = (doc_id or "").strip()
+    if not sid:
+        return []
+    out = [sid, catalog_stable_doc_id(sid)]
+    if sid.startswith("se:"):
+        path = sid[3:]
+        if path:
+            out.append(catalog_stable_doc_id(f"se-new:{path}"))
+    return out
+
+
 def http_bytes(url: str, timeout: float = 90) -> bytes:
     req = urllib.request.Request(
         url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
@@ -276,6 +295,7 @@ def seed_book(book: dict, out_dir: Path) -> dict:
         "doc_id": doc_id,
         "slug": slug,
         "title": book.get("title") or "",
+        "title_zh": book.get("title_zh") or "",
         "source": source,
         "license": book.get("license") or "Public domain",
         "updated": time.time(),
@@ -341,7 +361,9 @@ def main() -> int:
             ill_root = out / "reading" / "illustrations" / slug
             mf = ill_root / "manifest.json"
             if mf.is_file():
-                index[r["doc_id"]] = json.loads(mf.read_text(encoding="utf-8"))
+                payload = json.loads(mf.read_text(encoding="utf-8"))
+                for alias in index_alias_ids(str(r["doc_id"])):
+                    index[alias] = payload
     idx_path = out / "reading" / "illustrations" / "index.json"
     idx_path.parent.mkdir(parents=True, exist_ok=True)
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")

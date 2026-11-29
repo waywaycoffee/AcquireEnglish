@@ -33,8 +33,17 @@ Assets land at `media/reading/illustrations/{slug}/manifest.json` + `chNN.jpg|pn
 App: `GET /api/reading/illustrations/manifest?doc_id=` — reader shows a chapter
 header illustration on the first page of each chapter (graceful skip if missing).
 
-Proof books today: `se:l-frank-baum/the-wonderful-wizard-of-oz`,
-`se:lewis-carroll/alices-adventures-in-wonderland`.
+Shelf docs store `catalog_<sha1(se:author/slug)[:16]>` (`stableDocId`), not the
+`se:` id. The API maps that hash, a `se-new:` hash, `title` / `title_zh`, or a
+`source_path` that contains the Standard Ebooks path back to the package.
+Optional query: `title`, `title_zh`, `source_path`, `source_label`.
+
+Proof books today: `se:l-frank-baum/the-wonderful-wizard-of-oz` (绿野仙踪,
+`catalog_00e44c299d02edf8`), `se:lewis-carroll/alices-adventures-in-wonderland`
+(爱丽丝漫游奇境, `catalog_8d5085e17de88ad3`).
+
+EPUB import still drops `<img>` via `parseEpubImport`; chapter banners for these
+two books come from the seeded package, not from the EPUB itself.
 
 ## Long novels (绿野仙踪 class)
 

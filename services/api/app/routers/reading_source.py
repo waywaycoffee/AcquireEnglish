@@ -156,9 +156,25 @@ async def seed_classic_covers():
 
 
 @router.get('/illustrations/manifest')
-async def illustrations_manifest(doc_id: str = Query(..., min_length=1, max_length=220)):
-    """Chapter illustration manifest for a reading doc (ECS cache)."""
-    manifest = ill_svc.load_manifest(doc_id)
+async def illustrations_manifest(
+    doc_id: str = Query(..., min_length=1, max_length=220),
+    title: str = Query('', max_length=300),
+    title_zh: str = Query('', max_length=120),
+    source_path: str = Query('', max_length=400),
+    source_label: str = Query('', max_length=160),
+):
+    """Chapter illustration manifest for a reading doc (ECS cache).
+
+    Shelf rows use ``catalog_<sha1>`` of the Standard Ebooks id. Those, plus
+    title / title_zh / source_path, resolve to the seeded ``se:`` package.
+    """
+    manifest = ill_svc.load_manifest(
+        doc_id,
+        title=title,
+        title_zh=title_zh,
+        source_path=source_path,
+        source_label=source_label,
+    )
     if manifest is None:
         raise HTTPException(404, 'Chapter illustrations not available for this book')
     return manifest

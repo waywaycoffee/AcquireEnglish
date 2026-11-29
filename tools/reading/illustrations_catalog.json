@@ -3,6 +3,7 @@
     {
       "doc_id": "se:l-frank-baum/the-wonderful-wizard-of-oz",
       "title": "The Wonderful Wizard of Oz",
+      "title_zh": "绿野仙踪",
       "license": "Public domain (US). Illustrations W.W. Denslow (1900), via Wikimedia Commons.",
       "source": "wikimedia_commons",
       "gutenberg_html": "https://www.gutenberg.org/cache/epub/55/pg55-images.html",
@@ -25,6 +26,7 @@
     {
       "doc_id": "se:lewis-carroll/alices-adventures-in-wonderland",
       "title": "Alice's Adventures in Wonderland",
+      "title_zh": "爱丽丝漫游奇境",
       "license": "Public domain (US). Illustrations John Tenniel (1865), via Wikimedia Commons.",
       "source": "wikimedia_commons",
       "gutenberg_html": "https://www.gutenberg.org/cache/epub/11/pg11-images.html",
