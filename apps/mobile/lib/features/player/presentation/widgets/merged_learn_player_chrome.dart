@@ -47,6 +47,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
     this.onSpeedSelected,
     this.searchController,
     this.onSearchChanged,
+    this.onOpenSubtitleSearch,
     this.showSearch = true,
     this.isVip = false,
     super.key,
@@ -88,6 +89,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
   final ValueChanged<String>? onSpeedSelected;
   final TextEditingController? searchController;
   final ValueChanged<String>? onSearchChanged;
+  final VoidCallback? onOpenSubtitleSearch;
   final bool showSearch;
   final bool isVip;
 
@@ -124,6 +126,7 @@ class MergedLearnPlayerChrome extends StatelessWidget {
                 colors: colors,
                 controller: searchController,
                 onChanged: onSearchChanged,
+                onOpen: onOpenSubtitleSearch,
               ),
               const SizedBox(height: 8),
             ],
@@ -189,11 +192,13 @@ class _SearchRow extends StatelessWidget {
     required this.colors,
     this.controller,
     this.onChanged,
+    this.onOpen,
   });
 
   final StudyShellColors colors;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -213,6 +218,8 @@ class _SearchRow extends StatelessWidget {
             child: TextField(
               controller: controller,
               onChanged: onChanged,
+              readOnly: onOpen != null,
+              onTap: onOpen,
               style: TextStyle(
                 color: colors.textPrimary,
                 fontSize: 13,
@@ -230,7 +237,7 @@ class _SearchRow extends StatelessWidget {
               ),
             ),
           ),
-          Icon(Icons.tune_rounded, size: 18, color: colors.accent),
+          if (onOpen != null) Icon(Icons.chevron_right, size: 18, color: colors.accent),
         ],
       ),
     );
