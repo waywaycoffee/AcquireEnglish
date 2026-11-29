@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import JSONResponse
 
@@ -15,7 +17,9 @@ async def get_catalog(
     kind: str | None = Query(None, description="word | pattern | foundation"),
     refresh: bool = Query(False),
 ) -> dict:
-    return sb.build_catalog(kind=kind, refresh=refresh)
+    # Scanning stays off the event loop so a cold index build cannot stall
+    # health checks or a graceful shutdown.
+    return await asyncio.to_thread(sb.build_catalog, kind=kind, refresh=refresh)
 
 
 @router.get("/books/{book_id}")
@@ -30,4 +34,6 @@ async def get_book(book_id: str) -> JSONResponse:
     body = dict(payload)
     body.setdefault("id", book_id)
     body["builtin"] = False
+    # Jacket is a sidecar; do not persist it back into the word-list file.
+    body["coverUrl"] = sb.cover_url_for_book(str(body.get("id") or book_id))
     return JSONResponse(body)

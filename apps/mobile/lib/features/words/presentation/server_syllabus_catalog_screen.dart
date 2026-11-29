@@ -64,9 +64,10 @@ class _ServerSyllabusCatalogScreenState
       });
     } catch (e) {
       if (!mounted || version != _requestVersion) return;
+      debugPrint('加载云端书库失败：$e');
       setState(() {
         _loading = false;
-        _error = '加载云端书库失败：$e';
+        _error = '书库暂时不可用，请稍后重试';
       });
     }
   }
@@ -206,7 +207,14 @@ class _ServerSyllabusCatalogScreenState
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          Text(_error!, textAlign: TextAlign.center),
+                          Text(
+                            _error!,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontSize: 14,
+                            ),
+                          ),
                           const SizedBox(height: 12),
                           FilledButton(
                             onPressed: () => unawaited(_load(refresh: true)),

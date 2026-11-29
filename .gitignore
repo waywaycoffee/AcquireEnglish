@@ -152,3 +152,6 @@ services/api/media/reading/tapbooks/
 
 # EchoFlow / nce-flow upstream clone (player extracted under tools/nce_flow/player)
 tools/nce_flow/upstream/
+
+# Generated syllabus catalog index (rebuilt from book JSON on the API host)
+services/api/data/syllabus/.catalog-index.json
