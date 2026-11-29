@@ -126,6 +126,8 @@ class TodayJourneyStore {
   Box<String>? get _prefs =>
       Hive.isBoxOpen('prefs') ? Hive.box<String>('prefs') : null;
 
+  bool get canPersist => Hive.isBoxOpen('prefs');
+
   Map<String, Object?> _read() {
     final Map<String, Object?>? hit = _cached;
     if (hit != null) return hit;
