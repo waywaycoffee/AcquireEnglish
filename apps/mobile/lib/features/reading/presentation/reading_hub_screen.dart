@@ -34,6 +34,7 @@ import '../data/reading_netdisk_import.dart';
 import '../data/reading_pdf_import.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
+import '../domain/reading_slice_splitter.dart';
 import 'reading_home_categories_view.dart';
 import 'reading_book_prep_provider.dart';
 import 'reading_cold_start.dart';
@@ -425,7 +426,11 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
       );
       if (!allowed || !context.mounted) return;
     }
-    unawaited(context.push('/reading/${Uri.encodeComponent(doc.id)}'));
+    final String id = Uri.encodeComponent(doc.id);
+    final String location = isReadingSeriesCandidate(doc)
+        ? '/reading/$id?full=1'
+        : '/reading/$id';
+    unawaited(context.push(location));
   }
 
   Future<void> _importFile(BuildContext context, WidgetRef ref) async {

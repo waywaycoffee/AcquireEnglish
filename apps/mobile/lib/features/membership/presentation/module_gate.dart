@@ -61,6 +61,15 @@ class _ModuleGateState extends ConsumerState<ModuleGate> {
       });
       return;
     }
+    if (isModuleUnlockCached(widget.moduleCode)) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _allowed = true;
+        _error = null;
+      });
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
@@ -92,7 +101,12 @@ class _ModuleGateState extends ConsumerState<ModuleGate> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        backgroundColor: AppDesignTokens.softWhite,
+        body: Center(
+          child: CircularProgressIndicator(color: AppDesignTokens.navAccent),
+        ),
+      );
     }
     if (_allowed) return widget.child;
     final String title =

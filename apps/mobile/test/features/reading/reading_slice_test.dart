@@ -141,6 +141,30 @@ void main() {
       );
     });
 
+    test('skips copyright / preface so slice 1 starts at Chapter 1', () {
+      final String front = <String>[
+        'ISBN 0-590-35340-3',
+        _paragraph(120, seed: 'meta'),
+        'Printed in U.S.A.',
+        _paragraph(80, seed: 'blurb'),
+      ].join('\n\n');
+      final String body = <String>[
+        'Chapter 1',
+        for (int i = 0; i < 6; i++) _paragraph(90, seed: 'c1'),
+        'Chapter 2',
+        for (int i = 0; i < 6; i++) _paragraph(90, seed: 'c2'),
+      ].join('\n\n');
+      final String text = '$front\n\n$body';
+      final List<ReadingSeriesSlice> slices = splitReadingSeries(
+        seriesId: 'hp',
+        title: 'HP',
+        rawText: text,
+      );
+      expect(slices.first.plainText, startsWith('Chapter 1'));
+      expect(slices.first.plainText.contains('ISBN'), isFalse);
+      expect(slices.first.chapterRef, startsWith('Chapter 1'));
+    });
+
     test('offset → slice index', () {
       final List<ReadingSeriesSlice> slices = splitReadingSeries(
         seriesId: 'b',
