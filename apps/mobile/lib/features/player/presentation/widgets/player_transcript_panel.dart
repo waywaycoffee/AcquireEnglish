@@ -30,6 +30,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
     this.isLineBookmarked,
     required this.onLoopFromLine,
     required this.onDictationLine,
+    required this.onPracticeLine,
     required this.onAiExplain,
     this.loopingLineIndex,
     required this.isPlaying,
@@ -100,6 +101,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
   final bool Function(int index)? isLineBookmarked;
   final ValueChanged<int> onLoopFromLine;
   final ValueChanged<int> onDictationLine;
+  final ValueChanged<int> onPracticeLine;
   final ValueChanged<int> onAiExplain;
   final int? loopingLineIndex;
   final bool isPlaying;
@@ -196,6 +198,7 @@ class _PlayerTranscriptPanelState extends State<PlayerTranscriptPanel> {
       isLineBookmarked: widget.isLineBookmarked,
       onLoopFromLine: widget.onLoopFromLine,
       onDictationLine: widget.onDictationLine,
+      onPracticeLine: widget.onPracticeLine,
       onAiExplain: widget.onAiExplain,
       loopingLineIndex: widget.loopingLineIndex,
       isPlaying: widget.isPlaying,
