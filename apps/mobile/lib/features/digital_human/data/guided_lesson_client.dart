@@ -69,8 +69,8 @@ class GuidedLessonClient {
     final Object? items = map['items'];
     if (items is! List) return const <Map<String, dynamic>>[];
     return items
-        .whereType<Map>()
-        .map((Map row) => Map<String, dynamic>.from(row))
+        .whereType<Map<Object?, Object?>>()
+        .map(Map<String, dynamic>.from)
         .toList(growable: false);
   }
 
