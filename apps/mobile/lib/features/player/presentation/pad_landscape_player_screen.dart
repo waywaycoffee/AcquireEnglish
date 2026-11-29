@@ -3561,6 +3561,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                       isLineBookmarked: _isLineBookmarked,
                                       onLoopFromLine: _handleLoopFromLine,
                                       onDictationLine: _handleDictationLine,
+                                      onPracticeLine: _handlePracticeLine,
                                       onAiExplain: _handleAiExplain,
                                       onAssessLine: _handleAssessLine,
                                       pronunciationUnavailableReasonForLine:
@@ -3638,6 +3639,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                       onBookmarkLine: (_) {},
                                       onLoopFromLine: (_) {},
                                       onDictationLine: (_) {},
+                                      onPracticeLine: (_) {},
                                       onAiExplain: (_) {},
                                       onPronounce: _stopVideo,
                                       showAiGenerateSubtitles: true,
@@ -4822,6 +4824,14 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     _showMessage('已加入听写练习');
   }
 
+  void _handlePracticeLine(int index) {
+    setState(() {
+      state.selectLine(index);
+    });
+    _seekToActiveLine();
+    _showMessage('已进入本句练习');
+  }
+
   void _handleAiExplain(int index) {
     if (index < 0 || index >= state.lines.length) {
       return;
@@ -4956,6 +4966,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                 isLineBookmarked: _isLineBookmarked,
                 onLoopFromLine: _handleLoopFromLine,
                 onDictationLine: _handleDictationLine,
+                onPracticeLine: _handlePracticeLine,
                 onAiExplain: _handleAiExplain,
                 onRegenerateAiLine: _usingAiSubtitles
                     ? _handleRegenerateAiLine

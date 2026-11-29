@@ -4322,30 +4322,41 @@ class PadPortraitPlayerScreenState
                           lines: state.lines,
                         );
                         if (!mounted || action == null) return;
-                        final List<String> parts = action.split(':');
-                        final int? lineIndex =
-                            parts.length > 1 ? int.tryParse(parts[1]) : null;
-                        if (lineIndex != null &&
-                            lineIndex >= 0 &&
-                            lineIndex < state.lines.length) {
-                          setState(() => state.activeLineIndex = lineIndex);
-                        }
-                        if (parts.first == 'dictation') {
-                          if (!await _allowVideoMemberFeature() || !mounted) {
-                            return;
-                          }
-                          setState(() {
-                            _dictationPracticeOn = true;
-                            _studyTab = StudyModeTab.dictation;
-                          });
-                          _showMessage('已进入听写练习');
-                        } else if (parts.first == 'practice') {
-                          if (state.hasLines) {
-                            _enterShadowingMode();
+                        if (action == 'dictation' ||
+                            action.startsWith('dictation:')) {
+                          final int? lineIndex = action.contains(':')
+                              ? int.tryParse(action.split(':').last)
+                              : null;
+                          if (lineIndex != null &&
+                              lineIndex >= 0 &&
+                              lineIndex < state.lines.length) {
+                            _handleDictationLine(lineIndex);
                           } else {
-                            _showMessage('当前没有可跟读的字幕');
+                            if (!await _allowVideoMemberFeature() || !mounted) {
+                              return;
+                            }
+                            setState(() {
+                              _dictationPracticeOn = true;
+                              _studyTab = StudyModeTab.dictation;
+                            });
+                            _showMessage('已进入听写练习');
                           }
-                        } else if (parts.first == 'vocab') {
+                        } else if (action == 'practice' ||
+                            action.startsWith('practice:')) {
+                          final int? lineIndex = action.contains(':')
+                              ? int.tryParse(action.split(':').last)
+                              : null;
+                          if (lineIndex != null &&
+                              lineIndex >= 0 &&
+                              lineIndex < state.lines.length) {
+                            _handlePracticeLine(lineIndex);
+                          } else if (state.hasLines) {
+                            _handlePracticeLine(state.activeLineIndex);
+                          } else {
+                            setState(() => _studyTab = StudyModeTab.practice);
+                            _showMessage('已进入练习');
+                          }
+                        } else if (action == 'vocab') {
                           if (!context.mounted) return;
                           context.push(
                             SubtitleVocabFreqScreen.route,
@@ -4737,6 +4748,7 @@ class PadPortraitPlayerScreenState
             isLineBookmarked: _isLineBookmarked,
             onLoopFromLine: _handleLoopFromLine,
             onDictationLine: _handleDictationLine,
+            onPracticeLine: _handlePracticeLine,
             onAiExplain: _handleAiExplain,
             onAssessLine: _handleAssessLine,
             pronunciationUnavailableReasonForLine:
@@ -4814,6 +4826,7 @@ class PadPortraitPlayerScreenState
             onBookmarkLine: (_) {},
             onLoopFromLine: (_) {},
             onDictationLine: (_) {},
+            onPracticeLine: (_) {},
             onAiExplain: (_) {},
             onPronounce: _stopVideo,
             showAiGenerateSubtitles: true,
@@ -7117,6 +7130,15 @@ class PadPortraitPlayerScreenState
     }());
   }
 
+  void _handlePracticeLine(int index) {
+    setState(() {
+      state.selectLine(index);
+      _studyTab = StudyModeTab.practice;
+    });
+    _seekToActiveLine();
+    _showMessage('已进入本句练习');
+  }
+
   void _handleAiExplain(int index) {
     if (index < 0 || index >= state.lines.length) {
       return;
@@ -7280,6 +7302,7 @@ class PadPortraitPlayerScreenState
                 isLineBookmarked: _isLineBookmarked,
                 onLoopFromLine: _handleLoopFromLine,
                 onDictationLine: _handleDictationLine,
+                onPracticeLine: _handlePracticeLine,
                 onAiExplain: _handleAiExplain,
                 onRegenerateAiLine: _usingAiSubtitles
                     ? _handleRegenerateAiLine
