@@ -22,7 +22,7 @@ const META = {
   id: 'word-guard-forest',
   title: 'Word Guard Forest',
   zh: '单词守卫森林',
-  hint: '答对开火 · 答错放怪',
+  hint: '守塔开火 · 答对强化火力',
   enHint: 'Correct = fire · Wrong = spawn',
 };
 const canvas = document.querySelector('canvas');
@@ -185,7 +185,6 @@ canvas.addEventListener('pointerdown', e => {
   const p = pointer(e);
   if (p.x > 302 && p.y < 58) { muted = !muted; return; }
   if (hostDriven) {
-    // Aim only; combat is driven by Flutter quiz.
     activePointer = e.pointerId;
     canvas.setPointerCapture(e.pointerId);
     px = p.x; py = p.y;
@@ -214,7 +213,9 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
     if (e.pointerId === activePointer) activePointer = null;
   });
 
-let explosions = [], turret, enemies, bullets, cards, choices, wave, waveTime, spawned, fire, health, power, rate, spread, kills, upgrades;
+let explosions = [], turret, enemies, bullets, cards, choices, wave, waveTime, spawned, fire, health, power, rate, spread, kills, upgrades, boostT = 0;
+const HOST_FIRE_BASE = 0.62;
+const HOST_FIRE_BOOST = 0.12;
 
 function init() {
   explosions = [];
@@ -233,6 +234,7 @@ function init() {
   spread = 1;
   kills = 0;
   upgrades = 0;
+  boostT = 0;
 }
 
 function input(p, down) {
@@ -261,7 +263,7 @@ function snapshot() {
 }
 
 function hud() {
-  if (hostDriven) return T('屏障 ♥', 'HP ♥') + health + '   ' + T('击退 ', 'KILLS ') + kills;
+  if (hostDriven) return T('波次 ', 'WAVE ') + wave + '   ♥' + health + '   ' + T('击杀 ', 'KILLS ') + kills;
   return T('波次 ', 'WAVE ') + wave + '/10   ♥' + health + '   ' + T('击杀 ', 'KILLS ') + kills;
 }
 
@@ -312,19 +314,29 @@ function damageNearest(dmg) {
   }
 }
 
+function advanceWave() {
+  wave++;
+  waveTime = 0;
+  spawned = 0;
+  pop(T('新一波 ', 'WAVE ') + wave);
+  notifyHost('wave', snapshot());
+}
+
 function update(dt) {
   for (const ex of explosions) ex.t += dt;
   explosions = explosions.filter(ex => ex.t < .4);
   if (choices && !hostDriven) return;
 
-  if (!hostDriven) {
+  if (phase === 'playing') {
     waveTime += dt;
     fire -= dt;
+    boostT = Math.max(0, boostT - dt);
     while (spawned < 5 + wave && waveTime >= spawned * .42) {
       spawnEnemy();
     }
+    const interval = hostDriven ? (boostT > 0 ? HOST_FIRE_BOOST : HOST_FIRE_BASE) : rate;
     if (fire <= 0) {
-      fire = rate;
+      fire = interval;
       fireVolley();
     }
   }
@@ -355,12 +367,15 @@ function update(dt) {
     } else if (e.y >= 548) {
       e.dead = true;
       hit();
+      health--;
+      pop(T('漏怪!', 'LEAK!'), e.x, e.y - 16, '#ff8a80');
       if (hostDriven) {
-        // Flutter owns barrier HP; creepers that leak only give visual feedback.
-        pop(T('漏怪!', 'LEAK!'), e.x, e.y - 16, '#ff8a80');
-        notifyHost('leak', { health });
+        notifyHost('leak', snapshot());
+        if (health <= 0) {
+          end(false, T('森林屏障破碎', 'Forest barrier broken'));
+          return;
+        }
       } else {
-        health--;
         notifyHost('barrier', { health });
         if (health <= 0) {
           end(false, T('森林屏障破碎', 'Forest barrier broken'));
@@ -387,11 +402,10 @@ function update(dt) {
         end(true, T('十波守住了星港', 'Starport defended'));
         return;
       }
-      wave++;
-      waveTime = 0;
-      spawned = 0;
-      pop(T('新一波 ', 'WAVE ') + wave);
+      advanceWave();
     }
+  } else if (phase === 'playing' && waveTime >= 6 && spawned >= 5 + wave && !enemies.length) {
+    advanceWave();
   }
 }
 
@@ -557,20 +571,24 @@ window.AcquireWordGuard = {
   enableHost() {
     hostDriven = true;
     restart();
+    wave = 1;
     health = 10;
     phase = 'playing';
     choices = false;
-    // Seed a couple of distant creepers so the lane feels alive.
+    waveTime = 0;
+    spawned = 0;
     spawnEnemy(0);
     spawnEnemy(1);
+    spawnEnemy(2);
     notifyHost('ready', snapshot());
   },
   onCorrect() {
     if (phase !== 'playing') start();
     wake();
-    damageNearest(power + 1);
-    // Keep pressure light: maybe spawn a far creeper occasionally.
-    if (enemies.length < 2 && Math.random() < 0.35) spawnEnemy(0);
+    boostT = 1.35;
+    damageNearest(power + 2);
+    score += 15;
+    pop(T('火力强化!', 'BOOST!'), 180, 248, '#8fe6bd');
     notifyHost('correct', snapshot());
   },
   onWrong() {
@@ -578,9 +596,10 @@ window.AcquireWordGuard = {
     wake();
     spawnEnemy(2);
     spawnEnemy(1);
+    spawnEnemy(0);
+    for (const e of enemies) e.speed = Math.min(120, e.speed * 1.18);
     hit();
     pop(T('怪潮来袭!', 'INCOMING!'), 180, 260, '#ff8a80');
-    // Barrier HP is synced from Flutter via setHealth — do not self-chip here.
     notifyHost('wrong', snapshot());
   },
   setHealth(h) {

@@ -40,6 +40,7 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   static const int defaultWordCount = 12;
   static const int barrierMax = 100;
   static const int wrongPenalty = 10;
+  static const int leakPenalty = 9;
   static const String webAsset = 'assets/webview/word_guard/index.html';
 
   @override
@@ -69,6 +70,8 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   bool _arenaReady = false;
   bool _useWebArena = true;
   bool _hostEnabled = false;
+  int _arenaWave = 1;
+  int _arenaKills = 0;
 
   WordGuardCard? get _current =>
       _deck.isEmpty || _index >= _deck.length ? null : _deck[_index];
@@ -123,16 +126,72 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   }
 
   void _onArenaHostMessage(JavaScriptMessage message) {
-    // Host events are informational; Flutter remains source of truth for barrier.
     try {
       final Object? raw = jsonDecode(message.message);
       if (raw is! Map) return;
       final String type = '${raw['type'] ?? ''}';
-      if (type == 'ready' && mounted) {
-        setState(() => _arenaReady = true);
-        unawaited(_syncArenaHealth());
+      if (!mounted) return;
+
+      void applySnapshot(Map<dynamic, dynamic> map) {
+        final Object? w = map['wave'];
+        final Object? k = map['kills'];
+        if (w is num) _arenaWave = w.toInt();
+        if (k is num) _arenaKills = k.toInt();
+      }
+
+      switch (type) {
+        case 'ready':
+          applySnapshot(raw);
+          setState(() => _arenaReady = true);
+          unawaited(_syncArenaHealth());
+        case 'leak':
+          applySnapshot(raw);
+          unawaited(_onArenaLeak());
+        case 'wave':
+        case 'kills':
+        case 'correct':
+        case 'wrong':
+          applySnapshot(raw);
+          setState(() {});
+        case 'lost':
+          unawaited(_finish(cleared: false));
+        case 'barrier':
+          final Object? h = raw['health'];
+          if (h is num) {
+            final int next = (h.toDouble() * WordGuardPlayScreen.barrierMax / 10)
+                .round()
+                .clamp(0, WordGuardPlayScreen.barrierMax);
+            setState(() => _barrier = next);
+          }
+        default:
+          break;
       }
     } catch (_) {}
+  }
+
+  Future<void> _onArenaLeak() async {
+    if (!mounted) return;
+    final bool shielded = await ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .consumeItem(WordGuardItemId.shieldCharm);
+    if (!mounted) return;
+    setState(() {
+      if (!shielded) {
+        _barrier = (_barrier - WordGuardPlayScreen.leakPenalty)
+            .clamp(0, WordGuardPlayScreen.barrierMax);
+        _laneProgress = (_laneProgress + 1).clamp(0, 5);
+      }
+    });
+    if (shielded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('护盾符抵消了一次漏怪')),
+      );
+    }
+    await _syncArenaHealth();
+    if (!mounted) return;
+    if (_barrier <= 0) {
+      await _finish(cleared: false);
+    }
   }
 
   String _allyJsKey(WordGuardPetId id) => switch (id) {
@@ -392,7 +451,6 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
           const SnackBar(content: Text('护盾符抵消了一次答错')),
         );
       } else {
-        // Shield absorbed — no spawn / barrier VFX in the OpenGame shell.
         unawaited(_runArena('onWrong()'));
         unawaited(_syncArenaHealth());
       }
@@ -502,53 +560,75 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
           ? const Center(child: CircularProgressIndicator())
           : _loadError != null
               ? _ErrorBody(message: _loadError!)
-              : SafeArea(
-                  child: Column(
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                        child: _HudBar(
-                          barrier: _barrier,
-                          barrierMax: WordGuardPlayScreen.barrierMax,
-                          index: _index,
-                          total: _deck.length,
-                          shields: ref
-                              .watch(wordGuardCollectiblesProvider)
-                              .itemCount(WordGuardItemId.shieldCharm),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 5,
-                        child: _useWebArena && _arenaController != null
-                            ? _OpenGameArena(
-                                controller: _arenaController!,
-                                ready: _arenaReady,
-                              )
-                            : _ForestArena(
-                                laneProgress: _laneProgress,
-                                ally: petDef(
-                                  ref
-                                      .watch(wordGuardCollectiblesProvider)
-                                      .equippedPet,
+              : LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    final double skillH =
+                        (constraints.maxHeight * 0.38).clamp(200.0, 280.0);
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        Positioned.fill(
+                          bottom: skillH,
+                          child: _useWebArena && _arenaController != null
+                              ? _OpenGameArena(
+                                  controller: _arenaController!,
+                                  ready: _arenaReady,
+                                )
+                              : _ForestArena(
+                                  laneProgress: _laneProgress,
+                                  ally: petDef(
+                                    ref
+                                        .watch(wordGuardCollectiblesProvider)
+                                        .equippedPet,
+                                  ),
                                 ),
-                              ),
-                      ),
-                      Expanded(
-                        flex: 6,
-                        child: _QuizPanel(
-                          kind: _quizKind,
-                          promptLemma: _current?.lemma ?? '',
-                          options: _options,
-                          speaking: _speaking,
-                          picked: _picked,
-                          pickedCorrect: _pickedCorrect,
-                          locked: _answering,
-                          onPlay: () => unawaited(_speakCurrent()),
-                          onPick: (String o) => unawaited(_onPick(o)),
                         ),
-                      ),
-                    ],
-                  ),
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: SafeArea(
+                            bottom: false,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                              child: _HudBar(
+                                barrier: _barrier,
+                                barrierMax: WordGuardPlayScreen.barrierMax,
+                                index: _index,
+                                total: _deck.length,
+                                wave: _arenaWave,
+                                kills: _arenaKills,
+                                shields: ref
+                                    .watch(wordGuardCollectiblesProvider)
+                                    .itemCount(WordGuardItemId.shieldCharm),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: skillH,
+                          child: SafeArea(
+                            top: false,
+                            child: _QuizPanel(
+                              kind: _quizKind,
+                              promptLemma: _current?.lemma ?? '',
+                              options: _options,
+                              speaking: _speaking,
+                              picked: _picked,
+                              pickedCorrect: _pickedCorrect,
+                              locked: _answering,
+                              onPlay: () => unawaited(_speakCurrent()),
+                              onPick: (String o) => unawaited(_onPick(o)),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
     );
   }
@@ -560,6 +640,8 @@ class _HudBar extends StatelessWidget {
     required this.barrierMax,
     required this.index,
     required this.total,
+    required this.wave,
+    required this.kills,
     required this.shields,
   });
 
@@ -567,88 +649,99 @@ class _HudBar extends StatelessWidget {
   final int barrierMax;
   final int index;
   final int total;
+  final int wave;
+  final int kills;
   final int shields;
 
   @override
   Widget build(BuildContext context) {
     final double ratio = barrierMax <= 0 ? 0 : barrier / barrierMax;
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
+    final Color hudBg = AppDesignTokens.appWhite.withValues(alpha: 0.88);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: hudBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Icon(Icons.shield_moon_rounded,
-                      size: 18, color: AppDesignTokens.brandGreen),
-                  const SizedBox(width: 6),
-                  Text(
-                    '森林屏障',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppDesignTokens.textPrimary,
+                  Row(
+                    children: <Widget>[
+                      Icon(Icons.shield_moon_rounded,
+                          size: 16, color: AppDesignTokens.brandGreen),
+                      const SizedBox(width: 4),
+                      Text(
+                        '屏障',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        'W$wave',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '击杀 $kills',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      if (shields > 0) ...<Widget>[
+                        const SizedBox(width: 6),
+                        Text(
+                          '🛡×$shields',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      value: ratio.clamp(0.0, 1.0),
+                      minHeight: 8,
+                      backgroundColor: AppDesignTokens.softGray,
+                      color: AppDesignTokens.brandGreen,
                     ),
                   ),
-                  if (shields > 0) ...<Widget>[
-                    const SizedBox(width: 8),
-                    Text(
-                      '🛡×$shields',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: AppDesignTokens.textSecondary,
-                      ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '$barrier/$barrierMax · 词 ${index + 1}/$total',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textSecondary,
                     ),
-                  ],
+                  ),
                 ],
               ),
-              const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: LinearProgressIndicator(
-                  value: ratio.clamp(0.0, 1.0),
-                  minHeight: 10,
-                  backgroundColor: AppDesignTokens.softGray,
-                  color: AppDesignTokens.brandGreen,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '$barrier/$barrierMax',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppDesignTokens.textSecondary,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(width: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Row(
-            children: <Widget>[
-              Icon(Icons.auto_awesome,
-                  size: 16, color: AppDesignTokens.yellow),
-              const SizedBox(width: 6),
-              Text(
-                '第 ${index + 1}/$total 词',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: AppDesignTokens.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -664,34 +757,24 @@ class _OpenGameArena extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0D1A14),
-            border: Border.all(color: AppDesignTokens.borderGray),
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              WebViewWidget(controller: controller),
-              if (!ready)
-                const ColoredBox(
-                  color: Color(0xFF0D1A14),
-                  child: Center(
-                    child: SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: CircularProgressIndicator(strokeWidth: 2.4),
-                    ),
-                  ),
+    return ColoredBox(
+      color: const Color(0xFF0D1A14),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          WebViewWidget(controller: controller),
+          if (!ready)
+            const ColoredBox(
+              color: Color(0xFF0D1A14),
+              child: Center(
+                child: SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: CircularProgressIndicator(strokeWidth: 2.4),
                 ),
-            ],
-          ),
-        ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -893,34 +976,34 @@ class _QuizPanel extends StatelessWidget {
     final bool listen = kind == _QuizKind.listen;
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      margin: const EdgeInsets.fromLTRB(8, 4, 8, 6),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(24),
+        color: AppDesignTokens.appWhite.withValues(alpha: 0.95),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border.all(color: AppDesignTokens.borderGray),
         boxShadow: AppDesignTokens.toyCardShadow,
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Text(
-            listen ? '🌿 听音辨词 🌿' : '📖 看义选词 📖',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w900,
-              color: AppDesignTokens.textPrimary,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(Icons.bolt_rounded,
+                  size: 16, color: AppDesignTokens.yellow),
+              const SizedBox(width: 4),
+              Text(
+                listen ? '⚡ 火力技能 · 听音辨词' : '⚡ 火力技能 · 看义选词',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: AppDesignTokens.textPrimary,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            listen ? '选择你听到的单词' : '选择英文词的中文释义',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 6),
           if (listen)
             Material(
               color: AppDesignTokens.successSoft,
@@ -929,11 +1012,11 @@ class _QuizPanel extends StatelessWidget {
                 customBorder: const CircleBorder(),
                 onTap: speaking || locked ? null : onPlay,
                 child: SizedBox(
-                  width: 72,
-                  height: 72,
+                  width: 52,
+                  height: 52,
                   child: Icon(
                     speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
-                    size: 34,
+                    size: 28,
                     color: AppDesignTokens.brandGreen,
                   ),
                 ),
@@ -942,28 +1025,28 @@ class _QuizPanel extends StatelessWidget {
           else
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
               decoration: BoxDecoration(
                 color: AppDesignTokens.successSoft,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 promptLemma,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 22,
+                  fontSize: 18,
                   fontWeight: FontWeight.w900,
                   color: AppDesignTokens.textPrimary,
                 ),
               ),
             ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 8),
           Expanded(
             child: GridView.count(
               crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 2.4,
+              mainAxisSpacing: 6,
+              crossAxisSpacing: 6,
+              childAspectRatio: 2.65,
               physics: const NeverScrollableScrollPhysics(),
               children: <Widget>[
                 for (final String opt in options)
@@ -1024,7 +1107,7 @@ class _OptionChip extends StatelessWidget {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   color: fg,
                 ),
