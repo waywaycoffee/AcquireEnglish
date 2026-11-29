@@ -4291,7 +4291,7 @@ class PadPortraitPlayerScreenState
                           _showMessage('已进入听写练习');
                         } else if (action == 'vocab') {
                           if (!context.mounted) return;
-                          context.push('/phrases');
+                          context.push('/vocab?tab=scene');
                         }
                       }());
                     },

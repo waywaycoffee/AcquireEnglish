@@ -14,6 +14,7 @@ import '../../words/domain/word_root_models.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_root_provider.dart';
 import '../data/vocab_chunk_graph_loader.dart';
+import '../data/vocab_chunk_mastery_store.dart';
 import '../data/vocab_goal_store.dart';
 import '../domain/vocab_goal.dart';
 import 'vocab_theme.dart';
@@ -36,6 +37,10 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
   void initState() {
     super.initState();
     _tab = widget.initialTab.clamp(0, 2);
+    Future<void>.microtask(() async {
+      await ref.read(vocabGoalProvider.notifier).ensureGoalBookDownloaded();
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -89,8 +94,12 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                         _GoalChip(
                           goal: g,
                           selected: goal == g,
-                          onTap: () =>
-                              ref.read(vocabGoalProvider.notifier).setGoal(g),
+                          onTap: () async {
+                            await ref
+                                .read(vocabGoalProvider.notifier)
+                                .setGoal(g);
+                            if (mounted) setState(() {});
+                          },
                         ),
                         const SizedBox(width: 8),
                       ],
@@ -160,8 +169,6 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                   onGetBook: () => context.push('/words/syllabus/cloud'),
                 ),
               _ => _ChunkTrunk(
-                  records: review.records,
-                  now: now,
                   expanded: _expanded,
                   onToggle: (String id) => setState(() {
                     if (_expanded.contains(id)) {
@@ -658,37 +665,21 @@ class _SceneWordTile extends StatelessWidget {
 
 class _ChunkTrunk extends ConsumerWidget {
   const _ChunkTrunk({
-    required this.records,
-    required this.now,
     required this.expanded,
     required this.onToggle,
   });
 
-  final Map<String, ReviewRecord> records;
-  final DateTime now;
   final Set<String> expanded;
   final ValueChanged<String> onToggle;
-
-  bool _chunkLit(String text) {
-    // Prefer whole-chunk FSRS key if present; else any token known.
-    if (isKnownLemma(text, records: records, now: now)) return true;
-    final List<String> parts = text
-        .toLowerCase()
-        .split(RegExp(r'[^a-z]+'))
-        .where((String s) => s.length > 2)
-        .toList(growable: false);
-    if (parts.isEmpty) return false;
-    int hit = 0;
-    for (final String p in parts) {
-      if (isKnownLemma(p, records: records, now: now)) hit++;
-    }
-    return hit >= (parts.length >= 2 ? 2 : 1);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<VocabChunkGraph> async =
         ref.watch(vocabChunkGraphProvider);
+    final Set<String> litKeys = ref.watch(vocabChunkMasteryProvider);
+    bool isLit(String text) =>
+        litKeys.contains(VocabChunkMasteryController.keyFor(text));
+
     return async.when(
       loading: () => const Center(
         child: CircularProgressIndicator(color: VocabTheme.teal),
@@ -703,7 +694,7 @@ class _ChunkTrunk extends ConsumerWidget {
         int litAll = 0;
         for (final VocabChunkSceneGroup g in graph.groups) {
           for (final VocabChunkItem c in g.chunks) {
-            if (_chunkLit(c.text)) litAll++;
+            if (isLit(c.text)) litAll++;
           }
         }
         return ListView(
@@ -711,16 +702,20 @@ class _ChunkTrunk extends ConsumerWidget {
           children: <Widget>[
             _HintBanner(
               text:
-                  '语块整存整取（先听后说、不现场拼词）。自有会话语块 ${graph.chunkCount} 条 · 已点亮约 $litAll。非付费课语块表。',
+                  '语块整存整取（先听后说、不现场拼词）。自有会话语块 ${graph.chunkCount} 条 · 已点亮 $litAll。点条目可点亮。',
             ),
             const SizedBox(height: 10),
             for (final VocabChunkSceneGroup g in graph.groups)
               _ChunkSceneTile(
                 group: g,
-                litCount: g.chunks.where((VocabChunkItem c) => _chunkLit(c.text)).length,
+                litCount:
+                    g.chunks.where((VocabChunkItem c) => isLit(c.text)).length,
                 open: expanded.contains('chunk:${g.sceneId}'),
                 onToggle: () => onToggle('chunk:${g.sceneId}'),
-                isLit: _chunkLit,
+                isLit: isLit,
+                onLight: (String text) {
+                  ref.read(vocabChunkMasteryProvider.notifier).light(text);
+                },
               ),
           ],
         );
@@ -736,6 +731,7 @@ class _ChunkSceneTile extends StatelessWidget {
     required this.open,
     required this.onToggle,
     required this.isLit,
+    required this.onLight,
   });
 
   final VocabChunkSceneGroup group;
@@ -743,6 +739,7 @@ class _ChunkSceneTile extends StatelessWidget {
   final bool open;
   final VoidCallback onToggle;
   final bool Function(String text) isLit;
+  final ValueChanged<String> onLight;
 
   @override
   Widget build(BuildContext context) {
@@ -782,6 +779,7 @@ class _ChunkSceneTile extends StatelessWidget {
                 ListTile(
                   dense: true,
                   contentPadding: const EdgeInsets.only(left: 28, right: 12),
+                  onTap: () => onLight(c.text),
                   leading: Icon(
                     isLit(c.text)
                         ? Icons.check_circle
@@ -797,17 +795,15 @@ class _ChunkSceneTile extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
-                  subtitle: c.gloss.isEmpty
-                      ? null
-                      : Text(
-                          c.gloss,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: VocabTheme.textMuted,
-                            fontSize: 11,
-                          ),
-                        ),
+                  subtitle: Text(
+                    c.gloss.isEmpty ? '点按点亮整块' : c.gloss,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: VocabTheme.textMuted,
+                      fontSize: 11,
+                    ),
+                  ),
                 ),
           ],
         ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../authentication/presentation/auth_session.dart';
+import '../../../grammar/data/grammar_mastery_store.dart';
 import '../../../settings/presentation/developer_mode_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/data/word_lookup_service.dart';
@@ -164,6 +166,55 @@ class _AiGrammarAnalysisSheetState
     );
   }
 
+  (String topicId, String clubId) _mapScaffoldTarget(SentenceGrammarAnalysis a) {
+    final String blob = <String>[
+      a.structureCn,
+      for (final SentenceGrammarPoint p in a.grammarPoints)
+        '${p.title} ${p.explanation}',
+    ].join(' ').toLowerCase();
+    if (blob.contains('时态') || blob.contains('tense')) {
+      return ('grammar-tense', 'club.ch03');
+    }
+    if (blob.contains('定语') || blob.contains('relative') || blob.contains('关系从句')) {
+      return ('grammar-relative-clause', 'club.ch14');
+    }
+    if (blob.contains('名词从句') || blob.contains('noun clause')) {
+      return ('grammar-noun-clause', 'club.ch12');
+    }
+    if (blob.contains('状语') || blob.contains('adverbial')) {
+      return ('grammar-adverbial-clause', 'club.ch13');
+    }
+    if (blob.contains('不定式') || blob.contains('infinitive')) {
+      return ('grammar-infinitive', 'club.ch04');
+    }
+    if (blob.contains('倒装') || blob.contains('inversion')) {
+      return ('grammar-inversion', 'club.ch22');
+    }
+    if (blob.contains('主谓') || blob.contains('agreement')) {
+      return ('grammar-subject-verb-agreement', 'club.ch11');
+    }
+    return ('grammar-basic-sentence-complement', 'club.ch01');
+  }
+
+  Future<void> _enrollScaffold(SentenceGrammarAnalysis a) async {
+    await _saveNotebook(a);
+    final (String topicId, String clubId) = _mapScaffoldTarget(a);
+    await ref.read(grammarMasteryProvider.notifier).bump(clubId, delta: 0.15);
+    await ref.read(grammarMasteryProvider.notifier).bump(topicId, delta: 0.1);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('已收入脚手架，掌握度上升'),
+        action: SnackBarAction(
+          label: '查看',
+          onPressed: () => context.push(
+            '/grammar/topic/${Uri.encodeComponent(topicId)}',
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final double maxHeight = MediaQuery.sizeOf(context).height * 0.88;
@@ -208,7 +259,17 @@ class _AiGrammarAnalysisSheetState
                 )
               else
                 const Spacer(),
-              if (ready)
+              if (ready) ...<Widget>[
+                TextButton(
+                  onPressed: () => _enrollScaffold(analysis),
+                  child: Text(
+                    '收入脚手架',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.brandTeal,
+                    ),
+                  ),
+                ),
                 TextButton(
                   onPressed: () => _saveNotebook(analysis),
                   child: Text(
@@ -219,6 +280,7 @@ class _AiGrammarAnalysisSheetState
                     ),
                   ),
                 ),
+              ],
               if (!_loading)
                 IconButton(
                   tooltip: '重新解析',

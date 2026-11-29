@@ -448,6 +448,74 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen>
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
                     child: Text(
+                      '开源分类 · 书架浏览',
+                      style: TextStyle(
+                        fontFamily: 'serif',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: theme.title,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 96,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: kLilinjiCategories.length.clamp(0, 10),
+                      separatorBuilder: (_, __) => const SizedBox(width: 10),
+                      itemBuilder: (BuildContext context, int i) {
+                        final LilinjiCategory cat = kLilinjiCategories[i];
+                        return Material(
+                          color: theme.card,
+                          borderRadius: BorderRadius.circular(14),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(14),
+                            onTap: () => context.push(
+                              '/words/syllabus/catalog?path=${Uri.encodeComponent(cat.path)}',
+                            ),
+                            child: Container(
+                              width: 132,
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: theme.wood.withValues(alpha: 0.8),
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    cat.tag,
+                                    style: TextStyle(
+                                      color: theme.accent,
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Text(
+                                    cat.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: theme.title,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                    child: Text(
                       '我的书架',
                       style: TextStyle(
                         fontFamily: 'serif',

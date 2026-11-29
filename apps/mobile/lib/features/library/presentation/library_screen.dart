@@ -73,6 +73,7 @@ import 'widgets/library_course_card.dart';
 import 'widgets/library_course_list_item.dart';
 import 'widgets/library_feed_card.dart';
 import 'widgets/video_channel_tabs.dart';
+import 'widgets/video_home_categories_view.dart';
 
 export 'library_browse.dart'
     show LibraryCourseSort, LibraryCourseViewMode;
@@ -118,6 +119,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       TranscriptReaderSession();
   late bool showDetail;
   late bool showImport;
+  late bool showVideoHome;
   late LibraryShelfTab shelfTab;
   final ImportCourseFlowController importFlowController =
       ImportCourseFlowController();
@@ -161,6 +163,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     super.initState();
     showImport = widget.initialView == LibraryScreenView.import;
     showDetail = widget.initialView == LibraryScreenView.detail;
+    showVideoHome =
+        !widget.selectForStudy && widget.initialView == LibraryScreenView.list;
     shelfTab = widget.initialShelfTab;
     _restoreBrowsePrefs();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -546,6 +550,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? '导入影视'
             : showDetail
             ? selectedCourse.title
+            : showVideoHome
+            ? '视频'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B站',
                 LibraryShelfTab.englishBrowse => '全英可逛',
@@ -559,6 +565,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? activeEpisode == null
                   ? '暂无剧集'
                   : '第 ${activeEpisode.numberStr} 集'
+            : showVideoHome
+            ? '精选 · B站 / YouTube'
             : '影视库',
         description: widget.selectForStudy
             ? '点视频加入今日计划（可多选）'
@@ -566,6 +574,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? '把本地视频和字幕整理成新的学习片库。'
             : showDetail || !roomyTopBar
             ? null
+            : showVideoHome
+            ? '每日精选横滑 · 点更多进频道书架'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -1457,16 +1467,52 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
               ],
             )
+          : showVideoHome
+          ? VideoHomeCategoriesView(
+              courses: courses,
+              onOpenCourse: (LibraryCourseData course) {
+                setState(() {
+                  selectedCourse = course;
+                  selectedEpisodeId =
+                      course.episodes.isEmpty ? '' : course.episodes.first.id;
+                  showDetail = true;
+                  showVideoHome = false;
+                });
+              },
+              onMore: (VideoHomeCategory cat) {
+                setState(() {
+                  showVideoHome = false;
+                  shelfTab = cat.id == 'ted'
+                      ? LibraryShelfTab.youtube
+                      : LibraryShelfTab.bilibili;
+                });
+              },
+              onOpenShelves: () => setState(() => showVideoHome = false),
+            )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 VideoChannelTabs(
                   selected: shelfTab,
-                  onSelected: _selectShelf,
+                  onSelected: (LibraryShelfTab tab) {
+                    setState(() => showVideoHome = false);
+                    _selectShelf(tab);
+                  },
                   showDubbing: !widget.selectForStudy,
                   onOpenFiles: widget.selectForStudy
                       ? null
                       : () => context.push(LocalFilesHubScreen.route),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => setState(() => showVideoHome = true),
+                      icon: const Icon(Icons.home_outlined, size: 18),
+                      label: const Text('返回精选主页'),
+                    ),
+                  ),
                 ),
                 Expanded(
                   child: shelfTab == LibraryShelfTab.drama

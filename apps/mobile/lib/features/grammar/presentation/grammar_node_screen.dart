@@ -4,14 +4,15 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/grammar_club_graph_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
-import 'grammar_theme.dart';
+import 'grammar_drill_screen.dart';
 
-/// `/grammar/node/:id` — section detail + examples + practice bump.
+/// `/grammar/node/:id` — section detail + examples + drill.
 class GrammarNodeScreen extends ConsumerStatefulWidget {
   const GrammarNodeScreen({required this.nodeId, super.key});
 
@@ -76,27 +77,45 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
     }
   }
 
-  Future<void> _practice() async {
+  String _sourceTypeLabel(GrammarExample ex) {
+    final String t = (ex.sourceType).trim().toLowerCase();
+    if (t.contains('video') || t.contains('user_video')) return '视频遭遇';
+    if (t.contains('reading') || t.contains('book')) return '阅读遭遇';
+    if (t.contains('phrase') || t.contains('scene')) return '情景句';
+    if (t.contains('analyze') || t.contains('ai')) return 'AI 解析';
+    if (ex.sourceLabel.trim().isNotEmpty) return ex.sourceLabel;
+    return '系统典型';
+  }
+
+  Future<void> _openDrill() async {
     final GrammarGraphNode? node = _node;
     if (node == null) return;
-    await ref.read(grammarMasteryProvider.notifier).bump(node.id);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('练习已记录，掌握度上升')),
+    final Object? done = await Navigator.of(context).push<Object?>(
+      MaterialPageRoute<Object?>(
+        builder: (_) => GrammarDrillScreen(
+          nodeId: node.id,
+          titleZh: node.titleZh,
+          examples: node.examples,
+        ),
+      ),
     );
-    setState(() {});
+    if (done == true && mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    AppDesignTokens.brightness = Theme.of(context).brightness;
     final GrammarGraphNode? node = _node;
     final double mastery =
         node == null ? 0 : ref.watch(grammarMasteryProvider)[node.id] ?? 0;
+    final List<GrammarExample> examples = node?.examples ?? const <GrammarExample>[];
+    final List<GrammarExample> shown =
+        examples.length <= 10 ? examples : examples.take(10).toList();
 
     return PadScaffold(
       currentDestination: AppNavDestination.grammar,
       showContinueLearning: false,
-      backgroundColor: GrammarTheme.bg,
+      backgroundColor: AppDesignTokens.softWhite,
       topBar: PadTopBar(
         title: node?.titleZh ?? '知识点',
         description: mastery >= 0.6
@@ -104,19 +123,19 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
             : '掌握度 ${(mastery * 100).round()}%',
         leading: IconButton(
           onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded,
-              color: GrammarTheme.textPrimary),
+          icon: Icon(
+            Icons.arrow_back_rounded,
+            color: AppDesignTokens.textPrimary,
+          ),
         ),
       ),
       body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(color: GrammarTheme.lime),
-            )
+          ? const Center(child: CircularProgressIndicator())
           : _error != null
               ? Center(
                   child: Text(
                     _error!,
-                    style: const TextStyle(color: GrammarTheme.textSecondary),
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
                   ),
                 )
               : ListView(
@@ -125,56 +144,69 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                     if ((node?.definitionZh ?? '').isNotEmpty)
                       Text(
                         node!.definitionZh,
-                        style: const TextStyle(
-                          color: GrammarTheme.textSecondary,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
                           height: 1.5,
                           fontSize: 14,
                         ),
                       ),
                     const SizedBox(height: 18),
-                    const Text(
-                      '典型例证',
+                    Text(
+                      '典型例证（${shown.length}${examples.length > 10 ? ' / ${examples.length}' : ''}）',
                       style: TextStyle(
-                        color: GrammarTheme.textPrimary,
+                        color: AppDesignTokens.textPrimary,
                         fontWeight: FontWeight.w900,
                         fontSize: 17,
                       ),
                     ),
                     const SizedBox(height: 10),
-                    if (node!.examples.isEmpty)
-                      const Text(
-                        '暂无系统例句 · 可在日常遭遇中收入',
-                        style: TextStyle(color: GrammarTheme.textMuted),
+                    if (shown.isEmpty)
+                      Text(
+                        '暂无系统例句 · 可从 AI 解析「收入脚手架」',
+                        style: TextStyle(color: AppDesignTokens.textSecondary),
                       )
                     else
-                      for (final GrammarExample ex in node.examples)
+                      for (final GrammarExample ex in shown)
                         Container(
                           width: double.infinity,
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: GrammarTheme.card,
+                            color: AppDesignTokens.appWhite,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: GrammarTheme.border),
+                            border: Border.all(
+                              color: AppDesignTokens.borderGray,
+                            ),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Text(
-                                ex.sourceLabel.isEmpty
-                                    ? '系统典型'
-                                    : ex.sourceLabel,
-                                style: const TextStyle(
-                                  color: GrammarTheme.limeMuted,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppDesignTokens.softWhite,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: AppDesignTokens.borderGray,
+                                  ),
+                                ),
+                                child: Text(
+                                  _sourceTypeLabel(ex),
+                                  style: TextStyle(
+                                    color: AppDesignTokens.brandTeal,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 6),
                               Text(
                                 ex.sentenceEn,
-                                style: const TextStyle(
-                                  color: GrammarTheme.textPrimary,
+                                style: TextStyle(
+                                  color: AppDesignTokens.textPrimary,
                                   fontWeight: FontWeight.w800,
                                   height: 1.35,
                                 ),
@@ -182,28 +214,40 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                             ],
                           ),
                         ),
+                    if (examples.length > 10)
+                      Text(
+                        '已封顶展示 10 条，更多留在练习与遭遇里',
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
                     const SizedBox(height: 20),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
-                        style: GrammarTheme.primaryButton,
-                        onPressed: _practice,
-                        child: const Text('开始练习（主动输出占位）'),
+                        onPressed: _openDrill,
+                        child: const Text('开始练习（含主动输出）'),
                       ),
                     ),
-                    if ((node.sourceUrl).isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    OutlinedButton(
+                      onPressed: () => context.push('/grammar/scenes'),
+                      child: const Text('相关情景袋'),
+                    ),
+                    if ((node?.sourceUrl ?? '').isNotEmpty) ...<Widget>[
                       const SizedBox(height: 10),
                       TextButton(
                         onPressed: () async {
-                          final Uri uri = Uri.parse(node.sourceUrl);
+                          final Uri uri = Uri.parse(node!.sourceUrl);
                           await launchUrl(
                             uri,
                             mode: LaunchMode.externalApplication,
                           );
                         },
-                        child: const Text(
+                        child: Text(
                           '打开语法俱乐部原文',
-                          style: TextStyle(color: GrammarTheme.limeMuted),
+                          style: TextStyle(color: AppDesignTokens.brandTeal),
                         ),
                       ),
                     ],

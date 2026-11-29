@@ -29,6 +29,7 @@ import '../features/ear_grind/presentation/ear_grind_player_screen.dart';
 import '../features/player/presentation/ai_grammar_analysis_screen.dart';
 import '../features/grammar/presentation/grammar_hub_screen.dart';
 import '../features/grammar/presentation/grammar_node_screen.dart';
+import '../features/grammar/presentation/grammar_scenes_screen.dart';
 import '../features/grammar/presentation/grammar_topic_screen.dart';
 import '../features/review_hub/presentation/review_hub_screen.dart';
 import '../features/share/presentation/moments_share_screen.dart';
@@ -258,6 +259,11 @@ GoRouter goRouter(Ref ref) {
             Uri.decodeComponent(state.pathParameters['id'] ?? '');
         return GrammarTopicScreen(topicId: id);
       },
+    ).fade(),
+    GoRoute(
+      path: '/grammar/scenes',
+      builder: (BuildContext context, GoRouterState state) =>
+          const GrammarScenesScreen(),
     ).fade(),
     GoRoute(
       path: '/grammar/node/:id',

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "notice": "预置情景袋：反链 grammar knowledge / club chapters。不含版权正文。"
+  },
+  "bags": [
+    {
+      "id": "bag-airport",
+      "titleZh": "机场出行",
+      "blurb": "安检、登机、延误时的句型",
+      "nodeIds": ["grammar-basic-sentence-complement", "grammar-tense", "grammar-adverbial-clause"],
+      "chapterHints": [1, 3, 13]
+    },
+    {
+      "id": "bag-school",
+      "titleZh": "校园课堂",
+      "blurb": "提问、作业、师生交流",
+      "nodeIds": ["grammar-noun-phrase-article", "grammar-tense", "grammar-noun-clause"],
+      "chapterHints": [2, 3, 12]
+    },
+    {
+      "id": "bag-cafe",
+      "titleZh": "点餐社交",
+      "blurb": "点单、礼貌请求、评价",
+      "nodeIds": ["grammar-mood", "grammar-infinitive", "grammar-adjective"],
+      "chapterHints": [9, 4, 7]
+    },
+    {
+      "id": "bag-story",
+      "titleZh": "讲故事 / 叙述",
+      "blurb": "时态推进、定语从句补细节",
+      "nodeIds": ["grammar-tense", "grammar-relative-clause", "grammar-participle"],
+      "chapterHints": [3, 14, 6]
+    },
+    {
+      "id": "bag-opinion",
+      "titleZh": "表达观点",
+      "blurb": "名词从句、语气与连接",
+      "nodeIds": ["grammar-noun-clause", "grammar-coordinate-clause", "grammar-mood"],
+      "chapterHints": [12, 15, 9]
+    },
+    {
+      "id": "bag-exam-trap",
+      "titleZh": "考试易错",
+      "blurb": "主谓一致、冠词、倒装",
+      "nodeIds": ["grammar-subject-verb-agreement", "grammar-noun-phrase-article", "grammar-inversion"],
+      "chapterHints": [11, 2, 22]
+    }
+  ]
+}

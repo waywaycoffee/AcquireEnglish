@@ -98,6 +98,14 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
             : '主干 → 支干 → 知识点 · 点击展开',
         actions: <Widget>[
           IconButton(
+            tooltip: '情景袋',
+            onPressed: () => context.push('/grammar/scenes'),
+            icon: const Icon(
+              Icons.travel_explore_outlined,
+              color: GrammarTheme.limeMuted,
+            ),
+          ),
+          IconButton(
             tooltip: 'AI 语法解析',
             onPressed: () =>
                 context.push('/grammar/analyze?en=I%20know%20that.'),

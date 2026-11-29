@@ -11,7 +11,7 @@
 | 引导 / 登录 | `apps/mobile/design/onboarding_auth_guide.pen` | `exports/onboarding-auth/` · `onboarding_step*.png` · **已落地** first_open + auth-guide |
 | 学习首页 | （多轮导出） | `exports/learning-home-preview/` · `home-v3/` · `home-themes/` · `home-neutral/` · `learning-home-polished/` · **已落地** polished 层级 |
 | 词书封面 | `apps/mobile/design/home_vocab_book_covers.pen` | `exports/vocab-book-covers/` |
-| 词书库 | `apps/mobile/design/word_book_library.pen` | （打开中 / 待导出确认） |
+| 词书库 | `apps/mobile/design/word_book_library.pen` | frame 01/02 · **已落地** `/words/syllabus` 书架 + 云端/开源入口（暗亮 WordBookLibraryTheme） |
 | 收藏词本 / 情景记忆 | `apps/mobile/design/favorite_word_book.pen` · `favorite_word_book_light.pen` | `*_preview.svg` · `exports/scene-memory/` · **已落地** `/phrases` + Pad 详情 |
 | 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … · **核心已落地** `/review` + R06 边界态 |
 | 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **核心已落地** 目标英雄 / 今日备考 / 2×2 |
@@ -20,10 +20,10 @@
 | 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
 | AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
 | 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · `docs/grammar_knowledge.json` · ECS 按需 API | `grammar_graph_03–04` · `grammar_catalog_01–02` · **已落地** 左侧导航「语法」+ 知识点/图谱 |
-| 词汇知识图谱 | 考试档 KET/PET/中考/高考/雅思/托福 · 词根/场景词/语块三主干 | **已落地** 左侧「词汇」`/vocab`（原「课程」） |
+| 词汇知识图谱 | 考试档 KET/PET/中考/高考/雅思/托福 · 词根/场景词/语块三主干 | **已落地** `/vocab` · 目标词表自动下载 · 语块整块点亮 |
 | 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
-| 视频模块 | `design/video-module/video-module-confirm.pen` | 近期对话「数字人导师 PRD」已按此开工 |
+| 视频模块 | `design/video-module/video-module-confirm.pen` | `confirm/01-video-home` · **已落地** 精选主页横滑 + 频道书架；本地文件 `02-files` |
 | 英语之旅下一步 | — | `exports/english-journey-next/` · **已落地** TodayActivity「下一步」面板 |
 | 成长页可视化 | （本对话确认稿） | `exports/growth/01_*` · **已落地** |
 | 成长勋章系统 | （本对话确认稿） | `exports/growth/02–04_*` · **已落地** |
