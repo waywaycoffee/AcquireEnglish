@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fsrs/fsrs.dart' as fsrs;
 
 import '../../words/domain/learner_level.dart';
@@ -54,6 +56,265 @@ Set<String> freshFavoriteLemmas({
     out.add(lemma);
   }
   return out;
+}
+
+/// All FSRS rows tied to one lemma (收藏 modes, 词书, legacy `word:` keys).
+List<ReviewRecord> reviewRecordsForLemma(
+  String rawLemma,
+  Map<String, ReviewRecord> records,
+) {
+  final String lemma = normalizeWord(rawLemma);
+  if (lemma.isEmpty) return const <ReviewRecord>[];
+  final Set<String> seenKeys = <String>{};
+  final List<ReviewRecord> out = <ReviewRecord>[];
+  void addKey(String key) {
+    if (!seenKeys.add(key)) return;
+    final ReviewRecord? record = records[key];
+    if (record != null) out.add(record);
+  }
+
+  addKey(legacyWordFsrsKey(lemma));
+  for (final WordPracticeMode mode in WordPracticeMode.values) {
+    addKey(vocabFsrsKey(lemma, mode));
+  }
+  for (final MapEntry<String, ReviewRecord> e in records.entries) {
+    if (lemmaFromAnyReviewKey(e.key) == lemma) addKey(e.key);
+  }
+  return out;
+}
+
+int fsrsScheduledIntervalDays(ReviewRecord record) {
+  final DateTime dueLocal = record.card.due.toLocal();
+  final DateTime anchor =
+      (record.card.lastReview ?? record.addedAt).toLocal();
+  return dueLocal.difference(anchor).inDays;
+}
+
+double effectiveFsrsStability(ReviewRecord record, DateTime now) {
+  final double? stability = record.card.stability;
+  if (stability != null && stability.isFinite && stability > 0) {
+    return stability;
+  }
+  return fsrsScheduledIntervalDays(record).toDouble();
+}
+
+bool _lastRatingAllowsThoroughMastery(ReviewRecord record) {
+  final int? rating = record.lastRating;
+  if (rating == null) return true;
+  return rating == fsrs.Rating.good.value || rating == fsrs.Rating.easy.value;
+}
+
+bool recordShowsThoroughMastery(ReviewRecord record, DateTime now) {
+  if (record.isNew) return false;
+  if (!_lastRatingAllowsThoroughMastery(record)) return false;
+  final bool stable =
+      fsrsWordPhase(record, now) == FsrsWordPhase.stable ||
+      (fsrsScheduledIntervalDays(record) >= 21 && record.reviews >= 3);
+  if (!stable) return false;
+  if (effectiveFsrsStability(record, now) < 21 && record.reviews < 5) {
+    return false;
+  }
+  return true;
+}
+
+/// Deep memory: stable interval + strong FSRS stability or review count.
+bool isThoroughlyMastered({
+  required String lemma,
+  required Map<String, ReviewRecord> records,
+  required DateTime now,
+}) {
+  for (final ReviewRecord record in reviewRecordsForLemma(lemma, records)) {
+    if (recordShowsThoroughMastery(record, now)) return true;
+  }
+  return false;
+}
+
+/// Production vocabulary: can spell or speak the lemma confidently.
+///
+/// Oral study hooks (shadowing / 跟读) feed the same `WordPracticeMode.speak`
+/// FSRS card — there is no separate oral key yet.
+bool isActiveVocabulary({
+  required String lemma,
+  required Map<String, ReviewRecord> records,
+  required DateTime now,
+}) {
+  final String normalized = normalizeWord(lemma);
+  if (normalized.isEmpty) return false;
+  for (final WordPracticeMode mode in <WordPracticeMode>[
+    WordPracticeMode.speak,
+    WordPracticeMode.spell,
+  ]) {
+    final ReviewRecord? record = records[vocabFsrsKey(normalized, mode)];
+    if (record != null && fsrsWordPhase(record, now) == FsrsWordPhase.stable) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Recognition / listening only — not yet active production.
+bool isPassiveVocabulary({
+  required String lemma,
+  required Map<String, ReviewRecord> records,
+  required DateTime now,
+}) {
+  if (isActiveVocabulary(lemma: lemma, records: records, now: now)) {
+    return false;
+  }
+  final String normalized = normalizeWord(lemma);
+  if (normalized.isEmpty) return false;
+  final ReviewRecord? recognize =
+      records[vocabFsrsKey(normalized, WordPracticeMode.recognize)] ??
+      records[legacyWordFsrsKey(normalized)];
+  if (recognize != null &&
+      fsrsWordPhase(recognize, now) == FsrsWordPhase.stable) {
+    return true;
+  }
+  final ReviewRecord? listen =
+      records[vocabFsrsKey(normalized, WordPracticeMode.listen)];
+  if (listen != null && fsrsWordPhase(listen, now) == FsrsWordPhase.stable) {
+    return true;
+  }
+  return false;
+}
+
+class VocabularyMasteryCounts {
+  const VocabularyMasteryCounts({
+    this.activeVocabCount = 0,
+    this.passiveVocabCount = 0,
+    this.thoroughMasteredCount = 0,
+  });
+
+  final int activeVocabCount;
+  final int passiveVocabCount;
+  final int thoroughMasteredCount;
+}
+
+Set<String> distinctLemmaKeys(Map<String, ReviewRecord> records) {
+  final Set<String> lemmas = <String>{};
+  for (final String key in records.keys) {
+    final String? lemma = lemmaFromAnyReviewKey(key);
+    if (lemma == null || lemma.isEmpty) continue;
+    lemmas.add(normalizeWord(lemma));
+  }
+  lemmas.remove('');
+  return lemmas;
+}
+
+VocabularyMasteryCounts computeVocabularyMasteryCounts({
+  required Map<String, ReviewRecord> records,
+  required DateTime now,
+}) {
+  int active = 0;
+  int passive = 0;
+  int thorough = 0;
+  for (final String lemma in distinctLemmaKeys(records)) {
+    if (isThoroughlyMastered(lemma: lemma, records: records, now: now)) {
+      thorough++;
+    }
+    if (isActiveVocabulary(lemma: lemma, records: records, now: now)) {
+      active++;
+    } else if (isPassiveVocabulary(
+      lemma: lemma,
+      records: records,
+      now: now,
+    )) {
+      passive++;
+    }
+  }
+  return VocabularyMasteryCounts(
+    activeVocabCount: active,
+    passiveVocabCount: passive,
+    thoroughMasteredCount: thorough,
+  );
+}
+
+const int kThoroughMasteryMaintenanceGapDays = 90;
+const int kThoroughMasteryMaintenancePerDay = 3;
+
+bool thoroughMasteryNeedsMaintenance(ReviewRecord record, DateTime now) {
+  if (record.isNew) return false;
+  final DateTime nowUtc = now.toUtc();
+  final int dueAheadDays = record.card.due.difference(nowUtc).inDays;
+  final DateTime last =
+      record.card.lastReview ?? record.firstLearnedAt ?? record.addedAt;
+  final int sinceLastDays = now.difference(last.toLocal()).inDays;
+  return dueAheadDays > kThoroughMasteryMaintenanceGapDays ||
+      sinceLastDays > kThoroughMasteryMaintenanceGapDays;
+}
+
+/// Drop thoroughly mastered 词书 cards from normal new/due pools; keep a small
+/// maintenance retest slice for long-idle lemmas.
+ReviewPlan filterPlanExcludingThoroughMastery({
+  required ReviewPlan plan,
+  required Map<String, ReviewRecord> records,
+  required DateTime now,
+  String? activeBookId,
+}) {
+  if (activeBookId == null || activeBookId.isEmpty) return plan;
+
+  bool syllabusForActiveBook(String key) =>
+      key.startsWith('syllabus:$activeBookId:');
+
+  String? lemmaFromSyllabusKey(String key) {
+    if (!syllabusForActiveBook(key)) return null;
+    return lemmaFromAnyReviewKey(key);
+  }
+
+  final List<ReviewRecord> maintenancePool = <ReviewRecord>[];
+  for (final ReviewRecord record in records.values) {
+    final String? lemma = lemmaFromSyllabusKey(record.key);
+    if (lemma == null || lemma.isEmpty) continue;
+    if (!isThoroughlyMastered(lemma: lemma, records: records, now: now)) {
+      continue;
+    }
+    if (!thoroughMasteryNeedsMaintenance(record, now)) continue;
+    maintenancePool.add(record);
+  }
+  maintenancePool.sort((ReviewRecord a, ReviewRecord b) {
+    final DateTime aLast =
+        a.card.lastReview ?? a.firstLearnedAt ?? a.addedAt;
+    final DateTime bLast =
+        b.card.lastReview ?? b.firstLearnedAt ?? b.addedAt;
+    return aLast.compareTo(bLast);
+  });
+  final Set<String> maintenanceKeys = <String>{
+    for (final ReviewRecord record in maintenancePool.take(
+      kThoroughMasteryMaintenancePerDay,
+    ))
+      record.key,
+  };
+
+  bool excludeSyllabus(ReviewRecord record) {
+    final String? lemma = lemmaFromSyllabusKey(record.key);
+    if (lemma == null) return false;
+    if (maintenanceKeys.contains(record.key)) return false;
+    return isThoroughlyMastered(lemma: lemma, records: records, now: now);
+  }
+
+  final List<ReviewRecord> due = <ReviewRecord>[
+    for (final ReviewRecord record in plan.due)
+      if (!excludeSyllabus(record)) record,
+    for (final String key in maintenanceKeys)
+      if (!plan.due.any((ReviewRecord r) => r.key == key) &&
+          records[key] != null)
+        records[key]!,
+  ];
+  final List<ReviewRecord> waiting = <ReviewRecord>[
+    for (final ReviewRecord record in plan.waiting)
+      if (!excludeSyllabus(record)) record,
+  ];
+  final ReviewRecord? next = plan.next != null && excludeSyllabus(plan.next!)
+      ? (due.isNotEmpty ? due.first : waiting.firstOrNull)
+      : plan.next;
+  return ReviewPlan(
+    due: due,
+    waiting: waiting,
+    newAvailable: math.min(waiting.length, plan.newAvailable),
+    today: plan.today,
+    next: next,
+    nextDue: plan.nextDue,
+  );
 }
 
 bool isKnownLemma(

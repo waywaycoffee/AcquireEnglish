@@ -57,6 +57,7 @@ class ReviewTodaySection extends ConsumerWidget {
       now: now,
       threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
       lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+      activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
     final List<WordEntry> wordBook = ref.watch(wordBookProvider);
     final List<PhraseEntry> phrases = ref.watch(phraseBookProvider);

@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/vocab_unified_queue.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
@@ -9,6 +12,12 @@ final Provider<UserGrowth> userGrowthProvider = Provider<UserGrowth>((Ref ref) {
   final LearningActivityState activity = ref.watch(learningActivityProvider);
   final List<PhraseEntry> phrases = ref.watch(phraseBookProvider);
   final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
+  final VocabularyMasteryCounts mastery = computeVocabularyMasteryCounts(
+    records: ref.watch(
+      dailyReviewProvider.select((DailyReviewState s) => s.records),
+    ),
+    now: DateTime.now(),
+  );
   return UserGrowth.fromLearningActivity(
     activity: activity,
     phraseCount: phrases.length,
@@ -21,6 +30,9 @@ final Provider<UserGrowth> userGrowthProvider = Provider<UserGrowth>((Ref ref) {
               .where((LibraryEpisodeItem item) => item.completed)
               .length,
     ),
+    activeVocabCount: mastery.activeVocabCount,
+    passiveVocabCount: mastery.passiveVocabCount,
+    thoroughMasteredCount: mastery.thoroughMasteredCount,
   );
 });
 
@@ -113,6 +125,9 @@ class UserGrowth {
     required this.totalArticlesRead,
     required this.totalShadowingCount,
     required this.badges,
+    this.activeVocabCount = 0,
+    this.passiveVocabCount = 0,
+    this.thoroughMasteredCount = 0,
   });
 
   factory UserGrowth.fromLearningActivity({
@@ -120,6 +135,9 @@ class UserGrowth {
     required int phraseCount,
     required LibraryCourseData? activeCourse,
     required int completedVideoCount,
+    int activeVocabCount = 0,
+    int passiveVocabCount = 0,
+    int thoroughMasteredCount = 0,
   }) {
     final int minutes = activity.records.values.fold<int>(
       0,
@@ -308,6 +326,9 @@ class UserGrowth {
       totalArticlesRead: articles.length,
       totalShadowingCount: shadowing,
       badges: badges,
+      activeVocabCount: activeVocabCount,
+      passiveVocabCount: passiveVocabCount,
+      thoroughMasteredCount: thoroughMasteredCount,
     );
   }
 
@@ -360,6 +381,9 @@ class UserGrowth {
   final int totalArticlesRead;
   final int totalShadowingCount;
   final List<GrowthBadge> badges;
+  final int activeVocabCount;
+  final int passiveVocabCount;
+  final int thoroughMasteredCount;
 
   bool get hasReachedTopLevel => level == 10;
 

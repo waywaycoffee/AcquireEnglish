@@ -306,6 +306,12 @@ class SettingsScreen extends ConsumerWidget {
                 icon: Icons.school_outlined,
                 onTap: () => context.go(AppNavDestination.exam.route),
               ),
+              _ActionRow(
+                title: '语法',
+                description: '目录知识 · 可展开知识图谱（按需加载）',
+                icon: Icons.account_tree_outlined,
+                onTap: () => context.push('/grammar'),
+              ),
             ],
           ),
           SizedBox(height: context.padSectionGap),

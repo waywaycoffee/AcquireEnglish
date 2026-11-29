@@ -89,6 +89,8 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
                       const SizedBox(height: 16),
                       _PreferenceCard(shares: growth.moduleShares),
                       const SizedBox(height: 16),
+                      _VocabMasteryCard(growth: growth),
+                      const SizedBox(height: 16),
                       _HarvestRow(growth: growth),
                       const SizedBox(height: 16),
                       KeyedSubtree(
@@ -323,6 +325,67 @@ class _PreferenceCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _VocabMasteryCard extends StatelessWidget {
+  const _VocabMasteryCard({required this.growth});
+
+  final UserGrowth growth;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            '词汇掌握',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: _StatTile(
+                  label: '主动词汇',
+                  value: '${growth.activeVocabCount}',
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _StatTile(
+                  label: '被动词汇',
+                  value: '${growth.passiveVocabCount}',
+                ),
+              ),
+            ],
+          ),
+          if (growth.thoroughMasteredCount > 0) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              '深度掌握 ${growth.thoroughMasteredCount} 词',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ],
       ),

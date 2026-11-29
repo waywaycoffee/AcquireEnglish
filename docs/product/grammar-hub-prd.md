@@ -1,6 +1,6 @@
 # 语法板块 · 产品需求说明（PRD）
 
-> 状态：2026-11-29 **设计稿待确认**；**知识图谱内容源已接入 grammar-club**  
+> 状态：2026-11-29 **UI 已开工** `/grammar`；内容走 ECS 按需；grammar-club 种子已接入  
 > 范围：语法脚手架、知识图谱、情景汇聚例句、知识点练习（含主动输出）、掌握进度标绿  
 > 相关：现有 `/grammar/analyze` AI 解析、语法本（无列表页）、`/exam/grammar` 应试刷题、`/phrases` 情景记忆  
 > 设计导出：`apps/mobile/design/exports/grammar-hub/`（确认后回写 DESIGN_HUB）  

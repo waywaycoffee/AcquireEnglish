@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/vocab_unified_queue.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/syllabus_book.dart';
+import 'learned_vocabulary_provider.dart';
 import 'syllabus_books_provider.dart';
+import 'word_book_provider.dart';
 
 /// Read-only word list for a syllabus book (home / shelf browse).
 ///
@@ -20,6 +25,15 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
     final SyllabusBooksState state = ref.watch(syllabusBooksProvider);
     final SyllabusBook? book = state.bookById(bookId);
     final bool scene = isSceneMemoryBookId(bookId);
+    final Map<String, ReviewRecord> records = ref.watch(
+      dailyReviewProvider.select((DailyReviewState s) => s.records),
+    );
+    final Set<String> learnedLemmas = ref.watch(learnedVocabularyProvider);
+    final List<WordEntry> favorites = ref.watch(wordBookProvider);
+    final Map<String, WordEntry> byLemma = <String, WordEntry>{
+      for (final WordEntry entry in favorites) normalizeWord(entry.word): entry,
+    };
+    final DateTime now = DateTime.now();
 
     if (book == null) {
       return Scaffold(
@@ -67,14 +81,36 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
               ),
               itemBuilder: (BuildContext context, int index) {
                 final SyllabusWord entry = book.words[index];
-                final bool learned =
-                    state.learnedByBook[book.id]?.contains(entry.word) ?? false;
+                final String lemma = normalizeWord(entry.word);
+                final bool bookMarked =
+                    state.learnedByBook[book.id]?.contains(entry.word) ??
+                    false;
+                final bool known = bookMarked ||
+                    learnedLemmas.contains(lemma) ||
+                    isKnownLemma(
+                      lemma,
+                      entry: byLemma[lemma],
+                      records: records,
+                      now: now,
+                    ) ||
+                    isThoroughlyMastered(
+                      lemma: lemma,
+                      records: records,
+                      now: now,
+                    );
+                final bool deepMaster = isThoroughlyMastered(
+                  lemma: lemma,
+                  records: records,
+                  now: now,
+                );
                 return ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 4),
                   title: Text(
                     entry.word,
                     style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
+                      color: known
+                          ? AppDesignTokens.brandGreen
+                          : AppDesignTokens.textPrimary,
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                     ),
@@ -87,9 +123,11 @@ class SyllabusBookBrowseScreen extends ConsumerWidget {
                             color: AppDesignTokens.textSecondary,
                           ),
                         ),
-                  trailing: learned
+                  trailing: known
                       ? Icon(
-                          Icons.check_circle_outline,
+                          deepMaster
+                              ? Icons.check_circle
+                              : Icons.check_circle_outline,
                           color: AppDesignTokens.brandGreen,
                           size: 20,
                         )

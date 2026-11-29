@@ -18,6 +18,7 @@ import '../../reading/presentation/reading_library_provider.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/learner_level_provider.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../data/course_plan_store.dart';
 import '../domain/course_plan.dart';
@@ -287,6 +288,7 @@ class TodayPathNotifier extends Notifier<TodayPathState> {
       now: now,
       threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
       lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+      activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
     final List<TodayTask> out = <TodayTask>[];
 

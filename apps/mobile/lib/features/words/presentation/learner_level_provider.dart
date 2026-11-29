@@ -51,14 +51,22 @@ ReviewPlan reviewPlanForLearnerLevel({
   required DateTime now,
   required int threshold,
   ReadingFrequencyLexicon? lexicon,
+  String? activeSyllabusBookId,
 }) {
   syncAdaptiveFreqThresholdToPrefs(threshold);
-  if (lexicon == null) return state.plan(sources, now);
-  return planWithIPlus1LearnOrder(
-    state,
-    sources,
-    now,
-    threshold: threshold,
-    freqRankOf: lexicon.rankOf,
+  final ReviewPlan base = lexicon == null
+      ? state.plan(sources, now)
+      : planWithIPlus1LearnOrder(
+          state,
+          sources,
+          now,
+          threshold: threshold,
+          freqRankOf: lexicon.rankOf,
+        );
+  return filterPlanExcludingThoroughMastery(
+    plan: base,
+    records: state.records,
+    now: now,
+    activeBookId: activeSyllabusBookId,
   );
 }

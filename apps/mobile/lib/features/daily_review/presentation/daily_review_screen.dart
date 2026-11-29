@@ -351,6 +351,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       now: now,
       threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
       lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+      activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
     final bool recallChrome = widget.session;
     return PadScaffold(

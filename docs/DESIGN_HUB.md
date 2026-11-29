@@ -19,7 +19,7 @@
 | 电子书阅读 | `apps/mobile/design/reading-ebook.pen` | `exports/reading/` · **核心已落地** Pad chrome |
 | 练口语打卡 | `apps/mobile/design/study_play_checkin_redesign.pen` | `exports/study_play_checkin_*` · **核心已落地** `/study-play` 打卡板 |
 | AI 语法分析 | `apps/mobile/design/ai_grammar_analysis.pen` | `exports/ai-grammar/` · **核心已落地** 暗色 token + `/grammar/analyze` |
-| 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · ECS [grammar-club](https://github.com/llwslc/grammar-club) 按需 API | `grammar_graph_03–04` 展开树 · `grammar_catalog_01–02` 目录 · **数据不进 APK** · UI 待确认 |
+| 语法板块（脚手架 / 图谱） | PRD：`docs/product/grammar-hub-prd.md` · ECS 按需 API | `grammar_graph_03–04` · `grammar_catalog_01–02` · **已落地** `/grammar` 目录|图谱展开树 |
 | 磨耳朵 CD 球 | `apps/mobile/design/ear_polish_cd_ball.pen` | `exports/ear-polish-cd-ball/` · **核心已落地** hub/player + CdBallWidget |
 | 横屏跟读 / TV | `apps/mobile/design/tv_study_landscape.pen` | `exports/tv-study/` · **已落地** tvMode dark chrome |
 | 视频模块 | `design/video-module/video-module-confirm.pen` | 近期对话「数字人导师 PRD」已按此开工 |

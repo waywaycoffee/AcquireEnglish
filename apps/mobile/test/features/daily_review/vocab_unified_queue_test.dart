@@ -263,4 +263,165 @@ void main() {
       easy.key,
     ]);
   });
+
+  ReviewRecord thoroughRecognizeRecord({
+    required String lemma,
+    required DateTime due,
+    int reviews = 6,
+    double? stability,
+  }) {
+    return ReviewRecord(
+      key: vocabFsrsKey(lemma, WordPracticeMode.recognize),
+      order: 1,
+      addedAt: now.subtract(const Duration(days: 60)),
+      card: fsrs.Card(
+        cardId: 1,
+        due: due.toUtc(),
+        lastReview: now.subtract(const Duration(days: 25)).toUtc(),
+        stability: stability ?? 30,
+      ),
+      firstLearnedAt: now.subtract(const Duration(days: 60)),
+      reviews: reviews,
+      lastRating: fsrs.Rating.good.value,
+    );
+  }
+
+  test('isThoroughlyMastered needs stable interval and strong memory', () {
+    final ReviewRecord yes = thoroughRecognizeRecord(
+      lemma: 'habit',
+      due: now.add(const Duration(days: 40)),
+    );
+    final ReviewRecord no = ReviewRecord(
+      key: vocabFsrsKey('weak', WordPracticeMode.recognize),
+      order: 2,
+      addedAt: now.subtract(const Duration(days: 5)),
+      card: fsrs.Card(
+        cardId: 2,
+        due: now.add(const Duration(days: 2)).toUtc(),
+        lastReview: now.subtract(const Duration(days: 1)).toUtc(),
+        stability: 1.2,
+      ),
+      firstLearnedAt: now.subtract(const Duration(days: 5)),
+      reviews: 2,
+      lastRating: fsrs.Rating.good.value,
+    );
+    final Map<String, ReviewRecord> records = <String, ReviewRecord>{
+      yes.key: yes,
+      no.key: no,
+    };
+    expect(
+      isThoroughlyMastered(lemma: 'habit', records: records, now: now),
+      isTrue,
+    );
+    expect(
+      isThoroughlyMastered(lemma: 'weak', records: records, now: now),
+      isFalse,
+    );
+  });
+
+  test('active vs passive vocabulary split by practice mode', () {
+    final ReviewRecord recognize = thoroughRecognizeRecord(
+      lemma: 'passive',
+      due: now.add(const Duration(days: 30)),
+    );
+    final ReviewRecord speak = ReviewRecord(
+      key: vocabFsrsKey('active', WordPracticeMode.speak),
+      order: 3,
+      addedAt: now.subtract(const Duration(days: 30)),
+      card: fsrs.Card(
+        cardId: 3,
+        due: now.add(const Duration(days: 25)).toUtc(),
+        lastReview: now.subtract(const Duration(days: 22)).toUtc(),
+        stability: 25,
+      ),
+      firstLearnedAt: now.subtract(const Duration(days: 30)),
+      reviews: 5,
+      lastRating: fsrs.Rating.easy.value,
+    );
+    final Map<String, ReviewRecord> records = <String, ReviewRecord>{
+      recognize.key: recognize,
+      speak.key: speak,
+    };
+    expect(
+      isPassiveVocabulary(lemma: 'passive', records: records, now: now),
+      isTrue,
+    );
+    expect(
+      isActiveVocabulary(lemma: 'active', records: records, now: now),
+      isTrue,
+    );
+    expect(
+      isPassiveVocabulary(lemma: 'active', records: records, now: now),
+      isFalse,
+    );
+  });
+
+  test('filterPlanExcludingThoroughMastery drops idle syllabus new queue', () {
+    const String bookId = 'cet4';
+    final ReviewRecord masteredWaiting = ReviewRecord(
+      key: syllabusReviewKey(bookId, 'idle'),
+      order: 1,
+      addedAt: now.subtract(const Duration(days: 80)),
+      card: fsrs.Card(
+        cardId: 1,
+        due: now.add(const Duration(days: 120)).toUtc(),
+        lastReview: now.subtract(const Duration(days: 95)).toUtc(),
+        stability: 45,
+      ),
+      firstLearnedAt: now.subtract(const Duration(days: 80)),
+      reviews: 8,
+      lastRating: fsrs.Rating.good.value,
+    );
+    final ReviewRecord freshWaiting = ReviewRecord(
+      key: syllabusReviewKey(bookId, 'newword'),
+      order: 2,
+      addedAt: now,
+      card: fsrs.Card(cardId: 2, due: now.toUtc()),
+    );
+    final DailyReviewState state = DailyReviewState(
+      records: <String, ReviewRecord>{
+        masteredWaiting.key: masteredWaiting,
+        freshWaiting.key: freshWaiting,
+      },
+      dailyNewLimit: 10,
+      nextOrder: 3,
+    );
+    final ReviewPlan raw = state.plan(
+      <ReviewSource>[
+        ReviewSource(
+          key: masteredWaiting.key,
+          kind: ReviewKind.word,
+          question: 'idle',
+          answer: '',
+          english: '',
+          chinese: '',
+          sourceLabel: '词书',
+        ),
+        ReviewSource(
+          key: freshWaiting.key,
+          kind: ReviewKind.word,
+          question: 'newword',
+          answer: '',
+          english: '',
+          chinese: '',
+          sourceLabel: '词书',
+        ),
+      ],
+      now,
+    );
+    final ReviewPlan filtered = filterPlanExcludingThoroughMastery(
+      plan: raw,
+      records: state.records,
+      now: now,
+      activeBookId: bookId,
+    );
+    expect(
+      filtered.waiting.map((ReviewRecord r) => r.key).toList(),
+      <String>[freshWaiting.key],
+    );
+    expect(
+      filtered.due.any((ReviewRecord r) => r.key == masteredWaiting.key),
+      isTrue,
+    );
+  });
 }

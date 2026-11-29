@@ -187,6 +187,7 @@ class _WordsScreenState extends ConsumerState<WordsScreen> {
       now: now,
       threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
       lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
+      activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
     final int planNew = wordPlan.newAvailable;
     final int planReview = wordPlan.due.length
