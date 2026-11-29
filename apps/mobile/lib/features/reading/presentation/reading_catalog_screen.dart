@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../membership/domain/content_access.dart';
+import '../../membership/domain/module_access.dart';
 import '../../membership/presentation/access_tier_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
