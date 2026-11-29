@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../domain/syllabus_book_category.dart';
 import '../vocab_book_picker_model.dart';
 import '../word_book_cover.dart';
 import '../word_book_library_theme.dart';
@@ -30,7 +31,7 @@ class GoalHero extends StatelessWidget {
     final Color bottom = Color.lerp(theme.accent, Colors.black, 0.28)!;
     final String eyebrow = book == null
         ? (goalLabel.isEmpty ? '还没选词书' : '你的目标 · $goalLabel')
-        : '你的目标 · ${goalLabel.isNotEmpty ? goalLabel : book.category.label}';
+        : '正在背 · ${goalLabel.isNotEmpty ? goalLabel : book.category.label}';
     final String title = book?.title ?? '选一本，今天就开始';
     final String sub = book == null
         ? '从下方书架挑一本，点封面即可开始'
@@ -141,60 +142,118 @@ class GoalHero extends StatelessWidget {
   }
 }
 
-/// Horizontal category pills: 为你推荐 + shelf categories (scheme C).
-class GoalPills extends StatelessWidget {
-  const GoalPills({
+/// Left vertical category rail: 我的 + the ten shelf categories (hybrid C).
+class GoalRail extends StatelessWidget {
+  const GoalRail({
     super.key,
     required this.theme,
-    required this.labels,
     required this.selected,
+    required this.mineCount,
     required this.onSelect,
   });
 
   final WordBookLibraryTheme theme;
-  final List<String> labels;
   final int selected;
+  final int mineCount;
   final ValueChanged<int> onSelect;
+
+  static String labelOf(int rail) {
+    if (rail == kVocabPickerMineRail) return '我的';
+    final SyllabusBookCategory c = SyllabusBookCategory.tabs[rail - 1];
+    return switch (c) {
+      SyllabusBookCategory.original => '原版',
+      SyllabusBookCategory.intlExam => '国际测评',
+      _ => c.label,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
+    final int total = SyllabusBookCategory.tabs.length + 1;
     return SizedBox(
-      height: 40,
-      child: ListView.separated(
-        key: const ValueKey<String>('vocab-picker-pills'),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: labels.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+      width: 74,
+      child: ListView.builder(
+        key: const ValueKey<String>('vocab-picker-rail'),
+        padding: const EdgeInsets.only(bottom: 24),
+        itemCount: total,
         itemBuilder: (BuildContext context, int i) {
-          final bool on = i == selected;
-          return GestureDetector(
-            key: ValueKey<String>('vocab-pill-$i'),
-            behavior: HitTestBehavior.opaque,
+          return _RailItem(
+            key: ValueKey<String>('vocab-rail-$i'),
+            theme: theme,
+            label: labelOf(i),
+            sub: i == kVocabPickerMineRail && mineCount > 0 ? '$mineCount' : '',
+            selected: i == selected,
             onTap: () => onSelect(i),
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: BoxDecoration(
-                color: on ? theme.accent : theme.card,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: on
-                      ? theme.accent
-                      : theme.subtitle.withValues(alpha: 0.35),
-                ),
-              ),
-              child: Text(
-                labels[i],
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: on ? FontWeight.w800 : FontWeight.w500,
-                  color: on ? theme.onAccent : theme.title,
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _RailItem extends StatelessWidget {
+  const _RailItem({
+    super.key,
+    required this.theme,
+    required this.label,
+    required this.sub,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final WordBookLibraryTheme theme;
+  final String label;
+  final String sub;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const BorderRadius radius = BorderRadius.horizontal(
+      right: Radius.circular(14),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 3, 8, 3),
+      child: Material(
+        color: selected ? theme.chip : Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: selected ? theme.accent : Colors.transparent,
+                  width: 3,
                 ),
               ),
             ),
-          );
-        },
+            alignment: Alignment.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: selected ? 15 : 14,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                    color: selected ? theme.title : theme.subtitle,
+                    height: 1.2,
+                  ),
+                ),
+                if (sub.isNotEmpty)
+                  Text(
+                    sub,
+                    style: TextStyle(fontSize: 11, color: theme.subtitle),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -212,7 +271,11 @@ class GoalShelf extends StatelessWidget {
     required this.onLongPress,
     this.totalCount,
     this.onSeeAll,
+    this.inset = const EdgeInsets.symmetric(horizontal: 20),
   });
+
+  /// Horizontal inset of title row and covers (narrower beside the rail).
+  final EdgeInsets inset;
 
   /// 「全部 N 本」 count when [group] is a truncated preview.
   final int? totalCount;
@@ -235,7 +298,7 @@ class GoalShelf extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 6, 20, 8),
+          padding: inset.copyWith(top: 6, bottom: 8),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -268,7 +331,7 @@ class GoalShelf extends StatelessWidget {
         ),
         if (expanded)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: inset,
             child: Wrap(
               spacing: 12,
               runSpacing: 14,
@@ -289,7 +352,7 @@ class GoalShelf extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: inset,
               itemCount: n,
               separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (BuildContext context, int i) {
