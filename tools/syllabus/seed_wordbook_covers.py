@@ -860,6 +860,8 @@ def _submit_wanx(body: dict, api_key: str) -> dict:
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:300]
             last_detail = detail
+            if "Arrearage" in detail or "overdue-payment" in detail:
+                raise RuntimeError("wanx_billing_stopped") from exc
             if exc.code == 429 or "Throttling" in detail or "RateQuota" in detail:
                 time.sleep(delay)
                 delay = min(delay * 2, 45)
@@ -1091,8 +1093,12 @@ def run_ai(books: list[dict], force: bool = False) -> dict[str, int]:
         try:
             jpeg = generate_ai(book, api_key)
         except Exception as exc:  # noqa: BLE001
+            message = str(exc)
+            if "wanx_billing_stopped" in message:
+                print("ai-billing-stopped", book["id"], book["title"], flush=True)
+                return "billing"
             mark_attempt(book, "error")
-            print("ai-error", book["id"], book["title"], str(exc)[:200], flush=True)
+            print("ai-error", book["id"], book["title"], message[:200], flush=True)
             return "error"
         remember(book, jpeg, {"source": "ai", "score": 0})
         print("ai", book["title"], len(jpeg), flush=True)
@@ -1103,6 +1109,10 @@ def run_ai(books: list[dict], force: bool = False) -> dict[str, int]:
         for future in as_completed(futures):
             result = future.result()
             stats[result] = stats.get(result, 0) + 1
+            if result == "billing":
+                for waiting in futures:
+                    waiting.cancel()
+                break
     return stats
 
 
