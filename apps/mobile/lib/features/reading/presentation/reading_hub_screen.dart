@@ -43,6 +43,8 @@ import 'reading_netdisk_import_sheet.dart';
 import 'reading_netdisk_shelf_provider.dart';
 import 'reading_vocab_lists_sheet.dart';
 
+/// Sidebar **阅读** hub: sole primary path is [ReadingHomeCategoriesView]
+/// (分类横滑封面墙). Wood shelf UI is cancelled — do not reintroduce it here.
 class ReadingHubScreen extends ConsumerStatefulWidget {
   const ReadingHubScreen({super.key, this.selectForStudy = false});
 

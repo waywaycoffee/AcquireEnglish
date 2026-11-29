@@ -64,7 +64,7 @@ enum AppNavDestination {
     route: '/reading',
     label: '阅读',
     title: '阅读',
-    subtitle: '我的书 · 名著 · 绘本 · VOA，按栏目横滑选书。',
+    subtitle: '分类横滑封面墙 · 我的书 · 名著 · 绘本 · VOA。',
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),
