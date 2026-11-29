@@ -324,3 +324,34 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Guard: APK without arm64 libapp.so boots into FlutterJNI.performNativeAttach
+// SIGSEGV (null Dart VM) — instant 闪退. Incremental AGP merges have dropped
+// libapp while still shipping libflutter; fail the build instead of shipping.
+tasks.configureEach {
+    val isNativeMerge =
+        name.startsWith("merge") &&
+            name.endsWith("NativeLibs") &&
+            !name.contains("TestOnly", ignoreCase = true)
+    if (!isNativeMerge) return@configureEach
+    val isShipVariant =
+        name.contains("Prod", ignoreCase = true) ||
+            name.contains("Legacy", ignoreCase = true)
+    if (!isShipVariant) return@configureEach
+    doLast {
+        val libapp =
+            outputs.files.files
+                .asSequence()
+                .flatMap { root -> root.walkTopDown() }
+                .firstOrNull {
+                    it.isFile &&
+                        it.name == "libapp.so" &&
+                        it.path.contains("arm64-v8a")
+                }
+        require(libapp != null && libapp.length() > 1_000_000L) {
+            "$name produced no arm64-v8a/libapp.so — APK would crash on launch " +
+                "(FlutterJNI.performNativeAttach SIGSEGV). Clean and rebuild with " +
+                "--target-platform android-arm64."
+        }
+    }
+}
