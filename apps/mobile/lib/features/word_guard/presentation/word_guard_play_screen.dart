@@ -1,0 +1,752 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fsrs/fsrs.dart' as fsrs;
+
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/memory_item.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../words/domain/syllabus_book.dart';
+import '../../words/domain/word_review_settings.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
+import '../../words/presentation/word_book_provider.dart';
+import '../domain/word_guard_models.dart';
+import 'word_guard_result_screen.dart';
+
+/// In-battle screen: barrier HP + listen-and-pick quiz (placeholder forest art).
+class WordGuardPlayScreen extends ConsumerStatefulWidget {
+  const WordGuardPlayScreen({
+    this.forcedDeck,
+    this.bookTitle = '',
+    super.key,
+  });
+
+  /// When set (e.g. 复盘错题), skip pool loading and use this deck.
+  final List<WordGuardCard>? forcedDeck;
+  final String bookTitle;
+
+  static const int defaultWordCount = 12;
+  static const int barrierMax = 100;
+  static const int wrongPenalty = 10;
+
+  @override
+  ConsumerState<WordGuardPlayScreen> createState() =>
+      _WordGuardPlayScreenState();
+}
+
+class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
+  final Random _rng = Random();
+  List<WordGuardCard> _deck = <WordGuardCard>[];
+  List<String> _options = <String>[];
+  int _index = 0;
+  int _correct = 0;
+  int _barrier = WordGuardPlayScreen.barrierMax;
+  int _laneProgress = 0; // 0..5 — monsters advancing
+  final List<WordGuardCard> _wrong = <WordGuardCard>[];
+  String _bookTitle = '';
+  String? _loadError;
+  bool _loading = true;
+  bool _speaking = false;
+  bool _answering = false;
+  String? _picked;
+  bool _pickedCorrect = false;
+
+  WordGuardCard? get _current =>
+      _deck.isEmpty || _index >= _deck.length ? null : _deck[_index];
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_bootstrap());
+  }
+
+  Future<void> _bootstrap() async {
+    final List<WordGuardCard>? forced = widget.forcedDeck;
+    if (forced != null && forced.isNotEmpty) {
+      final List<WordGuardCard> deck = List<WordGuardCard>.from(forced)
+        ..shuffle(_rng);
+      setState(() {
+        _deck = deck;
+        _bookTitle = widget.bookTitle.isEmpty ? '错题复盘' : widget.bookTitle;
+        _loading = false;
+        _options = _buildOptions(_deck.first.lemma);
+      });
+      unawaited(_speakCurrent());
+      return;
+    }
+
+    final SyllabusBooksState syllabus = ref.read(syllabusBooksProvider);
+    final SyllabusBook? book = syllabus.activeBook;
+    final List<WordGuardCard> pool = <WordGuardCard>[];
+
+    if (book != null && book.words.isNotEmpty) {
+      for (final SyllabusWord w in book.words) {
+        final String lemma = normalizeWord(w.word);
+        if (lemma.isEmpty) continue;
+        pool.add(
+          WordGuardCard(
+            lemma: lemma,
+            gloss: w.gloss,
+            audioUrl: w.preferredAudioUrl,
+          ),
+        );
+      }
+      _bookTitle = book.title;
+    }
+
+    if (pool.length < 4) {
+      for (final WordEntry entry in ref.read(wordBookProvider)) {
+        final String lemma = normalizeWord(entry.word);
+        if (lemma.isEmpty) continue;
+        if (pool.any((WordGuardCard c) => c.lemma == lemma)) continue;
+        final String gloss = (entry.definitionCn ??
+                entry.offlineDefinitionCn ??
+                entry.definitionEn ??
+                '')
+            .trim();
+        pool.add(WordGuardCard(lemma: lemma, gloss: gloss));
+      }
+      if (_bookTitle.isEmpty) _bookTitle = '我的单词本';
+    }
+
+    if (pool.length < 4) {
+      pool.addAll(_fallbackDeck());
+      if (_bookTitle.isEmpty) _bookTitle = '入门词库';
+    }
+
+    pool.shuffle(_rng);
+    final int take =
+        min(WordGuardPlayScreen.defaultWordCount, max(4, pool.length));
+    final List<WordGuardCard> deck = pool.take(take).toList(growable: false);
+
+    if (!mounted) return;
+    setState(() {
+      _deck = deck;
+      _loading = false;
+      _loadError = deck.length < 4 ? '词太少，请先选词书或收藏单词' : null;
+      if (_loadError == null) {
+        _options = _buildOptions(deck.first.lemma);
+      }
+    });
+    if (_loadError == null) unawaited(_speakCurrent());
+  }
+
+  List<WordGuardCard> _fallbackDeck() {
+    const List<(String, String)> seed = <(String, String)>[
+      ('apple', '苹果'),
+      ('apply', '申请；应用'),
+      ('apron', '围裙'),
+      ('ample', '充足的'),
+      ('forest', '森林'),
+      ('guard', '守卫'),
+      ('listen', '听'),
+      ('word', '单词'),
+      ('brave', '勇敢的'),
+      ('green', '绿色的'),
+      ('portal', '大门；传送门'),
+      ('shield', '盾牌；屏障'),
+    ];
+    return <WordGuardCard>[
+      for (final (String w, String g) in seed)
+        WordGuardCard(lemma: w, gloss: g),
+    ];
+  }
+
+  List<String> _buildOptions(String target) {
+    final Set<String> opts = <String>{target};
+    final List<String> pool = _deck
+        .map((WordGuardCard c) => c.lemma)
+        .where((String w) => w != target)
+        .toList(growable: false)
+      ..shuffle(_rng);
+    for (final String w in pool) {
+      if (opts.length >= 4) break;
+      opts.add(w);
+    }
+    // Pad with near-miss distractors if pool is tiny.
+    for (final String pad in <String>[
+      '${target}s',
+      '${target}ed',
+      'un$target',
+      're$target',
+    ]) {
+      if (opts.length >= 4) break;
+      if (pad != target && pad.length > 2) opts.add(pad);
+    }
+    final List<String> list = opts.toList(growable: false)..shuffle(_rng);
+    return list.take(4).toList(growable: false);
+  }
+
+  Future<void> _speakCurrent() async {
+    final WordGuardCard? card = _current;
+    if (card == null || _speaking) return;
+    setState(() => _speaking = true);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(
+            card.lemma,
+            recordedUrl: card.audioUrl.isEmpty ? null : card.audioUrl,
+            forceCloud: true,
+          );
+    } catch (_) {
+      // Best-effort TTS; quiz still playable silently.
+    }
+    if (mounted) setState(() => _speaking = false);
+  }
+
+  Future<void> _onPick(String option) async {
+    if (_answering || _current == null) return;
+    final WordGuardCard card = _current!;
+    final bool ok =
+        option.trim().toLowerCase() == card.lemma.trim().toLowerCase();
+    setState(() {
+      _answering = true;
+      _picked = option;
+      _pickedCorrect = ok;
+    });
+
+    if (ok) {
+      _correct += 1;
+      if (_laneProgress > 0) _laneProgress -= 1;
+      unawaited(_gradeListen(card, good: true));
+    } else {
+      _wrong.add(card);
+      _barrier =
+          (_barrier - WordGuardPlayScreen.wrongPenalty).clamp(0, WordGuardPlayScreen.barrierMax);
+      _laneProgress = (_laneProgress + 1).clamp(0, 5);
+      unawaited(_gradeListen(card, good: false));
+    }
+
+    await Future<void>.delayed(const Duration(milliseconds: 650));
+    if (!mounted) return;
+
+    if (_barrier <= 0) {
+      _finish(cleared: false);
+      return;
+    }
+
+    final int next = _index + 1;
+    if (next >= _deck.length) {
+      _finish(cleared: true);
+      return;
+    }
+
+    setState(() {
+      _index = next;
+      _answering = false;
+      _picked = null;
+      _pickedCorrect = false;
+      _options = _buildOptions(_deck[next].lemma);
+    });
+    unawaited(_speakCurrent());
+  }
+
+  Future<void> _gradeListen(WordGuardCard card, {required bool good}) async {
+    final String lemma = normalizeWord(card.lemma);
+    if (lemma.isEmpty) return;
+    try {
+      await ref.read(dailyReviewProvider.notifier).ingestMemoryItem(
+            MemoryItem(
+              key: vocabFsrsKey(lemma, WordPracticeMode.listen),
+              kind: ReviewKind.word,
+              question: lemma,
+              answer: card.gloss.isEmpty ? lemma : card.gloss,
+              english: lemma,
+              chinese: card.gloss,
+              sourceLabel: '单词守卫森林 · $_bookTitle',
+              origin: 'word_guard_forest',
+            ),
+            markLearned: good,
+            softGrade: good ? fsrs.Rating.good : fsrs.Rating.again,
+          );
+    } catch (_) {
+      try {
+        if (!good) {
+          ref.read(wordBookProvider.notifier).enrollForReview(lemma);
+        }
+      } catch (_) {}
+    }
+  }
+
+  void _finish({required bool cleared}) {
+    final WordGuardResult result = WordGuardResult(
+      total: _deck.length,
+      correctCount: _correct,
+      wrongWords: List<WordGuardCard>.from(_wrong),
+      barrierHp: _barrier,
+      barrierMax: WordGuardPlayScreen.barrierMax,
+      cleared: cleared && _barrier > 0,
+      bookTitle: _bookTitle,
+    );
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => WordGuardResultScreen(result: result),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppDesignTokens.softWhite,
+      appBar: AppBar(
+        backgroundColor: AppDesignTokens.softWhite,
+        foregroundColor: AppDesignTokens.textPrimary,
+        elevation: 0,
+        title: Text(
+          '单词守卫森林',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _loadError != null
+              ? _ErrorBody(message: _loadError!)
+              : SafeArea(
+                  child: Column(
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        child: _HudBar(
+                          barrier: _barrier,
+                          barrierMax: WordGuardPlayScreen.barrierMax,
+                          index: _index,
+                          total: _deck.length,
+                        ),
+                      ),
+                      Expanded(
+                        flex: 5,
+                        child: _ForestArena(laneProgress: _laneProgress),
+                      ),
+                      Expanded(
+                        flex: 6,
+                        child: _QuizPanel(
+                          options: _options,
+                          speaking: _speaking,
+                          picked: _picked,
+                          pickedCorrect: _pickedCorrect,
+                          locked: _answering,
+                          onPlay: () => unawaited(_speakCurrent()),
+                          onPick: (String o) => unawaited(_onPick(o)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+    );
+  }
+}
+
+class _HudBar extends StatelessWidget {
+  const _HudBar({
+    required this.barrier,
+    required this.barrierMax,
+    required this.index,
+    required this.total,
+  });
+
+  final int barrier;
+  final int barrierMax;
+  final int index;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final double ratio = barrierMax <= 0 ? 0 : barrier / barrierMax;
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Icon(Icons.shield_moon_rounded,
+                      size: 18, color: AppDesignTokens.brandGreen),
+                  const SizedBox(width: 6),
+                  Text(
+                    '森林屏障',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: ratio.clamp(0.0, 1.0),
+                  minHeight: 10,
+                  backgroundColor: AppDesignTokens.softGray,
+                  color: AppDesignTokens.brandGreen,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '$barrier/$barrierMax',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.auto_awesome,
+                  size: 16, color: AppDesignTokens.yellow),
+              const SizedBox(width: 6),
+              Text(
+                '第 ${index + 1}/$total 词',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ForestArena extends StatelessWidget {
+  const _ForestArena({required this.laneProgress});
+
+  final int laneProgress;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: AppDesignTokens.isDark
+                ? const <Color>[Color(0xFF1A2E24), Color(0xFF12181A)]
+                : const <Color>[Color(0xFFC8E6C9), Color(0xFFE8F5E9)],
+          ),
+          border: Border.all(color: AppDesignTokens.borderGray),
+        ),
+        child: Stack(
+          children: <Widget>[
+            Align(
+              alignment: const Alignment(0, -0.55),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    Icons.park_rounded,
+                    size: 36,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                  Text(
+                    '词汇之门',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // Ally pedestal (left)
+            Align(
+              alignment: const Alignment(-0.72, 0.55),
+              child: _Pedestal(
+                emoji: '🐸',
+                label: '守卫蛙',
+                hp: '120',
+                def: '35',
+              ),
+            ),
+            // Enemy pedestal (right)
+            Align(
+              alignment: const Alignment(0.72, 0.55),
+              child: _Pedestal(
+                emoji: '🍄',
+                label: '臭臭菇',
+                hp: '110',
+                def: '30',
+              ),
+            ),
+            // Advancing slimes along the path
+            for (int i = 0; i < laneProgress; i++)
+              Align(
+                alignment: Alignment(-0.35 + i * 0.18, 0.05 + (i % 2) * 0.08),
+                child: Text(
+                  i.isEven ? '🌱' : '👾',
+                  style: const TextStyle(fontSize: 28),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Pedestal extends StatelessWidget {
+  const _Pedestal({
+    required this.emoji,
+    required this.label,
+    required this.hp,
+    required this.def,
+  });
+
+  final String emoji;
+  final String label;
+  final String hp;
+  final String def;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          'HP $hp  DEF $def',
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: AppDesignTokens.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          width: 72,
+          height: 72,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: AppDesignTokens.toyCardShadow,
+          ),
+          child: Text(emoji, style: const TextStyle(fontSize: 34)),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _QuizPanel extends StatelessWidget {
+  const _QuizPanel({
+    required this.options,
+    required this.speaking,
+    required this.picked,
+    required this.pickedCorrect,
+    required this.locked,
+    required this.onPlay,
+    required this.onPick,
+  });
+
+  final List<String> options;
+  final bool speaking;
+  final String? picked;
+  final bool pickedCorrect;
+  final bool locked;
+  final VoidCallback onPlay;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Column(
+        children: <Widget>[
+          Text(
+            '🌿 听音辨词 🌿',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '选择你听到的单词',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Material(
+            color: AppDesignTokens.successSoft,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: speaking || locked ? null : onPlay,
+              child: SizedBox(
+                width: 72,
+                height: 72,
+                child: Icon(
+                  speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
+                  size: 34,
+                  color: AppDesignTokens.brandGreen,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Expanded(
+            child: GridView.count(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 2.6,
+              physics: const NeverScrollableScrollPhysics(),
+              children: <Widget>[
+                for (final String opt in options)
+                  _OptionChip(
+                    label: opt,
+                    selected: picked == opt,
+                    correct: picked == opt && pickedCorrect,
+                    wrong: picked == opt && !pickedCorrect,
+                    onTap: locked ? null : () => onPick(opt),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionChip extends StatelessWidget {
+  const _OptionChip({
+    required this.label,
+    required this.selected,
+    required this.correct,
+    required this.wrong,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final bool correct;
+  final bool wrong;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    Color bg = AppDesignTokens.softGray;
+    Color fg = AppDesignTokens.textPrimary;
+    if (correct) {
+      bg = AppDesignTokens.successSoft;
+      fg = AppDesignTokens.brandGreenDark;
+    } else if (wrong) {
+      bg = AppDesignTokens.dangerSoft;
+      fg = AppDesignTokens.dangerText;
+    } else if (selected) {
+      bg = AppDesignTokens.selectedSurface;
+    }
+
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Stack(
+          children: <Widget>[
+            Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+            ),
+            if (correct)
+              const Positioned(
+                top: 6,
+                right: 8,
+                child: Icon(Icons.check_circle, size: 18, color: AppDesignTokens.brandGreen),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorBody extends StatelessWidget {
+  const _ErrorBody({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(Icons.forest_outlined,
+                size: 48, color: AppDesignTokens.textSecondary),
+            const SizedBox(height: 12),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('返回对战'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,278 @@
+import 'package:flutter/material.dart';
+
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_models.dart';
+import 'word_guard_play_screen.dart';
+
+/// End-of-run summary: stats + 复盘 / 再来 / 返回.
+class WordGuardResultScreen extends StatelessWidget {
+  const WordGuardResultScreen({required this.result, super.key});
+
+  final WordGuardResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool cleared = result.cleared;
+    return Scaffold(
+      backgroundColor: AppDesignTokens.softWhite,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          child: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(Icons.park_rounded,
+                      color: AppDesignTokens.brandGreen, size: 22),
+                  const SizedBox(width: 8),
+                  Text(
+                    '单词守卫森林',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  const Text('🐸', style: TextStyle(fontSize: 40)),
+                  const SizedBox(width: 12),
+                  Container(
+                    width: 108,
+                    height: 108,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: cleared
+                          ? AppDesignTokens.successSoft
+                          : AppDesignTokens.dangerSoft,
+                      border: Border.all(
+                        color: cleared
+                            ? AppDesignTokens.brandGreen
+                            : AppDesignTokens.dangerText,
+                        width: 3,
+                      ),
+                    ),
+                    child: Text(
+                      cleared ? '通关' : '失守',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w900,
+                        color: cleared
+                            ? AppDesignTokens.brandGreen
+                            : AppDesignTokens.dangerText,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text('🍄', style: TextStyle(fontSize: 40)),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                result.bookTitle.isEmpty ? '本局结算' : result.bookTitle,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.appWhite,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppDesignTokens.borderGray),
+                  boxShadow: AppDesignTokens.toyCardShadow,
+                ),
+                child: Column(
+                  children: <Widget>[
+                    _StatRow(
+                      icon: Icons.check_circle_outline,
+                      iconColor: AppDesignTokens.brandGreen,
+                      label: '答对',
+                      value: '${result.correctCount}/${result.total}',
+                    ),
+                    const SizedBox(height: 12),
+                    _StatRow(
+                      icon: Icons.menu_book_outlined,
+                      iconColor: AppDesignTokens.primaryBlue,
+                      label: '新掌握',
+                      value: '${result.newlyMastered} 词',
+                    ),
+                    const SizedBox(height: 12),
+                    _StatRow(
+                      icon: Icons.refresh_rounded,
+                      iconColor: AppDesignTokens.orange,
+                      label: '错题进复习',
+                      value: '${result.wrongWords.length} 词',
+                      showChevron: result.wrongWords.isNotEmpty,
+                    ),
+                    const SizedBox(height: 8),
+                    _StatRow(
+                      icon: Icons.shield_moon_outlined,
+                      iconColor: AppDesignTokens.brandTeal,
+                      label: '屏障剩余',
+                      value: '${result.barrierHp}/${result.barrierMax}',
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (result.wrongWords.isNotEmpty) ...<Widget>[
+                _ActionButton(
+                  label: '复盘错题',
+                  icon: Icons.replay_circle_filled_outlined,
+                  primary: false,
+                  onTap: () {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(
+                        builder: (_) => WordGuardPlayScreen(
+                          forcedDeck: result.wrongWords,
+                          bookTitle: '错题复盘',
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 10),
+              ],
+              _ActionButton(
+                label: '再来一局',
+                icon: Icons.play_arrow_rounded,
+                primary: true,
+                onTap: () {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const WordGuardPlayScreen(),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 10),
+              _ActionButton(
+                label: '返回对战',
+                icon: Icons.shield_outlined,
+                primary: false,
+                onTap: () {
+                  Navigator.of(context).popUntil((Route<dynamic> r) => r.isFirst);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatRow extends StatelessWidget {
+  const _StatRow({
+    required this.icon,
+    required this.iconColor,
+    required this.label,
+    required this.value,
+    this.showChevron = false,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+  final String value;
+  final bool showChevron;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Icon(icon, color: iconColor, size: 22),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+        if (showChevron) ...<Widget>[
+          const SizedBox(width: 4),
+          Icon(Icons.chevron_right,
+              size: 18, color: AppDesignTokens.textSecondary),
+        ],
+      ],
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.label,
+    required this.icon,
+    required this.primary,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool primary;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bg =
+        primary ? AppDesignTokens.brandGreen : AppDesignTokens.appWhite;
+    final Color fg =
+        primary ? AppDesignTokens.onAccent : AppDesignTokens.textPrimary;
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: primary
+                ? null
+                : Border.all(color: AppDesignTokens.borderGray),
+            boxShadow: primary ? AppDesignTokens.toyButtonShadow : null,
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(icon, color: fg),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: fg,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right, color: fg),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

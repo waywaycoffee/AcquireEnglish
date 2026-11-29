@@ -6,6 +6,7 @@ import '../../community/presentation/study_play_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../word_guard/presentation/word_guard_play_screen.dart';
 import 'navigation_destination.dart';
 
 /// Top-level 对战 hub — real destinations already exist under community;
@@ -68,6 +69,19 @@ class BattleHubScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          _BattleEntryCard(
+            key: const Key('battle-hub-word-guard'),
+            icon: Icons.park_rounded,
+            title: '单词守卫森林',
+            subtitle: '听音辨词守住屏障 · 答错进复习 · 约 5 分钟一局',
+            accent: true,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const WordGuardPlayScreen(),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -80,6 +94,7 @@ class _BattleEntryCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.accent = false,
     super.key,
   });
 
@@ -87,28 +102,41 @@ class _BattleEntryCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final bool accent;
 
   @override
   Widget build(BuildContext context) {
+    final Color chipBg =
+        accent ? AppDesignTokens.successSoft : AppDesignTokens.skyLight;
+    final Color chipFg =
+        accent ? AppDesignTokens.brandGreenDark : AppDesignTokens.primaryBlueDark;
     return Material(
-      color: AppDesignTokens.appWhite,
+      color: accent ? AppDesignTokens.selectedSurface : AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
-        child: Padding(
+        child: Container(
           padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: accent
+                ? Border.all(
+                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
+                  )
+                : null,
+          ),
           child: Row(
             children: <Widget>[
               DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppDesignTokens.skyLight,
+                  color: chipBg,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(icon, color: AppDesignTokens.primaryBlueDark),
+                  child: Icon(icon, color: chipFg),
                 ),
               ),
               const SizedBox(width: 14),
