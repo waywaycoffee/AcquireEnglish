@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///./test_learn_loop.db")
+os.environ.setdefault(
+    "DATABASE_URL",
+    f"sqlite+aiosqlite:///./test_learn_loop_{os.getpid()}.db",
+)
 os.environ.setdefault("AUTH_SMS_MOCK", "true")
 
 import pytest
