@@ -454,6 +454,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       TodayLearningStep.video => !plan.videoDone,
       TodayLearningStep.reviewWords => _hasDueWords(),
       TodayLearningStep.reading => !plan.readingDone,
+      TodayLearningStep.guidedOrTutor => !store.oralTrackDone,
       TodayLearningStep.photoChat => !store.oralIntroDone,
     }).firstOrNull;
   }
@@ -513,6 +514,8 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
             TodayLearningStep.reading =>
               store.selectedMaterial(TodayStudyTrack.reading)?.route ??
                   _readingPursuit()!.route,
+            TodayLearningStep.guidedOrTutor =>
+              '/ai-tutor?material=it_turns_out&type=chunk',
             TodayLearningStep.photoChat => '/digital-human?sceneMenu=1',
           };
           await context.push(route);
