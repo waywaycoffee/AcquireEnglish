@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import atexit
+import json
 import os
 import tempfile
 import uuid
@@ -37,6 +38,7 @@ from httpx import ASGITransport, AsyncClient
 import app.models  # noqa: F401
 from app.database import Base, engine
 from app.main import app as fastapi_app
+from app.services import basic_lesson
 from app.services import deeptutor
 from app.services.basic_lesson import adapt_scenes_to_dh_script
 
@@ -116,6 +118,34 @@ def test_adapt_lecture_and_spoken():
     assert script["segments"][0]["mic_state"] == "off"
     assert script["segments"][1]["mic_state"] == "on"
     assert script["segments"][2]["mic_state"] == "on"
+
+
+@pytest.mark.asyncio
+async def test_basic_lesson_uses_local_generator_when_configured(monkeypatch):
+    monkeypatch.setattr(basic_lesson.settings, "tutor_ollama_base_url", "http://127.0.0.1:11434")
+
+    async def local_turn(system, user):
+        assert "scene_list" in system
+        assert "review sample" in user
+        return json.dumps({
+            "title": "Local lesson",
+            "scene_list": [
+                {"type": "lecture", "narration": "示范"},
+                {"type": "quiz_spoken", "demo_text": "Review this."},
+                {"type": "lecture", "narration": "小结"},
+            ],
+        })
+
+    monkeypatch.setattr(basic_lesson.tutor_local_model, "generate_json", local_turn)
+    result, source = await basic_lesson._generate_content(
+        material_type="today_journey",
+        material_id="1234",
+        words=["review"],
+        level="A2",
+        extra_context="review sample",
+    )
+    assert source == "qwen_local"
+    assert result is not None and result["title"] == "Local lesson"
 
 
 @pytest.mark.asyncio

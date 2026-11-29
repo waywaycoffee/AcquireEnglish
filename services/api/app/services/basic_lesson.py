@@ -12,7 +12,9 @@ from typing import Any
 
 import httpx
 
+from app.config import settings
 from app.services import basic_lesson_store as store
+from app.services import tutor_local_model
 from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
@@ -23,8 +25,10 @@ _PROMPT = """你是爱快英语 AI 导师的课件编排器。根据给定素材
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
 2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice。
 3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
-4. 讲解用简洁中文，例句用英文；不要编造与素材无关的长文。
-5. 目标词尽量出现在 board / demo_text / reference 中。
+4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
+5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文，英文例句适合出声读。
+6. 尽量把目标词嵌入情境和练习中，重点词写入 board，并在 demo_text 或 reference 中展示用法。不要堆叠单词清单与释义。
+7. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
 
 # 输出格式
 {{
@@ -335,17 +339,14 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     return {"title": title, "goal": goal, "scene_list": cleaned}
 
 
-async def _call_deepseek(
+async def _generate_content(
     *,
     material_type: str,
     material_id: str,
     words: list[str],
     level: str,
     extra_context: str,
-) -> dict[str, Any] | None:
-    llm = resolve_deepseek()
-    if not llm.get("key"):
-        return None
+) -> tuple[dict[str, Any] | None, str]:
     user_msg = (
         f"material_type={material_type}\n"
         f"material_id={material_id}\n"
@@ -354,6 +355,20 @@ async def _call_deepseek(
         f"extra={extra_context[:800]}\n"
         "请生成今日基础课 scene_list。"
     )
+    if settings.tutor_ollama_base_url:
+        content = await tutor_local_model.generate_json(_PROMPT, user_msg)
+        try:
+            return (
+                _normalize_llm_payload(json.loads(content)) if content else None,
+                "qwen_local",
+            )
+        except (ValueError, TypeError):
+            log.warning("Local tutor returned invalid JSON")
+            return None, "qwen_local"
+
+    llm = resolve_deepseek()
+    if not llm.get("key"):
+        return None, "deepseek"
     try:
         async with httpx.AsyncClient(timeout=50.0) as client:
             response = await client.post(
@@ -372,10 +387,10 @@ async def _call_deepseek(
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
-        return _normalize_llm_payload(json.loads(content))
+        return _normalize_llm_payload(json.loads(content)), "deepseek"
     except Exception as exc:  # noqa: BLE001
         log.warning("basic_lesson DeepSeek failed: %s", exc)
-        return None
+        return None, "deepseek"
 
 
 async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str, Any]:
@@ -485,14 +500,13 @@ async def generate_basic_lesson(
                 "cached": True,
             }
 
-    llm_payload = await _call_deepseek(
+    llm_payload, source = await _generate_content(
         material_type=mtype,
         material_id=mid,
         words=word_list,
         level=level,
         extra_context=extra_context,
     )
-    source = "deepseek"
     if llm_payload is None:
         source = "fallback"
         llm_payload = {
