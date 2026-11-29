@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 86,
+  "title": "What have you done?",
+  "titleZh": "你已经做了什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "aired",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "1st",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "2nd",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "cleaned",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "3rd",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "opened",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "sharpened",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "5th",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "turned on",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "6th",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "listened to",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "boiled",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "7th",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "8th",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "answered",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "10th 建 asked",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "14th",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "painted",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "15th",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "dusted",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

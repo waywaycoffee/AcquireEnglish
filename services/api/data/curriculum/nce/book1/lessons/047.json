@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 47,
+  "title": "A cup of coffee",
+  "titleZh": "一杯咖啡",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Do you like coffee, Ann?",
+      "cn": "克里斯廷:你喜欢咖啡吗,安?"
+    },
+    {
+      "id": "1",
+      "en": "Yes, I do.",
+      "cn": "安:是的,我喜欢0"
+    },
+    {
+      "id": "2",
+      "en": "Do you want a cup? ANN : Yes, please, Christine.",
+      "cn": "克里斯廷:你想要一杯吗?"
+    },
+    {
+      "id": "3",
+      "en": "Do you want any sugar? ANN : Yes, please.",
+      "cn": "安:好的,请来一杯,克里斯廷。"
+    },
+    {
+      "id": "4",
+      "en": "Do you want any milk?",
+      "cn": "克里斯廷:你要放些糖吗?"
+    },
+    {
+      "id": "5",
+      "en": "No, thank you.",
+      "cn": "安:好的,请放一些。"
+    },
+    {
+      "id": "6",
+      "en": "don't like milk in my coffee. I like black coffee.",
+      "cn": "克里斯廷:要放些牛奶吗?"
+    },
+    {
+      "id": "7",
+      "en": "Do you like biscuits?",
+      "cn": "安:不了,谢谢。"
+    },
+    {
+      "id": "8",
+      "en": "Yes, I do.",
+      "cn": "我不喜欢咖啡中放牛奶,我喜欢清咖啡。"
+    },
+    {
+      "id": "9",
+      "en": "Do you want one?",
+      "cn": "克里斯廷:你喜欢饼干吗?"
+    },
+    {
+      "id": "10",
+      "en": "Yes, please.",
+      "cn": "安:是的,我喜欢。"
+    }
+  ],
+  "source": "student_docx"
+}

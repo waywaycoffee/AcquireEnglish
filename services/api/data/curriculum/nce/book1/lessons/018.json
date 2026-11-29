@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 18,
+  "title": "What are their jobs?",
+  "titleZh": "他们是做什么工作的?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "200 keyboard operators",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

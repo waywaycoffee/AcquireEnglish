@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 52,
+  "title": "What nationality are they?",
+  "titleZh": "他们是哪国人?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where do they come from?他们来自哪个国家?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

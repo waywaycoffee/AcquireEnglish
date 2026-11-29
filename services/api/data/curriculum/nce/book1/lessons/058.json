@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 58,
+  "title": "Whafs the time?",
+  "titleZh": "几点钟?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "7th0 8th0 9th0 loth§}llth012th®",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "They usually ... but today, they are.・・他们总是 ,但是今天他们正",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

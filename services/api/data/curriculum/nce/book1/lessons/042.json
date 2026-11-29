@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 42,
+  "title": "Is there a ■.. in/on that ...?",
+  "titleZh": "在那个 中/上有 个 吗? Is there any ... in/on that ...?在那个 中/上有 吗?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "在那个......中/上有一个......吗?\nIs there any ... in/on that... ?",
+      "cn": "彭妮:你会沏茶吗•萨姆,"
+    }
+  ],
+  "source": "student_docx"
+}

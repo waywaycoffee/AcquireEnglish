@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 19,
+  "title": "Sold out",
+  "titleZh": "票已售完",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I First listen and then answer the question.",
+      "cn": "“剧马上就要开演了,”我说。"
+    },
+    {
+      "id": "1",
+      "en": "When will the writer see the play?",
+      "cn": "“也许已经开演了呢,”苏珊回答说。"
+    },
+    {
+      "id": "2",
+      "en": "'The play may begin at any moment/ I said.",
+      "cn": "我匆匆赶到售票处,问:“我可以买两张票吗?”"
+    },
+    {
+      "id": "3",
+      "en": "'It may have begun already,* Susan answered.",
+      "cn": "“对不起,票已售完0 ”那位姑娘说0"
+    },
+    {
+      "id": "4",
+      "en": "I hurried to the ticket office.",
+      "cn": "“真可惜!”苏珊大声说。"
+    },
+    {
+      "id": "5",
+      "en": "'May I have two ticl",
+      "cn": "正在这时,一个男子匆匆奔向售票处0"
+    },
+    {
+      "id": "6",
+      "en": "asked.",
+      "cn": "“我可以退掉这两张票吗? ”他问。"
+    },
+    {
+      "id": "7",
+      "en": "5 Tm sorry, we've sold out/ the girl said.",
+      "cn": "“当然可以,”那姑娘说。"
+    },
+    {
+      "id": "8",
+      "en": "'What a pity!' Susan exclaimed.",
+      "cn": "我马上又回到售票处。"
+    },
+    {
+      "id": "9",
+      "en": "Just then, a man hurried to the ticket office.",
+      "cn": "“我可以买那两张票吗?”我问0"
+    },
+    {
+      "id": "10",
+      "en": "'Can I return these two tickets?' he asked.",
+      "cn": "“当然可以,不过这两张票是下星期三的,您是否还要呢?”"
+    },
+    {
+      "id": "11",
+      "en": "'Certainly/ the girl said.",
+      "cn": "“我还是买下的好我垂头丧气地说。"
+    },
+    {
+      "id": "12",
+      "en": "10 I went back to the ticket office at once.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "'Could I have those two tickets please?' I asked.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "'Certainly,' the girl said, 'but they're for next Wednesday's performance.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Do you still want them?' ‘I might as well have them/ I said sadly.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

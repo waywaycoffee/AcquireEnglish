@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 102,
+  "title": "He says he ... She says she ・・・ They say they ・・.",
+  "titleZh": "他/她/他们说他/她/他们......",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Now write nine sentences.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Example:",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "cMe. ke- ill.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

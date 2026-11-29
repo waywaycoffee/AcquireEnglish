@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 5,
+  "title": "No wrong numbers",
+  "titleZh": "无错号之虞",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Mr.",
+      "cn": "詹姆斯•斯科特先生在锡尔伯里有一个汽车修理部,现在他刚在平赫斯特买了另一个汽车修理部0平赫斯 特离锡尔伯里只有5英里,但詹姆斯•斯科特先生未能为他新的汽车修理部搞到一部电话机,所以他买了 12 只鸽子。"
+    },
+    {
+      "id": "1",
+      "en": "James Scott has a garage in Silbury and now he has just bought another garage in Pinhurst.",
+      "cn": "昨天,一只鸽子把第一封信从平赫斯特带到锡尔伯里。"
+    },
+    {
+      "id": "2",
+      "en": "Pinhurst is only five miles from Silbury, but Mr.",
+      "cn": "这只鸟只用了 3分钟就飞完了全程。"
+    },
+    {
+      "id": "3",
+      "en": "Scott cannot get a telephone for his new garage, so he has just bought twelve pigeons.",
+      "cn": "到目前 为止,斯科特先生从一个汽车修理部向另一个发送了大量索取备件的信件和其他紧急函件。"
+    },
+    {
+      "id": "4",
+      "en": "Yesterday, a.pigeon carried the first 5 message from Pinhurst to Silbury, The bird covered the distance in three minutes.",
+      "cn": "就这样,他开始了 自己的私人“电话”业务。"
+    },
+    {
+      "id": "5",
+      "en": "Up to now, Mr.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Scott has sent a great many requests for spare parts and other urgent messages from one garage to the other.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "In this way, he has begun his own private 'telephone5 service.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

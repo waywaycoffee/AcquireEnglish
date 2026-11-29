@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 89,
+  "title": "A slip of the tongue",
+  "titleZh": "口误",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "People will do anything to see a free show — even if it is a bad one.",
+      "cn": "人们总要想尽办法力看不花钱的演出一哪怕是拙劣的演出。"
+    },
+    {
+      "id": "1",
+      "en": "When the news got round that a comedy show would be presented at our local cinema by the P. and U.",
+      "cn": "当“皮尤”鸟食公司将在我们当地影院演出"
+    },
+    {
+      "id": "2",
+      "en": "Bird Seed Company, we all rushed to ^ee it.",
+      "cn": "Unit 4 Lesson 89 喜剧廿目的消息传幵后,我们都赶紧跑去观看0我们不得不排了好几个小时才进得场去。"
+    },
+    {
+      "id": "3",
+      "en": "We had to queue for hours to get in and there must have been several hundred people presentjust before the show began.",
+      "cn": "在演出开始前场内肯定 已有好几百人了。"
+    },
+    {
+      "id": "4",
+      "en": "Unfortunately, the show was one of the dullest we have ever seen.",
+      "cn": "不幸的是,这次演出是我们看过的最乏味的演出了。"
+    },
+    {
+      "id": "5",
+      "en": "Those who failed to get in need not have felt disappointed, as many of the artistes who should have appeared did not come.",
+      "cn": "那些没能进到场内的人没有必要感到失望, 因为很多应该岀场的专业演员都没有来。"
+    },
+    {
+      "id": "6",
+      "en": "The only funny things we heard that evening came from the advertiser at the beginning of the programme.",
+      "cn": "那天晚上唯一有趣的事情是节目开始时那个报幕员的幵场白。"
+    },
+    {
+      "id": "7",
+      "en": "He was obviously very nervous and for some minutes stood awkwardly before the microphone.",
+      "cn": "他显然 非常紧张,局促不安地在麦克风前站了好几分钟。"
+    },
+    {
+      "id": "8",
+      "en": "As soon as he opened his mouth, everyone burst out laughing.",
+      "cn": "但他刚一开口说话,人们便哄堂大笑起来0我们都明白那个可 怜的人应该说些什么、而他实际说的却是:“这是.浦伊,鸟食公司、好女士们,晚上和先生们广"
+    },
+    {
+      "id": "9",
+      "en": "We all know what the poor man should have said, but what he actually said was: 'This is the Poo and Ee Seed Bird Company.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Good ladies, evening and gentlemen!'",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 46,
+  "title": "Can you ... ?",
+  "titleZh": "你能 吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "five thousand",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "I can see that aeroplane, but I can't see a bird.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "a hundred thousand",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "fl",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "I can jump off this bo# but I can't jump off that wall.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "a million",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "I can put the vase on this table, but I can't put it on that shelf.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "biscuit z biskit/ n.饼十",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

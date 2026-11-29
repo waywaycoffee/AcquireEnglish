@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 94,
+  "title": "When did you/will you go to ・・.?",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Athens",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Beijing",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Bombay",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "London",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Madrid",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "New York",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Seoul",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Stockholm",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

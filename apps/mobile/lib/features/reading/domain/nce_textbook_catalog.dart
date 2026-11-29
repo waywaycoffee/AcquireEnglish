@@ -1,13 +1,11 @@
 import 'k12_textbook_catalog.dart';
+import 'nce_lesson_titles.dart';
 
-/// New Concept English Books 1–4 — shelf metadata + lesson outline only.
+/// New Concept English Books 1–4 — shelf metadata + lesson outline.
 ///
-/// Copyright: this module does **not** ship Alexander / Longman lesson bodies,
-/// audio, or official lesson titles. Lesson rows are numbered placeholders so
-/// the curriculum shelf can navigate units the same way as K12 textbooks.
-/// Vocabulary links point at already-licensed lilinji syllabus packs
-/// (CC BY-NC-SA). Full text/audio require a school license, personal purchase,
-/// or ECS-hosted licensed media package.
+/// Lesson bodies live in API data (`services/api/data/curriculum/nce/`) after
+/// authorized ingest. Audio stays on OSS `media/reading/nce/` (never APK).
+/// Vocabulary links point at lilinji syllabus packs (CC BY-NC-SA).
 class NceTextbookBook {
   const NceTextbookBook({
     required this.bookNumber,
@@ -63,13 +61,18 @@ class NceTextbookBook {
     return out;
   }
 
-  List<NceTextbookLessonMeta> get lessons {
+  List<NceTextbookLessonMeta> lessons([NceLessonTitleIndex? titles]) {
+    final Map<int, NceLessonTitle> byLesson =
+        titles?.book(bookNumber) ?? const <int, NceLessonTitle>{};
     return <NceTextbookLessonMeta>[
       for (int i = 1; i <= lessonCount; i++)
         NceTextbookLessonMeta(
           bookNumber: bookNumber,
           lesson: i,
           unitIndex: ((i - 1) ~/ lessonsPerUnit) + 1,
+          titleEn: byLesson[i]?.title ?? '',
+          titleZh: byLesson[i]?.titleZh ?? '',
+          hasText: byLesson[i]?.hasText ?? false,
         ),
     ];
   }
@@ -100,16 +103,42 @@ class NceTextbookLessonMeta {
     required this.bookNumber,
     required this.lesson,
     required this.unitIndex,
+    this.titleEn = '',
+    this.titleZh = '',
+    this.hasText = false,
   });
 
   final int bookNumber;
   final int lesson;
   final int unitIndex;
+  final String titleEn;
+  final String titleZh;
+  final bool hasText;
 
-  /// Placeholder title only — not an official NCE lesson name.
-  String get title => 'Lesson $lesson';
+  String get title {
+    final String en = titleEn.trim();
+    final String zh = titleZh.trim();
+    if (en.isEmpty && zh.isEmpty) return 'Lesson $lesson';
+    if (zh.isEmpty) {
+      return en.toLowerCase().startsWith('lesson')
+          ? en
+          : 'Lesson $lesson · $en';
+    }
+    if (en.isEmpty || en == 'Lesson $lesson') {
+      return 'Lesson $lesson · $zh';
+    }
+    return 'Lesson $lesson · $en';
+  }
+
+  String get subtitle {
+    final String zh = titleZh.trim();
+    if (zh.isNotEmpty) return zh;
+    return hasText ? '课文已入库 · 点读' : '课文待补';
+  }
 
   String get id => 'nce-b$bookNumber-l$lesson';
+
+  String get playerDocId => id;
 }
 
 /// Bundled curriculum catalog for 新概念英语 Book 1–4.
@@ -168,10 +197,13 @@ const List<NceTextbookBook> kNceTextbookBooks = <NceTextbookBook>[
   ),
 ];
 
-const String kNceCopyrightNotice =
-    '本目录仅为新概念英语全四册课程结构元数据（册次 / 课次编号），不含朗文/外研社受版权保护的课文正文与音频。'
-    '配套词表来自项目已接入的 English Vocabulary Vault（lilinji，CC BY-NC-SA 4.0）。'
-    '完整课文请导入你有权使用的文本/PDF/音频，或等待运营侧上线已授权媒体包。';
+const String kNceAuthorizedNotice =
+    '新概念英语课文正文已按产品方授权入库（文本在 API 课程树；音频走 OSS media/reading/nce/，不进 APK）。'
+    '配套词表来自 English Vocabulary Vault（lilinji，CC BY-NC-SA 4.0）。'
+    '第三册若仍缺课，需补齐授权源文件后重新抽取。';
+
+@Deprecated('Use kNceAuthorizedNotice')
+const String kNceCopyrightNotice = kNceAuthorizedNotice;
 
 NceTextbookBook? nceTextbookByCatalogId(String id) {
   for (final NceTextbookBook book in kNceTextbookBooks) {

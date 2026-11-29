@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 13,
+  "title": "A new dress",
+  "titleZh": "一件新连衣裙",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What colour's your new dress? ANNA : It's green.",
+      "cn": "路易丝:你的新连衣裙是什么顔色的? 安娜:是绿色的。"
+    },
+    {
+      "id": "1",
+      "en": "Come upstairs and see it, LOUISE : Thank you.",
+      "cn": "安娜:到楼上来看看吧。"
+    },
+    {
+      "id": "2",
+      "en": "Look!",
+      "cn": "路易丝:谢谢。"
+    },
+    {
+      "id": "3",
+      "en": "Here it is!",
+      "cn": "安娜:瞧,就是这件。"
+    },
+    {
+      "id": "4",
+      "en": "Thafs a nice dress.",
+      "cn": "路易丝:这件连衣裙真好,真漂壳。"
+    },
+    {
+      "id": "5",
+      "en": "It's very smart.",
+      "cn": "安娜:我的帽子也是新的O"
+    },
+    {
+      "id": "6",
+      "en": "My hat's new, too.",
+      "cn": "路易丝:是什么颜色的?"
+    },
+    {
+      "id": "7",
+      "en": "What colour is it?",
+      "cn": "安娜:一样的颜色,也是绿的。"
+    },
+    {
+      "id": "8",
+      "en": "It's the same colour.",
+      "cn": "路易丝:真是一顶可爱的帽子,!"
+    },
+    {
+      "id": "9",
+      "en": "It's green, too.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "That is a lovely hat!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

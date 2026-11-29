@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 74,
+  "title": "What did they do?",
+  "titleZh": "他们干了 什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "He shaved hurriedly this morning and cut himself badly.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "I gave him a glass of water and he drank it thirstily.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "I met her in the street",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "the day before yesterday and she greeted me warmly.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "The bus went slowly yesterday afternoon and we arrived home late.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "We enjoyed ourselves very much last night.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

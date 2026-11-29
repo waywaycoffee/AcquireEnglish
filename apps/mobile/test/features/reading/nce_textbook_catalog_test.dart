@@ -22,11 +22,11 @@ void main() {
     );
   });
 
-  test('each book exposes unit/lesson placeholders and vocab links', () {
+  test('each book exposes unit/lesson rows and vocab links', () {
     final NceTextbookBook book1 = nceTextbookByNumber(1)!;
     expect(book1.lessonCount, 144);
     expect(book1.unitCount, 12);
-    expect(book1.lessons.first.title, 'Lesson 1');
+    expect(book1.lessons().first.title, 'Lesson 1');
     expect(book1.syllabusBookId, startsWith('lilinji_'));
     expect(book1.bandId, 'nce1_band');
 
@@ -36,14 +36,14 @@ void main() {
     expect(book4.lessonCount, 48);
     expect(book4.level, 'B2');
     expect(isNceTextbookCatalogId(book4.catalogId), isTrue);
-    expect(kNceCopyrightNotice, contains('不含'));
+    expect(kNceAuthorizedNotice, contains('授权'));
   });
 
-  test('shelf intro for NCE mentions copyright-safe metadata', () {
+  test('shelf intro for NCE mentions authorized curriculum packs', () {
     final K12TextbookEntry entry = k12TextbookById(
       'k12-textbook:nce:nce:book2',
     )!;
-    expect(entry.shelfIntro, contains('元数据'));
+    expect(entry.shelfIntro, contains('授权'));
     expect(entry.stage, K12TextbookStage.curriculum);
   });
 }

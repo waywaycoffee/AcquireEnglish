@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 45,
+  "title": "The boss9s letter",
+  "titleZh": "老板的信",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Can you come here a minute please, Bob?",
+      "cn": "老板:请你来一下好吗,鲍勃?"
+    },
+    {
+      "id": "1",
+      "en": "Yes, sir?",
+      "cn": "鲍勃:什么事,先生?"
+    },
+    {
+      "id": "2",
+      "en": "Whereas Pamela?",
+      "cn": "老板:帕梅拉在哪儿?"
+    },
+    {
+      "id": "3",
+      "en": "She's next door.",
+      "cn": "鲍勃:她在隔壁,在她的办公室里' 先生。"
+    },
+    {
+      "id": "4",
+      "en": "She's in her office, sir.",
+      "cn": "老 板:她能为我打一下这封信吗?请问问她。"
+    },
+    {
+      "id": "5",
+      "en": "Can she type",
+      "cn": "鲍勃:好的,先生。"
+    },
+    {
+      "id": "6",
+      "en": "this letter for me?",
+      "cn": "鲍 勃:请你把这封信给老板打一下可以吗,帕梅拉? 帕梅拉:可以,当然可以。"
+    },
+    {
+      "id": "7",
+      "en": "Ask her please.",
+      "cn": "鲍勃:给你这信O"
+    },
+    {
+      "id": "8",
+      "en": "Yes, sir.",
+      "cn": "帕梅拉:谢谢你,鲍勃。"
+    },
+    {
+      "id": "9",
+      "en": "Can you type this letter",
+      "cn": "帕梅拉:鲍勃!"
+    },
+    {
+      "id": "10",
+      "en": "for the boss please, Pamela?",
+      "cn": "鲍勃:怎么了?怎么I叫算。"
+    },
+    {
+      "id": "11",
+      "en": "Yes, of course I can.",
+      "cn": "帕梅拉:我打不了这封信。"
+    },
+    {
+      "id": "12",
+      "en": "Here you are.",
+      "cn": "帕梅拉:我看不懂这封信,老板的书写太糟糕了!"
+    },
+    {
+      "id": "13",
+      "en": "Thank you, Bob.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Bob!",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Yes?",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "What5 s the matter?",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "I can't type this letter.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "I can't read it!",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "The boss's handwriting is terrible!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

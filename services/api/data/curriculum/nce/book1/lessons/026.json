@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 26,
+  "title": "Where is it?",
+  "titleZh": "它在哪里?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "There is a cup on the table.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "There is a box on the floor.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "The cup is clean.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "There is a glass in the cupboard. The glass is empty.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "There is a knife on the plate. The knife is sharp.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "There is a fork on the tin.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "The fork is dirty.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "There is a pencil on the desk.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "The pencil is blunt.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "There is a spoon in the cup.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "The spoon is small.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

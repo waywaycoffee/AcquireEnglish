@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 4,
+  "title": "Is this your... ?",
+  "titleZh": "这是你的 吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Is this your pencil?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Is this your book?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Is this your pen?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Is this your watch?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Is this your coat?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Is this your dress?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Is this your skirt?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Is this your shirt?",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Is this your house?",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Is this your suit?",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Is this your school?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Is this your teacher?",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Is this your son?",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Is this your daughter?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

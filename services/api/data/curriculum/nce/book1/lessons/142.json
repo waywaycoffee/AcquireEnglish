@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 142,
+  "title": "Someone invited Sally to a party.",
+  "titleZh": "有人邀请萨莉出席一个聚会。",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Sally was invited to a party,萨莉应邀出席一个聚会。",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

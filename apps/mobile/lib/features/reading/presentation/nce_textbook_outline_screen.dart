@@ -5,10 +5,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/presentation/syllabus_book_browse_screen.dart';
+import '../domain/nce_lesson_titles.dart';
 import '../domain/nce_textbook_catalog.dart';
 import 'reading_book_cover.dart';
 
-/// Unit / lesson outline for one 新概念英语 book (metadata only).
+/// Unit / lesson outline for one 新概念英语 book (authorized text when ingested).
 class NceTextbookOutlineScreen extends StatefulWidget {
   const NceTextbookOutlineScreen({
     required this.book,
@@ -24,36 +25,59 @@ class NceTextbookOutlineScreen extends StatefulWidget {
 
 class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
   late int _unitIndex;
+  NceLessonTitleIndex _titles = NceLessonTitleIndex.empty();
+  bool _loadingTitles = true;
 
   @override
   void initState() {
     super.initState();
     _unitIndex = 1;
+    unawaited(_loadTitles());
   }
 
   NceTextbookBook get book => widget.book;
 
+  Future<void> _loadTitles() async {
+    final NceLessonTitleIndex index = await loadNceLessonTitleIndex();
+    if (!mounted) return;
+    setState(() {
+      _titles = index;
+      _loadingTitles = false;
+    });
+  }
+
+  List<NceTextbookLessonMeta> get _allLessons => book.lessons(_titles);
+
   List<NceTextbookLessonMeta> get _lessonsInUnit {
-    return book.lessons
+    return _allLessons
         .where((NceTextbookLessonMeta l) => l.unitIndex == _unitIndex)
         .toList(growable: false);
   }
 
+  int get _withTextCount => _titles.withTextCount(book.bookNumber);
+
   Future<void> _openVocab() async {
     await context.push(syllabusBookBrowseRoute(book.syllabusBookId));
-  }
-
-  Future<void> _openDemoPlayer() async {
-    await context.push(
-      '/reading/nce-player?demo=1&title=${Uri.encodeComponent(book.titleZh)}',
-    );
   }
 
   Future<void> _openBand() async {
     await context.push(syllabusBookBrowseRoute(book.bandId));
   }
 
+  Future<void> _openLessonPlayer(NceTextbookLessonMeta lesson) async {
+    final String title = Uri.encodeComponent(lesson.title);
+    await context.push(
+      '/reading/nce-player'
+      '?docId=${Uri.encodeComponent(lesson.playerDocId)}'
+      '&title=$title',
+    );
+  }
+
   void _onLesson(NceTextbookLessonMeta lesson) {
+    if (lesson.hasText) {
+      unawaited(_openLessonPlayer(lesson));
+      return;
+    }
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppDesignTokens.appWhite,
@@ -78,7 +102,7 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Unit ${lesson.unitIndex} · 占位课次（无正文）',
+                  'Unit ${lesson.unitIndex} · 本课正文尚未入库（源文件缺页或待补第三册）',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     height: 1.4,
@@ -96,32 +120,6 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
                   onTap: () {
                     Navigator.pop(sheetContext);
                     unawaited(_openVocab());
-                  },
-                ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    Icons.graphic_eq_rounded,
-                    color: AppDesignTokens.navAccent,
-                  ),
-                  title: const Text('句子点读演示'),
-                  subtitle: const Text('通用 demo · 非官方课文'),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    unawaited(_openDemoPlayer());
-                  },
-                ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    Icons.upload_file_rounded,
-                    color: AppDesignTokens.navAccent,
-                  ),
-                  title: const Text('去阅读导入课文'),
-                  subtitle: const Text('导入你有权使用的 TXT / EPUB / PDF'),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    context.push('/reading');
                   },
                 ),
               ],
@@ -181,7 +179,8 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
                     const SizedBox(height: 6),
                     Text(
                       '${book.cefrHint}\n'
-                      '${book.lessonCount} 课 · ${book.unitCount} 单元 · ${book.level}',
+                      '${book.lessonCount} 课 · ${book.unitCount} 单元 · ${book.level}'
+                      '${_loadingTitles ? '' : ' · 已入库 $_withTextCount 课'}',
                       style: TextStyle(
                         color: AppDesignTokens.textSecondary,
                         height: 1.45,
@@ -201,10 +200,6 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
                           onPressed: () => unawaited(_openBand()),
                           child: const Text('适配词表'),
                         ),
-                        OutlinedButton(
-                          onPressed: () => unawaited(_openDemoPlayer()),
-                          child: const Text('点读演示'),
-                        ),
                       ],
                     ),
                   ],
@@ -221,7 +216,7 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
               border: Border.all(color: AppDesignTokens.borderGray),
             ),
             child: Text(
-              kNceCopyrightNotice,
+              kNceAuthorizedNotice,
               style: TextStyle(
                 fontSize: 12,
                 height: 1.45,
@@ -246,7 +241,8 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
                 ChoiceChip(
                   label: Text('${unit.label} · ${unit.rangeLabel}'),
                   selected: _unitIndex == unit.unitIndex,
-                  onSelected: (_) => setState(() => _unitIndex = unit.unitIndex),
+                  onSelected: (_) =>
+                      setState(() => _unitIndex = unit.unitIndex),
                 ),
             ],
           ),
@@ -260,29 +256,39 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          for (final NceTextbookLessonMeta lesson in lessons)
-            Card(
-              color: AppDesignTokens.appWhite,
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(
-                  lesson.title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: AppDesignTokens.textPrimary,
+          if (_loadingTitles)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else
+            for (final NceTextbookLessonMeta lesson in lessons)
+              Card(
+                color: AppDesignTokens.appWhite,
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  title: Text(
+                    lesson.title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textPrimary,
+                    ),
                   ),
+                  subtitle: Text(
+                    lesson.subtitle,
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                  trailing: Icon(
+                    lesson.hasText
+                        ? Icons.play_circle_outline_rounded
+                        : Icons.chevron_right_rounded,
+                    color: lesson.hasText
+                        ? AppDesignTokens.navAccent
+                        : AppDesignTokens.textSecondary,
+                  ),
+                  onTap: () => _onLesson(lesson),
                 ),
-                subtitle: Text(
-                  '占位 · 点开可跳转词书 / 点读演示 / 导入',
-                  style: TextStyle(color: AppDesignTokens.textSecondary),
-                ),
-                trailing: Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppDesignTokens.textSecondary,
-                ),
-                onTap: () => _onLesson(lesson),
               ),
-            ),
         ],
       ),
     );

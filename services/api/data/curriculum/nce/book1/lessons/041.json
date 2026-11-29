@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 41,
+  "title": "Penny's bag",
+  "titleZh": "彭妮的提包",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Is that bag heavy, Penny?",
+      "cn": "阱姆:那个提包重吗,彭妮?"
+    },
+    {
+      "id": "1",
+      "en": "Not very.",
+      "cn": "担妮:不太重。"
+    },
+    {
+      "id": "2",
+      "en": "Here!",
+      "cn": "萨姆:放这儿。"
+    },
+    {
+      "id": "3",
+      "en": "Put it on this chair.",
+      "cn": "把它放在这把椅子上。"
+    },
+    {
+      "id": "4",
+      "en": "Whafsin it?",
+      "cn": "里面是什么东西。"
+    },
+    {
+      "id": "5",
+      "en": "A piece of cheese.",
+      "cn": "彭妮:-块乳酪、一个面包、一块肥皂、一块巧克力、一瓶牛奶、一磅糖、半磅咖啡、%磅茶叶和 一听烟丝。"
+    },
+    {
+      "id": "6",
+      "en": "A loaf of bread.",
+      "cn": "萨姆:那听烟丝是给我的吗?"
+    },
+    {
+      "id": "7",
+      "en": "A bar of soap.",
+      "cn": "彭妮:噢\"当然不会是给我的!"
+    },
+    {
+      "id": "8",
+      "en": "A bar of chocolate.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "A bottle of milk.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "A pound of sugar.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Half a pound of coffee.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "A quarter of a pound of tea.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "And a tin of tobacco.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Is that tin of tobacco for me? PENNY :. Well, it's certainly not for me!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 27,
+  "title": "Mrs. Smith's living room",
+  "titleZh": "史密斯太太的客厅",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Mrs. Smith's living room is large.",
+      "cn": "史密斯夫人的客厅很大。"
+    },
+    {
+      "id": "1",
+      "en": "There is a television in the room.",
+      "cn": "客厅里有台电视机。"
+    },
+    {
+      "id": "2",
+      "en": "The television is near the window.",
+      "cn": "电视机靠近窗子。"
+    },
+    {
+      "id": "3",
+      "en": "There are some magazines on the television.",
+      "cn": "电视机上放着几本杂志。"
+    },
+    {
+      "id": "4",
+      "en": "There is a table in the room.",
+      "cn": "客厅里有张桌子O"
+    },
+    {
+      "id": "5",
+      "en": "There are some newspapers on the table.",
+      "cn": "桌上放看几份报纸O 客厅里有几把扶手椅。"
+    },
+    {
+      "id": "6",
+      "en": "There are some armchairs in the room.",
+      "cn": "这四扶手椅靠近桌子。"
+    },
+    {
+      "id": "7",
+      "en": "The armchairs are near the table.",
+      "cn": "客丿「里有台立体声音响。"
+    },
+    {
+      "id": "8",
+      "en": "There is a stereo in the room.",
+      "cn": "音响靠近门O"
+    },
+    {
+      "id": "9",
+      "en": "The stereo is near the door.",
+      "cn": "首响上面有丿L本书o"
+    },
+    {
+      "id": "10",
+      "en": "There are some books on the stereo.",
+      "cn": "客厅里有几幅画。"
+    },
+    {
+      "id": "11",
+      "en": "There are some pictures in the room.",
+      "cn": "画挂在墙上。"
+    },
+    {
+      "id": "12",
+      "en": "The pictures are on the wall.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

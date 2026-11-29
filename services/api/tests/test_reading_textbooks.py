@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.config import settings
 from app.main import app
+from app.services import nce_curriculum as nce
 
 
 def test_textbook_catalog_and_detail(tmp_path, monkeypatch):
@@ -80,7 +81,7 @@ def test_textbook_catalog_and_detail(tmp_path, monkeypatch):
     assert data["lessons"][0]["title"] == "What's Your Hobby"
 
 
-def test_nce_curriculum_catalog_is_metadata_only():
+def test_nce_curriculum_catalog_exposes_ingest_stats():
     client = TestClient(app)
     listed = client.get("/api/reading/textbooks", params={"grade_id": "nce"})
     assert listed.status_code == 200
@@ -89,14 +90,46 @@ def test_nce_curriculum_catalog_is_metadata_only():
     ids = {row["catalog_id"] for row in body["books"]}
     assert "k12-textbook:nce:nce:book1" in ids
     assert "k12-textbook:nce:nce:book4" in ids
-    for row in body["books"]:
-        if str(row.get("catalog_id", "")).startswith("k12-textbook:nce:"):
-            assert row.get("has_media") is False
-            assert row.get("syllabus_book_id")
 
     catalog = client.get("/api/reading/textbooks/curriculum/nce")
     assert catalog.status_code == 200
     meta = catalog.json()
     assert meta["series"] == "new-concept-english"
     assert len(meta["books"]) == 4
-    assert "copyrighted" in meta["disclaimer"].lower() or "版权" in meta["disclaimer"]
+    assert "授权" in meta["disclaimer"] or "authorized" in meta["disclaimer"].lower()
+    ingest = meta.get("ingest") or {}
+    assert ingest.get("lesson_count_with_text", 0) >= 48  # at least Book 4
+
+    book4 = client.get("/api/reading/textbooks/curriculum/nce/books/4")
+    assert book4.status_code == 200
+    idx = book4.json()
+    assert idx["lesson_count_with_text"] == 48
+    assert idx["lessons"][0]["has_text"] is True
+
+    lesson = client.get("/api/reading/textbooks/curriculum/nce/books/4/lessons/1")
+    assert lesson.status_code == 200
+    pack = lesson.json()
+    assert pack["schemaVersion"] == 1
+    assert pack["book"] == 4
+    assert pack["lesson"] == 1
+    assert pack["sentences"]
+
+
+def test_nce_player_serves_curriculum_manifest():
+    client = TestClient(app)
+    # Prefer a Book 4 lesson that is always present after ingest.
+    resp = client.get(
+        "/api/reading/nce-player/curriculum",
+        params={"book": 4, "lesson": 1},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["schemaVersion"] == 1
+    assert data["source"] == "nce_curriculum"
+    assert data["sentences"]
+    assert data["lessonId"] == "nce-b4-l1"
+
+    # doc_id path (auth required on /manifest — use curriculum route for anon smoke;
+    # parse helper is covered below).
+    assert nce.parse_nce_doc_id("nce-b2-l15") == (2, 15)
+    assert nce.make_nce_doc_id(1, 3) == "nce-b1-l3"

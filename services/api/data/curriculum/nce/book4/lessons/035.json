@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "book": 4,
+  "lesson": 35,
+  "title": "Space odyssey",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "The Moon is likely to become the industrial hub of the Solar System, supplying the rocket fuels for its ships, easily obtainable from the lunar rocks in the form of liquid oxygen.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "The reason lies in its gravity.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Because the Moon has only an eightieth of the Earth’s mass, it requires 97 percent less energy to travel the quarter of a million miles from the Moon to Earth-orbit than the 200 mile-journey from Earth’s surface into orbit!",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "This may sound fantastic, but it is easily calculated.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "To escape from the Earth in a rocket, one must travel at seven miles per second.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "The comparable speed from the Moon is only 1.5 miles per second.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Because the gravity on the Moon’s surface is only a sixth of Earth’s (remember how easily the Apollo astronauts bounded along), it takes much less energy to accelerate to that 1.5 miles per second than it does on Earth.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Moon-dwellers will be able to fly in space at only three percent of the cost of similar journeys by their terrestrial cousins.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Arthur C.Clark once suggested a revolutionary idea passes through three phases: 1.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "‘It’s impossible – don’t waste my time.’ 2.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "‘It’s possible, but not worth doing.’ 3.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "‘I said it was a god idea all along.’ The idea of colonizing Mars – a world 160 times more distant than the Moon – will move decisively from the second phase to the third, when a significant number of people are living permanently in space.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Mars has an extraordinary fascination for would –by voyagers.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "America, Russia and Europe are filled with enthusiasts – many of them serious and senior scientists – who dream of sending people to it.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Their aim is understandable.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "It is the one world in the Solar System that is most like the Earth.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "It is a world of red sandy deserts( hence its name – the Red Planet), cloudless skies, savage sandstorms, chasms wider than the Grand Canyon and at least one mountain more than twice as tall as Everest.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "It seems ideal for settlement.",
+      "cn": ""
+    }
+  ],
+  "source": "book4_pdf"
+}

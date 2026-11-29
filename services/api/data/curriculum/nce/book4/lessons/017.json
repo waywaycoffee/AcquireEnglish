@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 4,
+  "lesson": 17,
+  "title": "A man-made disease",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "In the early days of the settlement of Australia, enterprising settlers unwisely introduced the European rabbit.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "This rabbit had no natural enemies in the An- tipodes, so that it multiplied with that promiscuous abandon characteristic of rabbits.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "It overran a whole continent.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "It caused devastation by burrowing and by devouring the herbage which might have maintained millions of sheep and cattle.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Scientists discovered that this particular variety of rabbit (and apparently no other animal) was susceptible to a fatal virus disease, myxomatosis.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "By infect- ing animals and letting them loose in the burrows, local epidemics of this disease could be created.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Later it was found that there was a type of mosquito which acted as the carrier of this disease and passed it on to the rabbits.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "So while the rest of the world was trying to get rid of mosquitoes, Australia was encouraging this one.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "It effectively spread the disease all over the continent and drastically reduced the rabbit population. lt later became apparent that rabbits were de- veloping a degree of resistance to this disease, so that the rabbit population was unlikely to be completely exterminated.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "There were hopes, however, that the problem of the rabbit would become manageable.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Ironically, Europe, which had bequeathed the rabbit as a pest to Australia acquired this man-made disease as a pestilence.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "A French physician decided to get rid of the wild rabbits on his own estate and introduced myxomatosis.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "It did not, however, remain within the confines of his estate.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "It spread through France where wild rabbits are not generally regarded as a pest but as a sport and a useful food supply, and it spread to Britain where wild rabbits are regarded as a pest but where domesticated rabbits, equally susceptible to the disease, are the basis of a profitable fur industry.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "The question became one of whether Man could con- trol the disease he had invented.",
+      "cn": ""
+    }
+  ],
+  "source": "book4_pdf"
+}

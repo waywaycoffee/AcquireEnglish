@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 87,
+  "title": "A car crash",
+  "titleZh": "车祸",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": ".7=^1 Can the mechanics repair Mr. Wood's car?",
+      "cn": "伍德児乍:我的汽上修好了叫?"
+    },
+    {
+      "id": "1",
+      "en": "Is my car ready yet? ATTENDANT : I don't know, sir.",
+      "cn": "服务员:我不知道,先生。"
+    },
+    {
+      "id": "2",
+      "en": "What's the number",
+      "cn": "您的汽车牌号是多少? 伍徳先乍:是LFZ312G。"
+    },
+    {
+      "id": "3",
+      "en": "of your car?",
+      "cn": "服务员:您什么时候送来的,"
+    },
+    {
+      "id": "4",
+      "en": "It's LFZ 312 G.",
+      "cn": "伍德先% : 3天前。"
+    },
+    {
+      "id": "5",
+      "en": "When did you bring it to us?",
+      "cn": "服务员:啊,是的,我现在记起来了。"
+    },
+    {
+      "id": "6",
+      "en": "I brought it here three days ago. ATTENDANT : Ah yes, I remember now.",
+      "cn": "伍徳先牛:你们的机械师修好了吗?"
+    },
+    {
+      "id": "7",
+      "en": "Have your mechanics finished yet? ATTENDANT : No, they're still working on it.",
+      "cn": "服务员:没仃.他们还在修呢。"
+    },
+    {
+      "id": "8",
+      "en": "Lefs go into the garage and have a look at it.",
+      "cn": "我们到军库去看一下吧 服务员:这难道不是您的车吗? 伍德先生:唔,这曾是我的车。"
+    },
+    {
+      "id": "9",
+      "en": "Isn^ that your car?",
+      "cn": "服务员:难道您核”出车祸吗?"
+    },
+    {
+      "id": "10",
+      "en": "Well, it was my car.",
+      "cn": "伍徳先牛:是啊。"
+    },
+    {
+      "id": "11",
+      "en": "Didn't you have a crash? MR. WOOD : That's right.",
+      "cn": "我把汽车撞在电线杆上了 o你们的机械师能修好吗?"
+    },
+    {
+      "id": "12",
+      "en": "I drove it into a lamp-post. Can your mechanics repair it?",
+      "cn": "服务员:啊.他们伍设法修呢.先生。"
+    },
+    {
+      "id": "13",
+      "en": "Well,",
+      "cn": "不过说实在的,您需要一辆新车了!"
+    },
+    {
+      "id": "14",
+      "en": "they're trying to repair it, sir. But to tell you the truth, you need a new car!",
+      "cn": "戸s』Listen to the tape and answer the questions. 听录音并回答问题。"
+    }
+  ],
+  "source": "student_docx"
+}

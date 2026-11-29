@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 9,
+  "title": "A cold welcome",
+  "titleZh": "冷遇",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "On Wednesday evening, we went to the Town Hall.",
+      "cn": "星期三的晚上,我们去了市政厅。"
+    },
+    {
+      "id": "1",
+      "en": "It was the last day of the year and a large crowd of people had gathered under the Town Hall clock.",
+      "cn": "那是一年的最后一天,一大群人聚集在市政厅的大钟下面。"
+    },
+    {
+      "id": "2",
+      "en": "It would strike twelve in twenty minutes* time.",
+      "cn": "再过20分 钟,大钟将敲响12下。"
+    },
+    {
+      "id": "3",
+      "en": "Fifteen minutes passed and then, at five to twelve, the clock stopped.",
+      "cn": "15分钟过去了,而就在11点55分时,大钟停了。"
+    },
+    {
+      "id": "4",
+      "en": "5 The big minute hand did not move.",
+      "cn": "那根巨大的分针不动了。"
+    },
+    {
+      "id": "5",
+      "en": "We waited and waited, but nothing happened.",
+      "cn": "我们等啊 等啊,可情况没有变化。"
+    },
+    {
+      "id": "6",
+      "en": "Suddenly someone shouted, 'It's two minutes past twelve!",
+      "cn": "突然有人喊道:“已经12点零2分了!那钟已经停了!”我看了一下我的手表,果真如 此。"
+    },
+    {
+      "id": "7",
+      "en": "The clock has stopped!' I looked at my watch.",
+      "cn": "那座大钟不愿意迎接新年。"
+    },
+    {
+      "id": "8",
+      "en": "It was true.",
+      "cn": "此时,大家已经笑了起来,同时唱起了歌。"
+    },
+    {
+      "id": "9",
+      "en": "The big clock refused to welcome the New Year.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "At that moment, everybody began to laugh and sing.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

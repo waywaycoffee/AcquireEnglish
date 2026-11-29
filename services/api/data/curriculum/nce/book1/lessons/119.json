@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 119,
+  "title": "A true story —",
+  "titleZh": "个真实的故事",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Do you like stories?",
+      "cn": "你喜欢听故事吗?我要告诉你一个真实的故事。"
+    },
+    {
+      "id": "1",
+      "en": "want to tell you a true story.",
+      "cn": "这是一年前发生在我的一个朋友身上的故事0"
+    },
+    {
+      "id": "2",
+      "en": "It happened to a friend of mine a year ago.",
+      "cn": "当我的朋友乔治在床上看书时,两个小偷爬进了他的厨房。"
+    },
+    {
+      "id": "3",
+      "en": "While my friend, George, was reading in bed, two thieves climbed into his kitchen.",
+      "cn": "他们进到屋里后,走进了饭厅。"
+    },
+    {
+      "id": "4",
+      "en": "After they had entered the house, they went into the dining room.",
+      "cn": "饭厅里很暗,于是他们打幵了手电筒。"
+    },
+    {
+      "id": "5",
+      "en": "It was very dark,",
+      "cn": "突然他们听到身后有声音。"
+    },
+    {
+      "id": "6",
+      "en": "so they turned on a torch.",
+      "cn": "“什么事?什么事?”有人叫着。"
+    },
+    {
+      "id": "7",
+      "en": "Suddenly, they heard a voice behind them. 'What's up? What's up?* someone called. The thieves dropped the torch and ran away as quickly as they could.",
+      "cn": "小偷扔下了手电筒,飞快地逃走了。"
+    },
+    {
+      "id": "8",
+      "en": "George heard the noise and came downstairs quickly.",
+      "cn": "乔治听到了响声.迅速地下了楼。"
+    },
+    {
+      "id": "9",
+      "en": "He turned on the light, but he couldn't see anyone.",
+      "cn": "他开了灯,但不见一个人。"
+    },
+    {
+      "id": "10",
+      "en": "The thieves had already gone.",
+      "cn": "小偷逃走了。"
+    },
+    {
+      "id": "11",
+      "en": "But George's parrot, Henry, was still there. 'What’s up, George?, he called.",
+      "cn": "但是乔治的鹦鹉亨利仍在那里。"
+    },
+    {
+      "id": "12",
+      "en": "'Nothing, Henry/ George said and smiled. 'Go back to sleep/",
+      "cn": "“什么事,乔治?”它叫着。"
+    }
+  ],
+  "source": "student_docx"
+}

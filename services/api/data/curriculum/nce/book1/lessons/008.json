@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 8,
+  "title": "Whafs your job?",
+  "titleZh": "你是做什么工作的?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I'm a policeman.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Fm a taxi driver.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "I'm a policewoman*",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "I'm a postman.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "I'm a nurse.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "I'm a mechanic.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Pm a hairdresser.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "I'm a milkman.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

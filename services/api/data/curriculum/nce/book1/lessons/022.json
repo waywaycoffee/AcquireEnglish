@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 22,
+  "title": "Give me/him/her/us/them a ...",
+  "titleZh": "给我/他/她/我们/他们 、 Which one?哪一......?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Which one?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "(dirty)",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "(full)",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "(large)",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "(small)",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "(new)",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "(old)",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "(sharp)",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "(blunt)",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "(new)",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "(old)",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "(small)",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

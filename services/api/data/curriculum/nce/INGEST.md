@@ -2,7 +2,10 @@
 
 **Licensing assumption (user-asserted 2026-11-29 Asia/Shanghai):** product owner states AcquireEnglish is authorized to package full New Concept English Books 1–4 lesson text (+ audio when provided). Do **not** scrape pirate GitHub mirrors.
 
-**Status:** catalog/shelf UX is in App + `catalog.json`. **Full lesson bodies are not in this repo yet** — drop authorized packs at the paths below, then run the ingest tool.
+**Status (2026-11-29):** authorized local drop under `docs/教材/新概念` was extracted into
+`services/api/data/curriculum/nce/book{1,2,4}/` (Book 3 source missing from the drop).
+Re-run: `python tools/nce_curriculum/extract_licensed_drop.py --drop "docs/教材/新概念"`.
+Audio still not packaged — upload to OSS `media/reading/nce/` later.
 
 ## Do not put media in the APK
 

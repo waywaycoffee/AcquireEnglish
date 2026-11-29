@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 22,
+  "title": "A glass envelope",
+  "titleZh": "玻璃信封",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "My daughter, Jane, never dreamed of receiving a letter from a girl of her own age in Holland.",
+      "cn": "我的女儿简从未想过会接到荷兰一位同龄姑娘的来信。"
+    },
+    {
+      "id": "1",
+      "en": "Last year, we were travelling across the Channel and Jane put a piece of paper with her name and address on it into a bottle.",
+      "cn": "去年,当我们横渡英吉利海峡时,简把写有她姓名 和住址的一张纸条装进了一只瓶子,又将瓶子扔进了大海。"
+    },
+    {
+      "id": "2",
+      "en": "She threw the bottle into the sea.",
+      "cn": "此后她就再没去想那只瓶子。"
+    },
+    {
+      "id": "3",
+      "en": "She never thought of it again, but ten months later, she received a letter from a girl in Holland.",
+      "cn": "但1Q个月以后,她 收到了荷兰一位姑娘的来信。"
+    },
+    {
+      "id": "4",
+      "en": "Both girls write to each other regularly now.",
+      "cn": "现在这两位姑娘定期通信了。"
+    },
+    {
+      "id": "5",
+      "en": "However, they have decided to use the post office.",
+      "cn": "然而她们还是决定利用邮局。"
+    },
+    {
+      "id": "6",
+      "en": "Letters will cost a little more, but they will certainly travel faster.",
+      "cn": "这样会稍微多花 点钱,但肯定是快得多了 o"
+    }
+  ],
+  "source": "student_docx"
+}

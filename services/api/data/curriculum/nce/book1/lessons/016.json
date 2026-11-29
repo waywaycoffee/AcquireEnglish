@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 16,
+  "title": "Are you・..?",
+  "titleZh": "你是 吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Are these your... ? What colour are your ...2 这些是你的 吗?你的 是 什么颜色?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "red books",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "white shirts",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "grey coats",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "yellow tickets",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "green passports",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "ff",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "black umbrellas",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "white handbags",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "orange ties",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

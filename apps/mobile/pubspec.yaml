@@ -170,6 +170,7 @@ flutter:
     - assets/img/word_books/
     - assets/webview/nce_player/
     - assets/webview/nce_player/samples/
+    - assets/curriculum/
 
   fonts:
     - family: Nunito

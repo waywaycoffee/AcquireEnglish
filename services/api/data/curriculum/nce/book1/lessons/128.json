@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 128,
+  "title": "He can't be ...",
+  "titleZh": "他不可能",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "He must be...他肯定是",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "series": "new-concept-english",
   "title": "新概念英语全四册",
   "title_en": "New Concept English Books 1–4",
-  "disclaimer": "Curriculum catalog for New Concept English Books 1–4. Product owner asserted packaging authorization on 2026-11-29 (Asia/Shanghai). Full lesson bodies/audio are not in-repo yet — drop authorized packs per INGEST.md into docs/教材/新概念英语/ (or ECS media/reading/nce/). Vocabulary packs already live under services/api/data/syllabus (lilinji NCE word lists, CC BY-NC-SA 4.0). Do not scrape pirate mirrors.",
-  "content_source": "bundled_app_catalog_pending_authorized_lessons",
+  "disclaimer": "产品方于 2026-11-29（Asia/Shanghai）声明已获授权，可将新概念英语 1–4 册课文正文入库。文本在 services/api/data/curriculum/nce/；音频仅走 OSS media/reading/nce/，永不打进 APK。词表仍来自 lilinji（CC BY-NC-SA 4.0）。勿抓取盗版镜像。",
+  "content_source": "authorized_local_drop",
   "license_asserted_at": "2026-11-29",
   "ingest_guide": "services/api/data/curriculum/nce/INGEST.md",
   "books": [

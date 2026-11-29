@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 31,
+  "title": "Whereas Sally?",
+  "titleZh": "萨莉在哪里?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where7 s Sally, Jack?",
+      "cn": "琼:杰克,萨莉在哪儿?"
+    },
+    {
+      "id": "1",
+      "en": "She's in the garden, Jean.",
+      "cn": "杰克:她在花园里,琼O"
+    },
+    {
+      "id": "2",
+      "en": "What's she doing?",
+      "cn": "琼:她在干什么?"
+    },
+    {
+      "id": "3",
+      "en": "She's sitting under the tree.",
+      "cn": "杰克:她正在树荫下坐着0"
+    },
+    {
+      "id": "4",
+      "en": "Is Tim in the garden, too?",
+      "cn": "琼:蒂姆也在花园里吗?"
+    },
+    {
+      "id": "5",
+      "en": "Yes, he is.",
+      "cn": "杰克:是的,他也在花园里。"
+    },
+    {
+      "id": "6",
+      "en": "He's climbing the tree.",
+      "cn": "他正在爬树。"
+    },
+    {
+      "id": "7",
+      "en": "I beg your pardon?",
+      "cn": "琼:你说什么?谁在爬树?"
+    },
+    {
+      "id": "8",
+      "en": "Who's climbing the tree?",
+      "cn": "杰克:蒂姆在爬树0"
+    },
+    {
+      "id": "9",
+      "en": "Tim is.",
+      "cn": "琼:那么狗呢?"
+    },
+    {
+      "id": "10",
+      "en": "What about the dog?",
+      "cn": "杰克:狗也在花园里。"
+    },
+    {
+      "id": "11",
+      "en": "The dog's in the garden, too.",
+      "cn": "它正在草地上跑,在追一只猫。"
+    },
+    {
+      "id": "12",
+      "en": "It's running across the grass. It's running after a cat.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

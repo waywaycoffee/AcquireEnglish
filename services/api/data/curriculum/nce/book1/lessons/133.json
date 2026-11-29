@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 133,
+  "title": "Sensational news!",
+  "titleZh": "爆炸性新闻!",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Have you just made",
+      "cn": "记 者:您刚拍完一部新电影吗,马什小姐'"
+    },
+    {
+      "id": "1",
+      "en": "a new film, Miss Marsh?",
+      "cn": "马什小姐:是的,我刚拍完O"
+    },
+    {
+      "id": "2",
+      "en": "Yes, I have.",
+      "cn": "记 者:您准备再拍一部吗?"
+    },
+    {
+      "id": "3",
+      "en": "Are you going to make another?",
+      "cn": "马什小姐:不,我不准备拍了。"
+    },
+    {
+      "id": "4",
+      "en": "No, I'm not.",
+      "cn": "我准备退休了。"
+    },
+    {
+      "id": "5",
+      "en": "I'm going to retire.",
+      "cn": "我感觉累得很。"
+    },
+    {
+      "id": "6",
+      "en": "feel very tired.",
+      "cn": "我早就不想再拍片子了。"
+    },
+    {
+      "id": "7",
+      "en": "don't want to make another film for a long time.",
+      "cn": "凯 特:我们买份报纸吧,莉兹。"
+    },
+    {
+      "id": "8",
+      "en": "Let's buy a newspaper, Liz.",
+      "cn": "你听这段:“卡伦,马什:爆炸性新闻!由本报记者艾伦•琼斯报 导0卡伦•马什今天到达伦敦机场O她穿着一身蓝色的套装和一件貂皮大衣O她告诉我她刚 拍完一部新片子0她说她不准备再拍电影了 O她说她准备退休0她告诉记者她感到很疲 劳,早就不想再拍电影了"
+    },
+    {
+      "id": "9",
+      "en": "Listen to this!",
+      "cn": "莉 兹:我很想知道为什么O"
+    },
+    {
+      "id": "10",
+      "en": "'Karen Marsh: Sensational News! By our reporter, Alan Jones.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Karen Marsh arrived at London Airport today.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "She was wearing a blue dress",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "and a mink coat.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "She told me",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "she had just made a new film.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "She said",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "she was not going to make another. She said she was going to retire.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "She told reporters she felt very tired and didn't want to make another film for a long time/",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "I wonder why!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

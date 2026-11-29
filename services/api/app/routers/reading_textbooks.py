@@ -1,7 +1,7 @@
 """Licensed K12 textbooks: PDF on ECS; lesson audio via OpenList netdisk.
 
 Also exposes the New Concept English Books 1–4 curriculum catalog
-(metadata only — see data/curriculum/nce/catalog.json).
+(see data/curriculum/nce/).
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from app.config import settings
 from app.deps import get_current_user
 from app.models import User
 from app.services import content_media as cm
+from app.services import nce_curriculum as nce
 from app.services.openlist_client import OpenListClient, OpenListError, public_raw_url
 
 router = APIRouter(prefix="/reading/textbooks", tags=["reading-textbooks"])
@@ -41,11 +42,11 @@ def _load_nce_catalog() -> dict[str, Any]:
         books = []
     data["books"] = books
     data["count"] = len(books)
-    return data
+    return nce.enrich_catalog(data)
 
 
 def _nce_list_rows() -> list[dict[str, Any]]:
-    """Shelf rows for grade_id=nce (metadata; has_media=false until licensed pack)."""
+    """Shelf rows for grade_id=nce (text packs when ingested; audio still OSS)."""
     catalog = _load_nce_catalog()
     rows: list[dict[str, Any]] = []
     for raw in catalog.get("books") or []:
@@ -64,8 +65,10 @@ def _nce_list_rows() -> list[dict[str, Any]]:
                 "publisher": raw.get("publisher"),
                 "level": raw.get("level") or "A1",
                 "lesson_count": raw.get("lesson_count"),
+                "lesson_count_with_text": raw.get("lesson_count_with_text"),
                 "syllabus_book_id": raw.get("syllabus_book_id"),
                 "band_id": raw.get("band_id"),
+                "has_text": bool(raw.get("has_text")),
                 "has_media": bool(raw.get("has_media")),
                 "cover_url": None,
                 "license_note": catalog.get("disclaimer"),
@@ -245,8 +248,47 @@ async def _resolve_netdisk_raw(path: str) -> str:
 
 @router.get("/curriculum/nce")
 async def get_nce_curriculum_catalog() -> dict[str, Any]:
-    """Bundled New Concept English Books 1–4 metadata (no lesson bodies)."""
+    """New Concept English Books 1–4 catalog + ingest stats."""
     return _load_nce_catalog()
+
+
+@router.get("/curriculum/nce/books/{book_number}")
+async def get_nce_book_index(book_number: int) -> dict[str, Any]:
+    """Per-book lesson index (titles + has_text) from authorized ingest."""
+    if book_number < 1 or book_number > 4:
+        raise HTTPException(404, "册次不存在")
+    index = nce.load_book_index(book_number)
+    if index is None:
+        raise HTTPException(404, "该册课文索引尚未入库")
+    catalog = _load_nce_catalog()
+    meta = next(
+        (
+            row
+            for row in catalog.get("books") or []
+            if isinstance(row, dict) and int(row.get("book_number") or 0) == book_number
+        ),
+        {},
+    )
+    return {
+        **index,
+        "catalog_id": meta.get("catalog_id"),
+        "title": meta.get("title"),
+        "title_zh": meta.get("title_zh"),
+        "syllabus_book_id": meta.get("syllabus_book_id"),
+        "band_id": meta.get("band_id"),
+        "level": meta.get("level"),
+    }
+
+
+@router.get("/curriculum/nce/books/{book_number}/lessons/{lesson}")
+async def get_nce_lesson_pack(book_number: int, lesson: int) -> dict[str, Any]:
+    """Authorized lesson sentence pack (text JSON; audio via OSS later)."""
+    if book_number < 1 or book_number > 4:
+        raise HTTPException(404, "册次不存在")
+    pack = nce.load_lesson_pack(book_number, lesson)
+    if pack is None:
+        raise HTTPException(404, "该课课文尚未入库")
+    return pack
 
 
 @router.get("")
