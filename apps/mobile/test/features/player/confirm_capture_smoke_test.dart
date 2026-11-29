@@ -21,21 +21,21 @@ Future<void> _writePng(
     find.byKey(const ValueKey<String>('cap')),
   ) as RenderRepaintBoundary;
 
-  // toImage must run outside the test event queue or it can hang forever.
-  final ByteData bytes = await tester.runAsync(() async {
+  // toImage + file IO must run outside the fake-async zone or they hang forever.
+  final ByteData? bytes = await tester.runAsync<ByteData?>(() async {
     final ui.Image image = await boundary.toImage(pixelRatio: 2);
     final ByteData? data =
         await image.toByteData(format: ui.ImageByteFormat.png);
     image.dispose();
-    if (data == null) {
-      throw StateError('PNG encode failed for $absolutePath');
-    }
     return data;
-  }) as ByteData;
+  });
+  if (bytes == null) {
+    throw StateError('PNG encode failed for $absolutePath');
+  }
 
   final File out = File(absolutePath);
   out.parent.createSync(recursive: true);
-  await out.writeAsBytes(bytes.buffer.asUint8List(), flush: true);
+  out.writeAsBytesSync(bytes.buffer.asUint8List());
   expect(out.lengthSync(), greaterThan(1000), reason: absolutePath);
   // ignore: avoid_print
   print('WROTE $absolutePath (${out.lengthSync()} bytes)');
@@ -67,14 +67,19 @@ Widget _shell(Widget child) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const String outDir =
-      r'C:\Users\Administrator\AppData\Local\Cursor\AgentStores\cursor_agent_stores\bc-3c20375b-63dc-41b4-8b7b-a3e798d4327b\files\media\pencil-confirm';
+  // PNG write is local/agent only. CI pumps without capturing so fake-async
+  // File IO cannot hang the suite for 10 minutes per test.
+  final String? outDir = Platform.environment['CONFIRM_CAPTURE_DIR'];
 
   Future<void> shot(WidgetTester tester, Widget child, String name) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_shell(child));
+    await tester.pump();
+    if (outDir == null || outDir.isEmpty) {
+      return;
+    }
     await _writePng(tester, '$outDir${Platform.pathSeparator}$name');
   }
 
