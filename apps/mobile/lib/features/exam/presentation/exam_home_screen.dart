@@ -275,13 +275,17 @@ class _MockTabBody extends StatelessWidget {
             color: AppDesignTokens.textSecondary,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
+        const _ExamSectionTitle('今日任务'),
+        const SizedBox(height: 10),
         _TodayTaskRow(
           family: family,
           errorCount: errorCount,
           weakness: weakness,
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 18),
+        const _ExamSectionTitle('薄弱分布'),
+        const SizedBox(height: 10),
         _WeaknessBars(weakness: weakness),
         const SizedBox(height: 16),
         ExamModulePanel(
@@ -329,6 +333,15 @@ class _EmptyTargetBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
+          '考试备考',
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
           '先选目标，再给今日备考\n与薄弱诊断。日常习得不变。',
           style: TextStyle(
             fontSize: 15,
@@ -337,7 +350,7 @@ class _EmptyTargetBody extends StatelessWidget {
             color: AppDesignTokens.textSecondary,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
         _EntrancePickCard(
           kicker: 'K12 · 初中',
           title: '中考英语',
@@ -404,7 +417,7 @@ class _EmptyTargetBody extends StatelessWidget {
           child: FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
-              foregroundColor: Colors.white,
+              foregroundColor: AppDesignTokens.onAccent,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -420,6 +433,13 @@ class _EmptyTargetBody extends StatelessWidget {
     );
   }
 }
+
+Decoration _examSurfaceCard({bool bordered = true}) => BoxDecoration(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(18),
+      border: bordered ? Border.all(color: AppDesignTokens.borderGray) : null,
+      boxShadow: AppDesignTokens.toyCardShadow,
+    );
 
 class _EntrancePickCard extends StatelessWidget {
   const _EntrancePickCard({
@@ -438,46 +458,76 @@ class _EntrancePickCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: dark ? _kExamHeroDark : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(22),
+  return Material(
+      color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                kicker,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppDesignTokens.brandGreen,
+        child: Ink(
+          decoration: BoxDecoration(
+            color: dark ? _kExamHeroDark : AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: dark
+                  ? const Color(0xFF2E3545)
+                  : AppDesignTokens.brandGreen.withValues(alpha: 0.35),
+              width: dark ? 1 : 1.5,
+            ),
+            boxShadow: dark ? null : AppDesignTokens.toyCardShadow,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 22, 16, 22),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        kicker,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.2,
+                          color: AppDesignTokens.brandGreen,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w900,
+                          color: dark
+                              ? AppDesignTokens.onAccent
+                              : AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          height: 1.35,
+                          color: dark
+                              ? const Color(0xFFB8BECB)
+                              : AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w900,
-                  color: dark ? Colors.white : AppDesignTokens.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                Icon(
+                  Icons.chevron_right_rounded,
                   color: dark
-                      ? const Color(0xFFB8BECB)
+                      ? AppDesignTokens.brandGreen
                       : AppDesignTokens.textSecondary,
+                  size: 28,
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -494,17 +544,27 @@ class _MoreTargetChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(14),
+      color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
-        child: SizedBox(
-          height: 64,
-          child: Center(
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: SizedBox(
+            height: 68,
+            child: Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                  color: AppDesignTokens.textPrimary,
+                ),
+              ),
             ),
           ),
         ),
@@ -574,7 +634,7 @@ class _HeroTargetCard extends StatelessWidget {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppDesignTokens.brandGreen,
-              foregroundColor: Colors.white,
+              foregroundColor: AppDesignTokens.onAccent,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
@@ -686,14 +746,15 @@ class _TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(18),
+      color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: () => context.push(spec.route),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          child: Column(
+        child: Ink(
+          decoration: _examSurfaceCard(),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Icon(spec.icon, color: spec.iconColor, size: 22),
@@ -702,9 +763,10 @@ class _TaskCard extends StatelessWidget {
                 spec.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.textPrimary,
                 ),
               ),
               const SizedBox(height: 4),
@@ -719,6 +781,7 @@ class _TaskCard extends StatelessWidget {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),
@@ -740,10 +803,7 @@ class _WeaknessBars extends StatelessWidget {
       return Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppDesignTokens.appWhite,
-          borderRadius: BorderRadius.circular(18),
-        ),
+        decoration: _examSurfaceCard(),
         child: Text(
           '暂无明显薄弱项。先做一组听力或词汇专项，错题会出现在这里。',
           style: TextStyle(
@@ -763,55 +823,79 @@ class _WeaknessBars extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: _examSurfaceCard(),
       child: Column(
         children: <Widget>[
           for (int i = 0; i < items.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(height: 14),
+            if (i > 0)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Divider(
+                  height: 1,
+                  color: AppDesignTokens.borderGray.withValues(alpha: 0.65),
+                ),
+              ),
             InkWell(
+              borderRadius: BorderRadius.circular(10),
               onTap: () => context.push(items[i].route),
-              child: Row(
-                children: <Widget>[
-                  SizedBox(
-                    width: 40,
-                    child: Text(
-                      items[i].label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: colors[i % colors.length],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: <Widget>[
+                    SizedBox(
+                      width: 44,
+                      child: Text(
+                        items[i].label,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: colors[i % colors.length],
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: items[i].weakScore.clamp(0.08, 1),
-                        minHeight: 10,
-                        color: colors[i % colors.length],
-                        backgroundColor: AppDesignTokens.softGray,
+                    Expanded(
+                      child: Text(
+                        '薄弱 ${(items[i].weakScore * 100).round()}%'
+                        '${items[i].errorCount > 0 ? ' · ${items[i].errorCount} 错' : ''}',
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textPrimary,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${(items[i].weakScore * 100).round()}%',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: colors[i % colors.length],
+                    const SizedBox(width: 8),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: AppDesignTokens.textSecondary,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ExamSectionTitle extends StatelessWidget {
+  const _ExamSectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.w900,
+        color: AppDesignTokens.textPrimary,
       ),
     );
   }
@@ -826,7 +910,11 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+      style: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w900,
+        color: AppDesignTokens.textPrimary,
+      ),
     );
   }
 }

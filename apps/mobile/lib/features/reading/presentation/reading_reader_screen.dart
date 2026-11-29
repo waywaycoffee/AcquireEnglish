@@ -1768,12 +1768,34 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final ReadingLibraryState library = ref.watch(readingLibraryProvider);
     final ReadingDoc? doc = library.docById(widget.docId);
     if (!library.ready) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return PadScaffold(
+        currentDestination: AppNavDestination.reading,
+        showNavigation: false,
+        showContinueLearning: false,
+        topBar: PadTopBar(
+          title: '阅读',
+          leading: PadBackButton(onPressed: () => context.pop()),
+        ),
+        body: Center(
+          child: CircularProgressIndicator(color: AppDesignTokens.navAccent),
+        ),
+      );
     }
     if (doc == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('阅读')),
-        body: const Center(child: Text('找不到这篇读物')),
+      return PadScaffold(
+        currentDestination: AppNavDestination.reading,
+        showNavigation: false,
+        showContinueLearning: false,
+        topBar: PadTopBar(
+          title: '阅读',
+          leading: PadBackButton(onPressed: () => context.pop()),
+        ),
+        body: Center(
+          child: Text(
+            '找不到这篇读物',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          ),
+        ),
       );
     }
     // Keep watching long-novel TTS prep so continuous read can use it when

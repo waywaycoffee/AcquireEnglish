@@ -36,11 +36,26 @@ class _AvatarShopScreenState extends ConsumerState<AvatarShopScreen> {
   };
 
   String _slot = 'body';
+  int _page = 0;
   Map<String, String>? _preview;
   bool _busy = false;
   bool _ownedOnly = false;
   String _ageFilter = '全部';
   String _genderFilter = '全部';
+
+  /// Design export filenames (dev-only PNGs under `design/exports/`).
+  static const List<String> _templateWallIds = <String>[
+    'aB1P5',
+    'dG83E',
+    'a4Ayy',
+    'Ggyi9',
+    'MNwEM',
+    'HbIWk',
+    'pueYn',
+    'NJDz1',
+    'HlQmP',
+    'FJZdk',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -75,34 +90,40 @@ class _AvatarShopScreenState extends ConsumerState<AvatarShopScreen> {
                 .toList(growable: false);
             return Column(
               children: <Widget>[
+                _PadShopHeader(onBack: () => Navigator.of(context).maybePop()),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                   child: Row(
                     children: <Widget>[
-                      IconButton(
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        style: IconButton.styleFrom(
-                          backgroundColor: AppDesignTokens.appWhite,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
+                      Expanded(
+                        child: HubPill(
+                          label: '装扮商城',
+                          selected: _page == 0,
+                          onTap: _busy ? null : () => setState(() => _page = 0),
                         ),
-                        icon: const Icon(Icons.arrow_back_rounded),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        '形象商店与背包',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900,
-                          color: AppDesignTokens.textPrimary,
+                      Expanded(
+                        child: HubPill(
+                          label: '模板墙',
+                          selected: _page == 1,
+                          onTap: _busy ? null : () => setState(() => _page = 1),
                         ),
                       ),
                     ],
                   ),
                 ),
                 Expanded(
-                  child: ListView(
+                  child: _page == 1
+                      ? _TemplateWall(
+                          templateIds: _templateWallIds,
+                          onPreview: (String id) => _previewTemplate(
+                            context,
+                            me,
+                            id,
+                          ),
+                        )
+                      : ListView(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                     children: <Widget>[
                       HubSurface(
@@ -286,6 +307,35 @@ class _AvatarShopScreenState extends ConsumerState<AvatarShopScreen> {
     );
   }
 
+  void _previewTemplate(
+    BuildContext context,
+    AvatarMeDto me,
+    String templateId,
+  ) {
+    CosmeticItemDto? match;
+    for (final CosmeticItemDto item in me.catalog) {
+      if (item.assetKey.contains(templateId) ||
+          item.sku.contains(templateId.toLowerCase())) {
+        match = item;
+        break;
+      }
+    }
+    if (match != null && match.slot == 'body') {
+      unawaited(_tryOn(me, match));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('已试穿设计模板关联装扮 · $templateId')),
+      );
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '设计稿预览 · $templateId（未打包进安装包，仅供选型参考）',
+        ),
+      ),
+    );
+  }
+
   bool _matchesTemplate(CosmeticItemDto item) {
     if (_slot != 'body') return true;
     final int? n = int.tryParse(item.sku.replaceFirst('body.cartoon', ''));
@@ -362,6 +412,162 @@ class _AvatarShopScreenState extends ConsumerState<AvatarShopScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+}
+
+class _PadShopHeader extends StatelessWidget {
+  const _PadShopHeader({required this.onBack});
+
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        border: Border(
+          bottom: BorderSide(
+            color: AppDesignTokens.borderGray.withValues(alpha: 0.65),
+          ),
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: AppDesignTokens.textPrimary.withValues(alpha: 0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 16, 14),
+        child: Row(
+          children: <Widget>[
+            IconButton(
+              onPressed: onBack,
+              style: IconButton.styleFrom(
+                backgroundColor: AppDesignTokens.softGray,
+                foregroundColor: AppDesignTokens.textPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(Icons.arrow_back_rounded),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    '形象商店与背包',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '积分换装扮 · 模板墙对齐设计 export，不占用 APK 体积',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TemplateWall extends StatelessWidget {
+  const _TemplateWall({
+    required this.templateIds,
+    required this.onPreview,
+  });
+
+  final List<String> templateIds;
+  final void Function(String id) onPreview;
+
+  static Color _tileFill(String id) {
+    final int hue = id.hashCode.abs() % 360;
+    return HSLColor.fromAHSL(1, hue.toDouble(), 0.42, 0.34).toColor();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 0.82,
+      ),
+      itemCount: templateIds.length,
+      itemBuilder: (BuildContext context, int index) {
+        final String id = templateIds[index];
+        final Color fill = _tileFill(id);
+        return Material(
+          color: AppDesignTokens.appWhite,
+          borderRadius: BorderRadius.circular(18),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => onPreview(id),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: AppDesignTokens.borderGray.withValues(alpha: 0.5),
+                ),
+                boxShadow: AppDesignTokens.toyCardShadow,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: fill,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.face_retouching_natural_rounded,
+                            size: 36,
+                            color: Colors.white.withValues(alpha: 0.92),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                    child: Text(
+                      id,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
 

@@ -16,8 +16,12 @@ class PlayerTopBar extends StatelessWidget {
     this.onLearningGuidePressed,
     this.onStatsPressed,
     this.videoOptions,
+    this.darkChrome = false,
     super.key,
   });
+
+  /// TV / dark landscape canvas (`0xFF101923`); avoids light chip surfaces.
+  final bool darkChrome;
 
   final String courseTitle;
   final String episodeTitle;
@@ -62,11 +66,19 @@ class PlayerTopBar extends StatelessWidget {
             child: TextButton(
               onPressed: onBack,
               style: TextButton.styleFrom(
-                backgroundColor: AppDesignTokens.appWhite,
-                foregroundColor: AppDesignTokens.brandGreenDark,
+                backgroundColor: darkChrome
+                    ? const Color(0xFF1E323B)
+                    : AppDesignTokens.appWhite,
+                foregroundColor: darkChrome
+                    ? AppDesignTokens.brandGreen
+                    : AppDesignTokens.brandGreenDark,
                 minimumSize: Size(tiny ? 38 : 44, tiny ? 38 : 44),
                 padding: EdgeInsets.zero,
-                side: BorderSide(color: AppDesignTokens.borderGray),
+                side: BorderSide(
+                  color: darkChrome
+                      ? const Color(0xFF243044)
+                      : AppDesignTokens.borderGray,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(tiny ? 12 : 14),
                 ),
@@ -118,7 +130,9 @@ class PlayerTopBar extends StatelessWidget {
                         vertical: tiny ? 3 : 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppDesignTokens.selectedSurface,
+                        color: darkChrome
+                            ? const Color(0xFF243044)
+                            : AppDesignTokens.selectedSurface,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(

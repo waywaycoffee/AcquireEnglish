@@ -51,9 +51,21 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
         ref.watch(growthBadgeControllerProvider);
     return PadScaffold(
       currentDestination: AppNavDestination.growth,
-      topBar: const PadTopBar(
+      topBar: PadTopBar(
         title: '成长',
         description: '看投入与收获，水平另算',
+        actions: <Widget>[
+          IconButton(
+            tooltip: '分享打卡',
+            onPressed: () => context.push(
+              '/share/moments?kind=growth&title=${Uri.encodeComponent('今日成长')}&detail=${Uri.encodeComponent('投入轨迹已更新')}',
+            ),
+            icon: Icon(
+              Icons.ios_share_rounded,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {

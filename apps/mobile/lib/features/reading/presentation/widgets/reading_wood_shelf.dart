@@ -1,0 +1,295 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+
+import '../../domain/reading_doc.dart';
+import '../reading_book_cover.dart';
+
+/// Pencil 木制书架：橡木层板 + 封面书脊网格 + 导入槽。
+class ReadingWoodShelf extends StatelessWidget {
+  const ReadingWoodShelf({
+    required this.books,
+    required this.onOpenBook,
+    required this.onLongPressBook,
+    required this.onImport,
+    this.maxBooks = 8,
+    super.key,
+  });
+
+  final List<ReadingDoc> books;
+  final ValueChanged<ReadingDoc> onOpenBook;
+  final ValueChanged<ReadingDoc> onLongPressBook;
+  final VoidCallback onImport;
+  final int maxBooks;
+
+  static const Color _oak = Color(0xFFC4A574);
+  static const Color _oakDeep = Color(0xFF8B6914);
+  static const Color _oakLight = Color(0xFFE8D4B0);
+  static const Color _ink = Color(0xFF3D2914);
+
+  @override
+  Widget build(BuildContext context) {
+    final List<ReadingDoc> shown = books.take(maxBooks).toList();
+    final List<_ShelfSlot> slots = <_ShelfSlot>[
+      for (final ReadingDoc doc in shown) _ShelfSlot.book(doc),
+      const _ShelfSlot.import(),
+    ];
+
+    // 3 shelves × up to 3 slots
+    final List<List<_ShelfSlot>> rows = <List<_ShelfSlot>>[];
+    for (int i = 0; i < slots.length; i += 3) {
+      rows.add(slots.sublist(i, i + 3 > slots.length ? slots.length : i + 3));
+      if (rows.length >= 3) break;
+    }
+    if (rows.isEmpty) {
+      rows.add(const <_ShelfSlot>[_ShelfSlot.import()]);
+    }
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[_oakLight, _oak, Color(0xFFA67C3D)],
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: _ink.withValues(alpha: 0.28),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
+        ],
+        border: Border.all(color: _oakDeep.withValues(alpha: 0.35), width: 2),
+      ),
+      child: Column(
+        children: <Widget>[
+          for (int r = 0; r < rows.length; r++) ...<Widget>[
+            if (r > 0) const SizedBox(height: 8),
+            _ShelfRow(
+              slots: rows[r],
+              onOpenBook: onOpenBook,
+              onLongPressBook: onLongPressBook,
+              onImport: onImport,
+            ),
+            const SizedBox(height: 6),
+            Container(
+              height: 10,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                gradient: LinearGradient(
+                  colors: <Color>[
+                    _oakDeep.withValues(alpha: 0.55),
+                    _oak,
+                    _oakDeep.withValues(alpha: 0.7),
+                  ],
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.25),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 10),
+          Row(
+            children: <Widget>[
+              Expanded(child: Divider(color: _ink.withValues(alpha: 0.25))),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  '${books.length} 本',
+                  style: TextStyle(
+                    color: _ink.withValues(alpha: 0.75),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+              Expanded(child: Divider(color: _ink.withValues(alpha: 0.25))),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShelfSlot {
+  const _ShelfSlot.book(this.doc) : isImport = false;
+  const _ShelfSlot.import()
+      : doc = null,
+        isImport = true;
+
+  final ReadingDoc? doc;
+  final bool isImport;
+}
+
+class _ShelfRow extends StatelessWidget {
+  const _ShelfRow({
+    required this.slots,
+    required this.onOpenBook,
+    required this.onLongPressBook,
+    required this.onImport,
+  });
+
+  final List<_ShelfSlot> slots;
+  final ValueChanged<ReadingDoc> onOpenBook;
+  final ValueChanged<ReadingDoc> onLongPressBook;
+  final VoidCallback onImport;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 128,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: <Widget>[
+          for (int i = 0; i < 3; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: i < slots.length
+                  ? (slots[i].isImport
+                      ? _ImportSlot(onImport: onImport)
+                      : _BookSlot(
+                          doc: slots[i].doc!,
+                          onOpen: onOpenBook,
+                          onLongPress: onLongPressBook,
+                        ))
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BookSlot extends StatelessWidget {
+  const _BookSlot({
+    required this.doc,
+    required this.onOpen,
+    required this.onLongPress,
+  });
+
+  final ReadingDoc doc;
+  final ValueChanged<ReadingDoc> onOpen;
+  final ValueChanged<ReadingDoc> onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onOpen(doc),
+      onLongPress: () => onLongPress(doc),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: AspectRatio(
+          aspectRatio: 0.68,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.35),
+                  blurRadius: 8,
+                  offset: const Offset(2, 4),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: ReadingBookCover(
+                title: doc.displayTitle,
+                level: doc.level,
+                coverUrl: doc.coverUrl,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ImportSlot extends StatelessWidget {
+  const _ImportSlot({required this.onImport});
+
+  final VoidCallback onImport;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onImport,
+        borderRadius: BorderRadius.circular(8),
+        child: CustomPaint(
+          painter: _DashedRectPainter(
+            color: const Color(0xFF3D2914).withValues(alpha: 0.45),
+          ),
+          child: const Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Icon(
+                  Icons.download_rounded,
+                  color: Color(0xFF5C4030),
+                  size: 28,
+                ),
+                SizedBox(height: 6),
+                Text(
+                  '导入',
+                  style: TextStyle(
+                    color: Color(0xFF5C4030),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DashedRectPainter extends CustomPainter {
+  _DashedRectPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6;
+    const double dash = 5;
+    const double gap = 4;
+    final RRect rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(1, 1, size.width - 2, size.height - 2),
+      const Radius.circular(8),
+    );
+    final Path path = Path()..addRRect(rrect);
+    for (final ui.PathMetric metric in path.computeMetrics()) {
+      double dist = 0;
+      while (dist < metric.length) {
+        final double next = dist + dash;
+        canvas.drawPath(
+          metric.extractPath(dist, next.clamp(0, metric.length)),
+          paint,
+        );
+        dist = next + gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedRectPainter oldDelegate) =>
+      oldDelegate.color != color;
+}

@@ -777,12 +777,12 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
         .where((WordEntry item) => item.word == word && item.favorite)
         .firstOrNull;
     if (entry == null) {
-      return Scaffold(
-        backgroundColor: AppDesignTokens.softWhite,
-        appBar: AppBar(
-          title: const Text('情景记忆'),
-          backgroundColor: AppDesignTokens.softWhite,
-          foregroundColor: AppDesignTokens.textPrimary,
+      return PadScaffold(
+        currentDestination: AppNavDestination.phrases,
+        showNavigation: false,
+        topBar: PadTopBar(
+          title: '情景记忆',
+          leading: PadBackButton(onPressed: () => Navigator.of(context).pop()),
         ),
         body: Center(
           child: Text(
@@ -793,12 +793,12 @@ class FavoriteWordDetailScreen extends ConsumerWidget {
       );
     }
     final int scenes = favoriteWordSceneCount(entry);
-    return Scaffold(
-      backgroundColor: AppDesignTokens.softWhite,
-      appBar: AppBar(
-        title: const Text('收藏词详情'),
-        backgroundColor: AppDesignTokens.softWhite,
-        foregroundColor: AppDesignTokens.textPrimary,
+    return PadScaffold(
+      currentDestination: AppNavDestination.phrases,
+      showNavigation: false,
+      topBar: PadTopBar(
+        title: '收藏词详情',
+        leading: PadBackButton(onPressed: () => Navigator.of(context).pop()),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),

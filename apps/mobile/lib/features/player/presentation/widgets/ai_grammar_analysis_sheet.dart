@@ -38,12 +38,16 @@ class AiGrammarAnalysisSheet extends ConsumerStatefulWidget {
     required this.english,
     this.chinese = '',
     this.episodeId = '',
+    this.asFullScreen = false,
     super.key,
   });
 
   final String english;
   final String chinese;
   final String episodeId;
+
+  /// When true, hide sheet drag handle / close (host screen owns chrome).
+  final bool asFullScreen;
 
   @override
   ConsumerState<AiGrammarAnalysisSheet> createState() =>
@@ -150,75 +154,92 @@ class _AiGrammarAnalysisSheetState
     final SentenceGrammarAnalysis? analysis = _analysis;
     final bool ready = !_loading && analysis != null && analysis.isAvailable;
 
+    final Widget body = Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        widget.asFullScreen ? 8 : 12,
+        20,
+        20,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (!widget.asFullScreen) ...<Widget>[
+            Center(
+              child: Container(
+                width: 42,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.borderGray,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+          Row(
+            children: <Widget>[
+              if (!widget.asFullScreen)
+                Expanded(
+                  child: Text(
+                    'AI 语法解析',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                )
+              else
+                const Spacer(),
+              if (ready)
+                TextButton(
+                  onPressed: () => _saveNotebook(analysis),
+                  child: Text(
+                    '存语法本',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.primaryBlue,
+                    ),
+                  ),
+                ),
+              if (!_loading)
+                IconButton(
+                  tooltip: '重新解析',
+                  onPressed: () => _load(forceRefresh: true),
+                  icon: const Icon(Icons.refresh_rounded),
+                ),
+              if (!widget.asFullScreen)
+                IconButton(
+                  tooltip: '关闭',
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: _loading
+                ? _LoadingBody(sentence: widget.english)
+                : analysis == null
+                    ? const SizedBox.shrink()
+                    : _GrammarAnalysisBody(
+                        analysis: analysis,
+                        onRetry: () => _load(forceRefresh: true),
+                      ),
+          ),
+        ],
+      ),
+    );
+
+    if (widget.asFullScreen) {
+      return ColoredBox(color: AppDesignTokens.softWhite, child: body);
+    }
+
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Center(
-                child: Container(
-                  width: 42,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.borderGray,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      'AI 语法解析',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                  ),
-                  if (ready)
-                    TextButton(
-                      onPressed: () => _saveNotebook(analysis),
-                      child: Text(
-                        '存语法本',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppDesignTokens.primaryBlue,
-                        ),
-                      ),
-                    ),
-                  if (!_loading)
-                    IconButton(
-                      tooltip: '重新解析',
-                      onPressed: () => _load(forceRefresh: true),
-                      icon: const Icon(Icons.refresh_rounded),
-                    ),
-                  IconButton(
-                    tooltip: '关闭',
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: _loading
-                    ? _LoadingBody(sentence: widget.english)
-                    : analysis == null
-                        ? const SizedBox.shrink()
-                        : _GrammarAnalysisBody(
-                            analysis: analysis,
-                            onRetry: () => _load(forceRefresh: true),
-                          ),
-              ),
-            ],
-          ),
-        ),
+        child: body,
       ),
     );
   }

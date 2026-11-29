@@ -10,6 +10,31 @@ import '../domain/onboarding_profile.dart';
 import 'focus_recommendation.dart';
 import 'onboarding_provider.dart';
 
+ChipThemeData _onboardingChipTheme() => ChipThemeData(
+      backgroundColor: AppDesignTokens.appWhite,
+      selectedColor: AppDesignTokens.selectedSurface,
+      disabledColor: AppDesignTokens.softGray,
+      labelStyle: TextStyle(
+        fontWeight: FontWeight.w700,
+        color: AppDesignTokens.textPrimary,
+      ),
+      secondaryLabelStyle: TextStyle(
+        fontWeight: FontWeight.w700,
+        color: AppDesignTokens.textPrimary,
+      ),
+      side: BorderSide(color: AppDesignTokens.borderGray),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      showCheckmark: false,
+    );
+
+ButtonStyle _onboardingOutlineButtonStyle() => OutlinedButton.styleFrom(
+      foregroundColor: AppDesignTokens.textPrimary,
+      backgroundColor: AppDesignTokens.appWhite,
+      side: BorderSide(color: AppDesignTokens.borderGray),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      padding: const EdgeInsets.symmetric(vertical: 14),
+    );
+
 String _shortRecommendTitle(String raw, {int maxChars = 36}) {
   final String text = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
   if (text.length <= maxChars) return text;
@@ -86,47 +111,103 @@ class _FirstOpenOnboardingScreenState
         child: Column(
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Text(
-                    _index >= 3 ? '为你准备好了' : '第 ${_index + 1} / 3 步',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppDesignTokens.textSecondary,
-                    ),
+                  Row(
+                    children: <Widget>[
+                      Text(
+                        'ACQUIRE ENGLISH',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.65,
+                          color: AppDesignTokens.brandTeal,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (_index < 3)
+                        TextButton(
+                          onPressed: _busy
+                              ? null
+                              : () async {
+                                  await ref
+                                      .read(onboardingProvider.notifier)
+                                      .skipForNow();
+                                  if (context.mounted) {
+                                    _goAfterOnboarding();
+                                  }
+                                },
+                          child: Text(
+                            '跳过',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-                  const Spacer(),
-                  if (_index < 3)
-                    TextButton(
-                      onPressed: _busy
-                          ? null
-                          : () async {
-                              await ref
-                                  .read(onboardingProvider.notifier)
-                                  .skipForNow();
-                              if (context.mounted) {
-                                _goAfterOnboarding();
-                              }
-                            },
-                      child: const Text('跳过'),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          _index >= 3 ? '为你准备好了' : '第 ${_index + 1} / 3 步',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: AppDesignTokens.textPrimary,
+                          ),
+                        ),
+                      ),
+                      if (_index < 3)
+                        Text(
+                          '${_index + 1} / 3',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (_index < 3) ...<Widget>[
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(99),
+                      child: LinearProgressIndicator(
+                        value: (_index + 1) / 3,
+                        minHeight: 8,
+                        color: AppDesignTokens.brandGreen,
+                        backgroundColor: AppDesignTokens.softGray,
+                      ),
                     ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        for (int step = 0; step < 3; step++)
+                          Padding(
+                            padding: EdgeInsets.only(left: step == 0 ? 0 : 8),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              width: step == _index ? 22 : 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(99),
+                                color: step <= _index
+                                    ? AppDesignTokens.brandGreen
+                                    : AppDesignTokens.softGray,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
-            if (_index < 3)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: LinearProgressIndicator(
-                    value: (_index + 1) / 3,
-                    minHeight: 8,
-                    color: AppDesignTokens.brandGreen,
-                    backgroundColor: AppDesignTokens.softGray,
-                  ),
-                ),
-              ),
             Expanded(
               child: PageView(
                 controller: _pages,
@@ -379,26 +460,36 @@ class _FilterPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: <Widget>[
-            for (final OnboardingInterest item in kOnboardingInterests)
-              FilterChip(
-                label: Text(item.label),
-                selected: profile.interestIds.contains(item.id),
-                onSelected: (bool selected) {
-                  final List<String> next =
-                      List<String>.from(profile.interestIds);
-                  if (selected) {
-                    next.add(item.id);
-                  } else {
-                    next.remove(item.id);
-                  }
-                  onChanged(profile.copyWith(interestIds: next));
-                },
-              ),
-          ],
+        Theme(
+          data: ThemeData(chipTheme: _onboardingChipTheme()),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: <Widget>[
+              for (final OnboardingInterest item in kOnboardingInterests)
+                FilterChip(
+                  label: Text(item.label),
+                  selected: profile.interestIds.contains(item.id),
+                  selectedColor: AppDesignTokens.selectedSurface,
+                  checkmarkColor: AppDesignTokens.brandGreen,
+                  side: BorderSide(
+                    color: profile.interestIds.contains(item.id)
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.borderGray,
+                  ),
+                  onSelected: (bool selected) {
+                    final List<String> next =
+                        List<String>.from(profile.interestIds);
+                    if (selected) {
+                      next.add(item.id);
+                    } else {
+                      next.remove(item.id);
+                    }
+                    onChanged(profile.copyWith(interestIds: next));
+                  },
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 24),
         Text(
@@ -410,31 +501,37 @@ class _FilterPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: <Widget>[
-            for (final ({String id, String label}) band in kOnboardingAgeBands)
-              ChoiceChip(
-                label: Text(band.label),
-                selected: profile.ageBandId == band.id,
-                onSelected: (_) => onChanged(
-                  profile.copyWith(ageBandId: band.id),
+        Theme(
+          data: ThemeData(chipTheme: _onboardingChipTheme()),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: <Widget>[
+              for (final ({String id, String label}) band in kOnboardingAgeBands)
+                ChoiceChip(
+                  label: Text(band.label),
+                  selected: profile.ageBandId == band.id,
+                  selectedColor: AppDesignTokens.selectedSurface,
+                  onSelected: (_) => onChanged(
+                    profile.copyWith(ageBandId: band.id),
+                  ),
                 ),
+              ChoiceChip(
+                label: const Text('先跳过'),
+                selected: profile.ageBandId == null,
+                selectedColor: AppDesignTokens.selectedSurface,
+                onSelected: (_) =>
+                    onChanged(profile.copyWith(clearAgeBand: true)),
               ),
-            ChoiceChip(
-              label: const Text('先跳过'),
-              selected: profile.ageBandId == null,
-              onSelected: (_) =>
-                  onChanged(profile.copyWith(clearAgeBand: true)),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 28),
         Row(
           children: <Widget>[
             Expanded(
               child: OutlinedButton(
+                style: _onboardingOutlineButtonStyle(),
                 onPressed: onBack,
                 child: const Text('上一步'),
               ),
@@ -492,12 +589,11 @@ class _AbilityPage extends StatelessWidget {
         for (final ({String id, String label, String level}) row
             in kOnboardingAbility)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: ChoiceChip(
-              label: Text(row.label),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _AbilityPickTile(
+              label: row.label,
               selected: profile.abilityId == row.id,
-              onSelected: (_) =>
-                  onChanged(profile.copyWith(abilityId: row.id)),
+              onTap: () => onChanged(profile.copyWith(abilityId: row.id)),
             ),
           ),
         const SizedBox(height: 18),
@@ -519,6 +615,7 @@ class _AbilityPage extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: OutlinedButton(
+                style: _onboardingOutlineButtonStyle(),
                 onPressed: onBack,
                 child: const Text('上一步'),
               ),
@@ -533,6 +630,65 @@ class _AbilityPage extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _AbilityPickTile extends StatelessWidget {
+  const _AbilityPickTile({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: selected
+                  ? AppDesignTokens.brandGreen
+                  : AppDesignTokens.borderGray,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(
+                selected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+                color: selected
+                    ? AppDesignTokens.brandGreen
+                    : AppDesignTokens.textSecondary,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -568,20 +724,25 @@ class _YesNoRow extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Row(
-            children: <Widget>[
-              ChoiceChip(
-                label: const Text('会 / 学过'),
-                selected: value ?? false,
-                onSelected: (_) => onChanged(true),
-              ),
-              const SizedBox(width: 8),
-              ChoiceChip(
-                label: const Text('还不会 / 没学过'),
-                selected: value == false,
-                onSelected: (_) => onChanged(false),
-              ),
-            ],
+          Theme(
+            data: ThemeData(chipTheme: _onboardingChipTheme()),
+            child: Row(
+              children: <Widget>[
+                ChoiceChip(
+                  label: const Text('会 / 学过'),
+                  selected: value ?? false,
+                  selectedColor: AppDesignTokens.selectedSurface,
+                  onSelected: (_) => onChanged(true),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                  label: const Text('还不会 / 没学过'),
+                  selected: value == false,
+                  selectedColor: AppDesignTokens.selectedSurface,
+                  onSelected: (_) => onChanged(false),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -688,6 +849,7 @@ class _ResultPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         OutlinedButton(
+          style: _onboardingOutlineButtonStyle(),
           onPressed: onMap,
           child: const Text('先去社区地图看看'),
         ),

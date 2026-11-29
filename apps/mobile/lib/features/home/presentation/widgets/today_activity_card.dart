@@ -968,6 +968,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                   onPressed: _busy ? null : () => _editLearningOrder(store),
                   child: const Text('调整学习顺序'),
                 ),
+                if (nextStep != null || !plan.quotasConfigured) ...<Widget>[
+                  const SizedBox(height: 12),
+                  _JourneyNextStepPanel(
+                    stepLabel: nextStep == null ? '设好今日配额' : nextStep.label,
+                    detail: nextStep == null
+                        ? '三轨填好后会自动串好复习与新学'
+                        : _nextStepPanelDetail(nextStep, due),
+                  ),
+                ],
+                const SizedBox(height: 12),
                 FilledButton(
                   onPressed: _busy || (plan.quotasConfigured && nextStep == null)
                       ? null
@@ -1027,6 +1037,19 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     );
   }
 
+  String _nextStepPanelDetail(TodayLearningStep step, int due) {
+    return switch (step) {
+      TodayLearningStep.reviewWords => due > 0
+          ? '到期 $due 项 · 做完自动进下一轨'
+          : '到期复习优先',
+      TodayLearningStep.newWords => '按今日单词配额继续新学',
+      TodayLearningStep.video => '点继续会打开今日视频或上次进度',
+      TodayLearningStep.reading => '按今日阅读字数配额继续',
+      TodayLearningStep.guidedOrTutor => '数字人 / 导师跟练一段',
+      TodayLearningStep.photoChat => '拍照识别场景，开口聊几句',
+    };
+  }
+
   Future<void> _addMoreVocab(TodayJourneyStore store) async {
     final int? n = await showModalBottomSheet<int>(
       context: context,
@@ -1081,6 +1104,53 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
           effective.clamp(0, 150),
         );
     if (mounted) setState(() {});
+  }
+}
+
+class _JourneyNextStepPanel extends StatelessWidget {
+  const _JourneyNextStepPanel({
+    required this.stepLabel,
+    required this.detail,
+  });
+
+  final String stepLabel;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.selectedSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '下一步 · $stepLabel',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            detail,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

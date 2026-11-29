@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -14,6 +15,7 @@ import 'community_me_tab.dart';
 import 'community_popular_tab.dart';
 import 'community_provider.dart';
 import 'community_social_screen.dart';
+import 'adventure_ui.dart';
 import 'exam_assets_tab.dart';
 import 'feature_feedback_tab.dart';
 import 'study_desk_screen.dart';
@@ -38,7 +40,36 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     ]);
   }
 
-  void _openDesk() {
+  static const String _studyDeskPath = '/study-desk';
+
+  bool _goRouterHasPath(GoRouter router, String path) {
+    bool walk(RouteBase base, String parent) {
+      if (base is GoRoute) {
+        final String full = parent.isEmpty
+            ? base.path
+            : '$parent/${base.path}'.replaceAll(RegExp(r'//+'), '/');
+        if (full == path || '/$full'.replaceAll('//', '/') == path) {
+          return true;
+        }
+        for (final RouteBase child in base.routes) {
+          if (walk(child, full)) return true;
+        }
+      }
+      return false;
+    }
+
+    for (final RouteBase base in router.configuration.routes) {
+      if (walk(base, '')) return true;
+    }
+    return false;
+  }
+
+  void _openStudyDesk() {
+    final GoRouter? router = GoRouter.maybeOf(context);
+    if (router != null && _goRouterHasPath(router, _studyDeskPath)) {
+      context.push(_studyDeskPath);
+      return;
+    }
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => const StudyDeskScreen(),
@@ -71,12 +102,12 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
       showContinueLearning: false,
       topBar: PadTopBar(
         title: '学习社区',
-        description: '素材可 fork · 输出可互评 · 拒绝打卡灌水',
+        description: '冒险地图 · 咖啡馆语伴 · 真题与素材共建，不靠灌水榜',
         actions: <Widget>[
           IconButton(
             tooltip: '同桌学习桌',
             icon: const Icon(Icons.table_restaurant_outlined),
-            onPressed: loggedIn ? _openDesk : null,
+            onPressed: loggedIn ? _openStudyDesk : null,
           ),
           IconButton(
             tooltip: '消息、收藏与管理',
@@ -98,13 +129,51 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
       ),
       body: Column(
         children: <Widget>[
+          if (_tab == 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: AdventureHeroBanner(
+                chapterTitle: '一起学 · 冒险地图',
+                stageLabel: '考试营地',
+                progressLabel: loggedIn ? '同桌桌位已开放' : '登录解锁同桌',
+                chapterIndex: 1,
+                ctaLabel: loggedIn ? '进入同桌学习桌' : '登录后开桌',
+                onContinue: loggedIn
+                    ? _openStudyDesk
+                    : () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('请先登录，再进入同桌学习桌'),
+                          ),
+                        );
+                      },
+                nodeCount: 5,
+                clearedCount: loggedIn ? 2 : 0,
+                nodeLabels: const <String>['真题', '听力', '阅读', '同桌', '装扮'],
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: AppDesignTokens.softGray,
-                borderRadius: BorderRadius.circular(16),
+                gradient: const LinearGradient(
+                  colors: <Color>[
+                    AdventurePalette.nightInk,
+                    AdventurePalette.cafeWarm,
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: AdventurePalette.pathAmber.withValues(alpha: 0.22),
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: AdventurePalette.nightInk.withValues(alpha: 0.35),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
               child: Row(
                 children: <Widget>[
@@ -170,10 +239,12 @@ class _SegTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppDesignTokens.navAccent : Colors.transparent,
-      borderRadius: BorderRadius.circular(12),
+      color: selected
+          ? AdventurePalette.pathAmber
+          : Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
@@ -185,7 +256,7 @@ class _SegTab extends StatelessWidget {
               fontSize: 13,
               color: selected
                   ? AppDesignTokens.onAccent
-                  : AppDesignTokens.textSecondary,
+                  : AdventurePalette.cafeGlow.withValues(alpha: 0.88),
             ),
           ),
         ),

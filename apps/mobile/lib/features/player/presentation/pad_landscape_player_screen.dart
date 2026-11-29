@@ -3229,6 +3229,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       showNavigation: false,
       backgroundColor: widget.tvMode ? const Color(0xFF101923) : null,
       topBar: PlayerTopBar(
+              darkChrome: widget.tvMode,
               videoOptions: course == null || episode == null
                   ? null
                   : PlayerVideoOptions(
@@ -3404,12 +3405,14 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                   TvFocusButton(
                                     label: '上一句',
                                     icon: Icons.skip_previous_rounded,
+                                    large: true,
                                     onPressed: _handlePreviousLine,
                                   ),
                                   TvFocusButton(
                                     label: state.isPlaying ? '暂停' : '播放',
                                     primary: true,
                                     autofocus: true,
+                                    large: true,
                                     icon: state.isPlaying
                                         ? Icons.pause_rounded
                                         : Icons.play_arrow_rounded,
@@ -3418,6 +3421,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                                   TvFocusButton(
                                     label: '下一句',
                                     icon: Icons.skip_next_rounded,
+                                    large: true,
                                     onPressed: _handleNextLine,
                                   ),
                                   TvFocusButton(
@@ -3477,22 +3481,16 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
                         decoration: BoxDecoration(
                           color: widget.tvMode
                               ? const Color(0xFF15202B)
-                              : Colors.white,
+                              : AppDesignTokens.appWhite,
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
                             color: widget.tvMode
                                 ? const Color(0xFF243044)
-                                : const Color(0xFFE2E8F0),
+                                : AppDesignTokens.borderGray,
                           ),
                           boxShadow: widget.tvMode
                               ? null
-                              : const <BoxShadow>[
-                                  BoxShadow(
-                                    color: Color(0x120F172A),
-                                    blurRadius: 20,
-                                    offset: Offset(0, 10),
-                                  ),
-                                ],
+                              : AppDesignTokens.toyCardShadow,
                         ),
                         child: Column(
                           children: <Widget>[

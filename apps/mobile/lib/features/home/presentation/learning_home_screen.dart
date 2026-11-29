@@ -337,6 +337,11 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
       HomeInpageTab.recommend => '推荐',
       HomeInpageTab.settings => '配置',
     };
+    final String pageSubtitle = switch (_homeTab) {
+      HomeInpageTab.study => '词书、阅读与复习 — 按你的节奏推进',
+      HomeInpageTab.recommend => '按水平推荐的视频、读物与课程',
+      HomeInpageTab.settings => '目标、词书、水平与数字人',
+    };
 
     return WelcomeProClaimHost(
       child: PadScaffold(
@@ -354,47 +359,70 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
                           const ShellTopChrome(searchHint: '搜索视频'),
+                          const SizedBox(height: 2),
+                          Text(
+                            'ACQUIRE ENGLISH',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.65,
+                              color: AppDesignTokens.brandTeal,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
-                                    text('ACQUIRE ENGLISH', 11, color: muted),
+                                    Text(
+                                      pageTitle,
+                                      style: TextStyle(
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.w900,
+                                        color: ink,
+                                        height: 1.1,
+                                      ),
+                                    ),
                                     const SizedBox(height: 6),
-                                    text(pageTitle, 22, bold: true),
+                                    Text(
+                                      pageSubtitle,
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        height: 1.35,
+                                        color: muted,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              TextButton.icon(
-                                onPressed: () =>
-                                    showProductFeedbackSheet(context, ref),
-                                icon: Icon(
-                                  Icons.lightbulb_outline,
-                                  color: accent,
-                                  size: 20,
-                                ),
-                                label: text(
-                                  '优化建议',
-                                  13,
-                                  color: accent,
-                                  bold: true,
-                                ),
-                                style: TextButton.styleFrom(
-                                  foregroundColor: accent,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
+                              const SizedBox(width: 8),
+                              Column(
+                                children: <Widget>[
+                                  IconButton(
+                                    tooltip: '优化建议',
+                                    onPressed: () =>
+                                        showProductFeedbackSheet(context, ref),
+                                    icon: Icon(
+                                      Icons.lightbulb_outline,
+                                      color: accent,
+                                    ),
                                   ),
-                                ),
-                              ),
-                              IconButton(
-                                onPressed: () => context.go('/settings'),
-                                icon: Icon(
-                                  Icons.person_outline,
-                                  color: accent,
-                                ),
+                                  IconButton(
+                                    tooltip: '我的',
+                                    onPressed: () => context.go('/settings'),
+                                    icon: Icon(
+                                      Icons.person_outline,
+                                      color: accent,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -409,7 +437,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
                           HomeInpageTab.study => <Widget>[
                               Row(
                                 children: <Widget>[
-                                  text('今日学习', 16, bold: true),
+                                  text('学习清单', 16, bold: true),
                                   const Spacer(),
                                   InkWell(
                                     onTap: () => unawaited(

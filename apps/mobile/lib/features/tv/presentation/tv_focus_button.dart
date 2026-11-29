@@ -13,6 +13,7 @@ class TvFocusButton extends StatefulWidget {
     this.primary = false,
     this.icon,
     this.focusNode,
+    this.large = false,
   });
 
   final String label;
@@ -21,6 +22,7 @@ class TvFocusButton extends StatefulWidget {
   final bool primary;
   final IconData? icon;
   final FocusNode? focusNode;
+  final bool large;
 
   @override
   State<TvFocusButton> createState() => _TvFocusButtonState();
@@ -76,6 +78,10 @@ class _TvFocusButtonState extends State<TvFocusButton> {
     final Color fg = widget.primary
         ? AppDesignTokens.onAccent
         : (focused ? AppDesignTokens.brandGreen : const Color(0xFFECF0F0));
+    final double hPad = widget.large ? 28 : 22;
+    final double vPad = widget.large ? 20 : 16;
+    final double fontSize = widget.large ? 20 : 18;
+    final double iconSize = widget.large ? 26 : 22;
 
     return Focus(
       focusNode: _node,
@@ -96,7 +102,7 @@ class _TvFocusButtonState extends State<TvFocusButton> {
             onFocusChange: (_) => setState(() {}),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+              padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
@@ -110,14 +116,14 @@ class _TvFocusButtonState extends State<TvFocusButton> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   if (widget.icon != null) ...<Widget>[
-                    Icon(widget.icon, color: fg, size: 22),
+                    Icon(widget.icon, color: fg, size: iconSize),
                     const SizedBox(width: 10),
                   ],
                   Text(
                     widget.label,
                     style: TextStyle(
                       color: enabled ? fg : fg.withValues(alpha: 0.45),
-                      fontSize: 18,
+                      fontSize: fontSize,
                       fontWeight: FontWeight.w800,
                     ),
                   ),

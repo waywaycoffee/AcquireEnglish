@@ -112,4 +112,65 @@ class WechatShareHelper {
       );
     }
   }
+
+  /// Share a local image (poster PNG/JPG) to WeChat Moments, with system fallback.
+  static Future<WechatShareOutcome> shareImageFile({
+    required String filePath,
+    String title = '爱快英语',
+    String description = '学习打卡',
+  }) async {
+    final File file = File(filePath);
+    if (!file.existsSync()) {
+      return const WechatShareOutcome(
+        channel: WechatShareChannel.systemFallback,
+        success: false,
+        errorMessage: '分享图片不存在。',
+      );
+    }
+
+    if (WechatAuthHelper.isConfigured) {
+      try {
+        await WechatAuthHelper.ensureRegistered();
+        final bool installed = await _fluwx.isWeChatInstalled;
+        if (installed) {
+          final bool started = await _fluwx.share(
+            WeChatShareImageModel(
+              WeChatImageToShare(localImagePath: filePath),
+              title: title,
+              description: description,
+              scene: WeChatScene.timeline,
+            ),
+          );
+          if (started) {
+            return const WechatShareOutcome(
+              channel: WechatShareChannel.moments,
+              success: true,
+            );
+          }
+        }
+      } catch (_) {}
+    }
+
+    try {
+      final ShareResult result = await SharePlus.instance.share(
+        ShareParams(
+          files: <XFile>[XFile(filePath)],
+          text: '$title\n$description',
+        ),
+      );
+      return WechatShareOutcome(
+        channel: WechatShareChannel.systemFallback,
+        success: result.status != ShareResultStatus.dismissed,
+        errorMessage: result.status == ShareResultStatus.dismissed
+            ? '已取消分享'
+            : '已用系统分享（可选择微信朋友圈）',
+      );
+    } catch (error) {
+      return WechatShareOutcome(
+        channel: WechatShareChannel.systemFallback,
+        success: false,
+        errorMessage: '$error',
+      );
+    }
+  }
 }

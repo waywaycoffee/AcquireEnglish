@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../player/presentation/ai_grammar_analysis_screen.dart';
 import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 
 /// One-tap grammar split for any English sentence (reading / video / oral / exam).
@@ -27,7 +28,7 @@ class GrammarSplitButton extends StatelessWidget {
       );
       return;
     }
-    await showAiGrammarAnalysisSheet(
+    await openAiGrammarAnalysis(
       context,
       english: text,
       chinese: chinese,
@@ -64,7 +65,7 @@ Future<void> showGrammarSplitForText(
   required String english,
   String chinese = '',
 }) {
-  return showAiGrammarAnalysisSheet(
+  return openAiGrammarAnalysis(
     context,
     english: english,
     chinese: chinese,

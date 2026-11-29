@@ -12,8 +12,9 @@ import '../data/reading_home_taxonomy.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
 import 'reading_catalog_provider.dart';
+import 'widgets/reading_wood_shelf.dart';
 
-/// Reading home as video-style category rows: books as covers, no wood shelf.
+/// Reading home: wood shelf for「我的书」+ category rows for catalogs.
 class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
   const ReadingHomeCategoriesView({
     required this.books,
@@ -312,22 +313,24 @@ class _ReadingHomeCategoriesViewState
           const SizedBox(height: 22),
         ],
         _SectionHeader(
-          title: '我的书',
+          title: '我的书架',
           onMore: widget.onImport,
           moreLabel: '导入',
         ),
         const SizedBox(height: 10),
         if (widget.books.isEmpty)
-          _EmptyBooksRow(
+          ReadingWoodShelf(
+            books: const <ReadingDoc>[],
+            onOpenBook: widget.onOpenBook,
+            onLongPressBook: widget.onLongPressBook,
             onImport: widget.onImport,
-            onCatalog: _openFeaturedMore,
           )
         else
-          _BookRow(
+          ReadingWoodShelf(
             books: widget.books,
-            onOpen: widget.onOpenBook,
-            onLongPress: widget.onLongPressBook,
-            audioBadge: true,
+            onOpenBook: widget.onOpenBook,
+            onLongPressBook: widget.onLongPressBook,
+            onImport: widget.onImport,
           ),
         if (!studyPick) ...<Widget>[
           const SizedBox(height: 22),

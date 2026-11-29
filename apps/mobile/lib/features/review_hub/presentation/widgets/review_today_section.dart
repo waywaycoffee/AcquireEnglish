@@ -563,6 +563,12 @@ class _MoreLinks extends StatelessWidget {
               '${SGRoute.reviewSession.route}?deck=missed',
             ),
           ),
+          const Divider(height: 1, color: ReviewRecallTheme.border),
+          _LinkRow(
+            title: '分享复习打卡',
+            subtitle: '生成朋友圈海报',
+            onTap: () => context.push('/share/moments?kind=review'),
+          ),
         ],
       ),
     );

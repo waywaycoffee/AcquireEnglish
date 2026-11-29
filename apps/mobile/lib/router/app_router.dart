@@ -2,6 +2,8 @@ import '../features/learning_modules/module_screen.dart';
 import '../features/community/presentation/public_learning_card_screen.dart';
 import '../features/community/presentation/community_screen.dart';
 import '../features/community/presentation/study_pk_screen.dart';
+import '../features/community/presentation/study_play_screen.dart';
+import '../features/avatar/presentation/avatar_shop_screen.dart';
 import '../features/exam/presentation/exam_cloze_import_screen.dart';
 import '../features/exam/presentation/exam_cloze_session.dart';
 import '../features/exam/presentation/exam_errorbook_screen.dart';
@@ -24,6 +26,9 @@ import '../features/exam/presentation/exam_select_screen.dart';
 import '../features/exam/presentation/exam_session_screen.dart';
 import '../features/ear_grind/presentation/ear_grind_hub_screen.dart';
 import '../features/ear_grind/presentation/ear_grind_player_screen.dart';
+import '../features/player/presentation/ai_grammar_analysis_screen.dart';
+import '../features/review_hub/presentation/review_hub_screen.dart';
+import '../features/share/presentation/moments_share_screen.dart';
 import '../features/writing/domain/writing_tracks.dart';
 import '../features/writing/presentation/writing_editor_screen.dart';
 import '../features/writing/presentation/writing_home_screen.dart';
@@ -224,6 +229,16 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) =>
           const EarGrindPlayerScreen(),
     ),
+    GoRoute(
+      path: AiGrammarAnalysisScreen.route,
+      builder: (BuildContext context, GoRouterState state) {
+        return AiGrammarAnalysisScreen(
+          english: state.uri.queryParameters['en'] ?? '',
+          chinese: state.uri.queryParameters['zh'] ?? '',
+          episodeId: state.uri.queryParameters['ep'] ?? '',
+        );
+      },
+    ).fade(),
     GoRoute(
       path: '/learn/:kind',
       builder: (context, state) {
@@ -581,6 +596,16 @@ GoRouter goRouter(Ref ref) {
           const CommunityScreen(),
     ).fade(),
     GoRoute(
+      path: '/study-play',
+      builder: (BuildContext context, GoRouterState state) =>
+          const StudyPlayScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/avatar/shop',
+      builder: (BuildContext context, GoRouterState state) =>
+          const AvatarShopScreen(),
+    ).fade(),
+    GoRoute(
       path: AppNavDestination.battle.route,
       builder: (BuildContext context, GoRouterState state) =>
           const BattleHubScreen(),
@@ -588,9 +613,23 @@ GoRouter goRouter(Ref ref) {
     GoRoute(
       path: SGRoute.review.route,
       name: SGRoute.review.name,
-      redirect: (BuildContext context, GoRouterState state) =>
-          '${SGRoute.home.route}/config',
-    ),
+      builder: (BuildContext context, GoRouterState state) =>
+          const ReviewHubScreen(),
+    ).fade(),
+    GoRoute(
+      path: MomentsShareScreen.route,
+      builder: (BuildContext context, GoRouterState state) {
+        return MomentsShareScreen(
+          kind: MomentsShareKind.fromQuery(
+            state.uri.queryParameters['kind'],
+          ),
+          title: state.uri.queryParameters['title'],
+          subtitle: state.uri.queryParameters['subtitle'],
+          score: int.tryParse(state.uri.queryParameters['score'] ?? ''),
+          detail: state.uri.queryParameters['detail'],
+        );
+      },
+    ).fade(),
     GoRoute(
       path: SGRoute.vocabularyPlacement.route,
       builder: (BuildContext context, GoRouterState state) =>
