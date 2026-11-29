@@ -402,9 +402,11 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
     });
     final ReviewRepository repository = ref.watch(reviewRepositoryProvider);
     final List<ReviewSource> sources = ref.read(reviewSourcesProvider);
+    final DailyReviewState loaded;
     final DailyReviewState initial;
     try {
-      initial = repository.load().synchronize(
+      loaded = repository.load();
+      initial = loaded.synchronize(
         sources,
         ref.read(reviewClockProvider)(),
       );
@@ -418,18 +420,51 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
       List<ReviewSource> next,
     ) {
       unawaited(
-        _transaction(
-          (DailyReviewState current) =>
-              current.synchronize(next, ref.read(reviewClockProvider)()),
-        ).catchError((Object error) {
+        _catchUpSources(next).catchError((Object error) {
           /* The next explicit action retries; no saved records are replaced. */
         }),
       );
     });
-    _pending = repository.save(initial);
-    // Errors are reported by explicit actions instead of escaping as unhandled futures.
-    unawaited(_pending.catchError((Object error) {}));
+    final bool legacyKeys = loaded.records.keys.any(
+      (String key) => key.startsWith('word:'),
+    );
+    if (legacyKeys ||
+        initial.nextOrder != loaded.nextOrder ||
+        initial.records.length != loaded.records.length) {
+      _pending = repository.save(initial);
+      // Errors are reported by explicit actions instead of escaping as unhandled futures.
+      unawaited(_pending.catchError((Object error) {}));
+    }
     return initial;
+  }
+
+  /// Large books (favorites × modes) must not freeze the frame that revealed
+  /// home. Small plans stay on the synchronous transaction tests already cover.
+  Future<void> _catchUpSources(List<ReviewSource> sources) async {
+    await Future<void>.delayed(Duration.zero);
+    if (_disposed) return;
+    final DateTime now = ref.read(reviewClockProvider)();
+    if (sources.length <= 500) {
+      await _transaction(
+        (DailyReviewState current) => current.synchronize(sources, now),
+      );
+      return;
+    }
+    DailyReviewState current = state;
+    const int step = 400;
+    for (int i = 0; i < sources.length; i += step) {
+      final int end = i + step < sources.length ? i + step : sources.length;
+      current = current.synchronize(sources.sublist(i, end), now);
+      await Future<void>.delayed(Duration.zero);
+      if (_disposed) return;
+    }
+    if (current.nextOrder == state.nextOrder &&
+        current.records.length == state.records.length) {
+      return;
+    }
+    state = current;
+    _pending = ref.read(reviewRepositoryProvider).save(current);
+    await _pending;
   }
 
   Future<void> _transaction(

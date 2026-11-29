@@ -33,7 +33,6 @@ import 'features/subtitle_completion/subtitle_completion_status_hub.dart';
 import 'features/subtitle_completion/subtitle_completion_status_provider.dart';
 import 'features/sync/data/acquire_api_client.dart';
 import 'features/sync/data/personal_import_sync.dart';
-import 'features/sync/presentation/cloud_catalog_sync.dart';
 import 'features/sync/presentation/daily_feed_lifecycle.dart';
 import 'features/sync/presentation/user_assets_provider.dart';
 import 'flavors/app_flavor.dart';
@@ -56,36 +55,45 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // Re-assert portrait after first frame — Xiaomi can ignore early boot calls.
-    // Heavy catalog/ASR/network work waits until 启动页 is dismissed so the
-    // 「进入爱快英语」tap is not racing LiveKit/WebRTC leftovers + FGS init (ANR).
+    // Heavy catalog/ASR/network work waits until 内测须知 is dismissed so that
+    // tap is not racing LiveKit leftovers, FGS init, or a catalog merge (ANR).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ensureDefaultPortraitOrientation();
-      sessionSplashDoneListenable.addListener(_onSplashDoneForBoot);
-      _onSplashDoneForBoot();
+      sessionBetaNoticeDismissed.addListener(_onBetaNoticeDismissedForBoot);
+      _onBetaNoticeDismissedForBoot();
     });
   }
 
-  void _onSplashDoneForBoot() {
-    if (!readSessionSplashDone() || _deferredBootStarted) return;
+  void _onBetaNoticeDismissedForBoot() {
+    if (!sessionBetaNoticeDismissed.value || _deferredBootStarted) return;
     _deferredBootStarted = true;
-    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
-    // Let the route transition + 内测须知 paint first.
-    unawaited(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 800));
-      if (!mounted) return;
-      _startDeferredBoot();
-    }());
+    sessionBetaNoticeDismissed.removeListener(_onBetaNoticeDismissedForBoot);
+    unawaited(_startDeferredBootWhenIdle());
   }
 
-  void _startDeferredBoot() {
-      if (ref.read(authSessionProvider).isLoggedIn) {
-        unawaited(syncCloudCatalogAndFeed(ref));
-        // Pull Pro / module entitlements early — import quota checks need this
-        // without forcing the user to open 会员中心 first.
-        unawaited(ref.read(userAssetsProvider.notifier).refresh());
-      }
-      // Prefetch ~3 default free-trial items per module into local cache.
-      unawaited(ref.read(freeTrialSeedBootstrapProvider.future));
+  /// Notice dismiss paints first. Entitlements follow a short beat later;
+  /// subtitle file scans wait until the home shell has been interactive.
+  Future<void> _startDeferredBootWhenIdle() async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    if (!mounted) return;
+    _startLightDeferredBoot();
+    await Future<void>.delayed(const Duration(milliseconds: 2200));
+    if (!mounted) return;
+    _startSubtitleDeferredBoot();
+  }
+
+  void _startLightDeferredBoot() {
+    if (ref.read(authSessionProvider).isLoggedIn) {
+      // Pull Pro / module entitlements early — import quota checks need this
+      // without forcing the user to open 会员中心 first.
+      unawaited(ref.read(userAssetsProvider.notifier).refresh());
+    }
+    unawaited(ref.read(freeTrialSeedBootstrapProvider.future));
+  }
+
+  void _startSubtitleDeferredBoot() {
       // Touch status provider so library course UI can show fill progress.
       ref.read(subtitleCompletionStatusProvider);
       configureSharedBilibiliSubtitleApi(
@@ -200,7 +208,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    sessionSplashDoneListenable.removeListener(_onSplashDoneForBoot);
+    sessionBetaNoticeDismissed.removeListener(_onBetaNoticeDismissedForBoot);
     SubtitleCompletionStatusHub.instance.bindSharedApplied(null);
     SubtitleCompletionScheduler.instance.detach();
     unawaited(SubtitleCompletionRuntime.instance.dispose());

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../data/acquire_api_client.dart';
 import 'cloud_catalog_sync.dart';
 import 'daily_feed_provider.dart';
@@ -26,8 +27,18 @@ class _DailyFeedLifecycleHostState extends ConsumerState<DailyFeedLifecycleHost>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_refresh(showSnack: false));
+      unawaited(_refreshAfterBetaNotice());
     });
+  }
+
+  /// Cold start used to merge the cloud catalog on the first frame, which
+  /// kept running under 内测须知 and froze the dismiss tap. Share the home
+  /// listen's in-flight future instead of invalidating a second copy.
+  Future<void> _refreshAfterBetaNotice() async {
+    await waitUntilSessionBetaNoticeDismissed();
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    await _refresh(showSnack: false, invalidate: false);
   }
 
   @override
@@ -43,13 +54,18 @@ class _DailyFeedLifecycleHostState extends ConsumerState<DailyFeedLifecycleHost>
     }
   }
 
-  Future<void> _refresh({required bool showSnack}) async {
+  Future<void> _refresh({
+    required bool showSnack,
+    bool invalidate = true,
+  }) async {
     final int before = ref.read(dailyFeedProvider).length;
     final Set<String> beforeIds = ref
         .read(dailyFeedProvider)
         .map((AcquireDailyFeedItemDto item) => item.id)
         .toSet();
-    ref.invalidate(cloudCatalogSyncProvider);
+    if (invalidate) {
+      ref.invalidate(cloudCatalogSyncProvider);
+    }
     await ref.read(cloudCatalogSyncProvider.future);
     // Vocab / phrase / reading / wordbook / settings pull runs inside
     // syncCloudCatalogAndFeed → runDeviceSyncBootstrap.

@@ -1,6 +1,7 @@
 import '../../player/presentation/learning_resume_provider.dart';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
@@ -11,6 +12,9 @@ import '../domain/syllabus_book.dart';
 import 'word_book_provider.dart';
 
 const String kSyllabusStateKey = 'syllabus_books_v1';
+const int _kSyncSyllabusJsonChars = 48 * 1024;
+
+Object? decodeSyllabusStateJson(String raw) => jsonDecode(raw);
 
 /// First-party books live on the API (`/api/syllabus/*`) and are stored locally
 /// only after the user downloads them. Keep this empty to avoid shipping large
@@ -104,12 +108,17 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
       }
     }
     if (!ref.mounted) return;
+    final String? raw = Hive.isBoxOpen('prefs')
+        ? Hive.box<String>('prefs').get(_storageKey)
+        : null;
     final ({
       List<SyllabusBook> imported,
       String active,
       Map<String, Set<String>> learned,
     })
-    persisted = _loadPersisted();
+    persisted = raw != null && raw.length > _kSyncSyllabusJsonChars
+        ? await _loadPersistedYielding(raw)
+        : _loadPersisted();
     final List<SyllabusBook> available = <SyllabusBook>[
       ...builtin,
       ...persisted.imported,
@@ -145,64 +154,142 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
   })
   _loadPersisted() {
     if (!Hive.isBoxOpen('prefs')) {
-      return (
-        imported: const <SyllabusBook>[],
-        active: '',
-        learned: const <String, Set<String>>{},
-      );
+      return _emptyPersisted();
     }
     final String? raw = Hive.box<String>('prefs').get(_storageKey);
     if (raw == null || raw.isEmpty) {
-      return (
-        imported: const <SyllabusBook>[],
-        active: '',
-        learned: const <String, Set<String>>{},
-      );
+      return _emptyPersisted();
     }
     try {
-      final Map<String, dynamic> json = Map<String, dynamic>.from(
-        jsonDecode(raw) as Map,
-      );
+      return _persistedFromDecoded(jsonDecode(raw));
+    } catch (_) {
+      return _emptyPersisted();
+    }
+  }
+
+  Future<
+    ({
+      List<SyllabusBook> imported,
+      String active,
+      Map<String, Set<String>> learned,
+    })
+  >
+  _loadPersistedYielding(String raw) async {
+    try {
+      final Object? decoded = await compute(decodeSyllabusStateJson, raw);
+      if (decoded is! Map) return _emptyPersisted();
+      final Map<String, dynamic> json = Map<String, dynamic>.from(decoded);
       final List<SyllabusBook> imported = <SyllabusBook>[];
       final Object? books = json['imported'];
       if (books is List) {
         for (final Object? item in books) {
           if (item is! Map) continue;
-          final SyllabusBook book = SyllabusBook.fromJson(
+          final SyllabusBook book = await _bookFromJsonYielding(
             Map<String, dynamic>.from(item),
-            builtin: false,
           );
-          // 《情景记忆》 may be empty until the first favorite; still keep it.
           if (book.id.isNotEmpty &&
               (book.words.isNotEmpty || isSceneMemoryBookId(book.id))) {
             imported.add(book);
           }
-        }
-      }
-      final Map<String, Set<String>> learned = <String, Set<String>>{};
-      final Object? learnedRaw = json['learnedByBook'];
-      if (learnedRaw is Map) {
-        for (final MapEntry<dynamic, dynamic> e in learnedRaw.entries) {
-          final Object? list = e.value;
-          if (list is! List) continue;
-          learned['${e.key}'] = list
-              .map((dynamic w) => '$w'.trim().toLowerCase())
-              .where((String w) => w.isNotEmpty)
-              .toSet();
+          await Future<void>.delayed(Duration.zero);
         }
       }
       return (
         imported: List<SyllabusBook>.unmodifiable(imported),
         active: '${json['activeBookId'] ?? ''}',
-        learned: learned,
+        learned: _learnedFromJson(json['learnedByBook']),
       );
     } catch (_) {
-      return (
-        imported: const <SyllabusBook>[],
-        active: '',
-        learned: const <String, Set<String>>{},
-      );
+      return _emptyPersisted();
     }
+  }
+
+  ({
+    List<SyllabusBook> imported,
+    String active,
+    Map<String, Set<String>> learned,
+  })
+  _emptyPersisted() => (
+    imported: const <SyllabusBook>[],
+    active: '',
+    learned: const <String, Set<String>>{},
+  );
+
+  ({
+    List<SyllabusBook> imported,
+    String active,
+    Map<String, Set<String>> learned,
+  })
+  _persistedFromDecoded(Object? decoded) {
+    final Map<String, dynamic> json = Map<String, dynamic>.from(decoded as Map);
+    final List<SyllabusBook> imported = <SyllabusBook>[];
+    final Object? books = json['imported'];
+    if (books is List) {
+      for (final Object? item in books) {
+        if (item is! Map) continue;
+        final SyllabusBook book = SyllabusBook.fromJson(
+          Map<String, dynamic>.from(item),
+          builtin: false,
+        );
+        // 《情景记忆》 may be empty until the first favorite; still keep it.
+        if (book.id.isNotEmpty &&
+            (book.words.isNotEmpty || isSceneMemoryBookId(book.id))) {
+          imported.add(book);
+        }
+      }
+    }
+    return (
+      imported: List<SyllabusBook>.unmodifiable(imported),
+      active: '${json['activeBookId'] ?? ''}',
+      learned: _learnedFromJson(json['learnedByBook']),
+    );
+  }
+
+  Map<String, Set<String>> _learnedFromJson(Object? learnedRaw) {
+    final Map<String, Set<String>> learned = <String, Set<String>>{};
+    if (learnedRaw is Map) {
+      for (final MapEntry<dynamic, dynamic> e in learnedRaw.entries) {
+        final Object? list = e.value;
+        if (list is! List) continue;
+        learned['${e.key}'] = list
+            .map((dynamic w) => '$w'.trim().toLowerCase())
+            .where((String w) => w.isNotEmpty)
+            .toSet();
+      }
+    }
+    return learned;
+  }
+
+  Future<SyllabusBook> _bookFromJsonYielding(Map<String, dynamic> json) async {
+    final Object? raw = json['words'];
+    if (raw is! List || raw.length <= 400) {
+      return SyllabusBook.fromJson(json, builtin: false);
+    }
+    final List<SyllabusWord> words = <SyllabusWord>[];
+    for (int i = 0; i < raw.length; i++) {
+      final Object? item = raw[i];
+      if (item is Map) {
+        final SyllabusWord word = SyllabusWord.fromJson(
+          Map<String, dynamic>.from(item),
+        );
+        if (word.word.isNotEmpty) words.add(word);
+      } else if (item is String && item.trim().isNotEmpty) {
+        words.add(SyllabusWord(word: item.trim().toLowerCase()));
+      }
+      if (i % 350 == 349) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+    return SyllabusBook(
+      id: '${json['id'] ?? ''}'.trim(),
+      title: '${json['title'] ?? ''}'.trim(),
+      examTag: '${json['examTag'] ?? ''}'.trim(),
+      disclaimer: '${json['disclaimer'] ?? ''}'.trim(),
+      words: List<SyllabusWord>.unmodifiable(words),
+      builtin: json['builtin'] as bool? ?? false,
+      kind: SyllabusBookKind.fromName('${json['kind'] ?? ''}'),
+      coverUrl: '${json['coverUrl'] ?? json['cover_url'] ?? ''}'.trim(),
+    );
   }
 
   Future<void> _persist() async {

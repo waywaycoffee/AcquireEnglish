@@ -216,10 +216,19 @@ class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
                             ),
                             const SizedBox(height: 16),
                             FilledButton(
-                              onPressed: () => setState(() {
-                                _dismissed = true;
-                                _visible = false;
-                              }),
+                              onPressed: () {
+                                setState(() {
+                                  _dismissed = true;
+                                  _visible = false;
+                                });
+                                // Let this frame drop the overlay before any
+                                // boot listener touches Hive, sync, or FGS.
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  markSessionBetaNoticeDismissed();
+                                });
+                              },
                               child: const Text('我知道了'),
                             ),
                           ],

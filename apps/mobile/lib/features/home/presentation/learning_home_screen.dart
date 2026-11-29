@@ -19,6 +19,7 @@ import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../onboarding/presentation/feature_tour_keys.dart';
 import '../../onboarding/presentation/feature_tour_provider.dart';
 import '../../onboarding/presentation/onboarding_provider.dart'; // readOnboardingCompletedSync
@@ -46,7 +47,7 @@ import 'widgets/continue_learning_poster.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/level_vocab_book_modules.dart';
 
-class LearningHomeScreen extends ConsumerStatefulWidget {
+class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
     super.key,
     this.tab = HomeInpageTab.study,
@@ -60,10 +61,126 @@ class LearningHomeScreen extends ConsumerStatefulWidget {
   final bool focusVocab;
 
   @override
-  ConsumerState<LearningHomeScreen> createState() => _LearningHomeScreenState();
+  State<LearningHomeScreen> createState() => _LearningHomeGateState();
 }
 
-class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
+/// Keeps the first frame after 内测须知 off the catalog / review / word-book
+/// decode. The shell is already in the tree under the notice, so dismiss only
+/// removes the overlay; the heavy home mounts on the following frame.
+class _LearningHomeGateState extends State<LearningHomeScreen> {
+  late bool _deferHeavy;
+
+  @override
+  void initState() {
+    super.initState();
+    _deferHeavy =
+        readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
+    if (_deferHeavy) {
+      sessionBetaNoticeDismissed.addListener(_revealAfterNotice);
+    }
+  }
+
+  void _revealAfterNotice() {
+    if (!sessionBetaNoticeDismissed.value) return;
+    sessionBetaNoticeDismissed.removeListener(_revealAfterNotice);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() => _deferHeavy = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    sessionBetaNoticeDismissed.removeListener(_revealAfterNotice);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_deferHeavy) {
+      final HomeInpageTab tab = widget.focusVocab
+          ? HomeInpageTab.settings
+          : widget.tab;
+      final String title = switch (tab) {
+        HomeInpageTab.study => '今日学习',
+        HomeInpageTab.recommend => '推荐',
+        HomeInpageTab.settings => '配置',
+      };
+      final AppNavDestination destination = switch (tab) {
+        HomeInpageTab.study => AppNavDestination.home,
+        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
+        HomeInpageTab.settings => AppNavDestination.homeConfig,
+      };
+      return _StartupHomeShell(title: title, destination: destination);
+    }
+    return _LearningHomeLoaded(
+      tab: widget.tab,
+      focusVocab: widget.focusVocab,
+    );
+  }
+}
+
+class _StartupHomeShell extends StatelessWidget {
+  const _StartupHomeShell({required this.title, required this.destination});
+
+  final String title;
+  final AppNavDestination destination;
+
+  @override
+  Widget build(BuildContext context) {
+    return PadScaffold(
+      currentDestination: destination,
+      showContinueLearning: false,
+      body: ColoredBox(
+        color: AppDesignTokens.softWhite,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                const ShellTopChrome(searchHint: '搜索视频'),
+                Text(
+                  'ACQUIRE ENGLISH',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LearningHomeLoaded extends ConsumerStatefulWidget {
+  const _LearningHomeLoaded({
+    this.tab = HomeInpageTab.study,
+    this.focusVocab = false,
+  });
+
+  final HomeInpageTab tab;
+  final bool focusVocab;
+
+  @override
+  ConsumerState<_LearningHomeLoaded> createState() =>
+      _LearningHomeScreenState();
+}
+
+class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   final GlobalKey _vocabKey = GlobalKey();
   final ScrollController _scrollController = ScrollController();
 
@@ -79,13 +196,15 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
   @override
   void initState() {
     super.initState();
-    // So「最近看过」can paint Friends etc. from Documents/drama_covers immediately.
-    primeDramaCoverCacheSyncFromPersisted();
-    unawaited(primeDramaCoverCacheFromDisk());
-    if (_homeTab == HomeInpageTab.settings && widget.focusVocab) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToVocab());
-    }
+    // Disk scan and dialogs wait until after the first home frame so they
+    // cannot sit on the same turn as the notice dismiss.
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      primeDramaCoverCacheSyncFromPersisted();
+      unawaited(primeDramaCoverCacheFromDisk());
+      if (_homeTab == HomeInpageTab.settings && widget.focusVocab) {
+        _scrollToVocab();
+      }
       unawaited(_pollFingerprintNotifications());
       _maybeStartFeatureTour();
       unawaited(_maybeRemindVocabularyPlacement());
@@ -169,7 +288,7 @@ class _LearningHomeScreenState extends ConsumerState<LearningHomeScreen> {
   }
 
   @override
-  void didUpdateWidget(covariant LearningHomeScreen oldWidget) {
+  void didUpdateWidget(covariant _LearningHomeLoaded oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusVocab && !oldWidget.focusVocab) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToVocab());

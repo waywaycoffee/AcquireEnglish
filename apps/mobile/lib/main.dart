@@ -15,6 +15,7 @@ import 'constants/strings.dart';
 import 'features/import_course/domain/video_cover_extractor.dart';
 import 'features/player/presentation/player_backend.dart';
 import 'features/player/presentation/transcript_reader_window.dart';
+import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/subtitle_completion/subtitle_completion_runtime.dart';
 import 'features/subtitle_completion/subtitle_overlay_entry.dart';
 import 'features/sync/presentation/daily_feed_background.dart';
@@ -86,16 +87,20 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
     return stack;
   };
 
-  // Heavy Android boot work after first frames — never block 启动页 / first tap.
+  // Heavy Android boot work after the startup notice is gone — never block
+  // 启动页, the notice tap, or the first home frame.
   // LiveKit/WebRTC is initialized lazily on first oral-coach connect (see
   // LiveKitOralClient); eager init here caused ANR + SIGKILL on mid-range phones.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    unawaited(registerDailyFeedBackground());
-    unawaited(() async {
-      await Future<void>.delayed(const Duration(seconds: 3));
-      await _finishAndroidBoot();
-    }());
+    unawaited(_bootPlatformAfterBetaNotice());
   });
+}
+
+Future<void> _bootPlatformAfterBetaNotice() async {
+  await waitUntilSessionBetaNoticeDismissed();
+  await Future<void>.delayed(const Duration(milliseconds: 1800));
+  await registerDailyFeedBackground();
+  await _finishAndroidBoot();
 }
 
 Future<void> _finishAndroidBoot() async {

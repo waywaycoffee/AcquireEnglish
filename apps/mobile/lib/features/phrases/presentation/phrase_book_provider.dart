@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -9,6 +10,9 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../sync/data/phrase_sync_service.dart';
 
 const String _phraseBookStorageKey = 'phrase_book_v2';
+const int _kSyncPhraseBookJsonChars = 48 * 1024;
+
+Object? decodePhraseBookJson(String raw) => jsonDecode(raw);
 const Set<String> _legacySamplePhraseIds = <String>{
   'phrase-1',
   'phrase-2',
@@ -171,6 +175,12 @@ class PhraseEntry {
 
 class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
   String _studyAccount = '';
+  Future<void>? _hydrateDone;
+
+  Future<void> _waitUntilPhraseBookHydrated() async {
+    final Future<void>? pending = _hydrateDone;
+    if (pending != null) await pending;
+  }
 
   @override
   List<PhraseEntry> build() {
@@ -181,6 +191,16 @@ class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
       _studyAccount,
     );
     if (stored == null || stored.isEmpty) return const <PhraseEntry>[];
+    if (stored.length <= _kSyncPhraseBookJsonChars) {
+      return _decodePhraseBookSync(stored);
+    }
+    final Completer<void> done = Completer<void>();
+    _hydrateDone = done.future;
+    unawaited(_hydrateLargePhraseBook(stored, done));
+    return const <PhraseEntry>[];
+  }
+
+  List<PhraseEntry> _decodePhraseBookSync(String stored) {
     try {
       return (jsonDecode(stored) as List<Object?>)
           .cast<Map<String, Object?>>()
@@ -191,6 +211,44 @@ class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
           .toList(growable: false);
     } catch (_) {
       return const <PhraseEntry>[];
+    }
+  }
+
+  Future<void> _hydrateLargePhraseBook(
+    String stored,
+    Completer<void> done,
+  ) async {
+    try {
+      final Object? parsed = await compute(decodePhraseBookJson, stored);
+      final List<Object?> rows = parsed is List<Object?>
+          ? parsed
+          : parsed is List
+          ? parsed.cast<Object?>()
+          : const <Object?>[];
+      final List<PhraseEntry> loaded = <PhraseEntry>[];
+      for (int i = 0; i < rows.length; i++) {
+        final Object? row = rows[i];
+        if (row is Map) {
+          try {
+            final PhraseEntry item = PhraseEntry.fromJson(
+              Map<String, Object?>.from(row),
+            );
+            if (!_legacySamplePhraseIds.contains(item.id)) loaded.add(item);
+          } catch (_) {}
+        }
+        if (i % 120 == 119) {
+          await Future<void>.delayed(Duration.zero);
+        }
+      }
+      if (ref.mounted) {
+        state = List<PhraseEntry>.unmodifiable(loaded);
+      }
+    } catch (_) {
+    } finally {
+      if (!done.isCompleted) done.complete();
+      if (identical(_hydrateDone, done.future)) {
+        _hydrateDone = null;
+      }
     }
   }
 
@@ -535,6 +593,7 @@ class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
   }
 
   Future<void> _persist() async {
+    await _waitUntilPhraseBookHydrated();
     if (!Hive.isBoxOpen('prefs')) return;
     await Hive.box<String>('prefs').put(
       studyStorageKey(_phraseBookStorageKey, _studyAccount),

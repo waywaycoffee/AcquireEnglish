@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
@@ -33,6 +34,11 @@ import 'library_mock_data.dart';
 
 const String _libraryCatalogStorageKey = 'imported_library_courses_v1';
 
+/// Hive blobs above this stay off the UI isolate's first frame.
+const int _kSyncCatalogJsonChars = 48 * 1024;
+
+Object? decodeLibraryCatalogJson(String raw) => jsonDecode(raw);
+
 final NotifierProvider<LibraryCatalogNotifier, List<LibraryCourseData>>
 libraryCatalogProvider =
     NotifierProvider<LibraryCatalogNotifier, List<LibraryCourseData>>(
@@ -61,6 +67,12 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
   String? _progressGateEpisodeId;
   int _progressGatePercent = -1;
   int _progressGateAtMs = 0;
+  Future<void>? _hydrateDone;
+
+  Future<void> _waitUntilCatalogHydrated() async {
+    final Future<void>? pending = _hydrateDone;
+    if (pending != null) await pending;
+  }
 
   @override
   List<LibraryCourseData> build() {
@@ -77,20 +89,79 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       return baseCatalog;
     }
 
-    final List<LibraryCourseData> saved = pruneSubsumedDramaFlats(
-      _decodeCourses(stored)
+    if (stored.length <= _kSyncCatalogJsonChars) {
+      return _assembleCatalog(_healSaved(_decodeCourses(stored)));
+    }
+
+    final Completer<void> done = Completer<void>();
+    _hydrateDone = done.future;
+    unawaited(_hydrateLargeCatalog(stored, done));
+    return baseCatalog;
+  }
+
+  List<LibraryCourseData> _healSaved(List<LibraryCourseData> decoded) {
+    return pruneSubsumedDramaFlats(
+      decoded
           .map(_healInternalIdTitles)
           .map(_healDramaPlaceholderCover)
           .toList(growable: false),
     );
+  }
+
+  List<LibraryCourseData> _assembleCatalog(List<LibraryCourseData> saved) {
+    const List<LibraryCourseData> baseCatalog = libraryCourses;
     return <LibraryCourseData>[
       for (final LibraryCourseData course in baseCatalog)
         _withBuiltInDisplayOverrides(
           course,
-          saved.where((item) => item.id == course.id).firstOrNull,
+          saved.where((LibraryCourseData item) => item.id == course.id).firstOrNull,
         ),
-      ...saved.where((item) => !baseCatalog.any((base) => base.id == item.id)),
+      ...saved.where(
+        (LibraryCourseData item) =>
+            !baseCatalog.any((LibraryCourseData base) => base.id == item.id),
+      ),
     ];
+  }
+
+  Future<void> _hydrateLargeCatalog(String stored, Completer<void> done) async {
+    try {
+      final Object? parsed = await compute(decodeLibraryCatalogJson, stored);
+      final List<Object?> rows = parsed is List<Object?>
+          ? parsed
+          : parsed is List
+          ? parsed.cast<Object?>()
+          : const <Object?>[];
+      final List<LibraryCourseData> decoded = <LibraryCourseData>[];
+      for (int i = 0; i < rows.length; i++) {
+        final Object? row = rows[i];
+        if (row is Map) {
+          try {
+            decoded.add(_courseFromJson(Map<String, Object?>.from(row)));
+          } catch (_) {}
+        }
+        if (i % 6 == 5) {
+          await Future<void>.delayed(Duration.zero);
+        }
+      }
+      final List<LibraryCourseData> healed = <LibraryCourseData>[];
+      for (int i = 0; i < decoded.length; i++) {
+        healed.add(
+          _healDramaPlaceholderCover(_healInternalIdTitles(decoded[i])),
+        );
+        if (i % 4 == 3) {
+          await Future<void>.delayed(Duration.zero);
+        }
+      }
+      if (ref.mounted) {
+        state = _assembleCatalog(pruneSubsumedDramaFlats(healed));
+      }
+    } catch (_) {
+    } finally {
+      if (!done.isCompleted) done.complete();
+      if (identical(_hydrateDone, done.future)) {
+        _hydrateDone = null;
+      }
+    }
   }
 
   /// Older builds sometimes persisted `bilibili-season-*` as the visible title.
@@ -267,6 +338,7 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
 
   /// Upsert cloud / feed courses ahead of local imports (plan content order).
   Future<void> mergeCloudCourses(List<LibraryCourseData> cloudCourses) async {
+    await _waitUntilCatalogHydrated();
     // Drop previously synced placeholder「云课程」(slow-english-demo etc.).
     final List<LibraryCourseData> withoutPlaceholders = state
         .where((LibraryCourseData c) => !isPlaceholderLibraryCourse(c))
@@ -828,12 +900,17 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
   /// rediscover B站 official files under `bilibili/<BV>/`. Call on bootstrap
   /// so library chips stay linked even after a bad clear.
   Future<int> relinkAllEpisodeSubtitleFiles() async {
+    await _waitUntilCatalogHydrated();
     final Directory root = await getApplicationSupportDirectory();
     bool changed = false;
+    int walked = 0;
     final List<LibraryCourseData> nextCourses = <LibraryCourseData>[];
     for (final LibraryCourseData course in state) {
       final List<LibraryEpisodeItem> episodes = <LibraryEpisodeItem>[];
       for (final LibraryEpisodeItem episode in course.episodes) {
+        if (walked++ % 8 == 0) {
+          await Future<void>.delayed(Duration.zero);
+        }
         final ({String? en, String? zh}) disk = _episodeSubtitleDiskPaths(
           root: root,
           episodeId: episode.id,
@@ -1228,6 +1305,7 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
   }
 
   Future<void> _persistImportedCourses({bool compact = true}) async {
+    await _waitUntilCatalogHydrated();
     if (!Hive.isBoxOpen('prefs')) {
       return;
     }
@@ -1319,43 +1397,45 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       final List<Object?> parsed = jsonDecode(raw) as List<Object?>;
       return parsed
           .cast<Map<String, Object?>>()
-          .map((Map<String, Object?> courseJson) {
-            final List<LibraryEpisodeItem> episodes = _decodeEpisodes(
-              courseId: courseJson['id']! as String,
-              episodesJson: courseJson['episodes'] as List<Object?>?,
-            );
-
-            return LibraryCourseData(
-              id: courseJson['id']! as String,
-              videoDirectories:
-                  (courseJson['videoDirectories'] as List<Object?>? ??
-                          const <Object?>[])
-                      .cast<String>(),
-              subtitleDirectories:
-                  (courseJson['subtitleDirectories'] as List<Object?>? ??
-                          const <Object?>[])
-                      .cast<String>(),
-              title: courseJson['title']! as String,
-              description: courseJson['description']! as String,
-              sourceLabel: courseJson['sourceLabel'] as String? ?? '本地资源',
-              spokenLanguage: courseJson['spokenLanguage'] as String? ?? '',
-              coverImage: courseJson['coverImage']! as String,
-              level: courseJson['level']! as String,
-              category: courseJson['category']! as String,
-              progressPercent: courseJson['progressPercent']! as int,
-              totalWords: courseJson['totalWords']! as int,
-              completedEpisodes: courseJson['completedEpisodes']! as int,
-              totalEpisodes: episodes.length,
-              lastStudiedStr: courseJson['lastStudiedStr']! as String,
-              lastStudiedAtMs: (courseJson['lastStudiedAtMs'] as num?)?.toInt(),
-              rating: (courseJson['rating'] as num?)?.toDouble() ?? 0.0,
-              episodes: episodes,
-            );
-          })
+          .map(_courseFromJson)
           .toList(growable: false);
     } catch (_) {
       return const <LibraryCourseData>[];
     }
+  }
+
+  LibraryCourseData _courseFromJson(Map<String, Object?> courseJson) {
+    final List<LibraryEpisodeItem> episodes = _decodeEpisodes(
+      courseId: courseJson['id']! as String,
+      episodesJson: courseJson['episodes'] as List<Object?>?,
+    );
+
+    return LibraryCourseData(
+      id: courseJson['id']! as String,
+      videoDirectories:
+          (courseJson['videoDirectories'] as List<Object?>? ??
+                  const <Object?>[])
+              .cast<String>(),
+      subtitleDirectories:
+          (courseJson['subtitleDirectories'] as List<Object?>? ??
+                  const <Object?>[])
+              .cast<String>(),
+      title: courseJson['title']! as String,
+      description: courseJson['description']! as String,
+      sourceLabel: courseJson['sourceLabel'] as String? ?? '本地资源',
+      spokenLanguage: courseJson['spokenLanguage'] as String? ?? '',
+      coverImage: courseJson['coverImage']! as String,
+      level: courseJson['level']! as String,
+      category: courseJson['category']! as String,
+      progressPercent: courseJson['progressPercent']! as int,
+      totalWords: courseJson['totalWords']! as int,
+      completedEpisodes: courseJson['completedEpisodes']! as int,
+      totalEpisodes: episodes.length,
+      lastStudiedStr: courseJson['lastStudiedStr']! as String,
+      lastStudiedAtMs: (courseJson['lastStudiedAtMs'] as num?)?.toInt(),
+      rating: (courseJson['rating'] as num?)?.toDouble() ?? 0.0,
+      episodes: episodes,
+    );
   }
 
   List<LibraryEpisodeItem> _decodeEpisodes({

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -23,6 +24,9 @@ export '../domain/vocab_entry.dart';
 
 const String _wordBookStorageKey = 'word_book_v1';
 const String _reviewStreakKey = 'word_review_streak_v1';
+const int _kSyncWordBookJsonChars = 48 * 1024;
+
+Object? decodeWordBookJson(String raw) => jsonDecode(raw);
 
 final NotifierProvider<WordBookNotifier, List<WordEntry>> wordBookProvider =
     NotifierProvider<WordBookNotifier, List<WordEntry>>(WordBookNotifier.new);
@@ -529,6 +533,12 @@ class WordEntry {
 class WordBookNotifier extends Notifier<List<WordEntry>> {
   final Set<String> _pendingOfflineDefinitions = <String>{};
   String _studyAccount = '';
+  Future<void>? _hydrateDone;
+
+  Future<void> _waitUntilWordBookHydrated() async {
+    final Future<void>? pending = _hydrateDone;
+    if (pending != null) await pending;
+  }
 
   @override
   List<WordEntry> build() {
@@ -542,18 +552,70 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       _lastPersistedPayload = <String, String>{};
       return const <WordEntry>[];
     }
+    if (stored.length <= _kSyncWordBookJsonChars) {
+      return _decodeWordBookSync(stored);
+    }
+    final Completer<void> done = Completer<void>();
+    _hydrateDone = done.future;
+    unawaited(_hydrateLargeWordBook(stored, done));
+    return const <WordEntry>[];
+  }
+
+  List<WordEntry> _decodeWordBookSync(String stored) {
     try {
       final List<WordEntry> loaded = (jsonDecode(stored) as List<Object?>)
           .cast<Map<String, Object?>>()
           .map(WordEntry.fromJson)
           .toList(growable: false);
-      _lastPersistedPayload = <String, String>{
-        for (final WordEntry item in loaded) item.word: _entryPayload(item),
-      };
+      _rememberPayload(loaded);
       return loaded;
     } catch (_) {
       _lastPersistedPayload = <String, String>{};
       return const <WordEntry>[];
+    }
+  }
+
+  void _rememberPayload(List<WordEntry> loaded) {
+    _lastPersistedPayload = <String, String>{
+      for (final WordEntry item in loaded) item.word: _entryPayload(item),
+    };
+  }
+
+  Future<void> _hydrateLargeWordBook(String stored, Completer<void> done) async {
+    try {
+      final Object? parsed = await compute(decodeWordBookJson, stored);
+      final List<Object?> rows = parsed is List<Object?>
+          ? parsed
+          : parsed is List
+          ? parsed.cast<Object?>()
+          : const <Object?>[];
+      final List<WordEntry> loaded = <WordEntry>[];
+      final Map<String, String> payload = <String, String>{};
+      for (int i = 0; i < rows.length; i++) {
+        final Object? row = rows[i];
+        if (row is Map) {
+          try {
+            final WordEntry entry = WordEntry.fromJson(
+              Map<String, Object?>.from(row),
+            );
+            loaded.add(entry);
+            payload[entry.word] = _entryPayload(entry);
+          } catch (_) {}
+        }
+        if (i % 200 == 199) {
+          await Future<void>.delayed(Duration.zero);
+        }
+      }
+      _lastPersistedPayload = payload;
+      if (ref.mounted) {
+        state = List<WordEntry>.unmodifiable(loaded);
+      }
+    } catch (_) {
+    } finally {
+      if (!done.isCompleted) done.complete();
+      if (identical(_hydrateDone, done.future)) {
+        _hydrateDone = null;
+      }
     }
   }
 
@@ -1581,6 +1643,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   Map<String, String> _lastPersistedPayload = <String, String>{};
 
   Future<void> _persist() async {
+    await _waitUntilWordBookHydrated();
     if (!Hive.isBoxOpen('prefs')) return;
     final int now = DateTime.now().millisecondsSinceEpoch;
     final Map<String, String> prevPayload = _lastPersistedPayload;
@@ -1610,6 +1673,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
 
   /// Replace local word book after cloud merge (does not bump [updatedAtMs]).
   Future<void> replaceFromCloud(List<WordEntry> entries) async {
+    await _waitUntilWordBookHydrated();
     state = List<WordEntry>.unmodifiable(entries);
     _lastPersistedPayload = <String, String>{
       for (final WordEntry item in state) item.word: _entryPayload(item),
@@ -1623,7 +1687,10 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   }
 
   /// Rebuild 《情景记忆》 from the current favorite list (safe after both providers ready).
-  Future<void> resyncSceneMemory() => _syncSceneMemoryBook(state);
+  Future<void> resyncSceneMemory() async {
+    await _waitUntilWordBookHydrated();
+    await _syncSceneMemoryBook(state);
+  }
 
   Future<void> _syncSceneMemoryBook(List<WordEntry> entries) async {
     final List<SyllabusWord> words = <SyllabusWord>[];

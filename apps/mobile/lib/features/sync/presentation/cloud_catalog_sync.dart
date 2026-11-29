@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../import_course/data/netdisk_local_download.dart';
 import '../../library/data/course_pack_mapper.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -69,6 +70,18 @@ Future<void> syncCloudCatalogAndFeed(
   } catch (_) {}
 }
 
+/// First post-notice sync waits so the revealed home can paint. Later
+/// invalidations (login, resume) run immediately.
+bool _coldStartCatalogSyncDeferred = false;
+
+Future<void> _deferColdStartCatalogSync() async {
+  if (_coldStartCatalogSyncDeferred || !sessionBetaNoticeDismissed.value) {
+    return;
+  }
+  _coldStartCatalogSyncDeferred = true;
+  await Future<void>.delayed(const Duration(milliseconds: 1600));
+}
+
 /// Cold start + every login (token change) → restore personal video/subtitle assets.
 final FutureProvider<void> cloudCatalogSyncProvider =
     FutureProvider<void>((Ref ref) async {
@@ -79,5 +92,7 @@ final FutureProvider<void> cloudCatalogSyncProvider =
       if (token.isEmpty) {
         return;
       }
+      await _deferColdStartCatalogSync();
+      if (!ref.mounted) return;
       await syncCloudCatalogAndFeed(ref);
     });

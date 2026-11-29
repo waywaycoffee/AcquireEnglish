@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
+import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../data/growth_badge_store.dart';
 import '../domain/growth_badge_catalog.dart';
 
@@ -60,6 +61,21 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
 
   @override
   GrowthBadgeUiState build() {
+    // ref.listen would build the library catalog immediately. That jsonDecode
+    // used to run under 内测须知 and froze the dismiss tap.
+    if (!sessionBetaNoticeDismissed.value) {
+      void onDismissed() {
+        if (!sessionBetaNoticeDismissed.value) return;
+        sessionBetaNoticeDismissed.removeListener(onDismissed);
+        ref.invalidateSelf();
+      }
+
+      sessionBetaNoticeDismissed.addListener(onDismissed);
+      ref.onDispose(
+        () => sessionBetaNoticeDismissed.removeListener(onDismissed),
+      );
+      return const GrowthBadgeUiState();
+    }
     ref.listen<LearningActivityState>(learningActivityProvider, (
       LearningActivityState? previous,
       LearningActivityState next,
