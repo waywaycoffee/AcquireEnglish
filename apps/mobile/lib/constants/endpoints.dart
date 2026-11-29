@@ -124,6 +124,9 @@ class Endpoints {
   static const String learningSessions = 'api/learning/sessions';
   static const String learningSceneRecognize = 'api/learning/scene-recognize';
   static const String learningStoryFromWords = 'api/learning/story-from-words';
+  static const String learningSerialChapters = 'api/learning/serial-chapters';
+  static const String learningSerialChaptersToday =
+      'api/learning/serial-chapters/today';
   static const String learningWrongItems = 'api/learning/wrong-items';
   static const String learningReviews = 'api/learning/reviews';
   static const String learningReviewsDue = 'api/learning/reviews/due';

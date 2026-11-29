@@ -18,6 +18,7 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
+import '../../reading/domain/serial_manga_chapter.dart';
 import '../../writing/domain/writing_models.dart';
 
 /// Full catalog (no kind filter). Repeat tab opens must not re-decode it.
@@ -4382,6 +4383,51 @@ class AcquireApiClient {
       data: <String, dynamic>{'reason': reason},
       options: _noCache,
     );
+  }
+
+  /// 词书固定单词连载漫剧：当日章节（ECS DeepSeek + SQLite snapshot）。
+  Future<SerialMangaChapter?> fetchOrGenerateSerialChapter({
+    required String bookId,
+    List<String> learnedWords = const <String>[],
+    int? dailyNewCount,
+    String? level,
+    String? assignDate,
+    bool forceRegenerate = false,
+  }) async {
+    final String bid = bookId.trim();
+    if (bid.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.post(
+        Endpoints.learningSerialChapters,
+        data: <String, dynamic>{
+          'book_id': bid,
+          'learned_words': learnedWords
+              .map((String w) => w.trim().toLowerCase())
+              .where((String w) => w.length >= 2)
+              .take(4000)
+              .toList(growable: false),
+          if (dailyNewCount != null) 'daily_new_count': dailyNewCount,
+          if (level != null && level.trim().isNotEmpty) 'level': level.trim(),
+          if (assignDate != null && assignDate.trim().isNotEmpty)
+            'assign_date': assignDate.trim(),
+          'force_regenerate': forceRegenerate,
+        },
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 90),
+          sendTimeout: const Duration(seconds: 20),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      final SerialMangaChapter chapter = SerialMangaChapter.fromJson(
+        Map<String, dynamic>.from(data),
+      );
+      if (chapter.content.isEmpty) return null;
+      return chapter;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Short authentic story from today's lemmas (DeepSeek on ECS).

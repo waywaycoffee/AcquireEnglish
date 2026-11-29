@@ -109,6 +109,7 @@ final List<ReadingCatalogEntry> kAudiobookCatalogEntries =
 /// books. 社区热读 is intentionally not built yet.
 enum ReadingDiscoverRail {
   iPlus1('刚好 i+1', '按你的词汇水平挑的适读文'),
+  serialManga('今日漫剧', '词书固定新词 · AI 连载校园漫剧'),
   serialToday('今日片', '在追的长篇 · 每天读一片'),
   dailyArticle('每日一文', '每日精选分级短文'),
   classics('名著精读', '长篇按日更切片连载'),

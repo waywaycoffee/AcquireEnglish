@@ -84,6 +84,7 @@ import '../features/reading/presentation/reading_hub_screen.dart';
 import '../features/reading/presentation/reading_library_provider.dart';
 import '../features/reading/presentation/reading_reader_screen.dart';
 import '../features/reading/presentation/reading_slice_end_practice_screen.dart';
+import '../features/reading/presentation/serial_manga_chapter_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/learning/presentation/learning_review_screen.dart';
@@ -830,6 +831,11 @@ GoRouter goRouter(Ref ref) {
           child: MaterialCourseEditScreen(courseId: courseId),
         );
       },
+    ).fade(),
+    GoRoute(
+      path: '/reading/serial-manga',
+      builder: (BuildContext context, GoRouterState state) =>
+          const SerialMangaChapterScreen(),
     ).fade(),
     GoRoute(
       path: '/reading/slice-practice',
