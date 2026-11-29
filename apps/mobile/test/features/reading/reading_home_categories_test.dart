@@ -1,11 +1,32 @@
+import 'package:common_learn_english/features/reading/data/reading_catalog.dart';
+import 'package:common_learn_english/features/reading/domain/reading_doc.dart';
+import 'package:common_learn_english/features/reading/presentation/reading_catalog_provider.dart';
+import 'package:common_learn_english/features/reading/presentation/reading_home_categories_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:common_learn_english/features/reading/domain/reading_doc.dart';
-import 'package:common_learn_english/features/reading/presentation/reading_home_categories_view.dart';
+
+class _EmptyCatalogClient extends ReadingCatalogClient {
+  _EmptyCatalogClient() : super(apiBaseUrl: 'http://127.0.0.1');
+
+  @override
+  Future<List<ReadingCatalogEntry>> listRoot(ReadingCatalogKind kind) async =>
+      const <ReadingCatalogEntry>[];
+
+  @override
+  Future<List<ReadingCatalogEntry>> listPath({
+    required ReadingCatalogKind kind,
+    required String path,
+  }) async =>
+      const <ReadingCatalogEntry>[];
+
+  @override
+  Future<List<ReadingCatalogEntry>> listStarterEntries() async =>
+      const <ReadingCatalogEntry>[];
+}
 
 void main() {
-  testWidgets('reading home shows category headers and cloth covers', (
+  testWidgets('reading home is 分类横滑封面墙 with 立体书 covers', (
     WidgetTester tester,
   ) async {
     final List<ReadingDoc> books = <ReadingDoc>[
@@ -21,6 +42,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
+        // ignore: always_specify_types — riverpod 3 keeps Override unexported
+        overrides: [
+          readingCatalogClientProvider.overrideWithValue(_EmptyCatalogClient()),
+        ],
         child: MaterialApp(
           home: Scaffold(
             body: ReadingHomeCategoriesView(
@@ -37,18 +62,15 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
-    // Shelf is the default landing.
     expect(find.text('阅读'), findsOneWidget);
-    expect(find.byKey(const Key('reading-tab-shelf')), findsOneWidget);
-    expect(find.text('我的书架'), findsOneWidget);
-    expect(find.text('A Morning Walk'), findsOneWidget);
-    expect(find.text('名著精选'), findsNothing);
+    expect(find.text('我的书'), findsOneWidget);
+    expect(find.byKey(const Key('reading-tab-shelf')), findsNothing);
+    // Standing cover paints title on front + spine, plus the row caption.
+    expect(find.text('A Morning Walk'), findsAtLeastNWidgets(2));
 
-    await tester.tap(find.byKey(const Key('reading-tab-discover')));
-    await tester.pump();
-
-    // PRD discover taxonomy, in order.
+    // Discover rails share the same cover-wall scroll (no shelf tab).
     for (final String title in const <String>[
       '今日片',
       '名著精读',
@@ -65,7 +87,6 @@ void main() {
       );
       expect(find.text(title), findsOneWidget);
     }
-    expect(find.text('我的书架'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

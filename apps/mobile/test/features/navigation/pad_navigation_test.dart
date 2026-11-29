@@ -60,13 +60,13 @@ void main() {
               ),
         ),
         GoRoute(
-          path: SGRoute.review.route,
+          path: AppNavDestination.words.route,
           builder: (BuildContext context, GoRouterState state) =>
               const Scaffold(
                 body: Row(
                   children: <Widget>[
-                    PadSidebar(current: AppNavDestination.review),
-                    Expanded(child: Center(child: Text('recite page'))),
+                    PadSidebar(current: AppNavDestination.words),
+                    Expanded(child: Center(child: Text('vocabulary page'))),
                   ],
                 ),
               ),
@@ -95,9 +95,9 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('复习'));
+    await tester.tap(find.text('词汇'));
     await tester.pumpAndSettle();
-    expect(find.text('recite page'), findsOneWidget);
+    expect(find.text('vocabulary page'), findsOneWidget);
 
     await tester.tap(find.text('视频'));
     await tester.pumpAndSettle();
@@ -166,6 +166,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 
   testWidgets('portrait bottom navigation scrolls and keeps secondary in more', (
@@ -187,24 +189,24 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Legacy FloatingBottomNav mirrors primary rail IA (design mock 7).
+    // Legacy FloatingBottomNav mirrors primary rail IA (社区 is primary).
     expect(find.text('学习'), findsOneWidget);
-    expect(find.text('课程'), findsOneWidget);
+    expect(find.text('词汇'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
-    expect(find.text('口语'), findsOneWidget);
-    expect(find.text('阅读'), findsOneWidget);
-    expect(find.text('更多', skipOffstage: false), findsOneWidget);
-    expect(find.text('社区'), findsNothing);
     expect(find.text('对战'), findsNothing);
     expect(find.text('应试'), findsNothing);
 
-    await tester.drag(
-      find.byKey(const Key('bottom-nav-scroll')),
-      const Offset(-320, 0),
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('bottom-nav-more')),
+      240,
+      scrollable: find.descendant(
+        of: find.byKey(const Key('bottom-nav-scroll')),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('收藏', skipOffstage: false), findsWidgets);
-    expect(find.text('历史', skipOffstage: false), findsWidgets);
+    expect(find.text('成长', skipOffstage: false), findsWidgets);
     await tester.tap(find.byKey(const Key('bottom-nav-more')));
     await tester.pumpAndSettle();
     expect(find.text('怎么学'), findsOneWidget);
@@ -285,5 +287,7 @@ void main() {
     await tester.tap(find.text('换一句'));
     await tester.pump();
     expect(find.text('Second sentence.'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 }

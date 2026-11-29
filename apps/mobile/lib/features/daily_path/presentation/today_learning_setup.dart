@@ -445,7 +445,7 @@ Future<void> offerTodayOralIntro(
   await markDone();
   if (action != 'camera' || !context.mounted) return;
 
-  await context.push('/digital-human?sceneMenu=1');
+  await context.push('/ai-tutor/photo');
   if (!context.mounted) return;
 
   final bool? chat = await showDialog<bool>(

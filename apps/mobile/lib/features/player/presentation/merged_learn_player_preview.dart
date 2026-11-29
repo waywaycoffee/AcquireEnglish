@@ -261,7 +261,16 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          '听写练习',
+                          '听写',
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '练习',
                           style: TextStyle(
                             color: colors.accent,
                             fontWeight: FontWeight.w800,
@@ -343,7 +352,13 @@ class _MergedLearnPlayerPreviewState extends State<MergedLearnPlayerPreview> {
                               ),
                             ),
                             Icon(
-                              Icons.hearing_rounded,
+                              Icons.edit_note_rounded,
+                              size: 18,
+                              color: colors.accent,
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.menu_book_rounded,
                               size: 18,
                               color: colors.accent,
                             ),

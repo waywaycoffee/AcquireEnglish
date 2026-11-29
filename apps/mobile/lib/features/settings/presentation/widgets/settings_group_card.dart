@@ -26,7 +26,7 @@ class SettingsGroupCard extends StatelessWidget {
             Icon(
               icon,
               size: compact ? 16 : 18,
-              color: AppDesignTokens.brandGreenDark,
+              color: AppDesignTokens.navAccent,
             ),
             SizedBox(width: compact ? 6 : 8),
             Text(
@@ -34,7 +34,7 @@ class SettingsGroupCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: compact ? 12 : 13,
                 fontWeight: FontWeight.w800,
-                color: AppDesignTokens.brandGreenDark,
+                color: AppDesignTokens.navAccent,
               ),
             ),
           ],

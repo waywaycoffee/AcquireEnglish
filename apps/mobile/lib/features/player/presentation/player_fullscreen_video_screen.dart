@@ -56,6 +56,7 @@ class PlayerFullscreenVideoScreen extends StatefulWidget {
     this.isLineBookmarked,
     this.onLoopFromLine = _ignoreLine,
     this.onDictationLine = _ignoreLine,
+    this.onPracticeLine = _ignoreLine,
     this.onAiExplain = _ignoreLine,
     this.onRegenerateAiLine,
     this.onEditEnglishLine,
@@ -119,6 +120,7 @@ class PlayerFullscreenVideoScreen extends StatefulWidget {
   final bool Function(int index)? isLineBookmarked;
   final ValueChanged<int> onLoopFromLine;
   final ValueChanged<int> onDictationLine;
+  final ValueChanged<int> onPracticeLine;
   final ValueChanged<int> onAiExplain;
   final Future<void> Function(int index)? onRegenerateAiLine;
   final Future<void> Function(int index, String english)? onEditEnglishLine;
@@ -529,6 +531,7 @@ class _PlayerFullscreenVideoScreenState
               onLoopFromLine: (int index) =>
                   _refresh(() => widget.onLoopFromLine(index)),
               onDictationLine: widget.onDictationLine,
+              onPracticeLine: widget.onPracticeLine,
               onAiExplain: widget.onAiExplain,
               onAssessLine: _handleAssessLine,
               pronunciationUnavailableReasonForLine:
@@ -591,6 +594,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
     this.isLineBookmarked,
     required this.onLoopFromLine,
     required this.onDictationLine,
+    required this.onPracticeLine,
     required this.onAiExplain,
     this.onRegenerateAiLine,
     this.onEditEnglishLine,
@@ -624,6 +628,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
   final bool Function(int index)? isLineBookmarked;
   final ValueChanged<int> onLoopFromLine;
   final ValueChanged<int> onDictationLine;
+  final ValueChanged<int> onPracticeLine;
   final ValueChanged<int> onAiExplain;
   final Future<void> Function(int index)? onRegenerateAiLine;
   final Future<void> Function(int index, String english)? onEditEnglishLine;
@@ -684,6 +689,7 @@ class _FullscreenSubtitlePanel extends StatelessWidget {
           isLineBookmarked: isLineBookmarked,
           onLoopFromLine: onLoopFromLine,
           onDictationLine: onDictationLine,
+          onPracticeLine: onPracticeLine,
           onAiExplain: onAiExplain,
           onAssessLine: onAssessLine,
           pronunciationUnavailableReasonForLine:

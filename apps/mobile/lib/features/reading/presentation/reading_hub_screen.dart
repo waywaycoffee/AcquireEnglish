@@ -16,6 +16,7 @@ import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
 import '../../membership/presentation/member_access_actions.dart';
 import '../../membership/presentation/premium_gate.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
@@ -42,6 +43,8 @@ import 'reading_netdisk_import_sheet.dart';
 import 'reading_netdisk_shelf_provider.dart';
 import 'reading_vocab_lists_sheet.dart';
 
+/// Sidebar **阅读** hub: sole primary path is [ReadingHomeCategoriesView]
+/// (分类横滑封面墙). Wood shelf UI is cancelled — do not reintroduce it here.
 class ReadingHubScreen extends ConsumerStatefulWidget {
   const ReadingHubScreen({super.key, this.selectForStudy = false});
 
@@ -57,6 +60,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
   String? _downloadingId;
   String _searchQuery = '';
   bool _paintReady = false;
+  Widget? _cachedRail;
+  int? _railSig;
 
   @override
   void initState() {
@@ -903,9 +908,21 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
     ref.watch(readingColdStartProvider);
     final ReadingLibraryState state = ref.watch(readingLibraryProvider);
     ref.watch(readingNetdiskShelfProvider);
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      identityHashCode(state),
+      _filter,
+      _downloadingId,
+      _searchQuery,
+      widget.selectForStudy,
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
     final List<ReadingDoc> books = _filteredBooks(state);
 
-    return PadScaffold(
+    final Widget built = PadScaffold(
       currentDestination: AppNavDestination.reading,
       showContinueLearning: false,
       body: !state.ready
@@ -937,6 +954,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
               onMoreActions: () => unawaited(_showMoreActions()),
             ),
     );
+    _cachedRail = built;
+    return built;
   }
 }
 

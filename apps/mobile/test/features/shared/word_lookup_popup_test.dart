@@ -336,6 +336,7 @@ void main() {
                 onBookmarkLine: (_) {},
                 onLoopFromLine: (_) {},
                 onDictationLine: (_) {},
+                onPracticeLine: (_) {},
                 onAiExplain: (_) {},
               ),
             ),

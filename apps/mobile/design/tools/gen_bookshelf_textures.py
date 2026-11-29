@@ -1,6 +1,8 @@
-"""Generate oak / cloth textures for the 3D bookshelf (assets/img/bookshelf/).
+"""Generate bookcloth weave for 立体书籍 covers (assets/img/bookshelf/).
 
-Colors are sampled from design/exports/reading_bookshelf/shelf-3d-target.jpg.
+Wood oak shelf textures are cancelled (2026-11-29) — do not regenerate
+oak_horizontal.jpg / oak_vertical.jpg for the reading entry.
+
 Pure Pillow so it runs without numpy:  python gen_bookshelf_textures.py
 """
 
@@ -9,34 +11,9 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
 OUT = Path(__file__).resolve().parents[2] / "assets" / "img" / "bookshelf"
-
-
-def _streaks(w: int, h: int, *, along: str, squash: int, sigma: float, seed: int) -> Image.Image:
-    random.seed(seed)
-    if along == "v":
-        small = Image.effect_noise((w, max(2, h // squash)), sigma)
-        return small.resize((w, h), Image.BICUBIC)
-    small = Image.effect_noise((max(2, w // squash), h), sigma)
-    return small.resize((w, h), Image.BICUBIC)
-
-
-def _grain(w: int, h: int, *, along: str, seed: int) -> Image.Image:
-    fine = _streaks(w, h, along=along, squash=60, sigma=60, seed=seed)
-    mid = _streaks(w // 3, h // 3, along=along, squash=30, sigma=70, seed=seed + 1).resize((w, h), Image.BICUBIC)
-    broad = _streaks(w // 12, h // 12, along=along, squash=12, sigma=80, seed=seed + 2).resize((w, h), Image.BICUBIC)
-    mix = ImageChops.blend(ImageChops.blend(fine, mid, 0.45), broad, 0.35)
-    mix = ImageOps.autocontrast(mix, cutoff=1)
-    blur = (0.6, 0) if along == "v" else (0, 0.6)
-    return mix.filter(ImageFilter.GaussianBlur(radius=max(blur) or 0.6))
-
-
-def oak(w: int, h: int, *, along: str, dark: str, light: str, seed: int, contrast: float) -> Image.Image:
-    g = _grain(w, h, along=along, seed=seed)
-    g = ImageEnhance.Contrast(g).enhance(contrast)
-    return ImageOps.colorize(g, black=dark, white=light, mid=None).convert("RGB")
 
 
 def cloth(size: int = 256, seed: int = 9) -> Image.Image:
@@ -54,15 +31,13 @@ def cloth(size: int = 256, seed: int = 9) -> Image.Image:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    # Back panel / posts: vertical grain light oak (darkened in-app per shelf).
-    oak(512, 1024, along="v", dark="#9A6A3E", light="#C99B6B", seed=1, contrast=1.1).save(
-        OUT / "oak_vertical.jpg", quality=88
-    )
-    # Planks, top rail, base: horizontal grain, slightly lighter.
-    oak(1024, 256, along="h", dark="#A67547", light="#D2AC80", seed=4, contrast=1.15).save(
-        OUT / "oak_horizontal.jpg", quality=88
-    )
     cloth().save(OUT / "bookcloth.png")
+    # Remove legacy oak planks if present so they never re-ship in the APK.
+    for stale in ("oak_horizontal.jpg", "oak_vertical.jpg"):
+        p = OUT / stale
+        if p.exists():
+            p.unlink()
+            print("removed", stale)
     for p in sorted(OUT.iterdir()):
         print(p.name, p.stat().st_size)
 

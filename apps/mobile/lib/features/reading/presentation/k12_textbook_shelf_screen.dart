@@ -394,6 +394,7 @@ class _TextbookTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               ReadingBookCover(
+                standing: false,
                 title: title,
                 subtitle: entry.volume,
                 level: entry.level,

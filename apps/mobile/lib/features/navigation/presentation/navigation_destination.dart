@@ -22,7 +22,7 @@ enum AppNavDestination {
     route: '/home/config',
     label: '配置',
     title: '学习配置',
-    subtitle: '词书、水平测试与学习伙伴形象。',
+    subtitle: '词书、学习目标、水平测试与数字人。',
     icon: Icons.tune_outlined,
     activeIcon: Icons.tune,
   ),
@@ -55,8 +55,8 @@ enum AppNavDestination {
   aiTutor(
     route: '/ai-tutor',
     label: '导师',
-    title: 'AI 导师',
-    subtitle: '数字人语音答疑、精讲跟读、出题与今日学习环。',
+    title: '导师 · 数字人',
+    subtitle: '同一素材：精讲跟读 + 文字答疑；数字人形象与答疑同表面。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
   ),
@@ -64,7 +64,7 @@ enum AppNavDestination {
     route: '/reading',
     label: '阅读',
     title: '阅读',
-    subtitle: '我的书 · 名著 · 绘本 · VOA，按栏目横滑选书。',
+    subtitle: '分类横滑封面墙 · 我的书 · 名著 · 绘本 · VOA。',
     icon: Icons.chrome_reader_mode_outlined,
     activeIcon: Icons.chrome_reader_mode_rounded,
   ),
@@ -101,7 +101,6 @@ enum AppNavDestination {
     subtitle: '真题资料共享、素材协作、同桌与输出互评。',
     icon: Icons.groups_outlined,
     activeIcon: Icons.groups_rounded,
-    showInNav: false,
     showInBottomNav: false,
   ),
   battle(
@@ -183,9 +182,10 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·语法·收藏·成长.
-  /// 数字人改为内容页唤起，不再占一级入口；口语陪练仍可深链进入。
-  /// 社区 / 对战 / 应试 stay secondary under 我的 — not on the primary rail.
+  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·社区·收藏·成长.
+  /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
+  /// 数字人改为内容页唤起；口语陪练仍可深链。对战 / 应试 stay under 我的.
+  /// 社区 is primary (2026-11-29); 语法 remains reachable via deep link / 我的.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
@@ -195,7 +195,7 @@ enum AppNavDestination {
         library,
         aiTutor,
         reading,
-        grammar,
+        discover,
         phrases,
         growth,
       ];

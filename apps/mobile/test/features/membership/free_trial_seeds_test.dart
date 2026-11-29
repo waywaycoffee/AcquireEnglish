@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/membership/domain/content_access.dart';
 import 'package:common_learn_english/features/membership/domain/free_trial_seeds.dart';
 import 'package:common_learn_english/features/membership/domain/module_access.dart';
 import 'package:flutter_test/flutter_test.dart';

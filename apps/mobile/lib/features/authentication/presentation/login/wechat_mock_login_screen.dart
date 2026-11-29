@@ -42,6 +42,12 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
   }
 
   Future<void> _bootstrap() async {
+    if (!WechatAuthHelper.isPlatformSupported) {
+      if (mounted) {
+        setState(() => _loadingCode = false);
+      }
+      return;
+    }
     // Always show the consent / retry screen first.
     // Auto-jumping into WeChat left Huawei/Harmony devices on a spinner when
     // the process was killed mid-OAuth, and hid the "open WeChat" CTA.
@@ -69,7 +75,9 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
   }
 
   void _toast(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _submitRealWechat() async {
@@ -137,8 +145,7 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
   }
 
   Future<void> _resetIdentity() async {
-    final String fresh =
-        'mock_device_${DateTime.now().millisecondsSinceEpoch}';
+    final String fresh = 'mock_device_${DateTime.now().millisecondsSinceEpoch}';
     _codeController.text = fresh;
     await saveWechatMockCode(fresh);
     setState(() {});
@@ -147,6 +154,49 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!WechatAuthHelper.isPlatformSupported) {
+      return Scaffold(
+        backgroundColor: AppDesignTokens.softWhite,
+        appBar: AppBar(
+          backgroundColor: AppDesignTokens.softWhite,
+          foregroundColor: AppDesignTokens.textPrimary,
+          elevation: 0,
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  WechatAuthHelper.unsupportedLoginTitle,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  WechatAuthHelper.unsupportedLoginMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.45,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  child: const Text('返回'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     if (WechatAuthHelper.isConfigured && _loadingCode) {
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
@@ -227,7 +277,7 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
                               kReleaseMode
                                   ? '当前安装包未启用微信登录。请到官网下载最新版，或改用手机号登录。'
                                   : '开发模拟：未配置 WECHAT_APP_ID 时不会跳转微信。'
-                                      '同意后用模拟身份完成登录/自动注册。',
+                                        '同意后用模拟身份完成登录/自动注册。',
                               style: TextStyle(
                                 color: AppDesignTokens.isDark
                                     ? const Color(0xFFFFD699)
@@ -359,8 +409,9 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: TextButton(
-                                    onPressed:
-                                        _submitting ? null : _resetIdentity,
+                                    onPressed: _submitting
+                                        ? null
+                                        : _resetIdentity,
                                     child: const Text('换一个新身份'),
                                   ),
                                 ),
@@ -446,8 +497,7 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
                                 child: OutlinedButton(
                                   onPressed: _submitting
                                       ? null
-                                      : () =>
-                                          Navigator.of(context).maybePop(),
+                                      : () => Navigator.of(context).maybePop(),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor:
                                         AppDesignTokens.textSecondary,

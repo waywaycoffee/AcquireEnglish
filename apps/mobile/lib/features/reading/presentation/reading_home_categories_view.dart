@@ -18,9 +18,9 @@ import 'reading_book_cover.dart';
 import 'reading_catalog_provider.dart';
 import 'reading_daily_slice_card.dart';
 import 'reading_iplus1_provider.dart';
-import 'widgets/reading_wood_shelf.dart';
 
-/// Reading home: wood shelf for「我的书」+ category rows for catalogs.
+/// Primary reading landing: video-style **分类横滑封面墙** (category rows).
+/// 立体书 look lives on [ReadingBookCover] cards only; wood oak shelf is cancelled.
 class ReadingHomeCategoriesView extends ConsumerStatefulWidget {
   const ReadingHomeCategoriesView({
     required this.books,
@@ -67,7 +67,6 @@ class _ReadingHomeCategoriesViewState
   List<ReadingCatalogEntry> _openStax = const <ReadingCatalogEntry>[];
   bool _loadingCatalog = true;
   bool _pictureBooksReady = false;
-  ReadingHomeTab _tab = ReadingHomeTab.shelf;
 
   @override
   void initState() {
@@ -166,8 +165,7 @@ class _ReadingHomeCategoriesViewState
             doc.titleZh.contains('哈利') ||
             doc.title.toLowerCase().contains('harry potter'))
           doc,
-    ];
-    books.sort((ReadingDoc a, ReadingDoc b) {
+    ]..sort((ReadingDoc a, ReadingDoc b) {
       final int ai = int.tryParse(a.episodeId ?? '') ?? 0;
       final int bi = int.tryParse(b.episodeId ?? '') ?? 0;
       if (ai != bi) return ai.compareTo(bi);
@@ -180,8 +178,7 @@ class _ReadingHomeCategoriesViewState
     final List<ReadingDoc> books = <ReadingDoc>[
       for (final ReadingDoc doc in widget.books)
         if (readingDocHasAudiobook(doc.id)) doc,
-    ];
-    books.sort((ReadingDoc a, ReadingDoc b) =>
+    ]..sort((ReadingDoc a, ReadingDoc b) =>
         a.displayTitle.compareTo(b.displayTitle));
     return books;
   }
@@ -354,40 +351,43 @@ class _ReadingHomeCategoriesViewState
     );
   }
 
-  List<Widget> _shelfChildren({
+  List<Widget> _mineChildren({
     required List<ReadingDoc> readingNow,
     required bool studyPick,
     required Map<String, String> sliceBadges,
   }) {
     return <Widget>[
-      if (!studyPick) ...<Widget>[
-        const ReadingDailySliceCard(margin: EdgeInsets.only(bottom: 22)),
-        if (readingNow.isNotEmpty) ...<Widget>[
-          const _SectionHeader(title: '继续阅读'),
-          const SizedBox(height: 10),
-          _BookRow(
-            books: readingNow,
-            onOpen: widget.onOpenBook,
-            onLongPress: widget.onLongPressBook,
-            audioBadge: true,
-            sliceBadges: sliceBadges,
-          ),
-          const SizedBox(height: 22),
-        ],
+      if (!studyPick && readingNow.isNotEmpty) ...<Widget>[
+        const _SectionHeader(title: '继续阅读'),
+        const SizedBox(height: 10),
+        _BookRow(
+          books: readingNow,
+          onOpen: widget.onOpenBook,
+          onLongPress: widget.onLongPressBook,
+          audioBadge: true,
+          sliceBadges: sliceBadges,
+        ),
+        const SizedBox(height: 22),
       ],
       _SectionHeader(
-        title: '我的书架',
+        title: '我的书',
         onMore: widget.onImport,
         moreLabel: '导入',
       ),
       const SizedBox(height: 10),
-      ReadingWoodShelf(
-        books: widget.books,
-        onOpenBook: widget.onOpenBook,
-        onLongPressBook: widget.onLongPressBook,
-        onImport: widget.onImport,
-        sliceBadges: sliceBadges,
-      ),
+      if (widget.books.isEmpty)
+        _EmptyBooksRow(
+          onImport: widget.onImport,
+          onCatalog: _openFeaturedMore,
+        )
+      else
+        _BookRow(
+          books: widget.books,
+          onOpen: widget.onOpenBook,
+          onLongPress: widget.onLongPressBook,
+          audioBadge: true,
+          sliceBadges: sliceBadges,
+        ),
     ];
   }
 
@@ -663,18 +663,17 @@ class _ReadingHomeCategoriesViewState
     final Map<String, String> sliceBadges = ref.watch(
       readingSliceBadgesProvider,
     );
-    final bool discover = !studyPick && _tab == ReadingHomeTab.discover;
-    final ReadingActiveSlice? serial = discover
-        ? ref.watch(readingActiveSliceProvider)
-        : null;
-    final List<ReadingDoc> iPlus1Docs = discover
-        ? <ReadingDoc>[
+    final ReadingActiveSlice? serial = studyPick
+        ? null
+        : ref.watch(readingActiveSliceProvider);
+    final List<ReadingDoc> iPlus1Docs = studyPick
+        ? const <ReadingDoc>[]
+        : <ReadingDoc>[
             for (final ReadingIPlus1Match m
                 in ref.watch(readingIPlus1MatchesProvider).asData?.value ??
                     const <ReadingIPlus1Match>[])
               if (m.band == ReadingIPlus1Band.ideal) m.doc,
-          ]
-        : const <ReadingDoc>[];
+          ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
       children: <Widget>[
@@ -708,105 +707,35 @@ class _ReadingHomeCategoriesViewState
         Text(
           studyPick
               ? '点封面加入今日计划'
-              : '有声 · 名著 · 绘本 · 分级新闻 · Lit2Go · BBC · 教材',
+              : '分类横滑封面墙 · 有声 · 名著 · 绘本 · 分级新闻 · 教材',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 18),
+        ..._mineChildren(
+          readingNow: readingNow,
+          studyPick: studyPick,
+          sliceBadges: sliceBadges,
+        ),
         if (!studyPick) ...<Widget>[
-          _HomeTabs(
-            tab: _tab,
-            onChanged: (ReadingHomeTab t) => setState(() => _tab = t),
-          ),
-          const SizedBox(height: 16),
-        ] else
-          const SizedBox(height: 4),
-        if (discover)
+          const SizedBox(height: 8),
           ..._discoverChildren(
             audioDocs: audioDocs,
             harry: harry,
             sliceBadges: sliceBadges,
             serial: serial,
             iPlus1Docs: iPlus1Docs,
-          )
-        else
-          ..._shelfChildren(
-            readingNow: readingNow,
-            studyPick: studyPick,
-            sliceBadges: sliceBadges,
           ),
+        ],
       ],
     );
   }
 }
 
-/// 书架 | 发现 — shelf stays the default landing (PRD §信息架构).
-enum ReadingHomeTab { shelf, discover }
-
-class _HomeTabs extends StatelessWidget {
-  const _HomeTabs({required this.tab, required this.onChanged});
-
-  final ReadingHomeTab tab;
-  final ValueChanged<ReadingHomeTab> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget item(ReadingHomeTab value, String label, Key key) {
-      final bool on = tab == value;
-      return Expanded(
-        child: Material(
-          key: key,
-          color: on ? AppDesignTokens.navAccent : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: () => onChanged(value),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Center(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: on
-                        ? AppDesignTokens.onAccent
-                        : AppDesignTokens.textSecondary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(3),
-        child: Row(
-          children: <Widget>[
-            item(ReadingHomeTab.shelf, '书架', const Key('reading-tab-shelf')),
-            item(
-              ReadingHomeTab.discover,
-              '发现',
-              const Key('reading-tab-discover'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
+class _SectionHeader extends StatelessWidget {
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.title,
@@ -983,25 +912,27 @@ class _PosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 112,
+      width: 118,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
           onLongPress: onLongPress,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                // Leave room for the standing-book cast shadow (no hard clip).
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8, bottom: 4),
                   child: Stack(
+                    clipBehavior: Clip.none,
                     fit: StackFit.expand,
                     children: <Widget>[
                       cover,
                       Positioned(
-                        left: 6,
+                        left: 8,
                         top: 6,
                         child: Container(
                           padding: const EdgeInsets.symmetric(

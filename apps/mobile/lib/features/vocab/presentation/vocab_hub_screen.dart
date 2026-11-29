@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -32,6 +33,8 @@ class VocabHubScreen extends ConsumerStatefulWidget {
 class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
   late int _tab;
   final Set<String> _expanded = <String>{};
+  Widget? _cachedRail;
+  int? _railSig;
 
   @override
   void initState() {
@@ -47,8 +50,20 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
   Widget build(BuildContext context) {
     final VocabGoal goal = ref.watch(vocabGoalProvider);
     final SyllabusBooksState books = ref.watch(syllabusBooksProvider);
-    final SyllabusBook? goalBook = books.bookById(goal.syllabusBookId);
     final DailyReviewState review = ref.watch(dailyReviewProvider);
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      goal.index,
+      identityHashCode(books),
+      identityHashCode(review),
+      _tab,
+      _expanded.join('|'),
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
+    final SyllabusBook? goalBook = books.bookById(goal.syllabusBookId);
     final DateTime now = DateTime.now();
     final int litWords = goalBook == null
         ? 0
@@ -61,7 +76,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
           }).length;
     final int totalWords = goalBook?.words.length ?? 0;
 
-    return PadScaffold(
+    final Widget built = PadScaffold(
       currentDestination: AppNavDestination.words,
       showContinueLearning: false,
       backgroundColor: VocabTheme.bg,
@@ -183,6 +198,8 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
         ],
       ),
     );
+    _cachedRail = built;
+    return built;
   }
 }
 

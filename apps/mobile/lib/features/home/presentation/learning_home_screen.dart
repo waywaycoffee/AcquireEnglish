@@ -7,24 +7,14 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
 import '../../daily_review/domain/daily_review.dart';
-import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
-import '../../digital_human/presentation/digital_human_picker.dart';
 import '../../drama/data/drama_cover_cache.dart';
-import '../../exam/domain/exam_profile.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
-import '../../learner_model/domain/learner_skill_profile.dart';
-import '../../learner_model/presentation/learner_skill_profile_provider.dart';
-import '../../library/presentation/library_catalog_provider.dart';
-import '../../library/presentation/library_mock_data.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../onboarding/presentation/auth_guide_keys.dart';
-import '../../onboarding/presentation/feature_tour_keys.dart';
 import '../../onboarding/presentation/feature_tour_provider.dart';
 import '../../onboarding/presentation/onboarding_provider.dart'; // readOnboardingCompletedSync
 import '../../onboarding/data/feature_tour_prefs.dart';
-import '../../player/presentation/learning_resume_provider.dart';
 import '../../reading/data/reading_iplus1.dart';
 import '../../reading/domain/reading_doc.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
@@ -35,17 +25,13 @@ import '../../shared/presentation/shell_top_chrome.dart';
 import '../../../router/app_router.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
-import '../../sync/presentation/daily_feed_provider.dart';
-import '../../words/presentation/estimated_vocabulary_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
-import 'learning_dashboard_provider.dart';
 import 'widgets/today_activity_card.dart';
-import 'pad_home_screen.dart' show DailyRecommendSection, RecentCourses;
+import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
-import 'widgets/continue_learning_poster.dart';
 import 'widgets/learning_activity_stats_card.dart';
-import 'widgets/level_vocab_book_modules.dart';
+import 'widgets/home_config_product_cards.dart';
 
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
@@ -328,60 +314,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
-    // Catalog progress writes must not rebuild the whole home. Watch the
-    // episode id and the recent-course id order, then read the objects.
-    final String? resumeEpisodeId = ref.watch(
-      continueLearningTargetProvider.select(
-        (ContinueLearningTarget? target) => target?.episode.id,
-      ),
-    );
-    final ContinueLearningTarget? video = resumeEpisodeId == null
-        ? null
-        : ref.read(continueLearningTargetProvider);
-    final String recentCourseIds = ref.watch(
-      recentLearningCoursesProvider.select(
-        (List<LibraryCourseData> courses) =>
-            courses.take(8).map((LibraryCourseData c) => c.id).join(','),
-      ),
-    );
-    final List<LibraryCourseData> recentCourses = () {
-      final List<LibraryCourseData> studied = ref
-          .read(recentLearningCoursesProvider)
-          .where(
-            (LibraryCourseData course) =>
-                course.lastStudiedAtMs != null || course.progressPercent > 0,
-          )
-          .toList(growable: true);
-      // Always surface the resume target even if lastStudiedAtMs wasn't written.
-      if (video != null &&
-          !studied.any((LibraryCourseData c) => c.id == video.course.id)) {
-        studied.insert(0, video.course);
-      }
-      return studied.take(8).toList(growable: false);
-    }();
-    final AcquirePreferencesDto prefs = ref.watch(learningPreferencesProvider);
-    final int? vocabulary = ref.watch(estimatedVocabularyProvider);
-    final PlacementRow placement = ref.watch(vocabularyPlacementProvider);
-    final int? placementEstimate = placement['estimate'] as int?;
-    final LearnerSkillProfile skillProfile = ref.watch(
-      learnerSkillProfileProvider,
-    );
-    final SkillEstimate vocabSkill = skillProfile.estimate(LearnerSkill.vocab);
-    final String prefsLevel = prefs.level.trim();
-    final bool hasPlacement = hasCompletedVocabularyPlacement(placement);
-    final String levelLabel = () {
-      if (!hasPlacement) {
-        return '还没测词汇量 · 点这里去测';
-      }
-      final String band = vocabSkill.label;
-      if (vocabulary != null) {
-        return '$band · 词 ≈ $vocabulary';
-      }
-      if (prefsLevel.isNotEmpty) {
-        return '$band · 先验 $prefsLevel';
-      }
-      return '$band · 去成长页抽测';
-    }();
     final readingLibrary = ref.watch(readingLibraryProvider);
     final ({
       int words,
@@ -686,28 +618,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 20),
                               KeyedSubtree(
                                 key: _vocabKey,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    text('今日复习', 16, bold: true),
-                                    const SizedBox(height: 4),
-                                    text(
-                                      '词汇复习计数 + 视频场景掌握度（复习模块稍后单独设计）',
-                                      12,
-                                      color: muted,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    const TodayPathCard(),
-                                    const SizedBox(height: 8),
-                                    section(
-                                      text(
-                                        '视频场景练习掌握度 · 占位结构已就绪',
-                                        13,
-                                        color: muted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                child: const TodayPathCard(),
                               ),
                               const SizedBox(height: 20),
                               Row(
@@ -729,62 +640,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                     color: muted,
                                   ),
                                 ],
-                              ),
-                              const SizedBox(height: 16),
-                              text('最近看过', 16, bold: true),
-                              const SizedBox(height: 10),
-                              KeyedSubtree(
-                                key: FeatureTourKeys.recentWatched,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    if (readingLibrary.continueDoc != null) ...<Widget>[
-                                      Card(
-                                        child: ListTile(
-                                          leading: Icon(
-                                            Icons.menu_book_rounded,
-                                            color: accent,
-                                          ),
-                                          title: Text(
-                                            readingLibrary
-                                                .continueDoc!.displayTitle,
-                                          ),
-                                          subtitle: const Text('继续阅读'),
-                                          trailing:
-                                              const Icon(Icons.chevron_right),
-                                          onTap: () => context.push(
-                                            '/reading/${Uri.encodeComponent(readingLibrary.continueDoc!.id)}',
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                    ],
-                                    if (recentCourses.isEmpty &&
-                                        readingLibrary.continueDoc == null)
-                                      section(
-                                        text(
-                                          '还没有最近记录。看完视频或打开文章后会出现在这里。',
-                                          13,
-                                          color: muted,
-                                        ),
-                                      )
-                                    else if (recentCourses.isNotEmpty)
-                                      RecentCourses(
-                                        key: ValueKey<String>(recentCourseIds),
-                                        courses: recentCourses,
-                                        onTap: (LibraryCourseData course) =>
-                                            context.push(
-                                          Uri(
-                                            path: '/library',
-                                            queryParameters: <String, String>{
-                                              'courseId': course.id,
-                                            },
-                                          ).toString(),
-                                        ),
-                                      ),
-                                  ],
-                                ),
                               ),
                               const SizedBox(height: 16),
                               text('今日学习日志', 16, bold: true),
@@ -917,166 +772,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               ),
                             ],
                           HomeInpageTab.settings => <Widget>[
-                              text('学习目标', 16, bold: true),
-                              const SizedBox(height: 8),
-                              Material(
-                                key: const Key('home-learning-goal'),
-                                color: surface,
-                                borderRadius: BorderRadius.circular(16),
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(16),
-                                  onTap: () => context.push('/learning-goal'),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 14,
-                                    ),
-                                    child: Row(
-                                      children: <Widget>[
-                                        Icon(
-                                          Icons.flag_rounded,
-                                          color: accent,
-                                          size: 22,
-                                        ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: <Widget>[
-                                              text('考试 / 阶段目标', 15, bold: true),
-                                              const SizedBox(height: 2),
-                                              text(
-                                                '用于选材难度，不会根据成绩自动改目标',
-                                                12,
-                                                color: muted,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Icon(
-                                          Icons.chevron_right,
-                                          color: accent,
-                                          size: 20,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              text('设置词书', 16, bold: true),
-                              const SizedBox(height: 8),
-                              const LevelVocabBookModules(),
-                              const SizedBox(height: 20),
-                              text('水平测试', 16, bold: true),
-                              const SizedBox(height: 8),
-                              Material(
-                                key: const Key('home-vocabulary-estimate'),
-                                color: surface,
-                                borderRadius: BorderRadius.circular(16),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 8,
-                                  ),
-                                  child: Row(
-                                    children: <Widget>[
-                                      Expanded(
-                                        child: InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          onTap: () => context.push(
-                                            hasPlacement
-                                                ? SGRoute.growth.route
-                                                : '${SGRoute.vocabularyPlacement.route}?firstOpen=1',
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 4,
-                                            ),
-                                            child: Row(
-                                              children: <Widget>[
-                                                Icon(
-                                                  Icons.insights_outlined,
-                                                  color: accent,
-                                                  size: 22,
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: <Widget>[
-                                                      text(
-                                                        '我的英语水平',
-                                                        12,
-                                                        color: muted,
-                                                      ),
-                                                      const SizedBox(height: 2),
-                                                      text(
-                                                        levelLabel,
-                                                        15,
-                                                        bold: true,
-                                                      ),
-                                                      if (hasPlacement &&
-                                                          placementEstimate !=
-                                                              null) ...<Widget>[
-                                                        const SizedBox(
-                                                          height: 2,
-                                                        ),
-                                                        text(
-                                                          '词汇量测试约 $placementEstimate',
-                                                          11,
-                                                          color: muted,
-                                                        ),
-                                                      ],
-                                                    ],
-                                                  ),
-                                                ),
-                                                if (!hasPlacement) ...<Widget>[
-                                                  text(
-                                                    '去测试',
-                                                    13,
-                                                    color: accent,
-                                                    bold: true,
-                                                  ),
-                                                  Icon(
-                                                    Icons.chevron_right,
-                                                    color: accent,
-                                                    size: 20,
-                                                  ),
-                                                ],
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      if (hasPlacement)
-                                        TextButton(
-                                          key: const Key(
-                                            'home-vocabulary-retest',
-                                          ),
-                                          onPressed: () => context.push(
-                                            '${SGRoute.vocabularyPlacement.route}?retest=1',
-                                          ),
-                                          child: text(
-                                            '重新测试',
-                                            13,
-                                            color: accent,
-                                            bold: true,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              text('选定数字人', 16, bold: true),
-                              const SizedBox(height: 8),
-                              const DigitalHumanPicker(),
-                            ],
+                              const HomeConfigProductCards(),
+                            ]
                         },
                       ),
                     ),
