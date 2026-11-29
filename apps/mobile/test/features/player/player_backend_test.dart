@@ -13,4 +13,12 @@ void main() {
 
     expect(initialized, isTrue);
   });
+
+  test('does not throw when native media_kit libs are missing', () {
+    final bool ok = initializeVideoPlayerBackend(
+      ensureInitialized: () => throw StateError('libmpv not found'),
+    );
+
+    expect(ok, isFalse);
+  });
 }
