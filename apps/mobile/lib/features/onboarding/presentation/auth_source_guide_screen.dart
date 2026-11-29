@@ -61,7 +61,13 @@ class _AuthSourceGuideScreenState extends ConsumerState<AuthSourceGuideScreen>
   }
 
   Future<void> _finish({bool openSettings = false}) async {
+    // Mark splash done first so InternalBetaNoticeHost / deferred boot can
+    // observe the transition without racing a synchronous go() on the same
+    // frame (cold-start SIGKILL after 「进入爱快英语」 on some Xiaomi builds).
+    markSessionSplashDone();
     await markAuthSourceGuideCompleted();
+    if (!mounted) return;
+    await Future<void>.delayed(const Duration(milliseconds: 16));
     if (!mounted) return;
     final bool signedIn = ref.read(authSessionProvider).isLoggedIn;
     final bool profileDone = readOnboardingCompletedSync();
