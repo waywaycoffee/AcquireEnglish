@@ -14,7 +14,9 @@ import '../../shared/data/word_lookup_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/domain/word_lookup_entry.dart';
+import '../../words/domain/vocab_entry.dart';
 import '../../words/domain/word_morphology.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../authentication/presentation/account_storage.dart';
@@ -26,6 +28,7 @@ import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
 import 'review_spelling_screen.dart';
 import 'widgets/rich_word_card_panel.dart';
+import 'widgets/select_meaning_quiz.dart';
 
 class NewWordSession extends ConsumerStatefulWidget {
   const NewWordSession({required this.words, this.initialDraft, super.key});
@@ -61,6 +64,8 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   final Map<String, List<String>> firstFoils = {};
   final Map<(String, int), List<String>> questionOptions = {};
   final Set<String> mistakes = {};
+  /// Familiar via「斩」— skip 拼/句/扩 and grade easy at finish.
+  final Set<String> slashed = <String>{};
   /// Words that already got one extra select pass after a wrong pick.
   final Set<String> _selectExtraDone = <String>{};
   final List<String> _selectExtraQueue = <String>[];
@@ -73,6 +78,8 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   bool busy = false;
   bool complete = false;
   bool phonicsOpen = false;
+  bool _showSelectIllustration = true;
+  String? _pickedWrongOption;
   List<PronunciationPhoneResult>? phones;
   String? feedback;
   bool _speaking = false;
@@ -247,6 +254,40 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     );
   }
 
+  Future<void> _slashFamiliar() async {
+    final ReviewSource source = word;
+    final String key = source.key;
+    _setProgress(() {
+      slashed.add(key);
+      mistakes.remove(key);
+      deferred.remove(key);
+      _pickedWrongOption = null;
+      feedback = null;
+    });
+    final String lemma =
+        (lemmaFromReviewKey(key) ?? source.question).trim();
+    if (lemma.isNotEmpty) {
+      ref.read(wordBookProvider.notifier).archiveWord(lemma);
+    }
+    final ReviewRecord? record =
+        ref.read(dailyReviewProvider).records[key];
+    if (record != null && record.isNew && !saved.contains(key)) {
+      try {
+        await ref.read(dailyReviewProvider.notifier).grade(
+              key,
+              fsrs.Rating.easy,
+              expectedReviews: record.reviews,
+            );
+        saved.add(key);
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('已斩：熟悉词，跳过拼/句/扩')),
+    );
+    _advance();
+  }
+
   void _queueSelectExtra(String reviewKey) {
     final String key = reviewKey.trim();
     if (key.isEmpty || _selectExtraDone.contains(key)) return;
@@ -262,12 +303,17 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       sentenceIndex = 0;
       sentenceFilled = false;
       score = null;
+      _pickedWrongOption = null;
       if (stage == 1 &&
           mistakes.contains(word.key) &&
+          !slashed.contains(word.key) &&
           !_selectExtraDone.contains(word.key)) {
         _queueSelectExtra(word.key);
       }
-      if (++index < words.length) return;
+      if (++index < words.length) {
+        _skipSlashedInLaterStages();
+        return;
+      }
       if (stage == 1 && _selectExtraQueue.isNotEmpty) {
         // One extra pass for words that were picked wrong this stage.
         final String key = _selectExtraQueue.removeAt(0);
@@ -291,6 +337,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         round = 0;
         _selectExtraQueue.clear();
         _selectExtraDone.clear();
+        _skipSlashedInLaterStages();
       } else {
         stage = 5;
       }
@@ -299,6 +346,27 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       unawaited(_play(word.question));
     } else {
       unawaited(speech.stop());
+    }
+  }
+
+  /// After「斩」, skip 拼/句/扩 for that word by jumping past it.
+  void _skipSlashedInLaterStages() {
+    if (stage < 2 || stage > 4) return;
+    int guard = 0;
+    while (guard < words.length &&
+        (slashed.contains(word.key) || deferred.contains(word.key))) {
+      guard += 1;
+      if (++index < words.length) continue;
+      index = 0;
+      final List<int> enabled = _enabledStages;
+      final int at = enabled.indexOf(stage);
+      if (at >= 0 && at + 1 < enabled.length) {
+        stage = enabled[at + 1];
+        round = 0;
+      } else {
+        stage = 5;
+        break;
+      }
     }
   }
 
@@ -457,13 +525,16 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             saved.contains(source.key) ||
             deferred.contains(source.key))
           continue;
+        final fsrs.Rating rating = slashed.contains(source.key)
+            ? fsrs.Rating.easy
+            : mistakes.contains(source.key)
+                ? fsrs.Rating.again
+                : fsrs.Rating.good;
         await ref
             .read(dailyReviewProvider.notifier)
             .grade(
               source.key,
-              mistakes.contains(source.key)
-                  ? fsrs.Rating.again
-                  : fsrs.Rating.good,
+              rating,
               expectedReviews: record.reviews,
             );
         saved.add(source.key);
@@ -575,12 +646,14 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
                   key: ValueKey((stage, index, round, sentenceIndex)),
                   padding: const EdgeInsets.all(20),
                   children: [
-                    Text('${index + 1} / ${words.length}'),
+                    if (stage != 1)
+                      Text('${index + 1} / ${words.length}'),
                     FutureBuilder<WordLookupEntry>(
                       future: _lookup(word.question),
                       builder: (_, snapshot) => _exercise(snapshot.data),
                     ),
-                    if (feedback case final String message) Text(message),
+                    if (stage != 1)
+                      if (feedback case final String message) Text(message),
                   ],
                 ),
         ),
@@ -660,48 +733,55 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
 
   Widget _exercise(WordLookupEntry? entry) {
     final String meaning = _meaning(word, entry);
-    if (deferred.contains(word.key)) {
-      return TextButton(onPressed: _advance, child: const Text('已暂缓，继续'));
+    if (deferred.contains(word.key) || slashed.contains(word.key)) {
+      return TextButton(onPressed: _advance, child: const Text('已跳过，继续'));
+    }
+    if (stage == 1) {
+      return SelectMeaningQuiz(
+        word: word.question,
+        ipa: entry?.phonetic.trim() ?? '',
+        meaning: meaning,
+        options: meaning.isEmpty ? const <String>[] : _choices(meaning),
+        round: round,
+        totalRounds: 2,
+        index: index,
+        total: words.length,
+        showIllustration: _showSelectIllustration,
+        imageUrl: word.imageUrl,
+        wrongHint: _pickedWrongOption == null
+            ? null
+            : '再想一想 · 可听发音后重选',
+        pickedWrong: _pickedWrongOption,
+        onToggleIllustration: (bool on) =>
+            setState(() => _showSelectIllustration = on),
+        onSpeakUk: () => unawaited(_play(word.question, language: 'en-GB')),
+        onSpeakUs: () => unawaited(_play(word.question, language: 'en-US')),
+        onPick: (String option) {
+          if (option == meaning) {
+            _advance();
+          } else {
+            _setProgress(() {
+              _noteWrongPick(word.key);
+              _pickedWrongOption = option;
+              feedback = null;
+            });
+          }
+        },
+        onSlash: () => unawaited(_slashFamiliar()),
+        onRetryHint: () {
+          setState(() => _pickedWrongOption = null);
+          unawaited(_play(word.question));
+        },
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (stage == 1 || stage == 4)
+        if (stage == 4)
           ColoredVowelHeadword(
             word: word.question,
             enableSyllableToggle: true,
           ),
-        if (stage == 1) ...[
-          Text('第 ${round + 1} / 2 轮'),
-          if (meaning.isEmpty) ...[
-            const Text('正在查找释义。若未找到，可以重新查词。'),
-            TextButton(
-              onPressed: () => setState(() => lookups.remove(word.question)),
-              child: const Text('重新查词'),
-            ),
-            TextButton(
-              onPressed: () {
-                deferred.add(word.key);
-                _advance();
-              },
-              child: const Text('暂缓此词'),
-            ),
-          ] else
-            for (final String option in _choices(meaning))
-              OutlinedButton(
-                onPressed: () {
-                  if (option == meaning) {
-                    _advance();
-                  } else {
-                    _setProgress(() {
-                      _noteWrongPick(word.key);
-                      feedback = '选错了，本轮会再练一次。';
-                    });
-                  }
-                },
-                child: Text(option),
-              ),
-        ],
         if (stage == 2 && !phonicsOpen)
           FilledButton(
             onPressed: () => _spell(meaning),
