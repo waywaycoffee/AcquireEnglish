@@ -72,6 +72,8 @@ import 'widgets/course_resource_directory_dialog.dart';
 import 'widgets/library_course_card.dart';
 import 'widgets/library_course_list_item.dart';
 import 'widgets/library_feed_card.dart';
+import '../../sync/presentation/daily_feed_provider.dart';
+import 'widgets/video_category_shelf_page.dart';
 import 'widgets/video_channel_tabs.dart';
 import 'widgets/video_home_categories_view.dart';
 
@@ -1664,19 +1666,50 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ? VideoHomeCategoriesView(
               courses: courses,
               onOpenCourse: (LibraryCourseData course) {
-                setState(() {
-                  selectedCourse = course;
-                  selectedEpisodeId =
-                      course.episodes.isEmpty ? '' : course.episodes.first.id;
-                  showDetail = true;
-                });
+                if (course.episodes.isEmpty) {
+                  setState(() {
+                    selectedCourse = course;
+                    selectedEpisodeId = '';
+                    showDetail = true;
+                  });
+                  return;
+                }
+                // Keep the new video home; open the first episode in player
+                // instead of swapping to the legacy course-detail chrome.
+                unawaited(
+                  _openEpisodeForLearning(course, course.episodes.first),
+                );
               },
               onMore: (VideoHomeCategory cat) {
-                if (cat.id == 'ted') {
-                  _pushYoutubeBrowse();
-                } else {
-                  _pushEnglishBrowse();
-                }
+                final List<AcquireDailyFeedItemDto> feed =
+                    ref.read(dailyFeedProvider);
+                unawaited(
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => VideoCategoryShelfPage(
+                        category: cat,
+                        courses: courses,
+                        feed: feed,
+                        onOpenCourse: (LibraryCourseData course) {
+                          if (course.episodes.isEmpty) {
+                            setState(() {
+                              selectedCourse = course;
+                              selectedEpisodeId = '';
+                              showDetail = true;
+                            });
+                            return;
+                          }
+                          unawaited(
+                            _openEpisodeForLearning(
+                              course,
+                              course.episodes.first,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                );
               },
               onOpenShelves: () => setState(() => showVideoHome = false),
               onSearch: _pushEnglishBrowse,

@@ -239,10 +239,11 @@ def create_session(body: SessionCreate) -> dict[str, Any]:
     reply_language = str(payload.pop('reply_language', 'en') or 'en')
     explain_style = str(payload.get('explain_style') or 'en_teacher')
     if 'explain_style' in body.model_fields_set:
-        if explain_style == 'zh_teacher':
-            reply_language = 'zh'
-        elif explain_style == 'en_teacher':
+        # zh_teacher speaks CN+EN; do not pin reply_language to zh-only.
+        if explain_style == 'en_teacher':
             reply_language = 'en'
+        elif explain_style == 'zh_teacher' and reply_language not in {'zh', 'en', 'bilingual'}:
+            reply_language = 'zh'
     session = pipeline.create_session(
         VideoContext(**payload),
         digital_human_id=digital_human_id,
@@ -273,7 +274,9 @@ def patch_context(sid: str, body: ContextUpdate) -> dict[str, Any]:
             if style not in {'zh_teacher', 'en_teacher'}:
                 style = 'en_teacher'
             session.context.explain_style = style
-            session.reply_language = 'zh' if style == 'zh_teacher' else 'en'
+            # zh_teacher is bilingual (CN explain + EN demo); keep reply_language
+            # flexible so TTS can chunk both. en_teacher stays English-only.
+            session.reply_language = 'en' if style == 'en_teacher' else 'zh'
         else:
             setattr(session.context, key, value)
             if key == 'difficulty':

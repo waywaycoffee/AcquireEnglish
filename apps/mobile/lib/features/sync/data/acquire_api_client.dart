@@ -1260,7 +1260,7 @@ class AcquireApiClient {
 
   /// In-memory reading TTS URL cache (text+voice → absolute media URL).
   /// Avoids repeat lookup/synth RTT when replaying the same sentence.
-  static const int _readingSpeechCacheCap = 160;
+  static const int _readingSpeechCacheCap = 320;
   final Map<String, String> _readingSpeechUrlCache = <String, String>{};
   final Map<String, Future<String>> _readingSpeechInflight =
       <String, Future<String>>{};
@@ -3806,10 +3806,19 @@ class AcquireApiClient {
     };
   }
 
-  String _readingSpeechCacheKey(String text, String voice) =>
-      '${voice.trim()}|${text.trim()}';
+  /// Collapse whitespace like ECS `normalize_speech_text`.
+  static String normalizeReadingSpeechText(String text) {
+    return text
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((String s) => s.isNotEmpty)
+        .join(' ');
+  }
 
-  String _absoluteMediaUrl(String rawUrl) {
+  String _readingSpeechCacheKey(String text, String voice) =>
+      '${voice.trim()}|${normalizeReadingSpeechText(text)}';
+
+  String absoluteReadingMediaUrl(String rawUrl) {
     final String trimmed = rawUrl.trim();
     if (trimmed.isEmpty) return trimmed;
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
@@ -3820,12 +3829,75 @@ class AcquireApiClient {
     ).resolve(trimmed).toString();
   }
 
+  String _absoluteMediaUrl(String rawUrl) => absoluteReadingMediaUrl(rawUrl);
+
   void _rememberReadingSpeechUrl(String key, String url) {
     if (url.isEmpty) return;
     _readingSpeechUrlCache.remove(key);
     _readingSpeechUrlCache[key] = url;
     while (_readingSpeechUrlCache.length > _readingSpeechCacheCap) {
       _readingSpeechUrlCache.remove(_readingSpeechUrlCache.keys.first);
+    }
+  }
+
+  /// Seed memory cache from a shared/personal reading speech pack.
+  void seedReadingSpeechPackUrls({
+    required Map<String, dynamic> pack,
+    required String voice,
+  }) {
+    final Object? raw = pack['sentences'];
+    if (raw is! List) return;
+    final String voiceId = voice.trim();
+    for (final Object? row in raw) {
+      if (row is! Map) continue;
+      final Map<String, dynamic> item = row is Map<String, dynamic>
+          ? row
+          : Map<String, dynamic>.from(row);
+      if (item['ready'] != true) continue;
+      final String text = normalizeReadingSpeechText('${item['text'] ?? ''}');
+      final String url = _absoluteMediaUrl('${item['audio_url'] ?? ''}');
+      if (text.isEmpty || url.isEmpty) continue;
+      _rememberReadingSpeechUrl(_readingSpeechCacheKey(text, voiceId), url);
+    }
+  }
+
+  /// GET shared page pack when pregen finished (404 → null).
+  Future<Map<String, dynamic>?> fetchReadingSpeechPack({
+    required String docId,
+    required String voice,
+    int pageIndex = 0,
+  }) async {
+    final String id = docId.trim();
+    if (id.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.readingSpeechPack,
+        queryParameters: <String, dynamic>{
+          'doc_id': id,
+          'voice': voice.trim(),
+          'page_index': pageIndex,
+        },
+        options: Options(
+          validateStatus: (int? status) =>
+              status != null &&
+              ((status >= 200 && status < 300) || status == 404),
+          receiveTimeout: const Duration(seconds: 12),
+          extra: const <String, Object>{
+            'dio_cache_interceptor_force_refresh': true,
+          },
+        ),
+      );
+      if (response.statusCode == 404 || response.data is! Map) return null;
+      final Map<String, dynamic> pack = response.data is Map<String, dynamic>
+          ? response.data as Map<String, dynamic>
+          : Map<String, dynamic>.from(response.data as Map);
+      seedReadingSpeechPackUrls(pack: pack, voice: voice);
+      return pack;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      return null;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -3836,7 +3908,7 @@ class AcquireApiClient {
   /// Concurrent identical requests share one in-flight Future (prefetch-friendly).
   /// Skip client lookup-first: a 404 RTT would slow cold first taps.
   Future<String> readingSpeech(String text, String voice) {
-    final String spoken = text.trim();
+    final String spoken = normalizeReadingSpeechText(text);
     if (spoken.isEmpty) {
       return Future<String>.error(StateError('empty speech text'));
     }
@@ -3858,7 +3930,7 @@ class AcquireApiClient {
             'language': 'en',
           },
           options: Options(
-            receiveTimeout: const Duration(seconds: 45),
+            receiveTimeout: const Duration(seconds: 90),
             sendTimeout: const Duration(seconds: 20),
             extra: const <String, Object>{
               'dio_cache_interceptor_force_refresh': true,
@@ -3871,7 +3943,7 @@ class AcquireApiClient {
             : Map<String, dynamic>.from(data as Map);
         final String rawUrl = (json['audio_url'] as String? ?? '').trim();
         if (rawUrl.isEmpty) {
-          throw StateError('阿里云配音未返回音频地址');
+          throw StateError('朗读暂不可用，请稍后重试');
         }
         final String absolute = _absoluteMediaUrl(rawUrl);
         _rememberReadingSpeechUrl(key, absolute);
@@ -3884,7 +3956,8 @@ class AcquireApiClient {
     return work;
   }
 
-  /// Fire-and-forget: queue current page TTS on ECS / 5060 Ti → shared packs.
+  /// Queue current page TTS on ECS / 5060 Ti → shared packs.
+  /// When sentence cache already covers the page, response includes a ready pack.
   Future<Map<String, dynamic>?> enqueueReadingSpeechPregen({
     required String docId,
     required String text,
@@ -3915,9 +3988,20 @@ class AcquireApiClient {
         ),
       );
       final Object? data = response.data;
-      if (data is Map<String, dynamic>) return data;
-      if (data is Map) return Map<String, dynamic>.from(data);
-      return null;
+      final Map<String, dynamic>? json = data is Map<String, dynamic>
+          ? data
+          : (data is Map ? Map<String, dynamic>.from(data) : null);
+      if (json == null) return null;
+      final Object? pack = json['pack'];
+      if (pack is Map) {
+        seedReadingSpeechPackUrls(
+          pack: pack is Map<String, dynamic>
+              ? pack
+              : Map<String, dynamic>.from(pack),
+          voice: voice,
+        );
+      }
+      return json;
     } catch (_) {
       return null;
     }

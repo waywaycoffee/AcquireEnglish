@@ -105,12 +105,10 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
         HomeInpageTab.recommend => '推荐',
         HomeInpageTab.settings => '配置',
       };
-      final AppNavDestination destination = switch (tab) {
-        HomeInpageTab.study => AppNavDestination.home,
-        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
-        HomeInpageTab.settings => AppNavDestination.homeConfig,
-      };
-      return _StartupHomeShell(title: title, destination: destination);
+      return _StartupHomeShell(
+        title: title,
+        destination: AppNavDestination.home,
+      );
     }
     return _LearningHomeLoaded(
       tab: widget.tab,
@@ -186,11 +184,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   HomeInpageTab get _homeTab =>
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
 
-  AppNavDestination get _railDestination => switch (_homeTab) {
-        HomeInpageTab.study => AppNavDestination.home,
-        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
-        HomeInpageTab.settings => AppNavDestination.homeConfig,
-      };
+  /// Rail stays on 学习; 推荐/配置 are in-page tabs.
+  AppNavDestination get _railDestination => AppNavDestination.home;
 
   @override
   void initState() {
@@ -488,6 +483,18 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               ),
                             ],
                           ),
+                          HomeInpageTabBar(
+                            value: _homeTab,
+                            onChanged: (HomeInpageTab next) {
+                              final String route = switch (next) {
+                                HomeInpageTab.study => '/home',
+                                HomeInpageTab.recommend =>
+                                  '/home?tab=recommend',
+                                HomeInpageTab.settings => '/home?tab=config',
+                              };
+                              context.go(route);
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -554,8 +561,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                     const SizedBox(height: 6),
                                     text(
                                       dailyNewLimit > 0
-                                          ? '今日新词额度 $dailyNewLimit · 左侧「配置」可换词书'
-                                          : '按今日收藏统计 · 左侧「配置」可换词书',
+                                          ? '今日新词额度 $dailyNewLimit · 点「今日学习」旁词书可更换'
+                                          : '按今日收藏统计 · 点「今日学习」旁词书可更换',
                                       11,
                                       color: muted,
                                     ),

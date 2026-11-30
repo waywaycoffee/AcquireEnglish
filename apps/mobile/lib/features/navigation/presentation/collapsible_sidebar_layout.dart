@@ -6,10 +6,9 @@ import 'sidebar_collapsed_provider.dart';
 
 /// Row layout: [sidebar] + [content] where the sidebar can be hidden/shown.
 ///
-/// Pencil shells do not float a ‹ between an open rail and the page. The edge
-/// handle appears only when the rail is collapsed (› to restore). Collapse from
-/// an open rail via long-press on the rail logo / sidebar header (callers that
-/// need an always-visible control can still toggle [sidebarCollapsedProvider]).
+/// Edge handle sits at the content seam: › expands when collapsed, ‹ collapses
+/// when expanded (home keeps manual control; other pages auto-collapse via
+/// [PadScaffold]). Long-press on the open rail still toggles as a fallback.
 class CollapsibleSidebarLayout extends ConsumerWidget {
   const CollapsibleSidebarLayout({
     required this.sidebar,
@@ -61,7 +60,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
               child: Stack(
                 children: <Widget>[
                   Positioned.fill(child: content),
-                  if (!forceExpanded && collapsed)
+                  if (!forceExpanded)
                     Positioned(
                       left: 0,
                       top: 0,
@@ -69,6 +68,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: _SidebarEdgeHandle(
+                          collapsed: collapsed,
                           onTap: () => ref
                               .read(sidebarCollapsedProvider.notifier)
                               .toggle(),
@@ -86,13 +86,17 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
 }
 
 class _SidebarEdgeHandle extends StatelessWidget {
-  const _SidebarEdgeHandle({required this.onTap});
+  const _SidebarEdgeHandle({
+    required this.onTap,
+    this.collapsed = true,
+  });
 
   final VoidCallback onTap;
+  final bool collapsed;
 
   @override
   Widget build(BuildContext context) {
-    const String label = '展开侧边栏';
+    final String label = collapsed ? '展开侧边栏' : '收起侧边栏';
     return Tooltip(
       message: label,
       waitDuration: const Duration(milliseconds: 400),
@@ -118,7 +122,9 @@ class _SidebarEdgeHandle extends StatelessWidget {
               width: 22,
               height: 56,
               child: Icon(
-                Icons.chevron_right_rounded,
+                collapsed
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_left_rounded,
                 size: 20,
                 color: AppDesignTokens.navAccent,
               ),
