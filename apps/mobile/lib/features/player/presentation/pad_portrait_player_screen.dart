@@ -352,6 +352,10 @@ class PadPortraitPlayerScreenState
   bool _pausedForLookup = false;
   bool _blindListening = false;
   StudyLoopSettings _loopSettings = const StudyLoopSettings();
+
+  /// Mutable 趣配音 A–B window (seeded from courseStart/End query or player AB).
+  int? _dubRangeStartMs;
+  int? _dubRangeEndMs;
   int _loopCompleted = 0;
   bool _loopIntervalPending = false;
   bool _showListenTip = false;
@@ -371,6 +375,17 @@ class PadPortraitPlayerScreenState
       'shadowing' || 'shadow' || 'dub' || 'dubbing' => StudyModeTab.shadowing,
       _ => StudyModeTab.subtitles,
     };
+    final int? seedStart = widget.courseStartMs;
+    final int? seedEnd = widget.courseEndMs;
+    if (seedStart != null && seedEnd != null && seedEnd > seedStart) {
+      _dubRangeStartMs = seedStart;
+      _dubRangeEndMs = seedEnd;
+      _loopSettings = StudyLoopSettings(
+        mode: StudyLoopMode.ab,
+        abStartMs: seedStart,
+        abEndMs: seedEnd,
+      );
+    }
     Future.microtask(() async {
       final bool member = await resolveModuleUnlocked(ref, 'video');
       if (!mounted || member) return;
@@ -3245,12 +3260,103 @@ class PadPortraitPlayerScreenState
     return false;
   }
 
+  int? get _effectiveDubStartMs =>
+      _dubRangeStartMs ?? widget.courseStartMs;
+
+  int? get _effectiveDubEndMs => _dubRangeEndMs ?? widget.courseEndMs;
+
+  bool get _hasDubRange {
+    final int? start = _effectiveDubStartMs;
+    final int? end = _effectiveDubEndMs;
+    return start != null && end != null && end > start;
+  }
+
+  String _formatDubClock(int ms) {
+    final int s = (ms ~/ 1000).clamp(0, 99 * 3600);
+    final int m = s ~/ 60;
+    final int r = s % 60;
+    return '${m.toString().padLeft(2, '0')}:${r.toString().padLeft(2, '0')}';
+  }
+
+  String get _dubRangeLabel {
+    if (!_hasDubRange) return '未设定';
+    return '${_formatDubClock(_effectiveDubStartMs!)}–${_formatDubClock(_effectiveDubEndMs!)}';
+  }
+
+  /// English cues that overlap the 趣配音 A–B window (or all cues if unset).
+  List<PlayerSubtitleLine> _dubbableLinesInRange() {
+    final List<PlayerSubtitleLine> all = _dubbableSubtitleLines();
+    if (!_hasDubRange) return all;
+    final int start = _effectiveDubStartMs!;
+    final int end = _effectiveDubEndMs!;
+    return all
+        .where(
+          (PlayerSubtitleLine line) =>
+              line.endMs > start && line.startMs < end,
+        )
+        .toList(growable: false);
+  }
+
+  void _applyAbAsDubRange() {
+    if (!_loopSettings.hasAbRange) {
+      _showMessage('请先用 AB 设好 A 点和 B 点');
+      return;
+    }
+    final int start = _loopSettings.abStartMs!;
+    final int end = _loopSettings.abEndMs!;
+    setState(() {
+      _dubRangeStartMs = start;
+      _dubRangeEndMs = end;
+      _studyTab = StudyModeTab.shadowing;
+    });
+    final int count = _dubbableLinesInRange().length;
+    _showMessage(
+      count == 0
+          ? '已设趣配音区间 $_dubRangeLabel · 区间内暂无英文字幕'
+          : '已设趣配音区间 $_dubRangeLabel · 共 $count 句待配',
+    );
+  }
+
+  Future<void> _adjustDubRange() async {
+    final StudyLoopSettings? next = await showStudyLoopSheet(
+      context,
+      initial: _hasDubRange
+          ? StudyLoopSettings(
+              mode: StudyLoopMode.ab,
+              abStartMs: _effectiveDubStartMs,
+              abEndMs: _effectiveDubEndMs,
+            )
+          : _loopSettings,
+      currentPositionMs: _videoPosition.inMilliseconds,
+    );
+    if (!mounted || next == null) return;
+    setState(() {
+      _loopSettings = next;
+      if (next.hasAbRange) {
+        _dubRangeStartMs = next.abStartMs;
+        _dubRangeEndMs = next.abEndMs;
+      }
+    });
+    if (next.hasAbRange) {
+      _showMessage('趣配音区间已改为 $_dubRangeLabel');
+      final int? start = next.abStartMs;
+      if (start != null) {
+        final Duration target = Duration(milliseconds: start);
+        setState(() {
+          _videoPosition = target;
+          state.positionMs = start;
+        });
+        await _videoPlayer?.seek(target);
+      }
+    }
+  }
+
   void _saveCoursePosition(int positionMs, {bool force = false}) {
     final String? courseId = widget.courseId;
     final String? unitId = widget.unitId;
     if (courseId == null || unitId == null) return;
-    final int start = widget.courseStartMs ?? 0;
-    final int end = widget.courseEndMs ?? 0;
+    final int start = _effectiveDubStartMs ?? widget.courseStartMs ?? 0;
+    final int end = _effectiveDubEndMs ?? widget.courseEndMs ?? 0;
     if (end <= start || positionMs < start || positionMs > end) return;
     final int? last = _courseLastPositionMs;
     if (_videoIsPlaying && last != null) {
@@ -3278,8 +3384,8 @@ class PadPortraitPlayerScreenState
       return;
     }
 
-    final int? courseEnd = widget.courseEndMs;
-    final int? courseStart = widget.courseStartMs;
+    final int? courseEnd = _effectiveDubEndMs;
+    final int? courseStart = _effectiveDubStartMs;
     if (courseEnd != null &&
         courseStart != null &&
         courseEnd > courseStart &&
@@ -4939,7 +5045,65 @@ class PadPortraitPlayerScreenState
         final PronunciationTargetSelection shadowAssessment = state.hasLines
             ? _selectPronunciationForLine(state.activeLineIndex)
             : visibleAssessment;
-        return StudyShadowingTab(
+        final int rangeCount = _dubbableLinesInRange().length;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Material(
+              color: AppDesignTokens.appWhite,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.content_cut_rounded,
+                      size: 18,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _hasDubRange
+                            ? '趣配音 $_dubRangeLabel · $rangeCount 句'
+                            : (_loopSettings.hasAbRange
+                                ? '已有 A–B ${_formatDubClock(_loopSettings.abStartMs!)}–${_formatDubClock(_loopSettings.abEndMs!)}'
+                                : '用 AB 截取片段，或改区间后再配音'),
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    if (_loopSettings.hasAbRange && !_hasDubRange)
+                      TextButton(
+                        onPressed: _applyAbAsDubRange,
+                        child: Text(
+                          '用作趣配音',
+                          style: TextStyle(
+                            color: AppDesignTokens.brandGreen,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    TextButton(
+                      onPressed: () => unawaited(_adjustDubRange()),
+                      child: Text(
+                        _hasDubRange ? '改 A–B' : '设 A–B',
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: StudyShadowingTab(
           toolbarLink: _shadowToolbarLink,
           // Pin the practice cue — never use visibleLine (null at sentence end).
           line: state.hasLines ? state.activeLine : activeLine,
@@ -5033,6 +5197,9 @@ class PadPortraitPlayerScreenState
               }),
             );
           },
+              ),
+            ),
+          ],
         );
       case StudyModeTab.coach:
         // Coach opens as a modal (press-hold simplex). Keep a bridge panel
@@ -5754,6 +5921,20 @@ class PadPortraitPlayerScreenState
       });
       _syncTranscriptReader();
       _showMessage('已设 B 点，开始 A-B 复读');
+      // Offer using this window as the 趣配音 clip.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: const Text('要把当前 A–B 用作趣配音区间吗？'),
+            action: SnackBarAction(
+              label: '用作趣配音',
+              onPressed: _applyAbAsDubRange,
+            ),
+            duration: const Duration(seconds: 5),
+          ),
+        );
+      });
       unawaited(() async {
         final Duration target = Duration(milliseconds: start);
         setState(() {
@@ -7493,18 +7674,28 @@ class PadPortraitPlayerScreenState
         .toList(growable: false);
   }
 
-  /// Blocks full-episode dub playback until every English cue has a take.
+  /// Blocks clip/full dub until every English cue **in the A–B range** has a take.
   /// Returns true when the caller should abort.
-  Future<bool> _promptMissingDubTakes(List<DubTake> takes) async {
-    final List<PlayerSubtitleLine> lines = _dubbableSubtitleLines();
-    if (lines.isEmpty) {
-      _showMessage('当前没有可配音的英文字幕。');
+  Future<bool> _promptMissingDubTakes(
+    List<DubTake> takes, {
+    String actionLabel = '播放整段配音',
+  }) async {
+    final List<PlayerSubtitleLine> rangeLines = _dubbableLinesInRange();
+    if (rangeLines.isEmpty) {
+      _showMessage(
+        _hasDubRange
+            ? '趣配音区间 $_dubRangeLabel 内没有可配的英文字幕，请调整 A–B'
+            : '当前没有可配音的英文字幕。',
+      );
       return true;
     }
+    final Set<int> rangeStarts =
+        rangeLines.map((PlayerSubtitleLine l) => l.startMs).toSet();
     final List<int> missingIndexes = <int>[];
     for (int i = 0; i < state.lines.length; i++) {
       final PlayerSubtitleLine line = state.lines[i];
       if (line.english.trim().isEmpty) continue;
+      if (!rangeStarts.contains(line.startMs)) continue;
       if (!_lineCoveredByDubTake(line, takes)) {
         missingIndexes.add(i);
       }
@@ -7516,21 +7707,38 @@ class PadPortraitPlayerScreenState
     final String preview = sample.english.trim().length > 42
         ? '${sample.english.trim().substring(0, 42)}…'
         : sample.english.trim();
-    final bool? goRecord = await showDialog<bool>(
+    final String scope = _hasDubRange ? '区间 $_dubRangeLabel' : '整段';
+    final bool? result = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('还有句子未配音'),
+          backgroundColor: AppDesignTokens.appWhite,
+          title: Text(
+            '还有句子未配音',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
           content: Text(
-            '整段配音需要每句都有跟读录音。还差 ${missingIndexes.length} 句，'
+            '$scope 内需要每句都有跟读录音才能分享。还差 ${missingIndexes.length} 句，'
             '下一句：\n「$preview」',
+            style: TextStyle(color: AppDesignTokens.textSecondary, height: 1.4),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
               child: const Text('稍后'),
             ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(false);
+                unawaited(_adjustDubRange());
+              },
+              child: const Text('改 A–B'),
+            ),
             FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppDesignTokens.brandGreen,
+                foregroundColor: AppDesignTokens.onAccent,
+              ),
               onPressed: () => Navigator.of(context).pop(true),
               child: const Text('去补录'),
             ),
@@ -7539,9 +7747,9 @@ class PadPortraitPlayerScreenState
       },
     );
     if (!mounted) return true;
-    if (goRecord == true) {
+    if (result == true) {
       _goToLine(firstMissing);
-      _showMessage('请为当前句录音后，再点「播放整段配音」。');
+      _showMessage('请为当前句录音后，再$actionLabel。');
     }
     return true;
   }
@@ -7580,16 +7788,22 @@ class PadPortraitPlayerScreenState
       _showMessage(continuous ? '还没有配音。请先逐句跟读录音，再播放整段。' : '还没有可回放的配音。');
       return;
     }
-    if (continuous && await _promptMissingDubTakes(takes)) {
+    if (continuous &&
+        await _promptMissingDubTakes(takes, actionLabel: '播放整段配音')) {
       return;
     }
 
-    if (continuous && _videoDuration.inMilliseconds <= 0) {
+    if (continuous &&
+        !_hasDubRange &&
+        _videoDuration.inMilliseconds <= 0) {
       _showMessage('视频时长尚未就绪，请稍后再播放整段配音。');
       return;
     }
-    final int playStart = continuous ? 0 : startMs;
-    final int playEnd = continuous ? _videoDuration.inMilliseconds : endMs;
+    final int playStart =
+        continuous ? (_effectiveDubStartMs ?? 0) : startMs;
+    final int playEnd = continuous
+        ? (_effectiveDubEndMs ?? _videoDuration.inMilliseconds)
+        : endMs;
     final String? videoPath = _localPlayableVideoPath();
     if (videoPath == null) {
       _showMessage('请先下载视频，再生成环境音配音。');
@@ -7667,6 +7881,51 @@ class PadPortraitPlayerScreenState
       return;
     }
 
+    // 「整段」分享 = 当前趣配音 A–B（若已设），且区间内每句必须配完。
+    if (fullEpisode) {
+      if (!_hasDubRange && !_loopSettings.hasAbRange) {
+        final bool? setRange = await showDialog<bool>(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              backgroundColor: AppDesignTokens.appWhite,
+              title: Text(
+                '先设定趣配音区间',
+                style: TextStyle(color: AppDesignTokens.textPrimary),
+              ),
+              content: Text(
+                '分享前请用 A–B 截取要配音的片段；区间内每句都配完后才能分享。',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  height: 1.4,
+                ),
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: const Text('取消'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  child: const Text('去设 A–B'),
+                ),
+              ],
+            );
+          },
+        );
+        if (setRange == true && mounted) {
+          await _adjustDubRange();
+        }
+        return;
+      }
+      if (!_hasDubRange && _loopSettings.hasAbRange) {
+        _applyAbAsDubRange();
+      }
+      if (await _promptMissingDubTakes(takes, actionLabel: '分享朋友圈')) {
+        return;
+      }
+    }
+
     _showMessage('正在准备配音视频…');
     final String? accompaniment;
     try {
@@ -7685,13 +7944,17 @@ class PadPortraitPlayerScreenState
       return;
     }
 
-    if (fullEpisode && _videoDuration.inMilliseconds <= 0) {
+    if (fullEpisode &&
+        !_hasDubRange &&
+        _videoDuration.inMilliseconds <= 0) {
       _showMessage('视频时长尚未就绪，请稍后再分享整段配音。');
       return;
     }
-    final int? rangeStart = fullEpisode ? 0 : state.activeLine.startMs;
+    final int? rangeStart = fullEpisode
+        ? (_effectiveDubStartMs ?? 0)
+        : state.activeLine.startMs;
     final int? rangeEnd = fullEpisode
-        ? _videoDuration.inMilliseconds
+        ? (_effectiveDubEndMs ?? _videoDuration.inMilliseconds)
         : state.activeLine.endMs;
     try {
       final DubExportResult exported = await _dubExportService.export(

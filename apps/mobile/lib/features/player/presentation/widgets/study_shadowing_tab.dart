@@ -1670,7 +1670,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                         onPressed: () => unawaited(
                           widget.onExportShareRequested!(fullEpisode: true),
                         ),
-                        child: const Text('整段分享朋友圈'),
+                        child: const Text('分享趣配音（须配完 A–B）'),
                       ),
                     if (widget.onOpenFullDialog != null)
                       TextButton(

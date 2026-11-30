@@ -41,12 +41,33 @@ class DubClipHub extends ConsumerWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '爱快英语 · 从你看过的视频切出 1–3 分钟片段；人声分离伴奏，完成后可分享朋友圈。',
+          '爱快英语 · 可自选 A–B 截取片段；区间内每句配完才能分享朋友圈。也可从看过的视频自动切 1–3 分钟片段。',
           style: TextStyle(
             fontSize: 13,
             height: 1.4,
             fontWeight: FontWeight.w600,
             color: AppDesignTokens.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          decoration: BoxDecoration(
+            color: AppDesignTokens.selectedSurface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppDesignTokens.brandGreen.withValues(alpha: 0.35),
+            ),
+          ),
+          child: Text(
+            '自选片段：打开任意视频 → 跟读页用「AB」设起止 →「用作趣配音」；'
+            '配完区间内每一句后再分享。随时可「改 A–B」。',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+              height: 1.4,
+            ),
           ),
         ),
         const SizedBox(height: 14),
@@ -59,7 +80,8 @@ class DubClipHub extends ConsumerWidget {
               border: Border.all(color: AppDesignTokens.borderGray),
             ),
             child: Text(
-              '先去 B站 / 美剧 / YouTube 看几集视频，这里会自动生成配音片段。',
+              '还没有自动片段。可先去 B站 / 美剧 / YouTube 看几集，'
+              '或直接打开视频用 A–B 自选趣配音区间。',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontWeight: FontWeight.w600,
