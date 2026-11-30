@@ -12,6 +12,95 @@ import {
 
 /** 定稿 · 萌宠森林守卫 — 可玩原型（程序生成 Q 卡通风，非美术定稿级场景） */
 
+/**
+ * 豆包交付文件名契约（见 assets/DOUBAO_BRIEF.md）。
+ * 有图用图，没有自动回退几何体 / emoji / 旧 mock JPG。
+ */
+const ASSET = {
+  bgTd: 'wg-td-bg',
+  bgPachinko: 'wg-pachinko-bg',
+  bgHub: 'wg-hub-bg',
+  pets: {
+    sparkFrog: 'wg-pet-sparkFrog',
+    dewMush: 'wg-pet-dewMush',
+    leafCat: 'wg-pet-leafCat',
+    pebbleBug: 'wg-pet-pebbleBug',
+    voltPup: 'wg-pet-voltPup',
+  },
+  mobSlime: 'wg-mob-slime',
+  mobElite: 'wg-mob-slime-elite',
+  uiCandy: 'wg-ui-candy',
+  uiMarble: 'wg-ui-marble',
+  uiShard: 'wg-ui-shard',
+  uiShield: 'wg-ui-shield',
+  portal: 'wg-td-portal',
+  pedestal: 'wg-td-pedestal',
+};
+
+const texCache = new Map();
+const urlCache = new Map(); // basename -> resolved url or ''
+
+function assetCandidates(basename) {
+  return [`./assets/${basename}.png`, `./assets/${basename}.jpg`, `./assets/${basename}.webp`];
+}
+
+function probeAssetUrl(basename) {
+  if (urlCache.has(basename)) return Promise.resolve(urlCache.get(basename));
+  const list = assetCandidates(basename);
+  return (async () => {
+    for (const url of list) {
+      try {
+        const ok = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = url;
+        });
+        if (ok) {
+          urlCache.set(basename, url);
+          return url;
+        }
+      } catch (_) {}
+    }
+    urlCache.set(basename, '');
+    return '';
+  })();
+}
+
+async function loadTexture(basename) {
+  if (texCache.has(basename)) return texCache.get(basename);
+  const url = await probeAssetUrl(basename);
+  if (!url) {
+    texCache.set(basename, null);
+    return null;
+  }
+  const loader = new THREE.TextureLoader();
+  const tex = await new Promise((resolve) => {
+    loader.load(
+      url,
+      (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        resolve(t);
+      },
+      undefined,
+      () => resolve(null),
+    );
+  });
+  texCache.set(basename, tex);
+  return tex;
+}
+
+function spriteFromTex(tex, w, h) {
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthWrite: false,
+  });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(w, h, 1);
+  return sp;
+}
+
 const ELEMENTS = ['fire', 'water', 'grass', 'rock', 'elec'];
 const EL_CN = { fire: '火', water: '水', grass: '草', rock: '岩', elec: '电' };
 const EL_COLOR = {
@@ -175,12 +264,32 @@ function slimeMesh(color) {
 
 function petMesh(def) {
   const g = new THREE.Group();
+  const key = ASSET.pets[def.id];
+  const tex = key ? texCache.get(key) : null;
+  if (tex) {
+    const sp = spriteFromTex(tex, 1.05, 1.05);
+    sp.position.y = 0.35;
+    g.add(sp);
+    return g;
+  }
   const col = EL_COLOR[def.element];
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.3, 5, 10), toonMat(col, col));
   body.position.y = 0.05;
   g.add(body);
   addCuteFace(g);
   return g;
+}
+
+function mobMesh(elite = false) {
+  const key = elite ? ASSET.mobElite : ASSET.mobSlime;
+  const tex = texCache.get(key);
+  if (tex) {
+    const g = new THREE.Group();
+    const sp = spriteFromTex(tex, elite ? 0.85 : 0.72, elite ? 0.85 : 0.72);
+    g.add(sp);
+    return g;
+  }
+  return slimeMesh(elite ? 0xce93d8 : EL_COLOR.grass);
 }
 
 const wrap = document.getElementById('stage-wrap');
@@ -715,9 +824,16 @@ function buildTd() {
     rootTd.add(road);
   }
 
-  const gate = slimeMesh(0x81c784);
-  gate.position.copy(td.path[0]);
-  rootTd.add(gate);
+  const portalTex = texCache.get(ASSET.portal);
+  if (portalTex) {
+    const gate = spriteFromTex(portalTex, 1.4, 1.4);
+    gate.position.copy(td.path[0]);
+    rootTd.add(gate);
+  } else {
+    const gate = slimeMesh(0x81c784);
+    gate.position.copy(td.path[0]);
+    rootTd.add(gate);
+  }
 
   const baseG = new THREE.Group();
   const base = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.7), toonMat(0xffe082, 0xffca28));
@@ -731,13 +847,96 @@ function buildTd() {
     [-3.2, 7.2], [-0.2, 7.2], [-3.0, 5.2], [0.2, 3.8],
     [3.0, 5.0], [3.0, 3.4], [-0.2, 2.4], [2.5, 1.2],
   ];
+  const pedTex = texCache.get(ASSET.pedestal);
   for (const [x, y] of candidates) {
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.1, 14), toonMat(0xe1bee7));
-    pad.rotation.x = Math.PI / 2;
-    pad.position.set(x, y, 0);
-    rootTd.add(pad);
-    td.slots.push({ x, y, occupied: false, mesh: pad });
+    if (pedTex) {
+      const pad = spriteFromTex(pedTex, 0.95, 0.6);
+      pad.position.set(x, y, 0.02);
+      rootTd.add(pad);
+      td.slots.push({ x, y, occupied: false, mesh: pad });
+    } else {
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.1, 14), toonMat(0xe1bee7));
+      pad.rotation.x = Math.PI / 2;
+      pad.position.set(x, y, 0);
+      rootTd.add(pad);
+      td.slots.push({ x, y, occupied: false, mesh: pad });
+    }
   }
+}
+
+async function preloadDoubaoAssets() {
+  const keys = [
+    ASSET.bgTd, ASSET.bgPachinko, ASSET.bgHub,
+    ...Object.values(ASSET.pets),
+    ASSET.mobSlime, ASSET.mobElite,
+    ASSET.uiCandy, ASSET.uiMarble, ASSET.uiShard, ASSET.uiShield,
+    ASSET.portal, ASSET.pedestal,
+  ];
+  await Promise.all(keys.map((k) => loadTexture(k)));
+}
+
+async function applySceneBackgrounds() {
+  const layer = document.getElementById('bg-layer');
+  if (!layer) return;
+  const map = {
+    pachinko: ASSET.bgPachinko,
+    td: ASSET.bgTd,
+    hub: ASSET.bgHub,
+  };
+  // CSS still has jpg fallbacks; override when Doubao png/jpg exists
+  for (const [scene, base] of Object.entries(map)) {
+    const url = await probeAssetUrl(base);
+    if (!url) continue;
+    const style = document.createElement('style');
+    style.textContent = `#stage-wrap[data-scene="${scene}"] #bg-layer{background-image:url('${url}')!important;opacity:0.55}`;
+    document.head.appendChild(style);
+  }
+}
+
+function applyHudIcons() {
+  const bind = async (sel, basename, fallback) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const url = await probeAssetUrl(basename);
+    if (!url) return;
+    el.innerHTML = `<img src="${url}" alt="" width="18" height="18" style="vertical-align:-3px;margin-right:4px"/>` +
+      el.innerHTML.replace(/^[^\d<]+/, '').replace(/^\s*/, '');
+    // Keep the number span: rebuild from known structure
+  };
+  // Safer: replace leading emoji only via data attributes
+  const pills = [
+    ['.pill.candy', ASSET.uiCandy, '🍬'],
+    ['.topbar .pill:nth-child(2)', ASSET.uiMarble, '⚪'],
+    ['.pill.shard', ASSET.uiShard, '✨'],
+  ];
+  for (const [sel, base, emoji] of pills) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    probeAssetUrl(base).then((url) => {
+      if (!url || el.dataset.iconApplied) return;
+      el.dataset.iconApplied = '1';
+      const span = el.querySelector('span');
+      el.textContent = '';
+      const img = document.createElement('img');
+      img.src = url;
+      img.width = 18;
+      img.height = 18;
+      img.alt = emoji;
+      img.style.cssText = 'vertical-align:-3px;margin-right:4px';
+      el.appendChild(img);
+      if (span) el.appendChild(span);
+    });
+  }
+  void bind;
+}
+
+function avatarHtml(def) {
+  const key = ASSET.pets[def.id];
+  const url = key ? urlCache.get(key) : '';
+  if (url) {
+    return `<img class="avatar" src="${url}" alt="${def.name}" width="48" height="48" style="border-radius:14px;object-fit:contain;background:rgba(255,255,255,.06)"/>`;
+  }
+  return `<div class="avatar el-${def.element}">${def.emoji}</div>`;
 }
 
 function renderTdBar() {
@@ -752,7 +951,10 @@ function renderTdBar() {
     const b = document.createElement('button');
     b.className = `slot-btn el-${def.element}${td.selectedInstId === inst.id ? ' selected' : ''}`;
     b.type = 'button';
-    b.innerHTML = `${def.emoji}<br>${def.name}<br>Lv${inst.level}`;
+    const face = ASSET.pets[def.id] && urlCache.get(ASSET.pets[def.id])
+      ? `<img src="${urlCache.get(ASSET.pets[def.id])}" width="28" height="28" alt="" style="display:block;margin:0 auto 2px;object-fit:contain"/>`
+      : `${def.emoji}<br>`;
+    b.innerHTML = `${face}${def.name}<br>Lv${inst.level}`;
     b.onclick = () => { td.selectedInstId = inst.id; renderTdBar(); toast(`出战 ${def.name}`); };
     tdBar.appendChild(b);
   }
@@ -773,17 +975,18 @@ function startWave() {
 
 function spawnEnemy() {
   const el = pick(ELEMENTS);
-  const slime = slimeMesh(EL_COLOR[el]);
+  const elite = td.wave >= 4 && Math.random() < 0.28;
+  const slime = mobMesh(elite);
   slime.position.copy(td.path[0]);
   rootTd.add(slime);
   const st = currentStage();
-  const hp = (24 + td.wave * 9) * st.hpMul;
+  const hp = (24 + td.wave * 9) * st.hpMul * (elite ? 1.35 : 1);
   td.enemies.push({
     mesh: slime,
     element: el,
     hp,
     maxHp: hp,
-    speed: 1 + td.wave * 0.07,
+    speed: (1 + td.wave * 0.07) * (elite ? 1.2 : 1),
     slowT: 0,
     burnT: 0,
     burnDps: 0,
@@ -1020,7 +1223,7 @@ function renderCodex() {
     const card = document.createElement('div');
     card.className = 'pet-card';
     card.innerHTML = `
-      <div class="avatar el-${def.element}">${def.emoji}</div>
+      ${avatarHtml(def)}
       <div>
         <div style="font-weight:900">${def.name}${def.rare ? '·稀有' : ''}
           <span class="tag el-${def.element}">${EL_CN[def.element]}</span>
@@ -1102,7 +1305,7 @@ async function renderTrade() {
     const def = defForInst(inst);
     const card = document.createElement('div');
     card.className = 'pet-card';
-    card.innerHTML = `<div class="avatar el-${def.element}">${def.emoji}</div>
+    card.innerHTML = `${avatarHtml(def)}
       <div><div style="font-weight:900">${def.name}</div><div class="muted">Lv${inst.level}</div></div>
       <div style="display:flex;gap:4px;align-items:center">
         <input type="number" min="5" max="999" value="20" class="price-in" />
@@ -1444,6 +1647,10 @@ btnUnlockDismiss.onclick = () => {
 window.addEventListener('resize', resize);
 
 async function boot() {
+  await preloadDoubaoAssets();
+  await applySceneBackgrounds();
+  applyHudIcons();
+
   const remote = await api.loadInventory();
   if (remote?.instances?.length) state = migrateState({ ...state, ...remote });
   const stats = await api.getStats();

@@ -1,11 +1,16 @@
-# forest-white · 美术引用（白标 mockup）
+# forest-white · 美术资源
 
-本目录为试玩原型用的 **Word Guard 风格 mockup**，非正版塔塔素材。
+## 豆包交付（优先）
+
+**文件名必须与代码一致**，见 [`DOUBAO_BRIEF.md`](./DOUBAO_BRIEF.md)。  
+放到本目录后刷新页面即可换皮；缺文件自动回退。
+
+## 当前占位（无豆包图时）
 
 | 文件 | 来源 | 用途 |
 |------|------|------|
-| `wg-hub-bg.jpg` | `docs/product/mockups/word-guard-battle-hub.jpg` | 面板 / 图鉴 / 交易等 hub 模式衬底 |
-| `wg-td-bg.jpg` | `docs/product/mockups/word-guard-battleplay.jpg` | 塔防 3D 层后的场景氛围 |
-| `wg-pachinko-bg.jpg` | `docs/product/mockups/word-guard-result.jpg` | 弹珠台氛围（抽奖 / 结算感） |
+| `wg-hub-bg.jpg` | `docs/product/mockups/word-guard-battle-hub.jpg` | hub 衬底 |
+| `wg-td-bg.jpg` | `docs/product/mockups/word-guard-battleplay.jpg` | 塔防衬底 |
+| `wg-pachinko-bg.jpg` | `docs/product/mockups/word-guard-result.jpg` | 弹珠台衬底 |
 
-3D 萌宠与场景仍为 **程序生成 Q 卡通风**（`MeshToonMaterial`），与 mockup 叠加使用。
+豆包出同名 `.png` 后会优先于 `.jpg`。
