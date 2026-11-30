@@ -10,7 +10,7 @@ import '../data/exam_generated_bank.dart';
 import '../domain/exam_profile.dart';
 import 'exam_profile_provider.dart';
 
-/// Shared landing for exam skill tabs: practice / import / generate.
+/// Skill hub v2: current paper focus + type rows + import/generate footer.
 class ExamModulePanel extends ConsumerStatefulWidget {
   const ExamModulePanel({
     required this.skill,
@@ -22,6 +22,7 @@ class ExamModulePanel extends ConsumerStatefulWidget {
     this.generateCount = 8,
     this.extraActions = const <Widget>[],
     this.embeddedInScroll = false,
+    this.typeRows = const <ExamSkillTypeRow>[],
     super.key,
   });
 
@@ -38,8 +39,23 @@ class ExamModulePanel extends ConsumerStatefulWidget {
   /// When true, use Column (parent owns scrolling).
   final bool embeddedInScroll;
 
+  /// Optional drill-down rows under 题型.
+  final List<ExamSkillTypeRow> typeRows;
+
   @override
   ConsumerState<ExamModulePanel> createState() => _ExamModulePanelState();
+}
+
+class ExamSkillTypeRow {
+  const ExamSkillTypeRow({
+    required this.label,
+    required this.route,
+    this.accuracyLabel,
+  });
+
+  final String label;
+  final String route;
+  final String? accuracyLabel;
 }
 
 class _ExamModulePanelState extends ConsumerState<ExamModulePanel> {
@@ -93,6 +109,53 @@ class _ExamModulePanelState extends ConsumerState<ExamModulePanel> {
     }
   }
 
+  List<ExamSkillTypeRow> get _defaultTypes {
+    if (widget.typeRows.isNotEmpty) return widget.typeRows;
+    return switch (widget.skill) {
+      'listening' => <ExamSkillTypeRow>[
+          ExamSkillTypeRow(
+            label: '短对话',
+            route: widget.practiceRoute,
+            accuracyLabel: '准确率 —',
+          ),
+          ExamSkillTypeRow(
+            label: '长对话',
+            route: widget.practiceRoute,
+            accuracyLabel: '准确率 —',
+          ),
+          ExamSkillTypeRow(
+            label: '独白',
+            route: widget.practiceRoute,
+            accuracyLabel: '准确率 —',
+          ),
+        ],
+      'reading' => <ExamSkillTypeRow>[
+          ExamSkillTypeRow(
+            label: '细节理解',
+            route: widget.practiceRoute,
+          ),
+          ExamSkillTypeRow(
+            label: '主旨大意',
+            route: widget.practiceRoute,
+          ),
+          ExamSkillTypeRow(
+            label: '推理判断',
+            route: widget.practiceRoute,
+          ),
+        ],
+      'cloze' => <ExamSkillTypeRow>[
+          ExamSkillTypeRow(label: '词义辨析', route: widget.practiceRoute),
+          ExamSkillTypeRow(label: '逻辑衔接', route: widget.practiceRoute),
+        ],
+      'grammar' => <ExamSkillTypeRow>[
+          ExamSkillTypeRow(label: '时态语态', route: widget.practiceRoute),
+          ExamSkillTypeRow(label: '从句', route: widget.practiceRoute),
+          ExamSkillTypeRow(label: '非谓语', route: widget.practiceRoute),
+        ],
+      _ => const <ExamSkillTypeRow>[],
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final ExamProfile profile = ref.watch(examProfileProvider);
@@ -106,95 +169,202 @@ class _ExamModulePanelState extends ConsumerState<ExamModulePanel> {
               skill: widget.skill == 'mock' ? 'vocab' : widget.skill,
             )
             .length;
+    final List<ExamSkillTypeRow> types = _defaultTypes;
+    final int done = bankCount.clamp(0, 20);
+    final int total = bankCount > 0 ? (bankCount < 20 ? 20 : bankCount) : 20;
 
     final List<Widget> children = <Widget>[
       Text(
         widget.title,
         style: TextStyle(
-          fontSize: 20,
+          fontSize: 24,
           fontWeight: FontWeight.w900,
           color: AppDesignTokens.textPrimary,
         ),
       ),
-      const SizedBox(height: 8),
-      Text(
-        widget.blurb,
-        style: TextStyle(
-          height: 1.45,
-          fontWeight: FontWeight.w600,
-          color: AppDesignTokens.textSecondary,
-        ),
-      ),
-      if (bankCount > 0) ...<Widget>[
-        const SizedBox(height: 10),
+      if (profile.family != null) ...<Widget>[
+        const SizedBox(height: 4),
         Text(
-          '本地题库已累积 $bankCount 组（含生成/导入）',
+          profile.family!.label,
           style: TextStyle(
-            fontSize: 12,
             fontWeight: FontWeight.w700,
-            color: AppDesignTokens.brandGreen,
+            color: AppDesignTokens.textSecondary,
           ),
         ),
       ],
-      const SizedBox(height: 18),
-      FilledButton(
-        onPressed: () => context.push(widget.practiceRoute),
-        style: FilledButton.styleFrom(
-          backgroundColor: AppDesignTokens.brandGreen,
-          foregroundColor: AppDesignTokens.onAccent,
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+      const SizedBox(height: 16),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        decoration: BoxDecoration(
+          color: AppDesignTokens.appWhite,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppDesignTokens.borderGray),
         ),
-        child: const Text(
-          '开始练习',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(
+                  Icons.insights_rounded,
+                  size: 18,
+                  color: AppDesignTokens.brandGreen,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  '当前试卷',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              bankCount > 0
+                  ? '${widget.title.replaceAll('模块', '')}练习 · 本地 $bankCount 组'
+                  : '${widget.title.replaceAll('模块', '')}摸底 · 第 1 套',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              widget.blurb,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.35,
+                fontWeight: FontWeight.w600,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: <Widget>[
+                Text(
+                  '进度',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  bankCount > 0 ? '$done / $total' : '0 / 20',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: bankCount <= 0 ? 0 : (done / total).clamp(0.0, 1.0),
+                minHeight: 8,
+                backgroundColor: AppDesignTokens.softGray,
+                color: AppDesignTokens.brandGreen,
+              ),
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: FilledButton.icon(
+                onPressed: () => context.push(widget.practiceRoute),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: const Text(
+                  '开始练习',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-      const SizedBox(height: 10),
-      OutlinedButton.icon(
-        onPressed: _generating ? null : () => unawaited(_generate()),
-        icon: _generating
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : const Icon(Icons.auto_awesome_rounded),
-        label: Text(
-          _generating
-              ? '正在按考纲生成…'
-              : '生成一批考纲习题（${widget.generateCount}）',
-        ),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppDesignTokens.textPrimary,
-          side: BorderSide(color: AppDesignTokens.borderGray),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
-      ),
-      if (widget.importRoute != null) ...<Widget>[
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () => context.push(widget.importRoute!),
-          icon: const Icon(Icons.upload_file_outlined),
-          label: Text(widget.importLabel),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppDesignTokens.textPrimary,
-            side: BorderSide(color: AppDesignTokens.borderGray),
-            padding: const EdgeInsets.symmetric(vertical: 12),
+      if (types.isNotEmpty) ...<Widget>[
+        const SizedBox(height: 20),
+        Text(
+          '题型',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.textPrimary,
           ),
         ),
+        const SizedBox(height: 10),
+        for (final ExamSkillTypeRow row in types) ...<Widget>[
+          _TypeRow(row: row),
+          const SizedBox(height: 8),
+        ],
       ],
       ...widget.extraActions,
-      const SizedBox(height: 16),
-      Text(
-        '生成走云端题库接口，密钥只在服务器；可反复生成以扩充本地练习量。',
-        style: TextStyle(
-          fontSize: 12,
-          height: 1.4,
-          color: AppDesignTokens.textSecondary,
-        ),
+      const SizedBox(height: 18),
+      Row(
+        children: <Widget>[
+          if (widget.importRoute != null)
+            Expanded(
+              child: TextButton.icon(
+                onPressed: () => context.push(widget.importRoute!),
+                icon: Icon(
+                  Icons.download_outlined,
+                  color: AppDesignTokens.brandGreen,
+                ),
+                label: Text(
+                  widget.importLabel.contains('导入')
+                      ? '导入真题'
+                      : widget.importLabel,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+              ),
+            ),
+          Expanded(
+            child: TextButton.icon(
+              onPressed: _generating ? null : () => unawaited(_generate()),
+              icon: _generating
+                  ? SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppDesignTokens.brandGreen,
+                      ),
+                    )
+                  : Icon(
+                      Icons.auto_awesome_rounded,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+              label: Text(
+                _generating ? '生成中…' : 'AI 生成',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.textPrimary,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     ];
 
@@ -207,6 +377,60 @@ class _ExamModulePanelState extends ConsumerState<ExamModulePanel> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: children,
+    );
+  }
+}
+
+class _TypeRow extends StatelessWidget {
+  const _TypeRow({required this.row});
+
+  final ExamSkillTypeRow row;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => context.push(row.route),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    row.label,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ),
+                if (row.accuracyLabel != null)
+                  Text(
+                    row.accuracyLabel!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -10,9 +10,7 @@ import '../domain/exam_weakness.dart';
 import 'exam_profile_provider.dart';
 import 'exam_weakness_provider.dart';
 
-const Color _kExamHeroDark = Color(0xFF1A2332);
-
-/// Learning report: weakness + counts + CTAs (prep assistant).
+/// Learning report v2: ring score + weakness bars + two CTAs.
 class ExamReportScreen extends ConsumerWidget {
   const ExamReportScreen({super.key});
 
@@ -28,19 +26,12 @@ class ExamReportScreen extends ConsumerWidget {
 
     final int practiced = progress['practiced'] ?? 0;
     final int correct = progress['correct'] ?? 0;
-    final int wrong = progress['wrong'] ?? 0;
     final double accuracy = practiced <= 0 ? 0 : correct / practiced;
+    final int pct = (accuracy * 100).round();
     final ExamSkillWeakness? topWeak = weakness?.topWeak;
     final List<ExamSkillWeakness> actionable =
         weakness?.actionable.take(4).toList(growable: false) ??
             const <ExamSkillWeakness>[];
-
-    final List<Color> weakColors = <Color>[
-      AppDesignTokens.orange,
-      AppDesignTokens.primaryBlueDark,
-      AppDesignTokens.textSecondary,
-      const Color(0xFF9AA0AE),
-    ];
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
@@ -53,114 +44,143 @@ class ExamReportScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: <Widget>[
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-            decoration: BoxDecoration(
-              color: _kExamHeroDark,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  '${profile.family?.label ?? '未选考试'} · 近况',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF9AA0AE),
+          const SizedBox(height: 12),
+          Center(
+            child: SizedBox(
+              width: 148,
+              height: 148,
+              child: Stack(
+                alignment: Alignment.center,
+                children: <Widget>[
+                  SizedBox(
+                    width: 148,
+                    height: 148,
+                    child: CircularProgressIndicator(
+                      value: accuracy.clamp(0.0, 1.0),
+                      strokeWidth: 10,
+                      backgroundColor: AppDesignTokens.softGray,
+                      color: AppDesignTokens.brandGreen,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '${(accuracy * 100).round()}%',
-                  style: TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.w900,
-                    color: AppDesignTokens.brandGreen,
-                    height: 1.05,
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        '$pct',
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.w900,
+                          height: 1,
+                          color: AppDesignTokens.brandGreen,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '近况正确率',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '正确率 · 练习 $practiced · 错题 ${errors.length}'
-                  '${wrong > 0 ? ' · 错 $wrong' : ''}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFFB8BECB),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 22),
-          const Text(
-            '薄弱分布',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+          const SizedBox(height: 14),
+          Text(
+            '练习 $practiced · 错题 ${errors.length}',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 28),
+          Text(
+            '薄弱知识点',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: AppDesignTokens.textPrimary,
+            ),
           ),
           const SizedBox(height: 10),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             decoration: BoxDecoration(
               color: AppDesignTokens.appWhite,
               borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppDesignTokens.borderGray),
             ),
             child: actionable.isEmpty
-                ? Text(
-                    '暂无明显薄弱项。完成专项或客观卷后会出现诊断。',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      height: 1.4,
-                      color: AppDesignTokens.textSecondary,
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Text(
+                      '暂无明显薄弱项。完成专项或客观卷后会出现诊断。',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        height: 1.4,
+                        color: AppDesignTokens.textSecondary,
+                      ),
                     ),
                   )
                 : Column(
                     children: <Widget>[
                       for (int i = 0; i < actionable.length; i++) ...<Widget>[
-                        if (i > 0) const SizedBox(height: 14),
+                        if (i > 0)
+                          Divider(
+                            height: 1,
+                            color: AppDesignTokens.borderGray,
+                          ),
                         InkWell(
                           onTap: () => context.push(actionable[i].route),
-                          child: Row(
-                            children: <Widget>[
-                              SizedBox(
-                                width: 40,
-                                child: Text(
-                                  actionable[i].label,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            child: Row(
+                              children: <Widget>[
+                                SizedBox(
+                                  width: 44,
+                                  child: Text(
+                                    actionable[i].label,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      color: AppDesignTokens.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: LinearProgressIndicator(
+                                      value: (1 - actionable[i].weakScore)
+                                          .clamp(0.05, 1.0),
+                                      minHeight: 8,
+                                      backgroundColor: AppDesignTokens.softGray,
+                                      color: AppDesignTokens.brandGreen,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  '${((1 - actionable[i].weakScore) * 100).round()}%',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
-                                    color: weakColors[i % weakColors.length],
+                                    color: AppDesignTokens.textSecondary,
                                   ),
                                 ),
-                              ),
-                              Expanded(
-                                child: Text(
-                                  '薄弱 ${(actionable[i].weakScore * 100).round()}%'
-                                  '${actionable[i].errorCount > 0 ? ' · ${actionable[i].errorCount} 错' : ''}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    color: weakColors[i % weakColors.length],
-                                  ),
-                                ),
-                              ),
-                              Icon(
-                                Icons.chevron_right,
-                                color: weakColors[i % weakColors.length],
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],
                     ],
                   ),
           ),
-          const SizedBox(height: 22),
-          const Text(
-            '下一步',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
             height: 54,
@@ -181,7 +201,7 @@ class ExamReportScreen extends ConsumerWidget {
               },
               child: Text(
                 topWeak != null && topWeak.weakScore >= 0.25
-                    ? '突破薄弱 · ${topWeak.label}'
+                    ? '突破${topWeak.label}'
                     : '去做专项训练',
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
@@ -196,9 +216,8 @@ class ExamReportScreen extends ConsumerWidget {
             height: 54,
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
-                backgroundColor: AppDesignTokens.appWhite,
-                foregroundColor: AppDesignTokens.textPrimary,
-                side: BorderSide(color: AppDesignTokens.borderGray),
+                foregroundColor: AppDesignTokens.brandGreen,
+                side: BorderSide(color: AppDesignTokens.brandGreen),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -209,15 +228,6 @@ class ExamReportScreen extends ConsumerWidget {
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
               ),
             ),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => context.push('/exam/mock'),
-            child: const Text('去做限时客观卷'),
-          ),
-          TextButton(
-            onPressed: () => context.push('/writing'),
-            child: const Text('用写作巩固语法错题'),
           ),
         ],
       ),
