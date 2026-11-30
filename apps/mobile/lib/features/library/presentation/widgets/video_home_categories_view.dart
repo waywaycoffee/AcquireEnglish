@@ -13,56 +13,84 @@ import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
+import '../../data/video_home_taxonomy.dart';
+import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
 
-class VideoHomeCategory {
-  const VideoHomeCategory({
-    required this.id,
-    required this.title,
-    required this.match,
-  });
 
-  final String id;
-  final String title;
-  final bool Function(LibraryCourseData course) match;
+export '../../data/video_home_taxonomy.dart'
+    show
+        VideoHomeCategory,
+        kVideoHomeCategories,
+        videoCategoryById,
+        videoHomeRailsFor;
+
+/// Unified shelf row: daily-feed recommendation and/or imported course.
+class VideoHomeShelfItem {
+  const VideoHomeShelfItem.feed(this.feed) : course = null;
+  const VideoHomeShelfItem.course(this.course) : feed = null;
+
+  final AcquireDailyFeedItemDto? feed;
+  final LibraryCourseData? course;
+
+  String get key {
+    final AcquireDailyFeedItemDto? f = feed;
+    if (f != null) {
+      return 'f:${f.watchUrl.isNotEmpty ? f.watchUrl : f.id}';
+    }
+    return 'c:${course!.id}';
+  }
+
+  String get title => feed?.title ?? libraryCourseDisplayTitle(course!);
 }
 
-final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
-  VideoHomeCategory(
-    id: 'daily',
-    title: '每日精选',
-    match: (_) => true,
-  ),
-  VideoHomeCategory(
-    id: 'ted',
-    title: 'TED / 演讲',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description} ${c.category}'.toLowerCase();
-      return h.contains('ted');
-    },
-  ),
-  VideoHomeCategory(
-    id: 'oral',
-    title: '口语实战',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description} ${c.category}'.toLowerCase();
-      return h.contains('oral') ||
-          h.contains('dialogue') ||
-          h.contains('conversation') ||
-          h.contains('口语') ||
-          h.contains('对话');
-    },
-  ),
-  VideoHomeCategory(
-    id: 'bilingual',
-    title: '双语精选',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description}'.toLowerCase();
-      return h.contains('双语') || h.contains('bilingual');
-    },
-  ),
-];
+List<VideoHomeShelfItem> videoHomeShelfItemsFor({
+  required VideoHomeCategory category,
+  required List<AcquireDailyFeedItemDto> feed,
+  required List<LibraryCourseData> courses,
+  int limit = 12,
+  bool allowCuratedFallback = false,
+}) {
+  final List<AcquireDailyFeedItemDto> feedHits = feed
+      .where(
+        (AcquireDailyFeedItemDto item) => category.matchesFeed(
+          title: item.title,
+          description: item.description,
+          tags: item.tags,
+          author: item.author,
+        ),
+      )
+      .toList(growable: false);
+  final List<LibraryCourseData> courseHits =
+      courses.where(category.matchesCourse).toList(growable: false);
+
+  final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[
+    for (final AcquireDailyFeedItemDto item in feedHits)
+      VideoHomeShelfItem.feed(item),
+    for (final LibraryCourseData course in courseHits)
+      VideoHomeShelfItem.course(course),
+  ];
+
+  if (out.isEmpty &&
+      allowCuratedFallback &&
+      category.kind == VideoColumnKind.curated) {
+    return <VideoHomeShelfItem>[
+      for (final AcquireDailyFeedItemDto item in feed.take(limit))
+        VideoHomeShelfItem.feed(item),
+      for (final LibraryCourseData course in courses.take(limit))
+        VideoHomeShelfItem.course(course),
+    ].take(limit).toList(growable: false);
+  }
+
+  final Set<String> seen = <String>{};
+  final List<VideoHomeShelfItem> deduped = <VideoHomeShelfItem>[];
+  for (final VideoHomeShelfItem item in out) {
+    if (seen.add(item.key)) deduped.add(item);
+    if (deduped.length >= limit) break;
+  }
+  return deduped;
+}
 
 /// Subtitle-language badge for a course card: 双语 / 仅英 / null when unknown.
 String? videoCourseSubtitleBadge(LibraryCourseData course) {
@@ -184,18 +212,16 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   /// 趣配音 · DubClip hub.
   final VoidCallback? onOpenFunDub;
 
-  List<LibraryCourseData> _librarySlice() {
-    if (courses.isEmpty) {
-      return const <LibraryCourseData>[];
-    }
-    return courses.take(8).toList(growable: false);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
-    final List<LibraryCourseData> libraryItems = _librarySlice();
+    final profile = ref.watch(onboardingProvider);
+    final List<VideoHomeCategory> rails = videoHomeRailsFor(
+      interestIds: profile.interestIds,
+      ageBandId: profile.ageBandId,
+    );
 
     return SafeArea(
       bottom: false,
@@ -250,15 +276,8 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             const SizedBox(height: 12),
           ],
           _VipStrip(onTap: onOpenVip),
-          const SizedBox(height: 18),
-          _SectionHeader(
-            title: 'i+1 视频',
-            subtitle: '按你的水平推荐',
-            actionLabel: '更多',
-            onAction: () => onMore(kVideoHomeCategories.first),
-          ),
-          const SizedBox(height: 10),
-          if (feed.isEmpty)
+          if (feed.isEmpty) ...<Widget>[
+            const SizedBox(height: 18),
             _EmptyFeedCard(
               onOpenPrefs: () {
                 Navigator.of(context).push(
@@ -267,31 +286,58 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                   ),
                 );
               },
-            )
-          else
-            for (final AcquireDailyFeedItemDto item in feed.take(12))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _FeedVideoListRow(item: item),
-              ),
-          if (libraryItems.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 12),
-            _SectionHeader(
-              title: '片库',
-              subtitle: '已导入课程',
-              actionLabel: '书架',
-              onAction: onOpenShelves,
             ),
-            const SizedBox(height: 10),
-            for (final LibraryCourseData course in libraryItems)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _CourseVideoListRow(
-                  course: course,
-                  onOpen: () => onOpenCourse(course),
-                ),
-              ),
           ],
+          for (final VideoHomeCategory cat in rails) ...<Widget>[
+            Builder(
+              builder: (BuildContext context) {
+                final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
+                  category: cat,
+                  feed: feed,
+                  courses: courses,
+                  limit: 8,
+                  allowCuratedFallback: true,
+                );
+                if (items.isEmpty && cat.kind != VideoColumnKind.curated) {
+                  return const SizedBox.shrink();
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    const SizedBox(height: 18),
+                    _SectionHeader(
+                      title: cat.title,
+                      subtitle: cat.subtitle,
+                      actionLabel: '更多',
+                      onAction: () => onMore(cat),
+                    ),
+                    const SizedBox(height: 10),
+                    if (items.isEmpty)
+                      Text(
+                        '这一栏暂时没有内容，点「更多」打开完整列表。',
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      )
+                    else
+                      for (final VideoHomeShelfItem item in items)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: item.feed != null
+                              ? _FeedVideoListRow(item: item.feed!)
+                              : _CourseVideoListRow(
+                                  course: item.course!,
+                                  onOpen: () => onOpenCourse(item.course!),
+                                ),
+                        ),
+                  ],
+                );
+              },
+            ),
+          ],
+
         ],
       ),
     );
