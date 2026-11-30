@@ -69,7 +69,7 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
           IconButton(
             tooltip: '分享打卡',
             onPressed: () => context.push(
-              '/share/moments?kind=growth&title=${Uri.encodeComponent('今日成长')}&detail=${Uri.encodeComponent('投入轨迹已更新')}',
+              '/share/moments?kind=growth&heroTitle=${Uri.encodeComponent('今日成长轨迹')}&heroSubtitle=${Uri.encodeComponent('投入与收获已更新')}&words=${growth.totalSavedWords}&phrases=${growth.savedPhraseCount}',
             ),
             icon: Icon(
               Icons.ios_share_rounded,

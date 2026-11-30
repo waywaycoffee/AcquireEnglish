@@ -373,6 +373,33 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                 child: const Text('完成本片 · 去练习'),
               ),
               const SizedBox(height: 8),
+              OutlinedButton.icon(
+                key: const Key('reading-slice-share-moments'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.brandGreen,
+                  side: BorderSide(color: AppDesignTokens.brandGreen),
+                  minimumSize: const Size.fromHeight(44),
+                ),
+                onPressed: () {
+                  final String title = slice.label.trim().isEmpty
+                      ? '今日阅读'
+                      : slice.label.trim();
+                  final int words = ref
+                      .read(learningActivityProvider)
+                      .today
+                      .savedWordCount;
+                  context.push(
+                    '/share/moments?kind=reading'
+                    '&heroTitle=${Uri.encodeComponent(title)}'
+                    '&heroSubtitle=${Uri.encodeComponent('今日阅读完成 · 可理解输入')}'
+                    '&words=$words'
+                    '&phrases=${(words / 3).round().clamp(0, 99)}',
+                  );
+                },
+                icon: const Icon(Icons.ios_share_rounded, size: 18),
+                label: const Text('分享阅读打卡'),
+              ),
+              const SizedBox(height: 8),
               OutlinedButton(
                 key: const Key('reading-slice-skip-front'),
                 style: OutlinedButton.styleFrom(

@@ -5,77 +5,103 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../authentication/data/wechat_share_helper.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
+/// Poster variants matching `design/exports/moments-share`.
 enum MomentsShareKind {
-  growth,
-  review,
+  /// 视频精听 / 今日学习报告
+  listening,
+  /// 阅读打卡
+  reading,
+  /// 配音打卡
   dubbing,
-  checkin;
+  /// 复习打卡（沿用双栏学会统计）
+  review,
+  /// 成长打卡（沿用双栏学会统计）
+  growth;
 
   static MomentsShareKind fromQuery(String? raw) {
     switch ((raw ?? '').trim().toLowerCase()) {
-      case 'review':
-        return MomentsShareKind.review;
+      case 'reading':
+      case 'read':
+        return MomentsShareKind.reading;
       case 'dubbing':
       case 'dub':
         return MomentsShareKind.dubbing;
+      case 'review':
+        return MomentsShareKind.review;
+      case 'growth':
+        return MomentsShareKind.growth;
+      case 'listening':
+      case 'video':
       case 'checkin':
       case 'study':
-        return MomentsShareKind.checkin;
       default:
-        return MomentsShareKind.growth;
+        return MomentsShareKind.listening;
     }
   }
 
-  String get badgeLabel {
-    switch (this) {
-      case MomentsShareKind.growth:
-        return '成长打卡';
-      case MomentsShareKind.review:
-        return '复习打卡';
-      case MomentsShareKind.dubbing:
-        return '配音打卡';
-      case MomentsShareKind.checkin:
-        return '学习打卡';
-    }
-  }
+  String get badgeLabel => switch (this) {
+        MomentsShareKind.listening => '今日打卡',
+        MomentsShareKind.reading => '阅读打卡',
+        MomentsShareKind.dubbing => '配音打卡',
+        MomentsShareKind.review => '复习打卡',
+        MomentsShareKind.growth => '成长打卡',
+      };
 
-  String get footerTag {
-    switch (this) {
-      case MomentsShareKind.growth:
-        return '#爱快英语 · 成长分享';
-      case MomentsShareKind.review:
-        return '#爱快英语 · 复习分享';
-      case MomentsShareKind.dubbing:
-        return '#爱快英语 · 配音分享';
-      case MomentsShareKind.checkin:
-        return '#爱快英语 · 打卡分享';
-    }
-  }
+  String get footerTag => switch (this) {
+        MomentsShareKind.listening => '#爱快英语 · 今日学习报告',
+        MomentsShareKind.reading => '#爱快英语 · 今日学习报告',
+        MomentsShareKind.dubbing => '#爱快英语 · 配音分享',
+        MomentsShareKind.review => '#爱快英语 · 复习分享',
+        MomentsShareKind.growth => '#爱快英语 · 成长分享',
+      };
+
+  bool get isDubbing => this == MomentsShareKind.dubbing;
 }
 
-/// 朋友圈学习结果海报（exports/moments-share）。
+/// 朋友圈学习结果海报（暗色 + 荧光绿 / 天蓝）。
 class MomentsShareScreen extends StatefulWidget {
   const MomentsShareScreen({
     super.key,
-    this.kind = MomentsShareKind.growth,
+    this.kind = MomentsShareKind.listening,
     this.title,
     this.subtitle,
-    this.score,
     this.detail,
+    this.heroTitle,
+    this.heroSubtitle,
+    this.coverUrl,
+    this.score,
+    this.words,
+    this.phrases,
+    this.rhythmGrade,
+    this.clarityGrade,
+    this.durationLabel,
   });
 
   static const String route = '/share/moments';
+  static const String androidDownloadUrl =
+      'https://acquireenglish.app/download/android';
+  static const String iosDownloadUrl =
+      'https://acquireenglish.app/download/ios';
 
   final MomentsShareKind kind;
   final String? title;
   final String? subtitle;
-  final int? score;
   final String? detail;
+  final String? heroTitle;
+  final String? heroSubtitle;
+  final String? coverUrl;
+  final int? score;
+  final int? words;
+  final int? phrases;
+  final String? rhythmGrade;
+  final String? clarityGrade;
+  final String? durationLabel;
 
   @override
   State<MomentsShareScreen> createState() => _MomentsShareScreenState();
@@ -85,82 +111,99 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
   final GlobalKey _posterKey = GlobalKey();
   bool _busy = false;
 
-  String get _title =>
-      (widget.title ?? '').trim().isEmpty ? _defaultTitle : widget.title!.trim();
+  static const Color _posterBg = Color(0xFF0B0D10);
+  static const Color _card = Color(0xFF171A20);
+  static const Color _lime = Color(0xFF8CFF00);
+  static const Color _sky = Color(0xFF40C4FF);
 
-  String get _subtitle => (widget.subtitle ?? '').trim().isEmpty
-      ? _defaultSubtitle
-      : widget.subtitle!.trim();
-
-  String get _detail =>
-      (widget.detail ?? '').trim().isEmpty ? _defaultDetail : widget.detail!.trim();
-
-  int get _score => widget.score ?? _defaultScore;
-
-  String get _defaultTitle {
-    switch (widget.kind) {
-      case MomentsShareKind.growth:
-        return '今日成长';
-      case MomentsShareKind.review:
-        return '今日复习';
-      case MomentsShareKind.dubbing:
-        return '今日配音';
-      case MomentsShareKind.checkin:
-        return '今日打卡';
-    }
+  String get _heroTitle {
+    final String? raw = widget.heroTitle?.trim();
+    if (raw != null && raw.isNotEmpty) return raw;
+    final String? detail = widget.detail?.trim();
+    if (detail != null && detail.isNotEmpty) return detail;
+    return switch (widget.kind) {
+      MomentsShareKind.listening => 'Friends · S01E03 口语精听',
+      MomentsShareKind.reading => 'The Little Prince · Ch.4',
+      MomentsShareKind.dubbing => 'Friends · S01E03 配音片段',
+      MomentsShareKind.review => '今日复习巩固',
+      MomentsShareKind.growth => '今日成长轨迹',
+    };
   }
 
-  String get _defaultSubtitle {
-    switch (widget.kind) {
-      case MomentsShareKind.growth:
-        return '坚持投入 · 勋章慢慢点亮';
-      case MomentsShareKind.review:
-        return '先回忆，再核对 · 把学过的真正记住';
-      case MomentsShareKind.dubbing:
-        return '完成 1 段跟读配音 · 节奏 / 清晰度双评';
-      case MomentsShareKind.checkin:
-        return '完成今日学习任务 · 和同伴一起坚持';
-    }
+  String get _heroSubtitle {
+    final String? raw = widget.heroSubtitle?.trim();
+    if (raw != null && raw.isNotEmpty) return raw;
+    return switch (widget.kind) {
+      MomentsShareKind.listening => '学完一集 · 可理解输入',
+      MomentsShareKind.reading => '今日阅读完成 · 可理解输入',
+      MomentsShareKind.dubbing =>
+        (widget.durationLabel?.trim().isNotEmpty ?? false)
+            ? '${widget.durationLabel} · 人声分离伴奏'
+            : '01:12-03:48 · 人声分离伴奏',
+      MomentsShareKind.review => '先回忆，再核对',
+      MomentsShareKind.growth => '投入与收获已更新',
+    };
   }
 
-  String get _defaultDetail {
-    switch (widget.kind) {
-      case MomentsShareKind.growth:
-        return '成长轨迹已更新';
-      case MomentsShareKind.review:
-        return '到期卡片已巩固';
-      case MomentsShareKind.dubbing:
-        return 'Friends · 配音片段';
-      case MomentsShareKind.checkin:
-        return '学习打卡成功';
-    }
+  String get _sectionTitle => switch (widget.kind) {
+        MomentsShareKind.listening => '今日学会',
+        MomentsShareKind.reading => '今日阅读',
+        MomentsShareKind.dubbing => '今日配音',
+        MomentsShareKind.review => '今日复习',
+        MomentsShareKind.growth => '今日成长',
+      };
+
+  String get _sectionSubtitle {
+    final String? raw = widget.subtitle?.trim();
+    if (raw != null && raw.isNotEmpty) return raw;
+    return switch (widget.kind) {
+      MomentsShareKind.listening => '用真实视频把英语装进脑子',
+      MomentsShareKind.reading => '读完今天计划 · 不是整本书',
+      MomentsShareKind.dubbing => '完成 1 段跟读配音 · 节奏 / 清晰度双评',
+      MomentsShareKind.review => '把学过的真正记住',
+      MomentsShareKind.growth => '看投入与收获，水平另算',
+    };
   }
 
-  int get _defaultScore {
-    switch (widget.kind) {
-      case MomentsShareKind.dubbing:
-        return 92;
-      case MomentsShareKind.review:
-        return 18;
-      case MomentsShareKind.checkin:
-        return 1;
-      case MomentsShareKind.growth:
-        return 7;
-    }
-  }
+  int get _words => widget.words ?? switch (widget.kind) {
+        MomentsShareKind.listening => 36,
+        MomentsShareKind.reading => 28,
+        MomentsShareKind.review => 18,
+        MomentsShareKind.growth => 12,
+        MomentsShareKind.dubbing => 0,
+      };
 
-  String get _scoreCaption {
-    switch (widget.kind) {
-      case MomentsShareKind.growth:
-        return '连续天数';
-      case MomentsShareKind.review:
-        return '今日复习';
-      case MomentsShareKind.dubbing:
-        return '配音得分';
-      case MomentsShareKind.checkin:
-        return '打卡次数';
-    }
-  }
+  int get _phrases => widget.phrases ?? switch (widget.kind) {
+        MomentsShareKind.listening => 12,
+        MomentsShareKind.reading => 9,
+        MomentsShareKind.review => 6,
+        MomentsShareKind.growth => 4,
+        MomentsShareKind.dubbing => 0,
+      };
+
+  int get _score => widget.score ?? 92;
+
+  String get _rhythm =>
+      (widget.rhythmGrade?.trim().isNotEmpty ?? false)
+          ? widget.rhythmGrade!.trim()
+          : 'A';
+
+  String get _clarity =>
+      (widget.clarityGrade?.trim().isNotEmpty ?? false)
+          ? widget.clarityGrade!.trim()
+          : 'A-';
+
+  String get _duration =>
+      (widget.durationLabel?.trim().isNotEmpty ?? false)
+          ? widget.durationLabel!.trim()
+          : '2:36';
+
+  String get _qrHeadline =>
+      widget.kind.isDubbing ? '扫码一起配' : '扫码一起学';
+
+  String get _qrBody => widget.kind.isDubbing
+      ? '好友经你的码下载 / 你得积分 · 送 Pro 一周'
+      : '安卓 / iOS 同账号同步 | 今日进度自动记账';
 
   Future<File?> _capturePoster() async {
     final BuildContext? ctx = _posterKey.currentContext;
@@ -192,11 +235,10 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
         }
         return;
       }
-      final WechatShareOutcome outcome =
-          await WechatShareHelper.shareImageFile(
+      final WechatShareOutcome outcome = await WechatShareHelper.shareImageFile(
         filePath: file.path,
         title: '爱快英语 · ${widget.kind.badgeLabel}',
-        description: _title,
+        description: _sectionTitle,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -222,7 +264,7 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
       await SharePlus.instance.share(
         ShareParams(
           files: <XFile>[XFile(file.path)],
-          text: '$_title · 爱快英语',
+          text: '$_sectionTitle · 爱快英语',
         ),
       );
     } finally {
@@ -233,10 +275,8 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
   @override
   Widget build(BuildContext context) {
     final Color canvas = AppDesignTokens.softWhite;
-    final Color card = AppDesignTokens.appWhite;
     final Color primary = AppDesignTokens.textPrimary;
     final Color secondary = AppDesignTokens.textSecondary;
-    const Color lime = Color(0xFF8CFF00);
 
     return Scaffold(
       backgroundColor: canvas,
@@ -259,198 +299,60 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
               key: _posterKey,
               child: Container(
                 width: 340,
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0B1015),
-                  borderRadius: BorderRadius.circular(20),
+                  color: _posterBg,
+                  borderRadius: BorderRadius.circular(22),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: lime,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          '爱快英语',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          widget.kind.badgeLabel,
-                          style: TextStyle(
-                            color: lime.withValues(alpha: 0.85),
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
+                    _PosterHeader(badge: widget.kind.badgeLabel),
                     const SizedBox(height: 14),
-                    Container(
-                      height: 140,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: <Color>[
-                            Color(0xFF1A2740),
-                            Color(0xFF0E1624),
-                            Color(0xFF243018),
-                          ],
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(16),
-                      alignment: Alignment.bottomLeft,
-                      child: Text(
-                        _detail,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
-                          height: 1.3,
-                        ),
-                      ),
+                    _HeroCard(
+                      coverUrl: widget.coverUrl,
+                      title: _heroTitle,
+                      subtitle: _heroSubtitle,
+                      kind: widget.kind,
                     ),
-                    const SizedBox(height: 14),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Container(
-                          width: 88,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF151C28),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Column(
-                            children: <Widget>[
-                              Text(
-                                '$_score',
-                                style: const TextStyle(
-                                  color: lime,
-                                  fontSize: 36,
-                                  fontWeight: FontWeight.w900,
-                                  height: 1,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                _scoreCaption,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.85),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                _title,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                _subtitle,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.7),
-                                  fontSize: 13,
-                                  height: 1.35,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: <Widget>[
-                                  _PosterPill(label: widget.kind.badgeLabel),
-                                  const _PosterPill(label: '爱快英语'),
-                                  const _PosterPill(label: '一起学'),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF151C28),
-                        borderRadius: BorderRadius.circular(14),
+                    const SizedBox(height: 16),
+                    if (widget.kind.isDubbing)
+                      _DubbingBody(
+                        score: _score,
+                        title: _sectionTitle,
+                        subtitle: _sectionSubtitle,
+                        rhythm: _rhythm,
+                        clarity: _clarity,
+                        duration: _duration,
+                      )
+                    else
+                      _LearnStatsBody(
+                        title: _sectionTitle,
+                        subtitle: _sectionSubtitle,
+                        words: _words,
+                        phrases: _phrases,
                       ),
-                      child: Row(
-                        children: <Widget>[
-                          _FakeQr(label: 'Android 下载'),
-                          const SizedBox(width: 10),
-                          _FakeQr(label: 'iOS 下载'),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                const Text(
-                                  '扫码一起学',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '好友经你的码下载，你得积分',
-                                  style: TextStyle(
-                                    color:
-                                        Colors.white.withValues(alpha: 0.65),
-                                    fontSize: 11,
-                                    height: 1.3,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                    const SizedBox(height: 14),
+                    _QrFooter(
+                      headline: _qrHeadline,
+                      body: _qrBody,
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: <Widget>[
-                        Text(
-                          widget.kind.footerTag,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.45),
-                            fontSize: 11,
+                        Expanded(
+                          child: Text(
+                            widget.kind.footerTag,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.45),
+                              fontSize: 11,
+                            ),
                           ),
                         ),
-                        const Spacer(),
-                        Text(
+                        const Text(
                           'acquireenglish.app',
                           style: TextStyle(
-                            color: const Color(0xFF4A90E2)
-                                .withValues(alpha: 0.9),
+                            color: _sky,
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                           ),
@@ -486,42 +388,468 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(color: secondary, fontSize: 12, height: 1.4),
           ),
-          // keep card color referenced for light theme contrast checks
-          Opacity(opacity: 0, child: ColoredBox(color: card, child: const SizedBox.shrink())),
         ],
       ),
     );
   }
 }
 
-class _PosterPill extends StatelessWidget {
-  const _PosterPill({required this.label});
+class _PosterHeader extends StatelessWidget {
+  const _PosterHeader({required this.badge});
 
-  final String label;
+  final String badge;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1E2A3A),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Color(0xFF7EB6FF),
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
+    return Row(
+      children: <Widget>[
+        Container(
+          width: 8,
+          height: 8,
+          decoration: const BoxDecoration(
+            color: Color(0xFF8CFF00),
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 8),
+        const Text(
+          '爱快英语',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const Spacer(),
+        Text(
+          badge,
+          style: TextStyle(
+            color: const Color(0xFF8CFF00).withValues(alpha: 0.9),
+            fontWeight: FontWeight.w700,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HeroCard extends StatelessWidget {
+  const _HeroCard({
+    required this.coverUrl,
+    required this.title,
+    required this.subtitle,
+    required this.kind,
+  });
+
+  final String? coverUrl;
+  final String title;
+  final String subtitle;
+  final MomentsShareKind kind;
+
+  List<Color> get _fallbackColors => switch (kind) {
+        MomentsShareKind.reading => const <Color>[
+            Color(0xFF2A3340),
+            Color(0xFF151A22),
+            Color(0xFF1E2A20),
+          ],
+        MomentsShareKind.dubbing => const <Color>[
+            Color(0xFF1A2740),
+            Color(0xFF0E1624),
+            Color(0xFF182430),
+          ],
+        _ => const <Color>[
+            Color(0xFF243018),
+            Color(0xFF0E1624),
+            Color(0xFF1A2740),
+          ],
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final String? url = coverUrl?.trim();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: SizedBox(
+        height: 168,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            if (url != null && url.isNotEmpty)
+              Image.network(
+                url,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: _fallbackColors,
+                    ),
+                  ),
+                ),
+              )
+            else
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: _fallbackColors,
+                  ),
+                ),
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Icon(
+                    kind == MomentsShareKind.reading
+                        ? Icons.menu_book_rounded
+                        : kind == MomentsShareKind.dubbing
+                            ? Icons.mic_rounded
+                            : Icons.movie_filter_rounded,
+                    size: 48,
+                    color: Colors.white.withValues(alpha: 0.28),
+                  ),
+                ),
+              ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    Colors.transparent,
+                    Color(0xCC0B0D10),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.78),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _FakeQr extends StatelessWidget {
-  const _FakeQr({required this.label});
+class _LearnStatsBody extends StatelessWidget {
+  const _LearnStatsBody({
+    required this.title,
+    required this.subtitle,
+    required this.words,
+    required this.phrases,
+  });
 
+  final String title;
+  final String subtitle;
+  final int words;
+  final int phrases;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          subtitle,
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.62),
+            fontSize: 12,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _StatCard(
+                value: '$words',
+                label: '学会 单词',
+                valueColor: const Color(0xFF8CFF00),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _StatCard(
+                value: '$phrases',
+                label: '学会 词组',
+                valueColor: const Color(0xFF40C4FF),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.value,
+    required this.label,
+    required this.valueColor,
+  });
+
+  final String value;
+  final String label;
+  final Color valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF171A20),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: <Widget>[
+          Text(
+            value,
+            style: TextStyle(
+              color: valueColor,
+              fontSize: 34,
+              fontWeight: FontWeight.w900,
+              height: 1,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.7),
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DubbingBody extends StatelessWidget {
+  const _DubbingBody({
+    required this.score,
+    required this.title,
+    required this.subtitle,
+    required this.rhythm,
+    required this.clarity,
+    required this.duration,
+  });
+
+  final int score;
+  final String title;
+  final String subtitle;
+  final String rhythm;
+  final String clarity;
+  final String duration;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Container(
+          width: 92,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            color: const Color(0xFF171A20),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            children: <Widget>[
+              Text(
+                '$score',
+                style: const TextStyle(
+                  color: Color(0xFF8CFF00),
+                  fontSize: 36,
+                  fontWeight: FontWeight.w900,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '配音得分',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.75),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.68),
+                  fontSize: 12,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: <Widget>[
+                  _GradePill(label: '节奏', value: rhythm),
+                  _GradePill(label: '清晰', value: clarity),
+                  _GradePill(label: '时长', value: duration, muted: true),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GradePill extends StatelessWidget {
+  const _GradePill({
+    required this.label,
+    required this.value,
+    this.muted = false,
+  });
+
+  final String label;
+  final String value;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: muted ? const Color(0xFF1E2430) : const Color(0xFF16324A),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        '$label $value',
+        style: TextStyle(
+          color: muted
+              ? const Color(0xFF40C4FF).withValues(alpha: 0.9)
+              : const Color(0xFF7EC8FF),
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}
+
+class _QrFooter extends StatelessWidget {
+  const _QrFooter({required this.headline, required this.body});
+
+  final String headline;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF171A20),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: <Widget>[
+          const _PosterQr(
+            data: MomentsShareScreen.androidDownloadUrl,
+            label: 'Android 下载',
+          ),
+          const SizedBox(width: 10),
+          const _PosterQr(
+            data: MomentsShareScreen.iosDownloadUrl,
+            label: 'iOS 下载',
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  headline,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  body,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.62),
+                    fontSize: 11,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PosterQr extends StatelessWidget {
+  const _PosterQr({required this.data, required this.label});
+
+  final String data;
   final String label;
 
   @override
@@ -529,13 +857,26 @@ class _FakeQr extends StatelessWidget {
     return Column(
       children: <Widget>[
         Container(
-          width: 52,
-          height: 52,
+          width: 54,
+          height: 54,
+          padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: CustomPaint(painter: _QrPainter()),
+          child: QrImageView(
+            data: data,
+            version: QrVersions.auto,
+            backgroundColor: Colors.white,
+            eyeStyle: const QrEyeStyle(
+              eyeShape: QrEyeShape.square,
+              color: Colors.black,
+            ),
+            dataModuleStyle: const QrDataModuleStyle(
+              dataModuleShape: QrDataModuleShape.square,
+              color: Colors.black,
+            ),
+          ),
         ),
         const SizedBox(height: 4),
         Text(
@@ -548,27 +889,4 @@ class _FakeQr extends StatelessWidget {
       ],
     );
   }
-}
-
-class _QrPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint p = Paint()..color = Colors.black;
-    const int n = 7;
-    final double cell = size.width / n;
-    for (int y = 0; y < n; y++) {
-      for (int x = 0; x < n; x++) {
-        if ((x + y) % 2 == 0 || (x == 0 || y == 0 || x == n - 1 || y == n - 1)) {
-          if (x == 1 && y == 1) continue;
-          canvas.drawRect(
-            Rect.fromLTWH(x * cell + 1, y * cell + 1, cell - 2, cell - 2),
-            p,
-          );
-        }
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

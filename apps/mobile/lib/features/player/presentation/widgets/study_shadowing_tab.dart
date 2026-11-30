@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -988,10 +989,8 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
   }
 
   Future<void> _offerMomentsShareAfterDubComplete() async {
-    if (!mounted || widget.onExportShareRequested == null) {
-      return;
-    }
-    final bool? shareToMoments = await showModalBottomSheet<bool>(
+    if (!mounted) return;
+    final String? action = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: AppDesignTokens.appWhite,
       shape: const RoundedRectangleBorder(
@@ -1015,7 +1014,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '爱快英语 · 导出本条配音视频并分享到微信朋友圈，可领取积分（每日上限）。',
+                  '爱快英语 · 生成配音打卡海报，或导出配音视频分享到微信朋友圈（可领积分）。',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
@@ -1025,18 +1024,31 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                 ),
                 const SizedBox(height: 16),
                 FilledButton.icon(
-                  onPressed: () => Navigator.of(context).pop(true),
+                  onPressed: () => Navigator.of(context).pop('poster'),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppDesignTokens.brandGreen,
                     foregroundColor: AppDesignTokens.onAccent,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
-                  icon: const Icon(Icons.share_rounded),
-                  label: const Text('分享朋友圈'),
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('分享打卡海报'),
                 ),
+                if (widget.onExportShareRequested != null) ...<Widget>[
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pop('video'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppDesignTokens.textPrimary,
+                      side: BorderSide(color: AppDesignTokens.borderGray),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                    icon: const Icon(Icons.share_rounded),
+                    label: const Text('分享配音视频'),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
+                  onPressed: () => Navigator.of(context).pop('later'),
                   child: Text(
                     '稍后再说',
                     style: TextStyle(color: AppDesignTokens.textSecondary),
@@ -1048,7 +1060,38 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
         );
       },
     );
-    if (shareToMoments == true && mounted) {
+    if (!mounted) return;
+    if (action == 'poster') {
+      final int score =
+          _assessment?.scoreForReference(widget.line.english) ?? 92;
+      final String line = widget.line.english.trim();
+      final String hero = line.isEmpty
+          ? '配音片段'
+          : (line.length > 36 ? '${line.substring(0, 36)}…' : line);
+      final int durationSec =
+          ((_recording?.durationMs ?? 0) / 1000).round().clamp(0, 9999);
+      final String durationLabel = durationSec <= 0
+          ? '2:36'
+          : '${durationSec ~/ 60}:${(durationSec % 60).toString().padLeft(2, '0')}';
+      final String grade = score >= 90
+          ? 'A'
+          : score >= 80
+              ? 'A-'
+              : score >= 70
+                  ? 'B'
+                  : 'C';
+      await context.push(
+        '/share/moments?kind=dubbing'
+        '&heroTitle=${Uri.encodeComponent(hero)}'
+        '&heroSubtitle=${Uri.encodeComponent('$durationLabel · 人声分离伴奏')}'
+        '&score=$score'
+        '&rhythm=${Uri.encodeComponent(grade)}'
+        '&clarity=${Uri.encodeComponent(grade)}'
+        '&duration=${Uri.encodeComponent(durationLabel)}',
+      );
+      return;
+    }
+    if (action == 'video' && widget.onExportShareRequested != null) {
       await widget.onExportShareRequested!(fullEpisode: false);
     }
   }

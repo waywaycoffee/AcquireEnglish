@@ -595,8 +595,17 @@ GoRouter goRouter(Ref ref) {
           ),
           title: state.uri.queryParameters['title'],
           subtitle: state.uri.queryParameters['subtitle'],
-          score: int.tryParse(state.uri.queryParameters['score'] ?? ''),
           detail: state.uri.queryParameters['detail'],
+          heroTitle: state.uri.queryParameters['heroTitle'] ??
+              state.uri.queryParameters['detail'],
+          heroSubtitle: state.uri.queryParameters['heroSubtitle'],
+          coverUrl: state.uri.queryParameters['cover'],
+          score: int.tryParse(state.uri.queryParameters['score'] ?? ''),
+          words: int.tryParse(state.uri.queryParameters['words'] ?? ''),
+          phrases: int.tryParse(state.uri.queryParameters['phrases'] ?? ''),
+          rhythmGrade: state.uri.queryParameters['rhythm'],
+          clarityGrade: state.uri.queryParameters['clarity'],
+          durationLabel: state.uri.queryParameters['duration'],
         );
       },
     ).fade(),
