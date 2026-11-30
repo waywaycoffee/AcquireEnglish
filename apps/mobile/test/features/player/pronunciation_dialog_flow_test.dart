@@ -131,6 +131,14 @@ class ReviewService extends TencentPronunciationService {
   }
 }
 
+VoidCallback? _gradientButtonTap(WidgetTester tester, Finder keyed) {
+  final Finder ink = find.descendant(
+    of: keyed,
+    matching: find.byType(InkWell),
+  );
+  return tester.widget<InkWell>(ink).onTap;
+}
+
 void main() {
   testWidgets(
     'local recording and optional scoring preserve session and clean files',
@@ -215,13 +223,10 @@ void main() {
       );
       if (pronunciationScoringEnabled) {
         expect(
-          tester
-              .widget<FilledButton>(
-                find.byKey(
-                  const ValueKey<String>('pronunciation-score-button'),
-                ),
-              )
-              .onPressed,
+          _gradientButtonTap(
+            tester,
+            find.byKey(const ValueKey<String>('pronunciation-score-button')),
+          ),
           isNull,
         );
       } else {
@@ -255,7 +260,7 @@ void main() {
         0,
         reason: 'Finishing a recording must not upload it',
       );
-      expect(find.text('重新录制'), findsOneWidget);
+      expect(find.text('获取评分'), findsOneWidget);
       final File recording = temp
           .listSync(recursive: true)
           .whereType<File>()
@@ -358,11 +363,10 @@ void main() {
       await tester.pump();
       expect(mic.starts, 2, reason: 'Space cannot re-record while scoring');
       expect(
-        tester
-            .widget<FilledButton>(
-              find.byKey(const ValueKey<String>('pronunciation-record-start')),
-            )
-            .onPressed,
+        _gradientButtonTap(
+          tester,
+          find.byKey(const ValueKey<String>('pronunciation-record-start')),
+        ),
         isNull,
       );
       service.pending.complete(
@@ -382,17 +386,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('逐词结果'), findsOneWidget);
+      expect(find.bySemanticsLabel('逐词结果'), findsOneWidget);
       expect(find.textContaining('86'), findsWidgets);
       expect(find.text('已评分'), findsOneWidget);
-      expect(
-        tester
-            .widget<FilledButton>(
-              find.byKey(const ValueKey<String>('pronunciation-score-button')),
-            )
-            .onPressed,
-        isNull,
-      );
+      expect(find.text('获取评分'), findsNothing);
       expect(service.calls, 1);
       expect(tester.takeException(), isNull);
 
@@ -416,14 +413,14 @@ void main() {
         const ValueKey<String>('pronunciation-score-button'),
       );
       final Stopwatch waitForRecording = Stopwatch()..start();
-      while (tester.widget<FilledButton>(scoreButton).onPressed == null &&
+      while (_gradientButtonTap(tester, scoreButton) == null &&
           waitForRecording.elapsed < const Duration(seconds: 4)) {
         await tester.pump();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
         );
       }
-      expect(tester.widget<FilledButton>(scoreButton).onPressed, isNotNull);
+      expect(_gradientButtonTap(tester, scoreButton), isNotNull);
       final Completer<PronunciationCredentials> delayedKey =
           Completer<PronunciationCredentials>();
       store.pendingRead = delayedKey;

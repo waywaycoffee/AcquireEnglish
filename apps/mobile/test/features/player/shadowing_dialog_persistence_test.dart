@@ -47,7 +47,7 @@ void main() {
     final List<DubTake> takes = await tester.runAsync(() => DubSessionStore.instance.loadTakes('test-episode')) ?? [];
     expect(takes.single.scorePercent, timeout ? isNull : 86);
     expect(takes.single.fileExists, isTrue);
-    expect(find.byKey(const ValueKey<String>('shadowing-own-recording-replay')), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('pronunciation-recording-play')), findsOneWidget);
     if (timeout) { expect(find.textContaining('评分超时'), findsOneWidget); }
     else { expect(find.text('已评分'), findsOneWidget); }
     await tester.pumpWidget(const SizedBox());

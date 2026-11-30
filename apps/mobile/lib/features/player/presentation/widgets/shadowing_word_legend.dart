@@ -1,24 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../domain/pronunciation_assessment.dart';
 
-/// MatchTag → UI: 正确 / 多读 / 漏读 / 错读 (Tencent SOE tags).
+/// MatchTag → UI: 正确 / 读错 / 漏读 / 增读 (SOE tags, learner-facing colors).
 Color shadowingMatchColor(PronunciationWordResult word) {
   switch (word.matchTag) {
     case 1:
-      return const Color(0xFF7E57C2); // 多读
+      return AppDesignTokens.dangerText;
     case 2:
-      return const Color(0xFFFFB300); // 漏读
+      return AppDesignTokens.textSecondary;
     case 3:
-      return const Color(0xFFE53935); // 错读
+      return AppDesignTokens.orange;
     case 4:
-      return const Color(0xFF90A4AE); // 未录入
+      return AppDesignTokens.textSecondary;
     default:
       if (word.accuracy != null && word.accuracy! < 60) {
-        return const Color(0xFFE53935);
+        return AppDesignTokens.orange;
       }
-      return const Color(0xFF43A047); // 正确
+      return AppDesignTokens.brandGreen;
   }
+}
+
+Color shadowingMatchChipFill(PronunciationWordResult word) {
+  final Color base = shadowingMatchColor(word);
+  if (word.matchTag == 2 || word.matchTag == 4) {
+    return AppDesignTokens.softGray;
+  }
+  if (word.matchTag == 1) {
+    return AppDesignTokens.dangerSoft;
+  }
+  if (word.matchTag == 3) {
+    return AppDesignTokens.isDark
+        ? const Color(0xFF3D3220)
+        : const Color(0xFFFFF3E0);
+  }
+  return AppDesignTokens.successSoft;
 }
 
 String shadowingMatchLabel(PronunciationWordResult word) {
@@ -31,11 +48,11 @@ String shadowingMatchLabel(PronunciationWordResult word) {
 class ShadowingWordLegend extends StatelessWidget {
   const ShadowingWordLegend({super.key});
 
-  static const List<(Color, String)> items = <(Color, String)>[
-    (Color(0xFF43A047), '正确'),
-    (Color(0xFFE53935), '错读'),
-    (Color(0xFFFFB300), '漏读'),
-    (Color(0xFF7E57C2), '多读'),
+  static List<(Color, String)> get items => <(Color, String)>[
+    (AppDesignTokens.brandGreen, '正确'),
+    (AppDesignTokens.orange, '读错'),
+    (AppDesignTokens.textSecondary, '漏读'),
+    (AppDesignTokens.dangerText, '增读'),
   ];
 
   @override
@@ -58,7 +75,7 @@ class ShadowingWordLegend extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontSize: 11,
-                  color: Theme.of(context).hintColor,
+                  color: AppDesignTokens.textSecondary,
                 ),
               ),
             ],
@@ -79,34 +96,33 @@ class ShadowingWordChips extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const ShadowingWordLegend(),
-        const SizedBox(height: 8),
         Wrap(
           spacing: 6,
           runSpacing: 6,
           children: <Widget>[
             for (final PronunciationWordResult word in words)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: shadowingMatchColor(word).withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: shadowingMatchColor(word).withValues(alpha: 0.55),
-                  ),
+                  color: shadowingMatchChipFill(word),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  '${word.referenceWord.isNotEmpty ? word.referenceWord : word.word}'
-                  '${word.accuracy != null ? ' ${word.accuracy!.round()}' : ''}',
+                  (word.referenceWord.isNotEmpty
+                          ? word.referenceWord
+                          : word.word)
+                      .toLowerCase(),
                   style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: shadowingMatchColor(word),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppDesignTokens.textPrimary,
                   ),
                 ),
               ),
           ],
         ),
+        const SizedBox(height: 10),
+        const ShadowingWordLegend(),
       ],
     );
   }

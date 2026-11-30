@@ -185,6 +185,37 @@ class PronunciationAssessmentResult {
   };
 
   /// Phrase one practice suggestion using only the assessment evidence.
+  /// Spoken text inferred from SOE word alignment (for learner-facing recap).
+  String learnerTranscript() {
+    if (words.isEmpty) return '';
+    final List<String> parts = <String>[];
+    for (final PronunciationWordResult word in words) {
+      if (word.matchTag == 2) continue;
+      final String spoken = word.word.trim();
+      if (spoken.isNotEmpty) {
+        parts.add(spoken);
+      } else {
+        final String reference = word.referenceWord.trim();
+        if (reference.isNotEmpty) parts.add(reference);
+      }
+    }
+    return parts.join(' ');
+  }
+
+  /// Short coaching line matching the shadowing score sheet reference UX.
+  String? shadowingMatchSummary() {
+    if (words.any((PronunciationWordResult w) => w.matchTag == 2)) {
+      return '有漏读的词，建议放慢语速读全';
+    }
+    if (words.any((PronunciationWordResult w) => w.matchTag == 3)) {
+      return '部分单词读错，请对照参考文本再练一遍';
+    }
+    if (words.any((PronunciationWordResult w) => w.matchTag == 1)) {
+      return '有多读的词，注意只读参考句';
+    }
+    return shadowingTip();
+  }
+
   String? shadowingTip() {
     final PronunciationWordResult? issue = words
         .where((word) => word.isShadowingError && word.referenceWord.trim().isNotEmpty)

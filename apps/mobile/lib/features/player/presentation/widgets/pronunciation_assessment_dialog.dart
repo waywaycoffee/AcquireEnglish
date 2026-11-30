@@ -19,7 +19,10 @@ import '../../data/dub_session_store.dart';
 import '../../data/pronunciation_providers.dart';
 import '../../data/tencent_pronunciation_service.dart';
 import '../../domain/pronunciation_assessment.dart';
+import '../../../shared/presentation/pad/app_design_tokens.dart';
 import 'pronunciation_phone_details.dart';
+import 'shadowing_score_ring.dart';
+import 'shadowing_word_legend.dart';
 
 Future<void> showPronunciationAssessmentDialog(
   BuildContext context, {
@@ -93,6 +96,8 @@ class _PronunciationAssessmentDialogState
   String? _playingPath;
   List<double> _referenceWaveform = const <double>[];
   List<double> _recordingWaveform = const <double>[];
+  bool _highPrecisionMode = false;
+  bool _waveformExpanded = true;
 
   static const Color _originalColor = Color(0xFF93E7FF);
   static const Color _ownColor = Color(0xFFFFB878);
@@ -409,7 +414,7 @@ class _PronunciationAssessmentDialogState
         english: widget.target.text, userWavPath: path,
         createdAt: _takeCreatedAt ??= DateTime.now(),
         scorePercent: (_result?.suggestedScore ?? _result?.accuracy)?.round(),
-        professionalScore: _result != null,
+        professionalScore: _highPrecisionMode && _result != null,
       ));
       ref.read(learningActivityProvider.notifier).recordShadowAttempt(
             sentenceKey: '$episode|$lineId',
@@ -692,14 +697,11 @@ class _PronunciationAssessmentDialogState
   @override
   Widget build(BuildContext context) {
     final bool compact = MediaQuery.sizeOf(context).width < 600;
-    final ThemeData darkTheme = ThemeData(
-      brightness: Brightness.dark,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: _originalColor,
-        brightness: Brightness.dark,
-      ),
-      fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
-      useMaterial3: true,
+  final EdgeInsets sheetPadding = EdgeInsets.fromLTRB(
+      compact ? 16 : 24,
+      0,
+      compact ? 16 : 24,
+      24 + MediaQuery.viewPaddingOf(context).bottom,
     );
     return PopScope<void>(
       onPopInvokedWithResult: (bool didPop, Object? _) {
@@ -712,91 +714,92 @@ class _PronunciationAssessmentDialogState
         autofocus: true,
         skipTraversal: true,
         onKeyEvent: _handleRecordingShortcut,
-        child: Theme(
-          data: darkTheme,
-          child: Dialog.fullscreen(
-            key: const ValueKey<String>('pronunciation-assessment-dialog'),
-            backgroundColor: Colors.transparent,
-            child: ClipRect(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
-                child: ColoredBox(
-                  color: const Color(0xB30B1722),
-                  child: SafeArea(
-                    child: Column(
-                      children: <Widget>[
-                        _buildHeader(context),
-                        Expanded(
+        child: Dialog.fullscreen(
+          key: const ValueKey<String>('pronunciation-assessment-dialog'),
+          backgroundColor: Colors.transparent,
+          child: ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+              child: ColoredBox(
+                color: AppDesignTokens.isDark
+                    ? const Color(0xB3080A0E)
+                    : const Color(0x99000000),
+                child: SafeArea(
+                  child: Column(
+                    children: <Widget>[
+                      const Spacer(),
+                      Padding(
+                        padding: sheetPadding,
+                        child: Material(
+                          color: AppDesignTokens.appWhite,
+                          elevation: 12,
+                          shadowColor: Colors.black45,
+                          borderRadius: BorderRadius.circular(24),
                           child: SingleChildScrollView(
-                            padding: EdgeInsets.fromLTRB(
-                              compact ? 20 : 48,
-                              12,
-                              compact ? 20 : 48,
-                              32,
-                            ),
-                            child: Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 1040,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    _buildTarget(compact),
-                                    SizedBox(height: compact ? 24 : 36),
-                                    _buildComparison(compact),
-                                    const SizedBox(height: 24),
-                                    _buildActions(),
-                                    if (!compact) ...<Widget>[
-                                      const SizedBox(height: 10),
-                                      const Text(
-                                        '空格键：开始 / 停止录音',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          color: Color(0xFFD6E3EC),
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                    if (_message != null) ...<Widget>[
-                                      const SizedBox(height: 16),
-                                      Text(
-                                        _message!,
-                                        key: const ValueKey<String>(
-                                          'pronunciation-message',
-                                        ),
-                                        style: const TextStyle(
-                                          color: Color(0xFFFFB5AC),
-                                          height: 1.5,
-                                        ),
-                                      ),
-                                    ],
-                                    if (pronunciationScoringEnabled &&
-                                        _result != null) ...<Widget>[
-                                      const SizedBox(height: 28),
-                                      _buildResult(_result!),
-                                    ],
-                                    const SizedBox(height: 20),
-                                    const Text(
-                                      pronunciationScoringEnabled
-                                          ? '录音与波形在本地处理。点击「获取评分」会把本次录音发到服务器评测（密钥保存在 ECS，无需在手机填写）。'
-                                          : '录音与波形仅在本机处理。可反复录制、回放并与视频原声对照。',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color: Color(0xFFD6E3EC),
-                                        fontSize: 12,
-                                        height: 1.6,
-                                      ),
+                            padding: const EdgeInsets.fromLTRB(20, 16, 12, 20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                _buildHeader(context),
+                                const SizedBox(height: 12),
+                                _buildReferenceBox(),
+                                if (pronunciationScoringEnabled) ...<Widget>[
+                                  const SizedBox(height: 14),
+                                  _buildScoringModeToggle(),
+                                ],
+                                const SizedBox(height: 16),
+                                _buildPrimaryActions(),
+                                if (_message != null) ...<Widget>[
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    _message!,
+                                    key: const ValueKey<String>(
+                                      'pronunciation-message',
                                     ),
-                                  ],
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: AppDesignTokens.dangerText,
+                                      height: 1.45,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
+                                if (pronunciationScoringEnabled &&
+                                    _result != null) ...<Widget>[
+                                  const SizedBox(height: 20),
+                                  _buildResult(_result!),
+                                ],
+                                const SizedBox(height: 8),
+                                _buildWaveformExpansion(compact),
+                                if (!compact) ...<Widget>[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    '空格键：开始 / 停止录音',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: AppDesignTokens.textSecondary,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 8),
+                                Text(
+                                  pronunciationScoringEnabled
+                                      ? '录音在本地处理；评分经爱快英语服务器完成，无需填写密钥。'
+                                      : '录音与波形仅在本机处理，可反复录制并与原声对照。',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppDesignTokens.textSecondary,
+                                    fontSize: 11,
+                                    height: 1.5,
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -807,54 +810,200 @@ class _PronunciationAssessmentDialogState
     );
   }
 
-  Widget _buildHeader(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 12, 12, 8),
-    child: Row(
-      children: <Widget>[
-        const Icon(Icons.graphic_eq_rounded, color: _originalColor, size: 22),
-        const SizedBox(width: 10),
-        const Expanded(
-          child: Text(
-            '跟读对照',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-            ),
+  Widget _buildHeader(BuildContext context) => Row(
+    children: <Widget>[
+      Expanded(
+        child: Text(
+          '跟读发音打分',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
           ),
         ),
-        IconButton(
-          key: const ValueKey<String>('pronunciation-dialog-close'),
-          tooltip: '关闭',
-          color: Colors.white,
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.close_rounded),
+      ),
+      IconButton(
+        key: const ValueKey<String>('pronunciation-dialog-close'),
+        tooltip: '关闭',
+        onPressed: () => Navigator.of(context).pop(),
+        icon: Icon(Icons.close_rounded, color: AppDesignTokens.textSecondary),
+      ),
+    ],
+  );
+
+  Widget _buildReferenceBox() => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+    decoration: BoxDecoration(
+      color: AppDesignTokens.purpleLight,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          '参考文本',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppDesignTokens.textSecondary,
+          ),
         ),
+        const SizedBox(height: 8),
+        SelectableText(
+          widget.target.text,
+          key: const ValueKey<String>('pronunciation-frozen-text'),
+          style: TextStyle(
+            fontSize: 20,
+            height: 1.4,
+            fontWeight: FontWeight.w700,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+        if (widget.target.hasVideoClip) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            '视频时间段 ${_formatVideoPosition(widget.target.startMs)} – ${_formatVideoPosition(widget.target.endMs)}',
+            style: TextStyle(
+              fontSize: 11,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+        ],
       ],
     ),
   );
 
-  Widget _buildTarget(bool compact) => Column(
-    children: <Widget>[
-      SelectableText(
-        widget.target.text,
-        key: const ValueKey<String>('pronunciation-frozen-text'),
-        textAlign: TextAlign.center,
+  Widget _buildScoringModeToggle() => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppDesignTokens.softGray,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(4),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: _ModeChip(
+              label: '标准（免费）',
+              selected: !_highPrecisionMode,
+              onTap: _assessing || _recordingActive
+                  ? null
+                  : () => setState(() => _highPrecisionMode = false),
+            ),
+          ),
+          Expanded(
+            child: _ModeChip(
+              label: '专业（高精）',
+              selected: _highPrecisionMode,
+              onTap: _assessing || _recordingActive
+                  ? null
+                  : () => setState(() => _highPrecisionMode = true),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _buildPrimaryActions() {
+    final bool canRecord = !_resourcesReleased &&
+        !_finishingRecording &&
+        !_assessing &&
+        !_recordingActive;
+    final bool canStop = _recordingActive && !_finishingRecording;
+    final bool canScore = pronunciationScoringEnabled &&
+        _recording != null &&
+        _result == null &&
+        !_recordingActive &&
+        !_finishingRecording &&
+        !_assessing &&
+        !_resourcesReleased;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if (canStop)
+          _GradientShadowingButton(
+            key: const ValueKey<String>('pronunciation-record-stop'),
+            label: '停止录音',
+            icon: Icons.stop_rounded,
+            onPressed: () => unawaited(_stopRecording()),
+          )
+        else if (canScore)
+          _GradientShadowingButton(
+            key: const ValueKey<String>('pronunciation-score-button'),
+            label: _assessing ? '正在评分…' : '获取评分',
+            icon: _assessing ? null : Icons.fact_check_outlined,
+            loading: _assessing,
+            onPressed: canScore ? () => unawaited(_score()) : null,
+          )
+        else
+          _GradientShadowingButton(
+            key: const ValueKey<String>('pronunciation-record-start'),
+            label: _recording == null ? '开始录音跟读' : '重新录制',
+            icon: _recording == null ? Icons.mic_rounded : Icons.replay_rounded,
+            onPressed:
+                canRecord ? () => unawaited(_startRecording()) : null,
+          ),
+        if (_recordingPath != null && !_recordingActive) ...<Widget>[
+          const SizedBox(height: 10),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
+            children: <Widget>[
+              if (widget.target.videoSource.isNotEmpty)
+                TextButton.icon(
+                  key: const ValueKey<String>('pronunciation-reference-play'),
+                  onPressed:
+                      _reference?.path == null ||
+                          _resourcesReleased ||
+                          _recordingActive
+                      ? null
+                      : () => unawaited(_playLocalFile(_reference!.path)),
+                  icon: const Icon(Icons.volume_up_outlined, size: 18),
+                  label: const Text('听原声'),
+                ),
+              TextButton.icon(
+                key: const ValueKey<String>('pronunciation-recording-play'),
+                onPressed: _recordingPath == null || _recordingActive
+                    ? null
+                    : () => unawaited(_playLocalFile(_recordingPath)),
+                icon: const Icon(Icons.graphic_eq, size: 18),
+                label: const Text('回放录音'),
+              ),
+              if (_finishingRecording)
+                const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildWaveformExpansion(bool compact) {
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      initiallyExpanded: _waveformExpanded,
+      onExpansionChanged: (bool open) =>
+          setState(() => _waveformExpanded = open),
+      title: Text(
+        '波形对照（可选）',
         style: TextStyle(
-          fontSize: compact ? 26 : 36,
-          height: 1.35,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
-          color: const Color(0xFFF1F7FC),
+          color: AppDesignTokens.textSecondary,
         ),
       ),
-      const SizedBox(height: 12),
-      Text(
-        '视频时间段 ${_formatVideoPosition(widget.target.startMs)} – ${_formatVideoPosition(widget.target.endMs)}',
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 12, color: Color(0xFFD6E3EC)),
-      ),
-    ],
-  );
+      children: <Widget>[
+        _buildComparison(compact),
+      ],
+    );
+  }
 
   Widget _buildComparison(bool compact) {
     final Pcm16MonoAudio? own = _recordingActive ? _liveRecording : _recording;
@@ -1007,180 +1156,107 @@ class _PronunciationAssessmentDialogState
     ],
   );
 
-  Widget _buildActions() => Wrap(
-    alignment: WrapAlignment.center,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    spacing: 16,
-    runSpacing: 12,
-    children: <Widget>[
-      if (_recordingPath != null && !_recordingActive)
-        FilledButton.tonalIcon(
-          key: const ValueKey<String>('shadowing-own-recording-replay'),
-          onPressed: () => unawaited(_playLocalFile(_recordingPath)),
-          icon: const Icon(Icons.graphic_eq),
-          label: const Text('回放我的录音'),
-        ),
-      if (_recordingActive)
-        FilledButton.icon(
-          key: const ValueKey<String>('pronunciation-record-stop'),
-          onPressed: _finishingRecording
-              ? null
-              : () => unawaited(_stopRecording()),
-          icon: const Icon(Icons.stop_rounded),
-          label: const Text('停止录音'),
-          style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xFFC34145),
-            foregroundColor: Colors.white,
-            minimumSize: const Size(156, 52),
-          ),
-        )
-      else
-        FilledButton.icon(
-          key: const ValueKey<String>('pronunciation-record-start'),
-          onPressed: _resourcesReleased || _finishingRecording || _assessing
-              ? null
-              : () => unawaited(_startRecording()),
-          icon: Icon(
-            _recording == null ? Icons.mic_rounded : Icons.replay_rounded,
-          ),
-          label: Text(_recording == null ? '开始录音' : '重新录制'),
-          style: FilledButton.styleFrom(
-            backgroundColor: _ownColor,
-            foregroundColor: const Color(0xFF30200F),
-            minimumSize: const Size(156, 52),
-          ),
-        ),
-      if (pronunciationScoringEnabled)
-        FilledButton.icon(
-          key: const ValueKey<String>('pronunciation-score-button'),
-          onPressed:
-              _recording == null ||
-                  _result != null ||
-                  _recordingActive ||
-                  _finishingRecording ||
-                  _assessing ||
-                  _resourcesReleased
-              ? null
-              : () => unawaited(_score()),
-          icon: _assessing
-              ? const SizedBox(
-                  width: 17,
-                  height: 17,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
-              : const Icon(Icons.fact_check_outlined),
-          label: Text(
-            _result != null ? '已评分' : (_assessing ? '正在评分…' : '获取评分'),
-          ),
-          style: FilledButton.styleFrom(
-            backgroundColor: _originalColor,
-            foregroundColor: const Color(0xFF092333),
-            minimumSize: const Size(156, 52),
-          ),
-        ),
-      if (_finishingRecording)
-        const SizedBox(
-          width: 18,
-          height: 18,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
-    ],
-  );
-
-  Widget _buildResult(PronunciationAssessmentResult result) => _CardSurface(
-    child: Column(
+  Widget _buildResult(PronunciationAssessmentResult result) {
+    final int? matchScore =
+        result.scoreForReference(widget.target.text) ?? result.suggestedScore?.round();
+    final String heard = result.learnerTranscript();
+    final String? summary = result.shadowingMatchSummary();
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const _SectionTitle('腾讯云发音评分'),
-        const SizedBox(height: 10),
-        LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final double width = (constraints.maxWidth - 8) / 2;
-            return Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                _MetricTile(
-                  width: width,
-                  title: '建议评分',
-                  value: _formatMetric(result.suggestedScore, max: 100),
-                ),
-                _MetricTile(
-                  width: width,
-                  title: '准确度',
-                  value: _formatMetric(result.accuracy, max: 100),
-                ),
-                _MetricTile(
-                  width: width,
-                  title: '流利度',
-                  value: _formatMetric(result.fluency, max: 1),
-                ),
-                _MetricTile(
-                  width: width,
-                  title: '完整度',
-                  value: _formatMetric(result.completion, max: 1),
-                ),
-              ],
-            );
-          },
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            ShadowingScoreRing(score: matchScore),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  if (summary != null)
+                    Text(
+                      summary,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        height: 1.4,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  if (heard.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 8),
+                    Text(
+                      '你读到的: $heard',
+                      style: TextStyle(
+                        fontSize: 12,
+                        height: 1.35,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ),
-        PronunciationPhoneDetails(result: result),
         if (result.words.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 12),
-          const Text(
-            '逐词结果',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: result.words.map(_wordChip).toList(growable: false),
+          const SizedBox(height: 16),
+          Semantics(
+            label: '逐词结果',
+            child: ShadowingWordChips(words: result.words),
           ),
         ],
+        const SizedBox(height: 8),
+        PronunciationPhoneDetails(result: result),
+        if (_result != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              '已评分',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ),
       ],
-    ),
-  );
+    );
+  }
+}
 
-  Widget _wordChip(PronunciationWordResult word) {
-    final String label = switch (word.matchTag) {
-      2 => word.referenceWord.isEmpty ? '漏读' : word.referenceWord,
-      1 => word.word.isEmpty ? '新增' : word.word,
-      3 => word.word.isEmpty ? '错读' : word.word,
-      4 => word.word.isEmpty ? '未录入' : word.word,
-      _ => word.word.isEmpty ? word.referenceWord : word.word,
-    };
-    final Color color = switch (word.matchTag) {
-      1 => const Color(0xFFFFCE90),
-      2 || 3 => const Color(0xFFFFB5AC),
-      4 => const Color(0xFFD6E3EC),
-      _ => const Color(0xFF8EDAB7),
-    };
-    final String detail = switch (word.matchTag) {
-      1 => '新增单词',
-      2 => '缺少单词',
-      3 => '错读的词',
-      4 => '未录入单词',
-      _ => '匹配单词',
-    };
-    return Tooltip(
-      message: detail,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.09),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withValues(alpha: 0.28)),
-        ),
-        child: Text(
-          '${label.isEmpty ? '—' : label}${word.accuracy == null ? '' : ' ${word.accuracy!.round()}'}',
-          style: TextStyle(
-            color: color,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
+class _ModeChip extends StatelessWidget {
+  const _ModeChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppDesignTokens.appWhite : Colors.transparent,
+      borderRadius: BorderRadius.circular(20),
+      elevation: selected ? 1 : 0,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: selected
+                  ? AppDesignTokens.textPrimary
+                  : AppDesignTokens.textSecondary,
+            ),
           ),
         ),
       ),
@@ -1188,35 +1264,78 @@ class _PronunciationAssessmentDialogState
   }
 }
 
-class _CardSurface extends StatelessWidget {
-  const _CardSurface({required this.child});
+class _GradientShadowingButton extends StatelessWidget {
+  const _GradientShadowingButton({
+    required this.label,
+    this.icon,
+    this.onPressed,
+    this.loading = false,
+    super.key,
+  });
 
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0x50304452),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Padding(padding: const EdgeInsets.all(12), child: child),
-  );
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text);
-
-  final String text;
+  final String label;
+  final IconData? icon;
+  final VoidCallback? onPressed;
+  final bool loading;
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: const TextStyle(
-      color: Color(0xFFF1F7FC),
-      fontSize: 14,
-      fontWeight: FontWeight.w800,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final bool enabled = onPressed != null;
+    return Opacity(
+      opacity: enabled ? 1 : 0.55,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: <Color>[
+              AppDesignTokens.isDark
+                  ? const Color(0xFF6B5CE7)
+                  : const Color(0xFF7C5CFF),
+              AppDesignTokens.isDark
+                  ? const Color(0xFFC44FD4)
+                  : const Color(0xFFE879F9),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(28),
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  if (loading)
+                    const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  else if (icon != null) ...<Widget>[
+                    Icon(icon, color: AppDesignTokens.onAccent, size: 20),
+                    const SizedBox(width: 8),
+                  ],
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      color: AppDesignTokens.onAccent,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ComparisonWaveformPainter extends CustomPainter {
@@ -1318,52 +1437,6 @@ class _ComparisonWaveformPainter extends CustomPainter {
       timelineMs != oldDelegate.timelineMs ||
       positionMs != oldDelegate.positionMs ||
       playingOwn != oldDelegate.playingOwn;
-}
-
-class _MetricTile extends StatelessWidget {
-  const _MetricTile({
-    required this.width,
-    required this.title,
-    required this.value,
-  });
-
-  final double width;
-  final String title;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: width,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0x303B5262),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              title,
-              style: const TextStyle(fontSize: 11, color: Color(0xFFD6E3EC)),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              value,
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
-String _formatMetric(double? value, {required double max}) {
-  if (value == null) return '—';
-  final double normalized = max == 1 ? value * 100 : value;
-  return normalized.toStringAsFixed(1);
 }
 
 String _formatDuration(int milliseconds) {

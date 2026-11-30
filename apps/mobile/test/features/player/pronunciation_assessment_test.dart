@@ -44,6 +44,8 @@ void main() {
       '错读',
       '多读',
     ]);
+    expect(result.learnerTranscript(), 'now');
+    expect(result.shadowingMatchSummary(), contains('漏读'));
   });
 
   test(
