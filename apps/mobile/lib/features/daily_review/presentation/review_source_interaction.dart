@@ -41,7 +41,7 @@ String? reviewSourceReadingDocId(ReviewSource source) {
 }
 
 ReviewReadingSnippet? resolveReviewReadingSnippet(
-  Ref ref,
+  WidgetRef ref,
   ReviewSource source,
 ) {
   final String? docId = reviewSourceReadingDocId(source);
@@ -129,7 +129,7 @@ ReviewReadingSnippet? resolveReviewReadingSnippet(
 }
 
 ({LibraryCourseData course, LibraryEpisodeItem episode})? resolveReviewEpisode(
-  Ref ref,
+  WidgetRef ref,
   ReviewSource source,
 ) {
   final String? episodeId = source.episodeId?.trim();
@@ -161,7 +161,7 @@ int reviewSourceClipDurationMs(ReviewSource source) {
 
 Future<void> playReviewSourceShortClip(
   BuildContext context,
-  Ref ref,
+  WidgetRef ref,
   ReviewSource source,
 ) async {
   final hit = resolveReviewEpisode(ref, source);
@@ -185,7 +185,7 @@ Future<void> playReviewSourceShortClip(
 
 void openReviewSourceDestination(
   BuildContext context,
-  Ref ref,
+  WidgetRef ref,
   ReviewSource source, {
   ReviewReadingSnippet? reading,
   bool shadowing = false,
@@ -252,7 +252,7 @@ Future<void> activateReviewSourceEncounter(
   onSearchClip?.call();
 }
 
-bool reviewSourceHasLocalVideo(Ref ref, ReviewSource source) {
+bool reviewSourceHasLocalVideo(WidgetRef ref, ReviewSource source) {
   final hit = resolveReviewEpisode(ref, source);
   if (hit == null) return false;
   final String? video = hit.episode.videoAsset;

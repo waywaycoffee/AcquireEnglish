@@ -37,7 +37,10 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
       );
 
   Future<void> _tutorReviewQuiz() async {
-    final List<String> words = widget.result.wrongWords;
+    final List<String> words = widget.result.wrongWords
+        .map((WordGuardCard c) => c.lemma)
+        .where((String w) => w.trim().isNotEmpty)
+        .toList(growable: false);
     if (words.isEmpty || _tutorQuizBusy) return;
     setState(() => _tutorQuizBusy = true);
     try {

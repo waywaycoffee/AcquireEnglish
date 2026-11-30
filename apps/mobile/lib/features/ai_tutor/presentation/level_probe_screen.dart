@@ -172,7 +172,7 @@ class _LevelProbeScreenState extends ConsumerState<LevelProbeScreen> {
   @override
   Widget build(BuildContext context) {
     return PadScaffold(
-      selectedDestination: NavigationDestination.aiTutor,
+      currentDestination: AppNavDestination.aiTutor,
       backgroundColor: AppDesignTokens.softWhite,
       body: SafeArea(
         child: Column(

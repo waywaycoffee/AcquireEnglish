@@ -464,7 +464,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         target: PronunciationAssessmentTarget.wordOnly(sentence),
         readingPractice: true,
         onResult: (PronunciationAssessmentResult result) {
-          final int? score = result.suggestedScore;
+          final double? score = result.suggestedScore;
           if (score == null) return;
           unawaited(
             _loop().postEvent(
