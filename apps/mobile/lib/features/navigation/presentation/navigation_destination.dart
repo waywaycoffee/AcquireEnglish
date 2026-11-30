@@ -123,7 +123,7 @@ enum AppNavDestination {
     route: '/discover',
     label: '社区',
     title: '学习社区',
-    subtitle: '真题资料共享、素材协作、同桌与输出互评。',
+    subtitle: '真题资料共享、素材协作与输出互评。',
     icon: Icons.groups_outlined,
     activeIcon: Icons.groups_rounded,
     showInBottomNav: false,

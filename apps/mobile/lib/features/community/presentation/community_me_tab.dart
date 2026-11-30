@@ -13,7 +13,6 @@ import 'community_leaderboard_tab.dart';
 import 'community_provider.dart';
 import 'community_social_screen.dart';
 import 'community_works_screen.dart';
-import 'study_play_screen.dart';
 
 /// Personal asset homepage shell: 2D avatar + works / social / shop.
 class CommunityMeTab extends ConsumerWidget {
@@ -136,7 +135,7 @@ class CommunityMeTab extends ConsumerWidget {
           authorAvatar: loadout,
           onPlay: () => Navigator.of(context).push<void>(
             MaterialPageRoute<void>(
-              builder: (_) => const StudyPlayScreen(),
+              builder: (_) => const AvatarShopScreen(),
             ),
           ),
         ),
