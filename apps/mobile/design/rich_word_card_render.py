@@ -7,8 +7,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent.parent.parent
 EXPORT = ROOT / "exports" / "rich-word-card"
 PEN_PATH = ROOT / "rich_word_card.pen"
+ATLAS_WEBP = REPO / "tmp" / "wordcard-ui-preview" / "atlas-motivate.webp"
 
 W, H = 390, 844
 BG = "#12181A"
@@ -91,9 +93,23 @@ def tab_bar(draw, y, active: int, locked: bool = False):
         x += tw
 
 
-def hero_illus(draw, box, word_hidden: bool):
+def _paste_atlas(img: Image.Image, box: tuple[int, int, int, int]) -> None:
+    if not ATLAS_WEBP.is_file():
+        return
+    try:
+        art = Image.open(ATLAS_WEBP).convert("RGB")
+        x0, y0, x1, y1 = box
+        art = art.resize((x1 - x0, y1 - y0), Image.Resampling.LANCZOS)
+        img.paste(art, (x0, y0))
+    except OSError:
+        pass
+
+
+def hero_illus(draw, box, word_hidden: bool, img: Image.Image | None = None):
     rounded_rect(draw, box, 16, ILLUS)
-    # stylized mountain climber placeholder
+    if img is not None:
+        _paste_atlas(img, box)
+    # stylized mountain climber placeholder (fallback / overlay accents)
     x0, y0, x1, y1 = box
     cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
     draw.ellipse((cx - 36, y0 + 28, cx + 36, y0 + 100), fill="#3D5A68")
@@ -129,7 +145,7 @@ def save_frame(img: Image.Image, name: str):
 def frame_01():
     img, d = chrome_base("‹  今日复习")
     box = (20, 118, W - 20, 368)
-    hero_illus(d, box, word_hidden=True)
+    hero_illus(d, box, word_hidden=True, img=img)
     f = font(13)
     rounded_rect(d, (20, 380, W - 20, 432), 14, CARD)
     text_el(d, (36, 398), "💡 看插画联想词义，英文已隐藏", f, MUTED)
@@ -149,6 +165,7 @@ def frame_02():
     img, d = chrome_base("‹  今日复习")
     box = (20, 118, W - 20, 300)
     rounded_rect(d, box, 16, ILLUS)
+    _paste_atlas(img, box)
     x0, y0, x1, y1 = box
     d.rectangle((x0, y1 - 72, x1, y1), fill="#1A222680")
     text_el(d, (32, y1 - 58), "perseverance", font(22, True), TEXT)

@@ -72,6 +72,8 @@ import 'new_word_session.dart';
 import 'review_source_context_panel.dart';
 import 'review_spelling_screen.dart';
 import 'word_occurrences_sheet.dart';
+import 'widgets/rich_word_card_panel.dart';
+import '../../words/presentation/word_clip_launch.dart';
 
 class DailyReviewScreen extends ConsumerStatefulWidget {
   const DailyReviewScreen({
@@ -1726,6 +1728,14 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         !pictureStage &&
         source.english.trim().isNotEmpty &&
         sentenceContainsWord(source.english, source.question);
+    final bool richWordCard = word &&
+        mode == WordPracticeMode.recognize &&
+        !choiceMode &&
+        !listenStage &&
+        !pictureStage &&
+        !contrastStage &&
+        !speakStage &&
+        !useCloze;
     final String frontText = listenStage && !_revealed
         ? '♪ 听音识词'
         : pictureStage && !_revealed
@@ -1790,21 +1800,51 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 ),
               ),
             SizedBox(height: sectionGap),
-            Text(
-              speakStage
-                  ? '听示范后跟读，再自评发音把握'
-                  : contrastStage
-                  ? '对比易混词，分清形近 / 义近差异'
-                  : useCloze && !_revealed
-                  ? '根据原句回忆被挖空的单词'
-                  : source.answer != source.english
-                  ? '先回忆中文含义'
-                  : '先试着用英语说出来',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Color(0xFF626262)),
-            ),
+            if (!richWordCard)
+              Text(
+                speakStage
+                    ? '听示范后跟读，再自评发音把握'
+                    : contrastStage
+                    ? '对比易混词，分清形近 / 义近差异'
+                    : useCloze && !_revealed
+                    ? '根据原句回忆被挖空的单词'
+                    : source.answer != source.english
+                    ? '先回忆中文含义'
+                    : '先试着用英语说出来',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Color(0xFF626262)),
+              ),
             SizedBox(height: fillViewport && compactPhone ? 12 : 18),
-            if (word &&
+            if (richWordCard) ...<Widget>[
+              RichWordCardPanel(
+                key: ValueKey<String>('rich-card-${source.key}'),
+                source: source,
+                revealed: _revealed,
+                answer: answer,
+                speaking: _speaking,
+                onReveal: () => setState(() => _revealed = true),
+                onSpeakWord: () => _playWord(source),
+                onSpeakSentence: () => _speakSource(source),
+                onSpeakText: _speak,
+                onLaunchClip: () => unawaited(
+                  launchWordClipForCard(
+                    context,
+                    ref,
+                    word: source.question,
+                  ),
+                ),
+                letterCase: letterCase,
+                onSelectRelatedSource: (ReviewSourceLink link) {
+                  setState(() {
+                    final String? episode = link.episodeId?.trim();
+                    _contextPick[rawSource.key] =
+                        (episode != null && episode.isNotEmpty)
+                            ? episode
+                            : link.label;
+                  });
+                },
+              ),
+            ] else if (word &&
                 source.hasIllustration &&
                 (pictureStage ||
                     (!_revealed && mode == WordPracticeMode.recognize) ||
@@ -1839,7 +1879,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   color: AppDesignTokens.textPrimary,
                 ),
               ),
-            if (word && _revealed) ...<Widget>[
+            if (word && _revealed && !richWordCard) ...<Widget>[
               const SizedBox(height: 10),
               WordRootBreakdownPanel(
                 word: source.question,
@@ -1847,7 +1887,8 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 allowGuess: false,
               ),
             ],
-            if (word &&
+            if (!richWordCard &&
+                word &&
                 (source.english.trim().isNotEmpty ||
                     (source.episodeId?.trim().isNotEmpty ?? false) ||
                     source.sourceLabel.trim().isNotEmpty)) ...<Widget>[
@@ -1882,13 +1923,16 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 ),
               ),
             ],
-            if (word && (_revealed || (!listenStage && !useCloze && !contrastStage)))
+            if (!richWordCard &&
+                word &&
+                (_revealed || (!listenStage && !useCloze && !contrastStage)))
               TextButton.icon(
                 onPressed: () => unawaited(showWordOccurrences(context, ref, source.question)),
                 icon: const Icon(Icons.hub_outlined),
                 label: const Text('查看已学素材中的出现记录'),
               ),
-            const SizedBox(height: 16),
+            if (!richWordCard) const SizedBox(height: 16),
+            if (!richWordCard)
             Row(
               children: <Widget>[
                 const Spacer(),
@@ -1957,7 +2001,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 ),
               ],
             ),
-            const SizedBox(height: 22),
+            if (!richWordCard) const SizedBox(height: 22),
             if (speakStage && !completed) ...<Widget>[
               FilledButton.tonalIcon(
                 onPressed: _speaking ? null : () => _playWord(source),
@@ -2008,7 +2052,19 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   child: LinearProgressIndicator(),
                 ),
             ] else if (!_revealed && !completed) ...<Widget>[
-              if (contrastStage) ...<Widget>[
+              if (richWordCard) ...<Widget>[
+                OutlinedButton.icon(
+                  key: const Key('daily-review-slash'),
+                  onPressed: _saving ? null : () => _slashFamiliar(source),
+                  icon: const Icon(Icons.content_cut_rounded, size: 18),
+                  label: const Text('熟悉，直接斩掉'),
+                ),
+                if (word && (record.isNew || choiceMode))
+                  TextButton(
+                    onPressed: () => _markUnknown(source),
+                    child: const Text('这是生词'),
+                  ),
+              ] else if (contrastStage) ...<Widget>[
                 Text(
                   '目标词与易混项',
                   textAlign: TextAlign.center,
@@ -2148,22 +2204,23 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   child: const Text('这是生词'),
                 ),
             ] else ...<Widget>[
-              const Divider(height: 24),
+              if (!richWordCard) const Divider(height: 24),
               // Headword + phonics live in the top surface when revealed.
-              Text(
-                answer.trim().isEmpty
-                    ? '暂未找到中文释义'
-                    : source.kind != ReviewKind.word &&
-                          source.answer == source.english
-                    ? formatSubtitleLetterCase(source.answer, letterCase)
-                    : answer,
-                style: TextStyle(
-                  fontSize: 23,
-                  height: 1.5,
-                  fontWeight: FontWeight.w800,
-                  color: AppDesignTokens.textPrimary,
+              if (!richWordCard)
+                Text(
+                  answer.trim().isEmpty
+                      ? '暂未找到中文释义'
+                      : source.kind != ReviewKind.word &&
+                            source.answer == source.english
+                      ? formatSubtitleLetterCase(source.answer, letterCase)
+                      : answer,
+                  style: TextStyle(
+                    fontSize: 23,
+                    height: 1.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
                 ),
-              ),
               if (contrastStage && contrastPairs.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 12),
                 for (final ConfusablePair pair in contrastPairs)
