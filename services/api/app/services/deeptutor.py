@@ -45,7 +45,7 @@ def require_endpoint() -> str:
     url = endpoint()
     if not url:
         raise DeepTutorNotConfigured(
-            "DeepTutor 未配置：请在 ECS 环境变量设置 DEEPTUTOR_WS_URL（5060 Ti 侧载 WS 地址）"
+            "AI 导师服务暂未开通，请稍后重试"
         )
     return url
 

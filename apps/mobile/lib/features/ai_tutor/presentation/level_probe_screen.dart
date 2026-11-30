@@ -78,7 +78,7 @@ class _LevelProbeScreenState extends ConsumerState<LevelProbeScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('水平探针需要 ECS 连接 DeepTutor，当前暂不可用。'),
+          content: Text('水平探针需要云端 AI 导师，当前暂不可用。'),
         ),
       );
       context.pop();

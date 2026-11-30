@@ -258,7 +258,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
                       ),
                       Text(
                         atRoot
-                            ? 'Vault · K12 / KET·PET·FCE / 新概念，下载后进「我的书架」'
+                            ? 'K12 / KET·PET·FCE / 新概念，下载后进「我的书架」'
                             : '点封面下载到「我的书架」',
                         style: TextStyle(fontSize: 12, color: theme.subtitle),
                       ),

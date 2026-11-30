@@ -51,8 +51,7 @@ UA = "AcquireEnglish-SyllabusImport/1.0"
 
 # Same attribution string the app shows for on-demand vault downloads.
 DISCLAIMER = (
-    "来源：English Vocabulary Vault（lilinji/English，CC BY-NC-SA 4.0）。"
-    "仅供个人学习，请勿商用再分发。"
+    "社区开源词表（CC BY-NC-SA 4.0）。仅供个人学习，请勿商用再分发。"
 )
 
 VOCAB_EXTS = (".xlsx", ".xls", ".txt", ".csv", ".tsv")

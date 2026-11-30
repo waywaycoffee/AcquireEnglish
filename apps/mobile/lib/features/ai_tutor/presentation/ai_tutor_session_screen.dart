@@ -484,7 +484,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'assistant',
-            text: '导师口语句需要 DeepTutor + SOE，当前暂不可用。',
+            text: '导师口语句需要云端导师与口语评测，当前暂不可用。',
           ),
         );
         _busy = false;
@@ -565,7 +565,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'assistant',
-            text: '出题需要服务器连接 DeepTutor，当前暂不可用。',
+            text: '出题需要连接爱快英语 AI 导师，当前暂不可用。',
           ),
         );
         _busy = false;

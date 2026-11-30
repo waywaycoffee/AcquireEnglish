@@ -197,7 +197,7 @@ async def analyze_grammar(
 
     llm = resolve_deepseek()
     if not llm.get("key"):
-        raise HTTPException(status_code=503, detail="DeepSeek 未配置")
+        raise HTTPException(status_code=503, detail="云端语法解析暂未开通")
 
     chinese = (body.chinese or "").strip()
     user_prompt = (

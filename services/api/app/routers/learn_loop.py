@@ -267,7 +267,7 @@ async def assessment_start(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """六维水平探针会话（DeepTutor 内测）；不写 FSRS，仅 user_levels。"""
+    """六维水平探针会话（AI 导师 内测）；不写 FSRS，仅 user_levels。"""
     try:
         return await probe_svc.start_probe(
             db,
@@ -278,7 +278,7 @@ async def assessment_start(
     except deeptutor.DeepTutorNotConfigured as exc:
         raise HTTPException(
             503,
-            "水平探针需要 DeepTutor，请稍后再试（未配置 DEEPTUTOR_WS_URL）",
+            "水平探针需要云端 AI 导师，请稍后再试",
         ) from exc
 
 
@@ -296,7 +296,7 @@ async def assessment_turn(
     except deeptutor.DeepTutorNotConfigured as exc:
         raise HTTPException(
             503,
-            "水平探针需要 DeepTutor，请稍后再试（未配置 DEEPTUTOR_WS_URL）",
+            "水平探针需要云端 AI 导师，请稍后再试",
         ) from exc
     try:
         return await probe_svc.probe_turn(
@@ -311,7 +311,7 @@ async def assessment_turn(
     except probe_svc.LevelProbeError as exc:
         raise HTTPException(400, str(exc)) from exc
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "DeepTutor 探针出题暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "AI 导师探针出题暂不可用，请稍后重试") from exc
 
 
 @router.post("/assessment/finish")
@@ -553,7 +553,7 @@ async def tutor_ask(
                         upstream_session_id=turn.upstream_session_id,
                     )
             except deeptutor.DeepTutorUnavailable as exc:
-                raise HTTPException(503, "DeepTutor 暂时无法答疑，请稍后重试") from exc
+                raise HTTPException(503, "AI 导师暂时无法答疑，请稍后重试") from exc
             await _tutor_memory_note(
                 int(user.id),
                 f"ask/{body.material_type or 'misc'}:"
@@ -736,7 +736,7 @@ async def tutor_quiz_generate(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "DeepTutor 出题暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "AI 导师出题暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -858,7 +858,7 @@ async def tutor_mastery_path(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "DeepTutor 学习路径暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "掌握路径暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -936,7 +936,7 @@ async def tutor_oral_practice(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "DeepTutor 口语句暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "导师口语句暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -1008,7 +1008,7 @@ async def tutor_audio_overview(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "DeepTutor 概要暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "课程概要暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(

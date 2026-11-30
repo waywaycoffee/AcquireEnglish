@@ -155,7 +155,7 @@ SyllabusBookCategory classifySyllabusBookCategory({
     '留学',
     '国际英语',
     'word atlas',
-    '词光',
+    '情景插画',
     'atlas',
   ]) ||
       _hasToken(hay, 'act') ||

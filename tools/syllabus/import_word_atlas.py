@@ -47,9 +47,7 @@ GH_PUBLIC = (
 )
 
 DISCLAIMER = (
-    "Word Atlas contributors — CC BY 4.0 "
-    "(https://creativecommons.org/licenses/by/4.0/). "
-    "非官方雅思词表；插画/录音为 AI 生成素材。署名保留。"
+    "开放插画词库（CC BY 4.0）。非官方分级词表；插画/录音为 AI 生成素材。"
 )
 
 UA = "AcquireEnglish-WordAtlasImport/1.0"
@@ -373,7 +371,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     main_book = build_book(
         "word_atlas",
-        "词光 Word Atlas",
+        "爱快情景插画词书",
         "ATLAS",
         words,
     )
@@ -395,7 +393,7 @@ def main() -> None:
             bid = f"word_atlas_{level.lower()}"
             book = build_book(
                 bid,
-                f"词光 Word Atlas · {level}",
+                f"情景插画词书 · {level}",
                 f"ATLAS-{level}",
                 group,
             )

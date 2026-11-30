@@ -65,9 +65,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   late TutorFocusMaterial _focus;
 
   LearnLoopClient _loop() => LearnLoopClient(
-    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-    authToken: ref.read(authSessionProvider).accessToken,
-  );
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
 
   bool get _usesToday => widget.materialId.trim().isEmpty;
 
@@ -230,7 +230,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('掌握路径需要 ECS 连接 DeepTutor，当前暂不可用。'),
+          content: Text('掌握路径需要云端 AI 导师，当前暂不可用。'),
         ),
       );
     } finally {
@@ -258,9 +258,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('先完成一项学习或选素材，再生成听概要')),
-      );
-      return;
-    }
+        );
+        return;
+      }
     await showTutorAudioOverviewSheet(
       context: context,
       ref: ref,

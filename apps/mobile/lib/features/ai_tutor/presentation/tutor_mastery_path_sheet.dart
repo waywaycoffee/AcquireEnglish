@@ -32,7 +32,7 @@ Future<void> showTutorMasteryPathSheet({
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      title.isEmpty ? 'DeepTutor 掌握路径' : title,
+                      title.isEmpty ? '掌握路径' : title,
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
                         fontSize: 20,

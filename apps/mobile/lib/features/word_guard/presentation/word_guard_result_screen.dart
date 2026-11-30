@@ -68,7 +68,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要登录并连接 DeepTutor 才能导师出题')),
+        const SnackBar(content: Text('需要登录并连接 AI 导师服务才能导师出题')),
       );
     } finally {
       if (mounted) setState(() => _tutorQuizBusy = false);

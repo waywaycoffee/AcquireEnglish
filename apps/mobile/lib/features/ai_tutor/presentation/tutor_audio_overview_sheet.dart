@@ -102,7 +102,7 @@ class _TutorAudioOverviewBodyState extends ConsumerState<_TutorAudioOverviewBody
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '概要暂不可用，请确认已登录且 ECS 已配置 DeepTutor';
+        _error = '概要暂不可用，请确认已登录且 AI 导师服务已开通';
       });
     }
   }
