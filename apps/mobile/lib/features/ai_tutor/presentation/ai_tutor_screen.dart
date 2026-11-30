@@ -436,6 +436,33 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () =>
+                            unawaited(context.push('/ai-tutor/curriculum')),
+                        icon: Icon(
+                          Icons.route_rounded,
+                          color: AppDesignTokens.navAccent,
+                        ),
+                        label: Text(
+                          '课程模式（定级→阅读→跟读→对话）',
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 18),
                     _TodayProgressBar(progress: _todayProgress()),
                   ],

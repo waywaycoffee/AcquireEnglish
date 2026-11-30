@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基础课：borrow, return, recommend</title><link rel="stylesheet" href="engine.css">
+<body><script src="engine.js"></script><script>
+const lesson = {"title": "基础课：borrow, return, recommend", "scenes": [{"kind": "explain", "title": "认识 borrow 和 return", "narration": "我们今天学习三个动词：borrow、return 和 recommend。首先，我们学习 borrow 和 return 的用法。", "demo_text": "Lena borrows a book at the library."}, {"kind": "shadow", "title": "跟读 borrow 的用法", "narration": "请跟读这句。", "demo_text": "Lena borrows a book at the library."}, {"kind": "explain", "title": "认识 recommend", "narration": "接下来我们学习 recommend 的用法。请尝试用不同的物品替换。", "demo_text": "Lena recommends a mystery novel to her friend."}, {"kind": "shadow", "title": "跟读 recommend 的用法", "narration": "请跟读这句。", "demo_text": "Lena recommends a mystery novel to her friend."}, {"kind": "summary", "title": "总结", "narration": "今天我们学习了 borrow、return 和 recommend 的基本用法。它们常用于图书馆或朋友之间的情境。", "demo_text": "Lena borrows a book at the library, returns it the following week, and recommends a mystery novel to her friend."}]};
+const CHAPTER = {number: 1, title: lesson.title, minutes: 1, language: 'zh-CN'};
+const labels = {explain: '讲解', shadow: '跟读', quiz: '练习', summary: '小结'};
+const themes = {explain: '#8ee6d0', shadow: '#a4e5a0', quiz: '#ffd58c', summary: '#d2bbff'};
+function wrap(input, limit) {
+  const rows = [];
+  let line = '';
+  for (const part of input.match(/[\u3400-\u9fff]|[a-zA-Z]+(?:['’-][a-zA-Z]+)*|\s+|[^\s]/gu) || []) {
+    if (line.length + part.length > limit && line.trim()) {
+      rows.push(line.trim());
+      line = '';
+    }
+    if (line || part.trim()) line += part;
+  }
+  if (line.trim()) rows.push(line.trim());
+  return rows;
+}
+const BEATS = lesson.scenes.map((item, i) => [
+  'scene-' + (i + 1), item.title, () => {
+    const color = themes[item.kind] || themes.explain;
+    const group = G(panel(0), {o: 0, y: 25});
+    T(group, labels[item.kind] || '讲解', {x: 125, y: 153, size: 26, fill: color});
+    T(group, item.title, {x: 125, y: 245, size: 53, weight: 700});
+    wrap(item.narration, 35).slice(0, 5).forEach((line, index) =>
+      T(group, line, {x: 128, y: 338 + index * 45, size: 33}));
+    if (item.demo_text) {
+      const demo = G(group, {o: 0});
+      wrap(item.demo_text, 52).slice(0, 3).forEach((line, index) =>
+        T(demo, line, {x: 125, y: 625 + index * 59, size: 47, fill: color}));
+      tw(demo, {o: 1}, .7, .6);
+    }
+    tw(group, {o: 1, y: 0}, .12, .7);
+  }, {dur: 7}
+]);
+boot();
+</script></body></html>

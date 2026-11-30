@@ -91,8 +91,10 @@ import '../features/learning/presentation/learning_review_screen.dart';
 import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
+import '../features/ai_tutor/presentation/ai_tutor_curriculum_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
+import '../features/ai_tutor/presentation/tutor_papermorph_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
 import '../features/learn_loop/presentation/learning_goal_screen.dart';
@@ -932,6 +934,16 @@ GoRouter goRouter(Ref ref) {
       path: '/ai-tutor/photo',
       builder: (BuildContext context, GoRouterState state) =>
           const AiTutorPhotoChatScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/ai-tutor/curriculum',
+      builder: (BuildContext context, GoRouterState state) =>
+          const AiTutorCurriculumScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/ai-tutor/papermorph',
+      builder: (BuildContext context, GoRouterState state) =>
+          const TutorPapermorphScreen(),
     ).fade(),
     GoRoute(
       path: '/peer-oral',

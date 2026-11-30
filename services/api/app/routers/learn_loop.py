@@ -6,6 +6,7 @@ from typing import Any
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -18,6 +19,13 @@ from app.services import deeptutor
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 from app.services.llm_env import resolve_deepseek
+from app.services.tutor_curriculum import streaming as tutor_streaming
+from app.services.tutor_curriculum.copy_loader import copy as tutor_copy
+from app.services.tutor_curriculum.fsm import STATE_FLOW as CURRICULUM_STATE_FLOW
+from app.services.tutor_curriculum.session_store import (
+    get_or_create_session as get_curriculum_session,
+    reset_session as reset_curriculum_session,
+)
 
 router = APIRouter(prefix="/learn-loop", tags=["learn-loop"])
 
@@ -62,6 +70,26 @@ class TutorAskIn(BaseModel):
     material_id: str = Field(default="", max_length=120)
     material_type: str = Field(default="", max_length=40)
     history: list[dict[str, str]] = Field(default_factory=list)
+
+
+class CurriculumChatIn(BaseModel):
+    text: str = Field(..., min_length=1, max_length=2000)
+    reset: bool = False
+
+
+class CurriculumEventIn(BaseModel):
+    event: str = Field(..., min_length=1, max_length=64)
+
+
+class CurriculumWordIn(BaseModel):
+    word: str = Field(..., min_length=1, max_length=80)
+    meaning: str = Field(default="", max_length=200)
+    pos: str = Field(default="", max_length=40)
+
+
+class CurriculumReviewIn(BaseModel):
+    word: str = Field(..., min_length=1, max_length=80)
+    rating: str = Field(..., min_length=1, max_length=16)
 
 
 class QuizItemIn(BaseModel):
@@ -371,6 +399,165 @@ async def tutor_ask(
         "material_id": body.material_id,
         "material_type": body.material_type,
     }
+
+
+# ---------- Curriculum mode (6-state FSM from tools/aitutor) ----------
+
+
+@router.post("/tutor/curriculum/start")
+async def curriculum_start(
+    user: User = Depends(get_current_user),
+    reset: bool = False,
+) -> dict[str, Any]:
+    session = (
+        reset_curriculum_session(user.id)
+        if reset
+        else get_curriculum_session(user.id)
+    )
+    return {
+        "state": session.state,
+        "ui_title": tutor_copy.state_title(session.state),
+        "enter_copy": tutor_copy.get(f"states.{session.state}.enter")
+        or tutor_copy.get(f"states.{session.state}.intro", ""),
+        "level": session.mem.get_level(session.user_id),
+        "new_words": list(session.new_words),
+        "allowed_events": list(
+            CURRICULUM_STATE_FLOW.get(session.state, {}).keys()
+        ),
+    }
+
+
+@router.post("/tutor/curriculum/chat")
+async def curriculum_chat(
+    body: CurriculumChatIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    text = (body.text or "").strip()
+    if not text:
+        raise HTTPException(400, "请输入内容")
+    if body.reset:
+        reset_curriculum_session(user.id)
+    session = get_curriculum_session(user.id)
+    res = session.chat(text)
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="curriculum_chat",
+        payload={"state": res.get("state"), "intent": res.get("intent")},
+    )
+    return {
+        **res,
+        "ui_title": tutor_copy.state_title(str(res.get("state") or session.state)),
+    }
+
+
+@router.post("/tutor/curriculum/chat/stream")
+async def curriculum_chat_stream(
+    body: CurriculumChatIn,
+    user: User = Depends(get_current_user),
+) -> StreamingResponse:
+    text = (body.text or "").strip()
+    if not text:
+        raise HTTPException(400, "请输入内容")
+    if body.reset:
+        reset_curriculum_session(user.id)
+    session = get_curriculum_session(user.id)
+    uid = str(user.id)
+
+    def gen():
+        session.cancel_event = tutor_streaming.controller.begin(uid)
+        try:
+            for event in tutor_streaming.stream_reply(session, text):
+                yield tutor_streaming.sse(event)
+        finally:
+            tutor_streaming.controller.finish(uid)
+            session.cancel_event = None
+
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@router.post("/tutor/curriculum/event")
+async def curriculum_event(
+    body: CurriculumEventIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    session = get_curriculum_session(user.id)
+    res = session.event((body.event or "").strip())
+    if not res.get("ok"):
+        raise HTTPException(400, res.get("error") or "当前环节不支持该事件")
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="curriculum_transition",
+        payload={
+            "event": body.event,
+            "state": res.get("state"),
+            "prev_state": res.get("prev_state"),
+        },
+    )
+    state = str(res.get("state") or session.state)
+    return {
+        **res,
+        "ui_title": tutor_copy.state_title(state),
+        "enter_copy": tutor_copy.get(f"states.{state}.enter")
+        or tutor_copy.get(f"states.{state}.intro", ""),
+        "allowed_events": list(CURRICULUM_STATE_FLOW.get(state, {}).keys()),
+    }
+
+
+@router.post("/tutor/curriculum/abort")
+async def curriculum_abort(
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    ok = tutor_streaming.controller.cancel(str(user.id))
+    return {"cancelled": ok}
+
+
+@router.get("/tutor/curriculum/state")
+async def curriculum_state(
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    session = get_curriculum_session(user.id)
+    return {
+        "state": session.state,
+        "ui_title": tutor_copy.state_title(session.state),
+        "level": session.mem.get_level(session.user_id),
+        "top_errors": session.mem.top_errors(session.user_id),
+        "due_words": session.mem.due_words(session.user_id),
+        "new_words": list(session.new_words),
+        "allowed_events": list(
+            CURRICULUM_STATE_FLOW.get(session.state, {}).keys()
+        ),
+    }
+
+
+@router.post("/tutor/curriculum/word")
+async def curriculum_add_word(
+    body: CurriculumWordIn,
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    session = get_curriculum_session(user.id)
+    return session.add_word(body.word.strip(), body.meaning, body.pos)
+
+
+@router.post("/tutor/curriculum/review")
+async def curriculum_review_word(
+    body: CurriculumReviewIn,
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    if body.rating not in ("hard", "mid", "easy"):
+        raise HTTPException(400, "rating 必须为 hard/mid/easy")
+    session = get_curriculum_session(user.id)
+    # Curriculum-local spacing only; does not write App main FSRS.
+    return session.review_word(body.word.strip(), body.rating)
 
 
 @router.post("/quiz-items")

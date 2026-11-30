@@ -219,3 +219,43 @@ async def test_tutor_ask_and_complete_node_loop():
         today = await client.get("/api/learn-loop/today", headers=headers)
         assert today.status_code == 200
         assert today.json()["tutor_done"] is True
+
+
+@pytest.mark.asyncio
+async def test_curriculum_start_and_event():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client, phone="13900005555")
+        headers = {"Authorization": f"Bearer {token}"}
+
+        start = await client.post(
+            "/api/learn-loop/tutor/curriculum/start?reset=true",
+            headers=headers,
+        )
+        assert start.status_code == 200, start.text
+        body = start.json()
+        assert body["state"] == "level_test"
+        assert "ui_title" in body
+        assert "test_done" in (body.get("allowed_events") or [])
+
+        bad = await client.post(
+            "/api/learn-loop/tutor/curriculum/event",
+            headers=headers,
+            json={"event": "shadow_done"},
+        )
+        assert bad.status_code == 400
+
+        ok = await client.post(
+            "/api/learn-loop/tutor/curriculum/event",
+            headers=headers,
+            json={"event": "test_done"},
+        )
+        assert ok.status_code == 200, ok.text
+        assert ok.json()["state"] == "reading"
+
+        abort = await client.post(
+            "/api/learn-loop/tutor/curriculum/abort",
+            headers=headers,
+        )
+        assert abort.status_code == 200
+        assert "cancelled" in abort.json()

@@ -383,6 +383,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       selected: _askMode,
                       onTap: () => setState(() => _askMode = true),
                     ),
+                    _Pill(
+                      label: '课程模式',
+                      selected: false,
+                      accent: true,
+                      onTap: () =>
+                          unawaited(context.push('/ai-tutor/curriculum')),
+                    ),
                   ],
                 ),
               ),

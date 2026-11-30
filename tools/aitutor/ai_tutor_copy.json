@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "name": "爱快英语AI私教前端文案包",
+    "version": "1.0.0",
+    "locale": "zh-CN",
+    "placeholder_format": "{var}",
+    "rules": {
+      "max_chars_per_line": 14,
+      "max_chars_per_tts_sentence": 20,
+      "person": "你",
+      "feedback_structure": ["具体肯定点", "一个具体改进点", "下一步动作"]
+    },
+    "banned_words": ["完美", "满分", "必须", "一定能", "最", "第一", "彻底", "绝杀", "失败", "不及格", "你怎么又错了", "太差了", "快点"],
+    "tts": {
+      "leading_silence_ms": 300,
+      "trailing_silence_ms": 800,
+      "sentence_gap_ms": 400,
+      "default_rate": 0.9,
+      "junior_rate": 0.8
+    }
+  },
+
+  "global": {
+    "app_name": "AI私教",
+    "entry_title": "今天练8分钟，阅读加口语",
+    "entry_sub": "一篇文章，读完就能开口说",
+    "entry_btn": "开始练习",
+    "entry_btn_continue": "继续上次的练习",
+    "loading": "正在准备内容…",
+    "thinking": "稍等，我在想怎么说更清楚",
+    "network_error": "网络断了，刚才那句我保留着，点重试继续",
+    "retry_btn": "重试",
+    "mic_permission": "需要麦克风权限才能练发音，去设置里打开",
+    "mic_off": "麦克风关了，打开后我们继续",
+    "silence_8s": "我在听，慢慢来",
+    "silence_15s": "想不出来可以先说中文，我帮你翻成英文",
+    "silence_30s": "我们先跳过这句，等会儿再回来",
+    "interrupt_hint": "你说，我在听",
+    "asr_fail": "这次没听清，再说一遍我就能接住",
+    "asr_fail_2": "换个位置说，或者先用文字回答",
+    "exit_confirm": "这次练习还没结束，退出后进度会保留，下次接着练",
+    "exit_yes": "退出",
+    "exit_no": "继续",
+    "pause": "暂停一下",
+    "resume": "继续",
+    "speed_slow": "语速调慢",
+    "replay": "再听一遍",
+    "hint": "给点提示",
+    "skip": "先跳过"
+  },
+
+  "states": {
+    "level_test": {
+      "ios_title": "定级测评",
+      "intro": "先做8道小题，我看看你现在适合从哪一级开始，不用紧张",
+      "intro_low_age": "先做几道小题，我看看你现在的水平，答不上来也没关系",
+      "q_prefix": "第{n}题",
+      "reading_task": "看这段短文，回答下面一个问题",
+      "speaking_task": "用英文说一说：{prompt}",
+      "encourage": "没关系，按你能想到的说",
+      "thinking_tip": "可以先想10秒再开口",
+      "finish": "测评完成，我看清楚了你的起点",
+      "result_title": "你的当前等级：{level}",
+      "result_reason": "依据是：{evidence}",
+      "result_strength": "你现在比较稳的是：{strength}",
+      "result_weak": "接下来重点补：{weakness}",
+      "result_next": "我们从一篇{level}难度的短文开始，读完再练口语",
+      "result_btn": "开始第一节课",
+      "retest": "重新测一次"
+    },
+
+    "reading": {
+      "ui_title": "阅读",
+      "enter": "这篇一共{n}段，我们一段一段来，遇到生词我帮你记下来",
+      "seg_title": "第{i}段",
+      "seg_show": "先自己读一遍，读完点「读完了」",
+      "word_card": "{word}　{pos}　{meaning}",
+      "word_added": "已加入你的生词本，之后会安排复习",
+      "word_known": "这个词你之前学过，还记得吗",
+      "ask": "这一段的重点是：{question}",
+      "ask_hint": "提示：往第{line}句看",
+      "answer_right": "对，就是这句说的意思",
+      "answer_partial": "方向对了，再补一点：{point}",
+      "answer_wrong": "我们再读一遍这句话：{sentence}",
+      "retell_prompt": "用你自己的话，说说这一段讲了什么，说两三句就够",
+      "retell_empty": "说一两句也行，说说这一段讲了谁、做了什么",
+      "seg_done": "这段过了，下一段",
+      "all_done": "全文读完，生词一共{count}个，接下来我们练口语",
+      "difficulty_down": "这段有点难，我把句子拆短一点再给你",
+      "btn_read_done": "读完了，回答问题",
+      "btn_retell": "我来复述",
+      "btn_words": "生词（{count}）"
+    },
+
+    "shadow_read": {
+      "ui_title": "跟读",
+      "enter": "现在练跟读，一次一句，跟着原音读，读不准也没关系",
+      "sentence": "第{i}/{n}句",
+      "listen_first": "先听一遍，再跟读",
+      "rec_start": "开始读",
+      "recording": "录音中…",
+      "rec_stop": "说完了",
+      "scoring": "正在听你的发音…",
+      "score_good": "这句很清楚，{highlight}",
+      "score_mid": "整体听得懂，{point}再调一下，我们再来一遍",
+      "score_low": "这句我们拆成两半读，先读前半句",
+      "tip_stress": "重音落在{syllable}上",
+      "tip_linking": "{word1}和{word2}连起来读，中间不要停",
+      "tip_final": "尾音不要拖太长",
+      "tip_vowel": "{vowel}这个音再短一点",
+      "tip_speed": "语速稍微快一点，跟上原音",
+      "retry_same": "再来一次，这次注意{point}",
+      "next": "下一句",
+      "pass": "这句可以了，继续",
+      "seg_done": "整段跟读完成，难点是{list}，一会儿对话里我会再带一遍",
+      "mini_badge": "发音稳定度：{level}",
+      "score_bands": [
+        {"min": 85, "key": "score_good", "auto_advance": true},
+        {"min": 70, "key": "score_mid", "auto_advance": false},
+        {"min": 50, "key": "score_low", "auto_advance": false},
+        {"min": 0, "key": "score_split", "auto_advance": false}
+      ],
+      "score_split": "这句我们拆开练，只读关键词",
+      "max_retry_per_sentence": 3
+    },
+
+    "speaking_convo": {
+      "ui_title": "口语对话",
+      "enter": "我们聊刚才那篇的主题：{topic}，你先说一句就行",
+      "open_q": "{question}",
+      "follow_up": "为什么这么想",
+      "follow_up_2": "能举个例子吗",
+      "praise": "这句表达很清楚",
+      "correct_one": "有一处可以更自然：{original}说成{better}更顺",
+      "recast": "我换种说法重复一下你的意思，你听听：{recast}",
+      "stuck": "卡住了就中英混着说，我帮你补英文",
+      "stuck_hint": "可以用这几个词起头：{words}",
+      "off_topic": "这个问题我们先记下来，课后可以聊，回到刚才的话题：{topic}",
+      "off_topic_2": "我先把这个记在笔记里，我们继续练口语",
+      "too_hard": "我把问题说得简单一点：{simpler}",
+      "too_easy": "那我问难一点：{harder}",
+      "time_up": "聊得不错，这一轮先到这，我给你看看这次的表现",
+      "btn_end": "结束对话，进入复盘",
+      "btn_hint": "给点提示",
+      "btn_translate": "帮我翻成英文",
+      "max_sentences_per_turn": 2,
+      "downgrade_after_silent_turns": 5
+    },
+
+    "review_summary": {
+      "ui_title": "本课复盘",
+      "enter": "这节课结束了，我给你梳理三件事",
+      "words_title": "这节课的生词（{count}）",
+      "words_more": "还有{count}个，都在生词本里",
+      "weak_title": "值得注意的一点",
+      "weak_body": "这节出现{n}次的问题是：{weakness}",
+      "weak_note": "不用一次改完，下次课我重点带这个",
+      "summary_title": "这节课你做到的事",
+      "summary_body": "读完一篇{level}短文，跟读{n}句，口语对话{n}轮，新增{n}个生词",
+      "next_title": "接下来",
+      "next_review": "现在复习这{n}个生词，大概{minute}分钟",
+      "next_new": "换一篇新文章，难度{level}",
+      "next_later": "先休息，明天提醒你复习",
+      "btn_review": "现在复习生词",
+      "btn_new": "换一篇新的",
+      "btn_later": "明天再练",
+      "parent_note": "家长可在周报里看到本节完整记录"
+    },
+
+    "fsrs_review": {
+      "ui_title": "生词复习",
+      "enter": "复习{n}个词，一次一个，答不出很正常，正好趁现在记住",
+      "q_en2cn": "{word}是什么意思",
+      "q_cn2en": "「{meaning}」用英文怎么说",
+      "q_cloze": "补全句子：{sentence_with_blank}",
+      "q_listen": "听发音，选出你听到的词",
+      "right": "对，就是这个意思",
+      "right_fast": "反应很快，这个词已经记住了",
+      "near": "意思接近了，标准答案是：{answer}",
+      "wrong": "这个先记下来：{word} = {meaning}，例句：{example}",
+      "wrong_soft": "现在没想起来不影响，等下我们再碰到一次",
+      "self_rate": "你觉得这个词记到什么程度了",
+      "rate_hard": "还没记住",
+      "rate_mid": "有点印象",
+      "rate_easy": "已经很熟",
+      "next_interval": "这个词下次会在{interval}之后出现",
+      "progress": "已复习{i}/{n}",
+      "done": "这批词复习完了，记住{n}个，{n}个下次再看",
+      "done_btn": "今天到这，明天见",
+      "done_again": "再练一组新的"
+    }
+  },
+
+  "transitions": {
+    "test2read": "测评结束，我们从这篇短文开始",
+    "read2shadow": "文章读完了，现在把这些句子读准",
+    "shadow2convo": "读得可以了，我们来真的聊两句",
+    "convo2review": "聊到这儿，我梳理一下这节课",
+    "review2fsrs": "先把这节课的生词过一遍",
+    "fsrs2read": "生词过完了，换一篇新的"
+  },
+
+  "fallback": {
+    "2wrong": "这道我们换个方式，先看提示",
+    "3wrong": "这题先跳过，我换一道更简单的",
+    "many_wrong": "今天状态可能不在最佳，我们把难度降一档，明天再练一次",
+    "too_hard": "我把难度调低一档，句子拆短，我们慢慢来",
+    "too_easy": "那我加点挑战，换难一点的素材",
+    "boring": "那我们换个题材，你更想聊什么类型的内容",
+    "low_mood": "先休息一下也行，今天做到这儿已经够了",
+    "off_topic": "这个我们课后聊，先把这轮练完",
+    "give_answer": "答案可以给你，但先自己试一次，试完我讲为什么",
+    "minor_mode": "已为家长开启练习记录同步，可在周报查看",
+    "llm_error": "刚才没接上，我把这句重说一遍"
+  },
+
+  "parent_report": {
+    "week_title": "本周练习记录",
+    "week_body": "本周完成{n}节课，阅读{n}篇，口语练习{n}分钟，新增生词{n}个，复习{n}次",
+    "week_focus": "本周集中出现的问题：{weakness}，下周会重点带练",
+    "week_stable": "表现比较稳定的部分：{strength}",
+    "week_note": "以上数据来自孩子实际完成的学习动作，未计入挂机时长",
+    "no_rank": "本报告不提供排名对比，只记录个人进度"
+  },
+
+  "ui_mapping": {
+    "level_test": {"header": "定级测评", "progress": "第{n}/8题", "primary_btn": "下一题", "secondary_btn": "跳过", "input": ["voice", "text"], "word_card": false, "exit_saves": false},
+    "reading": {"header": "阅读", "progress": "第{i}/{n}段", "primary_btn": "读完了，回答问题", "secondary_btn": ["生词", "再读一遍"], "input": ["voice", "text"], "word_card": true, "exit_saves": true},
+    "shadow_read": {"header": "跟读", "progress": "第{i}/{n}句", "primary_btn": "下一句", "secondary_btn": "再来一次", "input": ["voice"], "word_card": false, "exit_saves": true},
+    "speaking_convo": {"header": "口语对话", "progress": "第{n}轮", "primary_btn": "结束对话，进入复盘", "secondary_btn": ["提示", "翻译"], "input": ["voice"], "word_card": false, "exit_saves": true},
+    "review_summary": {"header": "本课复盘", "progress": null, "primary_btn": "现在复习生词", "secondary_btn": ["换一篇新的", "明天再练"], "input": ["click"], "word_card": true, "exit_saves": true},
+    "fsrs_review": {"header": "生词复习", "progress": "第{i}/{n}个", "primary_btn": "下一题", "secondary_btn": "再练一组", "input": ["click", "voice"], "word_card": true, "exit_saves": true}
+  }
+}
