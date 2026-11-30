@@ -32,8 +32,9 @@ import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
 import 'learning_dashboard_provider.dart';
 import 'widgets/today_activity_card.dart';
-import 'pad_home_screen.dart' show DailyRecommendSection, RecentCourses;
+import 'pad_home_screen.dart' show RecentCourses;
 import 'product_feedback_sheet.dart';
+import 'widgets/home_recommend_tab.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/home_config_product_cards.dart';
 
@@ -370,13 +371,13 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
             .map((ReadingIPlus1Match m) => m.doc)
-            .take(3)
+            .take(8)
             .toList(growable: false),
         orElse: () => const <ReadingDoc>[],
       );
       if (ranked.isNotEmpty) return ranked;
       // Fallback while lexicon loads: keep a short builtin slice.
-      return readingLibrary.builtin.take(3).toList(growable: false);
+      return readingLibrary.builtin.take(8).toList(growable: false);
     }();
     final Color bg = AppDesignTokens.softWhite;
     final Color surface = AppDesignTokens.appWhite;
@@ -384,14 +385,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     final Color muted = AppDesignTokens.textSecondary;
     final Color accent = AppDesignTokens.navAccent;
 
-    Widget section(Widget child, {Color? color}) => Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color ?? surface,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: child,
-    );
     Widget text(String value, double size, {bool bold = false, Color? color}) =>
         Text(
           value,
@@ -401,32 +394,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
             color: color ?? ink,
           ),
         );
-    final List<(String, String, IconData, String)> modules =
-        <(String, String, IconData, String)>[
-          ('国际音标', 'BBC跟读 + 基础练习', Icons.graphic_eq, '/courses/british-ipa'),
-          ('美式音标', '慢速跟读 · 20 音', Icons.record_voice_over_outlined, '/courses/american-ipa'),
-          ('自然拼读', 'Nessy跟读 + 基础练习', Icons.spellcheck, '/courses/phonics'),
-          ('应用语块', '整句学，直接用', Icons.chat_bubble_outline, '/learn/chunks'),
-          ('场景对话', '在情境里开口', Icons.forum_outlined, '/learn/dialogue'),
-          (
-            '核心口语9000句',
-            '151 情景课 · 跟读练习',
-            Icons.school_outlined,
-            '/courses/oral-core-9000',
-          ),
-        ];
-
-
-    final String pageTitle = switch (_homeTab) {
-      HomeInpageTab.study => '今日学习',
-      HomeInpageTab.recommend => '推荐',
-      HomeInpageTab.settings => '配置',
-    };
-    final String pageSubtitle = switch (_homeTab) {
-      HomeInpageTab.study => "Let's keep building your English edge.",
-      HomeInpageTab.recommend => '按水平推荐的视频、读物与课程',
-      HomeInpageTab.settings => "Let's keep building your English edge.",
-    };
+    const String pageSubtitle = "Let's keep building your English edge.";
     final List<ReadingDoc> readingCovers = () {
       final List<ReadingDoc> covers = <ReadingDoc>[];
       if (readingLibrary.continueDoc != null) {
@@ -515,47 +483,25 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                             ],
                           ),
                           const SizedBox(height: 10),
-                          if (_homeTab == HomeInpageTab.recommend) ...<Widget>[
-                            Text(
-                              pageTitle,
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                color: ink,
-                                height: 1.1,
-                              ),
+                          Text(
+                            '$greeting, $displayName!',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w900,
+                              color: ink,
+                              height: 1.15,
                             ),
-                            const SizedBox(height: 6),
-                            Text(
-                              pageSubtitle,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                height: 1.35,
-                                color: muted,
-                              ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            pageSubtitle,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
+                              color: muted,
                             ),
-                          ] else ...<Widget>[
-                            Text(
-                              '$greeting, $displayName!',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w900,
-                                color: ink,
-                                height: 1.15,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              pageSubtitle,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                height: 1.35,
-                                color: muted,
-                              ),
-                            ),
-                          ],
+                          ),
                         ],
                       ),
                     ),
@@ -712,121 +658,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const LearningActivityStatsCard(),
                             ],
                           HomeInpageTab.recommend => <Widget>[
-                              text('i+1 视频', 16, bold: true),
-                              const SizedBox(height: 8),
-                              text('按你的水平推荐', 12, color: muted),
-                              const SizedBox(height: 10),
-                              const DailyRecommendSection(limit: 6),
-                              const SizedBox(height: 20),
-                              text('i+1 书籍', 16, bold: true),
-                              const SizedBox(height: 8),
-                              if (articles.isEmpty)
-                                ListTile(
-                                  leading:
-                                      const Icon(Icons.auto_stories_outlined),
-                                  title: const Text('打开阅读书库'),
-                                  onTap: () => context.push('/reading'),
-                                ),
-                              for (final ReadingDoc article in articles)
-                                Card(
-                                  child: ListTile(
-                                    leading: const Icon(
-                                      Icons.auto_stories_outlined,
-                                    ),
-                                    title: Text(article.displayTitle),
-                                    subtitle: Text(
-                                      () {
-                                        final ReadingIPlus1Match? match =
-                                            iPlus1Async.asData?.value
-                                                .where(
-                                                  (ReadingIPlus1Match m) =>
-                                                      m.doc.id == article.id,
-                                                )
-                                                .firstOrNull;
-                                        if (match == null) {
-                                          return '${article.level} · ${article.wordCount} 词';
-                                        }
-                                        return '${match.band.labelCn} · ${match.rateLabel} · ${article.wordCount} 词';
-                                      }(),
-                                    ),
-                                    trailing: const Icon(Icons.chevron_right),
-                                    onTap: () => context.push(
-                                      '/reading/${Uri.encodeComponent(article.id)}',
-                                    ),
-                                  ),
-                                ),
-                              const SizedBox(height: 20),
-                              text('课程', 16, bold: true),
-                              const SizedBox(height: 4),
-                              text('原「技能模块」', 12, color: muted),
-                              const SizedBox(height: 12),
-                              LayoutBuilder(
-                                builder:
-                                    (BuildContext context, BoxConstraints c) =>
-                                        Wrap(
-                                  spacing: 12,
-                                  runSpacing: 12,
-                                  children: <Widget>[
-                                    for (final (
-                                          String,
-                                          String,
-                                          IconData,
-                                          String
-                                        ) m in modules)
-                                      SizedBox(
-                                        width: (c.maxWidth - 12) / 2,
-                                        child: InkWell(
-                                          onTap: () => context.push(m.$4),
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          child: section(
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: <Widget>[
-                                                Icon(m.$3, color: accent),
-                                                const SizedBox(height: 10),
-                                                text(m.$1, 15, bold: true),
-                                                text(m.$2, 11, color: muted),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              InkWell(
-                                onTap: () => context.push('/peer-oral'),
-                                child: section(
-                                  Row(
-                                    children: <Widget>[
-                                      Icon(
-                                        Icons.record_voice_over_outlined,
-                                        size: 28,
-                                        color: accent,
-                                      ),
-                                      const SizedBox(width: 14),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            text('真人口语', 16, bold: true),
-                                            text(
-                                              '话题房间 · 邀请 · AI改写',
-                                              11,
-                                              color: muted,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Icon(Icons.chevron_right, color: accent),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                              HomeRecommendTabBody(books: articles),
                             ],
                           HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),
