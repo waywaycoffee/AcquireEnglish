@@ -800,7 +800,7 @@ class _ChannelStrip extends StatelessWidget {
     required this.onYoutube,
   });
 
-  /// 频道书架 › — opens the legacy shelf hub (not the active 「精选」 tab).
+  /// 频道书架 › — pushed overlay (must not flip home to legacy tabs).
   final VoidCallback onOpenShelfHub;
   final VoidCallback onBilibili;
   final VoidCallback onYoutube;

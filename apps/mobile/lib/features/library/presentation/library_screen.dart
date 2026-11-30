@@ -73,6 +73,7 @@ import 'widgets/course_resource_directory_dialog.dart';
 import 'widgets/library_course_card.dart';
 import 'widgets/library_course_list_item.dart';
 import 'widgets/library_feed_card.dart';
+import 'widgets/video_channel_shelf_page.dart';
 import 'widgets/video_channel_tabs.dart';
 import 'widgets/video_home_categories_view.dart';
 
@@ -275,6 +276,86 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           builder: (_) => YoutubeBrowseScreen(
             onSelectVideo: _selectRemoteVideo,
             isInTodayPlan: _isWatchUrlInTodayPlan,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _pushDramaHub() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => DramaHubScreen(
+            onSelectCourse: widget.selectForStudy ? _selectCourse : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _pushDubbingHub() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => const DubClipHub(),
+        ),
+      ),
+    );
+  }
+
+  /// 「频道书架」— push overlay; never flip [showVideoHome] to legacy tabs.
+  void _pushChannelShelf() {
+    final List<LibraryCourseData> courses = ref.read(libraryCatalogProvider);
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => VideoChannelShelfPage(
+            courses: courses,
+            onOpenCourse: (LibraryCourseData course) {
+              Navigator.of(context).pop();
+              if (!mounted) return;
+              final List<LibraryEpisodeItem> playable = course.episodes
+                  .where((LibraryEpisodeItem e) => !e.videoMissing)
+                  .toList();
+              if (playable.isEmpty) {
+                setState(() {
+                  selectedCourse = course;
+                  showDetail = true;
+                });
+                return;
+              }
+              unawaited(_openEpisodeForLearning(course, playable.first));
+            },
+            onOpenBilibili: () {
+              Navigator.of(context).pop();
+              if (!mounted) return;
+              _pushEnglishBrowse();
+            },
+            onOpenYoutube: () {
+              Navigator.of(context).pop();
+              if (!mounted) return;
+              _pushYoutubeBrowse();
+            },
+            onOpenDrama: () {
+              Navigator.of(context).pop();
+              if (!mounted) return;
+              _pushDramaHub();
+            },
+            onOpenDubbing: widget.selectForStudy
+                ? null
+                : () {
+                    Navigator.of(context).pop();
+                    if (!mounted) return;
+                    _pushDubbingHub();
+                  },
+            onOpenFiles: widget.selectForStudy
+                ? null
+                : () {
+                    Navigator.of(context).pop();
+                    if (!mounted) return;
+                    context.push(LocalFilesHubScreen.route);
+                  },
           ),
         ),
       ),
@@ -776,7 +857,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             : showDetail || !roomyTopBar
             ? null
             : showVideoHome
-            ? '每日精选横滑 · 点更多进频道书架'
+            ? '精选推荐 · 频道书架进片库与频道'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -1693,7 +1774,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   _pushEnglishBrowse();
                 }
               },
-              onOpenShelves: () => setState(() => showVideoHome = false),
+              onOpenShelves: _pushChannelShelf,
               onSearch: _pushEnglishBrowse,
               onOpenFiles: widget.selectForStudy
                   ? null
