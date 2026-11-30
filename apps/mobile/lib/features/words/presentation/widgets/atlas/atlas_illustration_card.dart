@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/presentation/pad/app_design_tokens.dart';
+import 'atlas_media_index.dart';
 import 'atlas_media_urls.dart';
 
 /// Square illustration word card inspired by Word Atlas (词光).
 ///
 /// Shows remote WebP art when [imageUrl] is set; otherwise a typographic plate.
 /// On load failure, walks [atlasMediaUrlCandidates] before falling back.
-class AtlasIllustrationCard extends StatefulWidget {
+class AtlasIllustrationCard extends ConsumerStatefulWidget {
   const AtlasIllustrationCard({
     required this.word,
     this.imageUrl = '',
@@ -34,10 +36,12 @@ class AtlasIllustrationCard extends StatefulWidget {
   final VoidCallback? onTap;
 
   @override
-  State<AtlasIllustrationCard> createState() => _AtlasIllustrationCardState();
+  ConsumerState<AtlasIllustrationCard> createState() =>
+      _AtlasIllustrationCardState();
 }
 
-class _AtlasIllustrationCardState extends State<AtlasIllustrationCard> {
+class _AtlasIllustrationCardState
+    extends ConsumerState<AtlasIllustrationCard> {
   static const List<Color> _hues = <Color>[
     Color(0xFFC4573A),
     Color(0xFF7F9B77),
@@ -56,18 +60,32 @@ class _AtlasIllustrationCardState extends State<AtlasIllustrationCard> {
     return _hues[idx];
   }
 
+  void _rebuildCandidates() {
+    final String resolved = resolveAtlasImageUrl(
+      lemma: widget.word,
+      fallback: widget.imageUrl,
+      index: ref.read(atlasImageIndexProvider),
+    );
+    _candidates = atlasMediaUrlCandidates(resolved);
+    _index = 0;
+  }
+
   @override
   void initState() {
     super.initState();
-    _candidates = atlasMediaUrlCandidates(widget.imageUrl);
+    _candidates = const <String>[];
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(_rebuildCandidates);
+    });
   }
 
   @override
   void didUpdateWidget(covariant AtlasIllustrationCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.imageUrl != widget.imageUrl) {
-      _candidates = atlasMediaUrlCandidates(widget.imageUrl);
-      _index = 0;
+    if (oldWidget.imageUrl != widget.imageUrl ||
+        oldWidget.word != widget.word) {
+      _rebuildCandidates();
     }
   }
 
@@ -97,6 +115,8 @@ class _AtlasIllustrationCardState extends State<AtlasIllustrationCard> {
                   _candidates[_index],
                   key: ValueKey<String>(_candidates[_index]),
                   fit: BoxFit.cover,
+                  headers: kAtlasImageHeaders,
+                  filterQuality: FilterQuality.medium,
                   errorBuilder: (_, __, ___) {
                     if (_index + 1 < _candidates.length) {
                       WidgetsBinding.instance.addPostFrameCallback((_) {

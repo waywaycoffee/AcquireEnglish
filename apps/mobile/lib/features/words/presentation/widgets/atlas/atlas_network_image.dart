@@ -52,6 +52,8 @@ class _AtlasNetworkImageState extends State<AtlasNetworkImage> {
       _candidates[_index],
       key: ValueKey<String>(_candidates[_index]),
       fit: widget.fit,
+      headers: kAtlasImageHeaders,
+      filterQuality: FilterQuality.medium,
       errorBuilder: (_, __, ___) {
         if (_index + 1 < _candidates.length) {
           WidgetsBinding.instance.addPostFrameCallback((_) {

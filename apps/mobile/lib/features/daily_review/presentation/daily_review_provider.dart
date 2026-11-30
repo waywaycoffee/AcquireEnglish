@@ -149,18 +149,28 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
   final Map<String, String> bookLabelByLemma = <String, String>{};
   final Map<String, SyllabusWord> atlasByLemma = <String, SyllabusWord>{};
   final Map<String, String> atlasBadgeByLemma = <String, String>{};
+  // Labels come from books in today's review set…
   for (final SyllabusBook book in syllabusBooksForReview) {
     final String label = '${book.title} · ${book.examTag}';
+    for (final SyllabusWord entry in book.words) {
+      final String lemma = normalizeWord(entry.word);
+      bookLabelByLemma.putIfAbsent(lemma, () => label);
+    }
+  }
+  // …but illustrations must come from *any* downloaded Word Atlas / illustrated
+  // book. Otherwise favorite cards stay blank when active book is 高考核心.
+  for (final SyllabusBook book in syllabus.imported) {
     final bool isAtlas = book.id.startsWith('word_atlas');
     final String badge = isAtlas
         ? '插画词书'
         : (book.title.trim().isNotEmpty ? book.title.trim() : book.examTag);
     for (final SyllabusWord entry in book.words) {
+      if (!(isAtlas || entry.hasIllustration)) continue;
       final String lemma = normalizeWord(entry.word);
-      bookLabelByLemma.putIfAbsent(lemma, () => label);
-      if (isAtlas || entry.hasIllustration) {
-        atlasByLemma.putIfAbsent(lemma, () => entry);
-        atlasBadgeByLemma.putIfAbsent(lemma, () => badge);
+      if (lemma.isEmpty || entry.imageUrl.trim().isEmpty) continue;
+      if (isAtlas || !atlasByLemma.containsKey(lemma)) {
+        atlasByLemma[lemma] = entry;
+        atlasBadgeByLemma[lemma] = badge;
       }
     }
   }
@@ -218,13 +228,34 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
                 ? '情景记忆 · ${entry.word}'
                 : '词书 · ${book.title} · ${book.examTag}',
             origin: isSceneMemoryBookId(book.id) ? 'scene_memory' : 'syllabus',
-            imageUrl: entry.imageUrl,
-            exampleEn: entry.example,
-            exampleZh: entry.exampleZh,
-            audioUrl: entry.preferredAudioUrl,
-            levelLabel: entry.cefr.trim(),
-            bookBadgeTitle: book.id.startsWith('word_atlas')
-                ? '插画词书'
+            imageUrl: () {
+              final String own = entry.imageUrl.trim();
+              if (own.isNotEmpty) return own;
+              return atlasByLemma[normalizeWord(entry.word)]?.imageUrl.trim() ??
+                  '';
+            }(),
+            exampleEn: entry.example.isNotEmpty
+                ? entry.example
+                : (atlasByLemma[normalizeWord(entry.word)]?.example ?? ''),
+            exampleZh: entry.exampleZh.isNotEmpty
+                ? entry.exampleZh
+                : (atlasByLemma[normalizeWord(entry.word)]?.exampleZh ?? ''),
+            audioUrl: entry.preferredAudioUrl.isNotEmpty
+                ? entry.preferredAudioUrl
+                : (atlasByLemma[normalizeWord(entry.word)]?.preferredAudioUrl ??
+                    ''),
+            levelLabel: entry.cefr.trim().isNotEmpty
+                ? entry.cefr.trim()
+                : (atlasByLemma[normalizeWord(entry.word)]?.cefr.trim() ?? ''),
+            bookBadgeTitle: book.id.startsWith('word_atlas') ||
+                    (entry.imageUrl.trim().isNotEmpty ||
+                        atlasByLemma.containsKey(normalizeWord(entry.word)))
+                ? (book.id.startsWith('word_atlas')
+                    ? '插画词书'
+                    : (atlasBadgeByLemma[normalizeWord(entry.word)] ??
+                        (book.title.trim().isNotEmpty
+                            ? book.title.trim()
+                            : book.examTag)))
                 : (book.title.trim().isNotEmpty
                     ? book.title.trim()
                     : book.examTag),
