@@ -379,8 +379,12 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
           speaking: _speaking,
           onReveal: () {},
           showRevealControls: false,
-          tabViewHeight: 360,
+          tabViewHeight: 440,
           ipa: entry?.phonetic.trim() ?? '',
+          cefr: entry?.level?.trim() ?? '',
+          shadowingStatLabel: source.hasLearnedEncounter
+              ? '跟读场景 · ${source.sourceLabel}'
+              : '',
           onSpeakWord: () => _play(source.question),
           onSpeakWordLocale: (String locale) =>
               _play(source.question, language: locale),
@@ -397,13 +401,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               word: source.question,
             ),
           ),
+          onAssessPronunciation: () =>
+              unawaited(_assess(source.question, spelling: false)),
+          onSpellPractice: () => unawaited(_spell(meaning)),
           letterCase: letterCase,
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () => _assess(source.question, spelling: false),
-          icon: const Icon(Icons.mic_none_rounded),
-          label: const Text('跟读打分'),
         ),
         if (identical(source, words.last))
           FilledButton(

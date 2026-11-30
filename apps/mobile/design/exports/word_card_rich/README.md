@@ -2,7 +2,7 @@
 
 Pencil 源文件：`apps/mobile/design/word_card_rich.pen`（5 帧：精讲 / 例句影视 / 词根联想 / 拼读 / 片段播放中）。
 
-导出预览（AI 高保真 mock，待视觉确认后再实现 Flutter）：
+导出预览（实现标准；Flutter 已按 01 壳层 + 各帧内容区落地）：
 
 | 文件 | 说明 |
 |------|------|

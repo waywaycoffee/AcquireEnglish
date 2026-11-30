@@ -43,7 +43,7 @@ void main() {
     WidgetTester tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(400, 1200);
+    tester.view.physicalSize = const Size(400, 1400);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
@@ -79,21 +79,15 @@ void main() {
     );
     await tester.pump();
 
-    for (final String label in RichWordCardPanel.tabLabels) {
-      expect(
-        find.byKey(Key('rich-word-tab-$label')),
-        findsOneWidget,
-      );
-    }
     expect(find.byKey(const Key('daily-review-reveal')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('revealed rich card shows encounter strip labels', (
+  testWidgets('revealed rich card matches design shell and tab labels', (
     WidgetTester tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(400, 1200);
+    tester.view.physicalSize = const Size(400, 1600);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
@@ -121,15 +115,27 @@ void main() {
           onSpeakText: (_) async {},
           onLaunchClip: () {},
           letterCase: 'sentence',
+          cefr: 'B2',
+          nextReviewLabel: '下次复习约 2 天后',
+          shadowingStatLabel: '跟读场景 · 爱快英语',
         ),
         overrides: _baseOverrides(),
       ),
     );
     await tester.pump();
 
-    expect(find.text('原句'), findsWidgets);
-    expect(find.text('来源'), findsWidgets);
+    expect(find.text('forest'), findsWidgets);
+    expect(find.text('插画词书'), findsOneWidget);
+    expect(find.text('B2'), findsOneWidget);
+    expect(find.text('英 UK'), findsOneWidget);
+    expect(find.text('美 US'), findsOneWidget);
+    for (final String label in RichWordCardPanel.tabLabels) {
+      expect(find.byKey(Key('rich-word-tab-$label')), findsOneWidget);
+    }
+    expect(find.text('记忆精讲'), findsOneWidget);
     expect(find.textContaining('爱快英语'), findsWidgets);
+    expect(find.text('原句'), findsWidgets);
+    expect(find.textContaining('来源'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

@@ -359,10 +359,11 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                     speaking: _speakingText != null,
                     onReveal: () {},
                     showRevealControls: false,
-                    tabViewHeight: 320,
+                    tabViewHeight: 420,
                     ipa: offline?.phonetic.trim() ??
                         _publicEntry?.phonetic.trim() ??
                         '',
+                    cefr: entry.cefr?.trim() ?? '',
                     onSpeakWord: () => _speak(entry.word),
                     onSpeakWordLocale: (String locale) => _speakLocale(
                       entry.word,

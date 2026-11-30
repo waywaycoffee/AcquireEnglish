@@ -1834,6 +1834,16 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   ),
                 ),
                 letterCase: letterCase,
+                nextReviewLabel: record.card.due.isAfter(now)
+                    ? '下次复习约 ${_formatReviewDelay(record.card.due, now)}'
+                    : '已到期，尽快复习',
+                shadowingStatLabel: source.hasLearnedEncounter
+                    ? '跟读场景 · ${source.sourceLabel.trim().isEmpty ? '爱快英语' : source.sourceLabel}'
+                    : '',
+                onAssessPronunciation: () => unawaited(
+                  _openSpeakAssessment(source, record),
+                ),
+                tabViewHeight: fillViewport && compactPhone ? 380 : 420,
                 onSpeakWordLocale: (String locale) => _playWordLocale(
                   source,
                   locale,
@@ -2331,6 +2341,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   record: record,
                   now: now,
                   practice: false,
+                  designRich: richWordCard,
                 ),
                 const SizedBox(height: 6),
                 const Text(
@@ -2401,6 +2412,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
               now: now,
               practice: widget.practice,
               speakHints: speakStage,
+              designRich: richWordCard && !speakStage,
             ),
             const SizedBox(height: 4),
             const Text(
@@ -2695,34 +2707,79 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     required DateTime now,
     required bool practice,
     bool speakHints = false,
+    bool designRich = false,
   }) {
     final List<(fsrs.Rating, String, String, Color)> options =
         <(fsrs.Rating, String, String, Color)>[
       (
         fsrs.Rating.again,
         speakHints ? '跟读困难' : '忘记',
-        speakHints ? '读不准或读不出' : '没想起来',
-        ReviewRecallTheme.rateAgain,
+        speakHints
+            ? '读不准或读不出'
+            : (designRich ? '再次学习' : '没想起来'),
+        designRich
+            ? const Color(0xFFE53935)
+            : ReviewRecallTheme.rateAgain,
       ),
       (
         fsrs.Rating.hard,
-        speakHints ? '勉强过关' : '吃力',
-        speakHints ? '能读但吃力' : '想了很久',
-        ReviewRecallTheme.rateHard,
+        speakHints ? '勉强过关' : (designRich ? '模糊' : '吃力'),
+        speakHints
+            ? '能读但吃力'
+            : (designRich
+                ? _formatReviewDelay(
+                    record.scheduledCard(fsrs.Rating.hard, now).due,
+                    now,
+                  )
+                : '想了很久'),
+        designRich
+            ? const Color(0xFFFFB300)
+            : ReviewRecallTheme.rateHard,
       ),
       (
         fsrs.Rating.good,
         speakHints ? '跟读顺利' : '记得',
-        speakHints ? '基本正确' : '能独立回忆',
-        ReviewRecallTheme.rateGood,
+        speakHints
+            ? '基本正确'
+            : (designRich
+                ? '约 ${_formatReviewDelay(record.scheduledCard(fsrs.Rating.good, now).due, now)}'
+                : '能独立回忆'),
+        designRich
+            ? AppDesignTokens.brandGreen
+            : ReviewRecallTheme.rateGood,
       ),
       (
         fsrs.Rating.easy,
-        speakHints ? '很流利' : '很轻松',
-        speakHints ? '发音清晰' : '几乎不费力',
-        ReviewRecallTheme.rateEasy,
+        speakHints ? '很流利' : (designRich ? '掌握' : '很轻松'),
+        speakHints
+            ? '发音清晰'
+            : (designRich
+                ? '约 ${_formatReviewDelay(record.scheduledCard(fsrs.Rating.easy, now).due, now)}'
+                : '几乎不费力'),
+        designRich
+            ? const Color(0xFF1CB0F6)
+            : ReviewRecallTheme.rateEasy,
       ),
     ];
+    if (designRich && !speakHints) {
+      return Row(
+        children: <Widget>[
+          for (int i = 0; i < options.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              child: _RichFsrsTile(
+                rating: options[i].$1,
+                label: options[i].$2,
+                subtitle: options[i].$3,
+                color: options[i].$4,
+                enabled: !_saving,
+                onTap: () => _grade(source, record, options[i].$1),
+              ),
+            ),
+          ],
+        ],
+      );
+    }
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double gap = 8;
@@ -3875,6 +3932,67 @@ class _MicroReviewActiveCard extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+class _RichFsrsTile extends StatelessWidget {
+  const _RichFsrsTile({
+    required this.rating,
+    required this.label,
+    required this.subtitle,
+    required this.color,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final fsrs.Rating rating;
+  final String label;
+  final String subtitle;
+  final Color color;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color.withValues(alpha: enabled ? 0.92 : 0.4),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        key: Key('daily-review-rate-${rating.name}'),
+        onTap: enabled ? onTap : null,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          child: Column(
+            children: <Widget>[
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFFFFFFFF),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFFFFFFFF).withValues(alpha: 0.88),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
