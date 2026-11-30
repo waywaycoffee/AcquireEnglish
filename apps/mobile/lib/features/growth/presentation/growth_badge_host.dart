@@ -48,7 +48,7 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
                 .read(growthBadgeControllerProvider.notifier)
                 .markCelebrated(active.id);
             if (mounted && action == 'wall') {
-              router.go('${AppNavDestination.growth.route}?badges=1');
+              router.go('/growth/badges');
             }
           } finally {
             _celebrationBusy = false;

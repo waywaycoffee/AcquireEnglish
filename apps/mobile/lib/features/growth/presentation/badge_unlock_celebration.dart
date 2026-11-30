@@ -16,7 +16,7 @@ Future<String> showBadgeUnlockCelebration(
     context: context,
     barrierDismissible: false,
     barrierLabel: 'badge-unlock',
-    barrierColor: Colors.black.withValues(alpha: 0.72),
+    barrierColor: Colors.black.withValues(alpha: 0.78),
     transitionDuration: const Duration(milliseconds: 280),
     pageBuilder: (
       BuildContext dialogContext,
@@ -108,11 +108,21 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Text(
-                      '✦ 勋章点亮 ✦',
+                      '✦ BADGE UNLOCKED ✦',
                       style: TextStyle(
                         color: AppDesignTokens.brandGreen,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 1.2,
+                        letterSpacing: 1.4,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'AcquireEnglish',
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -121,8 +131,8 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       builder: (BuildContext context, Widget? child) {
                         final double glow = 0.35 + (_pulse.value * 0.35);
                         return Container(
-                          width: 128,
-                          height: 128,
+                          width: 136,
+                          height: 136,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
@@ -146,7 +156,7 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       },
                       child: Icon(
                         badge.icon,
-                        size: 56,
+                        size: 58,
                         color: AppDesignTokens.onAccent,
                       ),
                     ),
@@ -164,23 +174,28 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
-                        fontSize: 24,
+                        fontSize: 26,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      '${badge.description}已点亮',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        height: 1.35,
+                    Text.rich(
+                      TextSpan(
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          height: 1.35,
+                        ),
+                        children: <InlineSpan>[
+                          TextSpan(text: badge.description),
+                          const TextSpan(text: '已点亮'),
+                        ],
                       ),
+                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 22),
                     SizedBox(
                       width: double.infinity,
-                      child: FilledButton(
+                      child: FilledButton.icon(
                         style: FilledButton.styleFrom(
                           backgroundColor: AppDesignTokens.brandGreen,
                           foregroundColor: AppDesignTokens.onAccent,
@@ -190,18 +205,29 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                           ),
                         ),
                         onPressed: widget.onContinue,
-                        child: const Text('继续学习'),
+                        icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                        label: const Text('继续学习'),
                       ),
                     ),
                     const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: widget.onOpenWall,
-                      child: Text(
-                        '查看勋章墙',
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w700,
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppDesignTokens.textPrimary,
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
+                        onPressed: widget.onOpenWall,
+                        icon: Icon(
+                          Icons.military_tech_outlined,
+                          color: AppDesignTokens.brandGreen,
+                          size: 18,
+                        ),
+                        label: const Text('查看勋章墙'),
                       ),
                     ),
                   ],

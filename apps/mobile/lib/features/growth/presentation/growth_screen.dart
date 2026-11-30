@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../learner_model/presentation/skill_progress_panel.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
@@ -20,7 +19,6 @@ class GrowthScreen extends ConsumerStatefulWidget {
 }
 
 class _GrowthScreenState extends ConsumerState<GrowthScreen> {
-  GrowthBadgeCategory? _category;
   final GlobalKey _badgeKey = GlobalKey();
   bool _paintReady = false;
 
@@ -32,27 +30,22 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
       setState(() => _paintReady = true);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _scrollBadgesIntoView();
+        _openBadgesIfRequested();
       });
     });
   }
 
-  void _scrollBadgesIntoView() {
-      try {
-        final String? badges =
-            GoRouterState.of(context).uri.queryParameters['badges'];
-        if (badges != '1') return;
-        final BuildContext? target = _badgeKey.currentContext;
-        if (target != null) {
-          Scrollable.ensureVisible(
-            target,
-            duration: const Duration(milliseconds: 280),
-            curve: Curves.easeOut,
-          );
-        }
-      } catch (_) {
-        // Tests may mount GrowthScreen without GoRouter.
+  void _openBadgesIfRequested() {
+    try {
+      final String? badges =
+          GoRouterState.of(context).uri.queryParameters['badges'];
+      if (badges == '1') {
+        context.go('/growth/badges');
+        return;
       }
+    } catch (_) {
+      // Tests may mount GrowthScreen without GoRouter.
+    }
   }
 
   @override
@@ -68,6 +61,7 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
         ref.watch(growthBadgeControllerProvider);
     return PadScaffold(
       currentDestination: AppNavDestination.growth,
+      backgroundColor: AppDesignTokens.softWhite,
       topBar: PadTopBar(
         title: '成长',
         description: '看投入与收获，水平另算',
@@ -103,30 +97,25 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       _WeekHero(growth: growth),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
                       _PreferenceCard(shares: growth.moduleShares),
-                      const SizedBox(height: 16),
-                      _VocabMasteryCard(growth: growth),
-                      const SizedBox(height: 16),
-                      _HarvestRow(growth: growth),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
+                      _HarvestCard(growth: growth),
+                      const SizedBox(height: 14),
                       KeyedSubtree(
                         key: _badgeKey,
-                        child: _BadgeWall(
+                        child: _BadgePreview(
                           litCount: badgeState.litCount,
                           total: badgeState.badges.length,
-                          category: _category,
-                          badges: _category == null
-                              ? badgeState.badges
-                              : badgeState.byCategory(_category!),
-                          onCategory: (GrowthBadgeCategory? value) {
-                            setState(() => _category = value);
-                          },
+                          badges: badgeState.badges.take(5).toList(),
+                          onOpenWall: () => context.push('/growth/badges'),
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      const SkillProgressPanel(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
+                      _LevelGoalCard(
+                        onSetGoal: () => context.push('/learning-goal'),
+                      ),
+                      const SizedBox(height: 14),
                       _StickinessStrip(growth: growth),
                       const SizedBox(height: 12),
                       TextButton(
@@ -152,6 +141,38 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
   }
 }
 
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.icon,
+    required this.title,
+    this.trailing,
+  });
+
+  final IconData icon;
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Icon(icon, size: 18, color: AppDesignTokens.brandGreen),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+          ),
+        ),
+        const Spacer(),
+        if (trailing != null) trailing!,
+      ],
+    );
+  }
+}
+
 class _WeekHero extends StatelessWidget {
   const _WeekHero({required this.growth});
 
@@ -161,7 +182,7 @@ class _WeekHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final int maxMinutes = growth.weekDays
         .map((GrowthDayMinutes d) => d.minutes)
-        .fold<int>(1, (int a, int b) => a > b ? a : b);
+        .fold<int>(60, (int a, int b) => a > b ? a : b);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(
@@ -172,14 +193,19 @@ class _WeekHero extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            '本周投入',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontWeight: FontWeight.w700,
+          _SectionHeader(
+            icon: Icons.schedule_rounded,
+            title: '本周投入',
+            trailing: Text(
+              '7 天总计',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
@@ -187,7 +213,7 @@ class _WeekHero extends StatelessWidget {
                 '${growth.weekTotalMinutes}',
                 style: TextStyle(
                   color: AppDesignTokens.textPrimary,
-                  fontSize: 40,
+                  fontSize: 42,
                   fontWeight: FontWeight.w900,
                   height: 1,
                 ),
@@ -204,60 +230,84 @@ class _WeekHero extends StatelessWidget {
                   ),
                 ),
               ),
-              const Spacer(),
-              Text(
-                '累计 ${growth.totalStudyMinutes} 分钟',
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 12,
-                ),
-              ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           SizedBox(
-            height: 96,
+            height: 120,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                for (final GrowthDayMinutes day in growth.weekDays)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Expanded(
-                            child: Align(
-                              alignment: Alignment.bottomCenter,
-                              child: FractionallySizedBox(
-                                heightFactor: (day.minutes / maxMinutes)
-                                    .clamp(0.06, 1.0),
-                                widthFactor: 1,
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: day.minutes > 0
-                                        ? AppDesignTokens.brandGreen
-                                        : AppDesignTokens.softGray,
-                                    borderRadius: BorderRadius.circular(8),
+                SizedBox(
+                  width: 28,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      for (final int tick in <int>[
+                        maxMinutes,
+                        (maxMinutes / 2).round(),
+                        0,
+                      ])
+                        Text(
+                          '$tick',
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      for (final GrowthDayMinutes day in growth.weekDays)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: <Widget>[
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: FractionallySizedBox(
+                                      heightFactor: day.minutes <= 0
+                                          ? 0.05
+                                          : (day.minutes / maxMinutes)
+                                              .clamp(0.08, 1.0),
+                                      widthFactor: 1,
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          color: day.minutes > 0
+                                              ? AppDesignTokens.brandGreen
+                                              : AppDesignTokens.softGray,
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  day.weekdayLabel,
+                                  style: TextStyle(
+                                    color: AppDesignTokens.textSecondary,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            day.weekdayLabel,
-                            style: TextStyle(
-                              color: AppDesignTokens.textSecondary,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                        ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),
@@ -272,10 +322,17 @@ class _PreferenceCard extends StatelessWidget {
 
   final List<GrowthModuleShare> shares;
 
+  IconData _iconFor(String label) => switch (label) {
+        '视频' => Icons.play_circle_outline_rounded,
+        '阅读' => Icons.menu_book_outlined,
+        '背词' => Icons.checklist_rounded,
+        _ => Icons.more_horiz_rounded,
+      };
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
         borderRadius: BorderRadius.circular(18),
@@ -284,28 +341,22 @@ class _PreferenceCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            '学习偏好',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
-            ),
+          const _SectionHeader(
+            icon: Icons.pie_chart_outline_rounded,
+            title: '学习偏好',
           ),
-          const SizedBox(height: 4),
-          Text(
-            '按模块分钟占比，不代表英语水平',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           for (final GrowthModuleShare share in shares) ...<Widget>[
             Row(
               children: <Widget>[
+                Icon(
+                  _iconFor(share.label),
+                  size: 18,
+                  color: AppDesignTokens.brandGreen,
+                ),
+                const SizedBox(width: 8),
                 SizedBox(
-                  width: 40,
+                  width: 36,
                   child: Text(
                     share.label,
                     style: TextStyle(
@@ -320,7 +371,7 @@ class _PreferenceCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
                       value: share.ratio.clamp(0.0, 1.0),
-                      minHeight: 8,
+                      minHeight: 10,
                       backgroundColor: AppDesignTokens.softGray,
                       color: AppDesignTokens.brandGreen,
                     ),
@@ -328,20 +379,20 @@ class _PreferenceCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 SizedBox(
-                  width: 52,
+                  width: 40,
                   child: Text(
-                    '${share.minutes}分',
+                    '${(share.ratio * 100).round()}%',
                     textAlign: TextAlign.right,
                     style: TextStyle(
                       color: AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
                       fontSize: 12,
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
           ],
         ],
       ),
@@ -349,94 +400,101 @@ class _PreferenceCard extends StatelessWidget {
   }
 }
 
-class _VocabMasteryCard extends StatelessWidget {
-  const _VocabMasteryCard({required this.growth});
+class _HarvestCard extends StatelessWidget {
+  const _HarvestCard({required this.growth});
 
   final UserGrowth growth;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppDesignTokens.borderGray),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            '词汇掌握',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
+          const _SectionHeader(
+            icon: Icons.emoji_events_outlined,
+            title: '收获',
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
           Row(
             children: <Widget>[
               Expanded(
-                child: _StatTile(
-                  label: '主动词汇',
-                  value: '${growth.activeVocabCount}',
+                child: _HarvestStat(
+                  icon: Icons.menu_book_outlined,
+                  value: '${growth.totalSavedWords}',
+                  label: '学会单词',
                 ),
               ),
-              const SizedBox(width: 10),
+              Container(
+                width: 1,
+                height: 48,
+                color: AppDesignTokens.borderGray,
+              ),
               Expanded(
-                child: _StatTile(
-                  label: '被动词汇',
-                  value: '${growth.passiveVocabCount}',
+                child: _HarvestStat(
+                  icon: Icons.chrome_reader_mode_outlined,
+                  value: '${growth.totalArticlesRead}',
+                  label: '读文章',
+                ),
+              ),
+              Container(
+                width: 1,
+                height: 48,
+                color: AppDesignTokens.borderGray,
+              ),
+              Expanded(
+                child: _HarvestStat(
+                  icon: Icons.local_fire_department_rounded,
+                  value: '${growth.streakDays}',
+                  label: '连续打卡',
                 ),
               ),
             ],
           ),
-          if (growth.thoroughMasteredCount > 0) ...<Widget>[
-            const SizedBox(height: 8),
-            Text(
-              '深度掌握 ${growth.thoroughMasteredCount} 词',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
         ],
       ),
     );
   }
 }
 
-class _HarvestRow extends StatelessWidget {
-  const _HarvestRow({required this.growth});
+class _HarvestStat extends StatelessWidget {
+  const _HarvestStat({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
-  final UserGrowth growth;
+  final IconData icon;
+  final String value;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: <Widget>[
-        Expanded(
-          child: _StatTile(
-            label: '学会单词',
-            value: '${growth.totalSavedWords}',
+        Icon(icon, size: 18, color: AppDesignTokens.brandGreen),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
           ),
         ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _StatTile(
-            label: '读了文章',
-            value: '${growth.totalArticlesRead}',
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _StatTile(
-            label: '连续打卡',
-            value: '${growth.streakDays}',
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: TextStyle(
+            color: AppDesignTokens.textSecondary,
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ],
@@ -444,37 +502,126 @@ class _HarvestRow extends StatelessWidget {
   }
 }
 
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.label, required this.value});
+class _BadgePreview extends StatelessWidget {
+  const _BadgePreview({
+    required this.litCount,
+    required this.total,
+    required this.badges,
+    required this.onOpenWall,
+  });
 
-  final String label;
-  final String value;
+  final int litCount;
+  final int total;
+  final List<GrowthBadgeView> badges;
+  final VoidCallback onOpenWall;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppDesignTokens.borderGray),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            value,
-            style: TextStyle(
-              color: AppDesignTokens.brandGreen,
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
+          _SectionHeader(
+            icon: Icons.military_tech_outlined,
+            title: '勋章',
+            trailing: TextButton(
+              onPressed: onOpenWall,
+              style: TextButton.styleFrom(
+                foregroundColor: AppDesignTokens.brandGreen,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(
+                '已点亮 $litCount/$total ›',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 12),
+          Row(
+            children: <Widget>[
+              for (final GrowthBadgeView badge in badges)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: _PreviewBadge(badge: badge, onTap: onOpenWall),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PreviewBadge extends StatelessWidget {
+  const _PreviewBadge({required this.badge, required this.onTap});
+
+  final GrowthBadgeView badge;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool on = badge.unlocked;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(40),
+      child: Column(
+        children: <Widget>[
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: on
+                  ? AppDesignTokens.successSoft
+                  : AppDesignTokens.softGray,
+              border: Border.all(
+                color: on
+                    ? AppDesignTokens.brandGreen
+                    : AppDesignTokens.borderGray,
+                width: on ? 2 : 1,
+              ),
+              boxShadow: on
+                  ? <BoxShadow>[
+                      BoxShadow(
+                        color:
+                            AppDesignTokens.brandGreen.withValues(alpha: 0.28),
+                        blurRadius: 12,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Icon(
+              on ? badge.icon : Icons.lock_outline_rounded,
+              color: on
+                  ? AppDesignTokens.brandGreen
+                  : AppDesignTokens.textSecondary,
+              size: 24,
+            ),
+          ),
+          const SizedBox(height: 6),
           Text(
-            label,
+            on ? badge.title : '未点亮',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 12,
+              color: on
+                  ? AppDesignTokens.textPrimary
+                  : AppDesignTokens.textSecondary,
+              fontSize: 10,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -484,25 +631,15 @@ class _StatTile extends StatelessWidget {
   }
 }
 
-class _BadgeWall extends StatelessWidget {
-  const _BadgeWall({
-    required this.litCount,
-    required this.total,
-    required this.category,
-    required this.badges,
-    required this.onCategory,
-  });
+class _LevelGoalCard extends StatelessWidget {
+  const _LevelGoalCard({required this.onSetGoal});
 
-  final int litCount;
-  final int total;
-  final GrowthBadgeCategory? category;
-  final List<GrowthBadgeView> badges;
-  final ValueChanged<GrowthBadgeCategory?> onCategory;
+  final VoidCallback onSetGoal;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
         borderRadius: BorderRadius.circular(18),
@@ -511,235 +648,66 @@ class _BadgeWall extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text(
-                '成长勋章',
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '已点亮 $litCount/$total',
-                style: TextStyle(
-                  color: AppDesignTokens.brandGreen,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: <Widget>[
-                _CategoryChip(
-                  label: '全部',
-                  selected: category == null,
-                  onTap: () => onCategory(null),
-                ),
-                for (final GrowthBadgeCategory item in GrowthBadgeCategory.values)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: _CategoryChip(
-                      label: item.labelCn,
-                      selected: category == item,
-                      onTap: () => onCategory(item),
-                    ),
-                  ),
-              ],
-            ),
+          const _SectionHeader(
+            icon: Icons.bar_chart_rounded,
+            title: '水平',
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: <Widget>[
-              for (final GrowthBadgeView badge in badges)
-                _BadgeChip(
-                  badge: badge,
-                  onTap: () => _showBadge(context, badge),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _showBadge(BuildContext context, GrowthBadgeView badge) async {
-    await showDialog<void>(
-      context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        backgroundColor: AppDesignTokens.appWhite,
-        title: Text(
-          badge.title,
-          style: TextStyle(color: AppDesignTokens.textPrimary),
-        ),
-        content: Text(
-          '获得条件：${badge.description}\n'
-          '当前进度：${badge.progress}/${badge.target}\n'
-          '建议下一步：${badge.nextHint}',
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
-            height: 1.45,
-          ),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('知道了'),
-          ),
-          if (!badge.unlocked)
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppDesignTokens.brandGreen,
-                foregroundColor: AppDesignTokens.onAccent,
-              ),
-              onPressed: () {
-                Navigator.pop(ctx);
-                context.go(AppNavDestination.library.route);
-              },
-              child: const Text('去开始学习'),
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.softGray,
+              borderRadius: BorderRadius.circular(14),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return FilterChip(
-      label: Text(label),
-      selected: selected,
-      onSelected: (_) => onTap(),
-      selectedColor: AppDesignTokens.selectedSurface,
-      checkmarkColor: AppDesignTokens.brandGreen,
-      labelStyle: TextStyle(
-        color: selected
-            ? AppDesignTokens.brandGreen
-            : AppDesignTokens.textSecondary,
-        fontWeight: FontWeight.w700,
-        fontSize: 12,
-      ),
-      backgroundColor: AppDesignTokens.softGray,
-      side: BorderSide(
-        color: selected
-            ? AppDesignTokens.brandGreen
-            : AppDesignTokens.borderGray,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-    );
-  }
-}
-
-class _BadgeChip extends StatelessWidget {
-  const _BadgeChip({required this.badge, required this.onTap});
-
-  final GrowthBadgeView badge;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool on = badge.unlocked;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        key: Key('growth-badge-${badge.title}'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Ink(
-          width: 84,
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-          decoration: BoxDecoration(
-            color: on ? AppDesignTokens.successSoft : AppDesignTokens.softGray,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: on
-                  ? AppDesignTokens.brandGreen.withValues(alpha: 0.45)
-                  : AppDesignTokens.borderGray,
-            ),
-            boxShadow: on
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: AppDesignTokens.brandGreen.withValues(alpha: 0.22),
-                      blurRadius: 12,
-                    ),
-                  ]
-                : null,
-          ),
-          child: Column(
-            children: <Widget>[
-              Icon(
-                on ? badge.icon : Icons.lock_outline_rounded,
-                color: on
-                    ? AppDesignTokens.brandGreen
-                    : AppDesignTokens.textSecondary,
-                size: 24,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                badge.title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: on
-                      ? AppDesignTokens.textPrimary
-                      : AppDesignTokens.textSecondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
-                ),
-              ),
-              const SizedBox(height: 4),
-              if (on)
+            child: Row(
+              children: <Widget>[
                 Icon(
-                  Icons.check_circle_rounded,
-                  size: 14,
+                  Icons.flag_outlined,
                   color: AppDesignTokens.brandGreen,
-                )
-              else ...<Widget>[
-                Text(
-                  '${badge.progress}/${badge.target}',
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '设定学习目标',
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '明确目标，持续进步',
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    value: badge.target == 0
-                        ? 0
-                        : badge.progress / badge.target,
-                    minHeight: 4,
-                    backgroundColor: AppDesignTokens.borderGray,
-                    color: AppDesignTokens.brandGreen,
+                FilledButton.icon(
+                  onPressed: onSetGoal,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.brandGreen,
+                    foregroundColor: AppDesignTokens.onAccent,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                    ),
                   ),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: const Text('设定'),
                 ),
               ],
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -753,6 +721,9 @@ class _StickinessStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final GrowthLevelProfile profile = growthLevelProfile(growth.level);
+    final String xpLabel = growth.hasReachedTopLevel
+        ? '累计 XP ${growth.experience}'
+        : '${growth.currentXP} / ${growth.nextLevelXP} XP';
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
@@ -765,6 +736,12 @@ class _StickinessStrip extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
+              Icon(
+                Icons.hexagon_outlined,
+                color: AppDesignTokens.brandGreen,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
               Text(
                 '坚持等级 Lv ${growth.level}',
                 style: TextStyle(
@@ -783,14 +760,6 @@ class _StickinessStrip extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            '投入里程碑，不代表认词 / 听力 / 阅读水平',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 11,
-            ),
-          ),
           const SizedBox(height: 10),
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
@@ -802,14 +771,15 @@ class _StickinessStrip extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(
-            growth.hasReachedTopLevel
-                ? '已满级 · 累计 XP ${growth.experience}'
-                : '本级 ${growth.currentXP}/${growth.nextLevelXP} XP',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              xpLabel,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

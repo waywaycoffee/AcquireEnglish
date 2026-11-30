@@ -56,6 +56,7 @@ import '../features/authentication/presentation/login/phone_login_screen.dart';
 import '../features/authentication/presentation/login/wechat_mock_login_screen.dart';
 import '../features/authentication/presentation/register/register_screen.dart';
 import '../features/daily_review/presentation/daily_review_screen.dart';
+import '../features/growth/presentation/growth_badge_wall_screen.dart';
 import '../features/growth/presentation/growth_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
 import '../features/home/presentation/home_inpage_tabs.dart';
@@ -1261,6 +1262,14 @@ StatefulShellRoute _primaryRailShell() {
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(state, const GrowthScreen());
             },
+            routes: <RouteBase>[
+              GoRoute(
+                path: 'badges',
+                pageBuilder: (BuildContext context, GoRouterState state) {
+                  return _railPage(state, const GrowthBadgeWallScreen());
+                },
+              ),
+            ],
           ),
         ],
       ),

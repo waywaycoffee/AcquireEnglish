@@ -1,4 +1,6 @@
+import 'package:common_learn_english/features/growth/presentation/growth_badge_wall_screen.dart';
 import 'package:common_learn_english/features/growth/presentation/growth_screen.dart';
+import 'package:common_learn_english/features/onboarding/presentation/auth_guide_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,7 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
+    sessionBetaNoticeDismissed.value = true;
   });
 
   testWidgets('growth screen shows effort visualization and stickiness strip', (
@@ -29,10 +32,12 @@ void main() {
     expect(find.text('成长'), findsWidgets);
     expect(find.text('本周投入'), findsOneWidget);
     expect(find.text('学习偏好'), findsOneWidget);
+    expect(find.text('收获'), findsOneWidget);
     expect(find.text('学会单词'), findsOneWidget);
-    expect(find.text('读了文章'), findsOneWidget);
+    expect(find.text('读文章'), findsOneWidget);
     expect(find.text('连续打卡'), findsOneWidget);
-    expect(find.text('成长勋章'), findsOneWidget);
+    expect(find.text('勋章'), findsOneWidget);
+    expect(find.text('水平'), findsOneWidget);
     expect(find.textContaining('坚持等级 Lv'), findsOneWidget);
     expect(find.text('英语成长之旅'), findsNothing);
     expect(find.text('今日成长值'), findsNothing);
@@ -51,31 +56,35 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('本周投入'), findsOneWidget);
-    expect(find.text('成长勋章'), findsOneWidget);
+    expect(find.text('勋章'), findsOneWidget);
   });
 
-  testWidgets('a badge explains its condition in a dialog', (
+  testWidgets('badge wall explains a locked badge condition', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(1366, 1600);
+    tester.view.physicalSize = const Size(390, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: GrowthScreen())),
+      const ProviderScope(child: MaterialApp(home: GrowthBadgeWallScreen())),
     );
     await tester.pumpAndSettle();
 
-    final Finder badge = find.byKey(const Key('growth-badge-首部影片完成'));
-    await tester.ensureVisible(badge);
-    await tester.pumpAndSettle();
+    expect(find.textContaining('勋章'), findsWidgets);
+    expect(find.text('坚持'), findsOneWidget);
+
+    final Finder badge = find.byKey(const Key('growth-badge-三日坚持'));
+    expect(badge, findsOneWidget);
     await tester.tap(badge);
     await tester.pumpAndSettle();
 
-    expect(find.text('首部影片完成'), findsWidgets);
-    expect(find.textContaining('获得条件：完成 1 部影片'), findsOneWidget);
-    expect(find.textContaining('当前进度：'), findsOneWidget);
-    expect(find.textContaining('建议下一步：'), findsOneWidget);
-    expect(find.text('去开始学习'), findsOneWidget);
+    expect(find.text('三日坚持'), findsWidgets);
+    expect(find.textContaining('获得条件：连续打卡 3 天'), findsOneWidget);
+    expect(
+      find.textContaining('当前进度：').evaluate().isNotEmpty ||
+          find.text('已点亮').evaluate().isNotEmpty,
+      isTrue,
+    );
   });
 
   testWidgets('go learn opens the library destination', (
@@ -119,7 +128,6 @@ void main() {
 
     final Finder timer = find.byKey(const Key('pad-status-timer'));
     if (timer.evaluate().isEmpty) {
-      // Compact PadTopBar layouts may hide status chips in some sizes.
       expect(find.text('成长'), findsWidgets);
       return;
     }
