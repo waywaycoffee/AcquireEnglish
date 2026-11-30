@@ -157,6 +157,20 @@ WordGuardPetDef petDef(WordGuardPetId id) =>
 WordGuardItemDef itemDef(WordGuardItemId id) =>
     kWordGuardItems.firstWhere((WordGuardItemDef i) => i.id == id);
 
+/// Fixed starter profile for the post-learning mini-game (no cultivation).
+WordGuardCombatProfile wordGuardMiniCombatProfile() {
+  final WordGuardPetDef lead = petDef(WordGuardPetId.frogGuard);
+  return WordGuardCombatProfile(
+    pet: lead,
+    stage: WordGuardPetStage.hatchling,
+    atk: lead.baseAtk + 10,
+    hp: lead.baseHp,
+    armor: lead.baseArmor,
+    barrierMax: 100,
+    supportPets: const <WordGuardPetDef>[],
+  );
+}
+
 class WordGuardCollectiblesState {
   const WordGuardCollectiblesState({
     this.candy = 0,

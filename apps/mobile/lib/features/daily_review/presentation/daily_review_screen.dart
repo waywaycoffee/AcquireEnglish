@@ -17,6 +17,7 @@ import '../../community/domain/cafe_adventure.dart';
 import '../../community/presentation/publish_learning_result_screen.dart';
 import '../../community/presentation/study_play_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../word_guard/presentation/word_guard_mini_entry.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -1145,6 +1146,18 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                     child: const Text('预览成果卡'),
                                   ),
                                 ],
+                                const SizedBox(height: 20),
+                                const WordGuardMiniCta(),
+                                const SizedBox(height: 12),
+                                Text(
+                                  '选对开火 · 大字号轻松一局（无养成）',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: ReviewRecallTheme.textSecondary,
+                                  ),
+                                ),
                                 const SizedBox(height: 24),
                                 FilledButton(
                                   onPressed: () => _leaveSession(

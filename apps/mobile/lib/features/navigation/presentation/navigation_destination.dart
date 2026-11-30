@@ -124,8 +124,8 @@ enum AppNavDestination {
   battle(
     route: '/battle',
     label: '游戏',
-    title: '学习游戏',
-    subtitle: '单词守卫森林、打卡比武与近期单词 PK。',
+    title: '森林守卫',
+    subtitle: '弹珠台、属性塔防与图鉴养成；车道小游戏在今日学习后弹出。',
     icon: Icons.sports_esports_outlined,
     activeIcon: Icons.sports_esports_rounded,
   ),

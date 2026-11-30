@@ -38,6 +38,7 @@ import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../../words/domain/syllabus_book.dart';
 import '../../../words/presentation/syllabus_books_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
+import '../../../word_guard/presentation/word_guard_mini_entry.dart';
 import '../learning_dashboard_provider.dart';
 
 /// Opens the same reorder sheet used by [TodayActivityCard] (首页「调整顺序」).
@@ -1016,6 +1017,19 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                           ? '继续学习'
                           : '继续学习 · ${nextStep.label}'),
                 ),
+                if (nextStep == null && plan.quotasConfigured) ...<Widget>[
+                  const SizedBox(height: 12),
+                  Text(
+                    '学完放松一下',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const WordGuardMiniCta(),
+                ],
                 if (plan.quotasConfigured) ...<Widget>[
                   const SizedBox(height: 8),
                   Row(

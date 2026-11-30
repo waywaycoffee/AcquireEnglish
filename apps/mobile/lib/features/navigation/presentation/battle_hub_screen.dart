@@ -8,82 +8,67 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../word_guard/domain/word_guard_assets.dart';
-import '../../word_guard/domain/word_guard_collectibles.dart';
-import '../../word_guard/presentation/word_guard_bag_sheet.dart';
-import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
-import '../../word_guard/presentation/word_guard_play_screen.dart';
+import '../../word_guard/presentation/forest_guard_web_screen.dart';
 import 'navigation_destination.dart';
 
-/// Top-level 对战 hub — real destinations already exist under community;
-/// this screen is the bottom-nav entry that wires them together.
+/// 游戏频道：默认进入「森林守卫」（弹珠 + 塔防 + 养成）。
+/// 车道小游戏在今日学习 / 复习结束后弹出，不放在这里。
 class BattleHubScreen extends ConsumerWidget {
   const BattleHubScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final WordGuardCollectiblesState bag =
-        ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardPetDef pet = petDef(bag.equippedPet);
     return PadScaffold(
       currentDestination: AppNavDestination.battle,
       showContinueLearning: false,
       topBar: const PadTopBar(
-        title: '学习对战',
-        description: '打卡比武与单词 PK',
+        title: '森林守卫',
+        description: '弹珠台 · 属性塔防 · 图鉴养成',
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: <Widget>[
+          _ForestHeroCard(onPlay: () => _openForest(context)),
+          const SizedBox(height: 16),
           Text(
-            '和同桌比一比最近学的词，或者一起打卡大比武。没有同桌也能先寻找练习搭子。',
+            '三大模块',
             style: TextStyle(
-              fontWeight: FontWeight.w700,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ModuleChip(
+            asset: WordGuardAssets.uiMarble,
+            title: '弹珠台',
+            subtitle: '学习产弹珠 · 抽奖得糖果/碎片',
+            onTap: () => _openForest(context),
+          ),
+          const SizedBox(height: 10),
+          _ModuleChip(
+            asset: WordGuardAssets.portal,
+            title: '属性塔防',
+            subtitle: '五属性宠塔守门 · 战斗不弹题',
+            onTap: () => _openForest(context),
+          ),
+          const SizedBox(height: 10),
+          _ModuleChip(
+            asset: WordGuardAssets.petSparkFrog,
+            title: '图鉴养成',
+            subtitle: '碎片合成 · 糖果升级 · 挂单交易',
+            onTap: () => _openForest(context),
+          ),
+          const SizedBox(height: 22),
+          Text(
+            '社交对战（可选）',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
               color: AppDesignTokens.textSecondary,
             ),
           ),
-          const SizedBox(height: 12),
-          Material(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(18),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => showWordGuardBagSheet(context),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                child: Row(
-                  children: <Widget>[
-                    WordGuardSprite(
-                      asset: WordGuardAssets.pet(pet.id),
-                      size: 44,
-                      fallbackEmoji: pet.emoji,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        '森林背包 · ${pet.name}出战\n'
-                        '🍬${bag.candy}  ✨${bag.shards}  🛡${bag.itemCount(WordGuardItemId.shieldCharm)}'
-                        ' · 复习答对可收集',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          height: 1.35,
-                          color: AppDesignTokens.textPrimary,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppDesignTokens.textSecondary,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           _BattleEntryCard(
             key: const Key('battle-hub-desk'),
             icon: Icons.groups_2_rounded,
@@ -95,7 +80,7 @@ class BattleHubScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           _BattleEntryCard(
             key: const Key('battle-hub-pk'),
             icon: Icons.flash_on_rounded,
@@ -107,7 +92,7 @@ class BattleHubScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           _BattleEntryCard(
             key: const Key('battle-hub-play'),
             icon: Icons.emoji_events_outlined,
@@ -119,20 +104,160 @@ class BattleHubScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          _BattleEntryCard(
-            key: const Key('battle-hub-word-guard'),
-            icon: Icons.park_rounded,
-            title: '单词守卫森林',
-            subtitle: '刷怪开火为主 · 宠物强弱看日常收集 · 局内尽量简单',
-            accent: true,
-            onTap: () => Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(
-                builder: (_) => const WordGuardPlayScreen(),
-              ),
+        ],
+      ),
+    );
+  }
+
+  void _openForest(BuildContext context) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => const ForestGuardWebScreen(),
+      ),
+    );
+  }
+}
+
+class _ForestHeroCard extends StatelessWidget {
+  const _ForestHeroCard({required this.onPlay});
+
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.selectedSurface,
+      borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onPlay,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: AppDesignTokens.brandGreen.withValues(alpha: 0.5),
+              width: 2,
             ),
           ),
-        ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const WordGuardSprite(
+                    asset: WordGuardAssets.petSparkFrog,
+                    size: 72,
+                    fallbackEmoji: '🐸',
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          '森林守卫',
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w900,
+                            color: AppDesignTokens.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '弹珠抽奖 · 塔防守门 · 图鉴养成\n游戏频道主玩法，点此直接进入',
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.4,
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: onPlay,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(52),
+                  textStyle: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                child: const Text('进入森林守卫'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ModuleChip extends StatelessWidget {
+  const _ModuleChip({
+    required this.asset,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final String asset;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          child: Row(
+            children: <Widget>[
+              WordGuardSprite(asset: asset, size: 44, fallbackEmoji: '🌲'),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -144,7 +269,6 @@ class _BattleEntryCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    this.accent = false,
     super.key,
   });
 
@@ -152,44 +276,31 @@ class _BattleEntryCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-  final bool accent;
 
   @override
   Widget build(BuildContext context) {
-    final Color chipBg =
-        accent ? AppDesignTokens.successSoft : AppDesignTokens.skyLight;
-    final Color chipFg =
-        accent ? AppDesignTokens.brandGreenDark : AppDesignTokens.primaryBlueDark;
     return Material(
-      color: accent ? AppDesignTokens.selectedSurface : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(22),
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            border: accent
-                ? Border.all(
-                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
-                  )
-                : null,
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: <Widget>[
               DecoratedBox(
                 decoration: BoxDecoration(
-                  color: chipBg,
-                  borderRadius: BorderRadius.circular(16),
+                  color: AppDesignTokens.skyLight,
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Icon(icon, color: chipFg),
+                  width: 44,
+                  height: 44,
+                  child: Icon(icon, color: AppDesignTokens.primaryBlueDark),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,12 +308,12 @@ class _BattleEntryCard extends StatelessWidget {
                     Text(
                       title,
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: AppDesignTokens.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Text(
                       subtitle,
                       style: TextStyle(

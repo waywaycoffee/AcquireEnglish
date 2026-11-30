@@ -16,8 +16,10 @@ abstract final class WordGuardAssets {
   static const String uiShield = '$dir/wg-ui-shield.png';
   static const String uiMarble = '$dir/wg-ui-marble.png';
 
+  static const String petSparkFrog = '$dir/wg-pet-sparkFrog.png';
+
   static String pet(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frogGuard => '$dir/wg-pet-sparkFrog.png',
+        WordGuardPetId.frogGuard => petSparkFrog,
         WordGuardPetId.mushScout => '$dir/wg-pet-dewMush.png',
         WordGuardPetId.frostCat => '$dir/wg-pet-leafCat.png',
         WordGuardPetId.flameWorm => '$dir/wg-pet-pebbleBug.png',

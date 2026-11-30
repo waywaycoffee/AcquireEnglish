@@ -29,11 +29,15 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   const WordGuardPlayScreen({
     this.forcedDeck,
     this.bookTitle = '',
+    this.miniMode = false,
     super.key,
   });
 
   final List<WordGuardCard>? forcedDeck;
   final String bookTitle;
+
+  /// Post-learning / review mini-game: no bag, no cultivation, larger type.
+  final bool miniMode;
 
   static const int defaultWordCount = 10;
   static const int breachPenalty = 22;
@@ -93,8 +97,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   }
 
   void _applyCombatFromBag() {
-    final WordGuardCombatProfile combat =
-        ref.read(wordGuardCollectiblesProvider).combatProfile;
+    final WordGuardCombatProfile combat = widget.miniMode
+        ? wordGuardMiniCombatProfile()
+        : ref.read(wordGuardCollectiblesProvider).combatProfile;
     _combat = combat;
     _barrierMax = combat.barrierMax;
     _barrier = combat.barrierMax;
@@ -501,7 +506,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   Widget build(BuildContext context) {
     final WordGuardCollectiblesState bag =
         ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardCombatProfile combat = _combat ?? bag.combatProfile;
+    final WordGuardCombatProfile combat = _combat ??
+        (widget.miniMode
+            ? wordGuardMiniCombatProfile()
+            : bag.combatProfile);
     final WordGuardMonster? focus = _focusMonster;
 
     return Scaffold(
@@ -527,9 +535,13 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                           cleared: _clearedWords,
                           total: _deck.length,
                           combat: combat,
+                          miniMode: widget.miniMode,
                           onBack: () => Navigator.of(context).maybePop(),
-                          onBag: () =>
-                              unawaited(showWordGuardBagSheet(context)),
+                          onBag: widget.miniMode
+                              ? null
+                              : () => unawaited(
+                                    showWordGuardBagSheet(context),
+                                  ),
                         ),
                       ),
                     ),
@@ -542,8 +554,8 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                             duration: const Duration(milliseconds: 120),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 8,
+                                horizontal: 18,
+                                vertical: 10,
                               ),
                               decoration: BoxDecoration(
                                 color: _fxColor.withValues(alpha: 0.92),
@@ -551,10 +563,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                               ),
                               child: Text(
                                 _fxText!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w900,
-                                  fontSize: 18,
+                                  fontSize: widget.miniMode ? 24 : 18,
                                 ),
                               ),
                             ),
@@ -572,6 +584,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                           picked: _picked,
                           pickedCorrect: _pickedCorrect,
                           locked: _picking || focus == null,
+                          largeType: widget.miniMode,
                           onPlay: () => unawaited(_speakFocus()),
                           onPick: (String o) => unawaited(_onPick(o)),
                         ),
@@ -591,7 +604,8 @@ class _HudBar extends StatelessWidget {
     required this.total,
     required this.combat,
     required this.onBack,
-    required this.onBag,
+    required this.miniMode,
+    this.onBag,
   });
 
   final int barrier;
@@ -600,7 +614,8 @@ class _HudBar extends StatelessWidget {
   final int total;
   final WordGuardCombatProfile combat;
   final VoidCallback onBack;
-  final VoidCallback onBag;
+  final bool miniMode;
+  final VoidCallback? onBag;
 
   @override
   Widget build(BuildContext context) {
@@ -620,11 +635,11 @@ class _HudBar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    '森林屏障  $barrier/$barrierMax',
+                    miniMode ? '守护屏障  $barrier/$barrierMax' : '森林屏障  $barrier/$barrierMax',
                     style: TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w900,
                       color: AppDesignTokens.textPrimary,
-                      fontSize: 13,
+                      fontSize: miniMode ? 17 : 13,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -632,7 +647,7 @@ class _HudBar extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                     child: LinearProgressIndicator(
                       value: ratio.clamp(0.0, 1.0),
-                      minHeight: 8,
+                      minHeight: miniMode ? 12 : 8,
                       backgroundColor: AppDesignTokens.softGray,
                       color: AppDesignTokens.brandGreen,
                     ),
@@ -642,12 +657,13 @@ class _HudBar extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             _Chip(text: '${cleared}/$total'),
-            IconButton(
-              tooltip: '森林背包',
-              onPressed: onBag,
-              icon: Icon(Icons.inventory_2_outlined,
-                  color: AppDesignTokens.textPrimary),
-            ),
+            if (onBag != null)
+              IconButton(
+                tooltip: '森林背包',
+                onPressed: onBag,
+                icon: Icon(Icons.inventory_2_outlined,
+                    color: AppDesignTokens.textPrimary),
+              ),
           ],
         ),
         Padding(
@@ -656,21 +672,23 @@ class _HudBar extends StatelessWidget {
             children: <Widget>[
               WordGuardSprite(
                 asset: WordGuardAssets.pet(combat.pet.id),
-                size: 22,
+                size: miniMode ? 28 : 22,
                 fallbackEmoji: combat.pet.emoji,
               ),
               const SizedBox(width: 6),
               Text(
-                combat.stageLabel,
+                miniMode ? '守卫蛙出击' : combat.stageLabel,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w900,
                   color: AppDesignTokens.brandGreen,
-                  fontSize: 12,
+                  fontSize: miniMode ? 15 : 12,
                 ),
               ),
               const SizedBox(width: 10),
               Text(
-                'ATK ${combat.atk} · HP ${combat.hp} · 甲 ${combat.armor}',
+                miniMode
+                    ? '点选开火'
+                    : 'ATK ${combat.atk} · HP ${combat.hp} · 甲 ${combat.armor}',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppDesignTokens.textSecondary,
@@ -1043,6 +1061,7 @@ class _FloatingQuiz extends StatelessWidget {
     required this.picked,
     required this.pickedCorrect,
     required this.locked,
+    required this.largeType,
     required this.onPlay,
     required this.onPick,
   });
@@ -1053,23 +1072,29 @@ class _FloatingQuiz extends StatelessWidget {
   final String? picked;
   final bool pickedCorrect;
   final bool locked;
+  final bool largeType;
   final VoidCallback onPlay;
   final ValueChanged<String> onPick;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      padding: EdgeInsets.fromLTRB(largeType ? 10 : 14, 0, largeType ? 10 : 14, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Material(
-            color: AppDesignTokens.appWhite.withValues(alpha: 0.82),
+            color: AppDesignTokens.appWhite.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(20),
             elevation: 6,
             shadowColor: Colors.black38,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              padding: EdgeInsets.fromLTRB(
+                largeType ? 14 : 12,
+                largeType ? 14 : 10,
+                largeType ? 14 : 12,
+                largeType ? 14 : 12,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -1079,6 +1104,7 @@ class _FloatingQuiz extends StatelessWidget {
                         '听音辨词',
                         style: TextStyle(
                           fontWeight: FontWeight.w900,
+                          fontSize: largeType ? 22 : 15,
                           color: AppDesignTokens.textPrimary,
                         ),
                       ),
@@ -1090,13 +1116,15 @@ class _FloatingQuiz extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: largeType ? 15 : 12,
+                              fontWeight: FontWeight.w700,
                               color: AppDesignTokens.textSecondary,
                             ),
                           ),
                         ),
                       IconButton(
                         onPressed: locked ? null : onPlay,
+                        iconSize: largeType ? 32 : 24,
                         icon: Icon(
                           speaking
                               ? Icons.volume_up_rounded
@@ -1107,26 +1135,29 @@ class _FloatingQuiz extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '点选开火 · 宠物体力看日常收集',
+                    largeType ? '选对就开火！' : '点选开火 · 宠物体力看日常收集',
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                      fontSize: largeType ? 16 : 11,
+                      fontWeight: FontWeight.w800,
                       color: AppDesignTokens.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: largeType ? 12 : 8),
                   if (options.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(
                         '等待下一波…',
-                        style: TextStyle(color: AppDesignTokens.textSecondary),
+                        style: TextStyle(
+                          fontSize: largeType ? 18 : 14,
+                          color: AppDesignTokens.textSecondary,
+                        ),
                       ),
                     )
                   else
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: largeType ? 10 : 8,
+                      runSpacing: largeType ? 10 : 8,
                       children: <Widget>[
                         for (final String o in options)
                           _FloatChip(
@@ -1135,6 +1166,7 @@ class _FloatingQuiz extends StatelessWidget {
                             correct: picked == o && pickedCorrect,
                             wrong: picked == o && !pickedCorrect,
                             enabled: !locked,
+                            largeType: largeType,
                             onTap: () => onPick(o),
                           ),
                       ],
@@ -1156,6 +1188,7 @@ class _FloatChip extends StatelessWidget {
     required this.correct,
     required this.wrong,
     required this.enabled,
+    required this.largeType,
     required this.onTap,
   });
 
@@ -1164,6 +1197,7 @@ class _FloatChip extends StatelessWidget {
   final bool correct;
   final bool wrong;
   final bool enabled;
+  final bool largeType;
   final VoidCallback onTap;
 
   @override
@@ -1184,23 +1218,23 @@ class _FloatChip extends StatelessWidget {
     }
     return Material(
       color: bg.withValues(alpha: 0.95),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(largeType ? 16 : 14),
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(largeType ? 16 : 14),
         child: Container(
-          width: (MediaQuery.sizeOf(context).width - 52) / 2,
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          width: (MediaQuery.sizeOf(context).width - (largeType ? 44 : 52)) / 2,
+          padding: EdgeInsets.symmetric(vertical: largeType ? 18 : 14),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: border, width: 1.5),
+            borderRadius: BorderRadius.circular(largeType ? 16 : 14),
+            border: Border.all(color: border, width: largeType ? 2.5 : 1.5),
           ),
           child: Text(
             label,
             style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
+              fontWeight: FontWeight.w900,
+              fontSize: largeType ? 22 : 16,
               color: fg,
             ),
           ),
