@@ -106,6 +106,7 @@ import '../features/words/presentation/word_root_explorer_screen.dart';
 import '../features/words/presentation/words_screen.dart';
 import '../features/words/presentation/vocabulary_placement_screen.dart';
 import '../features/vocab/presentation/vocab_hub_screen.dart';
+import '../features/vocab/presentation/vocab_list_tab.dart';
 import 'fade_extension.dart';
 import 'rail_branch_stack.dart';
 import '../features/membership/presentation/membership_screen.dart';
@@ -1137,14 +1138,24 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
-              final int tab = switch (state.uri.queryParameters['tab']) {
-                'scene' => 1,
-                'chunk' => 2,
+              final String? tabQ = state.uri.queryParameters['tab'];
+              final int tab = switch (tabQ) {
+                'graph' || 'map' || 'roots' => 1,
+                'list' || 'scene' || 'chunk' => 2,
+                'today' => 0,
                 _ => 0,
+              };
+              final VocabListFilter? listFilter = switch (tabQ) {
+                'scene' => VocabListFilter.scenes,
+                'chunk' => VocabListFilter.chunks,
+                _ => null,
               };
               return _railPage(
                 state,
-                VocabHubScreen(initialTab: tab),
+                VocabHubScreen(
+                  initialTab: tab,
+                  initialListFilter: listFilter,
+                ),
               );
             },
           ),

@@ -1,20 +1,44 @@
 import 'package:flutter/material.dart';
 
-/// Vocab knowledge hub — dark canvas + teal accent (pairs with grammar lime).
+import '../../shared/presentation/pad/app_design_tokens.dart';
+
+/// 背单词三签 — coral AE shell + mastered green glow (dark-first).
 abstract final class VocabTheme {
-  static const Color bg = Color(0xFF121417);
-  static const Color card = Color(0xFF1C1F26);
-  static const Color teal = Color(0xFF2DD4BF);
-  static const Color tealMuted = Color(0xFF14B8A6);
-  static const Color tealSoft = Color(0xFF16332F);
-  static const Color textPrimary = Color(0xFFF4F5F7);
-  static const Color textSecondary = Color(0xFF9AA0AE);
-  static const Color textMuted = Color(0xFF6F7585);
-  static const Color border = Color(0xFF343845);
+  static bool get _dark => AppDesignTokens.isDark;
+
+  static Color get bg => AppDesignTokens.softWhite;
+  static Color get card => AppDesignTokens.appWhite;
+  static Color get accent => AppDesignTokens.navAccent;
+  static Color get accentSoft => AppDesignTokens.navAccentSoft;
+  static Color get onAccent => AppDesignTokens.onAccent;
+  static Color get textPrimary => AppDesignTokens.textPrimary;
+  static Color get textSecondary => AppDesignTokens.textSecondary;
+  static Color get textMuted =>
+      _dark ? const Color(0xFF6F7585) : const Color(0xFF98A2B3);
+  static Color get border => AppDesignTokens.borderGray;
+
+  /// Mastered / fully-done glow (design: neon green).
+  static Color get mastered =>
+      _dark ? const Color(0xFF4ADE80) : const Color(0xFF16A34A);
+  static Color get masteredSoft =>
+      _dark ? const Color(0xFF16322A) : const Color(0xFFDCFCE7);
+
+  /// Legacy aliases used by older vocab widgets.
+  static Color get teal => accent;
+  static Color get tealMuted => accent;
+  static Color get tealSoft => accentSoft;
+
+  static List<BoxShadow> masteredGlow({double blur = 14}) => <BoxShadow>[
+        BoxShadow(
+          color: mastered.withValues(alpha: _dark ? 0.45 : 0.28),
+          blurRadius: blur,
+          spreadRadius: _dark ? 1 : 0,
+        ),
+      ];
 
   static ButtonStyle get primaryButton => FilledButton.styleFrom(
-        backgroundColor: teal,
-        foregroundColor: const Color(0xFF042F2E),
+        backgroundColor: accent,
+        foregroundColor: onAccent,
         minimumSize: const Size(0, 48),
         textStyle: const TextStyle(fontWeight: FontWeight.w800),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
