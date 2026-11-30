@@ -75,6 +75,31 @@ void main() {
     expect(rect.height, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
   });
 
+  test('TapHotspotGeometry highlightRect keeps exact OCR size', () {
+    const TapWordBox box = TapWordBox(x: 0.1, y: 0.2, w: 0.05, h: 0.04);
+    final RectLike rect = TapHotspotGeometry.highlightRect(
+      box: box,
+      frameWidth: 1000,
+      frameHeight: 600,
+    );
+    expect(rect.left, closeTo(100, 0.01));
+    expect(rect.top, closeTo(120, 0.01));
+    expect(rect.width, closeTo(50, 0.01));
+    expect(rect.height, closeTo(24, 0.01));
+  });
+
+  test('TapHotspotGeometry containRect letterboxes landscape into portrait', () {
+    final RectLike content = TapHotspotGeometry.containRect(
+      frameWidth: 300,
+      frameHeight: 400,
+      imageAspect: 3000 / 1941,
+    );
+    expect(content.left, 0);
+    expect(content.width, 300);
+    expect(content.height, lessThan(400));
+    expect(content.top, greaterThan(0));
+  });
+
   test('TapKaraokeClock picks timing index by audio seconds', () {
     const List<TapWordTiming> timings = <TapWordTiming>[
       TapWordTiming(text: 'Good', start: 0.0, duration: 0.3),

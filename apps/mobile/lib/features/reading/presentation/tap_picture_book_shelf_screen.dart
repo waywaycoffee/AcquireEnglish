@@ -116,66 +116,105 @@ class _TapPictureBookShelfScreenState
         ),
       );
     }
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: _books.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (BuildContext context, int index) {
-        final Map<String, dynamic> row = _books[index];
-        final String bookId = '${row['book_id'] ?? ''}'.trim();
-        final String title = '${row['title'] ?? bookId}'.trim();
-        final String cover = '${row['cover_url'] ?? ''}'.trim();
-        return Material(
-          color: AppDesignTokens.appWhite,
-          borderRadius: BorderRadius.circular(12),
-          child: InkWell(
+    return RefreshIndicator(
+      color: AppDesignTokens.brandGreen,
+      onRefresh: _load,
+      child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: _books.length + 1,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (BuildContext context, int index) {
+          if (index == _books.length) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 24),
+              child: Text(
+                '已入库 ${_books.length} 本。下拉刷新；新绘本用本机 TapBook 管线'
+                '（PDF → OCR/词框 → Edge TTS → tapbook_upload_to_ecs）上传后即可出现。',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.45,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+            );
+          }
+          final Map<String, dynamic> row = _books[index];
+          final String bookId = '${row['book_id'] ?? ''}'.trim();
+          final String title = '${row['title'] ?? bookId}'.trim();
+          final String cover = '${row['cover_url'] ?? ''}'.trim();
+          final String level = '${row['level'] ?? ''}'.trim();
+          final int pages = (row['page_count'] as num?)?.toInt() ?? 0;
+          return Material(
+            color: AppDesignTokens.appWhite,
             borderRadius: BorderRadius.circular(12),
-            onTap: bookId.isEmpty ? null : () => _open(bookId),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: <Widget>[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: cover.isNotEmpty
-                        ? Image.network(
-                            cover,
-                            width: 64,
-                            height: 84,
-                            fit: BoxFit.cover,
-                          )
-                        : Container(
-                            width: 64,
-                            height: 84,
-                            color: AppDesignTokens.borderGray,
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.menu_book_outlined,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: bookId.isEmpty ? null : () => _open(bookId),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: <Widget>[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: cover.isNotEmpty
+                          ? Image.network(
+                              cover,
+                              width: 64,
+                              height: 84,
+                              fit: BoxFit.cover,
+                            )
+                          : Container(
+                              width: 64,
+                              height: 84,
+                              color: AppDesignTokens.borderGray,
+                              alignment: Alignment.center,
+                              child: Icon(
+                                Icons.menu_book_outlined,
+                                color: AppDesignTokens.textSecondary,
+                              ),
+                            ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            title,
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            <String>[
+                              if (level.isNotEmpty) level,
+                              if (pages > 0) '$pages 页',
+                              '字幕卡拉OK',
+                            ].join(' · '),
+                            style: TextStyle(
+                              fontSize: 12,
                               color: AppDesignTokens.textSecondary,
                             ),
                           ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                        ],
                       ),
                     ),
-                  ),
-                  Icon(
-                    Icons.touch_app_outlined,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                ],
+                    Icon(
+                      Icons.touch_app_outlined,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

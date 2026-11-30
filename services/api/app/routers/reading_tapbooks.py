@@ -156,17 +156,74 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _scan_packaged_books() -> list[dict[str, Any]]:
+    """Discover `tapbooks/*/book.json` even when catalog.json lags behind uploads."""
+    root = _tapbooks_root()
+    found: list[dict[str, Any]] = []
+    try:
+        children = sorted(root.iterdir(), key=lambda p: p.name.lower())
+    except OSError:
+        return found
+    for child in children:
+        if not child.is_dir():
+            continue
+        book_json = child / "book.json"
+        if not book_json.is_file():
+            continue
+        book_id = child.name
+        title = book_id
+        level = "A1"
+        page_count = 0
+        try:
+            detail = json.loads(book_json.read_text(encoding="utf-8"))
+            if isinstance(detail, dict):
+                title = str(detail.get("title") or title).strip() or title
+                level = str(detail.get("level") or level).strip() or level
+                pages = detail.get("pages")
+                if isinstance(pages, list):
+                    page_count = len(pages)
+                if detail.get("book_id"):
+                    book_id = str(detail.get("book_id")).strip() or book_id
+        except (OSError, json.JSONDecodeError):
+            pass
+        cover_rel = "cover.jpg"
+        if not (child / cover_rel).is_file():
+            # Fall back to first page image if present in book.json later via enrich.
+            cover_rel = "cover.jpg"
+        found.append(
+            {
+                "book_id": book_id,
+                "title": title,
+                "level": level,
+                "page_count": page_count,
+                "cover_relpath": cover_rel,
+                "pipeline": "tapbook",
+                "discovered": True,
+            }
+        )
+    return found
+
+
 @router.get("")
 async def list_tapbooks() -> dict[str, Any]:
     catalog = _load_catalog()
-    books = []
+    by_id: dict[str, dict[str, Any]] = {}
     for row in catalog.get("books") or []:
         if not isinstance(row, dict):
             continue
         book_id = str(row.get("book_id") or "").strip()
         if not book_id:
             continue
-        item = dict(row)
+        by_id[book_id] = dict(row)
+    for row in _scan_packaged_books():
+        book_id = str(row.get("book_id") or "").strip()
+        if not book_id:
+            continue
+        # Catalog wins for metadata; scan fills gaps / new uploads.
+        by_id.setdefault(book_id, row)
+    books = []
+    for book_id in sorted(by_id.keys()):
+        item = by_id[book_id]
         item.setdefault("cover_url", _public_book_url(book_id, "cover.jpg"))
         item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
         books.append(item)

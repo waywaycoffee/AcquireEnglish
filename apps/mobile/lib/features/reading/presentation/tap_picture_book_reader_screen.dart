@@ -94,7 +94,14 @@ class _TapPictureBookReaderScreenState
     }
     if (next == _karaokeIndex) return;
     TapPictureWord? glow;
-    final int wordIdx = TapKaraokeClock.wordIndexForTiming(page, next);
+    final int preferFrom = _activeHotspotWord == null
+        ? 0
+        : page.words.indexOf(_activeHotspotWord!).clamp(0, page.words.length);
+    final int wordIdx = TapKaraokeClock.wordIndexForTiming(
+      page,
+      next,
+      preferFrom: preferFrom,
+    );
     if (wordIdx >= 0 && wordIdx < page.words.length) {
       glow = page.words[wordIdx];
     }
@@ -375,7 +382,7 @@ class _TapPictureBookReaderScreenState
   }
 }
 
-class _PageCanvas extends StatelessWidget {
+class _PageCanvas extends StatefulWidget {
   const _PageCanvas({
     required this.page,
     required this.activeWord,
@@ -389,20 +396,92 @@ class _PageCanvas extends StatelessWidget {
   final void Function(Offset local, Size frameSize) onTapAt;
 
   @override
+  State<_PageCanvas> createState() => _PageCanvasState();
+}
+
+class _PageCanvasState extends State<_PageCanvas> {
+  /// width / height of the decoded page image; null until resolved.
+  double? _imageAspect;
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolveImageAspect(widget.page.imageUrl);
+  }
+
+  @override
+  void didUpdateWidget(covariant _PageCanvas oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.page.imageUrl != widget.page.imageUrl) {
+      _resolveImageAspect(widget.page.imageUrl);
+    }
+  }
+
+  @override
+  void dispose() {
+    _detachImageListener();
+    super.dispose();
+  }
+
+  void _detachImageListener() {
+    final ImageStream? stream = _stream;
+    final ImageStreamListener? listener = _listener;
+    if (stream != null && listener != null) {
+      stream.removeListener(listener);
+    }
+    _stream = null;
+    _listener = null;
+  }
+
+  void _resolveImageAspect(String url) {
+    _detachImageListener();
+    _imageAspect = null;
+    if (url.trim().isEmpty) return;
+    final ImageStream stream =
+        NetworkImage(url).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (ImageInfo info, bool _) {
+        final double w = info.image.width.toDouble();
+        final double h = info.image.height.toDouble();
+        if (!mounted || w <= 0 || h <= 0) return;
+        final double aspect = w / h;
+        if (_imageAspect != null && (_imageAspect! - aspect).abs() < 0.001) {
+          return;
+        }
+        setState(() => _imageAspect = aspect);
+      },
+      onError: (Object _, StackTrace? __) {},
+    );
+    _stream = stream;
+    _listener = listener;
+    stream.addListener(listener);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final double aspect = _imageAspect ?? (3 / 4);
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Center(
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            return AspectRatio(
-              aspectRatio: 3 / 4,
+            final double maxW = constraints.maxWidth;
+            final double maxH = constraints.maxHeight;
+            double width = maxW;
+            double height = width / aspect;
+            if (height > maxH && maxH > 0) {
+              height = maxH;
+              width = height * aspect;
+            }
+            return SizedBox(
+              width: width,
+              height: height,
               child: GestureDetector(
                 onTapUp: (TapUpDetails details) {
-                  final RenderBox? box =
-                      context.findRenderObject() as RenderBox?;
-                  if (box == null) return;
-                  onTapAt(details.localPosition, box.size);
+                  widget.onTapAt(details.localPosition, Size(width, height));
                 },
                 child: Stack(
                   fit: StackFit.expand,
@@ -415,10 +494,11 @@ class _PageCanvas extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(11),
-                        child: page.imageUrl.isNotEmpty
+                        child: widget.page.imageUrl.isNotEmpty
                             ? Image.network(
-                                page.imageUrl,
-                                fit: BoxFit.contain,
+                                widget.page.imageUrl,
+                                // Canvas matches image aspect → fill maps OCR 1:1.
+                                fit: BoxFit.fill,
                                 gaplessPlayback: true,
                               )
                             : Center(
@@ -431,17 +511,17 @@ class _PageCanvas extends StatelessWidget {
                               ),
                       ),
                     ),
-                    if (activeWord != null)
+                    if (widget.activeWord != null)
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _WordHighlightPainter(
-                            word: activeWord!,
+                            word: widget.activeWord!,
                             color: AppDesignTokens.brandGreen
-                                .withValues(alpha: 0.32),
+                                .withValues(alpha: 0.38),
                           ),
                         ),
                       ),
-                    if (hotspotMode)
+                    if (widget.hotspotMode)
                       Positioned(
                         right: 10,
                         top: 10,
@@ -487,16 +567,18 @@ class _WordHighlightPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final RectLike rect = TapHotspotGeometry.targetRect(
+    // Exact OCR glyph bounds — do not expand to 44px touch target.
+    final RectLike rect = TapHotspotGeometry.highlightRect(
       box: word.box,
       frameWidth: size.width,
       frameHeight: size.height,
     );
+    if (rect.width <= 0 || rect.height <= 0) return;
     final Paint paint = Paint()..color = color;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(rect.left, rect.top, rect.width, rect.height),
-        const Radius.circular(6),
+        const Radius.circular(4),
       ),
       paint,
     );

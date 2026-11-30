@@ -80,6 +80,12 @@ media/reading/tapbooks/
 | 深链 | `/reading/tapbooks` |
 | 单本 API | `GET /api/reading/tapbooks/{book_id}` |
 
+## 书架为何只有一本？
+
+App 列表 = ECS `media/reading/tapbooks/catalog.json` **并** 自动发现同目录下带 `book.json` 的文件夹。仓库目前只打样入库了官方示例 **Monsters on Wheels**（`tap-monsters-on-wheels`）。
+
+要接入更多绘本：对每本授权 PDF 走上方「PDF → 新绘本」管线，再 `tapbook_upload_to_ecs.py`；上传会合并进 `catalog.json`，App 下拉刷新即可。勿把未授权教材 PDF 直接公共入库。
+
 ## 许可说明
 
 - **TapBook 软件**（脚本、阅读器资产）：PolyForm Noncommercial — 见 [`tools/tapbook/LICENSE`](../tapbook/LICENSE)。

@@ -206,7 +206,14 @@ class TapKaraokeClock {
   }
 
   /// Map a timing index onto [page.words] (OCR list) for optional canvas glow.
-  static int wordIndexForTiming(TapPicturePage page, int timingIndex) {
+  ///
+  /// Prefer same index, then scan forward from [preferFrom] so repeated
+  /// short words (a/the/to) do not jump back to earlier OCR boxes.
+  static int wordIndexForTiming(
+    TapPicturePage page,
+    int timingIndex, {
+    int preferFrom = 0,
+  }) {
     if (timingIndex < 0 || timingIndex >= page.wordTimings.length) {
       return -1;
     }
@@ -216,7 +223,13 @@ class TapKaraokeClock {
         normalizeWord(page.words[timingIndex].text) == token) {
       return timingIndex;
     }
-    for (int i = 0; i < page.words.length; i++) {
+    final int start = preferFrom.clamp(0, page.words.length);
+    for (int i = start; i < page.words.length; i++) {
+      if (normalizeWord(page.words[i].text) == token) {
+        return i;
+      }
+    }
+    for (int i = 0; i < start; i++) {
       if (normalizeWord(page.words[i].text) == token) {
         return i;
       }
@@ -249,40 +262,87 @@ class TapKaraokeClock {
   }
 }
 
-/// Normalized [0,1] box expanded to at least [minSize] logical pixels (TapBook parity).
+/// Normalized [0,1] boxes mapped into the displayed page image frame.
+///
+/// Callers must size the canvas to the **image aspect** (or map through
+/// [containRect]) so OCR boxes land on printed words — not the letterbox.
 class TapHotspotGeometry {
   TapHotspotGeometry._();
 
   static const double minTouchTarget = 44;
 
+  /// Letterboxed image rect inside [frame] for [BoxFit.contain].
+  static RectLike containRect({
+    required double frameWidth,
+    required double frameHeight,
+    required double imageAspect,
+  }) {
+    if (frameWidth <= 0 || frameHeight <= 0 || imageAspect <= 0) {
+      return RectLike.zero;
+    }
+    final double frameAspect = frameWidth / frameHeight;
+    if (imageAspect >= frameAspect) {
+      final double height = frameWidth / imageAspect;
+      return RectLike(0, (frameHeight - height) / 2, frameWidth, height);
+    }
+    final double width = frameHeight * imageAspect;
+    return RectLike((frameWidth - width) / 2, 0, width, frameHeight);
+  }
+
+  /// Exact OCR glyph bounds (for karaoke glow on the page art).
+  static RectLike highlightRect({
+    required TapWordBox box,
+    required double frameWidth,
+    required double frameHeight,
+    RectLike? content,
+  }) {
+    final RectLike base = content ??
+        RectLike(0, 0, frameWidth, frameHeight);
+    if (base.width <= 0 ||
+        base.height <= 0 ||
+        box.w <= 0 ||
+        box.h <= 0) {
+      return RectLike.zero;
+    }
+    return RectLike(
+      base.left + box.x * base.width,
+      base.top + box.y * base.height,
+      box.w * base.width,
+      box.h * base.height,
+    );
+  }
+
+  /// Touch target: same mapping as [highlightRect], expanded to [minSize].
   static RectLike targetRect({
     required TapWordBox box,
     required double frameWidth,
     required double frameHeight,
     double minSize = minTouchTarget,
+    RectLike? content,
   }) {
-    if (frameWidth <= 0 ||
-        frameHeight <= 0 ||
-        box.w <= 0 ||
-        box.h <= 0) {
+    final RectLike exact = highlightRect(
+      box: box,
+      frameWidth: frameWidth,
+      frameHeight: frameHeight,
+      content: content,
+    );
+    if (exact.width <= 0 || exact.height <= 0) {
       return RectLike.zero;
     }
-    final double wordLeft = box.x * frameWidth;
-    final double wordTop = box.y * frameHeight;
-    final double wordWidth = box.w * frameWidth;
-    final double wordHeight = box.h * frameHeight;
-    final double targetWidth = wordWidth < minSize
-        ? (wordWidth < frameWidth ? minSize : frameWidth)
-        : wordWidth;
-    final double targetHeight = wordHeight < minSize
-        ? (wordHeight < frameHeight ? minSize : frameHeight)
-        : wordHeight;
-    final double centerX = wordLeft + wordWidth / 2;
-    final double centerY = wordTop + wordHeight / 2;
+    final RectLike base = content ??
+        RectLike(0, 0, frameWidth, frameHeight);
+    final double targetWidth = exact.width < minSize
+        ? (exact.width < base.width ? minSize : base.width)
+        : exact.width;
+    final double targetHeight = exact.height < minSize
+        ? (exact.height < base.height ? minSize : base.height)
+        : exact.height;
+    final double centerX = exact.left + exact.width / 2;
+    final double centerY = exact.top + exact.height / 2;
     double left = centerX - targetWidth / 2;
     double top = centerY - targetHeight / 2;
-    left = left.clamp(0, frameWidth - targetWidth);
-    top = top.clamp(0, frameHeight - targetHeight);
+    left = left.clamp(base.left, base.left + base.width - targetWidth);
+    top = top.clamp(base.top, base.top + base.height - targetHeight);
     return RectLike(left, top, targetWidth, targetHeight);
   }
 
@@ -291,6 +351,7 @@ class TapHotspotGeometry {
     required OffsetLike point,
     required double frameWidth,
     required double frameHeight,
+    RectLike? content,
   }) {
     TapPictureWord? nearest;
     double nearestDistance = double.infinity;
@@ -299,6 +360,7 @@ class TapHotspotGeometry {
         box: word.box,
         frameWidth: frameWidth,
         frameHeight: frameHeight,
+        content: content,
       );
       if (!rect.contains(point)) continue;
       final double cx = rect.left + rect.width / 2;
