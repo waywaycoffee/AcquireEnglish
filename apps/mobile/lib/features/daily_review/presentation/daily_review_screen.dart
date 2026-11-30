@@ -716,7 +716,36 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       return;
     }
     if (widget.dueOnly) {
-      _deckKeys = due.map((ReviewRecord r) => r.key).toList(growable: false);
+      List<String> keys =
+          due.map((ReviewRecord r) => r.key).toList(growable: true);
+      final String? focusLemma = widget.focusWord?.trim().toLowerCase();
+      if (focusLemma != null && focusLemma.isNotEmpty) {
+        // Graph / deep-link: pin the focused lemma (FSRS key may be mode-suffixed).
+        final List<String> focused = sources
+            .where(
+              (ReviewSource s) =>
+                  s.kind == ReviewKind.word &&
+                  s.question.trim().toLowerCase() == focusLemma,
+            )
+            .map((ReviewSource s) => s.key)
+            .where(state.records.containsKey)
+            .toList(growable: false);
+        if (focused.isNotEmpty) {
+          keys = focused.toList(growable: true);
+        } else {
+          final int hit = keys.indexWhere(
+            (String k) =>
+                k == 'word:$focusLemma' ||
+                k.startsWith('word:$focusLemma:') ||
+                (lemmaFromReviewKey(k)?.toLowerCase() == focusLemma),
+          );
+          if (hit > 0) {
+            final String key = keys.removeAt(hit);
+            keys.insert(0, key);
+          }
+        }
+      }
+      _deckKeys = keys;
       _currentKey = _deckKeys!.firstOrNull;
       return;
     }

@@ -325,8 +325,9 @@ class _RootGraphPane extends ConsumerWidget {
                     ),
                 ],
                 onTapNode: (String word) {
+                  // Must use focus= (not q=); practice=1 opens that lemma, not the due queue.
                   context.push(
-                    '${SGRoute.reviewSession.route}?due=1&kind=word&q=${Uri.encodeComponent(word)}',
+                    '${SGRoute.reviewSession.route}?practice=1&kind=word&focus=${Uri.encodeComponent(word)}',
                   );
                 },
               ),
@@ -410,7 +411,7 @@ class _SceneGraphPane extends StatelessWidget {
             ],
             onTapNode: (String word) {
               context.push(
-                '${SGRoute.reviewSession.route}?due=1&kind=word&q=${Uri.encodeComponent(word)}',
+                '${SGRoute.reviewSession.route}?practice=1&kind=word&focus=${Uri.encodeComponent(word)}',
               );
             },
           ),

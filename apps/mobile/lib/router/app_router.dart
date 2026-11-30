@@ -649,7 +649,8 @@ GoRouter goRouter(Ref ref) {
           missedOnly: deck == 'missed',
           syllabusOnly: deck == 'syllabus',
           syllabusBookId: state.uri.queryParameters['book'],
-          focusWord: state.uri.queryParameters['focus'],
+          focusWord: state.uri.queryParameters['focus'] ??
+              state.uri.queryParameters['q'],
           weakOnly: state.uri.queryParameters['weak'] == '1',
           sourceLabel: state.uri.queryParameters['source'],
           sourceEpisodeId: state.uri.queryParameters['sourceEpisode'],
