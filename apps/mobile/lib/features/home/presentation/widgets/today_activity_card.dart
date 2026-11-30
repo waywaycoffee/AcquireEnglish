@@ -22,6 +22,7 @@ import '../../../learner_model/domain/learning_recommendation.dart';
 import '../../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
+import '../../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../../onboarding/domain/onboarding_profile.dart';
 import '../../../onboarding/presentation/focus_recommendation.dart';
 import '../../../onboarding/presentation/onboarding_provider.dart';
@@ -1134,7 +1135,31 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 }
 
-class _TodayVideoStrip extends StatelessWidget {
+({LibraryCourseData? course, LibraryEpisodeItem? episode})
+    _resolveJourneyVideo(WidgetRef ref, JourneyActivity item) {
+  final Uri uri = Uri.tryParse(item.route) ?? Uri();
+  final String? courseId = uri.queryParameters['courseId'];
+  String? episodeId = uri.pathSegments.isNotEmpty &&
+          uri.pathSegments.first == 'episodes'
+      ? uri.pathSegments.lastOrNull
+      : null;
+  episodeId ??= uri.queryParameters['episodeId'];
+  final Iterable<LibraryCourseData> catalog = ref.watch(libraryCatalogProvider);
+  final LibraryCourseData? course = catalog.where(
+    (LibraryCourseData c) =>
+        c.id == courseId ||
+        (episodeId != null &&
+            c.episodes.any((LibraryEpisodeItem e) => e.id == episodeId)),
+  ).firstOrNull;
+  final LibraryEpisodeItem? episode = course == null || episodeId == null
+      ? (course?.episodes.isEmpty ?? true ? null : course!.episodes.first)
+      : course.episodes
+          .where((LibraryEpisodeItem e) => e.id == episodeId)
+          .firstOrNull;
+  return (course: course, episode: episode);
+}
+
+class _TodayVideoStrip extends ConsumerWidget {
   const _TodayVideoStrip({
     required this.videos,
     required this.onOpen,
@@ -1146,7 +1171,7 @@ class _TodayVideoStrip extends StatelessWidget {
   final VoidCallback onPickMore;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -1176,44 +1201,79 @@ class _TodayVideoStrip extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         SizedBox(
-          height: 108,
+          height: 132,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: videos.length,
             separatorBuilder: (_, __) => const SizedBox(width: 10),
             itemBuilder: (BuildContext context, int index) {
               final JourneyActivity item = videos[index];
+              final resolved = _resolveJourneyVideo(ref, item);
+              final BorderRadius radius = BorderRadius.circular(12);
               return Material(
-                color: AppDesignTokens.selectedSurface,
-                borderRadius: BorderRadius.circular(14),
+                color: Colors.transparent,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(14),
                   onTap: () => onOpen(item),
                   child: SizedBox(
                     width: 168,
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Icon(
-                            Icons.play_circle_fill_rounded,
-                            color: AppDesignTokens.navAccent,
-                            size: 28,
-                          ),
-                          const Spacer(),
-                          Text(
-                            item.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppDesignTokens.textPrimary,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: radius,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: <Widget>[
+                                if (resolved.course != null)
+                                  EnsuringCoursePoster(
+                                    course: resolved.course!,
+                                    episode: resolved.episode,
+                                    borderRadius: radius,
+                                  )
+                                else
+                                  ColoredBox(
+                                    color: AppDesignTokens.selectedSurface,
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.play_circle_fill_rounded,
+                                        color: AppDesignTokens.navAccent,
+                                        size: 36,
+                                      ),
+                                    ),
+                                  ),
+                                Positioned(
+                                  right: 8,
+                                  bottom: 8,
+                                  child: Icon(
+                                    Icons.play_circle_fill_rounded,
+                                    color: Colors.white.withValues(alpha: 0.92),
+                                    size: 28,
+                                    shadows: const <Shadow>[
+                                      Shadow(
+                                        blurRadius: 6,
+                                        color: Colors.black54,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          item.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
