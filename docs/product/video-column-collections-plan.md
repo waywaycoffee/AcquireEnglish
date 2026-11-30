@@ -51,12 +51,33 @@
 
 每条带 `bilibili_search`（含 “English only / original English spoken”，排除中文解说）。
 
-## 下一步（你确认清单后再做）
+## 候选 BV 填充（已完成首轮）
 
-1. 按格挑选 B 站**纯英文口播**合集，写入 `bvid` / `season_id`，`status → locked`  
-2. ECS：`seed_recommended_bilibili_subs` + 缺英字幕则 GPU ASR 入队  
-3. API：`GET /api/feed/column-collections?column=&level=&age=`  
-4. App 视频首页专栏读固定 5 合集，不再只靠实时搜索  
+- 池：`services/api/data/video_pure_english_pool.json`（约 30 条偏英语口播合集）  
+- 回填：`python3 tools/video/fill_column_collections_from_pool.py`  
+- 结果：351 格 × 5 槽全部有 `bvid`，`status=candidate`（需抽样确认口播语言后 → `locked`）  
+- 去重 BV 列表：`services/api/data/video_column_collections_bvids.txt`  
+- 部分栏目（旅行/影视/游戏）池子仍偏薄，同格内会重复 BV；后续继续扩池。
+
+### ECS 软字幕播种（下一步）
+
+```bash
+cd /opt/acquireenglish/services/api
+# 先 dry-run
+.venv/bin/python /path/to/tools/subtitle/seed_recommended_bilibili_subs.py \
+  $(sed 's/^/--bvid /' /path/to/services/api/data/video_column_collections_bvids.txt | tr '\n' ' ') \
+  --dry-run
+# 正式写入 shared_bilibili_subtitles
+.venv/bin/python .../seed_recommended_bilibili_subs.py --bvid BV1... # 或改脚本读 bvids.txt
+```
+
+缺官方英文字幕的再：`enqueue_recommended_missing_gpu_subs.py` + 本机 5060 Ti `gpu_worker.py`。
+
+## 再下一步
+
+1. 人工/抽样把 `candidate` → `locked`（确认英语口播）  
+2. API：`GET /api/feed/column-collections?column=&level=&age=`  
+3. App 专栏读固定 5 合集  
 
 ## App 栏目（已扩）
 

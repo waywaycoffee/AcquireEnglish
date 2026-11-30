@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "note": "Hand-curated Bilibili collections intended as English-spoken (or English original audio). Prefer EN VO; Chinese-host explainers marked spoken_host=zh and only used as last resort.",
+  "items": [
+    {
+      "bvid": "BV1Gf4y1y7wc",
+      "title": "TED-Ed 合集（千集向）",
+      "spoken": "en",
+      "columns": ["ted", "listening", "for_you", "daily_pick", "interest_tech"],
+      "levels": ["B1", "B2", "C1"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1zt4y1z72D",
+      "title": "TED-Ed 科教动画合集",
+      "spoken": "en",
+      "columns": ["ted", "interest_tech", "listening", "for_you"],
+      "levels": ["A2", "B1", "B2"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1D7gZ6GErM",
+      "title": "TED-Ed 精选百集",
+      "spoken": "en",
+      "columns": ["ted", "daily_pick", "bilingual"],
+      "levels": ["B1", "B2", "C1"],
+      "ages": ["senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1RAxrzQEuA",
+      "title": "SciShow Kids 1-99",
+      "spoken": "en",
+      "columns": ["interest_tech", "listening", "grade_primary", "for_you", "daily_pick"],
+      "levels": ["A1", "A2", "zero"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1xZxzzTEuD",
+      "title": "SciShow Kids 101-200",
+      "spoken": "en",
+      "columns": ["interest_tech", "listening", "grade_primary"],
+      "levels": ["A1", "A2"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1S34y147kS",
+      "title": "The Alphabet Song 3D",
+      "spoken": "en",
+      "columns": ["pronunciation", "oral", "grade_primary", "interest_daily"],
+      "levels": ["zero", "A1"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV1AdWu6FEpz",
+      "title": "SSS Alphabet Song",
+      "spoken": "en",
+      "columns": ["pronunciation", "oral", "grade_primary"],
+      "levels": ["zero", "A1"],
+      "ages": ["primary"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV1Q44G64ELN",
+      "title": "SSS The Alphabet Is So Much Fun",
+      "spoken": "en",
+      "columns": ["pronunciation", "grade_primary", "interest_daily"],
+      "levels": ["zero", "A1"],
+      "ages": ["primary"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV1H54y1D7Yi",
+      "title": "Business trip English conversation 01-14",
+      "spoken": "en",
+      "columns": ["interest_business", "oral", "interest_travel", "exam"],
+      "levels": ["A2", "B1", "B2"],
+      "ages": ["college", "adult", "senior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1bS4y1w7J2",
+      "title": "Collins English Conversation Unit1",
+      "spoken": "en",
+      "columns": ["oral", "interest_daily", "listening", "bilingual"],
+      "levels": ["A1", "A2", "B1"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1MN4dewEQZ",
+      "title": "YouTube英语播客 · 初级磨耳朵",
+      "spoken": "en",
+      "columns": ["listening", "oral", "daily_pick", "for_you", "interest_daily"],
+      "levels": ["A1", "A2", "B1", "zero"],
+      "ages": ["junior", "senior", "college", "adult", "primary"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1KW6SBHEUj",
+      "title": "Easy English Talk 影子跟读",
+      "spoken": "en",
+      "columns": ["oral", "listening", "for_you", "interest_daily"],
+      "levels": ["A2", "B1", "B2"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1phynYEEBx",
+      "title": "老友记影子跟读",
+      "spoken": "en",
+      "columns": ["interest_drama", "listening", "oral", "bilingual", "daily_pick"],
+      "levels": ["B1", "B2", "C1", "A2"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1gm411r7yz",
+      "title": "Pronunciation with Emma",
+      "spoken": "en",
+      "columns": ["pronunciation", "oral", "listening"],
+      "levels": ["A2", "B1", "B2", "A1"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV12L4y1B7D2",
+      "title": "Sounds American 美式音标",
+      "spoken": "en",
+      "columns": ["pronunciation", "listening", "exam"],
+      "levels": ["A1", "A2", "B1"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV127411n7nj",
+      "title": "BBC官方音标教程",
+      "spoken": "en",
+      "columns": ["pronunciation", "listening", "exam", "bilingual"],
+      "levels": ["A1", "A2", "B1", "zero"],
+      "ages": ["junior", "senior", "college", "adult", "primary"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1J5Wj63Esq",
+      "title": "BBC 原版听力精选",
+      "spoken": "en",
+      "columns": ["listening", "daily_pick", "for_you", "exam", "interest_daily"],
+      "levels": ["B1", "B2", "C1", "A2"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1K3hPznEyx",
+      "title": "场景精听精讲（机场酒店）",
+      "spoken": "en",
+      "columns": ["interest_travel", "listening", "oral", "interest_daily"],
+      "levels": ["A2", "B1", "B2"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1Aw4m1k7qU",
+      "title": "美国人从小就说的英文100句",
+      "spoken": "en",
+      "columns": ["oral", "interest_daily", "interest_campus"],
+      "levels": ["A1", "A2", "B1", "zero"],
+      "ages": ["primary", "junior", "senior", "college", "adult"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV1CS4y1v7sQ",
+      "title": "英语核心口语句型9000句",
+      "spoken": "en",
+      "columns": ["oral", "interest_daily", "interest_campus", "for_you"],
+      "levels": ["A2", "B1", "B2", "A1"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1BwGKzbEF1",
+      "title": "我的世界英语课（游戏情境）",
+      "spoken": "en",
+      "columns": ["interest_games", "interest_tech", "listening", "grade_primary"],
+      "levels": ["zero", "A1", "A2"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV15N411d7UT",
+      "title": "2000常用英语词汇",
+      "spoken": "en",
+      "columns": ["exam", "listening", "interest_campus"],
+      "levels": ["A1", "A2", "B1"],
+      "ages": ["junior", "senior", "college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1ui4y1x7CT",
+      "title": "四级英语4500单词",
+      "spoken": "en",
+      "columns": ["exam", "interest_campus"],
+      "levels": ["B1", "B2", "A2"],
+      "ages": ["senior", "college", "adult"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV1nd1pzAErH",
+      "title": "BBC Business Today",
+      "spoken": "en",
+      "columns": ["interest_business", "listening", "interest_tech"],
+      "levels": ["B2", "C1", "B1"],
+      "ages": ["college", "adult"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1Wb1Wz6EZA",
+      "title": "挖掘机麦克斯英语启蒙动画",
+      "spoken": "en",
+      "columns": ["interest_daily", "grade_primary", "listening", "oral"],
+      "levels": ["zero", "A1"],
+      "ages": ["primary"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1qq4y177X7",
+      "title": "Kid's Box1 早晚听力输入",
+      "spoken": "en",
+      "columns": ["listening", "grade_primary", "interest_campus", "oral"],
+      "levels": ["zero", "A1", "A2"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV15V411y7YP",
+      "title": "Kid's Box1 视频",
+      "spoken": "en",
+      "columns": ["interest_campus", "grade_primary", "listening"],
+      "levels": ["zero", "A1", "A2"],
+      "ages": ["primary", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV1fV4y1p7Ex",
+      "title": "48音标口型对照",
+      "spoken": "en",
+      "columns": ["pronunciation", "oral"],
+      "levels": ["zero", "A1", "A2"],
+      "ages": ["primary", "junior", "senior", "college", "adult"],
+      "seed_pages": "all"
+    },
+    {
+      "bvid": "BV14o4y1R7B2",
+      "title": "听力口语方法课全集",
+      "spoken": "en",
+      "columns": ["listening", "oral", "exam"],
+      "levels": ["A2", "B1", "B2"],
+      "ages": ["senior", "college", "adult", "junior"],
+      "seed_pages": "1-3"
+    },
+    {
+      "bvid": "BV11R4y1X7Bp",
+      "title": "朗文国际英语 SBS1",
+      "spoken": "en",
+      "columns": ["oral", "interest_daily", "listening", "bilingual"],
+      "levels": ["A1", "A2", "B1", "zero"],
+      "ages": ["junior", "senior", "college", "adult", "primary"],
+      "seed_pages": "1-3"
+    }
+  ]
+}
