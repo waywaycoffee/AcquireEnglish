@@ -1,37 +1,73 @@
-"""Shared vocab novel store + catalog enqueue idempotency."""
+"""Shared vocab novel store + density/tier helpers (定稿版 v1.0)."""
 
 from __future__ import annotations
 
-import tempfile
 from pathlib import Path
-from unittest.mock import patch
 
+from app.routers import shared_vocab_novels as router
 from app.services import shared_vocab_novel_store as store
-from app.services.vocab_novel_prompts import GENRE_IDS, GENRES
+from app.services.vocab_novel_prompts import (
+    GENRE_IDS,
+    GENRES,
+    PLOT_STRUCTURE_IDS,
+    batch_chapter_count,
+    pick_density_tier,
+    resolve_density_plan,
+    words_per_chapter_needed,
+)
 
 
-def test_genre_catalog_nonempty():
-    assert len(GENRES) >= 10
+def test_genre_catalog_matches_doc():
+    assert len(GENRES) == 26
     assert "校园" in GENRE_IDS
     assert "都市" in GENRE_IDS
+    assert "法医刑侦" in GENRE_IDS
+    assert "古言宅斗" not in GENRE_IDS  # removed; use 古风古言
+    assert "常规连载" in PLOT_STRUCTURE_IDS
+    assert "全局埋底反转" in PLOT_STRUCTURE_IDS
+
+
+def test_density_tier_mapping():
+    assert pick_density_tier(10) == 1
+    assert pick_density_tier(13) == 2  # between 1–2 → higher
+    assert pick_density_tier(18) == 2
+    assert pick_density_tier(22) == 3
+    assert pick_density_tier(40) == 4
+    assert pick_density_tier(60) == 5
+    assert pick_density_tier(80) == 5  # never exceed tier 5
+
+
+def test_resolve_density_plan_small_book():
+    plan = resolve_density_plan(1000, daily_chapters=3, target_days=25)
+    assert plan["density_tier"] in {1, 2, 3}
+    assert plan["words_per_chapter"] >= 8
+    assert plan["planned_chapters"] >= 1
+    batch = batch_chapter_count(plan["planned_chapters"])
+    assert 1 <= batch <= 6
+
+
+def test_words_per_chapter_needed():
+    # 1000 / (3*25) ≈ 13.3 → tier 2
+    assert words_per_chapter_needed(1000, daily_chapters=3, target_days=25) == 1000 / 75
 
 
 def test_enqueue_idempotent_ready(tmp_path: Path, monkeypatch):
     db = tmp_path / "shared.sqlite3"
-    monkeypatch.setattr(
-        store,
-        "_db_path",
-        lambda: db,
-    )
+    monkeypatch.setattr(store, "_db_path", lambda: db)
     n1, created1 = store.enqueue_novel(
         book_id="cet4-demo",
         genre="校园",
         book_title="四级核心",
         created_by_user_id=1,
         target_chapters=2,
+        planned_chapters=35,
+        density_tier=3,
+        plot_structure="常规连载",
     )
     assert created1
     assert n1["status"] == store.STATUS_PENDING
+    assert n1["density_tier"] == 3
+    assert n1["planned_chapters"] == 35
     store.mark_ready(n1["novel_id"])
     n2, created2 = store.enqueue_novel(
         book_id="cet4-demo",
@@ -44,7 +80,7 @@ def test_enqueue_idempotent_ready(tmp_path: Path, monkeypatch):
     assert n2["status"] == store.STATUS_READY
 
 
-def test_save_chapter_and_list(tmp_path: Path, monkeypatch):
+def test_save_chapter_exposure_and_cliffhanger(tmp_path: Path, monkeypatch):
     db = tmp_path / "shared2.sqlite3"
     monkeypatch.setattr(store, "_db_path", lambda: db)
     novel, _ = store.enqueue_novel(
@@ -53,24 +89,97 @@ def test_save_chapter_and_list(tmp_path: Path, monkeypatch):
         book_title="Book",
         created_by_user_id=9,
         target_chapters=2,
+        density_tier=2,
+        known_words=["the", "apple"],
     )
     claimed = store.claim_for_generation(novel["novel_id"])
     assert claimed is not None
+    assert "apple" in claimed["known_words"]
     store.save_chapter(
         novel_id=novel["novel_id"],
         chapter_num=1,
-        chapter_title="开篇",
+        chapter_title="第1章",
         highlight="钩子",
         story_synopsis="概要",
-        content="他用 **ambition** (野心) 改变了命运。",
-        vocab_list=[{"word": "ambition", "meaning": "野心"}],
-        target_words=[{"word": "ambition", "meaning": "野心"}],
+        content="他用 ambition 改变了命运，却被一份 contract 绊住脚步。",
+        vocab_list=[
+            {
+                "word": "ambition",
+                "pos": "n.",
+                "meaning": "野心",
+                "chapter_count": 1,
+                "exposure_count": 1,
+            },
+            {
+                "word": "contract",
+                "pos": "n.",
+                "meaning": "合同",
+                "chapter_count": 1,
+                "exposure_count": 1,
+            },
+        ],
+        target_words=[
+            {"word": "ambition", "meaning": "野心"},
+            {"word": "contract", "meaning": "合同"},
+        ],
         validation={"passed": True},
-        used_vocab=["ambition"],
+        used_vocab=["ambition", "contract"],
+        exposure={"ambition": 1, "contract": 1},
+        first_seen={"ambition": 1, "contract": 1},
+        cliffhanger="合同背后还有第二页签名",
     )
     store.mark_ready(novel["novel_id"])
     chapters = store.list_chapters(novel["novel_id"])
     assert len(chapters) == 1
-    assert chapters[0]["chapter_title"] == "开篇"
-    catalog = store.list_novels_for_book("b1")
-    assert catalog[0]["status"] == store.STATUS_READY
+    assert chapters[0]["cliffhanger"].startswith("合同")
+    refreshed = store.get_novel_by_id(novel["novel_id"])
+    assert refreshed is not None
+    assert refreshed["exposure"]["ambition"] == 1
+    assert refreshed["last_cliffhanger"].startswith("合同")
+
+
+def test_normalize_payload_strips_inline_gloss():
+    payload = {
+        "chapter_title": "第1章",
+        "highlight": "亮点",
+        "content": "他带着 **ambition** (野心) 走进会议室，四周忽然安静下来，所有人都盯着那份尚未签字的文件。",
+        "vocab_list": [
+            {
+                "word": "ambition",
+                "pos": "n.",
+                "meaning": "野心",
+                "chapter_count": 1,
+                "exposure_count": 1,
+            }
+        ],
+        "cliffhanger": "门外有人敲门",
+        "story_synopsis": "开局",
+    }
+    out = router._normalize_payload(
+        payload, [{"word": "ambition", "meaning": "野心"}]
+    )
+    assert out is not None
+    assert "**" not in out["content"]
+    assert "(野心)" not in out["content"]
+    assert "ambition" in out["content"]
+    assert out["cliffhanger"] == "门外有人敲门"
+    assert out["vocab_list"][0]["pos"] == "n."
+
+
+def test_parse_format_b_text():
+    text = """第2章｜本章亮点：【会议室暗流】
+正文：
+林夏推开玻璃门，把那份 contract 拍在桌上，语气平静却带着 ambition。
+
+本章词表（每行一条，格式：原形 / 词性 / 中文释义 / 本章出现次数 / 累计曝光次数）：
+contract / n. / 合同 / 1 / 2
+ambition / n. / 野心 / 1 / 3
+本章悬念：【对面经理忽然笑了】
+"""
+    parsed = router._parse_format_b_text(text)
+    assert parsed is not None
+    assert parsed["chapter_num"] == 2
+    assert "contract" in parsed["content"]
+    assert len(parsed["vocab_list"]) == 2
+    assert parsed["vocab_list"][0]["exposure_count"] == 2
+    assert "忽然笑了" in parsed["cliffhanger"]

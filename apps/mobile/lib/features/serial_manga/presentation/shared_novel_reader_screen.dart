@@ -124,59 +124,68 @@ class _SharedNovelReaderScreenState
   List<InlineSpan> _buildSpans(SharedNovelChapterContent chapter) {
     final Color ink = AppDesignTokens.textPrimary;
     final Color accent = AppDesignTokens.navAccent;
-    final RegExp re = RegExp(
-      r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\(([^)]*)\))?",
+    final TextStyle bodyStyle = TextStyle(
+      color: ink,
+      fontSize: 16,
+      height: 1.55,
     );
+    final TextStyle wordStyle = TextStyle(
+      color: accent,
+      fontSize: 16,
+      height: 1.55,
+      fontWeight: FontWeight.w800,
+      decoration: TextDecoration.underline,
+      decorationColor: accent.withValues(alpha: 0.5),
+    );
+
+    // Prefer Format B: plain English lemmas highlighted from chapter vocab_list.
+    // Legacy Template-6 bodies may still use **word** (释义).
     final String text = chapter.content;
+    final Set<String> lemmas = chapter.highlightLemmas;
+    final bool hasLegacyMarkup = text.contains('**');
+    final RegExp tokenRe = hasLegacyMarkup
+        ? RegExp(r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\(([^)]*)\))?|([A-Za-z][A-Za-z']*)")
+        : RegExp(r"[A-Za-z][A-Za-z']*");
+
     final List<InlineSpan> spans = <InlineSpan>[];
     int cursor = 0;
-    for (final RegExpMatch m in re.allMatches(text)) {
+    for (final RegExpMatch m in tokenRe.allMatches(text)) {
       if (m.start > cursor) {
-        spans.add(
-          TextSpan(
-            text: text.substring(cursor, m.start),
-            style: TextStyle(color: ink, fontSize: 16, height: 1.55),
-          ),
-        );
+        spans.add(TextSpan(text: text.substring(cursor, m.start), style: bodyStyle));
       }
-      final String word = m.group(1) ?? '';
-      final String gloss = (m.group(2) ?? chapter.meaningFor(word)).trim();
-      spans.add(
-        TextSpan(
-          text: word,
-          style: TextStyle(
-            color: accent,
-            fontSize: 16,
-            height: 1.55,
-            fontWeight: FontWeight.w800,
-            decoration: TextDecoration.underline,
-            decorationColor: accent.withValues(alpha: 0.5),
-          ),
-          recognizer: TapGestureRecognizer()
-            ..onTap = () => unawaited(_onTapWord(word)),
-        ),
-      );
-      if (gloss.isNotEmpty) {
+      if (hasLegacyMarkup && m.group(1) != null) {
+        final String word = m.group(1)!;
         spans.add(
           TextSpan(
-            text: ' ($gloss)',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 14,
-              height: 1.55,
-            ),
+            text: word,
+            style: wordStyle,
+            recognizer: TapGestureRecognizer()
+              ..onTap = () => unawaited(_onTapWord(word)),
           ),
         );
+        // Format B / 定稿版: do not render inline gloss even if legacy markup had one.
+      } else {
+        final String word = hasLegacyMarkup
+            ? (m.group(3) ?? m.group(0) ?? '')
+            : (m.group(0) ?? '');
+        final String key = word.toLowerCase();
+        if (lemmas.contains(key)) {
+          spans.add(
+            TextSpan(
+              text: word,
+              style: wordStyle,
+              recognizer: TapGestureRecognizer()
+                ..onTap = () => unawaited(_onTapWord(word)),
+            ),
+          );
+        } else {
+          spans.add(TextSpan(text: word, style: bodyStyle));
+        }
       }
       cursor = m.end;
     }
     if (cursor < text.length) {
-      spans.add(
-        TextSpan(
-          text: text.substring(cursor),
-          style: TextStyle(color: ink, fontSize: 16, height: 1.55),
-        ),
-      );
+      spans.add(TextSpan(text: text.substring(cursor), style: bodyStyle));
     }
     return spans;
   }
@@ -242,6 +251,45 @@ class _SharedNovelReaderScreenState
                 const SizedBox(height: 16),
                 if (chapter != null)
                   Text.rich(TextSpan(children: _buildSpans(chapter))),
+                if ((chapter?.cliffhanger ?? '').isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 16),
+                  Text(
+                    '本章悬念：${chapter!.cliffhanger}',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 14,
+                      height: 1.45,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+                if (chapter != null && chapter.vocabList.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 16),
+                  Text(
+                    '本章词表',
+                    style: TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ...chapter.vocabList.map(
+                    (SharedNovelVocabItem v) => Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        [
+                          v.word,
+                          if (v.pos.isNotEmpty) v.pos,
+                          if (v.meaning.isNotEmpty) v.meaning,
+                          '${v.chapterCount}',
+                          '${v.exposureCount}',
+                        ].join(' / '),
+                        style: TextStyle(color: muted, fontSize: 13, height: 1.4),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 24),
                 Row(
                   children: <Widget>[

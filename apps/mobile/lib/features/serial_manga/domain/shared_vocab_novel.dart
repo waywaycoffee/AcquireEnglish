@@ -121,22 +121,21 @@ class SharedNovelChapterContent {
     required this.content,
     this.storyTitle = '',
     this.highlight = '',
+    this.cliffhanger = '',
     this.storySynopsis = '',
-    this.vocabList = const <({String word, String meaning})>[],
-    this.targetWords = const <({String word, String meaning})>[],
+    this.vocabList = const <SharedNovelVocabItem>[],
+    this.targetWords = const <SharedNovelVocabItem>[],
   });
 
   factory SharedNovelChapterContent.fromJson(Map<String, dynamic> json) {
-    List<({String word, String meaning})> parseVocab(Object? raw) {
-      final List<({String word, String meaning})> out =
-          <({String word, String meaning})>[];
+    List<SharedNovelVocabItem> parseVocab(Object? raw) {
+      final List<SharedNovelVocabItem> out = <SharedNovelVocabItem>[];
       if (raw is! List) return out;
       for (final Object? row in raw) {
         if (row is! Map) continue;
-        final String word = '${row['word'] ?? ''}'.trim().toLowerCase();
-        final String meaning = '${row['meaning'] ?? row['gloss'] ?? ''}'.trim();
-        if (word.isEmpty) continue;
-        out.add((word: word, meaning: meaning));
+        final SharedNovelVocabItem? item =
+            SharedNovelVocabItem.tryParse(Map<String, dynamic>.from(row));
+        if (item != null) out.add(item);
       }
       return out;
     }
@@ -149,6 +148,7 @@ class SharedNovelChapterContent {
       chapterNum: (json['chapter_num'] as num?)?.toInt() ?? 1,
       chapterTitle: '${json['chapter_title'] ?? ''}'.trim(),
       highlight: '${json['highlight'] ?? ''}'.trim(),
+      cliffhanger: '${json['cliffhanger'] ?? ''}'.trim(),
       storySynopsis: '${json['story_synopsis'] ?? ''}'.trim(),
       content: '${json['content'] ?? ''}'.trim(),
       vocabList: parseVocab(json['vocab_list']),
@@ -163,19 +163,60 @@ class SharedNovelChapterContent {
   final int chapterNum;
   final String chapterTitle;
   final String highlight;
+  final String cliffhanger;
   final String storySynopsis;
   final String content;
-  final List<({String word, String meaning})> vocabList;
-  final List<({String word, String meaning})> targetWords;
+  final List<SharedNovelVocabItem> vocabList;
+  final List<SharedNovelVocabItem> targetWords;
 
   String meaningFor(String word) {
     final String key = word.trim().toLowerCase();
-    for (final ({String word, String meaning}) v in vocabList) {
+    for (final SharedNovelVocabItem v in vocabList) {
       if (v.word == key) return v.meaning;
     }
-    for (final ({String word, String meaning}) v in targetWords) {
+    for (final SharedNovelVocabItem v in targetWords) {
       if (v.word == key) return v.meaning;
     }
     return '';
   }
+
+  /// Lemmas used for body highlighting (Format B: no inline gloss).
+  Set<String> get highlightLemmas {
+    final Set<String> out = <String>{};
+    for (final SharedNovelVocabItem v in vocabList) {
+      if (v.word.isNotEmpty) out.add(v.word);
+    }
+    for (final SharedNovelVocabItem v in targetWords) {
+      if (v.word.isNotEmpty) out.add(v.word);
+    }
+    return out;
+  }
+}
+
+class SharedNovelVocabItem {
+  const SharedNovelVocabItem({
+    required this.word,
+    this.meaning = '',
+    this.pos = '',
+    this.chapterCount = 1,
+    this.exposureCount = 1,
+  });
+
+  static SharedNovelVocabItem? tryParse(Map<String, dynamic> json) {
+    final String word = '${json['word'] ?? ''}'.trim().toLowerCase();
+    if (word.isEmpty) return null;
+    return SharedNovelVocabItem(
+      word: word,
+      meaning: '${json['meaning'] ?? json['gloss'] ?? ''}'.trim(),
+      pos: '${json['pos'] ?? ''}'.trim(),
+      chapterCount: (json['chapter_count'] as num?)?.toInt() ?? 1,
+      exposureCount: (json['exposure_count'] as num?)?.toInt() ?? 1,
+    );
+  }
+
+  final String word;
+  final String meaning;
+  final String pos;
+  final int chapterCount;
+  final int exposureCount;
 }

@@ -1,4 +1,4 @@
-"""Shared vocab novels: book×genre once, DeepSeek Template-6, all users can read."""
+"""Shared vocab novels: book×genre once, DeepSeek T-W1 (定稿版 v1.0), all users can read."""
 
 from __future__ import annotations
 
@@ -20,24 +20,54 @@ from app.services.llm_env import resolve_deepseek
 from app.services.serial_chapter_validator import validate_chapter
 from app.services.syllabus_books import load_book_json
 from app.services.vocab_novel_prompts import (
+    DENSITY_TIERS,
     GENRE_IDS,
     GENRES,
+    PLOT_STRUCTURE_IDS,
+    batch_chapter_count,
     build_chapter_system,
     build_chapter_user,
+    default_plot_structure,
     genre_hook,
+    resolve_density_plan,
 )
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 log = logging.getLogger(__name__)
 _slots = asyncio.Semaphore(2)
-_DEFAULT_CHAPTERS = 6
-_WORDS_PER_CHAPTER = 8
+
+_GLOSS_INLINE_RE = re.compile(
+    r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\([^)]*\))?"
+)
+_FORMAT_B_HEADER_RE = re.compile(
+    r"第\s*(\d+)\s*章\s*[｜|]\s*本章亮点[：:]\s*【?([^】\n]*)】?",
+    re.MULTILINE,
+)
+_FORMAT_B_BODY_RE = re.compile(
+    r"正文[：:]\s*\n?(.*?)(?=\n\s*本章词表|\n\s*本章悬念|\Z)",
+    re.DOTALL,
+)
+_FORMAT_B_VOCAB_RE = re.compile(
+    r"本章词表[^\n]*\n(.*?)(?=\n\s*本章悬念|\Z)",
+    re.DOTALL,
+)
+_FORMAT_B_CLIFF_RE = re.compile(
+    r"本章悬念[：:]\s*【?([^】\n]*)】?",
+)
+_VOCAB_LINE_RE = re.compile(
+    r"^\s*([A-Za-z][A-Za-z'-]*)\s*/\s*([^/]*?)\s*/\s*([^/]*?)\s*/\s*(\d+)\s*/\s*(\d+)\s*$"
+)
 
 
 class EnqueueBody(BaseModel):
     book_id: str = Field(..., min_length=1, max_length=128)
     genres: list[str] = Field(default_factory=list, max_length=40)
     target_chapters: int | None = Field(default=None, ge=1, le=12)
+    density_tier: int | None = Field(default=None, ge=1, le=5)
+    daily_chapters: int | None = Field(default=None, ge=1, le=10)
+    target_days: int | None = Field(default=None, ge=1, le=3650)
+    plot_structure: str | None = Field(default=None, max_length=40)
+    known_words: list[str] = Field(default_factory=list, max_length=5000)
 
 
 def _book_words(book: dict) -> list[dict[str, str]]:
@@ -50,94 +80,287 @@ def _book_words(book: dict) -> list[dict[str, str]]:
         if isinstance(item, dict):
             w = str(item.get("word") or "").strip().lower()
             gloss = str(item.get("gloss") or item.get("meaning") or "").strip()
+            pos = str(item.get("pos") or item.get("part_of_speech") or "").strip()
         elif isinstance(item, str):
             w = item.strip().lower()
             gloss = ""
+            pos = ""
         else:
             continue
         w = re.sub(r"[^a-z'-]+", "", w)
         if len(w) < 2 or w in seen:
             continue
         seen.add(w)
-        out.append({"word": w, "meaning": gloss[:120]})
+        row: dict[str, str] = {"word": w, "meaning": gloss[:120]}
+        if pos:
+            row["pos"] = pos[:20]
+        out.append(row)
     return out
 
 
-def _slice_targets(
+def _strip_inline_glosses(content: str) -> str:
+    """Remove legacy **word** (释义) wrappers; keep bare lemma."""
+    return _GLOSS_INLINE_RE.sub(r"\1", content or "")
+
+
+def _slice_new_targets(
     words: list[dict[str, str]],
     *,
-    chapter_num: int,
-    per_chapter: int = _WORDS_PER_CHAPTER,
-) -> list[dict[str, str]]:
-    if not words:
-        return []
-    start = ((chapter_num - 1) * per_chapter) % len(words)
+    used: set[str],
+    known: set[str],
+    per_chapter: int,
+) -> tuple[list[dict[str, str]], int]:
+    """Pick unused lemmas for new-word quota; return (picked, gap_count)."""
+    if per_chapter <= 0 or not words:
+        return [], per_chapter
     picked: list[dict[str, str]] = []
-    seen: set[str] = set()
-    i = start
-    while len(picked) < per_chapter and len(seen) < len(words):
-        item = words[i % len(words)]
-        i += 1
-        if item["word"] in seen:
+    for item in words:
+        w = item["word"]
+        if w in used or w in known:
             continue
-        seen.add(item["word"])
         picked.append(item)
-    return picked
+        if len(picked) >= per_chapter:
+            break
+    gap = max(0, per_chapter - len(picked))
+    return picked, gap
+
+
+def _recurrence_candidates(
+    *,
+    chapter_num: int,
+    exposure: dict[str, int],
+    first_seen: dict[str, int],
+    known: set[str],
+    limit: int = 12,
+) -> list[dict[str, Any]]:
+    """Words needing revisit within +1..+8 of first appearance (ch.2 C.5)."""
+    out: list[dict[str, Any]] = []
+    for word, count in exposure.items():
+        if word in known:
+            continue
+        first = int(first_seen.get(word) or 0)
+        if first <= 0:
+            continue
+        delta = chapter_num - first
+        if delta < 1 or delta > 8:
+            continue
+        if count >= 3:
+            continue
+        out.append(
+            {
+                "word": word,
+                "exposure": count,
+                "first_chapter": first,
+            }
+        )
+    out.sort(key=lambda r: (r["exposure"], r["first_chapter"], r["word"]))
+    return out[:limit]
+
+
+def _allow_known_this_chapter(chapter_num: int, known: set[str]) -> list[str]:
+    """≤1 known word every 8 chapters."""
+    if not known or chapter_num % 8 != 1:
+        return []
+    return [next(iter(sorted(known)))]
+
+
+def _parse_format_b_text(text: str) -> dict[str, Any] | None:
+    raw = (text or "").strip()
+    if not raw or "正文" not in raw:
+        return None
+    header = _FORMAT_B_HEADER_RE.search(raw)
+    body_m = _FORMAT_B_BODY_RE.search(raw)
+    if body_m is None:
+        return None
+    content = body_m.group(1).strip()
+    if len(content) < 40:
+        return None
+    vocab_list: list[dict[str, Any]] = []
+    vocab_m = _FORMAT_B_VOCAB_RE.search(raw)
+    if vocab_m:
+        for line in vocab_m.group(1).splitlines():
+            line = line.strip()
+            if not line or line.startswith("（") or line.startswith("("):
+                continue
+            m = _VOCAB_LINE_RE.match(line)
+            if not m:
+                # tolerate "word / meaning" short lines
+                parts = [p.strip() for p in line.split("/")]
+                if len(parts) >= 2 and re.match(r"^[A-Za-z]", parts[0]):
+                    vocab_list.append(
+                        {
+                            "word": parts[0].lower(),
+                            "pos": parts[1] if len(parts) > 2 else "",
+                            "meaning": parts[2] if len(parts) > 2 else parts[1],
+                            "chapter_count": int(parts[3]) if len(parts) > 3 and parts[3].isdigit() else 1,
+                            "exposure_count": int(parts[4]) if len(parts) > 4 and parts[4].isdigit() else 1,
+                        }
+                    )
+                continue
+            vocab_list.append(
+                {
+                    "word": m.group(1).lower(),
+                    "pos": m.group(2).strip()[:20],
+                    "meaning": m.group(3).strip()[:120],
+                    "chapter_count": int(m.group(4)),
+                    "exposure_count": int(m.group(5)),
+                }
+            )
+    cliff_m = _FORMAT_B_CLIFF_RE.search(raw)
+    chapter_num = int(header.group(1)) if header else 0
+    highlight = (header.group(2).strip() if header else "")[:200]
+    cliffhanger = (cliff_m.group(1).strip() if cliff_m else "")[:400]
+    title = f"第{chapter_num}章" if chapter_num else "本章"
+    return {
+        "chapter_num": chapter_num,
+        "chapter_title": title,
+        "highlight": highlight or title,
+        "content": content,
+        "vocab_list": vocab_list,
+        "cliffhanger": cliffhanger,
+        "story_synopsis": cliffhanger or content[:120],
+        "gap_report": "",
+    }
+
+
+def _normalize_vocab_item(item: dict[str, Any]) -> dict[str, Any] | None:
+    w = str(item.get("word") or "").strip().lower()
+    w = re.sub(r"[^a-z'-]+", "", w)
+    if len(w) < 2:
+        return None
+    meaning = str(item.get("meaning") or item.get("gloss") or "").strip()[:120]
+    pos = str(item.get("pos") or item.get("part_of_speech") or "").strip()[:20]
+    try:
+        chapter_count = int(item.get("chapter_count") or item.get("count") or 1)
+    except (TypeError, ValueError):
+        chapter_count = 1
+    try:
+        exposure_count = int(item.get("exposure_count") or item.get("exposure") or chapter_count)
+    except (TypeError, ValueError):
+        exposure_count = chapter_count
+    return {
+        "word": w,
+        "pos": pos,
+        "meaning": meaning,
+        "chapter_count": max(1, chapter_count),
+        "exposure_count": max(1, exposure_count),
+    }
 
 
 def _normalize_payload(
-    payload: object, target_words: list[dict[str, str]]
+    payload: object,
+    target_words: list[dict[str, str]],
+    *,
+    exposure: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
-    if not isinstance(payload, dict):
+    data: dict[str, Any] | None
+    if isinstance(payload, str):
+        data = _parse_format_b_text(payload)
+    elif isinstance(payload, dict):
+        # Prefer structured JSON; also accept a Format B blob in content/raw.
+        raw_text = str(payload.get("format_b") or payload.get("raw") or "").strip()
+        if raw_text and "本章词表" in raw_text:
+            data = _parse_format_b_text(raw_text)
+        else:
+            data = dict(payload)
+    else:
         return None
-    title = str(payload.get("chapter_title") or "").strip()[:80]
-    synopsis = str(payload.get("story_synopsis") or "").strip()[:800]
-    highlight = str(payload.get("highlight") or "").strip()[:200]
-    content = str(payload.get("content") or "").strip()
-    vocab_raw = payload.get("vocab_list")
-    vocab_list: list[dict[str, str]] = []
+    if data is None:
+        return None
+
+    title = str(data.get("chapter_title") or "").strip()[:80]
+    synopsis = str(data.get("story_synopsis") or "").strip()[:800]
+    highlight = str(data.get("highlight") or "").strip()[:200]
+    cliffhanger = str(data.get("cliffhanger") or data.get("悬念") or "").strip()[:400]
+    content = _strip_inline_glosses(str(data.get("content") or "").strip())
+    gap_report = str(data.get("gap_report") or "").strip()[:400]
+    vocab_raw = data.get("vocab_list")
+    vocab_list: list[dict[str, Any]] = []
     if isinstance(vocab_raw, list):
         for item in vocab_raw:
             if not isinstance(item, dict):
                 continue
-            w = str(item.get("word") or "").strip().lower()
-            meaning = str(
-                item.get("meaning") or item.get("gloss") or ""
-            ).strip()
-            if w:
-                vocab_list.append({"word": w, "meaning": meaning[:120]})
+            norm = _normalize_vocab_item(item)
+            if norm:
+                vocab_list.append(norm)
     if not vocab_list:
-        vocab_list = [
-            {"word": t["word"], "meaning": t.get("meaning") or ""}
-            for t in target_words
-        ]
+        expo = exposure or {}
+        vocab_list = []
+        for t in target_words:
+            w = t["word"]
+            vocab_list.append(
+                {
+                    "word": w,
+                    "pos": t.get("pos") or "",
+                    "meaning": t.get("meaning") or "",
+                    "chapter_count": 1,
+                    "exposure_count": int(expo.get(w, 0)) + 1,
+                }
+            )
     if not content or len(content) < 40:
         return None
     if not title:
         title = "本章"
+    if not cliffhanger:
+        cliffhanger = synopsis[:200] if synopsis else content[:80].replace("**", "")
     if not synopsis:
-        synopsis = content[:120].replace("**", "")
+        synopsis = cliffhanger or content[:120].replace("**", "")
     return {
         "chapter_title": title,
         "story_synopsis": synopsis,
         "highlight": highlight or title,
         "content": content[:16000],
         "vocab_list": vocab_list,
+        "cliffhanger": cliffhanger,
+        "gap_report": gap_report,
     }
 
 
-async def _call_deepseek(system: str, user_msg: str) -> dict:
+def _merge_exposure(
+    *,
+    exposure: dict[str, int],
+    first_seen: dict[str, int],
+    used: list[str],
+    vocab_list: list[dict[str, Any]],
+    chapter_num: int,
+) -> tuple[dict[str, int], dict[str, int], list[str]]:
+    expo = dict(exposure)
+    seen = dict(first_seen)
+    used_set = list(used)
+    used_lookup = set(used_set)
+    for item in vocab_list:
+        w = str(item.get("word") or "").strip().lower()
+        if not w:
+            continue
+        try:
+            ch_count = max(1, int(item.get("chapter_count") or 1))
+        except (TypeError, ValueError):
+            ch_count = 1
+        # Cap single-chapter appearances at 2 per doc.
+        ch_count = min(2, ch_count)
+        expo[w] = int(expo.get(w, 0)) + ch_count
+        item["exposure_count"] = expo[w]
+        item["chapter_count"] = ch_count
+        if w not in seen:
+            seen[w] = chapter_num
+        if w not in used_lookup:
+            used_set.append(w)
+            used_lookup.add(w)
+    return expo, seen, used_set
+
+
+async def _call_deepseek(system: str, user_msg: str) -> dict | str:
     llm = resolve_deepseek()
     if not llm.get("key"):
         raise HTTPException(503, "评测服务暂未开通")
-    async with httpx.AsyncClient(timeout=90) as client:
+    async with httpx.AsyncClient(timeout=120) as client:
         response = await client.post(
             f"{llm['base']}/chat/completions",
             headers={"Authorization": f"Bearer {llm['key']}"},
             json={
                 "model": llm["model"],
                 "temperature": 0.7,
-                "max_tokens": 2800,
+                "max_tokens": 4500,
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": system},
@@ -147,7 +370,10 @@ async def _call_deepseek(system: str, user_msg: str) -> dict:
         )
         response.raise_for_status()
     content = response.json()["choices"][0]["message"]["content"]
-    return json.loads(content)
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        return content
 
 
 def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
@@ -169,7 +395,10 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
         "ready": status == store.STATUS_READY,
         "title": novel.get("title") or "",
         "chapter_count": int(novel.get("chapter_count") or 0),
-        "target_chapters": int(novel.get("target_chapters") or _DEFAULT_CHAPTERS),
+        "target_chapters": int(novel.get("target_chapters") or 6),
+        "planned_chapters": int(novel.get("planned_chapters") or novel.get("target_chapters") or 6),
+        "density_tier": int(novel.get("density_tier") or 3),
+        "plot_structure": novel.get("plot_structure") or "常规连载",
         "book_title": novel.get("book_title") or "",
         "provider": novel.get("provider") or "deepseek",
         "error_message": novel.get("error_message") or "",
@@ -191,18 +420,51 @@ async def _generate_novel(novel_id: str) -> None:
                 claimed.get("book_title")
                 or str(book.get("title") or claimed["book_id"])
             )
-            total = int(claimed.get("target_chapters") or _DEFAULT_CHAPTERS)
-            used: list[str] = list(claimed.get("used_vocab") or [])
-            last_synopsis = claimed.get("last_synopsis") or ""
-            system = build_chapter_system(
-                genre=claimed["genre"],
-                genre_hook=genre_hook(claimed["genre"]),
+            total = int(claimed.get("target_chapters") or 6)
+            density_tier = int(claimed.get("density_tier") or 3)
+            plan = resolve_density_plan(
+                len(words), density_tier=density_tier
             )
+            per_chapter = int(plan["words_per_chapter"])
+            plot_structure = claimed.get("plot_structure") or default_plot_structure(
+                claimed["genre"]
+            )
+            known = {
+                str(w).strip().lower()
+                for w in (claimed.get("known_words") or [])
+                if str(w).strip()
+            }
+            used: list[str] = list(claimed.get("used_vocab") or [])
+            exposure: dict[str, int] = dict(claimed.get("exposure") or {})
+            first_seen: dict[str, int] = dict(claimed.get("first_seen") or {})
+            last_synopsis = claimed.get("last_synopsis") or ""
+            last_cliffhanger = claimed.get("last_cliffhanger") or ""
+
             for chapter_num in range(1, total + 1):
-                targets = _slice_targets(words, chapter_num=chapter_num)
-                if not targets:
+                used_set = set(used)
+                targets, gap = _slice_new_targets(
+                    words,
+                    used=used_set,
+                    known=known,
+                    per_chapter=per_chapter,
+                )
+                recurrence = _recurrence_candidates(
+                    chapter_num=chapter_num,
+                    exposure=exposure,
+                    first_seen=first_seen,
+                    known=known,
+                )
+                known_hint = _allow_known_this_chapter(chapter_num, known)
+                if not targets and not recurrence:
                     store.mark_failed(novel_id, "无法分配目标词")
                     return
+                system = build_chapter_system(
+                    genre=claimed["genre"],
+                    genre_hook=genre_hook(claimed["genre"]),
+                    density_tier=density_tier,
+                    plot_structure=plot_structure,
+                    chapter_num_hint=chapter_num,
+                )
                 user_msg = build_chapter_user(
                     book_title=book_title,
                     chapter_num=chapter_num,
@@ -210,7 +472,19 @@ async def _generate_novel(novel_id: str) -> None:
                     target_words=targets,
                     used_vocab=used,
                     last_synopsis=last_synopsis,
+                    density_tier=density_tier,
+                    known_words=list(known)[:80],
+                    exposure=exposure,
+                    recurrence_words=recurrence,
+                    last_cliffhanger=last_cliffhanger,
+                    start_chapter=1,
+                    output_chapters=total,
                 )
+                if gap > 0:
+                    user_msg += f"\n词表缺口：本轮新词不足 {gap} 个，请按档位下限出量并在 gap_report 说明。"
+                if known_hint:
+                    user_msg += f"\n本章可点到的熟词（≤1）：{', '.join(known_hint)}"
+
                 payload = None
                 validation: dict[str, Any] = {}
                 last_err = ""
@@ -227,16 +501,26 @@ async def _generate_novel(novel_id: str) -> None:
                         )
                         await asyncio.sleep(0.6 * (attempt + 1))
                         continue
-                    normalized = _normalize_payload(raw, targets)
+                    normalized = _normalize_payload(
+                        raw, targets, exposure=exposure
+                    )
                     if normalized is None:
                         last_err = "模型输出无效"
                         continue
+                    if "**" in normalized["content"] and "(" in normalized["content"]:
+                        # Soft strip again if model ignored rule.
+                        normalized["content"] = _strip_inline_glosses(
+                            normalized["content"]
+                        )
                     target_lemmas = [t["word"] for t in targets]
+                    # Recurrence / known lemmas are allowed in body; Format B
+                    # vocab_list may include them — skip strict list equality.
+                    allow_used = used + [r["word"] for r in recurrence] + known_hint
                     validation = validate_chapter(
                         content=normalized["content"],
                         target_words=target_lemmas,
-                        used_vocab=used,
-                        vocab_list=normalized.get("vocab_list"),
+                        used_vocab=allow_used,
+                        vocab_list=None,
                     )
                     ok = bool(validation.get("passed"))
                     if ok or attempt == 2:
@@ -251,7 +535,8 @@ async def _generate_novel(novel_id: str) -> None:
                         break
                     last_err = "词汇校验未通过"
                     user_msg += (
-                        "\n请确保每个 target_word 至少出现两次，"
+                        "\n请确保本轮新词均在正文中出现，"
+                        "正文内不要写释义或 **word** 标注，"
                         "且不要引入未授权英文生词。"
                     )
                 if payload is None:
@@ -260,11 +545,23 @@ async def _generate_novel(novel_id: str) -> None:
                         f"第{chapter_num}章生成失败：{last_err or '未知错误'}",
                     )
                     return
-                for t in targets:
-                    w = t["word"]
-                    if w not in used:
-                        used.append(w)
+                if gap > 0 and not payload.get("gap_report"):
+                    payload["gap_report"] = f"词表不足，缺口约 {gap} 个新词"
+                if payload.get("gap_report"):
+                    validation = {
+                        **validation,
+                        "gap_report": payload["gap_report"],
+                    }
+
+                exposure, first_seen, used = _merge_exposure(
+                    exposure=exposure,
+                    first_seen=first_seen,
+                    used=used,
+                    vocab_list=payload["vocab_list"],
+                    chapter_num=chapter_num,
+                )
                 last_synopsis = payload["story_synopsis"]
+                last_cliffhanger = payload.get("cliffhanger") or last_synopsis
                 store.save_chapter(
                     novel_id=novel_id,
                     chapter_num=chapter_num,
@@ -276,6 +573,9 @@ async def _generate_novel(novel_id: str) -> None:
                     target_words=targets,
                     validation=validation if isinstance(validation, dict) else {},
                     used_vocab=used,
+                    exposure=exposure,
+                    first_seen=first_seen,
+                    cliffhanger=last_cliffhanger,
                 )
             store.mark_ready(novel_id)
     except FileNotFoundError:
@@ -288,7 +588,19 @@ async def _generate_novel(novel_id: str) -> None:
 @router.get("/shared-novels/genres")
 async def list_genres(user: User = Depends(get_current_user)) -> dict:
     _ = user
-    return {"genres": GENRES}
+    return {
+        "genres": GENRES,
+        "plot_structures": list(PLOT_STRUCTURE_IDS),
+        "density_tiers": [
+            {
+                "tier": t,
+                "label": meta["label"],
+                "new_words": list(meta["new_words"]),
+                "body_chars": list(meta["body_chars"]),
+            }
+            for t, meta in sorted(DENSITY_TIERS.items())
+        ],
+    }
 
 
 @router.get("/shared-novels")
@@ -330,6 +642,9 @@ async def catalog_for_book(
                     "novel_id": pub["novel_id"],
                     "chapter_count": pub["chapter_count"],
                     "title": pub["title"],
+                    "density_tier": pub.get("density_tier"),
+                    "plot_structure": pub.get("plot_structure"),
+                    "planned_chapters": pub.get("planned_chapters"),
                     "error_message": pub.get("error_message") or "",
                 }
             )
@@ -365,15 +680,38 @@ async def enqueue_shared_novels(
         raise HTTPException(422, str(exc)) from exc
 
     book_title = str(book.get("title") or bid).strip()
-    target_chapters = body.target_chapters or _DEFAULT_CHAPTERS
+    words = _book_words(book)
+    plan = resolve_density_plan(
+        len(words),
+        daily_chapters=body.daily_chapters or 3,
+        target_days=body.target_days,
+        density_tier=body.density_tier,
+    )
+    batch = batch_chapter_count(plan["planned_chapters"], body.target_chapters)
+    known_words = [
+        re.sub(r"[^a-z'-]+", "", str(w).strip().lower())
+        for w in body.known_words
+        if str(w).strip()
+    ]
+    known_words = [w for w in known_words if len(w) >= 2]
+
+    structure_override = (body.plot_structure or "").strip()
+    if structure_override and structure_override not in PLOT_STRUCTURE_IDS:
+        raise HTTPException(422, f"不支持的剧情结构: {structure_override}")
+
     results: list[dict[str, Any]] = []
     for genre in genres:
+        structure = structure_override or default_plot_structure(genre)
         novel, created = store.enqueue_novel(
             book_id=bid,
             genre=genre,
             book_title=book_title,
             created_by_user_id=user.id,
-            target_chapters=target_chapters,
+            target_chapters=batch,
+            planned_chapters=plan["planned_chapters"],
+            density_tier=plan["density_tier"],
+            plot_structure=structure,
+            known_words=known_words,
         )
         pub = _public_novel(novel)
         pub["enqueued"] = created and novel["status"] in {
@@ -381,6 +719,14 @@ async def enqueue_shared_novels(
             store.STATUS_GENERATING,
         }
         pub["skipped"] = not created and novel["status"] == store.STATUS_READY
+        pub["density_plan"] = {
+            "density_tier": plan["density_tier"],
+            "words_per_chapter": plan["words_per_chapter"],
+            "planned_chapters": plan["planned_chapters"],
+            "batch_chapters": batch,
+            "target_days": plan["target_days"],
+            "daily_chapters": plan["daily_chapters"],
+        }
         results.append(pub)
         if novel["status"] == store.STATUS_PENDING:
             background.add_task(_generate_novel, novel["novel_id"])
@@ -436,9 +782,12 @@ async def get_shared_chapter(
         "chapter_num": chapter["chapter_num"],
         "chapter_title": chapter["chapter_title"],
         "highlight": chapter.get("highlight") or "",
+        "cliffhanger": chapter.get("cliffhanger") or "",
         "story_synopsis": chapter.get("story_synopsis") or "",
         "content": chapter["content"],
         "vocab_list": chapter.get("vocab_list") or [],
         "target_words": chapter.get("target_words") or [],
         "validation": chapter.get("validation") or {},
+        "density_tier": novel.get("density_tier"),
+        "plot_structure": novel.get("plot_structure"),
     }
