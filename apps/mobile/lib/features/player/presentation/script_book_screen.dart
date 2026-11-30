@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +15,7 @@ import 'subtitle_vocab_freq_screen.dart';
 import 'subtitle_vocab_loader.dart';
 import 'widgets/study_shell_tokens.dart';
 
-/// 台词本 — AE charcoal+coral (approved: ref-script-book-approved.png).
+/// 台词本 — AE charcoal+coral (approved Script Book mock).
 /// No bottom tab bar; pushed over the player / shell.
 class ScriptBookScreen extends StatefulWidget {
   const ScriptBookScreen({
@@ -30,6 +29,7 @@ class ScriptBookScreen extends StatefulWidget {
   });
 
   static const String route = '/script-book';
+  static const String heroAsset = 'assets/img/player/script_book_hero.png';
 
   final String courseTitle;
   final String episodeTitle;
@@ -47,7 +47,16 @@ class ScriptBookScreen extends StatefulWidget {
 class _ScriptBookScreenState extends State<ScriptBookScreen> {
   final TextEditingController _search = TextEditingController();
   String _query = '';
-  int _tab = 0; // 0 台词 · 1 听写
+
+  @override
+  void initState() {
+    super.initState();
+    _search.addListener(() {
+      final String next = _search.text;
+      if (next == _query) return;
+      setState(() => _query = next);
+    });
+  }
 
   @override
   void dispose() {
@@ -80,7 +89,8 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
       ),
       _ScriptLine(
         index: 3,
-        english: 'You never really understand someone until you walk in their shoes.',
+        english:
+            'You never really understand someone until you walk in their shoes.',
         chinese: '你永远无法真正理解一个人，除非你设身处地。',
       ),
       _ScriptLine(
@@ -165,11 +175,31 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
         .toList(growable: false);
   }
 
+  String get _titleEn {
+    final String course = widget.courseTitle.trim();
+    final String episode = widget.episodeTitle.trim();
+    if (course.isEmpty) return episode.isEmpty ? 'Script Book' : episode;
+    if (episode.isEmpty || episode == 'Episode') return course;
+    return '$course – $episode';
+  }
+
+  String get _titleZh {
+    final String course = widget.courseTitleZh.trim().isNotEmpty
+        ? widget.courseTitleZh.trim()
+        : widget.courseTitle.trim();
+    final String episode = widget.episodeTitleZh.trim().isNotEmpty
+        ? widget.episodeTitleZh.trim()
+        : widget.episodeTitle.trim();
+    if (course.isEmpty) return episode;
+    if (episode.isEmpty || episode == course) return course;
+    return '$course – $episode';
+  }
+
   void _openVocab() {
     unawaited(
       openSubtitleVocabFreqScreen(
         context,
-        title: '${widget.courseTitleZh} · ${widget.episodeTitleZh}',
+        title: _titleZh,
         lines: _playerLines,
       ),
     );
@@ -236,12 +266,69 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
     );
   }
 
+  Future<void> _openFilter() async {
+    final StudyShellColors colors = StudyShellColors.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: colors.card,
+      showDragHandle: true,
+      builder: (BuildContext sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  '筛选台词',
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.list_alt_rounded, color: colors.accent),
+                  title: Text(
+                    '全部台词',
+                    style: TextStyle(color: colors.textPrimary),
+                  ),
+                  onTap: () {
+                    _search.clear();
+                    setState(() => _query = '');
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.edit_note_rounded, color: colors.accent),
+                  title: Text(
+                    '听写练习',
+                    style: TextStyle(color: colors.textPrimary),
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    Navigator.of(context).pop('dictation');
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final List<_ScriptLine> lines = _filtered;
     const Color vocabGreen = Color(0xFF2E9B4F);
     const Color pdfRed = Color(0xFFD94B45);
+    final Color coral = colors.accent;
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -250,8 +337,9 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
+              padding: const EdgeInsets.fromLTRB(4, 0, 12, 0),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   IconButton(
                     tooltip: '返回',
@@ -262,32 +350,101 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                     ),
                   ),
                   Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            'AcquireEnglish',
+                            style: TextStyle(
+                              color: coral,
+                              fontFamily: 'Fredoka',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              height: 1.1,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Script Book',
+                            style: TextStyle(
+                              color: colors.textPrimary,
+                              fontFamily: 'Fredoka',
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                              height: 1.05,
+                            ),
+                          ),
+                          Text(
+                            '台词本',
+                            style: TextStyle(
+                              color: coral,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 4),
+                    child: Image.asset(
+                      ScriptBookScreen.heroAsset,
+                      width: 96,
+                      height: 72,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Icon(
+                        Icons.menu_book_rounded,
+                        size: 56,
+                        color: coral.withValues(alpha: 0.85),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
                     child: Container(
-                      height: 40,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      height: 42,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
                         color: colors.surfaceRaised,
                         borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: colors.border),
                       ),
                       child: Row(
                         children: <Widget>[
                           Icon(
                             Icons.search_rounded,
-                            color: colors.textMuted,
+                            color: coral,
                             size: 20,
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: TextField(
                               key: const ValueKey<String>('script-search'),
                               controller: _search,
                               onChanged: (String v) =>
                                   setState(() => _query = v),
-                              style: TextStyle(color: colors.textPrimary),
+                              style: TextStyle(
+                                color: colors.textPrimary,
+                                fontSize: 14,
+                              ),
                               decoration: InputDecoration(
                                 border: InputBorder.none,
                                 hintText: '搜索台词',
-                                hintStyle: TextStyle(color: colors.textMuted),
+                                hintStyle: TextStyle(
+                                  color: colors.textMuted,
+                                  fontSize: 14,
+                                ),
                                 isDense: true,
                               ),
                             ),
@@ -297,234 +454,287 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(
-                    '台词本',
-                    style: TextStyle(
-                      color: colors.accent,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-              child: Text(
-                '${widget.courseTitleZh} · ${widget.episodeTitleZh} · ${lines.length} 句',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colors.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            Row(
-              children: <Widget>[
-                for (final (int i, IconData icon, String label) in <(int, IconData, String)>[
-                  (0, Icons.format_list_bulleted_rounded, '台词'),
-                  (1, Icons.edit_note_rounded, '听写'),
-                ])
-                  Expanded(
+                  Material(
+                    color: Colors.transparent,
                     child: InkWell(
-                      key: ValueKey<String>('script-tab-$i'),
-                      onTap: () => setState(() => _tab = i),
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Column(
+                      onTap: () => unawaited(_openFilter()),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        height: 42,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: coral, width: 1.2),
+                        ),
+                        child: Row(
                           children: <Widget>[
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                Icon(
-                                  icon,
-                                  size: 20,
-                                  color: _tab == i
-                                      ? colors.textPrimary
-                                      : colors.textMuted,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  label,
-                                  style: TextStyle(
-                                    color: _tab == i
-                                        ? colors.textPrimary
-                                        : colors.textMuted,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            Container(
-                              height: 2,
-                              color: _tab == i
-                                  ? colors.accent
-                                  : Colors.transparent,
+                            Icon(Icons.tune_rounded, color: coral, size: 18),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Filter',
+                              style: TextStyle(
+                                color: coral,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
                   ),
-              ],
+                ],
+              ),
             ),
-            Divider(height: 1, color: colors.border),
+            const SizedBox(height: 12),
             Expanded(
-              child: _tab == 1
-                  ? _DictationPane(
-                      colors: colors,
-                      onStart: () => Navigator.of(context).pop('dictation'),
-                    )
-                  : lines.isEmpty
-                  ? Center(
-                      child: Text(
-                        '没有匹配的台词',
-                        style: TextStyle(color: colors.textSecondary),
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      itemCount: lines.length,
-                      separatorBuilder: (_, __) =>
-                          Divider(height: 1, color: colors.border),
-                      itemBuilder: (BuildContext context, int i) {
-                        final _ScriptLine line = lines[i];
-                        return Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Row(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                children: <Widget>[
+                  Container(
+                    decoration: BoxDecoration(
+                      color: colors.card,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.border),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Icon(
+                              Icons.menu_book_outlined,
+                              color: coral,
+                              size: 22,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
-                                    '${line.index}',
+                                    _titleEn,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      color: colors.textMuted,
-                                      fontStyle: FontStyle.italic,
-                                      fontSize: 12,
+                                      color: colors.textPrimary,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.25,
                                     ),
                                   ),
-                                  const Spacer(),
-                                  Padding(
-                                    padding: const EdgeInsets.only(right: 8),
-                                    child: Text(
-                                      _stamp(line),
-                                      style: TextStyle(
-                                        color: colors.textMuted,
-                                        fontSize: 11,
-                                        fontFeatures: const <FontFeature>[
-                                          FontFeature.tabularFigures(),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 8),
-                                child: Text(
-                                  line.english,
-                                  style: TextStyle(
-                                    color: colors.textPrimary,
-                                    fontWeight: FontWeight.w600,
-                                    height: 1.35,
-                                  ),
-                                ),
-                              ),
-                              if (line.chinese.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: 2,
-                                    right: 8,
-                                  ),
-                                  child: Text(
-                                    line.chinese,
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    _titleZh,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       color: colors.textSecondary,
-                                      height: 1.3,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
                                     ),
-                                  ),
-                                ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: <Widget>[
-                                  _LineAction(
-                                    key: ValueKey<String>(
-                                      'line-dictate-${line.index}',
-                                    ),
-                                    colors: colors,
-                                    icon: Icons.mic_none_rounded,
-                                    label: '听写',
-                                    onTap: () => Navigator.of(context)
-                                        .pop('dictation:${line.index - 1}'),
-                                  ),
-                                  _LineAction(
-                                    key: ValueKey<String>(
-                                      'line-practice-${line.index}',
-                                    ),
-                                    colors: colors,
-                                    icon: Icons.headphones_rounded,
-                                    label: '练习',
-                                    onTap: () => Navigator.of(context)
-                                        .pop('practice:${line.index - 1}'),
                                   ),
                                 ],
                               ),
-                            ],
-                          ),
-                        );
-                      },
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: coral.withValues(alpha: 0.16),
+                                borderRadius: BorderRadius.circular(999),
+                                border: Border.all(
+                                  color: coral.withValues(alpha: 0.55),
+                                ),
+                              ),
+                              child: Text(
+                                '${lines.length} lines',
+                                style: TextStyle(
+                                  color: coral,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        if (lines.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                '没有匹配的台词',
+                                style: TextStyle(color: colors.textSecondary),
+                              ),
+                            ),
+                          )
+                        else
+                          for (int i = 0; i < lines.length; i++) ...<Widget>[
+                            if (i == 6 || i == 9)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Divider(
+                                  height: 1,
+                                  color: colors.border,
+                                ),
+                              ),
+                            _CompactScriptLine(
+                              colors: colors,
+                              line: lines[i],
+                              onDictate: () => Navigator.of(context)
+                                  .pop('dictation:${lines[i].index - 1}'),
+                              onPractice: () => Navigator.of(context)
+                                  .pop('practice:${lines[i].index - 1}'),
+                            ),
+                          ],
+                      ],
                     ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: FilledButton(
-                      key: const ValueKey<String>('script-vocab-cta'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: vocabGreen,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                      onPressed: _openVocab,
-                      child: const Text(
-                        '字幕词汇',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: colors.card,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: colors.border),
+                    ),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: _DualActionTile(
+                              key: const ValueKey<String>('script-vocab-cta'),
+                              icon: Icons.auto_stories_rounded,
+                              iconColor: vocabGreen,
+                              title: '字幕词汇',
+                              titleColor: vocabGreen,
+                              subtitle: 'Vocabulary',
+                              onTap: _openVocab,
+                              colors: colors,
+                            ),
+                          ),
+                          VerticalDivider(
+                            width: 1,
+                            thickness: 1,
+                            color: colors.border,
+                          ),
+                          Expanded(
+                            child: _DualActionTile(
+                              key: const ValueKey<String>('script-pdf-cta'),
+                              icon: Icons.picture_as_pdf_rounded,
+                              iconColor: pdfRed,
+                              title: '导出PDF',
+                              titleColor: pdfRed,
+                              subtitle: 'Export PDF',
+                              onTap: () => unawaited(_openPdf(lines)),
+                              colors: colors,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      key: const ValueKey<String>('script-pdf-cta'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: pdfRed,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6),
+                  const SizedBox(height: 12),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: colors.card,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.border),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        InkWell(
+                          onTap: () => Navigator.of(context).pop('dictation'),
+                          borderRadius: BorderRadius.circular(8),
+                          child: Row(
+                            children: <Widget>[
+                              Icon(Icons.edit_note_rounded, color: coral),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      '听写练习',
+                                      style: TextStyle(
+                                        color: colors.textPrimary,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 15,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Dictation Practice',
+                                      style: TextStyle(
+                                        color: colors.textSecondary,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                color: colors.textMuted,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      onPressed: () => unawaited(_openPdf(lines)),
-                      child: const Text(
-                        '导出 PDF',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                        const SizedBox(height: 10),
+                        Text(
+                          'Listen, type, and improve.',
+                          style: TextStyle(
+                            color: coral,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '听一句，写一句，逐句对比错词。',
+                          style: TextStyle(
+                            color: colors.textSecondary,
+                            fontSize: 12,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          key: const ValueKey<String>('script-dictation-start'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: coral,
+                            foregroundColor: colors.accentOn,
+                            minimumSize: const Size.fromHeight(48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () =>
+                              Navigator.of(context).pop('dictation'),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                '开始练习',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              SizedBox(width: 6),
+                              Icon(Icons.chevron_right_rounded, size: 22),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -553,6 +763,143 @@ class _ScriptLine {
   final int? endMs;
 }
 
+class _CompactScriptLine extends StatelessWidget {
+  const _CompactScriptLine({
+    required this.colors,
+    required this.line,
+    required this.onDictate,
+    required this.onPractice,
+  });
+
+  final StudyShellColors colors;
+  final _ScriptLine line;
+  final VoidCallback onDictate;
+  final VoidCallback onPractice;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text.rich(
+            TextSpan(
+              children: <InlineSpan>[
+                TextSpan(
+                  text: '${line.index}. ',
+                  style: TextStyle(
+                    color: colors.textMuted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    height: 1.4,
+                  ),
+                ),
+                TextSpan(
+                  text: line.english,
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    height: 1.4,
+                  ),
+                ),
+                if (line.chinese.isNotEmpty) ...<InlineSpan>[
+                  const TextSpan(text: '  '),
+                  TextSpan(
+                    text: line.chinese,
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 13.5,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _LineAction(
+                  key: ValueKey<String>('line-dictate-${line.index}'),
+                  colors: colors,
+                  icon: Icons.mic_none_rounded,
+                  label: '听写',
+                  onTap: onDictate,
+                ),
+                _LineAction(
+                  key: ValueKey<String>('line-practice-${line.index}'),
+                  colors: colors,
+                  icon: Icons.headphones_rounded,
+                  label: '练习',
+                  onTap: onPractice,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DualActionTile extends StatelessWidget {
+  const _DualActionTile({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.titleColor,
+    required this.subtitle,
+    required this.onTap,
+    required this.colors,
+    super.key,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final Color titleColor;
+  final String subtitle;
+  final VoidCallback onTap;
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        child: Column(
+          children: <Widget>[
+            Icon(icon, color: iconColor, size: 26),
+            const SizedBox(height: 6),
+            Text(
+              title,
+              style: TextStyle(
+                color: titleColor,
+                fontWeight: FontWeight.w800,
+                fontSize: 15,
+              ),
+            ),
+            Text(
+              subtitle,
+              style: TextStyle(
+                color: colors.textSecondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _LineAction extends StatelessWidget {
   const _LineAction({
     required this.colors,
@@ -573,76 +920,13 @@ class _LineAction extends StatelessWidget {
       onPressed: onTap,
       style: TextButton.styleFrom(
         foregroundColor: colors.textSecondary,
-        minimumSize: const Size(0, 32),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        minimumSize: const Size(0, 28),
+        padding: const EdgeInsets.symmetric(horizontal: 6),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
       ),
-      icon: Icon(icon, size: 18),
-      label: Text(label, style: const TextStyle(fontSize: 12)),
-    );
-  }
-}
-
-class _DictationPane extends StatelessWidget {
-  const _DictationPane({required this.colors, required this.onStart});
-
-  final StudyShellColors colors;
-  final VoidCallback onStart;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: <Widget>[
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: colors.card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colors.border),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(Icons.edit_note_rounded, color: colors.accent),
-                  const SizedBox(width: 8),
-                  Text(
-                    '听写练习',
-                    style: TextStyle(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '听一句，写一句，逐句对比错词。',
-                style: TextStyle(color: colors.textSecondary, fontSize: 12),
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                key: const ValueKey<String>('script-dictation-start'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentOn,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: onStart,
-                child: const Text(
-                  '开始听写',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+      icon: Icon(icon, size: 16),
+      label: Text(label, style: const TextStyle(fontSize: 11)),
     );
   }
 }

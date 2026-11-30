@@ -135,18 +135,20 @@ void main() {
       ),
     );
     expect(find.text('搜索台词'), findsOneWidget);
-    expect(find.text('00:00:09'), findsOneWidget);
+    expect(find.text('Script Book'), findsOneWidget);
+    expect(find.text('台词本'), findsOneWidget);
     expect(find.text('字幕词汇'), findsOneWidget);
-    expect(find.text('导出 PDF'), findsOneWidget);
+    expect(find.text('导出PDF'), findsOneWidget);
     expect(find.text('听写'), findsWidgets);
     expect(find.text('练习'), findsWidgets);
+    expect(find.text('开始练习'), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey<String>('script-search')),
       'second',
     );
     await tester.pump();
-    expect(find.text('Hello storm'), findsNothing);
-    expect(find.text('Second line'), findsOneWidget);
+    expect(find.textContaining('Hello storm'), findsNothing);
+    expect(find.textContaining('Second line'), findsOneWidget);
   });
 
   testWidgets('pdf preview: appendix + confirm CTA in Chinese', (
