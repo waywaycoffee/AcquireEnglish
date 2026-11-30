@@ -2945,7 +2945,19 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   ? SpellPromptKind.listen
                   : SpellPromptKind.meaning,
               imageUrl: source.imageUrl,
+              clipLabel: source.sourceLabel,
+              clipSentence: source.english.isNotEmpty
+                  ? source.english
+                  : (source.exampleEn.isNotEmpty ? source.exampleEn : ''),
               onListen: () => unawaited(_playWord(source, silent: true)),
+              onLaunchClip: () => unawaited(
+                launchWordClipForCard(
+                  context,
+                  ref,
+                  word: source.question,
+                  source: source,
+                ),
+              ),
             ),
           ),
         );

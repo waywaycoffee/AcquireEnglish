@@ -235,12 +235,27 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
 
   Future<void> _spell(String meaning) async {
     final bool full = ref.read(wordReviewSettingsProvider).requireSpelling;
+    final ReviewSource source = word;
     final SpellStageResult? result = await Navigator.of(context).push(
       MaterialPageRoute<SpellStageResult>(
         builder: (_) => ReviewSpellingScreen(
-          word: word.question,
+          word: source.question,
           meaning: meaning,
           fillMissingLetters: !full,
+          imageUrl: source.imageUrl,
+          clipLabel: source.sourceLabel,
+          clipSentence: source.english.isNotEmpty
+              ? source.english
+              : (source.exampleEn.isNotEmpty ? source.exampleEn : ''),
+          onListen: () => unawaited(_play(source.question)),
+          onLaunchClip: () => unawaited(
+            launchWordClipForCard(
+              context,
+              ref,
+              word: source.question,
+              source: source,
+            ),
+          ),
         ),
       ),
     );
