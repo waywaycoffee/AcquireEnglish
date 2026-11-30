@@ -212,14 +212,8 @@ void main() {
       mic.stream.add(speech().bytes);
       await tester.pump();
       expect(
-        tester
-            .widget<IconButton>(
-              find.byKey(
-                const ValueKey<String>('pronunciation-reference-play'),
-              ),
-            )
-            .onPressed,
-        isNull,
+        find.byKey(const ValueKey<String>('pronunciation-reference-play')),
+        findsNothing,
       );
       if (pronunciationScoringEnabled) {
         expect(
