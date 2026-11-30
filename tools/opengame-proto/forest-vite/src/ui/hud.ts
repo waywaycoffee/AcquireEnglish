@@ -1,0 +1,229 @@
+import { EL_CN, upgradeCost, petDef } from '../data/catalog';
+import {
+  buyListing,
+  describePet,
+  listForSale,
+  ownedPets,
+  suggestListPrice,
+  tryUpgrade,
+  type PetInstance,
+  type PlayerBag,
+} from '../data/inventoryStore';
+
+export type ScreenId = 'pachinko' | 'td' | 'codex' | 'trade' | 'learn';
+
+export interface HudHandlers {
+  onScreen: (id: ScreenId) => void;
+  onPrimaryAction: () => void;
+  onSelectPet: (pet: PetInstance) => void;
+  onDailyMission: () => void;
+  onPractice: () => void;
+  onBoostUnlock: () => void;
+  onClaimUnlock: (choice: 'pet' | 'candy') => void;
+  onRestart: () => void;
+}
+
+export class Hud {
+  readonly root: HTMLElement;
+  private bag: PlayerBag;
+  private handlers: HudHandlers;
+  private toastEl: HTMLElement;
+  private hintEl: HTMLElement;
+  private panelEl: HTMLElement;
+
+  constructor(host: HTMLElement, bag: PlayerBag, handlers: HudHandlers) {
+    this.bag = bag;
+    this.handlers = handlers;
+    this.root = document.createElement('div');
+    this.root.id = 'hud-root';
+    host.appendChild(this.root);
+    this.root.innerHTML = `
+      <div class="topbar">
+        <div class="pill">🍬 <span data-candy>0</span></div>
+        <div class="pill">⚪ <span data-marbles>0</span></div>
+        <div class="pill">✨ <span data-shards>0</span></div>
+        <div class="pill" data-mode>弹珠台</div>
+        <div class="pill api" data-api>mock</div>
+        <div class="spacer"></div>
+        <button type="button" data-restart>重启</button>
+      </div>
+      <div class="hint" data-hint></div>
+      <div class="panel" data-panel></div>
+      <div class="nav">
+        <button type="button" data-nav="pachinko" class="primary">弹珠台</button>
+        <button type="button" data-nav="td">塔防</button>
+        <button type="button" data-nav="codex">图鉴</button>
+        <button type="button" data-nav="trade">交易</button>
+        <button type="button" data-nav="learn">去学习</button>
+        <button type="button" data-action="primary">发射/下一波</button>
+      </div>
+      <div class="toast" data-toast></div>
+      <div class="modal" data-modal hidden>
+        <div class="modal-card">
+          <h3>解锁奖励</h3>
+          <p data-modal-text></p>
+          <div class="row">
+            <button type="button" data-unlock="pet">领随机萌宠</button>
+            <button type="button" data-unlock="candy">领大额糖果</button>
+            <button type="button" data-unlock-dismiss>稍后</button>
+          </div>
+        </div>
+      </div>
+    `;
+    this.toastEl = this.root.querySelector('[data-toast]')!;
+    this.hintEl = this.root.querySelector('[data-hint]')!;
+    this.panelEl = this.root.querySelector('[data-panel]')!;
+
+    this.root.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = (btn as HTMLElement).dataset.nav as ScreenId;
+        this.handlers.onScreen(id);
+      });
+    });
+    this.root.querySelector('[data-action="primary"]')!.addEventListener('click', () => {
+      this.handlers.onPrimaryAction();
+    });
+    this.root.querySelector('[data-restart]')!.addEventListener('click', () => this.handlers.onRestart());
+    this.root.querySelector('[data-unlock="pet"]')!.addEventListener('click', () => this.handlers.onClaimUnlock('pet'));
+    this.root.querySelector('[data-unlock="candy"]')!.addEventListener('click', () => this.handlers.onClaimUnlock('candy'));
+    this.root.querySelector('[data-unlock-dismiss]')!.addEventListener('click', () => {
+      (this.root.querySelector('[data-modal]') as HTMLElement).hidden = true;
+    });
+  }
+
+  setApiMode(label: string): void {
+    this.root.querySelector('[data-api]')!.textContent = label;
+  }
+
+  setModeLabel(label: string): void {
+    this.root.querySelector('[data-mode]')!.textContent = label;
+  }
+
+  setHint(text: string): void {
+    this.hintEl.textContent = text;
+  }
+
+  syncBag(bag: PlayerBag): void {
+    this.bag = bag;
+    this.root.querySelector('[data-candy]')!.textContent = String(bag.candy);
+    this.root.querySelector('[data-marbles]')!.textContent = String(bag.marbles);
+    this.root.querySelector('[data-shards]')!.textContent = String(bag.shards);
+  }
+
+  toast(msg: string): void {
+    this.toastEl.textContent = msg;
+    this.toastEl.classList.add('show');
+    window.setTimeout(() => this.toastEl.classList.remove('show'), 1400);
+  }
+
+  showUnlock(text: string): void {
+    const modal = this.root.querySelector('[data-modal]') as HTMLElement;
+    this.root.querySelector('[data-modal-text]')!.textContent = text;
+    modal.hidden = false;
+  }
+
+  hideUnlock(): void {
+    (this.root.querySelector('[data-modal]') as HTMLElement).hidden = true;
+  }
+
+  renderCodex(): void {
+    const pets = ownedPets(this.bag);
+    this.panelEl.innerHTML = `<h2>图鉴 / 养成</h2><p class="muted">升级只耗糖果。容量与成长表参考 lost-storm。</p>`;
+    for (const pet of pets) {
+      const def = petDef(pet.defId);
+      const cost = upgradeCost(pet.level);
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.innerHTML = `<div>${describePet(pet)} · ${EL_CN[def.element]} · ${pet.wordbookId}</div>`;
+      const up = document.createElement('button');
+      up.type = 'button';
+      up.textContent = `升级 ${cost}🍬`;
+      up.onclick = () => {
+        const err = tryUpgrade(this.bag, pet.id);
+        if (err) this.toast(err);
+        else {
+          this.toast('升级成功');
+          this.syncBag(this.bag);
+          this.renderCodex();
+        }
+      };
+      const sel = document.createElement('button');
+      sel.type = 'button';
+      sel.textContent = '选出战';
+      sel.onclick = () => {
+        this.handlers.onSelectPet(pet);
+        this.toast(`已选出战 ${def.name}`);
+      };
+      row.append(up, sel);
+      this.panelEl.appendChild(row);
+    }
+  }
+
+  renderTrade(): void {
+    this.panelEl.innerHTML = `<h2>交易（仅糖果）</h2><p class="muted">挂单参考 lost-storm trade.json。</p>`;
+    for (const listing of this.bag.tradeSell) {
+      const def = petDef(listing.defId);
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.innerHTML = `<div>${def.emoji}${def.name} Lv${listing.level} · ${listing.priceCandy}🍬 · ${listing.sellerName}</div>`;
+      if (listing.sellerId !== 'self') {
+        const buy = document.createElement('button');
+        buy.type = 'button';
+        buy.textContent = '购买';
+        buy.onclick = () => {
+          const err = buyListing(this.bag, listing.listingId);
+          if (err) this.toast(err);
+          else {
+            this.toast('购买成功');
+            this.syncBag(this.bag);
+            this.renderTrade();
+          }
+        };
+        row.appendChild(buy);
+      }
+      this.panelEl.appendChild(row);
+    }
+    this.panelEl.insertAdjacentHTML('beforeend', '<h3>出售我的宠</h3>');
+    for (const pet of ownedPets(this.bag)) {
+      const def = petDef(pet.defId);
+      const price = suggestListPrice(def, pet.level);
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.innerHTML = `<div>${describePet(pet)}</div>`;
+      const sell = document.createElement('button');
+      sell.type = 'button';
+      sell.textContent = `挂单 ${price}🍬`;
+      sell.onclick = () => {
+        const err = listForSale(this.bag, pet.id, price);
+        if (err) this.toast(err);
+        else {
+          this.toast('已挂单');
+          this.syncBag(this.bag);
+          this.renderTrade();
+        }
+      };
+      row.appendChild(sell);
+      this.panelEl.appendChild(row);
+    }
+  }
+
+  renderLearn(): void {
+    this.panelEl.innerHTML = `
+      <h2>前往学习</h2>
+      <p class="muted">弹珠由后端发放；塔防不耗弹珠。解锁门槛走 HTTP stats。</p>
+      <button type="button" data-daily>模拟：今日日课完成 +1 弹珠</button>
+      <button type="button" data-practice>模拟单项练习 +1</button>
+      <button type="button" data-boost>Mock：满足解锁条件</button>
+    `;
+    this.panelEl.querySelector('[data-daily]')!.addEventListener('click', () => this.handlers.onDailyMission());
+    this.panelEl.querySelector('[data-practice]')!.addEventListener('click', () => this.handlers.onPractice());
+    this.panelEl.querySelector('[data-boost]')!.addEventListener('click', () => this.handlers.onBoostUnlock());
+  }
+
+  showPanel(kind: ScreenId | 'none'): void {
+    this.panelEl.style.display = kind === 'pachinko' || kind === 'td' || kind === 'none' ? 'none' : 'block';
+    if (kind === 'codex') this.renderCodex();
+    if (kind === 'trade') this.renderTrade();
+    if (kind === 'learn') this.renderLearn();
+  }
+}
