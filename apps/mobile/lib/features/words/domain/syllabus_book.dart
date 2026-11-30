@@ -6,6 +6,24 @@ const String kSceneMemoryBookTitle = '情景记忆';
 bool isSceneMemoryBookId(String id) =>
     id.trim() == kSceneMemoryBookId;
 
+/// Prefer our media host when syllabus still points at the upstream CDN.
+String rewriteAtlasMediaUrl(String raw) {
+  final String url = raw.trim();
+  if (url.isEmpty) return '';
+  const String lei = 'https://0xlei.tech/words/atlas/';
+  const String gh =
+      'https://raw.githubusercontent.com/designfuchen/word-atlas/main/public/atlas/';
+  const String ours =
+      'https://acquireenglish.curlhairai.com/media/misc/word_atlas/';
+  if (url.startsWith(lei)) {
+    return '$ours${url.substring(lei.length)}';
+  }
+  if (url.startsWith(gh)) {
+    return '$ours${url.substring(gh.length)}';
+  }
+  return url;
+}
+
 enum SyllabusBookKind {
   word,
   pattern,
@@ -66,10 +84,12 @@ class SyllabusWord {
     topic: '${json['topic'] ?? ''}'.trim(),
     example: '${json['example'] ?? json['exampleEn'] ?? ''}'.trim(),
     exampleZh: '${json['exampleZh'] ?? ''}'.trim(),
-    imageUrl: '${json['image'] ?? json['imageUrl'] ?? ''}'.trim(),
-    audioUk: '${json['audioUk'] ?? ''}'.trim(),
-    audioUs: '${json['audioUs'] ?? ''}'.trim(),
-    audioEx: '${json['audioEx'] ?? ''}'.trim(),
+    imageUrl: rewriteAtlasMediaUrl(
+      '${json['image'] ?? json['imageUrl'] ?? ''}'.trim(),
+    ),
+    audioUk: rewriteAtlasMediaUrl('${json['audioUk'] ?? ''}'.trim()),
+    audioUs: rewriteAtlasMediaUrl('${json['audioUs'] ?? ''}'.trim()),
+    audioEx: rewriteAtlasMediaUrl('${json['audioEx'] ?? ''}'.trim()),
   );
 
   final String word;

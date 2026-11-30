@@ -147,10 +147,21 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
     return books;
   }();
   final Map<String, String> bookLabelByLemma = <String, String>{};
+  final Map<String, SyllabusWord> atlasByLemma = <String, SyllabusWord>{};
+  final Map<String, String> atlasBadgeByLemma = <String, String>{};
   for (final SyllabusBook book in syllabusBooksForReview) {
     final String label = '${book.title} · ${book.examTag}';
+    final bool isAtlas = book.id.startsWith('word_atlas');
+    final String badge = isAtlas
+        ? '插画词书'
+        : (book.title.trim().isNotEmpty ? book.title.trim() : book.examTag);
     for (final SyllabusWord entry in book.words) {
-      bookLabelByLemma.putIfAbsent(normalizeWord(entry.word), () => label);
+      final String lemma = normalizeWord(entry.word);
+      bookLabelByLemma.putIfAbsent(lemma, () => label);
+      if (isAtlas || entry.hasIllustration) {
+        atlasByLemma.putIfAbsent(lemma, () => entry);
+        atlasBadgeByLemma.putIfAbsent(lemma, () => badge);
+      }
     }
   }
   final List<ReviewSource> wordSources = <ReviewSource>[
@@ -160,6 +171,8 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
           word,
           mode,
           bookLabel: bookLabelByLemma[normalizeWord(word.word)],
+          atlas: atlasByLemma[normalizeWord(word.word)],
+          atlasBadge: atlasBadgeByLemma[normalizeWord(word.word)],
           completedEpisodeIds: completedEpisodeIds,
           completedReadingIds: completedReadingIds,
         ),
@@ -209,6 +222,12 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
             exampleEn: entry.example,
             exampleZh: entry.exampleZh,
             audioUrl: entry.preferredAudioUrl,
+            levelLabel: entry.cefr.trim(),
+            bookBadgeTitle: book.id.startsWith('word_atlas')
+                ? '插画词书'
+                : (book.title.trim().isNotEmpty
+                    ? book.title.trim()
+                    : book.examTag),
           ),
   ];
 
@@ -312,6 +331,8 @@ ReviewSource _wordReviewSource(
   WordEntry word,
   WordPracticeMode mode, {
   String? bookLabel,
+  SyllabusWord? atlas,
+  String? atlasBadge,
   Set<String> completedEpisodeIds = const <String>{},
   Set<String> completedReadingIds = const <String>{},
 }) {
@@ -335,6 +356,8 @@ ReviewSource _wordReviewSource(
     completedEpisodeIds: completedEpisodeIds,
     completedReadingIds: completedReadingIds,
   );
+  final String atlasImage = atlas?.imageUrl.trim() ?? '';
+  final String atlasCefr = atlas?.cefr.trim() ?? '';
   return ReviewSource(
     key: vocabFsrsKey(word.word, mode),
     kind: switch (word.kind) {
@@ -367,6 +390,14 @@ ReviewSource _wordReviewSource(
     endMs: endMs,
     origin: word.favorite ? 'favorite' : 'studied',
     engagementScore: engagement,
+    imageUrl: atlasImage,
+    exampleEn: atlas?.example ?? '',
+    exampleZh: atlas?.exampleZh ?? '',
+    audioUrl: atlas?.preferredAudioUrl ?? '',
+    levelLabel: atlasCefr,
+    bookBadgeTitle: atlasImage.isNotEmpty
+        ? (atlasBadge?.trim().isNotEmpty == true ? atlasBadge!.trim() : '插画词书')
+        : '',
   );
 }
 

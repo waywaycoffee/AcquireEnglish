@@ -125,7 +125,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('forest'), findsWidgets);
-    expect(find.text('插画词书'), findsOneWidget);
+    expect(find.text('CEFR'), findsOneWidget);
     expect(find.text('B2'), findsOneWidget);
     expect(find.text('英 UK'), findsOneWidget);
     expect(find.text('美 US'), findsOneWidget);

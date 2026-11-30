@@ -7,10 +7,15 @@ import '../../../words/data/offline_word_dictionary.dart';
 import '../../../words/domain/word_morphology.dart';
 import '../../../words/domain/word_root_models.dart';
 import '../../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
+import '../../../words/presentation/widgets/atlas/atlas_network_image.dart';
 import '../../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../../words/presentation/word_root_provider.dart';
 import '../../../words/data/word_root_catalog.dart';
 import '../../domain/daily_review.dart';
+
+bool _isFrequencyBand(String raw) => RegExp(
+      r'^(学龄前|小学|中学|高考|四级|六级|考研|托福|雅思)',
+    ).hasMatch(raw.trim());
 
 /// Rich word card — 精讲｜例句/影视｜词根联想｜拼读（复习与背词共用）。
 /// Visual chrome locked to `design/exports/word_card_rich/01_tab_jingjiang.png`.
@@ -116,11 +121,20 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
     final String ipa = widget.ipa.trim().isNotEmpty
         ? widget.ipa.trim()
         : (dict?.phonetic.trim() ?? '');
-    final String cefr = widget.cefr.trim().isNotEmpty
-        ? widget.cefr.trim()
-        : (widget.source.skillLevel != null
-            ? 'L${widget.source.skillLevel}'
-            : '');
+    final String cefr = widget.source.levelLabel.trim().isNotEmpty
+        ? widget.source.levelLabel.trim()
+        : (widget.cefr.trim().isNotEmpty
+            ? widget.cefr.trim()
+            : (widget.source.skillLevel != null
+                ? 'L${widget.source.skillLevel}'
+                : ''));
+    final String bookBadgeTitle = widget.source.bookBadgeTitle.trim().isNotEmpty
+        ? widget.source.bookBadgeTitle.trim()
+        : (widget.source.hasIllustration
+            ? '插画词书'
+            : (cefr.isNotEmpty
+                ? (_isFrequencyBand(cefr) ? '词频' : 'CEFR')
+                : ''));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -170,6 +184,7 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
             ipa: ipa,
             speaking: widget.speaking,
             cefr: cefr,
+            bookBadgeTitle: bookBadgeTitle,
             onSpeakUs: widget.onSpeakWord,
             onSpeakUk: widget.onSpeakWordLocale != null
                 ? () => widget.onSpeakWordLocale!('en-GB')
@@ -275,12 +290,14 @@ class _WordHeroHeader extends StatelessWidget {
     required this.onSpeakUs,
     required this.onSpeakUk,
     this.cefr = '',
+    this.bookBadgeTitle = '',
   });
 
   final String word;
   final String ipa;
   final bool speaking;
   final String cefr;
+  final String bookBadgeTitle;
   final Future<void> Function() onSpeakUs;
   final Future<void> Function() onSpeakUk;
 
@@ -333,19 +350,26 @@ class _WordHeroHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        _BookBadge(cefr: cefr),
+        if (bookBadgeTitle.isNotEmpty || cefr.isNotEmpty)
+          _BookBadge(title: bookBadgeTitle, cefr: cefr),
       ],
     );
   }
 }
 
 class _BookBadge extends StatelessWidget {
-  const _BookBadge({this.cefr = ''});
+  const _BookBadge({this.title = '', this.cefr = ''});
 
+  final String title;
   final String cefr;
 
   @override
   Widget build(BuildContext context) {
+    final String heading = title.trim().isNotEmpty
+        ? title.trim()
+        : (_isFrequencyBand(cefr)
+            ? '词频'
+            : (cefr.isNotEmpty ? 'CEFR' : '词书'));
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
@@ -358,7 +382,7 @@ class _BookBadge extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Text(
-            '插画词书',
+            heading,
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w800,
@@ -753,10 +777,9 @@ class _ExamplesClipTab extends StatelessWidget {
                         ColoredBox(
                           color: AppDesignTokens.softGray,
                           child: source.imageUrl.trim().isNotEmpty
-                              ? Image.network(
-                                  source.imageUrl,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => Icon(
+                              ? AtlasNetworkImage(
+                                  url: source.imageUrl,
+                                  error: Icon(
                                     Icons.movie_creation_outlined,
                                     size: 40,
                                     color: AppDesignTokens.textSecondary,

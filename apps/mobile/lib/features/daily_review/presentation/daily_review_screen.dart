@@ -1831,6 +1831,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                     context,
                     ref,
                     word: source.question,
+                    source: source,
                   ),
                 ),
                 letterCase: letterCase,

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/presentation/pad/app_design_tokens.dart';
+import 'atlas_media_urls.dart';
 
 /// Square illustration word card inspired by Word Atlas (词光).
 ///
 /// Shows remote WebP art when [imageUrl] is set; otherwise a typographic plate.
-class AtlasIllustrationCard extends StatelessWidget {
+/// On load failure, walks [atlasMediaUrlCandidates] before falling back.
+class AtlasIllustrationCard extends StatefulWidget {
   const AtlasIllustrationCard({
     required this.word,
     this.imageUrl = '',
@@ -31,6 +33,11 @@ class AtlasIllustrationCard extends StatelessWidget {
   final double height;
   final VoidCallback? onTap;
 
+  @override
+  State<AtlasIllustrationCard> createState() => _AtlasIllustrationCardState();
+}
+
+class _AtlasIllustrationCardState extends State<AtlasIllustrationCard> {
   static const List<Color> _hues = <Color>[
     Color(0xFFC4573A),
     Color(0xFF7F9B77),
@@ -40,35 +47,81 @@ class AtlasIllustrationCard extends StatelessWidget {
     Color(0xFF4E7C76),
   ];
 
+  late List<String> _candidates;
+  int _index = 0;
+
   Color get _plateHue {
+    final String word = widget.word;
     final int idx = word.isEmpty ? 0 : word.codeUnitAt(0) % _hues.length;
     return _hues[idx];
   }
 
   @override
+  void initState() {
+    super.initState();
+    _candidates = atlasMediaUrlCandidates(widget.imageUrl);
+  }
+
+  @override
+  void didUpdateWidget(covariant AtlasIllustrationCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imageUrl != widget.imageUrl) {
+      _candidates = atlasMediaUrlCandidates(widget.imageUrl);
+      _index = 0;
+    }
+  }
+
+  void _advanceCandidate() {
+    if (_index + 1 >= _candidates.length) return;
+    setState(() => _index += 1);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final bool hasImg = imageUrl.trim().isNotEmpty;
+    final bool hasImg =
+        _candidates.isNotEmpty && _index < _candidates.length;
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
+        onTap: widget.onTap,
         child: SizedBox(
-          height: height,
+          height: widget.height,
           width: double.infinity,
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
               if (hasImg)
                 Image.network(
-                  imageUrl,
+                  _candidates[_index],
+                  key: ValueKey<String>(_candidates[_index]),
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => _Plate(
-                    word: word,
-                    hue: _plateHue,
-                    showWord: showWord,
-                  ),
+                  errorBuilder: (_, __, ___) {
+                    if (_index + 1 < _candidates.length) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) _advanceCandidate();
+                      });
+                      return ColoredBox(
+                        color: AppDesignTokens.softGray,
+                        child: Center(
+                          child: SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    return _Plate(
+                      word: widget.word,
+                      hue: _plateHue,
+                      showWord: widget.showWord,
+                    );
+                  },
                   loadingBuilder: (
                     BuildContext context,
                     Widget child,
@@ -91,29 +144,41 @@ class AtlasIllustrationCard extends StatelessWidget {
                   },
                 )
               else
-                _Plate(word: word, hue: _plateHue, showWord: showWord),
-              if (cefr.isNotEmpty || topic.isNotEmpty)
+                _Plate(
+                  word: widget.word,
+                  hue: _plateHue,
+                  showWord: widget.showWord,
+                ),
+              if (widget.cefr.isNotEmpty || widget.topic.isNotEmpty)
                 Positioned(
                   left: 10,
                   top: 10,
                   child: Wrap(
                     spacing: 6,
                     children: <Widget>[
-                      if (cefr.isNotEmpty) _Chip(label: cefr),
-                      if (topic.isNotEmpty) _Chip(label: topic),
+                      if (widget.cefr.isNotEmpty) _Chip(label: widget.cefr),
+                      if (widget.topic.isNotEmpty) _Chip(label: widget.topic),
                     ],
                   ),
                 ),
-              if (showScenarioChrome)
+              if (widget.showScenarioChrome)
                 Positioned(
                   left: 10,
-                  bottom: (showWord || gloss.isNotEmpty || ipa.isNotEmpty) ? 72 : 10,
+                  bottom: (widget.showWord ||
+                          widget.gloss.isNotEmpty ||
+                          widget.ipa.isNotEmpty)
+                      ? 72
+                      : 10,
                   child: _Chip(label: '情景插画'),
                 ),
-              if (showScenarioChrome)
+              if (widget.showScenarioChrome)
                 Positioned(
                   right: 10,
-                  bottom: (showWord || gloss.isNotEmpty || ipa.isNotEmpty) ? 72 : 10,
+                  bottom: (widget.showWord ||
+                          widget.gloss.isNotEmpty ||
+                          widget.ipa.isNotEmpty)
+                      ? 72
+                      : 10,
                   child: Text(
                     '爱快英语',
                     style: TextStyle(
@@ -123,7 +188,9 @@ class AtlasIllustrationCard extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (showWord || gloss.isNotEmpty || ipa.isNotEmpty)
+              if (widget.showWord ||
+                  widget.gloss.isNotEmpty ||
+                  widget.ipa.isNotEmpty)
                 Positioned(
                   left: 0,
                   right: 0,
@@ -144,26 +211,26 @@ class AtlasIllustrationCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          if (showWord)
+                          if (widget.showWord)
                             Text(
-                              word,
+                              widget.word,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                          if (ipa.isNotEmpty)
+                          if (widget.ipa.isNotEmpty)
                             Text(
-                              ipa,
+                              widget.ipa,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.85),
                                 fontSize: 13,
                               ),
                             ),
-                          if (gloss.isNotEmpty)
+                          if (widget.gloss.isNotEmpty)
                             Text(
-                              gloss,
+                              widget.gloss,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

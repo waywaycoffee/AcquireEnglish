@@ -70,6 +70,8 @@ class ReviewSource {
     this.exampleEn = '',
     this.exampleZh = '',
     this.audioUrl = '',
+    this.levelLabel = '',
+    this.bookBadgeTitle = '',
   });
 
   final String key;
@@ -97,6 +99,12 @@ class ReviewSource {
   final String exampleEn;
   final String exampleZh;
   final String audioUrl;
+
+  /// CEFR (A1…) or frequency band (小学…) shown on the word badge.
+  final String levelLabel;
+
+  /// Short book chrome next to the headword, e.g. 插画词书 / 词频.
+  final String bookBadgeTitle;
 
   bool get hasIllustration => imageUrl.trim().isNotEmpty;
   bool get hasRemoteAudio => audioUrl.trim().isNotEmpty;
@@ -189,6 +197,8 @@ class ReviewSource {
       exampleEn: exampleEn,
       exampleZh: exampleZh,
       audioUrl: audioUrl,
+      levelLabel: levelLabel,
+      bookBadgeTitle: bookBadgeTitle,
     );
   }
 

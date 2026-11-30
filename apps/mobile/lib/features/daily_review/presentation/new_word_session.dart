@@ -72,6 +72,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   @override
   void initState() {
     super.initState();
+    // Prefetch first few lookups so the 刷 PageView is not jammed on first paint.
+    for (int i = 0; i < words.length && i < 3; i++) {
+      unawaited(_lookup(words[i].question));
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_play(word.question));
     });
@@ -289,29 +293,11 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     return Column(
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            children: [
-              for (int i = 0; i < stages.length; i++)
-                Expanded(
-                  child: Center(
-                    child: Text(
-                      '${stages[i]}\n${complete || i < stage
-                          ? '已完成'
-                          : i == stage
-                          ? '进行中'
-                          : '待开始'}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: i == stage
-                            ? Theme.of(context).colorScheme.primary
-                            : null,
-                        fontWeight: i == stage ? FontWeight.bold : null,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+          child: _StageRouteBar(
+            stages: stages,
+            current: stage,
+            complete: complete,
           ),
         ),
         Expanded(
@@ -321,9 +307,14 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               ? PageView.builder(
                   scrollDirection: Axis.vertical,
                   itemCount: words.length,
+                  allowImplicitScrolling: true,
                   onPageChanged: (int page) {
                     setState(() => index = page);
-                    unawaited(_play(word.question));
+                    unawaited(_play(words[page].question));
+                    // Warm next lookup.
+                    if (page + 1 < words.length) {
+                      unawaited(_lookup(words[page + 1].question));
+                    }
                   },
                   itemBuilder: (_, int page) => FutureBuilder<WordLookupEntry>(
                     future: _lookup(words[page].question),
@@ -358,60 +349,81 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   Widget _wordCard(ReviewSource source, WordLookupEntry? entry) {
     final String meaning = _meaning(source, entry);
     final String letterCase = ref.watch(learningSettingsProvider).subtitleLetterCase;
-    return ListView(
-      physics: const ClampingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
-      children: <Widget>[
-        Text(
-          '${words.indexOf(source) + 1} / ${words.length} · 上下滑动切换',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: AppDesignTokens.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 8),
-        RichWordCardPanel(
-          source: source,
-          revealed: true,
-          answer: meaning.isEmpty ? source.answer : meaning,
-          speaking: _speaking,
-          onReveal: () {},
-          showRevealControls: false,
-          tabViewHeight: 440,
-          ipa: entry?.phonetic.trim() ?? '',
-          cefr: entry?.level?.trim() ?? '',
-          shadowingStatLabel: source.hasLearnedEncounter
-              ? '跟读场景 · ${source.sourceLabel}'
-              : '',
-          onSpeakWord: () => _play(source.question),
-          onSpeakWordLocale: (String locale) =>
-              _play(source.question, language: locale),
-          onSpeakSentence: () => _play(
-            source.english.isNotEmpty
-                ? source.english
-                : (entry?.exampleSentenceEn ?? source.question),
-          ),
-          onSpeakText: (String text) => _play(text),
-          onLaunchClip: () => unawaited(
-            launchWordClipForCard(
-              context,
-              ref,
-              word: source.question,
+    // Prefer syllabus CEFR / atlas badge over public-lexicon 小学/中学 bands.
+    final String level = source.levelLabel.trim().isNotEmpty
+        ? source.levelLabel.trim()
+        : (entry?.level?.trim() ?? '');
+    final bool isLast = identical(source, words.last);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+      child: Column(
+        children: <Widget>[
+          Text(
+            '${words.indexOf(source) + 1} / ${words.length} · 上下滑动切换',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppDesignTokens.textSecondary,
             ),
           ),
-          onAssessPronunciation: () =>
-              unawaited(_assess(source.question, spelling: false)),
-          onSpellPractice: () => unawaited(_spell(meaning)),
-          letterCase: letterCase,
-        ),
-        if (identical(source, words.last))
-          FilledButton(
-            onPressed: _advance,
-            child: const Text('开始释义四选一'),
+          const SizedBox(height: 6),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                // Hero + tab bar ≈ 120; keep PageView gesture free (no nested ListView).
+                final double tabH =
+                    (constraints.maxHeight - 120).clamp(200.0, 440.0);
+                return RichWordCardPanel(
+                  source: source,
+                  revealed: true,
+                  answer: meaning.isEmpty ? source.answer : meaning,
+                  speaking: _speaking,
+                  onReveal: () {},
+                  showRevealControls: false,
+                  tabViewHeight: tabH,
+                  ipa: entry?.phonetic.trim() ?? '',
+                  cefr: level,
+                  shadowingStatLabel: source.hasLearnedEncounter
+                      ? '跟读场景 · ${source.sourceLabel}'
+                      : '',
+                  onSpeakWord: () => _play(source.question),
+                  onSpeakWordLocale: (String locale) =>
+                      _play(source.question, language: locale),
+                  onSpeakSentence: () => _play(
+                    source.english.isNotEmpty
+                        ? source.english
+                        : (entry?.exampleSentenceEn ?? source.question),
+                  ),
+                  onSpeakText: (String text) => _play(text),
+                  onLaunchClip: () => unawaited(
+                    launchWordClipForCard(
+                      context,
+                      ref,
+                      word: source.question,
+                      source: source,
+                    ),
+                  ),
+                  onAssessPronunciation: () =>
+                      unawaited(_assess(source.question, spelling: false)),
+                  onSpellPractice: () => unawaited(_spell(meaning)),
+                  letterCase: letterCase,
+                );
+              },
+            ),
           ),
-      ],
+          if (isLast) ...<Widget>[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _advance,
+                child: const Text('开始释义四选一'),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 
@@ -562,6 +574,130 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             child: const Text('继续'),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Visual route for 刷→选→拼→句→扩 (done / current / locked) — no status text.
+class _StageRouteBar extends StatelessWidget {
+  const _StageRouteBar({
+    required this.stages,
+    required this.current,
+    required this.complete,
+  });
+
+  final List<String> stages;
+  final int current;
+  final bool complete;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color accent = AppDesignTokens.brandGreen;
+    final Color muted = AppDesignTokens.textSecondary.withValues(alpha: 0.45);
+    final Color line = AppDesignTokens.borderGray.withValues(alpha: 0.55);
+    return Semantics(
+      label: '学习路线，当前第 ${complete ? stages.length : current + 1} 步',
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < stages.length; i++) ...<Widget>[
+            if (i > 0)
+              Expanded(
+                child: Container(
+                  height: 3,
+                  margin: const EdgeInsets.only(bottom: 18),
+                  decoration: BoxDecoration(
+                    color: complete || i <= current ? accent : line,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+            _StageNode(
+              label: stages[i],
+              done: complete || i < current,
+              active: !complete && i == current,
+              accent: accent,
+              muted: muted,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _StageNode extends StatelessWidget {
+  const _StageNode({
+    required this.label,
+    required this.done,
+    required this.active,
+    required this.accent,
+    required this.muted,
+  });
+
+  final String label;
+  final bool done;
+  final bool active;
+  final Color accent;
+  final Color muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ring = active
+        ? accent
+        : (done ? accent.withValues(alpha: 0.75) : muted);
+    final Color fill = active
+        ? accent.withValues(alpha: 0.16)
+        : (done
+            ? AppDesignTokens.successSoft
+            : AppDesignTokens.appWhite);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          width: active ? 34 : 28,
+          height: active ? 34 : 28,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: fill,
+            border: Border.all(color: ring, width: active ? 2.5 : 1.5),
+            boxShadow: active
+                ? <BoxShadow>[
+                    BoxShadow(
+                      color: accent.withValues(alpha: 0.28),
+                      blurRadius: 10,
+                      spreadRadius: 1,
+                    ),
+                  ]
+                : null,
+          ),
+          child: Center(
+            child: done && !active
+                ? Icon(Icons.check_rounded, size: 16, color: accent)
+                : Container(
+                    width: active ? 10 : 8,
+                    height: active ? 10 : 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: active ? accent : muted,
+                    ),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: active ? FontWeight.w800 : FontWeight.w700,
+            color: active
+                ? accent
+                : (done
+                    ? AppDesignTokens.textPrimary
+                    : AppDesignTokens.textSecondary),
+          ),
+        ),
       ],
     );
   }
