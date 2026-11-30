@@ -17,7 +17,6 @@ import '../../shared/domain/word_lookup_entry.dart';
 import '../../words/domain/word_morphology.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
-import '../../words/presentation/widgets/word_root_breakdown_panel.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
@@ -52,7 +51,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   final Map<String, Future<WordLookupEntry>> lookups = {};
   final Set<String> saved = {};
   final Set<String> deferred = {};
-  final Set<String> revealed = {};
   final Map<String, List<String>> firstFoils = {};
   final Map<(String, int), List<String>> questionOptions = {};
   final Set<String> mistakes = {};
@@ -65,7 +63,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   bool busy = false;
   bool complete = false;
   bool phonicsOpen = false;
-  bool speaking = false;
   List<PronunciationPhoneResult>? phones;
   String? feedback;
   bool _speaking = false;
