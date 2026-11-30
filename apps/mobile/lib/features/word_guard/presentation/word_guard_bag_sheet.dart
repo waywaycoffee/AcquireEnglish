@@ -43,7 +43,7 @@ class WordGuardBagSheet extends ConsumerWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '复习攒糖果/碎片 → 收集宠物。进化、攻击、血量、护甲都看日常累计，对局里只负责开火。',
+                '日常复习答对攒糖果与碎片，兑换宠物与护盾符。',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: AppDesignTokens.textSecondary,
@@ -58,8 +58,7 @@ class WordGuardBagSheet extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   _CurrencyChip(
-                    iconAsset: WordGuardAssets.uiShard,
-                    fallbackEmoji: '✨',
+                    emoji: '✨',
                     label: '碎片 ${bag.shards}',
                   ),
                   const SizedBox(width: 8),
@@ -68,42 +67,6 @@ class WordGuardBagSheet extends ConsumerWidget {
                     label: '护盾 ${bag.itemCount(WordGuardItemId.shieldCharm)}',
                   ),
                 ],
-              ),
-              const SizedBox(height: 10),
-              Builder(
-                builder: (BuildContext context) {
-                  final WordGuardCombatProfile c = bag.combatProfile;
-                  return Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppDesignTokens.softGray,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        WordGuardSprite(
-                          asset: WordGuardAssets.pet(c.pet.id),
-                          size: 48,
-                          fallbackEmoji: c.pet.emoji,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            '出战 ${c.pet.name} · ${c.stageLabel}\n'
-                            'ATK ${c.atk} · HP ${c.hp} · 甲 ${c.armor} · 屏障 ${c.barrierMax}\n'
-                            '累计学习 🍬${bag.lifetimeCandy} · ✨${bag.lifetimeShards} · 宠 ${bag.rosterSize}',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppDesignTokens.textPrimary,
-                              height: 1.35,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
               ),
               const SizedBox(height: 18),
               Text(
