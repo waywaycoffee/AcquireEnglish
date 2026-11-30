@@ -21,9 +21,12 @@ import 'ensuring_course_poster.dart';
 export '../../data/video_home_taxonomy.dart'
     show
         VideoHomeCategory,
+        VideoColumnKind,
         kVideoHomeCategories,
         videoCategoryById,
-        videoHomeRailsFor;
+        videoHomeRailsFor,
+        bestInterestOrSkillCategoryForFeed,
+        bestInterestOrSkillCategoryForCourse;
 
 /// Unified shelf row: daily-feed recommendation and/or imported course.
 class VideoHomeShelfItem {
@@ -45,6 +48,9 @@ class VideoHomeShelfItem {
 }
 
 /// Filter daily feed + library courses with the same taxonomy matchers.
+///
+/// Interest/skill columns use exclusive best-score assignment so one video
+/// does not appear in every weakly matching rail.
 List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   required VideoHomeCategory category,
   required List<AcquireDailyFeedItemDto> feed,
@@ -52,18 +58,40 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   int limit = 12,
   bool allowCuratedFallback = false,
 }) {
-  final List<AcquireDailyFeedItemDto> feedHits = feed
-      .where(
-        (AcquireDailyFeedItemDto item) => category.matchesFeed(
-          title: item.title,
-          description: item.description,
-          tags: item.tags,
-          author: item.author,
-        ),
-      )
-      .toList(growable: false);
-  final List<LibraryCourseData> courseHits =
-      courses.where(category.matchesCourse).toList(growable: false);
+  final bool exclusive =
+      category.kind == VideoColumnKind.interest ||
+      category.kind == VideoColumnKind.skill;
+
+  final List<AcquireDailyFeedItemDto> feedHits = feed.where((
+    AcquireDailyFeedItemDto item,
+  ) {
+    if (!exclusive) {
+      return category.matchesFeed(
+        title: item.title,
+        description: item.description,
+        tags: item.tags,
+        author: item.author,
+      );
+    }
+    final VideoHomeCategory? best = bestInterestOrSkillCategoryForFeed(
+      title: item.title,
+      description: item.description,
+      tags: item.tags,
+      author: item.author,
+    );
+    return best?.id == category.id;
+  }).toList(growable: false);
+
+  final List<LibraryCourseData> courseHits = courses.where((
+    LibraryCourseData course,
+  ) {
+    if (!exclusive) {
+      return category.matchesCourse(course);
+    }
+    final VideoHomeCategory? best =
+        bestInterestOrSkillCategoryForCourse(course);
+    return best?.id == category.id;
+  }).toList(growable: false);
 
   final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[
     for (final AcquireDailyFeedItemDto item in feedHits)

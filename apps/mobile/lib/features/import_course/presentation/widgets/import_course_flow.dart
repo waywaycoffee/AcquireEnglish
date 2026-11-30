@@ -586,21 +586,24 @@ class _ImportCourseFlowState extends ConsumerState<ImportCourseFlow> {
       if (!mounted) {
         return;
       }
+      final bool chinesePrimary = spokenLanguage == SpokenLanguage.chinese;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
             content: Text(
               imported
-                  ? '导入成功：${parsedRows.length} 个视频，$matchedCount 个字幕已匹配；缺的中/英字幕已在导入时开始后台补全'
+                  ? (chinesePrimary
+                      ? '导入成功：${parsedRows.length} 个视频（中文口播，无需字幕文件）'
+                      : '导入成功：${parsedRows.length} 个视频，$matchedCount 个字幕已匹配；缺的中/英字幕已在导入时开始后台补全')
                   : '该课程已导入！',
             ),
           ),
         );
       widget.onImportCompleted();
-      if (imported) {
+      if (imported && !chinesePrimary) {
         // Import-time bilingual check + ASR/translate — not deferred to player open.
-        // Do not await: enqueue I/O must not block the success snackbar.
+        // Chinese-primary courses skip subtitle files entirely.
         final List<LibraryCourseData> catalog = ref.read(libraryCatalogProvider);
         unawaited(() async {
           try {

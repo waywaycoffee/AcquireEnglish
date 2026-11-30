@@ -209,8 +209,16 @@ enum SubtitleFillChip { english, chinese }
       asrPrimary: SpokenLanguage.mixed,
     );
   }
-  if (spoken == SpokenLanguage.chinese && (needEn || needZh)) {
-    // Prefer speech Chinese; translate the other side afterward.
+  if (spoken == SpokenLanguage.chinese) {
+    // Product rule: Chinese-primary video does not require subtitle files.
+    // Manual chip / force regenerate can still request a side.
+    if (chip == null) {
+      return (
+        needEnglish: false,
+        needChinese: false,
+        asrPrimary: SpokenLanguage.chinese,
+      );
+    }
     return (
       needEnglish: needEn,
       needChinese: needZh || needEn,
@@ -265,6 +273,28 @@ Future<void> enqueueSubtitleCompletionForEpisode({
   bool networkFetchOfficial = true,
 }) async {
   final bool hasLocalVideo = isUsableLocalVideoPath(videoPath);
+
+  // Prefer persisted course spoken-language over softsub-biased inference.
+  final SpokenLanguage? knownSpoken = forceSpokenLanguage ??
+      (course != null && course.spokenLanguage.trim().isNotEmpty
+          ? spokenLanguageFromCode(course.spokenLanguage)
+          : null);
+  if (knownSpoken != null &&
+      subtitlesOptionalForSpoken(knownSpoken) &&
+      chip == null &&
+      !force) {
+    SubtitleCompletionStatusHub.instance.reportProgress(
+      episodeId,
+      '中文口播无需字幕文件',
+      status: SubtitleCompletionStatus.done,
+      needEnglish: false,
+      needChinese: false,
+    );
+    final SubtitleCompletionQueue store =
+        queue ?? SubtitleCompletionQueue.shared;
+    await store.markDone(episodeId);
+    return;
+  }
 
   final String? resolvedSource = sourceUrl ?? episode?.sourceUrl;
   final String? sourceKey = bilibiliEpisodeCacheKey(

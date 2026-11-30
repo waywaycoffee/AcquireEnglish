@@ -50,4 +50,31 @@ void main() {
     );
     expect(items.length, 2);
   });
+
+  test('short token ai does not false-positive on daily/said', () {
+    final VideoHomeCategory tech = videoCategoryById('interest_tech')!;
+    expect(tech.matchesFeed(title: 'My daily said wait again'), isFalse);
+    expect(
+      tech.matchesFeed(title: 'Artificial intelligence robot review'),
+      isTrue,
+    );
+  });
+
+  test('matched_tag alone does not place video into TED', () {
+    final VideoHomeCategory ted = videoCategoryById('ted')!;
+    expect(
+      ted.matchesFeed(
+        title: 'Airport check-in dialogue practice',
+        tags: const <String>['ted'],
+      ),
+      isFalse,
+    );
+  });
+
+  test('exclusive best column for travel vs campus', () {
+    final VideoHomeCategory? best = bestInterestOrSkillCategoryForFeed(
+      title: 'Travel vlog airport hotel sightseeing',
+    );
+    expect(best?.id, 'interest_travel');
+  });
 }

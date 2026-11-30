@@ -60,13 +60,24 @@ void main() {
       expect(plan.needChinese, isTrue);
     });
 
-    test('chinese-spoken → ASR Chinese first', () {
+    test('chinese-spoken → no subtitle fill required', () {
       final plan = planSubtitleFillOrder(
         need: both,
         spoken: SpokenLanguage.chinese,
       );
       expect(plan.asrPrimary, SpokenLanguage.chinese);
-      expect(plan.needEnglish, isTrue);
+      expect(plan.needEnglish, isFalse);
+      expect(plan.needChinese, isFalse);
+      expect(subtitlesOptionalForSpoken(SpokenLanguage.chinese), isTrue);
+    });
+
+    test('chinese-spoken + chip still allows manual fill', () {
+      final plan = planSubtitleFillOrder(
+        need: both,
+        spoken: SpokenLanguage.chinese,
+        chip: SubtitleFillChip.chinese,
+      );
+      expect(plan.asrPrimary, SpokenLanguage.chinese);
       expect(plan.needChinese, isTrue);
     });
 

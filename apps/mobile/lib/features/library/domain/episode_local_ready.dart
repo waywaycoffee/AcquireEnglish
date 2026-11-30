@@ -1,4 +1,5 @@
 import '../../import_course/data/bilibili_episode_prepare.dart';
+import '../../subtitle_completion/spoken_language.dart';
 import '../presentation/library_mock_data.dart';
 
 bool _trackLooksEnglish(LibrarySubtitleTrackItem track) {
@@ -62,7 +63,17 @@ bool episodeHasStudySubtitles(LibraryEpisodeItem episode) =>
 /// Hide「预约字幕」only when **both** EN and ZH softsub **files/URLs** exist.
 ///
 /// Catalog flags alone (e.g. skill courses that rely on B站硬字幕) do not count.
-bool episodeHasBilingualStudySubtitles(LibraryEpisodeItem episode) {
+/// Chinese-primary narration does not need subtitle files.
+bool episodeHasBilingualStudySubtitles(
+  LibraryEpisodeItem episode, {
+  LibraryCourseData? course,
+}) {
+  if (course != null &&
+      subtitlesOptionalForSpoken(
+        spokenLanguageFromCode(course.spokenLanguage),
+      )) {
+    return true;
+  }
   return _hasUsableEnglishSoftsubPath(episode) &&
       _hasUsableChineseSoftsubPath(episode);
 }
@@ -70,13 +81,26 @@ bool episodeHasBilingualStudySubtitles(LibraryEpisodeItem episode) {
 /// Course-level: every episode has English softsubs.
 bool courseHasStudySubtitles(LibraryCourseData course) {
   if (course.episodes.isEmpty) return false;
+  if (subtitlesOptionalForSpoken(
+    spokenLanguageFromCode(course.spokenLanguage),
+  )) {
+    return true;
+  }
   return course.episodes.every(episodeHasStudySubtitles);
 }
 
 /// Course-level: every episode has both EN and ZH softsub paths — no 预约.
 bool courseHasBilingualStudySubtitles(LibraryCourseData course) {
   if (course.episodes.isEmpty) return false;
-  return course.episodes.every(episodeHasBilingualStudySubtitles);
+  if (subtitlesOptionalForSpoken(
+    spokenLanguageFromCode(course.spokenLanguage),
+  )) {
+    return true;
+  }
+  return course.episodes.every(
+    (LibraryEpisodeItem ep) =>
+        episodeHasBilingualStudySubtitles(ep, course: course),
+  );
 }
 
 /// True when every episode already has a usable local video file.

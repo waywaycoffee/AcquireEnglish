@@ -48,9 +48,20 @@ const Set<String> _chineseSpokenMarkers = <String>{
   '评书',
   '有声书',
   '朗读中文',
+  '中文口播',
+  '中文解说',
+  '纯中文',
+  '国语',
+  '华语',
   'chinese podcast',
   'mandarin',
+  'chinese narration',
+  'spoken chinese',
 };
+
+/// Chinese-primary narration does not require EN/ZH subtitle files for study.
+bool subtitlesOptionalForSpoken(SpokenLanguage spoken) =>
+    spoken == SpokenLanguage.chinese;
 
 const Set<String> _mixedTeachingMarkers = <String>{
   '中英混合',

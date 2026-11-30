@@ -516,7 +516,7 @@ class _BilibiliCollectionReservationState
     );
     final LibraryEpisodeItem? episode = hit?.episode;
     if (episode == null) return false;
-    return episodeHasBilingualStudySubtitles(episode);
+    return episodeHasBilingualStudySubtitles(episode, course: course ?? hit?.course);
   }
 
   @override
