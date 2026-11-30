@@ -5,6 +5,7 @@ library;
 
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../import_course/data/bilibili_episode_prepare.dart';
@@ -18,6 +19,64 @@ import '../presentation/player_subtitle_loader.dart';
 import 'softsub_paths.dart';
 
 export 'softsub_paths.dart';
+
+/// Play-time discovery: same folder / stem as local [videoAsset] (`*.en.srt` …).
+/// Prefer these bilingual softsubs before surfacing ASR UI (ASR stays background).
+Future<({String? en, String? zh})> discoverSiblingSoftsubs(String? videoPath) async {
+  final String raw = (videoPath ?? '').trim();
+  if (raw.isEmpty) return (en: null, zh: null);
+  if (!raw.contains(Platform.pathSeparator) && !raw.contains('/')) {
+    return (en: null, zh: null);
+  }
+  final File video = File(raw);
+  if (!video.existsSync()) {
+    return (en: null, zh: null);
+  }
+  final Directory dir = video.parent;
+  final String stem = p.basenameWithoutExtension(video.path).toLowerCase();
+  String? en;
+  String? zh;
+  try {
+    for (final FileSystemEntity entry in dir.listSync()) {
+      if (entry is! File) continue;
+      final String name = p.basename(entry.path).toLowerCase();
+      if (!name.endsWith('.srt') && !name.endsWith('.vtt')) continue;
+      final String base = p.basenameWithoutExtension(name);
+      final bool sameStem = base == stem ||
+          base == '${stem}.en' ||
+          base == '${stem}.zh' ||
+          base == '${stem}.cn' ||
+          base.startsWith('$stem.') ||
+          base.startsWith('$stem-') ||
+          base.startsWith('${stem}_');
+      if (!sameStem) continue;
+      if (entry.lengthSync() < 16) continue;
+      final bool englishTagged = name.contains('.en.') ||
+          name.endsWith('.en.srt') ||
+          name.endsWith('_en.srt') ||
+          (!name.contains('.zh') &&
+              !name.contains('.cn') &&
+              !name.contains('chs') &&
+              !name.contains('cht'));
+      final bool chineseTagged = name.contains('.zh.') ||
+          name.contains('.cn.') ||
+          name.endsWith('.zh.srt') ||
+          name.endsWith('_zh.srt') ||
+          name.contains('chs') ||
+          name.contains('cht');
+      if (englishTagged) {
+        en ??= entry.path;
+      } else if (chineseTagged) {
+        zh ??= entry.path;
+      } else if (en == null) {
+        en = entry.path;
+      } else if (zh == null) {
+        zh = entry.path;
+      }
+    }
+  } catch (_) {}
+  return (en: en, zh: zh);
+}
 
 /// Materialize auth-gated / remote softsubs to a local file when possible.
 Future<String?> ensureSoftsubLoadable(
@@ -190,6 +249,16 @@ Future<({String? en, String? zh})> resolveEpisodeSoftsubs({
           videoAsset: episode?.videoAsset,
           sourceKey: sourceKey,
         );
+
+  final String? localVideo = episode?.videoAsset;
+  if (!softsubPathLooksPresent(en) || !softsubPathLooksPresent(zh)) {
+    final ({String? en, String? zh}) siblings =
+        await discoverSiblingSoftsubs(localVideo);
+    en ??= siblings.en;
+    if (!ignoreOfficialChinese) {
+      zh ??= siblings.zh;
+    }
+  }
 
   en ??= await existingOfficialBilibiliSubtitle(
     idKey: sourceKey,

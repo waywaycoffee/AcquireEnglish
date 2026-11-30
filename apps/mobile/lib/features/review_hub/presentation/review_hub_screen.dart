@@ -16,7 +16,7 @@ class ReviewHubScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PadScaffold(
-      currentDestination: AppNavDestination.homeConfig,
+      currentDestination: AppNavDestination.home,
       showContinueLearning: false,
       backgroundColor: ReviewRecallTheme.bg,
       topBar: PadTopBar(

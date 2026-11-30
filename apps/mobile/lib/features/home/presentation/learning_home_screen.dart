@@ -26,6 +26,8 @@ import '../../shared/presentation/shell_top_chrome.dart';
 import '../../../router/app_router.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
+import '../../words/domain/syllabus_book.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
 import 'learning_dashboard_provider.dart';
@@ -58,24 +60,13 @@ class LearningHomeScreen extends StatefulWidget {
 class _LearningHomeGateState extends State<LearningHomeScreen> {
   late bool _deferHeavy;
 
-  /// 推荐 / 配置 are separate rail pages. Paint the shell first so the tap
-  /// is not stuck behind the dashboard's provider reads.
-  bool _holdFirstFrame = false;
-
   @override
   void initState() {
     super.initState();
     _deferHeavy =
         readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
-    _holdFirstFrame = !_deferHeavy &&
-        (widget.focusVocab || widget.tab != HomeInpageTab.study);
     if (_deferHeavy) {
       sessionBetaNoticeDismissed.addListener(_revealAfterNotice);
-    } else if (_holdFirstFrame) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        setState(() => _holdFirstFrame = false);
-      });
     }
   }
 
@@ -96,7 +87,7 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_deferHeavy || _holdFirstFrame) {
+    if (_deferHeavy) {
       final HomeInpageTab tab = widget.focusVocab
           ? HomeInpageTab.settings
           : widget.tab;
@@ -105,12 +96,7 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
         HomeInpageTab.recommend => '推荐',
         HomeInpageTab.settings => '配置',
       };
-      final AppNavDestination destination = switch (tab) {
-        HomeInpageTab.study => AppNavDestination.home,
-        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
-        HomeInpageTab.settings => AppNavDestination.homeConfig,
-      };
-      return _StartupHomeShell(title: title, destination: destination);
+      return _StartupHomeShell(title: title);
     }
     return _LearningHomeLoaded(
       tab: widget.tab,
@@ -120,15 +106,14 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
 }
 
 class _StartupHomeShell extends StatelessWidget {
-  const _StartupHomeShell({required this.title, required this.destination});
+  const _StartupHomeShell({required this.title});
 
   final String title;
-  final AppNavDestination destination;
 
   @override
   Widget build(BuildContext context) {
     return PadScaffold(
-      currentDestination: destination,
+      currentDestination: AppNavDestination.home,
       showContinueLearning: false,
       body: ColoredBox(
         color: AppDesignTokens.softWhite,
@@ -186,11 +171,22 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   HomeInpageTab get _homeTab =>
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
 
-  AppNavDestination get _railDestination => switch (_homeTab) {
-        HomeInpageTab.study => AppNavDestination.home,
-        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
-        HomeInpageTab.settings => AppNavDestination.homeConfig,
-      };
+  /// In-page tabs stay on `/home`; rail keeps 学习 expandable.
+  static const AppNavDestination _railDestination = AppNavDestination.home;
+
+  void _switchHomeTab(HomeInpageTab tab) {
+    final String target = switch (tab) {
+      HomeInpageTab.study => '/home',
+      HomeInpageTab.recommend => '/home?tab=recommend',
+      HomeInpageTab.settings => widget.focusVocab
+          ? '/home?tab=config&focus=vocab'
+          : '/home?tab=config',
+    };
+    final String here = GoRouterState.of(context).uri.toString();
+    if (here != target) {
+      context.go(target);
+    }
+  }
 
   @override
   void initState() {
@@ -493,6 +489,10 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                         ],
                       ),
                     ),
+                    HomeInpageTabBar(
+                      value: _homeTab,
+                      onChanged: _switchHomeTab,
+                    ),
                     Expanded(
                       child: ListView(
                         controller: _scrollController,
@@ -523,45 +523,78 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const TodayActivityCard(),
                               const SizedBox(height: 12),
                               section(
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    text('今日词书任务', 14, bold: true),
-                                    const SizedBox(height: 8),
-                                    Row(
+                                Consumer(
+                                  builder: (BuildContext context, WidgetRef ref, _) {
+                                    final SyllabusBooksState books =
+                                        ref.watch(syllabusBooksProvider);
+                                    final SyllabusBook? active = books.activeBook;
+                                    final String bookTitle = active?.title ??
+                                        '尚未选择词书';
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: <Widget>[
-                                        Expanded(
-                                          child: text(
-                                            '单词 $wordsToday',
-                                            13,
-                                            bold: true,
-                                          ),
+                                        Row(
+                                          children: <Widget>[
+                                            text('今日词书任务', 14, bold: true),
+                                            const Spacer(),
+                                            InkWell(
+                                              onTap: () => context.push(
+                                                '/words/syllabus?selectForStudy=1',
+                                              ),
+                                              child: text(
+                                                '换词书',
+                                                12,
+                                                color: accent,
+                                                bold: true,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        Expanded(
-                                          child: text(
-                                            '短语 $phrasesToday',
-                                            13,
-                                            bold: true,
+                                        const SizedBox(height: 8),
+                                        InkWell(
+                                          onTap: () => context.push(
+                                            '/words/syllabus?selectForStudy=1',
                                           ),
+                                          child: text(bookTitle, 15, bold: true),
                                         ),
-                                        Expanded(
-                                          child: text(
-                                            '句子 $sentencesToday',
-                                            13,
-                                            bold: true,
-                                          ),
+                                        const SizedBox(height: 8),
+                                        Row(
+                                          children: <Widget>[
+                                            Expanded(
+                                              child: text(
+                                                '单词 $wordsToday',
+                                                13,
+                                                bold: true,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: text(
+                                                '短语 $phrasesToday',
+                                                13,
+                                                bold: true,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: text(
+                                                '句子 $sentencesToday',
+                                                13,
+                                                bold: true,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 6),
+                                        text(
+                                          dailyNewLimit > 0
+                                              ? '今日新词额度 $dailyNewLimit · 「配置」可换词书'
+                                              : '按今日收藏统计 · 「配置」可换词书',
+                                          11,
+                                          color: muted,
                                         ),
                                       ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    text(
-                                      dailyNewLimit > 0
-                                          ? '今日新词额度 $dailyNewLimit · 左侧「配置」可换词书'
-                                          : '按今日收藏统计 · 左侧「配置」可换词书',
-                                      11,
-                                      color: muted,
-                                    ),
-                                  ],
+                                    );
+                                  },
                                 ),
                               ),
                               const SizedBox(height: 12),

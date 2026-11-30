@@ -911,6 +911,15 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+                if (todayVideos.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 10),
+                  _TodayVideoStrip(
+                    videos: todayVideos,
+                    onOpen: (JourneyActivity item) =>
+                        unawaited(_openSelectedVideo(item)),
+                    onPickMore: _chooseStudyMaterial,
+                  ),
+                ],
                 TextButton.icon(
                   onPressed: () => context.push('/ai-tutor/photo'),
                   icon: const Icon(Icons.photo_camera_outlined),
@@ -1122,6 +1131,98 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
           effective.clamp(0, 150),
         );
     if (mounted) setState(() {});
+  }
+}
+
+class _TodayVideoStrip extends StatelessWidget {
+  const _TodayVideoStrip({
+    required this.videos,
+    required this.onOpen,
+    required this.onPickMore,
+  });
+
+  final List<JourneyActivity> videos;
+  final void Function(JourneyActivity item) onOpen;
+  final VoidCallback onPickMore;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Text(
+              '今日视频',
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+              ),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: onPickMore,
+              child: Text(
+                '换一部',
+                style: TextStyle(
+                  color: AppDesignTokens.navAccent,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          height: 108,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: videos.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (BuildContext context, int index) {
+              final JourneyActivity item = videos[index];
+              return Material(
+                color: AppDesignTokens.selectedSurface,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => onOpen(item),
+                  child: SizedBox(
+                    width: 168,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Icon(
+                            Icons.play_circle_fill_rounded,
+                            color: AppDesignTokens.navAccent,
+                            size: 28,
+                          ),
+                          const Spacer(),
+                          Text(
+                            item.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 }
 

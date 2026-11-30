@@ -316,7 +316,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             subtitle: '$personaName · $styleLabel',
                             imageAsset: persona.assetPath,
                             onTap: () => unawaited(
-                              context.push('/home/config'),
+                              context.push('/home?tab=config'),
                             ),
                           ),
                         ),

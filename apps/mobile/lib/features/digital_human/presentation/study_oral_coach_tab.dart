@@ -1660,13 +1660,48 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
   }
 
+  bool _mostlyEnglish(String line) {
+    int latin = 0;
+    int cjk = 0;
+    for (final int code in line.codeUnits) {
+      if ((code >= 0x41 && code <= 0x5a) || (code >= 0x61 && code <= 0x7a)) {
+        latin++;
+      } else if (code >= 0x4e00 && code <= 0x9fff) {
+        cjk++;
+      }
+    }
+    return latin >= 6 && latin >= cjk;
+  }
+
   Future<void> _speakCoach(
     String text,
     LearningSettingsState settings, {
     String? ttsUrl,
+    String? language,
   }) async {
     final String speak = text.trim();
     if (!mounted || !_started || speak.isEmpty) return;
+    if (language == null &&
+        speak.contains(RegExp(r'[\u4e00-\u9fff]')) &&
+        speak.contains(RegExp(r'[A-Za-z]{3,}'))) {
+      final List<String> chunks = speak
+          .split(RegExp(r'(?<=[。！？.!?])\s*'))
+          .map((String s) => s.trim())
+          .where((String s) => s.isNotEmpty)
+          .toList(growable: false);
+      if (chunks.length > 1) {
+        for (final String chunk in chunks) {
+          if (!mounted || !_started) return;
+          await _speakCoach(
+            chunk,
+            settings,
+            ttsUrl: ttsUrl,
+            language: _mostlyEnglish(chunk) ? 'en' : 'zh',
+          );
+        }
+        return;
+      }
+    }
     final int gen = ++_speakGen;
     if (mounted) setState(() => _coachSpeaking = true);
     _beginDigitalMouth(speak);
@@ -1690,7 +1725,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             text: speak,
             digitalHumanId: persona.id,
             ttsVoice: _coachVoice(persona),
-            language: _preferChineseReply ? 'zh' : 'en',
+            language: language ?? (_preferChineseReply ? 'zh' : 'en'),
             // Normal Q&A responsiveness is the priority. If cloud TTS cannot
             // produce first audio quickly, fall back to on-device speech;
             // lip-sync/high-fidelity voice must never hold the turn hostage.
@@ -1718,7 +1753,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       }
       if (!mounted || !_started || gen != _speakGen) return;
       setState(() => _voicePlaybackLabel = '流畅模式 · 本机音色');
-      await _configureLocalPersonaVoice(persona);
+      final bool chineseVoice =
+          (language ?? (_preferChineseReply ? 'zh' : 'en')) == 'zh';
+      await _configureLocalPersonaVoice(persona, chinese: chineseVoice);
       await _cartoonTts.awaitSpeakCompletion(true);
       if (!mounted || !_started || gen != _speakGen) return;
       await _cartoonTts.speak(speak).timeout(const Duration(seconds: 90));
@@ -1739,8 +1776,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   /// Device TTS fallback: pick a gendered local voice + persona pitch/rate.
-  Future<void> _configureLocalPersonaVoice(DigitalHumanPersona persona) async {
-    final String locale = persona.locale(chinese: _preferChineseReply);
+  Future<void> _configureLocalPersonaVoice(
+    DigitalHumanPersona persona, {
+    bool? chinese,
+  }) async {
+    final bool chineseVoice = chinese ?? _preferChineseReply;
+    final String locale = persona.locale(chinese: chineseVoice);
     final String signature =
         '${persona.id}|$locale|${persona.localPitch}|${persona.localSpeechRate}';
     if (_configuredLocalVoiceSignature == signature) return;

@@ -19,7 +19,7 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
   VideoHomeCategory(
     id: 'daily',
     title: '每日精选',
-    match: (_) => true,
+    match: (_) => false,
   ),
   VideoHomeCategory(
     id: 'ted',
@@ -77,10 +77,12 @@ class VideoHomeCategoriesView extends StatelessWidget {
     this.onOpenFiles,
     this.onOpenVip,
     this.onOpenChannel,
+    this.dailyFeedBvids = const <String>{},
     super.key,
   });
 
   final List<LibraryCourseData> courses;
+  final Set<String> dailyFeedBvids;
   final ValueChanged<LibraryCourseData> onOpenCourse;
   final ValueChanged<VideoHomeCategory> onMore;
   final VoidCallback onOpenShelves;
@@ -93,7 +95,30 @@ class VideoHomeCategoriesView extends StatelessWidget {
   /// `bilibili` | `youtube`.
   final ValueChanged<String>? onOpenChannel;
 
+  bool _courseInDailyPool(LibraryCourseData course) {
+    if (dailyFeedBvids.isEmpty) return false;
+    for (final LibraryEpisodeItem ep in course.episodes) {
+      final String blob =
+          '${ep.id} ${ep.sourceUrl} ${ep.title}'.toUpperCase();
+      for (final String bvid in dailyFeedBvids) {
+        final String key = bvid.trim().toUpperCase();
+        if (key.isNotEmpty && blob.contains(key)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   List<LibraryCourseData> _slice(VideoHomeCategory cat) {
+    if (cat.id == 'daily') {
+      final List<LibraryCourseData> feedHit =
+          courses.where(_courseInDailyPool).toList(growable: false);
+      if (feedHit.isNotEmpty) {
+        return feedHit.take(12).toList(growable: false);
+      }
+      return courses.take(8).toList(growable: false);
+    }
     final List<LibraryCourseData> hit = courses.where(cat.match).toList();
     if (hit.isEmpty) {
       return courses.take(8).toList(growable: false);

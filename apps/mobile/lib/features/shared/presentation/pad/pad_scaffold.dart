@@ -37,14 +37,12 @@ class PadScaffold extends ConsumerStatefulWidget {
   /// Flat canvas override (e.g. library parchment). Skips bubble backdrop.
   final Color? backgroundColor;
 
-  /// When null, non-home module destinations auto-collapse the left rail.
-  /// Home 学习/推荐/配置 keep the learner's last expand/collapse choice.
+  /// When null, non-home destinations auto-collapse the left rail.
+  /// Only 学习首页 (`AppNavDestination.home`) keeps manual expand/collapse.
   final bool? autoCollapseSidebar;
 
   static bool isHomeHubDestination(AppNavDestination destination) {
-    return destination == AppNavDestination.home ||
-        destination == AppNavDestination.homeRecommend ||
-        destination == AppNavDestination.homeConfig;
+    return destination == AppNavDestination.home;
   }
 
   @override

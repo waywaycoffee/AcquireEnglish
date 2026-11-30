@@ -73,14 +73,37 @@ class _TapPictureBookReaderScreenState
     }
   }
 
-  Future<void> _playWord(TapPictureWord word) async {
-    final String url = word.audioUrl;
+  Future<void> _playUrl(String url, {TapPictureWord? word}) async {
     if (url.isEmpty) return;
     setState(() => _activeWord = word);
     await _player.open(Media(url), play: true);
   }
 
+  Future<void> _playSentenceKaraoke(TapPicturePage page) async {
+    final String en = page.englishAudioUrl.trim();
+    if (en.isNotEmpty) {
+      await _playUrl(en);
+      return;
+    }
+    final String zh = page.chineseAudioUrl.trim();
+    if (zh.isNotEmpty) {
+      await _playUrl(zh);
+    }
+  }
+
+  Future<void> _playWord(TapPictureWord word) async {
+    final String url = word.audioUrl;
+    if (url.isEmpty) return;
+    await _playUrl(url, word: word);
+  }
+
   void _onPageTap(TapPicturePage page, Offset local, Size frameSize) {
+    final bool hasSentence =
+        page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
+    if (hasSentence) {
+      unawaited(_playSentenceKaraoke(page));
+      return;
+    }
     final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
       words: page.words,
       point: OffsetLike(local.dx, local.dy),
@@ -141,10 +164,17 @@ class _TapPictureBookReaderScreenState
           child: PageView.builder(
             controller: _pageController,
             itemCount: book.pages.length,
-            onPageChanged: (int i) => setState(() {
-              _pageIndex = i;
-              _activeWord = null;
-            }),
+            onPageChanged: (int i) {
+              setState(() {
+                _pageIndex = i;
+                _activeWord = null;
+              });
+              final TapPicturePage page = book.pages[i];
+              if (page.englishAudioUrl.isNotEmpty ||
+                  page.chineseAudioUrl.isNotEmpty) {
+                unawaited(_playSentenceKaraoke(page));
+              }
+            },
             itemBuilder: (BuildContext context, int index) {
               final TapPicturePage page = book.pages[index];
               return _PageCanvas(
@@ -155,7 +185,11 @@ class _TapPictureBookReaderScreenState
             },
           ),
         ),
-        _CaptionBar(page: current, activeWord: _activeWord),
+        _CaptionBar(
+          page: current,
+          activeWord: _activeWord,
+          onPlaySentence: () => unawaited(_playSentenceKaraoke(current)),
+        ),
         SafeArea(
           top: false,
           child: Padding(
@@ -289,10 +323,15 @@ class _WordHighlightPainter extends CustomPainter {
 }
 
 class _CaptionBar extends StatelessWidget {
-  const _CaptionBar({required this.page, required this.activeWord});
+  const _CaptionBar({
+    required this.page,
+    required this.activeWord,
+    required this.onPlaySentence,
+  });
 
   final TapPicturePage page;
   final TapPictureWord? activeWord;
+  final VoidCallback onPlaySentence;
 
   @override
   Widget build(BuildContext context) {
@@ -313,6 +352,27 @@ class _CaptionBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
+          Row(
+            children: <Widget>[
+              Text(
+                '整句朗读',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: '朗读本页',
+                onPressed: onPlaySentence,
+                icon: Icon(
+                  Icons.record_voice_over_outlined,
+                  color: AppDesignTokens.navAccent,
+                ),
+              ),
+            ],
+          ),
           if (en.isNotEmpty)
             Text(
               en,

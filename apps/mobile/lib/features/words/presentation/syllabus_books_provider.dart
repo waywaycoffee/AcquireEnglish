@@ -1,4 +1,5 @@
 import '../../player/presentation/learning_resume_provider.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -7,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/account_storage.dart';
+import '../../authentication/presentation/auth_session.dart';
+import '../../sync/data/acquire_api_client.dart';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../domain/syllabus_book.dart';
 import 'word_book_provider.dart';
@@ -347,6 +350,16 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
           examTag: book.examTag,
           title: book.title,
         );
+  if (ref.read(authSessionProvider).isLoggedIn) {
+    unawaited(
+      ref.read(acquireApiClientProvider).fetchOrGenerateSerialChapter(
+            bookId: bookId,
+            learnedWords: (state.learnedByBook[bookId] ?? const <String>{}).toList(
+              growable: false,
+            ),
+          ),
+    );
+  }
     return true;
   }
 

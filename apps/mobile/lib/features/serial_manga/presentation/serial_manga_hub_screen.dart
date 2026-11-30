@@ -50,6 +50,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
     setState(() {
       _loading = true;
       _error = null;
+      _chapter = null;
     });
     final SyllabusBooksState syllabus = ref.read(syllabusBooksProvider);
     final SyllabusBook? book = syllabus.activeBook;
@@ -73,16 +74,19 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
         syllabus.learnedByBook[book.id] ?? const <String>{};
     final WordReviewSettings review = ref.read(wordReviewSettingsProvider);
     final int daily = review.dailyNewLimit.clamp(3, 10);
-    final SerialMangaChapter? chapter = await ref
-        .read(acquireApiClientProvider)
-        .fetchOrGenerateSerialChapter(
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+  SerialMangaChapter? chapter = force
+        ? null
+        : await api.fetchTodaySerialChapter(bookId: book.id);
+    chapter ??= await api.fetchOrGenerateSerialChapter(
           bookId: book.id,
           learnedWords: learned.toList(growable: false),
           dailyNewCount: daily,
           forceRegenerate: force,
         );
     if (!mounted) return;
-    if (chapter == null) {
+    final SerialMangaChapter? loaded = chapter;
+    if (loaded == null) {
       setState(() {
         _loading = false;
         _error = '漫剧生成失败或词书已学完，请稍后重试。';
@@ -90,10 +94,10 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
       return;
     }
     setState(() {
-      _chapter = chapter;
+      _chapter = loaded;
       _loading = false;
       _completed = false;
-      _ttsHint = chapter.enScript.trim().isEmpty
+      _ttsHint = loaded.enScript.trim().isEmpty
           ? '本章暂无英文剧本，朗读将按目标词逐个发音（设备 TTS）。'
           : '';
     });
@@ -290,7 +294,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
                   const CircularProgressIndicator(),
                   const SizedBox(height: 16),
                   Text(
-                    '正在用词书新词编织今日漫剧…',
+                    '正在载入今日漫剧…若无缓存会在后台生成',
                     style: TextStyle(color: AppDesignTokens.textSecondary),
                   ),
                 ],

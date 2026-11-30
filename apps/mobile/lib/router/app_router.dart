@@ -91,7 +91,6 @@ import '../features/learning/presentation/learning_review_screen.dart';
 import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
-import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
@@ -298,11 +297,7 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) =>
           PublicLearningCardScreen(token: state.pathParameters['token']!),
     ),
-    GoRoute(
-      path: '/exam',
-      builder: (BuildContext context, GoRouterState state) =>
-          const ExamHomeScreen(),
-    ),
+    // `/exam` hub lives on the primary rail shell (see [_primaryRailShell]).
     GoRoute(
       path: '/exam/select',
       builder: (BuildContext context, GoRouterState state) {
@@ -537,6 +532,16 @@ GoRouter goRouter(Ref ref) {
         return const UserAgreementScreen();
       },
     ).fade(),
+    GoRoute(
+      path: '/home/recommend',
+      redirect: (BuildContext context, GoRouterState state) =>
+          '/home?tab=recommend',
+    ),
+    GoRoute(
+      path: '/home/config',
+      redirect: (BuildContext context, GoRouterState state) =>
+          '/home?tab=config',
+    ),
     _primaryRailShell(),
     GoRoute(
       path: '/drama',
@@ -557,12 +562,7 @@ GoRouter goRouter(Ref ref) {
         return SkillProbeScreen(skill: skill);
       },
     ).fade(),
-    GoRoute(
-      path: SGRoute.discover.route,
-      name: SGRoute.discover.name,
-      builder: (BuildContext context, GoRouterState state) =>
-          const CommunityScreen(),
-    ).fade(),
+    // `/discover` hub lives on the primary rail shell.
     GoRoute(
       path: '/study-play',
       builder: (BuildContext context, GoRouterState state) =>
@@ -573,11 +573,7 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) =>
           const AvatarShopScreen(),
     ).fade(),
-    GoRoute(
-      path: AppNavDestination.battle.route,
-      builder: (BuildContext context, GoRouterState state) =>
-          const BattleHubScreen(),
-    ).fade(),
+    // `/battle` hub lives on the primary rail shell.
     GoRoute(
       path: SGRoute.review.route,
       name: SGRoute.review.name,
@@ -738,6 +734,17 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) {
         final String path = (state.uri.queryParameters['path'] ?? '').trim();
         return LilinjiCatalogScreen(initialCategoryPath: path);
+      },
+    ).fade(),
+    GoRoute(
+      path: '/words/syllabus',
+      builder: (BuildContext context, GoRouterState state) {
+        final String tab = (state.uri.queryParameters['tab'] ?? '').trim();
+        return SyllabusBooksScreen(
+          initialKind: SyllabusBookKind.fromName(tab.isEmpty ? 'word' : tab),
+          selectForStudy:
+              state.uri.queryParameters['selectForStudy'] == '1',
+        );
       },
     ).fade(),
     GoRoute(
@@ -1017,6 +1024,23 @@ NoTransitionPage<void> _railPage(GoRouterState state, Widget child) {
   return NoTransitionPage<void>(key: state.pageKey, child: child);
 }
 
+HomeInpageTab _homeTabFromState(GoRouterState state) {
+  if (state.uri.queryParameters['focus'] == 'vocab') {
+    return HomeInpageTab.settings;
+  }
+  final String tab = (state.uri.queryParameters['tab'] ?? '').toLowerCase();
+  if (tab == 'recommend') {
+    return HomeInpageTab.recommend;
+  }
+  if (tab == 'config' || tab == 'settings') {
+    return HomeInpageTab.settings;
+  }
+  return HomeInpageTab.study;
+}
+
+bool _homeFocusVocab(GoRouterState state) =>
+    state.uri.queryParameters['focus'] == 'vocab';
+
 /// Primary rail pages stay mounted after the first visit. Hidden branches are
 /// not laid out, so switching back does not rebuild catalogs or long lists.
 StatefulShellRoute _primaryRailShell() {
@@ -1041,70 +1065,19 @@ StatefulShellRoute _primaryRailShell() {
         child: navigationShell,
       );
     },
+    // Branch order must match [AppNavDestination.sidebarRailDestinations], then
+    // footer settings — go_router branch index == rail highlight.
     branches: <StatefulShellBranch>[
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
             path: SGRoute.home.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              final bool focusVocab =
-                  state.uri.queryParameters['focus'] == 'vocab';
               return _railPage(
                 state,
                 LearningHomeScreen(
-                  tab: focusVocab
-                      ? HomeInpageTab.settings
-                      : HomeInpageTab.study,
-                  focusVocab: focusVocab,
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: '/home/recommend',
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(
-                state,
-                const LearningHomeScreen(tab: HomeInpageTab.recommend),
-              );
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: '/home/config',
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(
-                state,
-                const LearningHomeScreen(
-                  tab: HomeInpageTab.settings,
-                  focusVocab: true,
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: '/words/syllabus',
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              final String tab = (state.uri.queryParameters['tab'] ?? '').trim();
-              return _railPage(
-                state,
-                SyllabusBooksScreen(
-                  initialKind: SyllabusBookKind.fromName(
-                    tab.isEmpty ? 'word' : tab,
-                  ),
-                  selectForStudy:
-                      state.uri.queryParameters['selectForStudy'] == '1',
+                  tab: _homeTabFromState(state),
+                  focusVocab: _homeFocusVocab(state),
                 ),
               );
             },
@@ -1145,23 +1118,6 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
-            path: AppNavDestination.aiTutor.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(
-                state,
-                AiTutorScreen(
-                  materialId:
-                      state.uri.queryParameters['material']?.trim() ?? '',
-                  materialType: state.uri.queryParameters['type']?.trim() ?? '',
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
             path: '/reading',
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(
@@ -1175,57 +1131,6 @@ StatefulShellRoute _primaryRailShell() {
           ),
         ],
       ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: AppNavDestination.tapReading.route,
-            pageBuilder: (BuildContext context, GoRouterState state) =>
-                _railPage(state, const TapPictureBookShelfScreen(asModule: true)),
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: AppNavDestination.serialManga.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const SerialMangaHubScreen());
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: SGRoute.phrases.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const FavoriteWordBookScreen());
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: SGRoute.growth.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const GrowthScreen());
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: SGRoute.settings.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const SettingsScreen());
-            },
-          ),
-        ],
-      ),
-      // 词汇 / 语法 used to be sibling fade routes. context.go() left this
-      // shell and disposed every kept-alive catalog. They stay on the rail.
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
@@ -1247,14 +1152,69 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
-            path: '/grammar',
+            path: AppNavDestination.serialManga.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              final int tab =
-                  state.uri.queryParameters['tab'] == 'graph' ? 1 : 0;
-              return _railPage(
-                state,
-                GrammarHubScreen(initialTab: tab),
-              );
+              return _railPage(state, const SerialMangaHubScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.tapReading.route,
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                _railPage(state, const TapPictureBookShelfScreen(asModule: true)),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/exam',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const ExamHomeScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.battle.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const BattleHubScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: SGRoute.discover.route,
+            name: SGRoute.discover.name,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const CommunityScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: SGRoute.growth.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const GrowthScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: SGRoute.settings.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const SettingsScreen());
             },
           ),
         ],

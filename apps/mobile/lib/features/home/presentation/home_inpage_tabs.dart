@@ -5,8 +5,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 
 enum HomeInpageTab { study, recommend, settings }
 
-/// Legacy horizontal tab strip (confirm previews). Live app uses left-rail
-/// columns 学习 / 推荐 / 配置 instead.
+/// In-page tabs on `/home` (学习 / 推荐 / 配置). Rail stays on 学习.
 class HomeInpageTabBar extends StatelessWidget {
   const HomeInpageTabBar({
     required this.value,

@@ -42,6 +42,7 @@ import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
 import '../../player/presentation/transcript_reader_session.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../sync/presentation/daily_feed_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
@@ -1609,14 +1610,21 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           : showVideoHome
           ? VideoHomeCategoriesView(
               courses: courses,
+              dailyFeedBvids: ref.watch(homepageRecommendedBvidsProvider),
               onOpenCourse: (LibraryCourseData course) {
-                setState(() {
-                  selectedCourse = course;
-                  selectedEpisodeId =
-                      course.episodes.isEmpty ? '' : course.episodes.first.id;
-                  showDetail = true;
-                  showVideoHome = false;
-                });
+                final List<LibraryEpisodeItem> playable = course.episodes
+                    .where((LibraryEpisodeItem e) => !e.videoMissing)
+                    .toList();
+                if (playable.isEmpty) {
+                  setState(() {
+                    selectedCourse = course;
+                    showDetail = true;
+                    showVideoHome = false;
+                  });
+                  return;
+                }
+                final LibraryEpisodeItem ep = playable.first;
+                unawaited(_openEpisodeForLearning(course, ep));
               },
               onMore: (VideoHomeCategory cat) {
                 setState(() {

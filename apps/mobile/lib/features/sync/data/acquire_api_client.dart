@@ -4385,6 +4385,41 @@ class AcquireApiClient {
     );
   }
 
+  /// GET cached today chapter only (404 when not generated yet).
+  Future<SerialMangaChapter?> fetchTodaySerialChapter({
+    required String bookId,
+    String? assignDate,
+  }) async {
+    final String bid = bookId.trim();
+    if (bid.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.learningSerialChaptersToday,
+        queryParameters: <String, dynamic>{
+          'book_id': bid,
+          if (assignDate != null && assignDate.trim().isNotEmpty)
+            'assign_date': assignDate.trim(),
+        },
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 25),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      final SerialMangaChapter chapter = SerialMangaChapter.fromJson(
+        Map<String, dynamic>.from(data),
+      );
+      if (chapter.content.isEmpty) return null;
+      return chapter;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// 词书固定单词连载漫剧：当日章节（ECS DeepSeek + SQLite snapshot）。
   Future<SerialMangaChapter?> fetchOrGenerateSerialChapter({
     required String bookId,

@@ -1124,7 +1124,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final String voiceId = _ttsGender.aliyunVoiceId;
     final Player player = Player();
     _readingAudio = player;
-    Future<String>? prefetch;
+    Future<String>? prefetchNext;
+    Future<String>? prefetchAhead;
     try {
       for (int i = 0; i < units.length; i++) {
         if (!mounted || generation != _continuousGeneration) return;
@@ -1137,17 +1138,24 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           });
         }
         final Future<String> urlFuture =
-            prefetch ??
+            prefetchNext ??
             ref
                 .read(acquireApiClientProvider)
                 .readingSpeech(unit.text, voiceId)
                 .timeout(const Duration(seconds: 20));
-        // Prefetch next sentence while this one plays (same-text requests coalesce).
-        prefetch = i + 1 < units.length
+        // Prefetch two sentences ahead to shrink CosyVoice gaps.
+        prefetchNext = i + 1 < units.length
+            ? (prefetchAhead ??
+                ref
+                    .read(acquireApiClientProvider)
+                    .readingSpeech(units[i + 1].text, voiceId)
+                    .timeout(const Duration(seconds: 20)))
+            : null;
+        prefetchAhead = i + 2 < units.length
             ? ref
-                  .read(acquireApiClientProvider)
-                  .readingSpeech(units[i + 1].text, voiceId)
-                  .timeout(const Duration(seconds: 20))
+                .read(acquireApiClientProvider)
+                .readingSpeech(units[i + 2].text, voiceId)
+                .timeout(const Duration(seconds: 20))
             : null;
         final String url = await urlFuture;
         if (!mounted || generation != _continuousGeneration) return;
