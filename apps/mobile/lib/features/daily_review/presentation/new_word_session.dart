@@ -20,6 +20,7 @@ import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
+import '../data/missed_review_book.dart';
 import '../data/new_word_session_draft.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
@@ -60,6 +61,9 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   final Map<String, List<String>> firstFoils = {};
   final Map<(String, int), List<String>> questionOptions = {};
   final Set<String> mistakes = {};
+  /// Words that already got one extra select pass after a wrong pick.
+  final Set<String> _selectExtraDone = <String>{};
+  final List<String> _selectExtraQueue = <String>[];
   int stage = 0;
   int index = 0;
   int round = 0;
@@ -234,6 +238,22 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         ),
   );
 
+  void _noteWrongPick(String reviewKey) {
+    final String key = reviewKey.trim();
+    if (key.isEmpty) return;
+    mistakes.add(key);
+    unawaited(
+      MissedReviewBook(account: ref.read(studyAccountProvider)).markMissed(key),
+    );
+  }
+
+  void _queueSelectExtra(String reviewKey) {
+    final String key = reviewKey.trim();
+    if (key.isEmpty || _selectExtraDone.contains(key)) return;
+    if (_selectExtraQueue.contains(key)) return;
+    _selectExtraQueue.add(key);
+  }
+
   void _advance() {
     _setProgress(() {
       feedback = null;
@@ -242,10 +262,26 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       sentenceIndex = 0;
       sentenceFilled = false;
       score = null;
+      if (stage == 1 &&
+          mistakes.contains(word.key) &&
+          !_selectExtraDone.contains(word.key)) {
+        _queueSelectExtra(word.key);
+      }
       if (++index < words.length) return;
+      if (stage == 1 && _selectExtraQueue.isNotEmpty) {
+        // One extra pass for words that were picked wrong this stage.
+        final String key = _selectExtraQueue.removeAt(0);
+        _selectExtraDone.add(key);
+        final int at = words.indexWhere((ReviewSource s) => s.key == key);
+        if (at >= 0) {
+          index = at;
+          return;
+        }
+      }
       index = 0;
       if (stage == 1 && round == 0) {
         round = 1;
+        _selectExtraQueue.clear();
         return;
       }
       final List<int> enabled = _enabledStages;
@@ -253,6 +289,8 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       if (at >= 0 && at + 1 < enabled.length) {
         stage = enabled[at + 1];
         round = 0;
+        _selectExtraQueue.clear();
+        _selectExtraDone.clear();
       } else {
         stage = 5;
       }
@@ -350,7 +388,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               feedback = '本次未获取音素评分，请重试。';
             } else if (!_pronunciationPassed) {
               feedback = '听示范后，再跟读一遍。';
-              mistakes.add(word.key);
+              _noteWrongPick(word.key);
             } else {
               feedback = null;
             }
@@ -397,7 +435,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     if (!mounted || result == null) return;
     _setProgress(() {
       phonicsOpen = result.rating != fsrs.Rating.again;
-      if (result.hadMistake) mistakes.add(word.key);
+      if (result.hadMistake) _noteWrongPick(word.key);
     });
     if (phonicsOpen) unawaited(_play(word.question));
   }
@@ -424,7 +462,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             .grade(
               source.key,
               mistakes.contains(source.key)
-                  ? fsrs.Rating.hard
+                  ? fsrs.Rating.again
                   : fsrs.Rating.good,
               expectedReviews: record.reviews,
             );
@@ -655,9 +693,9 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
                   if (option == meaning) {
                     _advance();
                   } else {
-                    setState(() {
-                      mistakes.add(word.key);
-                      feedback = '再想一想。';
+                    _setProgress(() {
+                      _noteWrongPick(word.key);
+                      feedback = '选错了，本轮会再练一次。';
                     });
                   }
                 },
@@ -738,10 +776,14 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         if (!sentenceFilled)
           for (final String candidate in candidates)
             OutlinedButton(
-              onPressed: () => setState(() {
+              onPressed: () => _setProgress(() {
                 sentenceFilled = candidate == word.question;
-                if (!sentenceFilled) mistakes.add(word.key);
-                feedback = sentenceFilled ? null : '再试一次。';
+                if (!sentenceFilled) {
+                  _noteWrongPick(word.key);
+                  feedback = '选错了，答对后还会再练一次。';
+                } else {
+                  feedback = null;
+                }
               }),
               child: Text(candidate),
             ),

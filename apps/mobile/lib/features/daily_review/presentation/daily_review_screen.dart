@@ -3403,7 +3403,13 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       _setWordPasses(source.key, 0);
       _retryWord = true;
       _revealed = true;
+      _missedKeys.add(source.key);
     });
+    unawaited(
+      MissedReviewBook(
+        account: ref.read(studyAccountProvider),
+      ).markMissed(source.key),
+    );
   }
 
   void _prepareReviewWord(ReviewSource source) {

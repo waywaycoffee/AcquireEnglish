@@ -784,6 +784,12 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
         storageError: next.storageError,
       );
     });
+    if (softGrade == fsrs.Rating.again || softGrade == fsrs.Rating.hard) {
+      final MissedReviewBook missed = MissedReviewBook(
+        account: ref.read(studyAccountProvider),
+      );
+      await missed.markMissed(item.key);
+    }
     if (softGrade == fsrs.Rating.again) {
       final VocabularyPlacement placement = ref.read(
         vocabularyPlacementProvider.notifier,
@@ -1172,14 +1178,16 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
     final MissedReviewBook missed = MissedReviewBook(
       account: ref.read(studyAccountProvider),
     );
-    if (rating == fsrs.Rating.again) {
+    if (rating == fsrs.Rating.again || rating == fsrs.Rating.hard) {
       await missed.markMissed(key);
-      await _extinguishMasteryAfterFail(
-        key: key,
-        source: gradedSource,
-        placement: placement,
-        account: account,
-      );
+      if (rating == fsrs.Rating.again) {
+        await _extinguishMasteryAfterFail(
+          key: key,
+          source: gradedSource,
+          placement: placement,
+          account: account,
+        );
+      }
     } else if (rating == fsrs.Rating.good || rating == fsrs.Rating.easy) {
       await missed.clearKey(key);
       unawaited(_earnReviewPoints(key: key, rating: rating));
