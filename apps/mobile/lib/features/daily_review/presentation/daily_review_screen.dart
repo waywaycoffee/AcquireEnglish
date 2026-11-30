@@ -17,6 +17,7 @@ import '../../community/domain/cafe_adventure.dart';
 import '../../community/presentation/publish_learning_result_screen.dart';
 import '../../community/presentation/study_play_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../fortune_draw/presentation/daily_fortune_screen.dart';
 import '../../word_guard/presentation/word_guard_mini_entry.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
@@ -1146,7 +1147,21 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                     child: const Text('预览成果卡'),
                                   ),
                                 ],
-                                const SizedBox(height: 20),
+                                if (!widget.practice) ...<Widget>[
+                                  const SizedBox(height: 20),
+                                  const DailyFortuneCta(),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    '每日一次 · 分析今日学习运势',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      color: ReviewRecallTheme.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 16),
                                 const WordGuardMiniCta(),
                                 const SizedBox(height: 12),
                                 Text(
