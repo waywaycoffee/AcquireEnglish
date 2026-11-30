@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
+import '../../authentication/presentation/auth_session.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -238,6 +240,7 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
             ),
           );
     final bool isCollected = collectedPhrase != null;
+    final bool loggedIn = ref.watch(authSessionProvider).isLoggedIn;
     final Widget body;
     if (_isLoading) {
       body = const Padding(
@@ -286,6 +289,25 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
                 enableSyllableToggle: true,
               ),
             ),
+            if (loggedIn)
+              IconButton(
+                tooltip: '记 tutor 难词',
+                onPressed: () async {
+                  final bool ok = await markTutorHardWordFromRef(
+                    ref,
+                    word: widget.rawWord,
+                    materialId: widget.episodeId ?? '',
+                  );
+                  if (!context.mounted) return;
+                  _showMessage(ok ? '已记难词' : '记难词失败，请稍后重试');
+                },
+                visualDensity: VisualDensity.compact,
+                iconSize: 20,
+                icon: Icon(
+                  Icons.flag_outlined,
+                  color: AppDesignTokens.dangerText,
+                ),
+              ),
             if (widget.onFavorite != null)
               IconButton(
                 tooltip: isFavorite ? '取消收藏' : '收藏到单词本',

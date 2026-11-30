@@ -14,6 +14,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../domain/tutor_focus_material.dart';
+import 'immersive_tutor_launch.dart';
 
 class _ChatTurn {
   const _ChatTurn({required this.role, required this.text});
@@ -28,14 +29,24 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.materialId = '',
     this.materialType = '',
     this.initialMode = 'guided',
+    this.contextExcerpt = '',
+    this.contextPassage = '',
+    this.timedMediaId = '',
+    this.timeSeconds,
     super.key,
   });
+
+  static const String route = '/ai-tutor/session';
 
   final String materialId;
   final String materialType;
 
   /// `guided` | `ask`
   final String initialMode;
+  final String contextExcerpt;
+  final String contextPassage;
+  final String timedMediaId;
+  final double? timeSeconds;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -57,6 +68,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   bool _stagePaused = false;
   int _nodeIndex = 2;
   static const int _nodeTotal = 4;
+  late final String _contextExcerpt;
+  late final String _contextPassage;
+  late final String _timedMediaId;
+  double? _timeSeconds;
 
   LearnLoopClient _loop() => LearnLoopClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
@@ -66,9 +81,18 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   @override
   void initState() {
     super.initState();
+    _contextExcerpt = widget.contextExcerpt.trim();
+    _contextPassage = widget.contextPassage.trim();
+    _timedMediaId = widget.timedMediaId.trim();
+    _timeSeconds = widget.timeSeconds;
     _focus = TutorFocusMaterial.resolve(
-      materialId: widget.materialId,
-      materialType: widget.materialType,
+      materialId: widget.materialId.isNotEmpty
+          ? widget.materialId
+          : (_timedMediaId.isNotEmpty ? _timedMediaId : ''),
+      materialType: widget.materialType.isNotEmpty
+          ? widget.materialType
+          : (_contextExcerpt.isNotEmpty ? 'episode' : ''),
+      label: _contextExcerpt.isNotEmpty ? '字幕 · 当前句' : null,
     );
     _chips = <TutorFocusMaterial>[
       _focus,
@@ -76,7 +100,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         (TutorFocusMaterial m) => m.materialId != _focus.materialId,
       ),
     ].take(3).toList(growable: false);
-    _askMode = widget.initialMode.trim() == 'ask';
+    _askMode = widget.initialMode.trim() == 'ask' ||
+        _contextExcerpt.isNotEmpty;
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1600),
@@ -111,10 +136,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         ..add(
           _ChatTurn(
             role: 'assistant',
-            text: _askMode
-                ? '已锚定 ${_focus.focusLine}。你可以追问用法、对比近义或求例句。'
-                : '${_focus.materialId} = ${_focus.subtitle.isEmpty ? '核心用法见精讲层' : _focus.subtitle}。'
-                    '例如：It turns out she was right. 请跟读。',
+            text: _contextExcerpt.isNotEmpty
+                ? '已挂上当前字幕/段落：\n「${_contextExcerpt.length > 160 ? '${_contextExcerpt.substring(0, 160)}…' : _contextExcerpt}」\n'
+                    '你可以问释义、语法、文化背景或要我举例。'
+                : _askMode
+                    ? '已锚定 ${_focus.focusLine}。你可以追问用法、对比近义或求例句。'
+                    : '${_focus.materialId} = ${_focus.subtitle.isEmpty ? '核心用法见精讲层' : _focus.subtitle}。'
+                        '例如：It turns out she was right. 请跟读。',
           ),
         );
       if (!_askMode) {
@@ -175,6 +203,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         history: history.length > 1
             ? history.sublist(0, history.length - 1)
             : const <Map<String, String>>[],
+        contextExcerpt: _contextExcerpt,
+        contextPassage: _contextPassage.isNotEmpty
+            ? _contextPassage
+            : _contextExcerpt,
+        timedMediaId: _timedMediaId,
+        timeSeconds: _timeSeconds,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
       final String sid = '${res['session_id'] ?? ''}'.trim();
@@ -238,9 +272,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   Future<void> _generateQuiz() async {
     if (_busy) return;
     setState(() => _busy = true);
-    final String passage =
-        'Material: ${_focus.materialId} (${_focus.materialType}). '
-        '${_focus.subtitle}\n${_focus.focusLine}';
+    final String passage = _contextPassage.isNotEmpty
+        ? _contextPassage
+        : _contextExcerpt.isNotEmpty
+            ? _contextExcerpt
+            : 'Material: ${_focus.materialId} (${_focus.materialType}). '
+                '${_focus.subtitle}\n${_focus.focusLine}';
     try {
       final Map<String, dynamic> res = await _loop().generateTutorQuiz(
         sessionId: _tutorSessionId ?? '',
@@ -318,6 +355,28 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       });
     }
     _scrollToEnd();
+  }
+
+  Future<void> _markContextHardWord([String? rawWord]) async {
+    String word = (rawWord ?? '').trim();
+    if (word.isEmpty) {
+      final RegExp token = RegExp(r"[A-Za-z][A-Za-z'\-]*");
+      word = token.firstMatch(_contextExcerpt)?.group(0) ?? _focus.materialId;
+    }
+    if (word.isEmpty) return;
+    final bool ok = await markTutorHardWordFromRef(
+      ref,
+      word: word,
+      materialId: _focus.materialId,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok ? '已记录难词「$word」' : '请先登录后再记难词',
+        ),
+      ),
+    );
   }
 
   void _selectChip(TutorFocusMaterial item) {
@@ -455,6 +514,21 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         unawaited(_generateQuiz());
                       },
                     ),
+                    if (_contextExcerpt.isNotEmpty)
+                      _Pill(
+                        label: '讲解这句',
+                        selected: false,
+                        accent: true,
+                        onTap: () => unawaited(
+                          _send('请结合这句台词，用简明中英讲解重点词汇和语法。'),
+                        ),
+                      ),
+                    if (_contextExcerpt.isNotEmpty)
+                      _Pill(
+                        label: '记难词',
+                        selected: false,
+                        onTap: () => unawaited(_markContextHardWord()),
+                      ),
                   ],
                 ),
               ),

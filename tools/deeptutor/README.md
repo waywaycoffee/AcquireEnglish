@@ -36,6 +36,16 @@ AE maps `learn-loop` tutor `session_id` → DeepTutor upstream `session_id` in `
 
 ## Smoke
 
+Local sidecar only (needs `.env` keys):
+
+```powershell
+cd D:\AcquireEnglish\tools\deeptutor
+.\start.ps1
+# Expect: "DeepTutor listen http://0.0.0.0:8765"
+```
+
+API unit tests (no live WS required for mocks):
+
 ```powershell
 python -m pytest services/api/tests/test_deeptutor.py -q
 ```

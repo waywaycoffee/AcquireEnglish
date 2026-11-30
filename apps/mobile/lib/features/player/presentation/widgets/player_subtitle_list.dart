@@ -10,6 +10,7 @@ import '../../../daily_review/data/word_encounter_store.dart';
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/word_lookup_popup.dart';
+import 'ai_grammar_analysis_sheet.dart';
 import '../../../words/presentation/word_book_provider.dart' show normalizeWord;
 import '../player_mock_state.dart';
 import '../subtitle_display_mode.dart';
@@ -2235,10 +2236,16 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   onTap: () => Navigator.of(context).pop('copy-bi'),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.psychology_alt_outlined),
+                  title: const Text('AI 导师讲解'),
+                  subtitle: const Text('结合台词上下文答疑（DeepTutor）'),
+                  onTap: () => Navigator.of(context).pop('ai-explain'),
+                ),
+                ListTile(
                   leading: const Icon(Icons.auto_awesome_outlined),
                   title: const Text('AI 语法解析'),
-                  subtitle: const Text('分析句子结构、语法点与表达'),
-                  onTap: () => Navigator.of(context).pop('ai-explain'),
+                  subtitle: const Text('句子结构、时态与要点卡片'),
+                  onTap: () => Navigator.of(context).pop('ai-grammar'),
                 ),
                 if (widget.onResegment != null) ...<Widget>[
                   ListTile(
@@ -2363,6 +2370,16 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
         return;
       case 'ai-explain':
         widget.onAiExplain(index);
+        return;
+      case 'ai-grammar':
+        unawaited(
+          showAiGrammarAnalysisSheet(
+            context,
+            english: line.english,
+            chinese: line.chinese,
+            episodeId: widget.episodeId ?? '',
+          ),
+        );
         return;
       case 'edit-en':
         if (widget.isPlaying) {

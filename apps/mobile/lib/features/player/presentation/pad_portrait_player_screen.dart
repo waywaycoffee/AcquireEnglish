@@ -110,6 +110,7 @@ import 'ai_subtitle_resegment.dart';
 import 'subtitle_sentence_merge.dart';
 import 'subtitle_word_alignment.dart';
 import 'transcript_reader_session.dart';
+import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import 'widgets/ai_grammar_analysis_sheet.dart';
 import 'widgets/ai_subtitle_generation_progress_dialog.dart';
 import 'widgets/hardsub_mosaic_cover.dart';
@@ -7185,10 +7186,13 @@ class PadPortraitPlayerScreenState
       state.selectLine(index);
     });
     unawaited(
-      showAiGrammarAnalysisSheet(
+      openImmersiveTutorOrGrammar(
         context,
-        english: line.english,
-        chinese: line.chinese,
+        ref,
+        launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
+          line: line,
+          episodeId: widget.episodeId,
+        ),
         episodeId: widget.episodeId,
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../../authentication/presentation/auth_session.dart';
 import '../../../grammar/data/grammar_mastery_store.dart';
 import '../../../settings/presentation/developer_mode_provider.dart';
@@ -18,6 +19,7 @@ Future<void> showAiGrammarAnalysisSheet(
   required String english,
   String chinese = '',
   String episodeId = '',
+  double? timeSeconds,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -31,6 +33,7 @@ Future<void> showAiGrammarAnalysisSheet(
         english: english,
         chinese: chinese,
         episodeId: episodeId,
+        timeSeconds: timeSeconds,
       );
     },
   );
@@ -41,6 +44,7 @@ class AiGrammarAnalysisSheet extends ConsumerStatefulWidget {
     required this.english,
     this.chinese = '',
     this.episodeId = '',
+    this.timeSeconds,
     this.asFullScreen = false,
     super.key,
   });
@@ -48,6 +52,7 @@ class AiGrammarAnalysisSheet extends ConsumerStatefulWidget {
   final String english;
   final String chinese;
   final String episodeId;
+  final double? timeSeconds;
 
   /// When true, hide sheet drag handle / close (host screen owns chrome).
   final bool asFullScreen;
@@ -220,6 +225,7 @@ class _AiGrammarAnalysisSheetState
     final double maxHeight = MediaQuery.sizeOf(context).height * 0.88;
     final SentenceGrammarAnalysis? analysis = _analysis;
     final bool ready = !_loading && analysis != null && analysis.isAvailable;
+    final bool loggedIn = ref.watch(authSessionProvider).isLoggedIn;
 
     final Widget body = Padding(
       padding: EdgeInsets.fromLTRB(
@@ -243,6 +249,39 @@ class _AiGrammarAnalysisSheetState
               ),
             ),
             const SizedBox(height: 16),
+          ],
+          if (loggedIn && widget.english.trim().isNotEmpty) ...<Widget>[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  unawaited(
+                    openImmersiveTutorOrGrammar(
+                      context,
+                      ref,
+                      launch: ImmersiveTutorLaunchContext(
+                        contextExcerpt: widget.english.trim(),
+                        contextPassage: widget.chinese.trim().isEmpty
+                            ? widget.english.trim()
+                            : '${widget.english.trim()}\n${widget.chinese.trim()}',
+                        timedMediaId: widget.episodeId.trim(),
+                        timeSeconds: widget.timeSeconds,
+                        materialId: widget.episodeId.trim().isEmpty
+                            ? 'subtitle'
+                            : widget.episodeId.trim(),
+                        materialType: 'episode',
+                        chinese: widget.chinese.trim(),
+                      ),
+                      episodeId: widget.episodeId,
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.psychology_alt_outlined, size: 18),
+                label: const Text('改用 AI 导师讲解'),
+              ),
+            ),
+            const SizedBox(height: 4),
           ],
           Row(
             children: <Widget>[

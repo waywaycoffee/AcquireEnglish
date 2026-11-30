@@ -19,6 +19,7 @@ import '../../daily_review/data/word_encounter_store.dart';
 import '../../daily_review/presentation/foundation_media_video_sheet.dart';
 import '../../learning_modules/assessment_panel.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -2032,11 +2033,35 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       context,
                       english: sentence,
                       chinese: (zh ?? '').trim(),
+                      episodeId: 'reading:${doc.id}',
                     ),
                   );
                 },
                 icon: const Icon(Icons.auto_awesome_outlined),
                 label: const Text('句子语法解析'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  unawaited(
+                    openImmersiveTutorOrGrammar(
+                      context,
+                      ref,
+                      launch: ImmersiveTutorLaunchContext(
+                        contextExcerpt: sentence,
+                        contextPassage: (zh ?? '').trim().isEmpty
+                            ? sentence
+                            : '$sentence\n${(zh ?? '').trim()}',
+                        materialId: 'reading:${doc.id}',
+                        materialType: 'reading',
+                        chinese: (zh ?? '').trim(),
+                      ),
+                      episodeId: 'reading:${doc.id}',
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.psychology_alt_outlined),
+                label: const Text('AI 导师讲解'),
               ),
               if (_soeEnabled) ...<Widget>[
                 const SizedBox(height: 12),

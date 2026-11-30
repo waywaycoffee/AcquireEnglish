@@ -914,10 +914,16 @@ GoRouter goRouter(Ref ref) {
     GoRoute(
       path: '/ai-tutor/session',
       builder: (BuildContext context, GoRouterState state) {
+        final String? timeRaw = state.uri.queryParameters['time']?.trim();
         return AiTutorSessionScreen(
           materialId: state.uri.queryParameters['material']?.trim() ?? '',
           materialType: state.uri.queryParameters['type']?.trim() ?? '',
           initialMode: state.uri.queryParameters['mode']?.trim() ?? 'guided',
+          contextExcerpt: state.uri.queryParameters['excerpt']?.trim() ?? '',
+          contextPassage: state.uri.queryParameters['passage']?.trim() ?? '',
+          timedMediaId: state.uri.queryParameters['media']?.trim() ?? '',
+          timeSeconds:
+              timeRaw == null || timeRaw.isEmpty ? null : double.tryParse(timeRaw),
         );
       },
     ).fade(),
