@@ -848,7 +848,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ? '暂无剧集'
                   : '第 ${activeEpisode.numberStr} 集'
             : showVideoHome
-            ? '精选 · B站 / YouTube'
+            ? 'B站 · 油管 · 美剧 · 全站'
             : '影视库',
         description: widget.selectForStudy
             ? '点视频加入今日计划（可多选）'
@@ -857,7 +857,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             : showDetail || !roomyTopBar
             ? null
             : showVideoHome
-            ? '精选推荐 · 频道书架进片库与频道'
+            ? '分类分栏逛视频 · 全站即原全英可逛'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -1780,13 +1780,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ? null
                   : () => context.push(LocalFilesHubScreen.route),
               onOpenVip: () => context.push('/ear-grind'),
-              onOpenChannel: (String id) {
-                if (id == 'youtube') {
-                  _pushYoutubeBrowse();
-                } else {
-                  _pushEnglishBrowse();
-                }
-              },
+              onSelectRemoteVideo: _selectRemoteVideo,
+              isInTodayPlan: _isWatchUrlInTodayPlan,
+              onSelectDramaCourse:
+                  widget.selectForStudy ? _selectCourse : null,
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
