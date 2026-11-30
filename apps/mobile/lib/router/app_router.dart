@@ -91,6 +91,7 @@ import '../features/learning/presentation/learning_review_screen.dart';
 import '../features/words/presentation/sm2_daily_session_screen.dart';
 import '../features/words/presentation/lilinji_catalog_screen.dart';
 import '../features/words/domain/syllabus_book.dart';
+import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
@@ -1144,6 +1145,23 @@ StatefulShellRoute _primaryRailShell() {
               return _railPage(
                 state,
                 VocabHubScreen(initialTab: tab),
+              );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.aiTutor.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(
+                state,
+                AiTutorScreen(
+                  materialId:
+                      state.uri.queryParameters['material']?.trim() ?? '',
+                  materialType: state.uri.queryParameters['type']?.trim() ?? '',
+                ),
               );
             },
           ),

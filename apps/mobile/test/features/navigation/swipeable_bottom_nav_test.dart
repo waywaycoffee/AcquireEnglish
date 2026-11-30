@@ -11,16 +11,15 @@ void main() {
       ),
       <String>[
         '学习',
-        '推荐',
-        '配置',
-        '词汇',
         '视频',
-        '导师',
         '阅读',
-        '互动点读',
+        '背词',
+        '导师',
         '漫剧',
+        '绘本',
+        '应试',
+        '游戏',
         '社区',
-        '收藏',
         '成长',
       ],
     );
@@ -28,9 +27,12 @@ void main() {
     expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
     expect(AppNavDestination.discover.showInNav, isTrue);
-    expect(AppNavDestination.discover.showInBottomNav, isFalse);
-    expect(AppNavDestination.battle.showInNav, isFalse);
-    expect(AppNavDestination.exam.showInNav, isFalse);
+    expect(AppNavDestination.aiTutor.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.aiTutor),
+      isTrue,
+    );
   });
 
   testWidgets('phone icon rail shows primary entries without bottom bar', (

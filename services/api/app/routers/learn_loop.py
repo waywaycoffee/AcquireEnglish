@@ -14,6 +14,7 @@ from app.deps import get_current_user
 from app.models import User
 from app.services import basic_lesson as basic_lesson_svc
 from app.services import basic_lesson_store as basic_lesson_store
+from app.services import deeptutor
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 from app.services.llm_env import resolve_deepseek
@@ -243,7 +244,7 @@ async def tutor_ask(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """ECS DeepSeek proxy for AI-tutor turns (no vendor keys in the App)."""
+    """Server-side router for AI-tutor turns (no vendor keys in the App)."""
     message = (body.message or "").strip()
     if not message:
         raise HTTPException(400, "请输入问题")
@@ -258,16 +259,31 @@ async def tutor_ask(
         )
         session_id = str(started.get("session_id") or "")
 
-    llm = resolve_deepseek()
+    tutor_endpoint = deeptutor.endpoint()
+    llm = {} if tutor_endpoint else resolve_deepseek()
     reply = ""
     source = "fallback"
     model = ""
-    if llm.get("key"):
+    if tutor_endpoint or llm.get("key"):
         context_bits = []
         if body.material_type or body.material_id:
             context_bits.append(
                 f"当前素材：{body.material_type or 'misc'}/{body.material_id or '-'}"
             )
+        if body.material_type == "today_journey" and body.material_id:
+            lesson = basic_lesson_store.get_today_lesson(
+                user_id=int(user.id),
+                assign_date=basic_lesson_svc.parse_assign_date(None),
+                material_type=body.material_type,
+                material_id=body.material_id,
+            )
+            if lesson:
+                script = lesson.get("script") or {}
+                context_bits.append(f"课堂主题：{lesson.get('title') or ''}")
+                for row in (script.get("segments") or [])[:6]:
+                    narration = str(row.get("narration") or "").strip()
+                    if narration:
+                        context_bits.append(narration[:250])
         system = _TUTOR_SYSTEM
         if context_bits:
             system = system + "\n" + "；".join(context_bits)
@@ -278,32 +294,40 @@ async def tutor_ask(
             if role in {"user", "assistant"} and content:
                 messages.append({"role": role, "content": content[:1500]})
         messages.append({"role": "user", "content": message[:2000]})
-        try:
-            async with httpx.AsyncClient(timeout=45.0) as client:
-                response = await client.post(
-                    f"{llm['base']}/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {llm['key']}",
-                        "Content-Type": "application/json",
-                    },
-                    json={
-                        "model": llm["model"],
-                        "temperature": 0.4,
-                        "max_tokens": 700,
-                        "messages": messages,
-                    },
-                )
-                response.raise_for_status()
-                payload = response.json()
-            reply = str(
-                (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
-                or ""
-            ).strip()
-            if reply:
-                source = "deepseek"
-                model = llm["model"]
-        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
-            reply = ""
+        if tutor_endpoint:
+            try:
+                reply = await deeptutor.ask(tutor_endpoint, messages)
+            except deeptutor.DeepTutorUnavailable as exc:
+                raise HTTPException(503, "DeepTutor 暂时无法答疑，请稍后重试") from exc
+            source = "deeptutor"
+            model = "deeptutor/chat"
+        else:
+            try:
+                async with httpx.AsyncClient(timeout=45.0) as client:
+                    response = await client.post(
+                        f"{llm['base']}/chat/completions",
+                        headers={
+                            "Authorization": f"Bearer {llm['key']}",
+                            "Content-Type": "application/json",
+                        },
+                        json={
+                            "model": llm["model"],
+                            "temperature": 0.4,
+                            "max_tokens": 700,
+                            "messages": messages,
+                        },
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
+                reply = str(
+                    (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
+                    or ""
+                ).strip()
+                if reply:
+                    source = "deepseek"
+                    model = llm["model"]
+            except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
+                reply = ""
 
     if not reply:
         reply = _tutor_fallback_reply(
@@ -454,24 +478,27 @@ async def create_basic_lesson(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """One DeepSeek call → scene JSON → DH script. Persist + return lesson_id.
+    """Generate and persist a digital-human lesson script.
 
     Quota ``dh_guided_lesson`` is consumed only when ``start_session=true``
     (or when the App later calls ``/digital-human/sessions/start``).
     """
     mid = (body.material_id or "").strip() or "today_basic"
     mtype = (body.material_type or "chunk").strip() or "chunk"
-    result = await basic_lesson_svc.generate_basic_lesson(
-        user_id=int(user.id),
-        material_type=mtype,
-        material_id=mid,
-        words=list(body.words or []),
-        level=body.level,
-        extra_context=body.extra_context,
-        assign_date=body.assign_date,
-        force_regenerate=body.force_regenerate,
-        with_tts=body.with_tts,
-    )
+    try:
+        result = await basic_lesson_svc.generate_basic_lesson(
+            user_id=int(user.id),
+            material_type=mtype,
+            material_id=mid,
+            words=list(body.words or []),
+            level=body.level,
+            extra_context=body.extra_context,
+            assign_date=body.assign_date,
+            force_regenerate=body.force_regenerate,
+            with_tts=body.with_tts,
+        )
+    except basic_lesson_svc.TodayLessonUnavailable as exc:
+        raise HTTPException(503, "今日导师课暂未生成，请稍后重试") from exc
 
     await loop.ingest_event(
         db,

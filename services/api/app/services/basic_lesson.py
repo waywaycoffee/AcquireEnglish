@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 import re
 import uuid
@@ -12,19 +13,55 @@ from typing import Any
 
 import httpx
 
+from app.config import settings
 from app.services import basic_lesson_store as store
+from app.services import tutor_local_model
 from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
+
+
+class TodayLessonUnavailable(RuntimeError):
+    """The tutor could not produce a lesson grounded in today's records."""
+
+
+_SCENE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["title", "goal", "scene_list"],
+    "properties": {
+        "title": {"type": "string"},
+        "goal": {"type": "string"},
+        "scene_list": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 8,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["type", "title", "narration", "board", "demo_text"],
+                "properties": {
+                    "type": {"enum": ["lecture", "quiz_spoken", "summary"]},
+                    "title": {"type": "string"},
+                    "narration": {"type": "string"},
+                    "board": {"type": "array", "items": {"type": "string"}},
+                    "demo_text": {"type": "string"},
+                },
+            },
+        },
+    },
+}
 
 _PROMPT = """你是爱快英语 AI 导师的课件编排器。根据给定素材与目标词，生成一节「基础课」课件。
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
-2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice。
+2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / summary。
 3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
-4. 讲解用简洁中文，例句用英文；不要编造与素材无关的长文。
-5. 目标词尽量出现在 board / demo_text / reference 中。
+4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
+5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文，英文例句适合出声读。
+6. 尽量把目标词嵌入情境和练习中，重点词写入 board，并在 demo_text 或 reference 中展示用法。不要堆叠单词清单与释义。
+7. quiz_spoken 只测有明确英文参考句的跟读或替换，reference 填实际要说的英文，不用中文翻译代替。
 
 # 输出格式
 {{
@@ -112,7 +149,7 @@ def adapt_scenes_to_dh_script(
     segments: list[dict[str, Any]] = []
     for i, raw in enumerate(scenes):
         stype = str(raw.get("type") or raw.get("kind") or "lecture").strip().lower()
-        mic = str(raw.get("mic_state") or "off").strip().lower()
+        mic = str(raw.get("mic_state") or "").strip().lower()
         if mic not in {"on", "off"}:
             mic = "on" if stype in {"quiz_spoken", "quiz_choice", "shadow", "quiz"} else "off"
 
@@ -188,14 +225,14 @@ def adapt_scenes_to_dh_script(
     # Ensure last node is summary-ish when missing.
     kinds = {str(s.get("kind")) for s in segments}
     if "summary" not in kinds and len(segments) >= 3:
-        mid = material_id or "today"
+        label = title or "今日学习"
         segments.append(
             {
                 "node_id": "outro",
                 "kind": "summary",
                 "title": "小结",
-                "narration": f"今天围绕「{mid}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
-                "board": (words[:4] if words else [mid]),
+                "narration": f"今天围绕「{label}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
+                "board": (words[:4] if words else [label]),
                 "demo_text": "",
                 "demo_audio_url": "",
                 "video_url": "",
@@ -335,17 +372,14 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     return {"title": title, "goal": goal, "scene_list": cleaned}
 
 
-async def _call_deepseek(
+async def _generate_content(
     *,
     material_type: str,
     material_id: str,
     words: list[str],
     level: str,
     extra_context: str,
-) -> dict[str, Any] | None:
-    llm = resolve_deepseek()
-    if not llm.get("key"):
-        return None
+) -> tuple[dict[str, Any] | None, str]:
     user_msg = (
         f"material_type={material_type}\n"
         f"material_id={material_id}\n"
@@ -354,6 +388,30 @@ async def _call_deepseek(
         f"extra={extra_context[:800]}\n"
         "请生成今日基础课 scene_list。"
     )
+    if settings.tutor_ollama_base_url:
+        local_prompt = (
+            _PROMPT
+            + "\n按 JSON Schema 输出。quiz_spoken 的 demo_text 必须是学员要跟读的英文。"
+            + "用 summary 作为最后一幕。"
+        )
+        content = await tutor_local_model.generate_json(local_prompt, user_msg, schema=_SCENE_SCHEMA)
+        try:
+            lesson = _normalize_llm_payload(json.loads(content)) if content else None
+            if lesson is not None:
+                scenes = lesson["scene_list"]
+                if len(scenes) < 4 or not any(
+                    scene["type"] == "quiz_spoken" and scene["demo_text"].strip()
+                    for scene in scenes
+                ):
+                    lesson = None
+            return lesson, "qwen_local"
+        except (ValueError, TypeError):
+            log.warning("Local tutor returned invalid JSON")
+            return None, "qwen_local"
+
+    llm = resolve_deepseek()
+    if not llm.get("key"):
+        return None, "deepseek"
     try:
         async with httpx.AsyncClient(timeout=50.0) as client:
             response = await client.post(
@@ -372,10 +430,10 @@ async def _call_deepseek(
             )
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
-        return _normalize_llm_payload(json.loads(content))
+        return _normalize_llm_payload(json.loads(content)), "deepseek"
     except Exception as exc:  # noqa: BLE001
         log.warning("basic_lesson DeepSeek failed: %s", exc)
-        return None
+        return None, "deepseek"
 
 
 async def _maybe_attach_tts(script: dict[str, Any], lesson_id: str) -> dict[str, Any]:
@@ -469,7 +527,9 @@ async def generate_basic_lesson(
             material_type=mtype,
             material_id=mid,
         )
-        if cached and cached.get("script"):
+        if cached and cached.get("script") and (
+            mtype != "today_journey" or cached.get("source") != "fallback"
+        ):
             script = cached["script"]
             return {
                 "lesson_id": cached["lesson_id"],
@@ -485,15 +545,16 @@ async def generate_basic_lesson(
                 "cached": True,
             }
 
-    llm_payload = await _call_deepseek(
+    llm_payload, source = await _generate_content(
         material_type=mtype,
         material_id=mid,
         words=word_list,
         level=level,
         extra_context=extra_context,
     )
-    source = "deepseek"
     if llm_payload is None:
+        if mtype == "today_journey":
+            raise TodayLessonUnavailable
         source = "fallback"
         llm_payload = {
             "title": f"今日基础课 · {mid}",
@@ -518,7 +579,13 @@ async def generate_basic_lesson(
     )
 
     if with_tts:
-        script = await _maybe_attach_tts(script, lesson_id)
+        # The player can synthesize missing audio per scene. Don't hold the
+        # whole lesson request open for a stalled pre-generation provider.
+        try:
+            async with asyncio.timeout(20):
+                await _maybe_attach_tts(script, lesson_id)
+        except TimeoutError:
+            log.info("basic_lesson narration pre-generation timed out")
 
     saved = store.save_lesson(
         lesson_id=lesson_id,

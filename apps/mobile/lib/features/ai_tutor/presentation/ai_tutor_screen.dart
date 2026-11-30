@@ -1,23 +1,36 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
+import '../../daily_path/domain/today_pickups.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
-import '../../digital_human/data/guided_lesson_client.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
+import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../navigation/presentation/sidebar_collapsed_provider.dart';
+import '../../phrases/presentation/phrase_book_provider.dart';
+import '../../reading/domain/reading_chapter_anchors.dart';
+import '../../reading/domain/reading_doc.dart';
+import '../../reading/presentation/reading_library_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 
 /// Fused AI 导师 · 数字人 home (Pencil confirm-ai-tutor-home).
@@ -47,22 +60,109 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   late TutorFocusMaterial _focus;
 
   LearnLoopClient _loop() => LearnLoopClient(
-        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
+    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+    authToken: ref.read(authSessionProvider).accessToken,
+  );
 
-  GuidedLessonClient _guided() => GuidedLessonClient(
-        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
+  bool get _usesToday => widget.materialId.trim().isEmpty;
+
+  ({List<String> words, String context}) _todayMaterial() {
+    final DateTime now = DateTime.now();
+    final String day = reviewDayKey(now);
+    final LearningDailyRecord activity = ref.watch(
+      learningActivityProvider.select(
+        (LearningActivityState state) => state.today,
+      ),
+    );
+    final DailyReviewState review = ref.watch(dailyReviewProvider);
+    final Set<String> words = <String>{};
+    final Set<String> lines = <String>{};
+    for (final ReviewSource source in ref.watch(reviewSourcesProvider)) {
+      final ReviewRecord? record = review.records[source.key];
+      final DateTime? lastReview = record?.card.lastReview;
+      if (lastReview == null || reviewDayKey(lastReview.toLocal()) != day) {
+        continue;
+      }
+      final String english = source.english.trim();
+      if (english.isEmpty) continue;
+      final bool isNew =
+          record!.firstLearnedAt != null &&
+          reviewDayKey(record.firstLearnedAt!.toLocal()) == day;
+      if (words.length < 8 && !english.contains(RegExp(r'\s'))) {
+        words.add(english);
+      }
+      if (lines.length < 6) {
+        final String example = source.exampleEn.trim();
+        lines.add(
+          '${isNew ? '今日新学' : '今日复习'}：$english'
+          '${example.isEmpty ? '' : '（例句：$example）'}',
+        );
+      }
+    }
+    final List<TodayPickup> pickups = todayPickups(
+      words: ref.watch(wordBookProvider),
+      phrases: ref.watch(phraseBookProvider),
+      now: now,
+    );
+    final List<String> videos = <String>[];
+    if (activity.watchedVideoKeys.isNotEmpty) {
+      for (final LibraryCourseData course in ref.watch(
+        libraryCatalogProvider,
+      )) {
+        for (final LibraryEpisodeItem episode in course.episodes) {
+          if (activity.watchedVideoKeys.contains(episode.id)) {
+            videos.add('今日视频：${course.title} · ${episode.title}');
+          }
+        }
+      }
+    }
+    final List<String> readings = <String>[];
+    if (activity.readArticleKeys.isNotEmpty) {
+      final ReadingLibraryState library = ref.watch(readingLibraryProvider);
+      for (final String id in activity.readArticleKeys.take(2)) {
+        final ReadingDoc? doc = library.docById(id);
+        if (doc == null) continue;
+        readings.add('今日阅读：${doc.title}');
+        final int end = (library.progressFor(id)?.offsetChars ?? 0).clamp(
+          0,
+          doc.plainText.length,
+        );
+        if (end > 0) {
+          final int bodyStart = readingBodyStartOffset(doc.plainText);
+          if (end <= bodyStart) continue;
+          final int start = (end - 180).clamp(bodyStart, end);
+          readings.add('读过的片段：${doc.plainText.substring(start, end)}');
+        }
+      }
+    }
+    final List<String> context = <String>[
+      ...lines,
+      for (final TodayPickup pickup in pickups.take(4))
+        for (final String line in pickup.teachLines.take(2))
+          '今日素材摘录（${pickup.title}）：$line',
+      ...videos.take(2),
+      ...readings,
+    ];
+    final String combined = context.join('\n');
+    return (
+      words: words.toList(),
+      context: combined.length > 750 ? combined.substring(0, 750) : combined,
+    );
+  }
 
   @override
   void initState() {
     super.initState();
-    _focus = TutorFocusMaterial.resolve(
-      materialId: widget.materialId,
-      materialType: widget.materialType,
-    );
+    _focus = _usesToday
+        ? const TutorFocusMaterial(
+            materialId: '',
+            materialType: 'today_journey',
+            label: '今日学习与复习记录',
+          )
+        : TutorFocusMaterial.resolve(
+            materialId: widget.materialId,
+            materialType: widget.materialType,
+          );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() => _paintReady = true);
@@ -74,8 +174,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
 
   /// Expand rail and re-assert after SharedPreferences may load a saved collapse.
   Future<void> _ensureSidebarExpanded() async {
-    final SidebarCollapsedNotifier notifier =
-        ref.read(sidebarCollapsedProvider.notifier);
+    final SidebarCollapsedNotifier notifier = ref.read(
+      sidebarCollapsedProvider.notifier,
+    );
     await notifier.setCollapsed(false);
     // Prefs load is async; a second pass wins the race without touching PadScaffold.
     await Future<void>.delayed(const Duration(milliseconds: 120));
@@ -86,45 +187,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   Future<void> _boot() async {
     setState(() => _booting = true);
     try {
-      final List<Future<void>> jobs = <Future<void>>[
-        () async {
-          try {
-            final List<Map<String, dynamic>> scripts =
-                await _guided().listScripts();
-            if (scripts.isEmpty) return;
-            final List<TutorFocusMaterial> next = <TutorFocusMaterial>[];
-            for (final Map<String, dynamic> row in scripts) {
-              final String mid = '${row['material_id'] ?? ''}'.trim();
-              final String mtype = '${row['material_type'] ?? ''}'.trim();
-              final String title = '${row['title'] ?? ''}'.trim();
-              if (mid.isEmpty || mtype.isEmpty) continue;
-              next.add(
-                TutorFocusMaterial(
-                  materialType: mtype,
-                  materialId: mid,
-                  label: title.isEmpty ? '$mtype · $mid' : title,
-                ),
-              );
-            }
-            if (next.isNotEmpty) {
-              final bool stillValid = next.any(
-                (TutorFocusMaterial m) =>
-                    m.materialId == _focus.materialId &&
-                    m.materialType == _focus.materialType,
-              );
-              if (!stillValid && widget.materialId.trim().isEmpty) {
-                _focus = next.first;
-              }
-            }
-          } catch (_) {}
-        }(),
-        () async {
-          try {
-            _today = await _loop().today();
-          } catch (_) {}
-        }(),
-      ];
-      await Future.wait(jobs);
+      await _refreshToday();
     } finally {
       if (mounted) setState(() => _booting = false);
     }
@@ -150,38 +213,66 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     unawaited(context.push(uri.toString()));
   }
 
-  Future<void> _startTodayBasicLesson() async {
+  Future<void> _startTodayBasicLesson(
+    ({List<String> words, String context})? material,
+  ) async {
     if (_basicBusy) return;
     final String token = ref.read(authSessionProvider).accessToken.trim();
     if (token.isEmpty) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请先登录后再开始今日基础课')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('请先登录后再开始今日基础课')));
       return;
     }
+    final String account = ref.read(studyAccountProvider);
+    final String materialId = material == null
+        ? _focus.materialId
+        : BigInt.parse(
+            sha256
+                .convert(
+                  utf8.encode(
+                    jsonEncode(<Object>[material.context, material.words]),
+                  ),
+                )
+                .toString(),
+            radix: 16,
+          ).toString();
     setState(() => _basicBusy = true);
     try {
-      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
-        materialType: _focus.materialType,
-        materialId: _focus.materialId,
-        words: <String>[_focus.materialId],
-        extraContext: _focus.label,
-        withTts: true,
-      );
+      final LearnLoopClient client = _loop();
+      Future<Map<String, dynamic>> generate({bool retry = false}) =>
+          client.createBasicLesson(
+            materialType: _focus.materialType,
+            materialId: materialId,
+            words: material?.words ?? <String>[_focus.materialId],
+        extraContext: material == null
+            ? _focus.label
+            : '请围绕以下学习记录讲解。只有标题时，不要编造原文或台词。\n'
+                  '${material.context}',
+            forceRegenerate: retry,
+          );
+      Map<String, dynamic> lesson = await generate();
+      if (!mounted || ref.read(studyAccountProvider) != account) return;
+      if (material != null &&
+          lesson['source'] == 'fallback' &&
+          lesson['cached'] == true) {
+        lesson = await generate(retry: true);
+      }
       final String scriptId =
           '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
-      if (!mounted) return;
-      if (scriptId.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('基础课生成失败，请稍后重试')),
-        );
+      if (!mounted || ref.read(studyAccountProvider) != account) return;
+      if (scriptId.isEmpty ||
+          (material != null && lesson['source'] == 'fallback')) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('基础课生成失败，请稍后重试')));
         return;
       }
       await showGuidedLessonLayer(
         context,
         materialType: _focus.materialType,
-        materialId: _focus.materialId,
+        materialId: materialId,
         scriptId: scriptId,
       );
       if (!mounted) return;
@@ -199,18 +290,20 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
 
   void _openMaterials() {
     unawaited(
-      context.push(
-        Uri(
-          path: '/ai-tutor/materials',
-          queryParameters: <String, String>{
-            'material': _focus.materialId,
-            'type': _focus.materialType,
-          },
-        ).toString(),
-      ).then((Object? result) {
-        if (!mounted || result is! TutorFocusMaterial) return;
-        setState(() => _focus = result);
-      }),
+      context
+          .push(
+            Uri(
+              path: '/ai-tutor/materials',
+              queryParameters: <String, String>{
+                'material': _focus.materialId,
+                'type': _focus.materialType,
+              },
+            ).toString(),
+          )
+          .then((Object? result) {
+            if (!mounted || result is! TutorFocusMaterial) return;
+            setState(() => _focus = result);
+          }),
     );
   }
 
@@ -218,11 +311,11 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     final Map<String, dynamic> t = _today ?? const <String, dynamic>{};
     final bool guided = t['guided_done'] == true;
     final bool tutor = t['tutor_done'] == true;
-    if (guided && tutor) return 1.0;
+    if (guided && tutor) return 1;
     if (guided || tutor) return 0.6;
     final int nodes = (t['dh_nodes'] as num?)?.toInt() ?? 0;
     if (nodes > 0) return 0.35;
-    return 0.0;
+    return 0;
   }
 
   @override
@@ -234,13 +327,18 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       );
     }
 
-    final DigitalHumanPersona persona =
-        ref.watch(learningSettingsProvider).selectedDigitalHuman;
+    final ({List<String> words, String context})? material = _usesToday
+        ? _todayMaterial()
+        : null;
+    final DigitalHumanPersona persona = ref
+        .watch(learningSettingsProvider)
+        .selectedDigitalHuman;
     final CoachExplainStyle style = ref.watch(coachExplainStyleProvider);
-    final String personaName =
-        tutorPersonaDisplayName(persona.id, persona.displayName);
-    final String styleLabel =
-        style.speaksChinese ? '中文老师' : '纯外教';
+    final String personaName = tutorPersonaDisplayName(
+      persona.id,
+      persona.displayName,
+    );
+    final String styleLabel = style.speaksChinese ? '中文老师' : '纯外教';
 
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
@@ -290,23 +388,29 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       persona: persona,
                       personaName: personaName,
                       styleLabel: styleLabel,
-                      focus: _focus,
+                      focus: (material?.context.isEmpty ?? false)
+                          ? const TutorFocusMaterial(
+                              materialId: '',
+                              materialType: 'today_journey',
+                              label: '完成一项今日学习或复习后即可生成讲解',
+                            )
+                          : _focus,
                       preferGuided: _preferGuided,
                       onToggleMode: (bool guided) {
                         setState(() => _preferGuided = guided);
                       },
-                      onChangeFocus: _openMaterials,
-                      onStart: () => _openSession(guidedFirst: _preferGuided),
-                      onStartBasic: _basicBusy
+                      onChangeFocus: _usesToday ? null : _openMaterials,
+                      onStart: _usesToday
                           ? null
-                          : () => unawaited(_startTodayBasicLesson()),
+                          : () => _openSession(guidedFirst: _preferGuided),
+                      onStartBasic:
+                          _basicBusy || (material?.context.isEmpty ?? false)
+                          ? null
+                          : () => unawaited(_startTodayBasicLesson(material)),
                       basicBusy: _basicBusy,
                     ),
                     const SizedBox(height: 14),
-                    _TodayLoopStrip(
-                      today: _today,
-                      onRefresh: _refreshToday,
-                    ),
+                    _TodayLoopStrip(today: _today, onRefresh: _refreshToday),
                     const SizedBox(height: 14),
                     Row(
                       children: <Widget>[
@@ -315,9 +419,8 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             title: '换形象 / 讲法',
                             subtitle: '$personaName · $styleLabel',
                             imageAsset: persona.assetPath,
-                            onTap: () => unawaited(
-                              context.push('/home?tab=config'),
-                            ),
+                            onTap: () =>
+                                unawaited(context.push('/home/config')),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -327,9 +430,8 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             subtitle: '同一形象讲词根',
                             imageAsset: persona.assetPath,
                             icon: Icons.photo_camera_outlined,
-                            onTap: () => unawaited(
-                              context.push('/ai-tutor/photo'),
-                            ),
+                            onTap: () =>
+                                unawaited(context.push('/ai-tutor/photo')),
                           ),
                         ),
                       ],
@@ -367,8 +469,8 @@ class _HeroCard extends StatelessWidget {
   final TutorFocusMaterial focus;
   final bool preferGuided;
   final ValueChanged<bool> onToggleMode;
-  final VoidCallback onChangeFocus;
-  final VoidCallback onStart;
+  final VoidCallback? onChangeFocus;
+  final VoidCallback? onStart;
   final VoidCallback? onStartBasic;
   final bool basicBusy;
 
@@ -514,8 +616,8 @@ class _FocusPanel extends StatelessWidget {
   final TutorFocusMaterial focus;
   final bool preferGuided;
   final ValueChanged<bool> onToggleMode;
-  final VoidCallback onChangeFocus;
-  final VoidCallback onStart;
+  final VoidCallback? onChangeFocus;
+  final VoidCallback? onStart;
   final VoidCallback? onStartBasic;
   final bool basicBusy;
 
@@ -576,34 +678,36 @@ class _FocusPanel extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppDesignTokens.textSecondary,
-                  ),
+                  if (onChangeFocus != null)
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppDesignTokens.textSecondary,
+                    ),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: _ModeChip(
-                  label: '精讲跟读',
-                  selected: preferGuided,
-                  onTap: () => onToggleMode(true),
+          if (onStart != null)
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: _ModeChip(
+                    label: '精讲跟读',
+                    selected: preferGuided,
+                    onTap: () => onToggleMode(true),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _ModeChip(
-                  label: '文字答疑',
-                  selected: !preferGuided,
-                  onTap: () => onToggleMode(false),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _ModeChip(
+                    label: '文字答疑',
+                    selected: !preferGuided,
+                    onTap: () => onToggleMode(false),
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
@@ -612,8 +716,9 @@ class _FocusPanel extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: AppDesignTokens.navAccent,
                 foregroundColor: AppDesignTokens.onAccent,
-                disabledBackgroundColor:
-                    AppDesignTokens.navAccent.withValues(alpha: 0.45),
+                disabledBackgroundColor: AppDesignTokens.navAccent.withValues(
+                  alpha: 0.45,
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -629,30 +734,31 @@ class _FocusPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: onStart,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppDesignTokens.textPrimary,
-                side: BorderSide(color: AppDesignTokens.borderGray),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+          if (onStart != null)
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: onStart,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textPrimary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
-              ),
-              child: Text(
-                preferGuided ? '素材精讲跟读' : '文字答疑',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
+                child: Text(
+                  preferGuided ? '素材精讲跟读' : '文字答疑',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ),
-          ),
           const SizedBox(height: 8),
           Text(
-            '基础课：云端一次生成课件 → 数字人逐段讲解跟读。精讲/答疑仍锚定同一焦点素材。',
+            onStart == null ? '从今天的素材和复习记录生成讲解与跟读。' : '精讲和答疑围绕当前素材。',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 11,
@@ -782,7 +888,9 @@ class _LoopNode extends StatelessWidget {
       child: Text(
         done ? '$label ✓' : label,
         style: TextStyle(
-          color: done ? AppDesignTokens.navAccent : AppDesignTokens.textSecondary,
+          color: done
+              ? AppDesignTokens.navAccent
+              : AppDesignTokens.textSecondary,
           fontSize: 12,
           fontWeight: FontWeight.w700,
         ),
@@ -859,17 +967,17 @@ class _MiniActionCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder:
                         (BuildContext context, Object error, StackTrace? st) {
-                      return Container(
-                        width: 40,
-                        height: 40,
-                        color: AppDesignTokens.navAccentSoft,
-                        child: Icon(
-                          icon ?? Icons.person,
-                          color: AppDesignTokens.navAccent,
-                          size: 20,
-                        ),
-                      );
-                    },
+                          return Container(
+                            width: 40,
+                            height: 40,
+                            color: AppDesignTokens.navAccentSoft,
+                            child: Icon(
+                              icon ?? Icons.person,
+                              color: AppDesignTokens.navAccent,
+                              size: 20,
+                            ),
+                          );
+                        },
                   ),
                 )
               else

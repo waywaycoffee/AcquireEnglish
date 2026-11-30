@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import atexit
+import json
 import os
 import tempfile
 import uuid
@@ -37,6 +38,9 @@ from httpx import ASGITransport, AsyncClient
 import app.models  # noqa: F401
 from app.database import Base, engine
 from app.main import app as fastapi_app
+from app.services import basic_lesson
+from app.services import deeptutor
+from app.services import learn_loop
 from app.services.basic_lesson import adapt_scenes_to_dh_script
 
 
@@ -99,7 +103,6 @@ def test_adapt_lecture_and_spoken():
             {
                 "id": "s3",
                 "type": "quiz_choice",
-                "mic_state": "on",
                 "title": "轻问",
                 "narration": "怎么说「原来我错了」？",
                 "demo_text": "It turns out that I was wrong.",
@@ -115,6 +118,70 @@ def test_adapt_lecture_and_spoken():
     assert script["script_id"] == "basic_test1"
     assert script["segments"][0]["mic_state"] == "off"
     assert script["segments"][1]["mic_state"] == "on"
+    assert script["segments"][2]["mic_state"] == "on"
+
+
+@pytest.mark.parametrize(
+    "event",
+    ["basic_lesson_generated", "basic_lesson_complete", "dh_session_complete", "dh_read_score"],
+)
+def test_lesson_activity_without_recall_evidence_does_not_grade_fsrs(event):
+    assert learn_loop._fsrs_hint(
+        event, {"material_id": "1234", "words": ["review"], "score": 96}
+    ) is None
+
+
+@pytest.mark.asyncio
+async def test_basic_lesson_uses_local_generator_when_configured(monkeypatch):
+    monkeypatch.setattr(basic_lesson.settings, "tutor_ollama_base_url", "http://127.0.0.1:11434")
+
+    async def local_turn(system, user, *, schema):
+        assert "scene_list" in system
+        assert "review sample" in user
+        assert schema["properties"]["scene_list"]["minItems"] == 4
+        return json.dumps({
+            "title": "Local lesson",
+            "scene_list": [
+                {"type": "lecture", "narration": "示范"},
+                {"type": "quiz_spoken", "demo_text": "Review this."},
+                {"type": "lecture", "narration": "换个说法"},
+                {"type": "summary", "narration": "小结"},
+            ],
+        })
+
+    monkeypatch.setattr(basic_lesson.tutor_local_model, "generate_json", local_turn)
+    result, source = await basic_lesson._generate_content(
+        material_type="today_journey",
+        material_id="1234",
+        words=["review"],
+        level="A2",
+        extra_context="review sample",
+    )
+    assert source == "qwen_local"
+    assert result is not None and result["title"] == "Local lesson"
+
+
+@pytest.mark.asyncio
+async def test_tutor_ask_routes_to_configured_engine(monkeypatch):
+    monkeypatch.setattr(deeptutor, "endpoint", lambda: "ws://test/tutor")
+
+    async def respond(url, messages):
+        assert url == "ws://test/tutor"
+        assert messages[-1]["content"] == "请解释这个句子"
+        return "这是一个简单句。"
+
+    monkeypatch.setattr(deeptutor, "ask", respond)
+    async with AsyncClient(
+        transport=ASGITransport(app=fastapi_app), base_url="http://test"
+    ) as client:
+        token = await _sms_token(client)
+        result = await client.post(
+            "/api/learn-loop/tutor/ask",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"message": "请解释这个句子"},
+        )
+    assert result.status_code == 200, result.text
+    assert result.json()["source"] == "deeptutor"
 
 
 @pytest.mark.asyncio
@@ -150,6 +217,18 @@ async def test_create_basic_lesson_and_start_session():
             headers=headers,
         )
         assert got.status_code == 200, got.text
+        other_token = await _sms_token(client, phone="13900003334")
+        other_headers = {"Authorization": f"Bearer {other_token}"}
+        denied = await client.get(
+            f"/api/digital-human/scripts/{body['script_id']}", headers=other_headers,
+        )
+        assert denied.status_code == 404
+        denied = await client.post(
+            "/api/digital-human/sessions/start",
+            headers=other_headers,
+            json={"script_id": body["script_id"], "material_type": "chunk", "material_id": "it_turns_out"},
+        )
+        assert denied.status_code == 404
 
         # DH session can resolve generated script_id (quota consumed here).
         start = await client.post(
@@ -171,3 +250,80 @@ async def test_create_basic_lesson_and_start_session():
             json={"node_id": node_id},
         )
         assert done.status_code == 200, done.text
+
+
+@pytest.mark.skipif(
+    os.getenv("RUN_LOCAL_TUTOR_SMOKE") != "1",
+    reason="Requires the workstation's running Ollama and installed tutor model",
+)
+@pytest.mark.asyncio
+async def test_live_local_tutor_lesson(monkeypatch, tmp_path):
+    config = basic_lesson.settings
+    monkeypatch.setattr(config, "tutor_ollama_base_url", "http://127.0.0.1:11434")
+    monkeypatch.setattr(config, "tutor_gpu_redis_url", "")
+    monkeypatch.setattr(config, "tutor_gpu_lock_file", str(tmp_path / "tutor.lock"))
+    monkeypatch.setattr(config, "tutor_ollama_timeout_seconds", 240)
+    monkeypatch.setattr(config, "tutor_ollama_num_gpu", 0)
+    material = {
+        "material_type": "today_journey",
+        "material_id": str(uuid.uuid4().int),
+        "level": "A2",
+        "words": ["borrow", "return"],
+        "extra_context": "Lena borrows a book at the library and returns it on Friday.",
+        "with_tts": False,
+    }
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client)
+        headers = {"Authorization": f"Bearer {token}"}
+        response = await client.post(
+            "/api/learn-loop/lessons/basic", json=material, headers=headers,
+        )
+        assert response.status_code == 200, response.text
+        lesson = response.json()
+        assert lesson["source"] == "qwen_local", lesson
+        assert any(
+            segment["mic_state"] == "on" and segment.get("question", {}).get("reference")
+            for segment in lesson["script"]["segments"]
+        )
+        script_id = lesson["script_id"]
+        reread = await client.get(
+            f"/api/learn-loop/lessons/basic/{script_id}", headers=headers,
+        )
+        assert reread.status_code == 200, reread.text
+        cached = await client.post(
+            "/api/learn-loop/lessons/basic", json=material, headers=headers,
+        )
+        assert cached.json()["cached"] and cached.json()["script_id"] == script_id
+        session = await client.post(
+            "/api/digital-human/sessions/start",
+            headers=headers,
+            json={
+                "script_id": script_id,
+                "material_type": material["material_type"],
+                "material_id": material["material_id"],
+                "mode": "simplex",
+            },
+        )
+        assert session.status_code == 200, session.text
+
+
+@pytest.mark.asyncio
+async def test_today_lesson_does_not_cache_failed_generation(monkeypatch):
+    async def unavailable(**_kwargs):
+        return None, "qwen_local"
+
+    monkeypatch.setattr(basic_lesson, "_generate_content", unavailable)
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        token = await _sms_token(client)
+        headers = {"Authorization": f"Bearer {token}"}
+        material = {"material_type": "today_journey", "material_id": "8317"}
+        result = await client.post(
+            "/api/learn-loop/lessons/basic", headers=headers, json=material,
+        )
+        assert result.status_code == 503, result.text
+        status = await client.get(
+            "/api/learn-loop/lessons/basic/today", headers=headers, params=material,
+        )
+        assert status.status_code == 404

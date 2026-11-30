@@ -533,8 +533,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
             TodayLearningStep.reading =>
               store.selectedMaterial(TodayStudyTrack.reading)?.route ??
                   _readingPursuit()!.route,
-            TodayLearningStep.guidedOrTutor =>
-              '/ai-tutor?material=it_turns_out&type=chunk',
+            TodayLearningStep.guidedOrTutor => '/ai-tutor',
             TodayLearningStep.photoChat => '/ai-tutor/photo',
           };
           await context.push(route);

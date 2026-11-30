@@ -9,11 +9,20 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
+from app.services import basic_lesson_store
 from app.services import digital_human_scripts as dh
 from app.services import learn_loop as loop
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 
 router = APIRouter(prefix="/digital-human", tags=["digital-human"])
+
+
+def _check_basic_lesson_owner(script_id: str, user_id: int) -> None:
+    if not script_id.startswith("basic_"):
+        return
+    row = basic_lesson_store.get_lesson(script_id)
+    if row is None or int(row.get("user_id") or 0) not in {0, user_id}:
+        raise HTTPException(404, "讲解脚本不存在或未发布")
 
 
 class AnchorIn(BaseModel):
@@ -46,8 +55,9 @@ async def list_scripts(
 @router.get("/scripts/{script_id}")
 async def get_script(
     script_id: str,
-    _user: User = Depends(get_current_user),
+    user: User = Depends(get_current_user),
 ) -> dict:
+    _check_basic_lesson_owner(script_id.strip(), int(user.id))
     script = dh.load_script(script_id)
     if script is None:
         raise HTTPException(404, "讲解脚本不存在或未发布")
@@ -61,6 +71,8 @@ async def start_session(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict:
+    if body.script_id:
+        _check_basic_lesson_owner(body.script_id.strip(), int(user.id))
     script = dh.resolve_script(
         material_type=body.material_type,
         material_id=body.material_id,

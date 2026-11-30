@@ -347,6 +347,8 @@ tasks.configureEach {
         name.contains("Prod", ignoreCase = true) ||
             name.contains("Legacy", ignoreCase = true)
     if (!isShipVariant) return@configureEach
+    // Debug uses JIT (kernel_blob.bin); libapp.so only appears in profile/release.
+    if (name.contains("Debug", ignoreCase = true)) return@configureEach
     doLast {
         val libapp =
             outputs.files.files
