@@ -30,6 +30,7 @@ import 'pronunciation_phone_details.dart';
 import '../player_mock_state.dart';
 import 'comparison_waveform_painter.dart';
 import 'shadow_hundred_stats_card.dart';
+import 'shadowing_score_ring.dart';
 import 'shadowing_word_legend.dart';
 import 'study_shell_tokens.dart';
 
@@ -106,6 +107,9 @@ class StudyShadowingTab extends ConsumerStatefulWidget {
     this.onOpenReview,
     this.isSentenceBookmarked = false,
     this.onBookmarkSentence,
+    this.dedicatedPage = false,
+    this.dubbingMode = false,
+    this.pageAccent,
     super.key,
   });
 
@@ -162,6 +166,15 @@ class StudyShadowingTab extends ConsumerStatefulWidget {
   /// Parent exports MP4 and shares (WeChat Moments when available).
   final Future<void> Function({required bool fullEpisode})?
   onExportShareRequested;
+
+  /// Fullscreen practice page layout (录评入口); keeps player subtitle list clean.
+  final bool dedicatedPage;
+
+  /// When true, accent / CTA copy lean toward 配音.
+  final bool dubbingMode;
+
+  /// Accent for primary mic / CTAs on [dedicatedPage].
+  final Color? pageAccent;
 
   @override
   ConsumerState<StudyShadowingTab> createState() => _StudyShadowingTabState();
@@ -1202,20 +1215,25 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
     );
   }
 
-  Widget _micButton(StudyShellColors shell, bool canRecord) {
+  Widget _micButton(StudyShellColors shell, bool canRecord, {double size = 44}) {
+    final Color accent =
+        widget.pageAccent ??
+        (widget.dubbingMode
+            ? AppDesignTokens.navAccent
+            : shell.accent);
     return Semantics(
       button: true,
       label: _recordingActive ? '停止录音' : '开始跟读录音',
       child: Material(
-        color: widget.toolbarLink != null
+        color: widget.toolbarLink != null && !widget.dedicatedPage
             ? (_recordingActive
-                  ? Colors.red.withValues(alpha: 0.8)
-                  : Colors.black.withValues(alpha: 0.5))
+                  ? const Color(0xFFB42318).withValues(alpha: 0.8)
+                  : AppDesignTokens.softGray.withValues(alpha: 0.85))
             : !canRecord
-            ? shell.accent.withValues(alpha: 0.35)
-            : (_recordingActive ? const Color(0xFFB42318) : shell.accent),
+            ? accent.withValues(alpha: 0.35)
+            : (_recordingActive ? const Color(0xFFB42318) : accent),
         shape: const CircleBorder(),
-        elevation: widget.toolbarLink == null ? 3 : 0,
+        elevation: widget.toolbarLink == null || widget.dedicatedPage ? 3 : 0,
         child: InkWell(
           key: const ValueKey<String>('study-shadowing-assess'),
           customBorder: const CircleBorder(),
@@ -1227,12 +1245,12 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                   );
                 },
           child: SizedBox(
-            width: 44,
-            height: 44,
+            width: size,
+            height: size,
             child: Icon(
               _recordingActive ? Icons.stop_rounded : Icons.mic_rounded,
-              size: 24,
-              color: Colors.white,
+              size: size * 0.45,
+              color: AppDesignTokens.onAccent,
             ),
           ),
         ),
@@ -1240,9 +1258,629 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
     );
   }
 
+  String _formatClock(int ms) {
+    final int totalSec = (ms / 1000).floor();
+    final int m = totalSec ~/ 60;
+    final int s = totalSec % 60;
+    return '$m:${s.toString().padLeft(2, '0')}';
+  }
+
+  Widget _buildDedicatedPage(BuildContext context, StudyShellColors shell) {
+    if (!widget.hasLine) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            '当前没有可跟读的字幕句子。可先用语音识别生成字幕。',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final bool canRecord = _hasEnglishLine;
+    final Color accent =
+        widget.pageAccent ??
+        (widget.dubbingMode
+            ? AppDesignTokens.navAccent
+            : AppDesignTokens.brandGreen);
+    final Pcm16MonoAudio? own = _recordingActive ? _liveRecording : _recording;
+    final int referenceMs = _reference?.audio.durationMs ?? 0;
+    final int ownMs = own?.durationMs ?? 0;
+    final int timelineMs = max(1000, max(referenceMs, ownMs));
+    final List<double> ownWaveform = _recordingActive
+        ? (own?.waveform ?? <double>[])
+        : _recordingWaveform;
+    final bool hideEnglish =
+        _promptMode == ShadowPromptMode.hide && !_peekHiddenSentence;
+    final bool revealAfterAttempt = _promptMode == ShadowPromptMode.hide
+        ? _hideRevealThisRound
+        : (_voiceResult != null || _recording != null);
+    final bool showEnglish = !hideEnglish || revealAfterAttempt;
+    final bool showChinese =
+        widget.line.chinese.trim().isNotEmpty &&
+        (_promptMode != ShadowPromptMode.hide ||
+            _peekHiddenSentence ||
+            revealAfterAttempt);
+    final int? score =
+        _assessment?.scoreForReference(widget.line.english) ??
+        _transcriptScore(_voiceResult, widget.line.english);
+    final bool hasScoreFeedback =
+        _assessment != null || (_voiceResult != null && score != null);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      children: <Widget>[
+        Material(
+          color: AppDesignTokens.appWhite,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: _recordingActive ? null : _playOriginalAudio,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          '原声预览条',
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '${_formatClock(widget.line.startMs)} – ${_formatClock(widget.line.endMs)}  ·  可点听原声',
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Icons.volume_up_rounded,
+                    color: accent,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Text(
+                    widget.dubbingMode ? '当前句 · 待配' : '参考句',
+                    style: TextStyle(
+                      color: accent,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                    ),
+                  ),
+                  const Spacer(),
+                  PopupMenuButton<ShadowPromptMode>(
+                    tooltip: '跟读模式：${_promptMode.label}',
+                    onSelected: _setPromptMode,
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<ShadowPromptMode>>[
+                      for (final ShadowPromptMode mode
+                          in ShadowPromptMode.values)
+                        PopupMenuItem<ShadowPromptMode>(
+                          value: mode,
+                          child: Text(mode.label),
+                        ),
+                    ],
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          _promptMode.label,
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                        Icon(
+                          Icons.expand_more_rounded,
+                          size: 18,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (showEnglish)
+                Text(
+                  widget.line.english,
+                  style: TextStyle(
+                    fontSize: 20,
+                    height: 1.4,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                )
+              else
+                Text(
+                  '······',
+                  style: TextStyle(
+                    fontSize: 28,
+                    letterSpacing: 4,
+                    fontWeight: FontWeight.w700,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              if (showChinese) ...<Widget>[
+                const SizedBox(height: 10),
+                Text(
+                  widget.line.chinese,
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.4,
+                    fontWeight: FontWeight.w500,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ],
+              if (_promptMode == ShadowPromptMode.hide)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      setState(
+                        () => _peekHiddenSentence = !_peekHiddenSentence,
+                      );
+                    },
+                    child: Text(
+                      _peekHiddenSentence ? '重新隐藏' : '偷看一句',
+                      style: TextStyle(color: accent, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          widget.dubbingMode
+              ? '录完自动叠到环境音，可整段回放'
+              : _promptMode.hint,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: AppDesignTokens.textSecondary,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        if (_message != null) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            _message!,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 13,
+            ),
+          ),
+        ],
+        if (_loadingReference) ...<Widget>[
+          const SizedBox(height: 8),
+          const LinearProgressIndicator(minHeight: 2),
+        ],
+        const SizedBox(height: 18),
+        Center(
+          child: Column(
+            children: <Widget>[
+              _micButton(shell, canRecord, size: 92),
+              const SizedBox(height: 10),
+              Text(
+                !canRecord
+                    ? '当前句不可录音'
+                    : _recordingActive
+                    ? '点击停止'
+                    : (widget.dubbingMode ? '点击开始配音' : '点击开始跟读'),
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: OutlinedButton(
+                onPressed: widget.onPreviousSentence,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textSecondary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                ),
+                child: const Text('‹ 上一句'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: _recordingActive ? null : _playOriginalAudio,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textSecondary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                ),
+                child: const Text('♪ 听原声'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: widget.onNextSentence == null
+                    ? null
+                    : () => unawaited(_goNextAfterPractice()),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textSecondary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                ),
+                child: const Text('下一句 ›'),
+              ),
+            ),
+          ],
+        ),
+        if (hasScoreFeedback) ...<Widget>[
+          const SizedBox(height: 16),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppDesignTokens.borderGray),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                ShadowingScoreRing(score: score, size: 88),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        _assessment?.shadowingTip() ??
+                            (score != null && score >= 80
+                                ? '很棒，节奏接近原声'
+                                : '继续练习，注意连读与重音'),
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                        ),
+                      ),
+                      if (_assessment != null) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Text(
+                          '准确 ${_assessment!.accuracy?.round() ?? "—"} · 流利 ${_assessment!.fluency?.round() ?? "—"} · 完整 ${_assessment!.completion?.round() ?? "—"}',
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 10),
+                      const ShadowingWordLegend(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '词级反馈',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (_assessment != null)
+                  ShadowingMarkedSentence(
+                    reference: widget.line.english,
+                    errors: _assessment!.referenceErrors(widget.line.english),
+                  )
+                else if (_voiceResult != null)
+                  ShadowingMarkedSentence(
+                    reference: widget.line.english,
+                    errors: ShadowWordOverlap.referenceErrors(
+                      widget.line.english,
+                      _voiceResult!.transcript,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (_recording != null ||
+            _recordingActive ||
+            _referenceWaveform.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.softGray,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Text(
+                      '波形对照',
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 11,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '原声 / 我的',
+                      style: TextStyle(
+                        color: _ownColor,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 72,
+                  child: CustomPaint(
+                    painter: ComparisonWaveformPainter(
+                      reference: _referenceWaveform,
+                      own: ownWaveform,
+                      referenceMs: referenceMs,
+                      ownMs: ownMs,
+                      timelineMs: timelineMs,
+                      positionMs: _playingPath == null
+                          ? null
+                          : _previewPositionMs,
+                      playingOwn:
+                          _playingPath != null &&
+                          _playingPath == _recordingPath,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (hasScoreFeedback || _recordingPath != null) ...<Widget>[
+          const SizedBox(height: 14),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: !canRecord || _finishingRecording
+                      ? null
+                      : () => unawaited(_startRecording()),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppDesignTokens.textPrimary,
+                    side: BorderSide(color: AppDesignTokens.borderGray),
+                  ),
+                  child: const Text('重录'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed:
+                      _recordingPath == null ||
+                          widget.onDubPlaybackRequested == null
+                      ? null
+                      : () => unawaited(
+                          widget.onDubPlaybackRequested!(
+                            startMs: widget.line.startMs,
+                            endMs: widget.line.endMs,
+                            userWavPath: _recordingPath!,
+                          ),
+                        ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppDesignTokens.textPrimary,
+                    side: BorderSide(color: AppDesignTokens.borderGray),
+                  ),
+                  child: Text(widget.dubbingMode ? '本句回放' : '配音回放'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton(
+                  onPressed: widget.onNextSentence == null
+                      ? null
+                      : () => unawaited(_goNextAfterPractice()),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  child: const Text('下一句'),
+                ),
+              ),
+            ],
+          ),
+          if (widget.dubbingMode) ...<Widget>[
+            const SizedBox(height: 10),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed:
+                        widget.onDubPlaybackRequested == null ||
+                            widget.episodeId == null
+                        ? null
+                        : () => unawaited(
+                            widget.onDubPlaybackRequested!(
+                              startMs: widget.line.startMs,
+                              endMs: widget.line.endMs,
+                              userWavPath: _recordingPath ?? '',
+                              continuous: true,
+                            ),
+                          ),
+                    icon: const Icon(Icons.playlist_play_rounded, size: 18),
+                    label: const Text('整段配音'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: widget.onExportShareRequested == null
+                        ? null
+                        : () => unawaited(
+                            widget.onExportShareRequested!(fullEpisode: true),
+                          ),
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: const Text('分享'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: <Widget>[
+              TextButton(
+                onPressed: _recordingPath == null ||
+                        _recordingActive ||
+                        _communityPublishBusy
+                    ? null
+                    : () => unawaited(_publishToCommunity()),
+                child: Text(
+                  _communityPublishBusy ? '上传中' : '发布到社区',
+                  style: TextStyle(color: AppDesignTokens.textSecondary),
+                ),
+              ),
+              if (widget.onExportShareRequested != null)
+                TextButton(
+                  onPressed: !_dubTakeSaved && _recordingPath == null
+                      ? null
+                      : () => unawaited(
+                          widget.onExportShareRequested!(fullEpisode: false),
+                        ),
+                  child: Text(
+                    '分享朋友圈',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                ),
+              if (widget.onOpenFullDialog != null)
+                TextButton(
+                  onPressed: widget.onOpenFullDialog,
+                  child: Text(
+                    '详细评测',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                ),
+            ],
+          ),
+        ] else ...<Widget>[
+          const SizedBox(height: 16),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Text(
+              '评分与配音操作会留在本页，不回写到播放器字幕列表',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ],
+        if (_promptMode == ShadowPromptMode.shadow) ...<Widget>[
+          const SizedBox(height: 8),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: Text(
+              '句末暂停',
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+              ),
+            ),
+            subtitle: Text(
+              '播完本句暂停，方便影子跟读',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 11,
+              ),
+            ),
+            value: widget.pauseAtSentenceEnd,
+            activeThumbColor: accent,
+            onChanged: widget.onTogglePauseAtSentenceEnd == null
+                ? null
+                : (_) => widget.onTogglePauseAtSentenceEnd!(),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final StudyShellColors shell = StudyShellColors.of(context);
+    if (widget.dedicatedPage) {
+      return _buildDedicatedPage(context, shell);
+    }
     if (!widget.hasLine) {
       return ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),

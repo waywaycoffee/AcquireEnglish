@@ -134,7 +134,7 @@ import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/presentation/study_oral_coach_tab.dart';
 import '../../library/domain/video_difficulty.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
-import 'widgets/study_shadowing_tab.dart';
+import 'shadowing_practice_screen.dart';
 import 'widgets/study_shell_tokens.dart';
 import 'widgets/study_top_bar.dart';
 import 'widgets/player_video_options.dart';
@@ -372,7 +372,8 @@ class PadPortraitPlayerScreenState
     _studyTab = switch (widget.videoPlanActivity) {
       'words' => StudyModeTab.wordCards,
       'practice' => StudyModeTab.practice,
-      'shadowing' || 'shadow' || 'dub' || 'dubbing' => StudyModeTab.shadowing,
+      // 跟读/配音走 ShadowingPracticeScreen，字幕 Tab 保持干净。
+      'shadowing' || 'shadow' || 'dub' || 'dubbing' => StudyModeTab.subtitles,
       _ => StudyModeTab.subtitles,
     };
     final int? seedStart = widget.courseStartMs;
@@ -1330,7 +1331,14 @@ class PadPortraitPlayerScreenState
             widget.videoPlanActivity == 'dub' ||
             widget.videoPlanActivity == 'dubbing') {
           if (state.hasLines) {
-            _enterShadowingMode();
+            unawaited(
+              _openShadowingPractice(
+                lineIndex: state.activeLineIndex,
+                dubbing:
+                    widget.videoPlanActivity == 'dub' ||
+                    widget.videoPlanActivity == 'dubbing',
+              ),
+            );
           }
         }
       });
@@ -3307,7 +3315,6 @@ class PadPortraitPlayerScreenState
     setState(() {
       _dubRangeStartMs = start;
       _dubRangeEndMs = end;
-      _studyTab = StudyModeTab.shadowing;
     });
     final int count = _dubbableLinesInRange().length;
     _showMessage(
@@ -3315,6 +3322,9 @@ class PadPortraitPlayerScreenState
           ? '已设趣配音区间 $_dubRangeLabel · 区间内暂无英文字幕'
           : '已设趣配音区间 $_dubRangeLabel · 共 $count 句待配',
     );
+    if (state.hasLines) {
+      unawaited(_openShadowingPractice(dubbing: true));
+    }
   }
 
   Future<void> _adjustDubRange() async {
@@ -3738,16 +3748,17 @@ class PadPortraitPlayerScreenState
       _selectPronunciationForLine(index).unavailableReason;
 
   void _handleAssessLine(int index) {
-    final PronunciationAssessmentTarget? target = _selectPronunciationForLine(
-      index,
-    ).target;
-    if (target == null) {
+    final PronunciationTargetSelection selection =
+        _selectPronunciationForLine(index);
+    if (selection.target == null) {
       _showMessage(
-        _pronunciationUnavailableReasonForLine(index) ?? '当前句暂不可跟读。',
+        selection.unavailableReason ??
+            _pronunciationUnavailableReasonForLine(index) ??
+            '当前句暂不可跟读。',
       );
       return;
     }
-    unawaited(_openPronunciationAssessment(target));
+    unawaited(_openShadowingPractice(lineIndex: index));
   }
 
   void _handleAssessVisibleLine() {
@@ -4309,7 +4320,7 @@ class PadPortraitPlayerScreenState
                                   // Always enter 跟读 when the episode has cues —
                                   // never gate on subtitle display mode / duration.
                                   onAssessVisibleLine: state.hasLines
-                                      ? () => _enterShadowingMode()
+                                      ? () => unawaited(_openShadowingPractice())
                                       : null,
                                   assessmentUnavailableReason: state.hasLines
                                       ? null
@@ -4535,7 +4546,7 @@ class PadPortraitPlayerScreenState
                         unawaited(_toggleDictationPractice()),
                     onOpenVip: () => context.push(SGRoute.membership.route),
                     onRecordAssess: state.hasLines
-                        ? () => _enterShadowingMode()
+                        ? () => unawaited(_openShadowingPractice())
                         : () => _showMessage('当前没有可跟读的字幕'),
                     onOpenSettings: _handleOpenLoopSheet,
                     onToggleRepeat: _handleToggleSentenceLoop,
@@ -4760,11 +4771,11 @@ class PadPortraitPlayerScreenState
       return;
     }
     if (tab == StudyModeTab.shadowing) {
-      _enterShadowingMode();
       setState(() {
         _studyPlanStep = StudyPlanStep.output;
         _studyPlanDone.add(StudyPlanStep.intensive);
       });
+      unawaited(_openShadowingPractice());
       return;
     }
     setState(() {
@@ -5040,167 +5051,17 @@ class PadPortraitPlayerScreenState
           ],
         );
       case StudyModeTab.shadowing:
-        // Use active-line target (not on-screen subtitle mode), so 中文/隐藏字幕
-        // modes still unlock in-tab mic recording.
-        final PronunciationTargetSelection shadowAssessment = state.hasLines
-            ? _selectPronunciationForLine(state.activeLineIndex)
-            : visibleAssessment;
-        final int rangeCount = _dubbableLinesInRange().length;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Material(
-              color: AppDesignTokens.appWhite,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                child: Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.content_cut_rounded,
-                      size: 18,
-                      color: AppDesignTokens.brandGreen,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        _hasDubRange
-                            ? '趣配音 $_dubRangeLabel · $rangeCount 句'
-                            : (_loopSettings.hasAbRange
-                                ? '已有 A–B ${_formatDubClock(_loopSettings.abStartMs!)}–${_formatDubClock(_loopSettings.abEndMs!)}'
-                                : '用 AB 截取片段，或改区间后再配音'),
-                        style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
-                    if (_loopSettings.hasAbRange && !_hasDubRange)
-                      TextButton(
-                        onPressed: _applyAbAsDubRange,
-                        child: Text(
-                          '用作趣配音',
-                          style: TextStyle(
-                            color: AppDesignTokens.brandGreen,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                    TextButton(
-                      onPressed: () => unawaited(_adjustDubRange()),
-                      child: Text(
-                        _hasDubRange ? '改 A–B' : '设 A–B',
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Expanded(
-              child: StudyShadowingTab(
-          toolbarLink: _shadowToolbarLink,
-          // Pin the practice cue — never use visibleLine (null at sentence end).
-          line: state.hasLines ? state.activeLine : activeLine,
-          hasLine: state.hasLines,
-          assessmentTarget: shadowAssessment.target,
-          pauseAtSentenceEnd: state.pauseAtSentenceEnd,
-          onTogglePauseAtSentenceEnd: () {
-            setState(() => state.togglePauseAtSentenceEnd());
-          },
-          onPreviousSentence: state.hasLines ? _handlePreviousLine : null,
-          onNextSentence: state.hasLines ? _handleNextLine : null,
-          onReplaySentence: state.hasLines ? _handleReplayLine : null,
-          onPlayOriginalBound: (VoidCallback playOriginal) {
-            _shadowingPlayOriginal = playOriginal;
-          },
-          unavailableReason: shadowAssessment.unavailableReason,
-          onOpenFullDialog: shadowAssessment.target == null
-              ? null
-              : () => _handleAssessLine(state.activeLineIndex),
-          onUpgradeToCoach: () {
-            unawaited(_openOralCoach(courseContext, state.activeLine));
-          },
-          onOpenReview: () => _openEpisodeReview(),
-          isSentenceBookmarked:
-              state.hasLines && _isLineBookmarked(state.activeLineIndex),
-          onBookmarkSentence: state.hasLines
-              ? () => _handleBookmarkLine(state.activeLineIndex, courseContext)
-              : null,
-          episodeId: widget.episodeId,
-          videoSource: _localPlayableVideoPath(),
-          onRecordingStarted: ({required bool pauseVideo}) {
-            if (!pauseVideo) {
-              return;
-            }
-            if (state.isPlaying) {
-              setState(() => state.isPlaying = false);
-              PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
-              unawaited(_videoPlayer?.pause());
-            }
-          },
-          onDubPlaybackRequested:
-              ({
-                required int startMs,
-                required int endMs,
-                required String userWavPath,
-                bool continuous = false,
-              }) {
-                return _handleDubPlayback(
-                  startMs: startMs,
-                  endMs: endMs,
-                  userWavPath: userWavPath,
-                  continuous: continuous,
-                );
-              },
-          onExportShareRequested: ({required bool fullEpisode}) {
-            return _handleDubExportShare(fullEpisode: fullEpisode);
-          },
-          onPracticeCompleted: () {
-            ref
-                .read(learningActivityProvider.notifier)
-                .recordShadowingToggle(enabled: true);
-            _recordCurrentSentenceStudy();
-          },
-          onScoreForReview: (PlayerSubtitleLine line, int scorePercent) {
-            final PlayerCourseLookupResult ctx = resolvePlayerCourseForEpisode(
-              courses: ref.read(libraryCatalogProvider),
-              episodeId: widget.episodeId,
-            );
-            if (scorePercent >= 75) {
-              unawaited(_markEpisodeOutputPassed());
-              return;
-            }
-            unawaited(
-              () async {
-                await ref.read(dailyReviewProvider.notifier).ingestShadowingFail(
-                    episodeId: widget.episodeId,
-                    english: line.english,
-                    chinese: line.chinese,
-                    startMs: line.startMs,
-                    endMs: line.endMs,
-                    startTime: line.startTime,
-                    scorePercent: scorePercent,
-                    courseTitle: ctx.course?.title,
-                    episodeTitle: ctx.episode == null
-                        ? null
-                        : '第 ${ctx.episode!.numberStr} 集',
-                );
-                if (mounted) await _syncEpisodeDueClips();
-              }().catchError((Object error) {
-                if (mounted) _showMessage('这句暂未加入复习，可稍后重试');
-              }),
-            );
-          },
-              ),
-            ),
-          ],
-        );
+        // Dedicated practice page owns 跟读/配音; do not replace subtitle list.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || _studyTab != StudyModeTab.shadowing) {
+            return;
+          }
+          setState(() => _studyTab = StudyModeTab.subtitles);
+          if (state.hasLines) {
+            unawaited(_openShadowingPractice());
+          }
+        });
+        return const SizedBox.shrink();
       case StudyModeTab.coach:
         // Coach opens as a modal (press-hold simplex). Keep a bridge panel
         // so the study tab never looks like a dead end.
@@ -5599,10 +5460,7 @@ class PadPortraitPlayerScreenState
     _handleTogglePlaying();
   }
 
-  VoidCallback get _effectiveTogglePlaying =>
-      _studyTab == StudyModeTab.shadowing
-      ? _handleShadowingTogglePlaying
-      : _handleTogglePlaying;
+  VoidCallback get _effectiveTogglePlaying => _handleTogglePlaying;
 
   void _handleSystemPlay() {
     if (!_oralCoachOpen && !state.isPlaying) {
@@ -5683,14 +5541,120 @@ class PadPortraitPlayerScreenState
     return -1;
   }
 
-  void _enterShadowingMode() {
+  Future<void> _openShadowingPractice({
+    int? lineIndex,
+    bool dubbing = false,
+  }) async {
+    if (!state.hasLines) {
+      _showMessage('当前没有可跟读的字幕');
+      return;
+    }
+    final int index = (lineIndex ?? state.activeLineIndex).clamp(
+      0,
+      state.lines.length - 1,
+    );
     setState(() {
       state.isShadowing = true;
+      state.activeLineIndex = index;
       if (!state.pauseAtSentenceEnd) {
         state.togglePauseAtSentenceEnd();
       }
-      _studyTab = StudyModeTab.shadowing;
+      if (state.isPlaying) {
+        state.isPlaying = false;
+      }
+      // Keep subtitle list visible under the practice route.
+      if (_studyTab == StudyModeTab.shadowing) {
+        _studyTab = StudyModeTab.subtitles;
+      }
     });
+    PlayerSystemMediaControls.updatePlaybackState(isPlaying: false);
+    try {
+      await _videoPlayer?.pause();
+    } catch (_) {}
+    if (!mounted) return;
+    await ShadowingPracticeScreen.open(
+      context,
+      lines: List<PlayerSubtitleLine>.from(state.lines),
+      initialLineIndex: index,
+      episodeId: widget.episodeId,
+      videoSource: _localPlayableVideoPath() ?? _videoAsset,
+      initialMode: dubbing
+          ? ShadowingPracticeMode.dubbing
+          : ShadowingPracticeMode.shadowing,
+      resolveAssessment: _selectPronunciationForLine,
+      onReplaySentence: (int i) {
+        if (!mounted) return;
+        setState(() => state.activeLineIndex = i);
+        _handleReplayLine();
+      },
+      onDubPlaybackRequested:
+          ({
+            required int startMs,
+            required int endMs,
+            required String userWavPath,
+            bool continuous = false,
+          }) {
+            return _handleDubPlayback(
+              startMs: startMs,
+              endMs: endMs,
+              userWavPath: userWavPath,
+              continuous: continuous,
+            );
+          },
+      onExportShareRequested: ({required bool fullEpisode}) {
+        return _handleDubExportShare(fullEpisode: fullEpisode);
+      },
+      onPracticeCompleted: () {
+        ref
+            .read(learningActivityProvider.notifier)
+            .recordShadowingToggle(enabled: true);
+        _recordCurrentSentenceStudy();
+      },
+      onScoreForReview: (PlayerSubtitleLine line, int scorePercent) {
+        final PlayerCourseLookupResult ctx = resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
+        if (scorePercent >= 75) {
+          unawaited(_markEpisodeOutputPassed());
+          return;
+        }
+        unawaited(
+          () async {
+            await ref.read(dailyReviewProvider.notifier).ingestShadowingFail(
+                  episodeId: widget.episodeId,
+                  english: line.english,
+                  chinese: line.chinese,
+                  startMs: line.startMs,
+                  endMs: line.endMs,
+                  startTime: line.startTime,
+                  scorePercent: scorePercent,
+                  courseTitle: ctx.course?.title,
+                  episodeTitle: ctx.episode == null
+                      ? null
+                      : '第 ${ctx.episode!.numberStr} 集',
+                );
+            if (mounted) await _syncEpisodeDueClips();
+          }().catchError((Object error) {
+            if (mounted) _showMessage('这句暂未加入复习，可稍后重试');
+          }),
+        );
+      },
+      onOpenFullDialog: (PronunciationAssessmentTarget target) {
+        unawaited(_openPronunciationAssessment(target));
+      },
+      dubRangeStartMs: _effectiveDubStartMs,
+      dubRangeEndMs: _effectiveDubEndMs,
+      dubRangeLabel: _hasDubRange ? _dubRangeLabel : null,
+      onAdjustDubRange: _adjustDubRange,
+      pauseAtSentenceEnd: state.pauseAtSentenceEnd,
+      onTogglePauseAtSentenceEnd: () {
+        setState(() => state.togglePauseAtSentenceEnd());
+      },
+    );
+    if (mounted) {
+      setState(() => state.isShadowing = false);
+    }
   }
 
   void _setHardsubMosaicEnabled(bool enabled) {
@@ -5698,7 +5662,7 @@ class PadPortraitPlayerScreenState
   }
 
   void _handleToggleShadowing() {
-    _enterShadowingMode();
+    unawaited(_openShadowingPractice());
   }
 
   void _handleDictionaryOpened() {
