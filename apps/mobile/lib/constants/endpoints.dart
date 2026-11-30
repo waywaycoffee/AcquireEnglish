@@ -127,6 +127,11 @@ class Endpoints {
   static const String learningSerialChapters = 'api/learning/serial-chapters';
   static const String learningSerialChaptersToday =
       'api/learning/serial-chapters/today';
+  static const String learningSharedNovels = 'api/learning/shared-novels';
+  static const String learningSharedNovelGenres =
+      'api/learning/shared-novels/genres';
+  static const String learningSharedNovelsEnqueue =
+      'api/learning/shared-novels/enqueue';
   static const String learningWrongItems = 'api/learning/wrong-items';
   static const String learningReviews = 'api/learning/reviews';
   static const String learningReviewsDue = 'api/learning/reviews/due';

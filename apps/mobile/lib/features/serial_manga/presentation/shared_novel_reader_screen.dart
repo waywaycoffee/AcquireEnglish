@@ -1,0 +1,280 @@
+import 'dart:async';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../sync/data/acquire_api_client.dart';
+import '../../words/presentation/word_detail_screen.dart';
+import '../domain/shared_vocab_novel.dart';
+
+/// Read one shared vocab-novel chapter (book × genre).
+class SharedNovelReaderScreen extends ConsumerStatefulWidget {
+  const SharedNovelReaderScreen({
+    super.key,
+    required this.bookId,
+    required this.genre,
+    this.initialChapter = 1,
+  });
+
+  final String bookId;
+  final String genre;
+  final int initialChapter;
+
+  @override
+  ConsumerState<SharedNovelReaderScreen> createState() =>
+      _SharedNovelReaderScreenState();
+}
+
+class _SharedNovelReaderScreenState
+    extends ConsumerState<SharedNovelReaderScreen> {
+  SharedNovelDetail? _detail;
+  SharedNovelChapterContent? _chapter;
+  int _chapterNum = 1;
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _chapterNum = widget.initialChapter < 1 ? 1 : widget.initialChapter;
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    final SharedNovelDetail? detail = await api.fetchSharedNovelDetail(
+      bookId: widget.bookId,
+      genre: widget.genre,
+    );
+    if (!mounted) return;
+    if (detail == null || !detail.ready || detail.chapters.isEmpty) {
+      setState(() {
+        _loading = false;
+        _error = detail?.isGenerating == true
+            ? '小说还在生成中，请稍后回来'
+            : '章节暂未就绪，请稍后重试';
+      });
+      return;
+    }
+    final int maxN = detail.chapters.last.chapterNum;
+    final int n = _chapterNum.clamp(1, maxN);
+    final SharedNovelChapterContent? chapter = await api.fetchSharedNovelChapter(
+      bookId: widget.bookId,
+      genre: widget.genre,
+      chapterNum: n,
+    );
+    if (!mounted) return;
+    if (chapter == null) {
+      setState(() {
+        _loading = false;
+        _error = '请稍后重试';
+        _detail = detail;
+      });
+      return;
+    }
+    setState(() {
+      _detail = detail;
+      _chapter = chapter;
+      _chapterNum = n;
+      _loading = false;
+    });
+  }
+
+  Future<void> _goChapter(int n) async {
+    final SharedNovelDetail? detail = _detail;
+    if (detail == null) return;
+    final int maxN = detail.chapters.isEmpty
+        ? 1
+        : detail.chapters.last.chapterNum;
+    final int next = n.clamp(1, maxN);
+    setState(() {
+      _loading = true;
+      _chapterNum = next;
+    });
+    final SharedNovelChapterContent? chapter = await ref
+        .read(acquireApiClientProvider)
+        .fetchSharedNovelChapter(
+          bookId: widget.bookId,
+          genre: widget.genre,
+          chapterNum: next,
+        );
+    if (!mounted) return;
+    setState(() {
+      _chapter = chapter;
+      _loading = false;
+      if (chapter == null) _error = '请稍后重试';
+    });
+  }
+
+  Future<void> _onTapWord(String word) async {
+    final String lemma = word.trim().toLowerCase();
+    if (lemma.isEmpty) return;
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => WordDetailDialog(word: lemma),
+    );
+  }
+
+  List<InlineSpan> _buildSpans(SharedNovelChapterContent chapter) {
+    final Color ink = AppDesignTokens.textPrimary;
+    final Color accent = AppDesignTokens.navAccent;
+    final RegExp re = RegExp(r'\*\*([A-Za-z][A-Za-z\']*)\*\*(?:\s*\(([^)]*)\))?');
+    final String text = chapter.content;
+    final List<InlineSpan> spans = <InlineSpan>[];
+    int cursor = 0;
+    for (final RegExpMatch m in re.allMatches(text)) {
+      if (m.start > cursor) {
+        spans.add(
+          TextSpan(
+            text: text.substring(cursor, m.start),
+            style: TextStyle(color: ink, fontSize: 16, height: 1.55),
+          ),
+        );
+      }
+      final String word = m.group(1) ?? '';
+      final String gloss = (m.group(2) ?? chapter.meaningFor(word)).trim();
+      spans.add(
+        TextSpan(
+          text: word,
+          style: TextStyle(
+            color: accent,
+            fontSize: 16,
+            height: 1.55,
+            fontWeight: FontWeight.w800,
+            decoration: TextDecoration.underline,
+            decorationColor: accent.withValues(alpha: 0.5),
+          ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () => unawaited(_onTapWord(word)),
+        ),
+      );
+      if (gloss.isNotEmpty) {
+        spans.add(
+          TextSpan(
+            text: ' ($gloss)',
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 14,
+              height: 1.55,
+            ),
+          ),
+        );
+      }
+      cursor = m.end;
+    }
+    if (cursor < text.length) {
+      spans.add(
+        TextSpan(
+          text: text.substring(cursor),
+          style: TextStyle(color: ink, fontSize: 16, height: 1.55),
+        ),
+      );
+    }
+    return spans;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bg = AppDesignTokens.softWhite;
+    final Color ink = AppDesignTokens.textPrimary;
+    final Color muted = AppDesignTokens.textSecondary;
+    final Color accent = AppDesignTokens.navAccent;
+    final SharedNovelChapterContent? chapter = _chapter;
+    final SharedNovelDetail? detail = _detail;
+
+    return Scaffold(
+      backgroundColor: bg,
+      appBar: AppBar(
+        backgroundColor: bg,
+        foregroundColor: ink,
+        title: Text(
+          detail?.title.isNotEmpty == true
+              ? detail!.title
+              : '${widget.genre} · 漫剧',
+          style: TextStyle(color: ink, fontWeight: FontWeight.w800),
+        ),
+      ),
+      body: _loading && chapter == null
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null && chapter == null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(_error!, style: TextStyle(color: muted)),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () => unawaited(_load()),
+                      child: Text('重试', style: TextStyle(color: accent)),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              children: <Widget>[
+                Text(
+                  '第$_chapterNum章 · ${chapter?.chapterTitle ?? ''}',
+                  style: TextStyle(
+                    color: ink,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                if ((chapter?.highlight ?? '').isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text(
+                    chapter!.highlight,
+                    style: TextStyle(color: accent, fontWeight: FontWeight.w700),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                if (chapter != null)
+                  Text.rich(TextSpan(children: _buildSpans(chapter))),
+                const SizedBox(height: 24),
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _chapterNum <= 1 || _loading
+                            ? null
+                            : () => unawaited(_goChapter(_chapterNum - 1)),
+                        child: const Text('上一章'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed:
+                            detail == null ||
+                                _chapterNum >=
+                                    (detail.chapters.isEmpty
+                                        ? 1
+                                        : detail.chapters.last.chapterNum) ||
+                                _loading
+                            ? null
+                            : () => unawaited(_goChapter(_chapterNum + 1)),
+                        style: FilledButton.styleFrom(backgroundColor: accent),
+                        child: const Text('下一章'),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+extension on SharedNovelDetail {
+  bool get isGenerating => status == 'generating' || status == 'pending';
+}

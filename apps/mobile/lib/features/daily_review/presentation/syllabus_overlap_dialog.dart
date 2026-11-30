@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../authentication/presentation/auth_session.dart';
+import '../../serial_manga/presentation/shared_novel_genre_sheet.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
@@ -78,6 +80,10 @@ Future<SyllabusImportOverlap?> startSyllabusBookSession(
     );
     return null;
   }
+  if (ref.read(authSessionProvider).isLoggedIn && context.mounted) {
+    await showSharedNovelGenreSheet(context, ref, book: book);
+  }
+  if (!context.mounted) return overlap;
   if (openSession) await context.push(syllabusBookSessionRoute(book.id));
   return overlap;
 }

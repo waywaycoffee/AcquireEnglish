@@ -1,0 +1,450 @@
+"""Shared vocab novels keyed by (book_id, genre) — ECS disk SQLite only."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+import time
+import uuid
+from pathlib import Path
+from typing import Any
+
+from app.config import settings
+
+_LOCK = threading.Lock()
+
+STATUS_PENDING = "pending"
+STATUS_GENERATING = "generating"
+STATUS_READY = "ready"
+STATUS_FAILED = "failed"
+
+
+def _db_path() -> Path:
+    root = Path(settings.media_cache_dir).expanduser()
+    path = root / "shared_vocab_novels" / "index.sqlite3"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _ensure_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS shared_novels (
+            novel_id TEXT PRIMARY KEY,
+            book_id TEXT NOT NULL,
+            genre TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending',
+            title TEXT NOT NULL DEFAULT '',
+            provider TEXT NOT NULL DEFAULT 'deepseek',
+            chapter_count INTEGER NOT NULL DEFAULT 0,
+            target_chapters INTEGER NOT NULL DEFAULT 6,
+            book_title TEXT NOT NULL DEFAULT '',
+            last_synopsis TEXT NOT NULL DEFAULT '',
+            used_vocab_json TEXT NOT NULL DEFAULT '[]',
+            error_message TEXT NOT NULL DEFAULT '',
+            created_by_user_id INTEGER,
+            created_at REAL NOT NULL,
+            updated_at REAL NOT NULL,
+            UNIQUE (book_id, genre)
+        );
+        CREATE INDEX IF NOT EXISTS ix_shared_novels_book
+            ON shared_novels (book_id, status);
+        CREATE TABLE IF NOT EXISTS shared_novel_chapters (
+            chapter_id TEXT PRIMARY KEY,
+            novel_id TEXT NOT NULL,
+            chapter_num INTEGER NOT NULL,
+            chapter_title TEXT NOT NULL DEFAULT '',
+            highlight TEXT NOT NULL DEFAULT '',
+            story_synopsis TEXT NOT NULL DEFAULT '',
+            content TEXT NOT NULL DEFAULT '',
+            vocab_list_json TEXT NOT NULL DEFAULT '[]',
+            target_words_json TEXT NOT NULL DEFAULT '[]',
+            validation_json TEXT NOT NULL DEFAULT '{}',
+            created_at REAL NOT NULL,
+            UNIQUE (novel_id, chapter_num)
+        );
+        CREATE INDEX IF NOT EXISTS ix_shared_chapters_novel
+            ON shared_novel_chapters (novel_id, chapter_num);
+        """
+    )
+    conn.commit()
+
+
+def _connect() -> sqlite3.Connection:
+    conn = sqlite3.connect(str(_db_path()), check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    _ensure_schema(conn)
+    return conn
+
+
+def _row_novel(row: sqlite3.Row) -> dict[str, Any]:
+    return {
+        "novel_id": row["novel_id"],
+        "book_id": row["book_id"],
+        "genre": row["genre"],
+        "status": row["status"] or STATUS_PENDING,
+        "title": row["title"] or "",
+        "provider": row["provider"] or "deepseek",
+        "chapter_count": int(row["chapter_count"] or 0),
+        "target_chapters": int(row["target_chapters"] or 6),
+        "book_title": row["book_title"] or "",
+        "last_synopsis": row["last_synopsis"] or "",
+        "used_vocab": json.loads(row["used_vocab_json"] or "[]"),
+        "error_message": row["error_message"] or "",
+        "created_by_user_id": row["created_by_user_id"],
+        "created_at": float(row["created_at"] or 0),
+        "updated_at": float(row["updated_at"] or 0),
+    }
+
+
+def _row_chapter(row: sqlite3.Row) -> dict[str, Any]:
+    return {
+        "chapter_id": row["chapter_id"],
+        "novel_id": row["novel_id"],
+        "chapter_num": int(row["chapter_num"]),
+        "chapter_title": row["chapter_title"] or "",
+        "highlight": row["highlight"] or "",
+        "story_synopsis": row["story_synopsis"] or "",
+        "content": row["content"] or "",
+        "vocab_list": json.loads(row["vocab_list_json"] or "[]"),
+        "target_words": json.loads(row["target_words_json"] or "[]"),
+        "validation": json.loads(row["validation_json"] or "{}"),
+        "created_at": float(row["created_at"] or 0),
+    }
+
+
+def get_novel(book_id: str, genre: str) -> dict[str, Any] | None:
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE book_id=? AND genre=?",
+                (book_id, genre),
+            ).fetchone()
+            return _row_novel(row) if row else None
+        finally:
+            conn.close()
+
+
+def get_novel_by_id(novel_id: str) -> dict[str, Any] | None:
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            return _row_novel(row) if row else None
+        finally:
+            conn.close()
+
+
+def list_novels_for_book(book_id: str) -> list[dict[str, Any]]:
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                "SELECT * FROM shared_novels WHERE book_id=? ORDER BY genre",
+                (book_id,),
+            ).fetchall()
+            return [_row_novel(r) for r in rows]
+        finally:
+            conn.close()
+
+
+def enqueue_novel(
+    *,
+    book_id: str,
+    genre: str,
+    book_title: str = "",
+    created_by_user_id: int | None = None,
+    target_chapters: int = 6,
+) -> tuple[dict[str, Any], bool]:
+    """Return (novel, created_new). Skip create if already pending/generating/ready."""
+    existing = get_novel(book_id, genre)
+    if existing is not None:
+        if existing["status"] in {
+            STATUS_PENDING,
+            STATUS_GENERATING,
+            STATUS_READY,
+        }:
+            return existing, False
+        # failed → allow re-enqueue by resetting
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE book_id=? AND genre=?",
+                (book_id, genre),
+            ).fetchone()
+            if row is not None:
+                status = row["status"] or ""
+                if status in {STATUS_PENDING, STATUS_GENERATING, STATUS_READY}:
+                    return _row_novel(row), False
+                conn.execute(
+                    """
+                    UPDATE shared_novels SET
+                        status=?, error_message='', chapter_count=0,
+                        last_synopsis='', used_vocab_json='[]',
+                        book_title=?, target_chapters=?,
+                        created_by_user_id=COALESCE(?, created_by_user_id),
+                        updated_at=?
+                    WHERE novel_id=?
+                    """,
+                    (
+                        STATUS_PENDING,
+                        (book_title or row["book_title"] or "")[:160],
+                        max(1, min(12, target_chapters)),
+                        created_by_user_id,
+                        now,
+                        row["novel_id"],
+                    ),
+                )
+                conn.execute(
+                    "DELETE FROM shared_novel_chapters WHERE novel_id=?",
+                    (row["novel_id"],),
+                )
+                conn.commit()
+                refreshed = conn.execute(
+                    "SELECT * FROM shared_novels WHERE novel_id=?",
+                    (row["novel_id"],),
+                ).fetchone()
+                assert refreshed is not None
+                return _row_novel(refreshed), True
+
+            novel_id = f"SN{uuid.uuid4().hex[:12]}"
+            title = f"{(book_title or book_id).strip()} · {genre}"
+            conn.execute(
+                """
+                INSERT INTO shared_novels (
+                    novel_id, book_id, genre, status, title, provider,
+                    chapter_count, target_chapters, book_title, last_synopsis,
+                    used_vocab_json, error_message, created_by_user_id,
+                    created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, 'deepseek', 0, ?, ?, '', '[]', '', ?, ?, ?)
+                """,
+                (
+                    novel_id,
+                    book_id,
+                    genre,
+                    STATUS_PENDING,
+                    title[:200],
+                    max(1, min(12, target_chapters)),
+                    (book_title or book_id)[:160],
+                    created_by_user_id,
+                    now,
+                    now,
+                ),
+            )
+            conn.commit()
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            assert row is not None
+            return _row_novel(row), True
+        finally:
+            conn.close()
+
+
+def claim_for_generation(novel_id: str) -> dict[str, Any] | None:
+    """Atomically move pending → generating. Returns novel or None if not claimable."""
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            if row["status"] not in {STATUS_PENDING, STATUS_FAILED}:
+                return None
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, error_message='', updated_at=?
+                WHERE novel_id=? AND status IN (?, ?)
+                """,
+                (
+                    STATUS_GENERATING,
+                    now,
+                    novel_id,
+                    STATUS_PENDING,
+                    STATUS_FAILED,
+                ),
+            )
+            if conn.total_changes == 0:
+                return None
+            conn.commit()
+            refreshed = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            return _row_novel(refreshed) if refreshed else None
+        finally:
+            conn.close()
+
+
+def mark_failed(novel_id: str, message: str) -> None:
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, error_message=?, updated_at=?
+                WHERE novel_id=?
+                """,
+                (STATUS_FAILED, (message or "")[:500], now, novel_id),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def mark_ready(novel_id: str) -> None:
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, error_message='', updated_at=?
+                WHERE novel_id=?
+                """,
+                (STATUS_READY, now, novel_id),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def save_chapter(
+    *,
+    novel_id: str,
+    chapter_num: int,
+    chapter_title: str,
+    highlight: str,
+    story_synopsis: str,
+    content: str,
+    vocab_list: list[dict[str, str]],
+    target_words: list[dict[str, str]],
+    validation: dict[str, Any],
+    used_vocab: list[str],
+) -> dict[str, Any]:
+    now = time.time()
+    chapter_id = f"SC{uuid.uuid4().hex[:12]}"
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                INSERT INTO shared_novel_chapters (
+                    chapter_id, novel_id, chapter_num, chapter_title, highlight,
+                    story_synopsis, content, vocab_list_json, target_words_json,
+                    validation_json, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(novel_id, chapter_num) DO UPDATE SET
+                    chapter_title=excluded.chapter_title,
+                    highlight=excluded.highlight,
+                    story_synopsis=excluded.story_synopsis,
+                    content=excluded.content,
+                    vocab_list_json=excluded.vocab_list_json,
+                    target_words_json=excluded.target_words_json,
+                    validation_json=excluded.validation_json,
+                    created_at=excluded.created_at
+                """,
+                (
+                    chapter_id,
+                    novel_id,
+                    chapter_num,
+                    chapter_title[:120],
+                    (highlight or "")[:200],
+                    story_synopsis[:800],
+                    content,
+                    json.dumps(vocab_list, ensure_ascii=False),
+                    json.dumps(target_words, ensure_ascii=False),
+                    json.dumps(validation, ensure_ascii=False),
+                    now,
+                ),
+            )
+            conn.execute(
+                """
+                UPDATE shared_novels SET
+                    chapter_count=?,
+                    last_synopsis=?,
+                    used_vocab_json=?,
+                    updated_at=?
+                WHERE novel_id=?
+                """,
+                (
+                    chapter_num,
+                    story_synopsis[:800],
+                    json.dumps(used_vocab, ensure_ascii=False),
+                    now,
+                    novel_id,
+                ),
+            )
+            conn.commit()
+            row = conn.execute(
+                """
+                SELECT * FROM shared_novel_chapters
+                WHERE novel_id=? AND chapter_num=?
+                """,
+                (novel_id, chapter_num),
+            ).fetchone()
+            assert row is not None
+            return _row_chapter(row)
+        finally:
+            conn.close()
+
+
+def list_chapters(novel_id: str) -> list[dict[str, Any]]:
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT * FROM shared_novel_chapters
+                WHERE novel_id=?
+                ORDER BY chapter_num ASC
+                """,
+                (novel_id,),
+            ).fetchall()
+            return [_row_chapter(r) for r in rows]
+        finally:
+            conn.close()
+
+
+def get_chapter(novel_id: str, chapter_num: int) -> dict[str, Any] | None:
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                """
+                SELECT * FROM shared_novel_chapters
+                WHERE novel_id=? AND chapter_num=?
+                """,
+                (novel_id, chapter_num),
+            ).fetchone()
+            return _row_chapter(row) if row else None
+        finally:
+            conn.close()
+
+
+def list_chapter_summaries(novel_id: str) -> list[dict[str, Any]]:
+    chapters = list_chapters(novel_id)
+    return [
+        {
+            "chapter_num": c["chapter_num"],
+            "chapter_title": c["chapter_title"],
+            "highlight": c.get("highlight") or "",
+        }
+        for c in chapters
+    ]

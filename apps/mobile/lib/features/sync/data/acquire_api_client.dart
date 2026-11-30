@@ -19,6 +19,7 @@ import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
 import '../../serial_manga/domain/serial_manga_chapter.dart';
+import '../../serial_manga/domain/shared_vocab_novel.dart';
 import '../../writing/domain/writing_models.dart';
 
 /// Full catalog (no kind filter). Repeat tab opens must not re-decode it.
@@ -4410,6 +4411,141 @@ class AcquireApiClient {
       final SerialMangaChapter chapter = SerialMangaChapter.fromJson(
         Map<String, dynamic>.from(data),
       );
+      if (chapter.content.isEmpty) return null;
+      return chapter;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Shared vocab-novel genre catalog for a word book.
+  Future<List<SharedNovelGenreItem>> fetchSharedNovelCatalog({
+    required String bookId,
+  }) async {
+    final String bid = bookId.trim();
+    if (bid.isEmpty) return const <SharedNovelGenreItem>[];
+    try {
+      final Response<dynamic> response = await _dio.get(
+        Endpoints.learningSharedNovels,
+        queryParameters: <String, dynamic>{'book_id': bid},
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 25),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return const <SharedNovelGenreItem>[];
+      final Object? items = data['items'];
+      if (items is! List) return const <SharedNovelGenreItem>[];
+      return items
+          .whereType<Map>()
+          .map(
+            (Map row) =>
+                SharedNovelGenreItem.fromJson(Map<String, dynamic>.from(row)),
+          )
+          .toList(growable: false);
+    } catch (_) {
+      return const <SharedNovelGenreItem>[];
+    }
+  }
+
+  /// Enqueue silent DeepSeek generation for selected genres (idempotent).
+  Future<List<SharedNovelGenreItem>> enqueueSharedNovels({
+    required String bookId,
+    required List<String> genres,
+    int? targetChapters,
+  }) async {
+    final String bid = bookId.trim();
+    final List<String> cleaned = genres
+        .map((String g) => g.trim())
+        .where((String g) => g.isNotEmpty)
+        .toSet()
+        .toList(growable: false);
+    if (bid.isEmpty || cleaned.isEmpty) {
+      return const <SharedNovelGenreItem>[];
+    }
+    try {
+      final Response<dynamic> response = await _dio.post(
+        Endpoints.learningSharedNovelsEnqueue,
+        data: <String, dynamic>{
+          'book_id': bid,
+          'genres': cleaned,
+          if (targetChapters != null) 'target_chapters': targetChapters,
+        },
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 60),
+          sendTimeout: const Duration(seconds: 20),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return const <SharedNovelGenreItem>[];
+      final Object? items = data['items'];
+      if (items is! List) return const <SharedNovelGenreItem>[];
+      return items
+          .whereType<Map>()
+          .map(
+            (Map row) =>
+                SharedNovelGenreItem.fromJson(Map<String, dynamic>.from(row)),
+          )
+          .toList(growable: false);
+    } catch (_) {
+      return const <SharedNovelGenreItem>[];
+    }
+  }
+
+  Future<SharedNovelDetail?> fetchSharedNovelDetail({
+    required String bookId,
+    required String genre,
+  }) async {
+    final String bid = bookId.trim();
+    final String g = genre.trim();
+    if (bid.isEmpty || g.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        '${Endpoints.learningSharedNovels}/'
+        '${Uri.encodeComponent(bid)}/${Uri.encodeComponent(g)}',
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 25),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      return SharedNovelDetail.fromJson(Map<String, dynamic>.from(data));
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<SharedNovelChapterContent?> fetchSharedNovelChapter({
+    required String bookId,
+    required String genre,
+    required int chapterNum,
+  }) async {
+    final String bid = bookId.trim();
+    final String g = genre.trim();
+    if (bid.isEmpty || g.isEmpty || chapterNum < 1) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        '${Endpoints.learningSharedNovels}/'
+        '${Uri.encodeComponent(bid)}/${Uri.encodeComponent(g)}'
+        '/chapters/$chapterNum',
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 30),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      final SharedNovelChapterContent chapter =
+          SharedNovelChapterContent.fromJson(Map<String, dynamic>.from(data));
       if (chapter.content.isEmpty) return null;
       return chapter;
     } on DioException catch (error) {

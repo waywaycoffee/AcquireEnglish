@@ -64,6 +64,7 @@ from app.routers import (
     podcast,
     story_from_words,
     serial_chapters,
+    shared_vocab_novels,
     digital_human,
     learn_loop,
     review_cloud,
@@ -173,6 +174,7 @@ app.include_router(grammar_graph.router, prefix="/api")
 app.include_router(podcast.router, prefix="/api")
 app.include_router(story_from_words.router, prefix="/api")
 app.include_router(serial_chapters.router, prefix="/api")
+app.include_router(shared_vocab_novels.router, prefix="/api")
 app.include_router(scene_recognize.router, prefix="/api")
 app.include_router(livekit.router, prefix="/api")
 app.include_router(oral_match.router, prefix="/api")
