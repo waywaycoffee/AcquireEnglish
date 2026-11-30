@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 import re
 import uuid
@@ -18,6 +19,11 @@ from app.services import tutor_local_model
 from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
+
+
+class TodayLessonUnavailable(RuntimeError):
+    """The tutor could not produce a lesson grounded in today's records."""
+
 
 _SCENE_SCHEMA = {
     "type": "object",
@@ -521,7 +527,9 @@ async def generate_basic_lesson(
             material_type=mtype,
             material_id=mid,
         )
-        if cached and cached.get("script"):
+        if cached and cached.get("script") and (
+            mtype != "today_journey" or cached.get("source") != "fallback"
+        ):
             script = cached["script"]
             return {
                 "lesson_id": cached["lesson_id"],
@@ -545,6 +553,8 @@ async def generate_basic_lesson(
         extra_context=extra_context,
     )
     if llm_payload is None:
+        if mtype == "today_journey":
+            raise TodayLessonUnavailable
         source = "fallback"
         llm_payload = {
             "title": f"今日基础课 · {mid}",
@@ -569,7 +579,13 @@ async def generate_basic_lesson(
     )
 
     if with_tts:
-        script = await _maybe_attach_tts(script, lesson_id)
+        # The player can synthesize missing audio per scene. Don't hold the
+        # whole lesson request open for a stalled pre-generation provider.
+        try:
+            async with asyncio.timeout(20):
+                await _maybe_attach_tts(script, lesson_id)
+        except TimeoutError:
+            log.info("basic_lesson narration pre-generation timed out")
 
     saved = store.save_lesson(
         lesson_id=lesson_id,

@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     tutor_ollama_base_url: str = ""
     tutor_ollama_model: str = "ae-qwen3:8b-q5km"
     tutor_gpu_redis_url: str = ""
+    tutor_gpu_lock_file: str = ""
+    tutor_ollama_timeout_seconds: int = 60
+    tutor_ollama_num_gpu: int | None = None
     secret_key: str = "dev-change-me-acquire-english"
     access_token_expire_minutes: int = 60 * 24 * 7
     # Max concurrent login terminals per account (oldest kicked on overflow).

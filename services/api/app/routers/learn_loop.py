@@ -478,24 +478,27 @@ async def create_basic_lesson(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """One DeepSeek call → scene JSON → DH script. Persist + return lesson_id.
+    """Generate and persist a digital-human lesson script.
 
     Quota ``dh_guided_lesson`` is consumed only when ``start_session=true``
     (or when the App later calls ``/digital-human/sessions/start``).
     """
     mid = (body.material_id or "").strip() or "today_basic"
     mtype = (body.material_type or "chunk").strip() or "chunk"
-    result = await basic_lesson_svc.generate_basic_lesson(
-        user_id=int(user.id),
-        material_type=mtype,
-        material_id=mid,
-        words=list(body.words or []),
-        level=body.level,
-        extra_context=body.extra_context,
-        assign_date=body.assign_date,
-        force_regenerate=body.force_regenerate,
-        with_tts=body.with_tts,
-    )
+    try:
+        result = await basic_lesson_svc.generate_basic_lesson(
+            user_id=int(user.id),
+            material_type=mtype,
+            material_id=mid,
+            words=list(body.words or []),
+            level=body.level,
+            extra_context=body.extra_context,
+            assign_date=body.assign_date,
+            force_regenerate=body.force_regenerate,
+            with_tts=body.with_tts,
+        )
+    except basic_lesson_svc.TodayLessonUnavailable as exc:
+        raise HTTPException(503, "今日导师课暂未生成，请稍后重试") from exc
 
     await loop.ingest_event(
         db,
