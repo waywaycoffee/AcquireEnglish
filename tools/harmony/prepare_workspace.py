@@ -8,24 +8,39 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'apps/mobile'
 TARGET = ROOT / 'apps/mobile_harmony'
 
+def _harmony_override_block(manifest: dict) -> str:
+    lines = [
+        '  # Harmony-only plugin implementations; Android/iOS keep the original profile.\n'
+    ]
+    for name, version in manifest.get('compatibility_overrides', {}).items():
+        lines.append(f'  {name}: {version}\n')
+    for name, path in manifest.get('path_overrides', {}).items():
+        lines.append(f'  {name}:\n    path: {path}\n')
+    for name, spec in manifest['overrides'].items():
+        lines.append(f'  {name}:\n    git:\n      url: {spec["url"]}\n      ref: {spec["ref"]}\n')
+        if 'path' in spec:
+            lines.append(f'      path: {spec["path"]}\n')
+    return ''.join(lines)
+
+def _merge_dependency_overrides(text: str, harmony_block: str) -> str:
+    """Keep main-app overrides (e.g. petitparser) and append Harmony forks in-block."""
+    match = re.search(r'^dependency_overrides:\n(?:[ \t].*\n|\n)*', text, re.M)
+    if match is None:
+        if not text.endswith('\n'):
+            text += '\n'
+        return text + '\ndependency_overrides:\n' + harmony_block
+    insert_at = match.end()
+    return text[:insert_at] + harmony_block + text[insert_at:]
+
 def prepare():
     TARGET.mkdir(parents=True, exist_ok=True)
     manifest=json.loads((Path(__file__).parent/'plugins.json').read_text(encoding='utf-8'))
     text=(SOURCE/'pubspec.yaml').read_text(encoding='utf-8')
-    if re.search(r'^dependency_overrides:', text, re.M):
-        raise RuntimeError('Main profile now contains overrides; merge them explicitly first')
     for name in manifest.get('excluded_dev_dependencies', []):
         text, count = re.subn(rf'^  {re.escape(name)}:[^\n]*\n', '', text, flags=re.M)
         if count != 1:
             raise RuntimeError(f'Expected one single-line dev dependency: {name}')
-    text+='\n# Harmony-only plugin implementations; Android/iOS keep the original profile.\ndependency_overrides:\n'
-    for name, version in manifest.get('compatibility_overrides', {}).items():
-        text += f'  {name}: {version}\n'
-    for name, path in manifest.get('path_overrides', {}).items():
-        text += f'  {name}:\n    path: {path}\n'
-    for name,spec in manifest['overrides'].items():
-        text+=f'  {name}:\n    git:\n      url: {spec["url"]}\n      ref: {spec["ref"]}\n'
-        if 'path' in spec:text+=f'      path: {spec["path"]}\n'
+    text = _merge_dependency_overrides(text, _harmony_override_block(manifest))
     (TARGET/'pubspec.yaml').write_text(text, encoding='utf-8')
     version = re.search(r'^version:\s*([^+\s]+)\+(\d+)', text, re.M)
     if version is None:
