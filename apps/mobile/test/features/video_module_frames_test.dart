@@ -1,4 +1,3 @@
-import 'package:common_learn_english/features/library/data/video_home_taxonomy.dart';
 import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
 import 'package:common_learn_english/features/library/presentation/widgets/video_home_categories_view.dart';
 import 'package:common_learn_english/features/player/domain/subtitle_vocab_freq.dart';
@@ -93,13 +92,6 @@ void main() {
     expect(vip, 1);
   });
 
-  test('video taxonomy: interests + CEFR(+zero) plan slots', () {
-    expect(videoCategoriesOfKind(VideoColumnKind.interest).length, 7);
-    expect(videoCategoriesOfKind(VideoColumnKind.skill).length, 6);
-    expect(videoCategoriesOfKind(VideoColumnKind.grade).length, 5);
-    expect(kVideoColumnCollectionSlots, 5);
-  });
-
   testWidgets('script book: CN labels, timestamps, CTAs, line actions', (
     WidgetTester tester,
   ) async {
@@ -130,20 +122,18 @@ void main() {
       ),
     );
     expect(find.text('搜索台词'), findsOneWidget);
-    expect(find.text('Script Book'), findsOneWidget);
-    expect(find.text('台词本'), findsOneWidget);
+    expect(find.text('00:00:09'), findsOneWidget);
     expect(find.text('字幕词汇'), findsOneWidget);
-    expect(find.text('导出PDF'), findsOneWidget);
+    expect(find.text('导出 PDF'), findsOneWidget);
     expect(find.text('听写'), findsWidgets);
     expect(find.text('练习'), findsWidgets);
-    expect(find.text('开始练习'), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey<String>('script-search')),
       'second',
     );
     await tester.pump();
-    expect(find.textContaining('Hello storm'), findsNothing);
-    expect(find.textContaining('Second line'), findsOneWidget);
+    expect(find.text('Hello storm'), findsNothing);
+    expect(find.text('Second line'), findsOneWidget);
   });
 
   testWidgets('pdf preview: appendix + confirm CTA in Chinese', (

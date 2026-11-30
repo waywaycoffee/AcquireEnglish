@@ -42,7 +42,6 @@ import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
 import '../../player/presentation/transcript_reader_session.dart';
 import '../../settings/presentation/settings_provider.dart';
-import '../../sync/presentation/daily_feed_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
@@ -73,7 +72,6 @@ import 'widgets/course_resource_directory_dialog.dart';
 import 'widgets/library_course_card.dart';
 import 'widgets/library_course_list_item.dart';
 import 'widgets/library_feed_card.dart';
-import 'widgets/video_channel_shelf_page.dart';
 import 'widgets/video_channel_tabs.dart';
 import 'widgets/video_home_categories_view.dart';
 
@@ -345,24 +343,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   void _selectRemoteVideo(AcquireDailyFeedItemDto item) =>
-      unawaited(
-        _selectRemoteLink(
-          item.title,
-          item.watchUrl,
-          coverUrl: item.coverUrl,
-        ),
-      );
+      unawaited(_selectRemoteLink(item.title, item.watchUrl));
 
-  Future<void> _selectRemoteLink(
-    String title,
-    String url, {
-    String? coverUrl,
-  }) async {
+  Future<void> _selectRemoteLink(String title, String url) async {
     if (url.trim().isEmpty) return;
     await _addVideoToTodayPlan(
       journeyActivity(
         title: title,
-        route: libraryWatchPlanRoute(url, coverUrl: coverUrl),
+        route: libraryWatchPlanRoute(url),
         durationMinutes: 0,
       ),
     );

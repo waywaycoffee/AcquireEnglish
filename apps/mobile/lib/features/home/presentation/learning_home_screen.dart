@@ -6,20 +6,18 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../drama/data/drama_cover_cache.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
-import '../../library/presentation/library_catalog_provider.dart';
-import '../../library/presentation/library_mock_data.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../onboarding/presentation/feature_tour_provider.dart';
 import '../../onboarding/presentation/onboarding_provider.dart'; // readOnboardingCompletedSync
 import '../../onboarding/data/feature_tour_prefs.dart';
-import '../../player/presentation/learning_resume_provider.dart';
 import '../../reading/data/reading_iplus1.dart';
 import '../../reading/domain/reading_doc.dart';
-import '../../reading/presentation/reading_book_cover.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -32,9 +30,8 @@ import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'home_inpage_tabs.dart';
 import 'learning_dashboard_provider.dart';
 import 'widgets/today_activity_card.dart';
-import 'pad_home_screen.dart' show RecentCourses;
+import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
-import 'widgets/home_recommend_tab.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/home_config_product_cards.dart';
 
@@ -61,13 +58,24 @@ class LearningHomeScreen extends StatefulWidget {
 class _LearningHomeGateState extends State<LearningHomeScreen> {
   late bool _deferHeavy;
 
+  /// 推荐 / 配置 are separate rail pages. Paint the shell first so the tap
+  /// is not stuck behind the dashboard's provider reads.
+  bool _holdFirstFrame = false;
+
   @override
   void initState() {
     super.initState();
     _deferHeavy =
         readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
+    _holdFirstFrame = !_deferHeavy &&
+        (widget.focusVocab || widget.tab != HomeInpageTab.study);
     if (_deferHeavy) {
       sessionBetaNoticeDismissed.addListener(_revealAfterNotice);
+    } else if (_holdFirstFrame) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() => _holdFirstFrame = false);
+      });
     }
   }
 
@@ -88,7 +96,7 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_deferHeavy) {
+    if (_deferHeavy || _holdFirstFrame) {
       final HomeInpageTab tab = widget.focusVocab
           ? HomeInpageTab.settings
           : widget.tab;
@@ -97,7 +105,12 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
         HomeInpageTab.recommend => '推荐',
         HomeInpageTab.settings => '配置',
       };
-      return _StartupHomeShell(title: title);
+      final AppNavDestination destination = switch (tab) {
+        HomeInpageTab.study => AppNavDestination.home,
+        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
+        HomeInpageTab.settings => AppNavDestination.homeConfig,
+      };
+      return _StartupHomeShell(title: title, destination: destination);
     }
     return _LearningHomeLoaded(
       tab: widget.tab,
@@ -107,14 +120,15 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
 }
 
 class _StartupHomeShell extends StatelessWidget {
-  const _StartupHomeShell({required this.title});
+  const _StartupHomeShell({required this.title, required this.destination});
 
   final String title;
+  final AppNavDestination destination;
 
   @override
   Widget build(BuildContext context) {
     return PadScaffold(
-      currentDestination: AppNavDestination.home,
+      currentDestination: destination,
       showContinueLearning: false,
       body: ColoredBox(
         color: AppDesignTokens.softWhite,
@@ -172,22 +186,11 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   HomeInpageTab get _homeTab =>
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
 
-  /// In-page tabs stay on `/home`; rail keeps 学习 expandable.
-  static const AppNavDestination _railDestination = AppNavDestination.home;
-
-  void _switchHomeTab(HomeInpageTab tab) {
-    final String target = switch (tab) {
-      HomeInpageTab.study => '/home',
-      HomeInpageTab.recommend => '/home?tab=recommend',
-      HomeInpageTab.settings => widget.focusVocab
-          ? '/home?tab=config&focus=vocab'
-          : '/home?tab=config',
-    };
-    final String here = GoRouterState.of(context).uri.toString();
-    if (here != target) {
-      context.go(target);
-    }
-  }
+  AppNavDestination get _railDestination => switch (_homeTab) {
+        HomeInpageTab.study => AppNavDestination.home,
+        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
+        HomeInpageTab.settings => AppNavDestination.homeConfig,
+      };
 
   @override
   void initState() {
@@ -335,49 +338,24 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
+    final DailyReviewState reviewState = ref.watch(dailyReviewProvider);
     final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
         ref.watch(readingIPlus1MatchesProvider);
     final int wordsToday = activityBits.words;
     final int phrasesToday = activityBits.phrases;
     final int sentencesToday = activityBits.sentences;
-    final AuthSessionState auth = ref.watch(authSessionProvider);
-    final String displayName = () {
-      final String raw = auth.displayName.trim();
-      if (raw.isNotEmpty) return raw;
-      final String email = auth.email.trim();
-      if (email.contains('@')) return email.split('@').first;
-      return 'Learner';
-    }();
-    final String greeting = _homeGreeting(DateTime.now());
-    final ContinueLearningTarget? continueVideo =
-        ref.watch(continueLearningTargetProvider);
-    final List<LibraryCourseData> recentCourses = () {
-      final List<LibraryCourseData> studied = ref
-          .watch(recentLearningCoursesProvider)
-          .where(
-            (LibraryCourseData course) =>
-                course.lastStudiedAtMs != null || course.progressPercent > 0,
-          )
-          .toList(growable: true);
-      if (continueVideo != null &&
-          !studied.any(
-            (LibraryCourseData c) => c.id == continueVideo.course.id,
-          )) {
-        studied.insert(0, continueVideo.course);
-      }
-      return studied.take(6).toList(growable: false);
-    }();
+    final int dailyNewLimit = reviewState.dailyNewLimit;
     final List<ReadingDoc> articles = () {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
             .map((ReadingIPlus1Match m) => m.doc)
-            .take(8)
+            .take(3)
             .toList(growable: false),
         orElse: () => const <ReadingDoc>[],
       );
       if (ranked.isNotEmpty) return ranked;
       // Fallback while lexicon loads: keep a short builtin slice.
-      return readingLibrary.builtin.take(8).toList(growable: false);
+      return readingLibrary.builtin.take(3).toList(growable: false);
     }();
     final Color bg = AppDesignTokens.softWhite;
     final Color surface = AppDesignTokens.appWhite;
@@ -385,6 +363,14 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     final Color muted = AppDesignTokens.textSecondary;
     final Color accent = AppDesignTokens.navAccent;
 
+    Widget section(Widget child, {Color? color}) => Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color ?? surface,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: child,
+    );
     Widget text(String value, double size, {bool bold = false, Color? color}) =>
         Text(
           value,
@@ -394,19 +380,32 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
             color: color ?? ink,
           ),
         );
-    const String pageSubtitle = "Let's keep building your English edge.";
-    final List<ReadingDoc> readingCovers = () {
-      final List<ReadingDoc> covers = <ReadingDoc>[];
-      if (readingLibrary.continueDoc != null) {
-        covers.add(readingLibrary.continueDoc!);
-      }
-      for (final ReadingDoc d in readingLibrary.builtin) {
-        if (covers.any((ReadingDoc x) => x.id == d.id)) continue;
-        covers.add(d);
-        if (covers.length >= 2) break;
-      }
-      return covers;
-    }();
+    final List<(String, String, IconData, String)> modules =
+        <(String, String, IconData, String)>[
+          ('国际音标', 'BBC跟读 + 基础练习', Icons.graphic_eq, '/courses/british-ipa'),
+          ('美式音标', '慢速跟读 · 20 音', Icons.record_voice_over_outlined, '/courses/american-ipa'),
+          ('自然拼读', 'Nessy跟读 + 基础练习', Icons.spellcheck, '/courses/phonics'),
+          ('应用语块', '整句学，直接用', Icons.chat_bubble_outline, '/learn/chunks'),
+          ('场景对话', '在情境里开口', Icons.forum_outlined, '/learn/dialogue'),
+          (
+            '核心口语9000句',
+            '151 情景课 · 跟读练习',
+            Icons.school_outlined,
+            '/courses/oral-core-9000',
+          ),
+        ];
+
+
+    final String pageTitle = switch (_homeTab) {
+      HomeInpageTab.study => '今日学习',
+      HomeInpageTab.recommend => '推荐',
+      HomeInpageTab.settings => '配置',
+    };
+    final String pageSubtitle = switch (_homeTab) {
+      HomeInpageTab.study => '词书、阅读与复习 — 按你的节奏推进',
+      HomeInpageTab.recommend => '按水平推荐的视频、读物与课程',
+      HomeInpageTab.settings => '目标、词书、水平与数字人',
+    };
 
     return WelcomeProClaimHost(
       child: PadScaffold(
@@ -489,32 +488,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 10),
-                          Text(
-                            '$greeting, $displayName!',
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w900,
-                              color: ink,
-                              height: 1.15,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            pageSubtitle,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              height: 1.35,
-                              color: muted,
-                            ),
-                          ),
                         ],
                       ),
-                    ),
-                    HomeInpageTabBar(
-                      value: _homeTab,
-                      onChanged: _switchHomeTab,
                     ),
                     Expanded(
                       child: ListView(
@@ -524,12 +499,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                           HomeInpageTab.study => <Widget>[
                               Row(
                                 children: <Widget>[
-                                  text('今日学习', 16, bold: true),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: accent,
-                                    size: 20,
-                                  ),
+                                  text('学习清单', 16, bold: true),
                                   const Spacer(),
                                   InkWell(
                                     onTap: () => unawaited(
@@ -547,122 +517,142 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 10),
+                              const SizedBox(height: 8),
                               const TodayActivityCard(),
-                              const SizedBox(height: 14),
-                              Text(
-                                '单词$wordsToday    短语$phrasesToday    句子$sentencesToday',
-                                style: TextStyle(
-                                  color: ink,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14,
+                              const SizedBox(height: 12),
+                              section(
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    text('今日词书任务', 14, bold: true),
+                                    const SizedBox(height: 8),
+                                    Row(
+                                      children: <Widget>[
+                                        Expanded(
+                                          child: text(
+                                            '单词 $wordsToday',
+                                            13,
+                                            bold: true,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: text(
+                                            '短语 $phrasesToday',
+                                            13,
+                                            bold: true,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: text(
+                                            '句子 $sentencesToday',
+                                            13,
+                                            bold: true,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    text(
+                                      dailyNewLimit > 0
+                                          ? '今日新词额度 $dailyNewLimit · 左侧「配置」可换词书'
+                                          : '按今日收藏统计 · 左侧「配置」可换词书',
+                                      11,
+                                      color: muted,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 18),
-                              Row(
-                                children: <Widget>[
-                                  text('Reading covers', 16, bold: true),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: accent,
-                                    size: 20,
-                                  ),
-                                  const Spacer(),
-                                  InkWell(
-                                    onTap: () => context.push(
-                                      '/reading?selectForStudy=1',
+                              const SizedBox(height: 12),
+                              section(
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Row(
+                                      children: <Widget>[
+                                        text('今日阅读', 14, bold: true),
+                                        const Spacer(),
+                                        InkWell(
+                                          onTap: () => context.push(
+                                            '/reading?selectForStudy=1',
+                                          ),
+                                          child: text(
+                                            '换一本',
+                                            12,
+                                            color: accent,
+                                            bold: true,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    child: text(
-                                      '换一本',
-                                      12,
-                                      color: accent,
-                                      bold: true,
+                                    const SizedBox(height: 8),
+                                    _HomeReadingCoversRow(
+                                      docs: () {
+                                        final List<ReadingDoc> covers =
+                                            <ReadingDoc>[];
+                                        if (readingLibrary.continueDoc !=
+                                            null) {
+                                          covers.add(
+                                            readingLibrary.continueDoc!,
+                                          );
+                                        }
+                                        for (final ReadingDoc d
+                                            in readingLibrary.builtin) {
+                                          if (covers.any(
+                                            (ReadingDoc x) => x.id == d.id,
+                                          )) {
+                                            continue;
+                                          }
+                                          covers.add(d);
+                                          if (covers.length >= 3) break;
+                                        }
+                                        return covers;
+                                      }(),
+                                      accent: accent,
+                                      muted: muted,
+                                      ink: ink,
+                                      surface: surface,
                                     ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              _HomeReadingCoversRow(
-                                docs: readingCovers,
-                                accent: accent,
-                                muted: muted,
-                                ink: ink,
-                                surface: surface,
-                                unknownRates: <String, double>{
-                                  for (final ReadingIPlus1Match m
-                                      in iPlus1Async.asData?.value ??
-                                          const <ReadingIPlus1Match>[])
-                                    m.doc.id: m.unknownRate,
-                                },
+                                  ],
+                                ),
                               ),
                               const SizedBox(height: 20),
                               KeyedSubtree(
                                 key: _vocabKey,
                                 child: const TodayPathCard(),
                               ),
-                              const SizedBox(height: 18),
-                              Row(
-                                children: <Widget>[
-                                  text('最近看过', 16, bold: true),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: accent,
-                                    size: 20,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              if (recentCourses.isEmpty)
-                                text('暂无近期内容', 12, color: muted)
-                              else
-                                RecentCourses(
-                                  courses: recentCourses
-                                      .take(3)
-                                      .toList(growable: false),
-                                  onTap: (LibraryCourseData course) =>
-                                      context.push(
-                                    Uri(
-                                      path: '/library',
-                                      queryParameters: <String, String>{
-                                        'courseId': course.id,
-                                      },
-                                    ).toString(),
-                                  ),
-                                ),
                               const SizedBox(height: 20),
                               Row(
                                 children: <Widget>[
                                   Icon(
-                                    Icons.info_outline_rounded,
-                                    size: 18,
-                                    color: muted,
+                                    Icons.local_fire_department_outlined,
+                                    color: accent,
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
-                                    child: text('今日学习日志', 15, bold: true),
+                                    child: text(
+                                      '连续学习 ${activityBits.streak} 天',
+                                      13,
+                                    ),
                                   ),
-                                  Icon(
-                                    Icons.calendar_today_outlined,
-                                    size: 16,
-                                    color: muted,
-                                  ),
-                                  const SizedBox(width: 6),
                                   text(
-                                    activityBits.todayMin > 0
-                                        ? '今日 ${activityBits.todayMin} 分钟'
-                                        : '无学习记录',
+                                    '今日 ${activityBits.todayMin} 分钟',
                                     12,
                                     color: muted,
                                   ),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: accent,
-                                    size: 20,
-                                  ),
                                 ],
                               ),
+                              const SizedBox(height: 16),
+                              text('今日学习日志', 16, bold: true),
                               const SizedBox(height: 8),
                               const LearningActivityStatsCard(),
+                              const SizedBox(height: 8),
+                              section(
+                                text(
+                                  '累计学习 ${activityBits.totalDays} 天 · ${activityBits.totalMin} 分钟',
+                                  14,
+                                  bold: true,
+                                ),
+                              ),
                             ],
                           HomeInpageTab.recommend => <Widget>[
                               _RecommendSectionHeader(
@@ -1030,7 +1020,6 @@ class _HomeReadingCoversRow extends StatelessWidget {
     required this.muted,
     required this.ink,
     required this.surface,
-    this.unknownRates = const <String, double>{},
   });
 
   final List<ReadingDoc> docs;
@@ -1038,7 +1027,6 @@ class _HomeReadingCoversRow extends StatelessWidget {
   final Color muted;
   final Color ink;
   final Color surface;
-  final Map<String, double> unknownRates;
 
   @override
   Widget build(BuildContext context) {
@@ -1051,83 +1039,54 @@ class _HomeReadingCoversRow extends StatelessWidget {
         ),
       );
     }
-    return SizedBox(
-      height: 168,
-      child: Row(
-        children: <Widget>[
-          for (int i = 0; i < docs.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 10),
-            Expanded(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => context.push(
-                  '/reading/${Uri.encodeComponent(docs[i].id)}',
+    return Row(
+      children: <Widget>[
+        for (int i = 0; i < docs.length; i++) ...<Widget>[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => context.push(
+                '/reading/${Uri.encodeComponent(docs[i].id)}',
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppDesignTokens.borderGray),
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: <Widget>[
-                      ReadingBookCover(
-                        title: docs[i].displayTitle,
-                        coverUrl: docs[i].coverUrl,
-                        standing: false,
-                        paletteIndex: i,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Icon(Icons.menu_book_rounded, color: accent, size: 22),
+                    const SizedBox(height: 6),
+                    Text(
+                      docs[i].displayTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
                       ),
-                      Positioned(
-                        left: 8,
-                        top: 8,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: accent,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            () {
-                              final double? rate = unknownRates[docs[i].id];
-                              if (rate != null) {
-                                final int count =
-                                    (docs[i].wordCount * rate).round().clamp(
-                                          1,
-                                          999,
-                                        );
-                                return '生词 $count';
-                              }
-                              final int approx =
-                                  (docs[i].wordCount * 0.08).round().clamp(
-                                        1,
-                                        999,
-                                      );
-                              return '生词 $approx';
-                            }(),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '待学约 ${docs[i].wordCount} 词',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
-}
-
-String _homeGreeting(DateTime now) {
-  final int hour = now.hour;
-  if (hour >= 5 && hour < 11) return 'Good morning';
-  if (hour >= 11 && hour < 14) return 'Good afternoon';
-  if (hour >= 14 && hour < 18) return 'Good afternoon';
-  return 'Good evening';
 }

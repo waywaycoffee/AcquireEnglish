@@ -22,7 +22,6 @@ import '../../player/presentation/learning_resume_provider.dart';
 import '../../settings/presentation/app_update_provider.dart';
 import '../../settings/presentation/learning_preferences_screen.dart';
 import '../../shared/presentation/app_loading_overlay.dart';
-import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
