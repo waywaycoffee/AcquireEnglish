@@ -1200,6 +1200,24 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
+            path: AppNavDestination.grammar.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              final String? tabQ = state.uri.queryParameters['tab'];
+              final int tab = switch (tabQ) {
+                'graph' || 'map' || '图谱' => 1,
+                _ => 0,
+              };
+              return _railPage(
+                state,
+                GrammarHubScreen(initialTab: tab),
+              );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
             path: AppNavDestination.aiTutor.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(

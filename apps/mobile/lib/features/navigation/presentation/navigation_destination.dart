@@ -196,16 +196,16 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·漫剧·社区·Battle·收藏·成长.
+  /// Primary left-rail: 学习·推荐·配置·词汇·语法·视频·导师·阅读·漫剧·社区·Battle·收藏·成长.
   /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
   /// 数字人改为内容页唤起；口语陪练仍可深链。应试 stay under 我的.
-  /// Battle is primary (2026-11-30); 语法 remains reachable via deep link / 我的.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
         homeRecommend,
         homeConfig,
         words,
+        grammar,
         library,
         aiTutor,
         reading,

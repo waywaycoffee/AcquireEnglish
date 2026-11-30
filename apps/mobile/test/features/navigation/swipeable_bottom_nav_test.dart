@@ -14,15 +14,22 @@ void main() {
         '推荐',
         '配置',
         '词汇',
+        '语法',
         '视频',
         '导师',
         '阅读',
         '互动点读',
         '漫剧',
         '社区',
+        'Battle',
         '收藏',
         '成长',
       ],
+    );
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.grammar),
+      isTrue,
     );
     expect(AppNavDestination.settings.label, '我的');
     expect(AppNavDestination.reading.title, '阅读');
