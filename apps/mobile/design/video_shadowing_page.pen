@@ -1,0 +1,221 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "01_player_clean",
+      "x": 0,
+      "y": 0,
+      "name": "01 播放器干净字幕 · 录评入口",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "01_player_clean_label",
+          "x": 20,
+          "y": 20,
+          "content": "01 播放器干净字幕 · 录评入口",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "$ink"
+        },
+        {
+          "type": "text",
+          "id": "01_player_clean_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/video-shadowing/01_player_clean.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "$muted"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "02_record_entry",
+      "x": 430,
+      "y": 0,
+      "name": "02 录评 → 跟读/配音",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "02_record_entry_label",
+          "x": 20,
+          "y": 20,
+          "content": "02 录评 → 跟读/配音",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "$ink"
+        },
+        {
+          "type": "text",
+          "id": "02_record_entry_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/video-shadowing/02_record_entry.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "$muted"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "03_shadowing_ready",
+      "x": 860,
+      "y": 0,
+      "name": "03 跟读页就绪",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "03_shadowing_ready_label",
+          "x": 20,
+          "y": 20,
+          "content": "03 跟读页就绪",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "$ink"
+        },
+        {
+          "type": "text",
+          "id": "03_shadowing_ready_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/video-shadowing/03_shadowing_ready.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "$muted"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "04_shadowing_scored",
+      "x": 1290,
+      "y": 0,
+      "name": "04 跟读页评分",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "04_shadowing_scored_label",
+          "x": 20,
+          "y": 20,
+          "content": "04 跟读页评分",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "$ink"
+        },
+        {
+          "type": "text",
+          "id": "04_shadowing_scored_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/video-shadowing/04_shadowing_scored.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "$muted"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "05_dubbing_mode",
+      "x": 1720,
+      "y": 0,
+      "name": "05 配音模式（同页）",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "05_dubbing_mode_label",
+          "x": 20,
+          "y": 20,
+          "content": "05 配音模式（同页）",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "$ink"
+        },
+        {
+          "type": "text",
+          "id": "05_dubbing_mode_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/video-shadowing/05_dubbing_mode.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "$muted"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "id": "design_notes",
+      "x": 0,
+      "y": 900,
+      "name": "Design Notes",
+      "width": 640,
+      "height": 220,
+      "content": "目标：录评入口集成跟读/配音；专用跟读页承载录音·评分·波形；播放器字幕区保持干净。\n暗色 token：bg #1A1C20 · card #22252E · ink #F3F4F6 · accent #58CC02 · coral #F26D5B。\n确认后再改 Flutter：merged_learn_player_chrome / pad_portrait_player_screen / study_shadowing_tab / pronunciation_assessment_dialog。",
+      "color": "#FEE484"
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#1A1C20"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#22252E"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#F3F4F6"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#9AA0AE"
+    },
+    "line": {
+      "type": "color",
+      "value": "#343845"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#58CC02"
+    },
+    "coral": {
+      "type": "color",
+      "value": "#F26D5B"
+    }
+  }
+}
