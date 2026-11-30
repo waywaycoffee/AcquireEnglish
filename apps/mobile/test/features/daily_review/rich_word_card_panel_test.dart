@@ -19,7 +19,9 @@ void main() {
       answer: '毅力；坚持不懈',
       english: 'Success takes perseverance.',
       chinese: '成功需要坚持。',
-      sourceLabel: '插画词书',
+      sourceLabel: '视频 · Demo · Ep1',
+      episodeId: 'demo-ep1',
+      time: '00:01:10',
       imageUrl: 'https://example.com/atlas.webp',
     );
 
@@ -57,5 +59,55 @@ void main() {
       expect(find.textContaining(label), findsOneWidget);
     }
     expect(find.byKey(const Key('daily-review-reveal')), findsOneWidget);
+  });
+
+  testWidgets('revealed rich card shows encounter strip labels', (
+    WidgetTester tester,
+  ) async {
+    const ReviewSource source = ReviewSource(
+      key: 'entry:forest:recognize',
+      kind: ReviewKind.word,
+      question: 'forest',
+      answer: '森林',
+      english: 'He walked into the forest.',
+      chinese: '他走进森林。',
+      sourceLabel: '文章 · 阅读 · The Tale',
+      episodeId: 'reading:tale-1',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[
+          wordPronunciationServiceProvider.overrideWithValue(
+            WordPronunciationService(
+              speakOverride: (_) async {},
+              stopOverride: () async {},
+            ),
+          ),
+          wordReviewSettingsProvider.overrideWith(_RecognizeOnlySettings.new),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: RichWordCardPanel(
+              source: source,
+              revealed: true,
+              answer: source.answer,
+              speaking: false,
+              onReveal: () {},
+              onSpeakWord: () async {},
+              onSpeakSentence: () async {},
+              onSpeakText: (_) async {},
+              onLaunchClip: () {},
+              letterCase: 'sentence',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('原句'), findsWidgets);
+    expect(find.text('来源'), findsWidgets);
+    expect(find.textContaining('爱快英语'), findsWidgets);
   });
 }

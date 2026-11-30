@@ -18,6 +18,279 @@ import '../../player/presentation/subtitle_file_persist.dart';
 import '../data/review_clip_frame_cache.dart';
 import '../domain/daily_review.dart';
 import 'review_clip_player_sheet.dart';
+import 'review_source_interaction.dart';
+
+/// Compact 原句 + 来源 strip for rich word card (讲解 / post-reveal).
+class ReviewSourceEncounterStrip extends ConsumerStatefulWidget {
+  const ReviewSourceEncounterStrip({
+    required this.source,
+    required this.word,
+    required this.letterCase,
+    this.speaking = false,
+    this.onSpeakSentence,
+    this.onSelectRelatedSource,
+    this.onLaunchClip,
+    this.dense = false,
+    super.key,
+  });
+
+  final ReviewSource source;
+  final String word;
+  final String letterCase;
+  final bool speaking;
+  final Future<void> Function()? onSpeakSentence;
+  final ValueChanged<ReviewSourceLink>? onSelectRelatedSource;
+  final VoidCallback? onLaunchClip;
+  final bool dense;
+
+  @override
+  ConsumerState<ReviewSourceEncounterStrip> createState() =>
+      _ReviewSourceEncounterStripState();
+}
+
+class _ReviewSourceEncounterStripState
+    extends ConsumerState<ReviewSourceEncounterStrip> {
+  bool _moreSourcesOpen = false;
+
+  Future<void> _openEncounter() async {
+    await activateReviewSourceEncounter(
+      context,
+      ref,
+      widget.source,
+      onSearchClip: widget.onLaunchClip,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.source.hasLearnedEncounter) {
+      return const SizedBox.shrink();
+    }
+
+    final bool isReading = reviewSourceIsReading(widget.source);
+    final ReviewReadingSnippet? reading = isReading
+        ? resolveReviewReadingSnippet(ref, widget.source)
+        : null;
+    final bool hasLocalVideo = reviewSourceHasLocalVideo(ref, widget.source);
+
+    final String sentence = formatSubtitleLetterCase(
+      widget.source.english.trim(),
+      widget.letterCase,
+    );
+    final String chinese = widget.source.chinese.trim();
+    final String label = widget.source.sourceLabel.trim();
+    final String? time = widget.source.time?.trim();
+    final List<ReviewSourceLink> alternates =
+        widget.source.alternateEncounterLinks;
+    final String sourceLine = isReading && reading != null
+        ? reading.locationLabel
+        : <String>[
+            if (label.isNotEmpty) label,
+            if (time != null && time.isNotEmpty) time,
+          ].join(' · ');
+    final String tapHint = isReading
+        ? '点击查看阅读前后文与定位'
+        : hasLocalVideo
+            ? '点击播放约 2 秒原片片段'
+            : '点击回到原片或检索例句';
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => unawaited(_openEncounter()),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(12, widget.dense ? 8 : 10, 12, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (sentence.isNotEmpty) ...<Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              '原句',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: AppDesignTokens.brandGreenDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            _HighlightedSentence(
+                              sentence: sentence,
+                              word: widget.word,
+                              darkTheme: true,
+                            ),
+                            if (chinese.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: Text(
+                                  chinese,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    height: 1.45,
+                                    color: AppDesignTokens.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (widget.onSpeakSentence != null)
+                        IconButton(
+                          tooltip: '朗读原句',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: widget.speaking
+                              ? null
+                              : () => unawaited(widget.onSpeakSentence!()),
+                          icon: const Icon(Icons.volume_up_rounded, size: 20),
+                          color: AppDesignTokens.brandGreenDark,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (isReading &&
+                    reading != null &&
+                    reading.excerpt.isNotEmpty) ...<Widget>[
+                  Text(
+                    '前后文',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.brandGreenDark,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    reading.excerpt,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.5,
+                      color: AppDesignTokens.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (sourceLine.isNotEmpty)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Icon(
+                        isReading
+                            ? Icons.menu_book_outlined
+                            : Icons.ondemand_video_outlined,
+                        size: 16,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              '来源',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: AppDesignTokens.brandGreenDark,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              sourceLine,
+                              style: TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                fontWeight: FontWeight.w700,
+                                color: AppDesignTokens.textPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.play_circle_outline,
+                        size: 18,
+                        color: AppDesignTokens.brandGreenDark,
+                      ),
+                    ],
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    '爱快英语 · $tapHint',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ),
+                if (alternates.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () =>
+                          setState(() => _moreSourcesOpen = !_moreSourcesOpen),
+                      child: Text(
+                        _moreSourcesOpen
+                            ? '收起更多来源'
+                            : '更多来源（${alternates.length}）',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.brandGreenDark,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (_moreSourcesOpen)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: <Widget>[
+                          for (final ReviewSourceLink link in alternates)
+                            _RelatedSourceChip(
+                              link: link,
+                              selected: false,
+                              onTap: widget.onSelectRelatedSource == null
+                                  ? null
+                                  : () => widget.onSelectRelatedSource!(link),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// BaiCiZhan-style context block: frame/cover + subtitle example + source + clip.
 class ReviewSourceContextPanel extends ConsumerStatefulWidget {
@@ -29,6 +302,7 @@ class ReviewSourceContextPanel extends ConsumerStatefulWidget {
     this.compact = false,
     this.hideSentence = false,
     this.onSelectRelatedSource,
+    this.onLaunchClip,
     super.key,
   });
 
@@ -41,6 +315,7 @@ class ReviewSourceContextPanel extends ConsumerStatefulWidget {
   final bool hideSentence;
   /// Switch example/frame to another distinct video/article/book hit.
   final ValueChanged<ReviewSourceLink>? onSelectRelatedSource;
+  final VoidCallback? onLaunchClip;
 
   @override
   ConsumerState<ReviewSourceContextPanel> createState() =>
@@ -125,48 +400,28 @@ class _ReviewSourceContextPanelState
   }
 
   Future<void> _playClip() async {
-    final hit = _resolveEpisode();
-    final String? video = hit?.episode.videoAsset;
-    final int? start = _startMs();
-    if (hit == null || video == null || !isUsableLocalVideoPath(video)) {
-      _openFullPlayer();
-      return;
-    }
-    if (start == null) {
-      _openFullPlayer();
-      return;
-    }
-    await showReviewClipPlayerSheet(
+    await playReviewSourceShortClip(context, ref, widget.source);
+  }
+
+  Future<void> _activateEncounter() async {
+    await activateReviewSourceEncounter(
       context,
-      title: widget.source.sourceLabel,
-      videoPath: video,
-      startMs: start,
-      durationMs: _clipDurationMs(),
+      ref,
+      widget.source,
+      onSearchClip: widget.onLaunchClip,
     );
   }
 
   void _openFullPlayer({bool shadowing = false}) {
-    final String? episodeId = widget.source.episodeId?.trim();
-    if (episodeId == null || episodeId.isEmpty) return;
-    if (episodeId.startsWith('reading:')) {
-      final String docId = episodeId.substring('reading:'.length).trim();
-      if (docId.isEmpty) return;
-      context.push('/reading/${Uri.encodeComponent(docId)}');
-      return;
-    }
-    final int? milliseconds = widget.source.startMs;
-    final String? time = milliseconds == null || milliseconds < 0
-        ? widget.source.time
-        : formatSrtTimestamp(milliseconds);
-    context.pushNamed(
-      SGRoute.player.name,
-      pathParameters: <String, String>{'episodeId': episodeId},
-      queryParameters: <String, String>{
-        if (time != null && time.isNotEmpty) 'startTime': time,
-        'autoplay': '1',
-        'loop': 'sentence',
-        if (shadowing) 'activity': 'shadowing',
-      },
+    final ReviewReadingSnippet? reading = reviewSourceIsReading(widget.source)
+        ? resolveReviewReadingSnippet(ref, widget.source)
+        : null;
+    openReviewSourceDestination(
+      context,
+      ref,
+      widget.source,
+      reading: reading,
+      shadowing: shadowing,
     );
   }
 
@@ -195,6 +450,10 @@ class _ReviewSourceContextPanelState
         widget.hideSentence ? '' : widget.source.chinese.trim();
     final String label = widget.source.sourceLabel.trim();
     final String? time = widget.source.time?.trim();
+    final bool isReading = reviewSourceIsReading(widget.source);
+    final ReviewReadingSnippet? reading = isReading
+        ? resolveReviewReadingSnippet(ref, widget.source)
+        : null;
     final hit = _resolveEpisode();
     final String? cover = _framePath ?? _coverFallback(hit);
     final bool hasVideo = hit != null &&
@@ -208,13 +467,20 @@ class _ReviewSourceContextPanelState
 
     final double imageHeight = widget.compact ? 132 : 168;
 
+    final bool darkCard = widget.compact;
+  final Color panelFill =
+        darkCard ? AppDesignTokens.appWhite : const Color(0xFFF0F7FF);
+    final Color panelBorder = darkCard
+        ? AppDesignTokens.borderGray
+        : const Color(0xFFBFDBFE);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F7FF),
+        color: panelFill,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFBFDBFE)),
+        border: Border.all(color: panelBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -292,41 +558,96 @@ class _ReviewSourceContextPanelState
             const SizedBox(height: 8),
           ],
           if (sentence.isNotEmpty) ...<Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                IconButton(
-                  tooltip: '朗读例句',
-                  onPressed: widget.speaking
-                      ? null
-                      : () => unawaited(widget.onSpeakSentence()),
-                  icon: const Icon(Icons.volume_up_rounded),
-                  visualDensity: VisualDensity.compact,
-                ),
-                Expanded(
-                  child: _HighlightedSentence(
-                    sentence: sentence,
-                    word: widget.word,
-                  ),
-                ),
-              ],
-            ),
-            if (chinese.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 48, top: 2),
-                child: Text(
-                  chinese,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.45,
-                    color: AppDesignTokens.textSecondary,
-                    fontWeight: FontWeight.w600,
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => unawaited(_activateEncounter()),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      IconButton(
+                        tooltip: '朗读原句',
+                        onPressed: widget.speaking
+                            ? null
+                            : () => unawaited(widget.onSpeakSentence()),
+                        icon: const Icon(Icons.volume_up_rounded),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              '原句',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: AppDesignTokens.brandGreenDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            _HighlightedSentence(
+                              sentence: sentence,
+                              word: widget.word,
+                              darkTheme: widget.compact,
+                            ),
+                            if (chinese.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: Text(
+                                  chinese,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    height: 1.45,
+                                    color: AppDesignTokens.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            const SizedBox(height: 8),
+            ),
+            if (isReading &&
+                reading != null &&
+                reading.excerpt.isNotEmpty) ...<Widget>[
+              Text(
+                '前后文',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.brandGreenDark,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                reading.excerpt,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.5,
+                  color: AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            const SizedBox(height: 4),
           ],
-          Row(
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => unawaited(_activateEncounter()),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
             children: <Widget>[
               Icon(
                 hasVideo ? Icons.ondemand_video_rounded : Icons.menu_book_rounded,
@@ -335,18 +656,34 @@ class _ReviewSourceContextPanelState
               ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
-                  <String>[
-                    if (label.isNotEmpty) label,
-                    if (time != null && time.isNotEmpty) time,
-                  ].join(' · '),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppDesignTokens.textSecondary,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      '来源',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: AppDesignTokens.brandGreenDark,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isReading && reading != null
+                          ? reading.locationLabel
+                          : <String>[
+                              if (label.isNotEmpty) label,
+                              if (time != null && time.isNotEmpty) time,
+                            ].join(' · '),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               if (hasVideo ||
@@ -369,11 +706,14 @@ class _ReviewSourceContextPanelState
                   child: const Text('跟读这句'),
                 ),
             ],
+                ),
+              ),
+            ),
           ),
           if (widget.source.relatedSources.length > 1) ...<Widget>[
             const SizedBox(height: 8),
             Text(
-              '还出现在这些出处',
+              widget.compact ? '更多来源' : '还出现在这些出处',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
@@ -457,23 +797,29 @@ class _RelatedSourceChip extends StatelessWidget {
 }
 
 class _HighlightedSentence extends StatelessWidget {
-  const _HighlightedSentence({required this.sentence, required this.word});
+  const _HighlightedSentence({
+    required this.sentence,
+    required this.word,
+    this.darkTheme = false,
+  });
 
   final String sentence;
   final String word;
+  final bool darkTheme;
 
   @override
   Widget build(BuildContext context) {
     final String needle = word.trim();
+    final TextStyle base = TextStyle(
+      fontSize: darkTheme ? 14 : 16,
+      height: 1.5,
+      fontWeight: FontWeight.w700,
+      color: darkTheme
+          ? AppDesignTokens.textPrimary
+          : const Color(0xFF111827),
+    );
     if (needle.isEmpty) {
-      return Text(
-        sentence,
-        style: const TextStyle(
-          fontSize: 16,
-          height: 1.5,
-          fontWeight: FontWeight.w700,
-        ),
-      );
+      return Text(sentence, style: base);
     }
     final RegExp re = RegExp(
       RegExp.escape(needle),
@@ -488,10 +834,14 @@ class _HighlightedSentence extends StatelessWidget {
       spans.add(
         TextSpan(
           text: sentence.substring(match.start, match.end),
-          style: const TextStyle(
-            color: Color(0xFF1D4ED8),
+          style: TextStyle(
+            color: darkTheme
+                ? AppDesignTokens.brandGreenDark
+                : const Color(0xFF1D4ED8),
             fontWeight: FontWeight.w900,
-            backgroundColor: Color(0xFFDBEAFE),
+            backgroundColor: darkTheme
+                ? const Color(0xFF243028)
+                : const Color(0xFFDBEAFE),
           ),
         ),
       );
@@ -503,16 +853,6 @@ class _HighlightedSentence extends StatelessWidget {
     if (spans.isEmpty) {
       spans.add(TextSpan(text: sentence));
     }
-    return Text.rich(
-      TextSpan(
-        style: const TextStyle(
-          fontSize: 16,
-          height: 1.5,
-          fontWeight: FontWeight.w700,
-          color: Color(0xFF111827),
-        ),
-        children: spans,
-      ),
-    );
+    return Text.rich(TextSpan(style: base, children: spans));
   }
 }

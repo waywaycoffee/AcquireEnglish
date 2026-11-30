@@ -102,6 +102,55 @@ class ReviewSource {
   bool get hasRemoteAudio => audioUrl.trim().isNotEmpty;
   bool get hasClozeExample => exampleEn.trim().isNotEmpty;
 
+  /// True when the word was met in media, reading, or a saved scene (not atlas-only).
+  bool get hasLearnedEncounter {
+    if (english.trim().isNotEmpty) return true;
+    if (episodeId?.trim().isNotEmpty ?? false) return true;
+    if (startMs != null || (time?.trim().isNotEmpty ?? false)) return true;
+    for (final ReviewSourceLink link in relatedSources) {
+      if (link.english.trim().isNotEmpty ||
+          link.episodeId?.trim().isNotEmpty == true) {
+        return true;
+      }
+    }
+    final String label = sourceLabel.trim();
+    if (label.isEmpty) return false;
+    if (label == '插画词书' ||
+        label == '收藏生词' ||
+        label.startsWith('公共词库')) {
+      return false;
+    }
+    if (label.startsWith('收藏 ·') && english.trim().isEmpty) {
+      return false;
+    }
+    return label.contains('·') ||
+        label.contains('第') ||
+        label.contains('集') ||
+        label.startsWith('视频') ||
+        label.startsWith('文章') ||
+        label.startsWith('书籍');
+  }
+
+  List<ReviewSourceLink> get alternateEncounterLinks {
+    final String? episode = episodeId?.trim();
+    final String primaryLabel = sourceLabel.trim();
+    return relatedSources.where((ReviewSourceLink link) {
+      if (episode != null &&
+          episode.isNotEmpty &&
+          link.episodeId?.trim() == episode) {
+        return false;
+      }
+      if (primaryLabel.isNotEmpty &&
+          (link.label == primaryLabel ||
+              link.displayLabel == primaryLabel)) {
+        return false;
+      }
+      return link.english.trim().isNotEmpty ||
+          link.episodeId?.trim().isNotEmpty == true ||
+          link.label.trim().isNotEmpty;
+    }).toList(growable: false);
+  }
+
   ReviewSource forContext({String? label, String? episode}) {
     final ReviewSourceLink? link = relatedSources
         .where(

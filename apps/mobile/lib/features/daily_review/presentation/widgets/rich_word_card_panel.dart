@@ -111,6 +111,18 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
             speaking: widget.speaking,
             onSpeak: widget.onSpeakWord,
           ),
+          if (widget.source.hasLearnedEncounter) ...<Widget>[
+            const SizedBox(height: 10),
+            ReviewSourceEncounterStrip(
+              source: widget.source,
+              word: lemma,
+              letterCase: widget.letterCase,
+              speaking: widget.speaking,
+              onSpeakSentence: widget.onSpeakSentence,
+              onSelectRelatedSource: widget.onSelectRelatedSource,
+              onLaunchClip: widget.onLaunchClip,
+            ),
+          ],
         ] else ...<Widget>[
           const SizedBox(height: 12),
           Text(
@@ -153,10 +165,14 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
             children: <Widget>[
               _GlossTab(
                 gloss: gloss,
-                english: widget.source.english,
+                source: widget.source,
                 lemma: lemma,
                 morphology: morphology,
                 letterCase: widget.letterCase,
+                speaking: widget.speaking,
+                onSpeakSentence: widget.onSpeakSentence,
+                onSelectRelatedSource: widget.onSelectRelatedSource,
+                onLaunchClip: widget.onLaunchClip,
               ),
               _ClipTab(
                 source: widget.source,
@@ -169,11 +185,14 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
               ),
               _ExamplesTab(
                 source: widget.source,
+                word: lemma,
                 speaking: widget.speaking,
                 onSpeak: widget.onSpeakSentence,
                 onSpeakWord: widget.onSpeakWord,
                 letterCase: widget.letterCase,
                 locked: !widget.revealed,
+                onLaunchClip: widget.onLaunchClip,
+                onSelectRelatedSource: widget.onSelectRelatedSource,
               ),
               _PhonicsTab(
                 word: lemma,
@@ -269,7 +288,7 @@ class _CompactHeader extends StatelessWidget {
             children: <Widget>[
               Text(
                 word,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                   color: AppDesignTokens.textPrimary,
@@ -322,17 +341,25 @@ class _LockedTeaser extends StatelessWidget {
 class _GlossTab extends StatelessWidget {
   const _GlossTab({
     required this.gloss,
-    required this.english,
+    required this.source,
     required this.lemma,
     required this.morphology,
     required this.letterCase,
+    required this.speaking,
+    required this.onSpeakSentence,
+    this.onSelectRelatedSource,
+    this.onLaunchClip,
   });
 
   final String gloss;
-  final String english;
+  final ReviewSource source;
   final String lemma;
   final MorphologyInsight? morphology;
   final String letterCase;
+  final bool speaking;
+  final Future<void> Function() onSpeakSentence;
+  final void Function(ReviewSourceLink link)? onSelectRelatedSource;
+  final VoidCallback? onLaunchClip;
 
   @override
   Widget build(BuildContext context) {
@@ -353,22 +380,24 @@ class _GlossTab extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             gloss.isEmpty ? '暂未找到中文释义' : gloss,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               height: 1.5,
               fontWeight: FontWeight.w700,
               color: AppDesignTokens.textPrimary,
             ),
           ),
-          if (english.trim().isNotEmpty) ...<Widget>[
+          if (source.hasLearnedEncounter) ...<Widget>[
             const SizedBox(height: 10),
-            Text(
-              formatSubtitleLetterCase(english.trim(), letterCase),
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.45,
-                color: AppDesignTokens.textSecondary,
-              ),
+            ReviewSourceEncounterStrip(
+              source: source,
+              word: lemma,
+              letterCase: letterCase,
+              speaking: speaking,
+              onSpeakSentence: onSpeakSentence,
+              onSelectRelatedSource: onSelectRelatedSource,
+              onLaunchClip: onLaunchClip,
+              dense: true,
             ),
           ],
           if (tip.isNotEmpty) ...<Widget>[
@@ -450,6 +479,7 @@ class _ClipTab extends StatelessWidget {
               compact: true,
               onSpeakSentence: onSpeakSentence,
               onSelectRelatedSource: onSelectRelatedSource,
+              onLaunchClip: onLaunchClip,
             )
           else
             const _LockedTeaser(
@@ -479,19 +509,25 @@ class _ClipTab extends StatelessWidget {
 class _ExamplesTab extends StatelessWidget {
   const _ExamplesTab({
     required this.source,
+    required this.word,
     required this.speaking,
     required this.onSpeak,
     required this.onSpeakWord,
     required this.letterCase,
     required this.locked,
+    this.onLaunchClip,
+    this.onSelectRelatedSource,
   });
 
   final ReviewSource source;
+  final String word;
   final bool speaking;
   final Future<void> Function() onSpeak;
   final Future<void> Function() onSpeakWord;
   final String letterCase;
   final bool locked;
+  final VoidCallback? onLaunchClip;
+  final void Function(ReviewSourceLink link)? onSelectRelatedSource;
 
   @override
   Widget build(BuildContext context) {
@@ -506,8 +542,23 @@ class _ExamplesTab extends StatelessWidget {
         (en: source.english.trim(), zh: source.chinese.trim()),
     ];
 
-    if (lines.isEmpty) {
+    if (lines.isEmpty && !source.hasLearnedEncounter) {
       return const _LockedTeaser(message: '暂无例句，可在词书详情里补充或等待语料同步。');
+    }
+
+    if (lines.isEmpty && source.hasLearnedEncounter) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: ReviewSourceEncounterStrip(
+          source: source,
+          word: word,
+          letterCase: letterCase,
+          speaking: speaking,
+          onSpeakSentence: onSpeak,
+          onSelectRelatedSource: onSelectRelatedSource,
+          onLaunchClip: onLaunchClip,
+        ),
+      );
     }
 
     return ListView.separated(
@@ -554,6 +605,20 @@ class _ExamplesTab extends StatelessWidget {
                             color: AppDesignTokens.textSecondary,
                           ),
                         ),
+                      if (index == 0 &&
+                          source.hasLearnedEncounter &&
+                          source.sourceLabel.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            '来源 · ${source.sourceLabel.trim()}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppDesignTokens.brandGreenDark,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -587,7 +652,7 @@ class _PhonicsTab extends StatelessWidget {
   final MorphologyInsight? morphology;
   final bool phonicsOpen;
   final bool speaking;
-  final void Function(String text) onSpeak;
+  final Future<void> Function(String text) onSpeak;
   final VoidCallback onToggleCoach;
   final bool locked;
 
