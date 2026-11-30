@@ -346,14 +346,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   void _selectRemoteVideo(AcquireDailyFeedItemDto item) =>
-      unawaited(_selectRemoteLink(item.title, item.watchUrl));
+      unawaited(_selectRemoteLink(
+        item.title,
+        item.watchUrl,
+        coverUrl: item.coverUrl,
+      ));
 
-  Future<void> _selectRemoteLink(String title, String url) async {
+  Future<void> _selectRemoteLink(
+    String title,
+    String url, {
+    String? coverUrl,
+  }) async {
     if (url.trim().isEmpty) return;
     await _addVideoToTodayPlan(
       journeyActivity(
         title: title,
-        route: libraryWatchPlanRoute(url),
+        route: libraryWatchPlanRoute(url, coverUrl: coverUrl),
         durationMinutes: 0,
       ),
     );

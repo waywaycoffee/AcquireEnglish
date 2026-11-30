@@ -19,9 +19,12 @@ import '../../../learner_model/data/journey_feedback_store.dart';
 import '../../../learner_model/domain/journey_next_step.dart';
 import '../../../learner_model/domain/learner_skill_profile.dart';
 import '../../../learner_model/domain/learning_recommendation.dart';
+import '../../../import_course/data/bilibili_cover_refresh.dart';
+import '../../../import_course/data/bilibili_import_service.dart';
 import '../../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
+import '../../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../../onboarding/domain/onboarding_profile.dart';
 import '../../../onboarding/presentation/focus_recommendation.dart';
 import '../../../onboarding/presentation/onboarding_provider.dart';
@@ -31,6 +34,7 @@ import '../../../reading/domain/reading_doc.dart';
 import '../../../reading/presentation/reading_daily_slice_card.dart';
 import '../../../reading/presentation/reading_library_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
+import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
@@ -976,34 +980,13 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                       fontSize: 14,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  for (final JourneyActivity video in todayVideos.take(3))
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        Icons.play_circle_outline,
-                        color: AppDesignTokens.navAccent,
-                      ),
-                      title: Text(
-                        video.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
-                        ),
-                      ),
-                      onTap: () {
-                        final String route = video.route.trim();
-                        if (route.isEmpty) {
-                          context.go('/library?v=home');
-                          return;
-                        }
-                        context.push(route);
-                      },
-                    ),
+                  const SizedBox(height: 8),
+                  _TodayVideoStrip(
+                    videos: todayVideos,
+                    onOpen: (JourneyActivity item) =>
+                        unawaited(_openSelectedVideo(item)),
+                    onPickMore: _chooseStudyMaterial,
+                  ),
                 ] else
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
@@ -1215,6 +1198,367 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
           effective.clamp(0, 150),
         );
     if (mounted) setState(() {});
+  }
+}
+
+String? _bvidFromWatchUrl(String raw) {
+  final String url = raw.trim();
+  if (url.isEmpty) return null;
+  final RegExpMatch? m = RegExp(
+    r'(BV[\w]+)',
+    caseSensitive: false,
+  ).firstMatch(url);
+  return m?.group(1);
+}
+
+({LibraryCourseData? course, LibraryEpisodeItem? episode})
+    _resolveJourneyVideo(WidgetRef ref, JourneyActivity item) {
+  final Uri uri = Uri.tryParse(item.route) ?? Uri();
+  final String? courseId = uri.queryParameters['courseId'];
+  final String? watchUrl = uri.queryParameters['watchUrl'];
+  final String? bvid = watchUrl == null ? null : _bvidFromWatchUrl(watchUrl);
+  String? episodeId = uri.pathSegments.isNotEmpty &&
+          uri.pathSegments.first == 'episodes'
+      ? uri.pathSegments.lastOrNull
+      : null;
+  episodeId ??= uri.queryParameters['episodeId'];
+  final Iterable<LibraryCourseData> catalog = ref.watch(libraryCatalogProvider);
+
+  bool episodeMatches(LibraryEpisodeItem e) {
+    if (episodeId != null && e.id == episodeId) return true;
+    if (bvid == null || bvid.isEmpty) return false;
+    final String hay =
+        '${e.sourceUrl ?? ''} ${e.videoAsset ?? ''} ${e.id}'.toLowerCase();
+    return hay.contains(bvid.toLowerCase());
+  }
+
+  bool courseMatches(LibraryCourseData c) {
+    if (courseId != null && c.id == courseId) return true;
+    if (c.episodes.any(episodeMatches)) return true;
+    if (bvid != null && bvid.isNotEmpty) {
+      final String hay =
+          '${c.id} ${c.sourceLabel} ${c.coverImage}'.toLowerCase();
+      if (hay.contains(bvid.toLowerCase())) return true;
+    }
+    if (watchUrl != null && watchUrl.isNotEmpty) {
+      for (final LibraryEpisodeItem e in c.episodes) {
+        final String hay = '${e.sourceUrl ?? ''} ${e.videoAsset ?? ''}';
+        if (hay.contains(watchUrl)) return true;
+      }
+    }
+    return false;
+  }
+
+  final LibraryCourseData? course = catalog.where(courseMatches).firstOrNull;
+  LibraryEpisodeItem? episode;
+  if (course != null) {
+    episode = course.episodes.where(episodeMatches).firstOrNull;
+    episode ??= course.episodes.isEmpty ? null : course.episodes.first;
+  }
+  return (course: course, episode: episode);
+}
+
+class _JourneyVideoCover extends ConsumerStatefulWidget {
+  const _JourneyVideoCover({
+    required this.course,
+    required this.episode,
+    required this.route,
+    required this.borderRadius,
+  });
+
+  final LibraryCourseData? course;
+  final LibraryEpisodeItem? episode;
+  final String route;
+  final BorderRadius borderRadius;
+
+  @override
+  ConsumerState<_JourneyVideoCover> createState() => _JourneyVideoCoverState();
+}
+
+class _JourneyVideoCoverState extends ConsumerState<_JourneyVideoCover> {
+  String? _fetched;
+  String? _fetchKey;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_ensure());
+  }
+
+  @override
+  void didUpdateWidget(covariant _JourneyVideoCover oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.route != widget.route ||
+        oldWidget.course?.id != widget.course?.id ||
+        oldWidget.episode?.id != widget.episode?.id) {
+      unawaited(_ensure());
+    }
+  }
+
+  String? _routeCoverHint() {
+    final Uri uri = Uri.tryParse(widget.route) ?? Uri();
+    final String fromQuery = (uri.queryParameters['coverUrl'] ?? '').trim();
+    if (fromQuery.isNotEmpty) return fromQuery;
+    final String watchUrl = (uri.queryParameters['watchUrl'] ?? '').trim();
+    if (watchUrl.isEmpty) return null;
+    final String? bvid = _bvidFromWatchUrl(watchUrl);
+    final List<AcquireDailyFeedItemDto> feed = ref.read(dailyFeedProvider);
+    for (final AcquireDailyFeedItemDto item in feed) {
+      final String cover = (item.coverUrl ?? '').trim();
+      if (cover.isEmpty) continue;
+      if (item.watchUrl.trim() == watchUrl) return cover;
+      if (bvid != null &&
+          bvid.isNotEmpty &&
+          (item.bvid.toLowerCase() == bvid.toLowerCase() ||
+              item.watchUrl.toLowerCase().contains(bvid.toLowerCase()))) {
+        return cover;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _ensure() async {
+    if (widget.course != null) {
+      final String existing = displayCoverForCourse(
+        course: widget.course!,
+        episode: widget.episode,
+      );
+      if (isDisplayableCover(existing)) return;
+    }
+    final Uri uri = Uri.tryParse(widget.route) ?? Uri();
+    final String watchUrl = (uri.queryParameters['watchUrl'] ?? '').trim();
+    final String? hint = _routeCoverHint();
+    if (hint != null && hint.isNotEmpty) {
+      if (_fetched != hint) {
+        setState(() => _fetched = hint);
+      }
+    }
+    final String resolveKey = watchUrl.isNotEmpty
+        ? watchUrl
+        : (widget.course?.id ?? widget.route);
+    if (resolveKey.isEmpty) return;
+    if (_fetchKey == resolveKey &&
+        _fetched != null &&
+        isDisplayableCover(_fetched!)) {
+      return;
+    }
+    _fetchKey = resolveKey;
+    final String source = watchUrl.isNotEmpty
+        ? watchUrl
+        : (widget.course?.id ?? '');
+    if (source.isEmpty) return;
+    try {
+      final String cookie =
+          ref.read(learningSettingsProvider).resolvedBilibiliCookieHeader;
+      final String? cover = await BilibiliImportService.withCookie(cookie)
+          .resolveCoverImage(source);
+      if (!mounted || cover == null || cover.isEmpty) return;
+      setState(() => _fetched = cover);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(dailyFeedProvider);
+    final String? live = _fetched ?? _routeCoverHint();
+    if (widget.course != null) {
+      final String catalog = displayCoverForCourse(
+        course: widget.course!,
+        episode: widget.episode,
+      );
+      if (isDisplayableCover(catalog) || live == null || live.isEmpty) {
+        return EnsuringCoursePoster(
+          course: widget.course!,
+          episode: widget.episode,
+          borderRadius: widget.borderRadius,
+        );
+      }
+    }
+    if (live != null && live.isNotEmpty) {
+      return CoverImage(
+        path: live,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _placeholder(),
+      );
+    }
+    return _placeholder();
+  }
+
+  Widget _placeholder() {
+    return ColoredBox(
+      color: AppDesignTokens.appWhite,
+      child: Center(
+        child: Icon(
+          Icons.play_circle_fill_rounded,
+          color: AppDesignTokens.navAccent,
+          size: 36,
+        ),
+      ),
+    );
+  }
+}
+
+class _TodayVideoStrip extends ConsumerWidget {
+  const _TodayVideoStrip({
+    required this.videos,
+    required this.onOpen,
+    required this.onPickMore,
+  });
+
+  final List<JourneyActivity> videos;
+  final void Function(JourneyActivity item) onOpen;
+  final VoidCallback onPickMore;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<JourneyActivity> shown = videos.take(2).toList(growable: false);
+    return SizedBox(
+      height: 148,
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < shown.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(
+              child: _TodayVideoHeroCard(
+                item: shown[i],
+                overlay: i == 0
+                    ? (shown[i].title.trim().isEmpty
+                        ? (shown[i].durationMinutes > 0
+                            ? '精听 ${shown[i].durationMinutes} 分'
+                            : '今日视频')
+                        : shown[i].title)
+                    : '换一部',
+                onTap: () => i == 0 ? onOpen(shown[i]) : onPickMore(),
+                onLongPress: () => onOpen(shown[i]),
+              ),
+            ),
+          ],
+          if (shown.length == 1) ...<Widget>[
+            const SizedBox(width: 10),
+            Expanded(
+              child: _TodayVideoPickMoreCard(onTap: onPickMore),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TodayVideoHeroCard extends ConsumerWidget {
+  const _TodayVideoHeroCard({
+    required this.item,
+    required this.overlay,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final JourneyActivity item;
+  final String overlay;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final resolved = _resolveJourneyVideo(ref, item);
+    final BorderRadius radius = BorderRadius.circular(16);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              _JourneyVideoCover(
+                course: resolved.course,
+                episode: resolved.episode,
+                route: item.route,
+                borderRadius: radius,
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color(0x00000000),
+                      Color(0x99000000),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 12,
+                child: Text(
+                  overlay,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    shadows: <Shadow>[
+                      Shadow(blurRadius: 6, color: Colors.black54),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TodayVideoPickMoreCard extends StatelessWidget {
+  const _TodayVideoPickMoreCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.swap_horiz_rounded,
+                  color: AppDesignTokens.navAccent,
+                  size: 28,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '换一部',
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
