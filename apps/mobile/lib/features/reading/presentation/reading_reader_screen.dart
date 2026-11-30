@@ -1078,28 +1078,36 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       return;
     }
     if (!await _allowReadingAudio()) return;
+    // Long novels still enqueue full-book packs on 5060 Ti, but never block
+    // continuous read — fall back to on-demand ECS sentence TTS.
     if (readingDocNeedsCloudPrep(doc)) {
       final ReadingBookPrepStatus? prep =
           ref.read(readingBookPrepProvider(doc.id)).asData?.value;
-      if (prep == null || !prep.ready) {
-        if (!mounted) return;
+      if (mounted && (prep == null || !prep.ready)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
               prep == null
-                  ? '云端 AI 朗读还在确认中，可先阅读正文'
-                  : '朗读预处理中：${prep.progressLabel}（可先阅读）',
+                  ? '全书 AI 配音仍在后台准备，先按句云端连续朗读'
+                  : '全书配音中：${prep.progressLabel} · 先连续朗读本节',
             ),
+            duration: const Duration(seconds: 2),
           ),
         );
-        return;
       }
     }
     final int generation = ++_continuousGeneration;
     // Never tokenize / synth the whole novel — page-scoped only (crash fix).
     _ensurePages(doc);
     final List<ReadingSpeakUnit> units = splitReadingSpeakUnits(_pageText);
-    if (units.isEmpty) return;
+    if (units.isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('本节没有可朗读的英文句子')),
+        );
+      }
+      return;
+    }
     setState(() {
       _continuousPlaying = true;
       _speakUnitIndex = 0;
@@ -1114,8 +1122,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         SnackBar(
           content: Text(
             _pages.length > 1
-                ? '朗读本节（${_pageIndex + 1}/${_pages.length}）· 后台预生成到服务器'
-                : '正在准备朗读…已缓存句可直接播',
+                ? '连续朗读本节（${_pageIndex + 1}/${_pages.length}）· ${units.length} 句'
+                : '连续朗读 · ${units.length} 句',
           ),
           duration: const Duration(seconds: 2),
         ),
@@ -1142,32 +1150,34 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             ref
                 .read(acquireApiClientProvider)
                 .readingSpeech(unit.text, voiceId)
-                .timeout(const Duration(seconds: 20));
+                .timeout(const Duration(seconds: 45));
         // Prefetch two sentences ahead to shrink CosyVoice gaps.
         prefetchNext = i + 1 < units.length
             ? (prefetchAhead ??
                 ref
                     .read(acquireApiClientProvider)
                     .readingSpeech(units[i + 1].text, voiceId)
-                    .timeout(const Duration(seconds: 20)))
+                    .timeout(const Duration(seconds: 45)))
             : null;
         prefetchAhead = i + 2 < units.length
             ? ref
                 .read(acquireApiClientProvider)
                 .readingSpeech(units[i + 2].text, voiceId)
-                .timeout(const Duration(seconds: 20))
+                .timeout(const Duration(seconds: 45))
             : null;
         final String url = await urlFuture;
         if (!mounted || generation != _continuousGeneration) return;
         final Completer<void> done = Completer<void>();
         _readingDone = done;
         bool started = false;
+        bool sawProgress = false;
         bool finishing = false;
         final Duration endGrace = pronunciationEndGraceFor(unit.text);
-        // Keep CosyVoice tails audible: media_kit can fire completed during
-        // open, and OEM decode often drops the last syllable at raw EOS.
+        // media_kit often keeps completed=true across open(); ignore EOS until
+        // this sentence has actually started and advanced.
         void scheduleFinish() {
           if (done.isCompleted || finishing) return;
+          if (!started || !sawProgress) return;
           finishing = true;
           unawaited(() async {
             await Future<void>.delayed(endGrace);
@@ -1182,11 +1192,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             started = true;
             return;
           }
-          if (started) scheduleFinish();
+          if (started && sawProgress) scheduleFinish();
         });
         final StreamSubscription<bool> completed = player.stream.completed
             .listen((bool value) {
-              if (value && started) scheduleFinish();
+              if (value && started && sawProgress) scheduleFinish();
             });
         final StreamSubscription<String> errors = player.stream.error.listen((
           String error,
@@ -1200,10 +1210,18 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                 if (!done.isCompleted) done.complete();
                 return;
               }
+              if (position.inMilliseconds >= 80) {
+                sawProgress = true;
+              }
               final Duration total = player.state.duration;
               final int durationMs = total.inMilliseconds;
               if (durationMs <= 0) return;
-              // Relative word positions are estimated within the real audio duration.
+              // Near the end, treat as finished even if completed is sticky.
+              if (started &&
+                  sawProgress &&
+                  position.inMilliseconds >= (durationMs * 0.96).round()) {
+                scheduleFinish();
+              }
               final int local =
                   (position.inMilliseconds / durationMs * unit.wordCount)
                       .floor()
@@ -1219,7 +1237,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               });
             });
         try {
-          await player.open(Media(url));
+          try {
+            await player.stop();
+          } catch (_) {}
+          await player.open(Media(url), play: true);
           final double cloudRate = _cloudPlaybackRate;
           if ((cloudRate - 1.0).abs() > 0.02) {
             await player.setRate(cloudRate);
@@ -1239,7 +1260,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       if (mounted && generation == _continuousGeneration) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('朗读暂不可用，已改为后台生成，稍后再点播放')));
+        ).showSnackBar(const SnackBar(content: Text('朗读暂不可用，请稍后重试')));
       }
     } finally {
       if (identical(_readingAudio, player)) _readingAudio = null;
