@@ -99,19 +99,26 @@ class _SubtitleVocabFreqScreenState
     }
   }
 
-  void _showDetail(SubtitleVocabEntry e) {
+  Future<void> _showDetail(SubtitleVocabEntry e) async {
     final StudyShellColors colors = StudyShellColors.of(context);
     final OfflineWordDefinition? def = ref
         .read(offlineWordDictionaryProvider)
         .lookupSync(e.word);
-    showModalBottomSheet<void>(
+    final List<int> hits = <int>[
+      for (int i = 0; i < widget.lines.length; i++)
+        if (countSubtitleWords(<String>[widget.lines[i].english]).containsKey(e.word)) i,
+    ];
+    final int? selected = await showModalBottomSheet<int>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: colors.card,
       showDragHandle: true,
       builder: (BuildContext ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.72),
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -146,11 +153,32 @@ class _SubtitleVocabFreqScreenState
                   height: 1.4,
                 ),
               ),
+              if (hits.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 12),
+                Text('本集原句 · ${hits.length} 句'),
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: hits.length,
+                    itemBuilder: (_, int index) {
+                      final int hit = hits[index];
+                      final PlayerSubtitleLine line = widget.lines[hit];
+                      return ListTile(
+                        leading: Text(line.startTime),
+                        title: Text(line.english),
+                        onTap: () => Navigator.pop(ctx, hit),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ],
+          ),
           ),
         ),
       ),
     );
+    if (mounted && selected != null) Navigator.pop(context, selected);
   }
 
   @override

@@ -215,6 +215,12 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
     final String duration = _formatDuration(item.durationSec);
     final bool verified = item.tags.contains('抽样英语原声');
     final String badge = verified ? '英语原声' : '原声待确认';
+    final String recommendation = switch (item.reason) {
+      'followed' => '来自你关注的作者',
+      'interest' => '按你的兴趣推荐',
+      'search' => '符合搜索关键词',
+      _ => '来自 $_level 难度片单',
+    };
     final bool favorited = ref
         .watch(englishBrowseStoreProvider)
         .any(
@@ -270,7 +276,7 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
                               if (item.author.isNotEmpty) item.author,
                               if (duration.isNotEmpty) duration,
                               badge,
-                              '点按在线试看',
+                              recommendation,
                             ].join(' · '),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

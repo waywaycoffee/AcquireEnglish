@@ -689,15 +689,17 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
       if (markLearned && first == null) {
         first = now.toUtc();
         reviews = reviews == 0 ? 1 : reviews;
-        lastRating = lastRating ?? fsrs.Rating.good.index;
+        lastRating = lastRating ?? (softGrade ?? fsrs.Rating.good).index;
       }
       if (softGrade != null && !previous.isNew) {
+        final fsrs.Card scheduled = previous.scheduledCard(softGrade, now);
+        if (dueAfter != null) scheduled.due = now.toUtc().add(dueAfter);
         // Apply a quiet grade without consuming daily new quota.
         final ReviewRecord graded = ReviewRecord(
           key: previous.key,
           order: previous.order,
           addedAt: previous.addedAt,
-          card: previous.scheduledCard(softGrade, now),
+          card: scheduled,
           firstLearnedAt: first ?? now.toUtc(),
           reviews: previous.reviews + 1,
           lapses: previous.lapses +
@@ -805,7 +807,7 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
   }) async {
     final fsrs.Rating? rating = MemoryIngest.ratingForShadowScore(scorePercent);
     if (rating == null) return;
-    await ingestClip(
+    final MemoryItem item = MemoryIngest.clipFromLine(
       episodeId: episodeId,
       english: english,
       chinese: chinese,
@@ -815,7 +817,12 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
       courseTitle: courseTitle,
       episodeTitle: episodeTitle,
       origin: 'shadowing',
+    );
+    await ingestMemoryItem(
+      item,
+      markLearned: true,
       softGrade: rating,
+      dueAfter: Duration.zero,
     );
   }
 

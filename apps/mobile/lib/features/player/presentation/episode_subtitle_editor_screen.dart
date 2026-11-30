@@ -229,6 +229,58 @@ class _EpisodeSubtitleEditorScreenState
     );
   }
 
+  Future<void> _calibrateTiming() async {
+    final List<PlayerSubtitleLine> lines = _collectLines();
+    final PlayerSubtitleLine first = lines.first;
+    int shift = 0;
+    final int? result = await showDialog<int>(
+      context: context,
+      builder: (BuildContext context) => StatefulBuilder(
+        builder: (BuildContext context, StateSetter refresh) => AlertDialog(
+          title: const Text('整体校准字幕'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              const Text('字幕比声音早时选延后，字幕比声音晚时选提前。'),
+              const SizedBox(height: 12),
+              Text('首句 ${_clock(first.startMs)} → ${_clock((first.startMs + shift).clamp(0, first.startMs + 10000))}'),
+              Text('${shift >= 0 ? '+' : ''}$shift 毫秒'),
+              Wrap(
+                spacing: 8,
+                children: <Widget>[
+                  OutlinedButton(
+                    onPressed: shift <= -10000 ? null : () => refresh(() => shift -= 250),
+                    child: const Text('提前 0.25 秒'),
+                  ),
+                  OutlinedButton(
+                    onPressed: shift >= 10000 ? null : () => refresh(() => shift += 250),
+                    child: const Text('延后 0.25 秒'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
+            FilledButton(
+              onPressed: shift == 0 ? null : () => Navigator.pop(context, shift),
+              child: const Text('应用校准'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || result == null) return;
+    setState(() {
+      _replaceRows(lines.map((PlayerSubtitleLine line) {
+        final int start = line.startMs + result < 0 ? 0 : line.startMs + result;
+        final int end = line.endMs + result <= start ? start + 1 : line.endMs + result;
+        return line.copyWith(startMs: start, endMs: end);
+      }).toList(growable: false));
+    });
+  }
+
   Future<void> _save() async {
     if (_saving) {
       return;
@@ -293,6 +345,11 @@ class _EpisodeSubtitleEditorScreenState
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: <Widget>[
+                TextButton.icon(
+                  onPressed: _saving || _rows.isEmpty ? null : _calibrateTiming,
+                  icon: const Icon(Icons.sync_alt),
+                  label: const Text('整体校准字幕时间'),
+                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Align(

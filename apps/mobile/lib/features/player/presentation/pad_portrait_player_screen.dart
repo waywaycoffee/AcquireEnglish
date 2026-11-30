@@ -4370,13 +4370,17 @@ class PadPortraitPlayerScreenState
                           }
                         } else if (action == 'vocab') {
                           if (!context.mounted) return;
-                          context.push(
+                          final List<PlayerSubtitleLine> lines = state.lines;
+                          final int? hit = await context.push<int>(
                             SubtitleVocabFreqScreen.route,
                             extra: SubtitleVocabFreqArgs(
                               title: course?.title ?? '',
-                              lines: state.lines,
+                              lines: lines,
                             ),
                           );
+                          if (mounted && hit != null && identical(lines, state.lines)) {
+                            _locateSubtitleLine(hit);
+                          }
                         }
                       }());
                     },
@@ -4538,7 +4542,14 @@ class PadPortraitPlayerScreenState
         if (courseTitle.trim().isNotEmpty) courseTitle.trim(),
         if (episodeTitle.trim().isNotEmpty) episodeTitle.trim(),
       ].join(' · ');
-      final String excerpt = _oralCoachSubtitleExcerpt(state.lines);
+      final int lineIndex = state.lines.indexOf(activeLine);
+      final String excerpt = lineIndex < 0
+          ? _oralCoachSubtitleExcerpt(state.lines)
+          : _oralCoachSubtitleExcerpt(
+              state.lines.skip((lineIndex - 3).clamp(0, lineIndex)).take(
+                lineIndex < 3 ? lineIndex + 4 : 7,
+              ).where((PlayerSubtitleLine line) => line != activeLine).toList(),
+            );
       final String currentLine = activeLine.english.trim();
       final Widget coach = StudyOralCoachTab(
         topicSummary: currentLine.isNotEmpty
@@ -4970,9 +4981,7 @@ class PadPortraitPlayerScreenState
                 .recordShadowingToggle(enabled: true);
             _recordCurrentSentenceStudy();
           },
-          onScoreForReview: (int scorePercent) {
-            if (!state.hasLines) return;
-            final PlayerSubtitleLine line = state.activeLine;
+          onScoreForReview: (PlayerSubtitleLine line, int scorePercent) {
             final PlayerCourseLookupResult ctx = resolvePlayerCourseForEpisode(
               courses: ref.read(libraryCatalogProvider),
               episodeId: widget.episodeId,
@@ -4982,9 +4991,8 @@ class PadPortraitPlayerScreenState
               return;
             }
             unawaited(
-              ref
-                  .read(dailyReviewProvider.notifier)
-                  .ingestShadowingFail(
+              () async {
+                await ref.read(dailyReviewProvider.notifier).ingestShadowingFail(
                     episodeId: widget.episodeId,
                     english: line.english,
                     chinese: line.chinese,
@@ -4996,9 +5004,12 @@ class PadPortraitPlayerScreenState
                     episodeTitle: ctx.episode == null
                         ? null
                         : '第 ${ctx.episode!.numberStr} 集',
-                  ),
+                );
+                if (mounted) await _syncEpisodeDueClips();
+              }().catchError((Object error) {
+                if (mounted) _showMessage('这句暂未加入复习，可稍后重试');
+              }),
             );
-            unawaited(_syncEpisodeDueClips());
           },
         );
       case StudyModeTab.coach:
@@ -5767,6 +5778,10 @@ class PadPortraitPlayerScreenState
       _showMessage('字幕已更新，请重新搜索');
       return;
     }
+    _locateSubtitleLine(hit);
+  }
+
+  void _locateSubtitleLine(int hit) {
     setState(() {
       _studyTab = StudyModeTab.subtitles;
       final bool wasPlaying = state.isPlaying;

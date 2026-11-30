@@ -297,6 +297,34 @@ void main() {
     );
   });
 
+  test('weak shadowing cues become due under the original episode', () async {
+    final ProviderContainer container = ProviderContainer(overrides: [
+      reviewClockProvider.overrideWithValue(() => now),
+    ]);
+    addTearDown(container.dispose);
+    final DailyReviewNotifier notifier = container.read(dailyReviewProvider.notifier);
+    for (final int score in <int>[70, 42]) {
+      await notifier.ingestShadowingFail(
+        episodeId: 'original-episode',
+        english: 'I can hear this line.',
+        chinese: '我能听到这句。',
+        startMs: 3750,
+        endMs: 5600,
+        startTime: '00:03',
+        scorePercent: score,
+      );
+      final List<ReviewSource> sources = container.read(reviewSourcesProvider);
+      final ReviewSource source = sources.singleWhere(
+        (ReviewSource item) => item.episodeId == 'original-episode',
+      );
+      expect(source.startMs, 3750);
+      final DailyReviewState state = container.read(dailyReviewProvider);
+      expect(state.plan(sources, now).due.map((record) => record.key),
+          contains(source.key));
+      expect(state.plan(sources, now).today.newLearned, 0);
+    }
+  });
+
   test(
     'favorite words and phrases enter the unified review source queue',
     () async {

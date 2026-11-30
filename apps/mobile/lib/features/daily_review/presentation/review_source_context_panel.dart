@@ -14,6 +14,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/domain/subtitle_letter_case.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../player/presentation/subtitle_file_persist.dart';
 import '../data/review_clip_frame_cache.dart';
 import '../domain/daily_review.dart';
 import 'review_clip_player_sheet.dart';
@@ -153,7 +154,10 @@ class _ReviewSourceContextPanelState
       context.push('/reading/${Uri.encodeComponent(docId)}');
       return;
     }
-    final String? time = widget.source.time;
+    final int? milliseconds = widget.source.startMs;
+    final String? time = milliseconds == null || milliseconds < 0
+        ? widget.source.time
+        : formatSrtTimestamp(milliseconds);
     context.pushNamed(
       SGRoute.player.name,
       pathParameters: <String, String>{'episodeId': episodeId},

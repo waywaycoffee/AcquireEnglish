@@ -93,7 +93,7 @@ Future<void> showWordOccurrences(
               sentence: line.english,
               destination: Uri(
                 pathSegments: ['', 'episodes', episode.id],
-                queryParameters: {'startTime': time},
+                queryParameters: {'startTime': formatSrtTimestamp(line.startMs)},
               ),
             ));
           }

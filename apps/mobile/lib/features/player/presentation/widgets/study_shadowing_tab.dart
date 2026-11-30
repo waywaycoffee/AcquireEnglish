@@ -140,7 +140,7 @@ class StudyShadowingTab extends ConsumerStatefulWidget {
   final VoidCallback? onPracticeCompleted;
 
   /// Optional: feed low scores into the unified FSRS review queue.
-  final void Function(int scorePercent)? onScoreForReview;
+  final void Function(PlayerSubtitleLine line, int scorePercent)? onScoreForReview;
 
   /// Episode id for persisting dub takes / export.
   final String? episodeId;
@@ -863,7 +863,8 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
     final String? scoringKey = _boundTargetKey;
     final PronunciationAssessmentTarget? target = widget.assessmentTarget;
-    final String reference = widget.line.english.trim();
+    final PlayerSubtitleLine scoredLine = widget.line;
+    final String reference = scoredLine.english.trim();
     if (reference.isEmpty) {
       return;
     }
@@ -898,7 +899,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
             _message = score == null ? '发音评测完成' : '发音评分 $score 分';
           });
           if (score != null) {
-            widget.onScoreForReview?.call(score);
+            widget.onScoreForReview?.call(scoredLine, score);
           }
           _recordReadAloud();
           await _persistDubTake(path);
@@ -930,7 +931,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
             _message = score == null ? '发音评测完成' : '发音评分 $score 分';
           });
           if (score != null) {
-            widget.onScoreForReview?.call(score);
+            widget.onScoreForReview?.call(scoredLine, score);
           }
           _recordReadAloud();
           await _persistDubTake(path);
@@ -966,7 +967,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
         _voiceResult = score == null ? null : result;
         _message = score == null ? '已保存录音，暂时无法评测，请稍后重试' : '跟读匹配 $score 分';
       });
-      if (score != null) widget.onScoreForReview?.call(score);
+      if (score != null) widget.onScoreForReview?.call(scoredLine, score);
       unawaited(_persistDubTake(path));
     } finally {
       if (mounted && !_resourcesReleased) {
