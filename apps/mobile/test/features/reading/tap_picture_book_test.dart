@@ -2,7 +2,7 @@ import 'package:common_learn_english/features/reading/domain/tap_picture_book.da
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('TapPictureBookMedia parses enriched API shape', () {
+  test('TapPictureBookMedia parses enriched API shape with wordTimings', () {
     final TapPictureBookMedia book = TapPictureBookMedia.fromJson(
       <String, dynamic>{
         'book_id': 'tap-demo',
@@ -13,8 +13,21 @@ void main() {
           <String, dynamic>{
             'index': 1,
             'image_url': 'https://example/p1.jpg',
-            'enText': 'Hello',
-            'zhText': '你好',
+            'enText': 'Hello world',
+            'zhText': '你好世界',
+            'english_audio_url': 'https://example/page-en.mp3',
+            'wordTimings': <Map<String, dynamic>>[
+              <String, dynamic>{
+                'text': 'Hello',
+                'start': 0.0,
+                'duration': 0.4,
+              },
+              <String, dynamic>{
+                'text': 'world',
+                'start': 0.45,
+                'duration': 0.5,
+              },
+            ],
             'words': <Map<String, dynamic>>[
               <String, dynamic>{
                 'text': 'Hello',
@@ -27,13 +40,28 @@ void main() {
                   'h': 0.04,
                 },
               },
+              <String, dynamic>{
+                'text': 'world',
+                'meaningZh': '世界',
+                'audio_url': 'https://example/b.mp3',
+                'box': <String, dynamic>{
+                  'x': 0.2,
+                  'y': 0.2,
+                  'w': 0.06,
+                  'h': 0.04,
+                },
+              },
             ],
           },
         ],
       },
     );
     expect(book.bookId, 'tap-demo');
-    expect(book.pages.single.words.single.audioUrl, contains('example'));
+    expect(book.pages.single.words.length, 2);
+    expect(book.pages.single.words.first.audioUrl, contains('example'));
+    expect(book.pages.single.wordTimings.length, 2);
+    expect(book.pages.single.wordTimings.last.text, 'world');
+    expect(book.pages.single.englishAudioUrl, contains('page-en'));
   });
 
   test('TapHotspotGeometry expands small boxes to min touch target', () {
@@ -45,5 +73,88 @@ void main() {
     );
     expect(rect.width, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
     expect(rect.height, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
+  });
+
+  test('TapKaraokeClock picks timing index by audio seconds', () {
+    const List<TapWordTiming> timings = <TapWordTiming>[
+      TapWordTiming(text: 'Good', start: 0.0, duration: 0.3),
+      TapWordTiming(text: 'morning', start: 0.35, duration: 0.55),
+    ];
+    expect(TapKaraokeClock.timingIndexAt(timings, 0.1), 0);
+    expect(TapKaraokeClock.timingIndexAt(timings, 0.4), 1);
+    expect(TapKaraokeClock.timingIndexAt(timings, 2.0), -1);
+  });
+
+  test('TapKaraokeClock captionTokens prefer wordTimings', () {
+    const TapPicturePage page = TapPicturePage(
+      index: 1,
+      imageUrl: '',
+      enText: 'fallback text',
+      zhText: '',
+      words: <TapPictureWord>[
+        TapPictureWord(
+          text: 'OCR',
+          meaningZh: '',
+          audioUrl: '',
+          box: TapWordBox(x: 0, y: 0, w: 0.1, h: 0.1),
+        ),
+      ],
+      wordTimings: <TapWordTiming>[
+        TapWordTiming(text: 'Hello', start: 0, duration: 0.2),
+        TapWordTiming(text: 'there', start: 0.25, duration: 0.3),
+      ],
+    );
+    expect(
+      TapKaraokeClock.captionTokens(page),
+      <String>['Hello', 'there'],
+    );
+  });
+
+  test('TapKaraokeClock proportionalIndex spreads by token weight', () {
+    final List<String> tokens = <String>['a', 'bbbb', 'cc'];
+    expect(
+      TapKaraokeClock.proportionalIndex(
+        tokens: tokens,
+        position: Duration.zero,
+        total: const Duration(seconds: 10),
+      ),
+      0,
+    );
+    expect(
+      TapKaraokeClock.proportionalIndex(
+        tokens: tokens,
+        position: const Duration(seconds: 5),
+        total: const Duration(seconds: 10),
+      ),
+      1,
+    );
+  });
+
+  test('TapKaraokeClock maps timing index onto OCR words', () {
+    const TapPicturePage page = TapPicturePage(
+      index: 1,
+      imageUrl: '',
+      enText: 'Hello world',
+      zhText: '',
+      words: <TapPictureWord>[
+        TapPictureWord(
+          text: 'Hello',
+          meaningZh: '你好',
+          audioUrl: '',
+          box: TapWordBox(x: 0, y: 0, w: 0.1, h: 0.1),
+        ),
+        TapPictureWord(
+          text: 'world!',
+          meaningZh: '世界',
+          audioUrl: '',
+          box: TapWordBox(x: 0.2, y: 0, w: 0.1, h: 0.1),
+        ),
+      ],
+      wordTimings: <TapWordTiming>[
+        TapWordTiming(text: 'Hello', start: 0, duration: 0.2),
+        TapWordTiming(text: 'world', start: 0.3, duration: 0.3),
+      ],
+    );
+    expect(TapKaraokeClock.wordIndexForTiming(page, 1), 1);
   });
 }

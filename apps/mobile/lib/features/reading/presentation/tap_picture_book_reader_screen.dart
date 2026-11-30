@@ -4,10 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/tap_picture_book.dart';
 
+enum _TapAudioKind { idle, englishPage, chinesePage, word }
+
+/// Karaoke-first TapBook reader: caption words highlight by audio clock.
+/// Canvas OCR hotspots are optional secondary (toggle「点词」).
 class TapPictureBookReaderScreen extends ConsumerStatefulWidget {
   const TapPictureBookReaderScreen({required this.bookId, super.key});
 
@@ -24,23 +29,79 @@ class _TapPictureBookReaderScreenState
   String? _error;
   bool _loading = true;
   int _pageIndex = 0;
-  TapPictureWord? _activeWord;
+  int _karaokeIndex = -1;
+  TapPictureWord? _activeHotspotWord;
+  bool _hotspotMode = false;
+  bool _playing = false;
+  _TapAudioKind _audioKind = _TapAudioKind.idle;
   late final PageController _pageController;
   late final Player _player;
+  StreamSubscription<Duration>? _positionSub;
+  StreamSubscription<bool>? _playingSub;
+  StreamSubscription<bool>? _completedSub;
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
     _player = Player();
+    _positionSub = _player.stream.position.listen(_onPosition);
+    _playingSub = _player.stream.playing.listen((bool value) {
+      if (!mounted) return;
+      setState(() => _playing = value);
+    });
+    _completedSub = _player.stream.completed.listen((bool done) {
+      if (!done || !mounted) return;
+      setState(() {
+        _karaokeIndex = -1;
+        _activeHotspotWord = null;
+        _audioKind = _TapAudioKind.idle;
+      });
+    });
     unawaited(_load());
   }
 
   @override
   void dispose() {
+    unawaited(_positionSub?.cancel());
+    unawaited(_playingSub?.cancel());
+    unawaited(_completedSub?.cancel());
     unawaited(_player.dispose());
     _pageController.dispose();
     super.dispose();
+  }
+
+  void _onPosition(Duration position) {
+    if (!mounted) return;
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
+    if (_audioKind != _TapAudioKind.englishPage) return;
+    final TapPicturePage page =
+        book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    int next = -1;
+    if (page.wordTimings.isNotEmpty) {
+      next = TapKaraokeClock.timingIndexAt(
+        page.wordTimings,
+        position.inMilliseconds / 1000.0,
+      );
+    } else {
+      final List<String> tokens = TapKaraokeClock.captionTokens(page);
+      next = TapKaraokeClock.proportionalIndex(
+        tokens: tokens,
+        position: position,
+        total: _player.state.duration,
+      );
+    }
+    if (next == _karaokeIndex) return;
+    TapPictureWord? glow;
+    final int wordIdx = TapKaraokeClock.wordIndexForTiming(page, next);
+    if (wordIdx >= 0 && wordIdx < page.words.length) {
+      glow = page.words[wordIdx];
+    }
+    setState(() {
+      _karaokeIndex = next;
+      _activeHotspotWord = glow;
+    });
   }
 
   Future<void> _load() async {
@@ -60,9 +121,14 @@ class _TapPictureBookReaderScreenState
         });
         return;
       }
+      final TapPictureBookMedia book = TapPictureBookMedia.fromJson(raw);
       setState(() {
-        _book = TapPictureBookMedia.fromJson(raw);
+        _book = book;
         _loading = false;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _prefetchOpenAssets(book);
       });
     } catch (error) {
       if (!mounted) return;
@@ -73,51 +139,115 @@ class _TapPictureBookReaderScreenState
     }
   }
 
-  Future<void> _playUrl(String url, {TapPictureWord? word}) async {
+  /// Easy-win open speed: precache first page image (+ next) and warm EN audio.
+  void _prefetchOpenAssets(TapPictureBookMedia book) {
+    if (book.pages.isEmpty) return;
+    final TapPicturePage first = book.pages.first;
+    if (first.imageUrl.isNotEmpty) {
+      unawaited(precacheImage(NetworkImage(first.imageUrl), context));
+    }
+    if (book.pages.length > 1 && book.pages[1].imageUrl.isNotEmpty) {
+      unawaited(precacheImage(NetworkImage(book.pages[1].imageUrl), context));
+    }
+    final String en = first.englishAudioUrl.trim();
+    if (en.isNotEmpty) {
+      // Warm decoder without autoplay; first user/page play reuses buffer.
+      unawaited(_player.open(Media(en), play: false));
+    }
+  }
+
+  void _prefetchPage(TapPicturePage page) {
+    if (page.imageUrl.isNotEmpty && mounted) {
+      unawaited(precacheImage(NetworkImage(page.imageUrl), context));
+    }
+  }
+
+  Future<void> _playUrl(
+    String url, {
+    required _TapAudioKind kind,
+    TapPictureWord? word,
+  }) async {
     if (url.isEmpty) return;
-    setState(() => _activeWord = word);
+    setState(() {
+      _audioKind = kind;
+      _karaokeIndex = -1;
+      _activeHotspotWord = word;
+    });
     await _player.open(Media(url), play: true);
   }
 
   Future<void> _playSentenceKaraoke(TapPicturePage page) async {
     final String en = page.englishAudioUrl.trim();
     if (en.isNotEmpty) {
-      await _playUrl(en);
+      await _playUrl(en, kind: _TapAudioKind.englishPage);
       return;
     }
     final String zh = page.chineseAudioUrl.trim();
     if (zh.isNotEmpty) {
-      await _playUrl(zh);
+      await _playUrl(zh, kind: _TapAudioKind.chinesePage);
     }
   }
 
   Future<void> _playWord(TapPictureWord word) async {
     final String url = word.audioUrl;
     if (url.isEmpty) return;
-    await _playUrl(url, word: word);
+    await _playUrl(url, kind: _TapAudioKind.word, word: word);
+  }
+
+  Future<void> _playCaptionWord(TapPicturePage page, int tokenIndex) async {
+    if (tokenIndex < 0) return;
+    // Prefer matching OCR word audio when available.
+    if (tokenIndex < page.words.length) {
+      final TapPictureWord word = page.words[tokenIndex];
+      if (word.audioUrl.isNotEmpty) {
+        await _playWord(word);
+        return;
+      }
+    }
+    if (page.wordTimings.isNotEmpty &&
+        tokenIndex < page.wordTimings.length &&
+        page.englishAudioUrl.isNotEmpty) {
+      final TapWordTiming timing = page.wordTimings[tokenIndex];
+      setState(() {
+        _audioKind = _TapAudioKind.englishPage;
+        _karaokeIndex = tokenIndex;
+        final int wi = TapKaraokeClock.wordIndexForTiming(page, tokenIndex);
+        _activeHotspotWord =
+            wi >= 0 && wi < page.words.length ? page.words[wi] : null;
+      });
+      await _player.open(Media(page.englishAudioUrl), play: true);
+      try {
+        await _player.seek(
+          Duration(milliseconds: (timing.start * 1000).round()),
+        );
+      } catch (_) {}
+      return;
+    }
+    await _playSentenceKaraoke(page);
   }
 
   void _onPageTap(TapPicturePage page, Offset local, Size frameSize) {
+    if (_hotspotMode) {
+      final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
+        words: page.words,
+        point: OffsetLike(local.dx, local.dy),
+        frameWidth: frameSize.width,
+        frameHeight: frameSize.height,
+      );
+      if (hit != null) {
+        unawaited(_playWord(hit));
+        return;
+      }
+    }
     final bool hasSentence =
         page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
     if (hasSentence) {
       unawaited(_playSentenceKaraoke(page));
-      return;
-    }
-    final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
-      words: page.words,
-      point: OffsetLike(local.dx, local.dy),
-      frameWidth: frameSize.width,
-      frameHeight: frameSize.height,
-    );
-    if (hit != null) {
-      unawaited(_playWord(hit));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
@@ -127,12 +257,24 @@ class _TapPictureBookReaderScreenState
           _book?.title.isNotEmpty == true ? _book!.title : '互动点读',
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
+        actions: <Widget>[
+          IconButton(
+            tooltip: _hotspotMode ? '关闭画布点词' : '开启画布点词（次要）',
+            onPressed: () => setState(() => _hotspotMode = !_hotspotMode),
+            icon: Icon(
+              _hotspotMode ? Icons.touch_app : Icons.touch_app_outlined,
+              color: _hotspotMode
+                  ? AppDesignTokens.navAccent
+                  : AppDesignTokens.textSecondary,
+            ),
+          ),
+        ],
       ),
-      body: _buildBody(scheme),
+      body: _buildBody(),
     );
   }
 
-  Widget _buildBody(ColorScheme scheme) {
+  Widget _buildBody() {
     if (_loading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -157,7 +299,8 @@ class _TapPictureBookReaderScreenState
         ),
       );
     }
-  final TapPicturePage current = book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    final TapPicturePage current =
+        book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
     return Column(
       children: <Widget>[
         Expanded(
@@ -167,9 +310,15 @@ class _TapPictureBookReaderScreenState
             onPageChanged: (int i) {
               setState(() {
                 _pageIndex = i;
-                _activeWord = null;
+                _karaokeIndex = -1;
+                _activeHotspotWord = null;
+                _audioKind = _TapAudioKind.idle;
               });
               final TapPicturePage page = book.pages[i];
+              _prefetchPage(page);
+              if (i + 1 < book.pages.length) {
+                _prefetchPage(book.pages[i + 1]);
+              }
               if (page.englishAudioUrl.isNotEmpty ||
                   page.chineseAudioUrl.isNotEmpty) {
                 unawaited(_playSentenceKaraoke(page));
@@ -179,16 +328,22 @@ class _TapPictureBookReaderScreenState
               final TapPicturePage page = book.pages[index];
               return _PageCanvas(
                 page: page,
-                activeWord: index == _pageIndex ? _activeWord : null,
-                onTapAt: (Offset local, Size size) => _onPageTap(page, local, size),
+                activeWord: index == _pageIndex ? _activeHotspotWord : null,
+                hotspotMode: _hotspotMode,
+                onTapAt: (Offset local, Size size) =>
+                    _onPageTap(page, local, size),
               );
             },
           ),
         ),
         _CaptionBar(
           page: current,
-          activeWord: _activeWord,
+          karaokeIndex: _karaokeIndex,
+          playing: _playing && _audioKind == _TapAudioKind.englishPage,
+          hotspotMode: _hotspotMode,
           onPlaySentence: () => unawaited(_playSentenceKaraoke(current)),
+          onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
+          onToggleHotspot: () => setState(() => _hotspotMode = !_hotspotMode),
         ),
         SafeArea(
           top: false,
@@ -224,11 +379,13 @@ class _PageCanvas extends StatelessWidget {
   const _PageCanvas({
     required this.page,
     required this.activeWord,
+    required this.hotspotMode,
     required this.onTapAt,
   });
 
   final TapPicturePage page;
   final TapPictureWord? activeWord;
+  final bool hotspotMode;
   final void Function(Offset local, Size frameSize) onTapAt;
 
   @override
@@ -242,7 +399,8 @@ class _PageCanvas extends StatelessWidget {
               aspectRatio: 3 / 4,
               child: GestureDetector(
                 onTapUp: (TapUpDetails details) {
-                  final RenderBox? box = context.findRenderObject() as RenderBox?;
+                  final RenderBox? box =
+                      context.findRenderObject() as RenderBox?;
                   if (box == null) return;
                   onTapAt(details.localPosition, box.size);
                 },
@@ -278,8 +436,35 @@ class _PageCanvas extends StatelessWidget {
                         child: CustomPaint(
                           painter: _WordHighlightPainter(
                             word: activeWord!,
-                            color: AppDesignTokens.primaryBlue
-                                .withValues(alpha: 0.35),
+                            color: AppDesignTokens.brandGreen
+                                .withValues(alpha: 0.32),
+                          ),
+                        ),
+                      ),
+                    if (hotspotMode)
+                      Positioned(
+                        right: 10,
+                        top: 10,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppDesignTokens.appWhite
+                                .withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: AppDesignTokens.borderGray,
+                            ),
+                          ),
+                          child: Text(
+                            '点词',
+                            style: TextStyle(
+                              color: AppDesignTokens.navAccent,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
@@ -319,28 +504,32 @@ class _WordHighlightPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _WordHighlightPainter oldDelegate) =>
-      oldDelegate.word != word;
+      oldDelegate.word != word || oldDelegate.color != color;
 }
 
 class _CaptionBar extends StatelessWidget {
   const _CaptionBar({
     required this.page,
-    required this.activeWord,
+    required this.karaokeIndex,
+    required this.playing,
+    required this.hotspotMode,
     required this.onPlaySentence,
+    required this.onTapWord,
+    required this.onToggleHotspot,
   });
 
   final TapPicturePage page;
-  final TapPictureWord? activeWord;
+  final int karaokeIndex;
+  final bool playing;
+  final bool hotspotMode;
   final VoidCallback onPlaySentence;
+  final ValueChanged<int> onTapWord;
+  final VoidCallback onToggleHotspot;
 
   @override
   Widget build(BuildContext context) {
-    final String zh = activeWord?.meaningZh.isNotEmpty == true
-        ? activeWord!.meaningZh
-        : page.zhText;
-    final String en = activeWord?.text.isNotEmpty == true
-        ? activeWord!.text
-        : page.enText;
+    final List<String> tokens = TapKaraokeClock.captionTokens(page);
+    final String zh = page.zhText;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -355,7 +544,7 @@ class _CaptionBar extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                '整句朗读',
+                playing ? '跟读高亮' : '字幕点读',
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,
                   fontWeight: FontWeight.w700,
@@ -363,6 +552,25 @@ class _CaptionBar extends StatelessWidget {
                 ),
               ),
               const Spacer(),
+              TextButton.icon(
+                onPressed: onToggleHotspot,
+                icon: Icon(
+                  hotspotMode ? Icons.touch_app : Icons.touch_app_outlined,
+                  size: 16,
+                  color: hotspotMode
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.textSecondary,
+                ),
+                label: Text(
+                  hotspotMode ? '点词开' : '点词',
+                  style: TextStyle(
+                    color: hotspotMode
+                        ? AppDesignTokens.navAccent
+                        : AppDesignTokens.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
               IconButton(
                 tooltip: '朗读本页',
                 onPressed: onPlaySentence,
@@ -373,9 +581,22 @@ class _CaptionBar extends StatelessWidget {
               ),
             ],
           ),
-          if (en.isNotEmpty)
+          if (tokens.isNotEmpty)
+            Wrap(
+              spacing: 2,
+              runSpacing: 4,
+              children: <Widget>[
+                for (int i = 0; i < tokens.length; i++)
+                  _KaraokeWordChip(
+                    text: tokens[i],
+                    highlighted: karaokeIndex == i,
+                    onTap: () => onTapWord(i),
+                  ),
+              ],
+            )
+          else if (page.enText.isNotEmpty)
             Text(
-              en,
+              page.enText,
               style: TextStyle(
                 color: AppDesignTokens.textPrimary,
                 fontSize: 15,
@@ -383,7 +604,7 @@ class _CaptionBar extends StatelessWidget {
               ),
             ),
           if (zh.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               zh,
               style: TextStyle(
@@ -394,6 +615,43 @@ class _CaptionBar extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _KaraokeWordChip extends StatelessWidget {
+  const _KaraokeWordChip({
+    required this.text,
+    required this.highlighted,
+    required this.onTap,
+  });
+
+  final String text;
+  final bool highlighted;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color wordColor = SubtitleWordHighlightStyle.textColor(
+      '绿色填充',
+      highlighted: highlighted,
+      fallback: AppDesignTokens.textPrimary,
+    );
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: wordColor,
+            fontSize: 16,
+            height: 1.3,
+            fontWeight: highlighted ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
       ),
     );
   }

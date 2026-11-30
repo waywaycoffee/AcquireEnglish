@@ -1,4 +1,8 @@
-"""Tap-to-read picture books (TapBook pipeline output on ECS)."""
+"""Picture-book karaoke readers (TapBook pipeline output on ECS).
+
+Serves page images + English/Chinese narration URLs + wordTimings for
+caption highlight. OCR word boxes remain in book.json for optional hotspot mode.
+"""
 
 from __future__ import annotations
 

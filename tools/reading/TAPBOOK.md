@@ -1,13 +1,15 @@
 # TapBook 点读绘本（5060 Ti 本机构建 → ECS）
 
-> **边界**：TapBook = **PDF 画布词框点读**。课文/短文的**句子文本点读**走独立内核 [NCE_PLAYER.md](../NCE_PLAYER.md)（EchoFlow / nce-flow），二者并存、勿合并成一个巨型模块。
+> **边界**：TapBook = **绘本页 + Edge TTS `wordTimings` 字幕卡拉OK**（主交互）。课文/短文的**句子文本点读**走独立内核 [NCE_PLAYER.md](../NCE_PLAYER.md)（EchoFlow / nce-flow），二者并存、勿合并成一个巨型模块。
 
 上游仓库已 vendored 到 [`tools/tapbook/`](../tapbook/)（[chaogevision/tapbook](https://github.com/chaogevision/tapbook)，**PolyForm Noncommercial**）。AcquireEnglish 不内嵌 TapBook Web 阅读器，而是：
 
-1. 在本机用 TapBook 脚本/Agent Skill 把 **PDF → 页面图 + OCR 词框 + Edge TTS 音频**；
+1. 在本机用 TapBook 脚本/Agent Skill 把 **PDF → 页面图 + OCR 词框 + Edge TTS 音频 + `wordTimings`**；
 2. 用下方脚本整理为 `media/reading/tapbooks/{book_id}/`；
 3. ECS API `/api/reading/tapbooks` 下发带绝对 URL 的 `book.json`；
-4. App：**阅读 → 更多 → 互动点读绘本**（`/reading/tapbooks`）。
+4. App：**阅读 → 更多 → 互动点读绘本**（`/reading/tapbooks`）→ 原生 Flutter 阅读器卡拉OK字幕。
+>
+> App 主路径：整页/整句朗读 + 底部字幕按音频时钟高亮。OCR 画布词框点读为**可选次要**模式（阅读器「点词」开关），不再作为默认 UX。
 
 音视频 **不进 APK**，走 OSS/ECS 公共媒体路径（与 K12 教材相同约定）。
 
