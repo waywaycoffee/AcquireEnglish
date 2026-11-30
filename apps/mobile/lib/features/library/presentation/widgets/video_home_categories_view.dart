@@ -164,6 +164,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     this.onOpenFiles,
     this.onOpenVip,
     this.onOpenChannel,
+    this.onOpenFunDub,
     super.key,
   });
 
@@ -179,6 +180,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
 
   /// `bilibili` | `youtube`.
   final ValueChanged<String>? onOpenChannel;
+
+  /// 趣配音 · DubClip hub.
+  final VoidCallback? onOpenFunDub;
 
   List<LibraryCourseData> _librarySlice() {
     if (courses.isEmpty) {
@@ -238,8 +242,13 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             onOpenShelfHub: onOpenShelves,
             onBilibili: () => onOpenChannel?.call('bilibili'),
             onYoutube: () => onOpenChannel?.call('youtube'),
+            onOpenFunDub: onOpenFunDub,
           ),
           const SizedBox(height: 12),
+          if (onOpenFunDub != null) ...<Widget>[
+            _FunDubEntryCard(onTap: onOpenFunDub!),
+            const SizedBox(height: 12),
+          ],
           _VipStrip(onTap: onOpenVip),
           const SizedBox(height: 18),
           _SectionHeader(
@@ -642,12 +651,14 @@ class _ChannelStrip extends StatelessWidget {
     required this.onOpenShelfHub,
     required this.onBilibili,
     required this.onYoutube,
+    this.onOpenFunDub,
   });
 
   /// 频道书架 › — opens the legacy shelf hub (not the active 「精选」 tab).
   final VoidCallback onOpenShelfHub;
   final VoidCallback onBilibili;
   final VoidCallback onYoutube;
+  final VoidCallback? onOpenFunDub;
 
   @override
   Widget build(BuildContext context) {
@@ -686,6 +697,10 @@ class _ChannelStrip extends StatelessWidget {
           style: TextStyle(color: AppDesignTokens.textSecondary),
         ),
         item('YouTube', onYoutube),
+        if (onOpenFunDub != null) ...<Widget>[
+          dot(),
+          item('趣配音', onOpenFunDub!),
+        ],
         const Spacer(),
         InkWell(
           onTap: onOpenShelfHub,
@@ -702,6 +717,79 @@ class _ChannelStrip extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Home-row CTA for 趣配音 (watched-video clip hub).
+class _FunDubEntryCard extends StatelessWidget {
+  const _FunDubEntryCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Row(
+            children: <Widget>[
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.skyLight,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Icon(
+                    Icons.mic_none_rounded,
+                    color: AppDesignTokens.primaryBlueDark,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      '趣配音',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '爱快英语 · 1–3 分钟片段跟读 · 完成可分享朋友圈',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: AppDesignTokens.navAccent,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

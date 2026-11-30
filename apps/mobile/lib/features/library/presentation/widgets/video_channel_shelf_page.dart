@@ -90,7 +90,7 @@ class VideoChannelShelfPage extends ConsumerWidget {
               ),
               if (onOpenDubbing != null)
                 _ChannelPill(
-                  label: '配音',
+                  label: '趣配音',
                   icon: Icons.mic_none_rounded,
                   accent: accent,
                   onTap: onOpenDubbing!,

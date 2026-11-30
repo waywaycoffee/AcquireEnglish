@@ -32,7 +32,7 @@ class DubClipHub extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: <Widget>[
         Text(
-          '配音练习',
+          '趣配音',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w900,
@@ -41,7 +41,7 @@ class DubClipHub extends ConsumerWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '从你看过的视频里自动切出 1–3 分钟片段；配音使用人声分离伴奏，完成后可分享到朋友圈。',
+          '爱快英语 · 从你看过的视频切出 1–3 分钟片段；人声分离伴奏，完成后可分享朋友圈。',
           style: TextStyle(
             fontSize: 13,
             height: 1.4,

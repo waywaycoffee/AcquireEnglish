@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../authentication/presentation/auth_session.dart';
 import '../../../membership/presentation/video_member_feature_shield.dart';
+import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../community/data/community_models.dart';
 import '../../../home/presentation/learning_dashboard_provider.dart';
 import '../../../home/presentation/read_aloud_report_provider.dart';
@@ -204,6 +205,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
   /// Hide mode: only reveal after a new attempt in this hide session.
   bool _hideRevealThisRound = false;
   bool _dubTakeSaved = false;
+  bool _offeredMomentsThisTake = false;
   bool? _hasSavedCurrentTake;
   DateTime? _takeCreatedAt;
   String? _readAloudAttemptId;
@@ -248,6 +250,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
       _peekHiddenSentence = false;
       _hideRevealThisRound = false;
       _dubTakeSaved = false;
+      _offeredMomentsThisTake = false;
       _hasSavedCurrentTake = null;
     }
     final String? nextKey = _targetKey(widget.assessmentTarget);
@@ -972,9 +975,81 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
     } finally {
       if (mounted && !_resourcesReleased) {
         setState(() => _voiceBusy = false);
+        if (_dubTakeSaved &&
+            !_offeredMomentsThisTake &&
+            widget.onExportShareRequested != null) {
+          _offeredMomentsThisTake = true;
+          unawaited(_offerMomentsShareAfterDubComplete());
+        }
       } else {
         _voiceBusy = false;
       }
+    }
+  }
+
+  Future<void> _offerMomentsShareAfterDubComplete() async {
+    if (!mounted || widget.onExportShareRequested == null) {
+      return;
+    }
+    final bool? shareToMoments = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  '配音完成',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '爱快英语 · 导出本条配音视频并分享到微信朋友圈，可领取积分（每日上限）。',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.brandGreen,
+                    foregroundColor: AppDesignTokens.onAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  icon: const Icon(Icons.share_rounded),
+                  label: const Text('分享朋友圈'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text(
+                    '稍后再说',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (shareToMoments == true && mounted) {
+      await widget.onExportShareRequested!(fullEpisode: false);
     }
   }
 
@@ -1542,7 +1617,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                                 ),
                               ),
                         icon: const Icon(Icons.share_rounded, size: 18),
-                        label: const Text('分享本句'),
+                        label: const Text('分享朋友圈'),
                       ),
                     if (widget.onExportShareRequested != null)
                       TextButton(
@@ -1552,7 +1627,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                         onPressed: () => unawaited(
                           widget.onExportShareRequested!(fullEpisode: true),
                         ),
-                        child: const Text('分享整段配音'),
+                        child: const Text('整段分享朋友圈'),
                       ),
                     if (widget.onOpenFullDialog != null)
                       TextButton(
@@ -1580,7 +1655,7 @@ class _StudyShadowingTabState extends ConsumerState<StudyShadowingTab> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '配音回放会压低原声并叠你的录音；可分享到社区练习流。',
+                  '配音回放会压低原声并叠你的录音；完成后可分享朋友圈或发布到社区。',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 11, color: shell.textMuted),
                 ),

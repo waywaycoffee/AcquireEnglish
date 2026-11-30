@@ -843,6 +843,47 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                   ),
                                 ),
                               ),
+                              const SizedBox(height: 10),
+                              InkWell(
+                                onTap: () =>
+                                    context.push('/library?tab=dubbing'),
+                                borderRadius: BorderRadius.circular(14),
+                                child: Container(
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: surface,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: AppDesignTokens.borderGray,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Icon(
+                                        Icons.mic_none_rounded,
+                                        size: 26,
+                                        color: accent,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: <Widget>[
+                                            text('趣配音', 15, bold: true),
+                                            text(
+                                              '爱快英语 · 视频跟读 · 分享朋友圈',
+                                              11,
+                                              color: muted,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Icon(Icons.chevron_right, color: accent),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),

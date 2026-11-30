@@ -81,7 +81,7 @@ class VideoChannelTabs extends StatelessWidget {
                     accent,
                   ),
                   if (showDubbing)
-                    _extraItem(LibraryShelfTab.dubbing, '配音', accent),
+                    _extraItem(LibraryShelfTab.dubbing, '趣配音', accent),
                 ];
               },
             ),
