@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 
@@ -16,11 +17,13 @@ import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/word_guard_td.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
 
-/// In-battle screen: barrier HP + listen-and-pick quiz (placeholder forest art).
+/// Real-time lane TD: monsters leave 词汇之门; floating answers fire pet skills.
+/// Quiz never pauses the match — chips sit on the battlefield.
 class WordGuardPlayScreen extends ConsumerStatefulWidget {
   const WordGuardPlayScreen({
     this.forcedDeck,
@@ -28,43 +31,72 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
     super.key,
   });
 
-  /// When set (e.g. 复盘错题), skip pool loading and use this deck.
   final List<WordGuardCard>? forcedDeck;
   final String bookTitle;
 
   static const int defaultWordCount = 12;
   static const int barrierMax = 100;
-  static const int wrongPenalty = 10;
+  static const int breachPenalty = 18;
 
   @override
   ConsumerState<WordGuardPlayScreen> createState() =>
       _WordGuardPlayScreenState();
 }
 
-class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
+class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
+    with SingleTickerProviderStateMixin {
   final Random _rng = Random();
+  late final Ticker _ticker;
+
   List<WordGuardCard> _deck = <WordGuardCard>[];
-  List<String> _options = <String>[];
-  int _index = 0;
+  int _spawnIndex = 0;
+  int _clearedWords = 0;
   int _correct = 0;
+  int _streak = 0;
   int _barrier = WordGuardPlayScreen.barrierMax;
-  int _laneProgress = 0; // 0..5 — monsters advancing
-  final List<WordGuardCard> _wrong = <WordGuardCard>[];
   String _bookTitle = '';
   String? _loadError;
   bool _loading = true;
+  bool _finished = false;
   bool _speaking = false;
-  bool _answering = false;
+  bool _picking = false;
   String? _picked;
   bool _pickedCorrect = false;
+  List<String> _options = <String>[];
 
-  WordGuardCard? get _current =>
-      _deck.isEmpty || _index >= _deck.length ? null : _deck[_index];
+  final List<WordGuardMonster> _monsters = <WordGuardMonster>[];
+  final List<WordGuardProjectile> _shots = <WordGuardProjectile>[];
+  Duration _lastTick = Duration.zero;
+  double _spawnCooldown = 0.6;
+  int _idSeq = 0;
+  String? _fxText;
+  Color _fxColor = AppDesignTokens.brandGreen;
+
+  WordGuardMonster? get _focusMonster {
+    final List<WordGuardMonster> alive = _monsters
+        .where((WordGuardMonster m) => !m.dead && !m.answered)
+        .toList(growable: false);
+    if (alive.isEmpty) return null;
+    alive.sort(
+      (WordGuardMonster a, WordGuardMonster b) =>
+          b.progress.compareTo(a.progress),
+    );
+    return alive.first;
+  }
+
+  WordGuardPetStage get _stage => stageForStreak(_streak);
 
   @override
   void initState() {
     super.initState();
+    _ticker = createTicker(_onTick)..start();
     unawaited(_bootstrap());
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
   }
 
   Future<void> _bootstrap() async {
@@ -76,9 +108,8 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         _deck = deck;
         _bookTitle = widget.bookTitle.isEmpty ? '错题复盘' : widget.bookTitle;
         _loading = false;
-        _options = _buildOptions(_deck.first.lemma);
       });
-      unawaited(_speakCurrent());
+      _spawnNext(force: true);
       return;
     }
 
@@ -131,11 +162,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
       _deck = deck;
       _loading = false;
       _loadError = deck.length < 4 ? '词太少，请先选词书或收藏单词' : null;
-      if (_loadError == null) {
-        _options = _buildOptions(deck.first.lemma);
-      }
     });
-    if (_loadError == null) unawaited(_speakCurrent());
+    if (_loadError == null) {
+      _spawnNext(force: true);
+    }
   }
 
   List<WordGuardCard> _fallbackDeck() {
@@ -170,7 +200,6 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
       if (opts.length >= 4) break;
       opts.add(w);
     }
-    // Pad with near-miss distractors if pool is tiny.
     for (final String pad in <String>[
       '${target}s',
       '${target}ed',
@@ -184,82 +213,249 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
     return list.take(4).toList(growable: false);
   }
 
-  Future<void> _speakCurrent() async {
-    final WordGuardCard? card = _current;
-    if (card == null || _speaking) return;
+  void _refreshOptionsForFocus() {
+    final WordGuardMonster? m = _focusMonster;
+    if (m == null) {
+      _options = <String>[];
+      return;
+    }
+    if (_picking && _picked != null) return;
+    _options = _buildOptions(m.card.lemma);
+  }
+
+  void _spawnNext({bool force = false}) {
+    if (_finished || _spawnIndex >= _deck.length) return;
+    final int unanswered =
+        _monsters.where((WordGuardMonster m) => !m.dead && !m.answered).length;
+    if (!force && unanswered >= 2) return;
+
+    final WordGuardCard card = _deck[_spawnIndex++];
+    final double speed = 0.038 + _rng.nextDouble() * 0.02 + (_spawnIndex * 0.002);
+    _monsters.add(
+      WordGuardMonster(
+        id: 'm${_idSeq++}',
+        card: card,
+        speed: speed.clamp(0.035, 0.09),
+        hp: 1,
+        maxHp: 1,
+      ),
+    );
+    _spawnCooldown = 1.8 + _rng.nextDouble() * 1.2;
+    _refreshOptionsForFocus();
+    unawaited(_speakFocus());
+  }
+
+  Future<void> _speakFocus() async {
+    final WordGuardMonster? m = _focusMonster;
+    if (m == null || _speaking) return;
     setState(() => _speaking = true);
     try {
       await ref.read(wordPronunciationServiceProvider).speak(
-            card.lemma,
-            recordedUrl: card.audioUrl.isEmpty ? null : card.audioUrl,
+            m.card.lemma,
+            recordedUrl: m.card.audioUrl.isEmpty ? null : m.card.audioUrl,
             forceCloud: true,
           );
-    } catch (_) {
-      // Best-effort TTS; quiz still playable silently.
-    }
+    } catch (_) {}
     if (mounted) setState(() => _speaking = false);
   }
 
-  Future<void> _onPick(String option) async {
-    if (_answering || _current == null) return;
-    final WordGuardCard card = _current!;
-    final bool ok =
-        option.trim().toLowerCase() == card.lemma.trim().toLowerCase();
+  void _onTick(Duration elapsed) {
+    if (_loading || _loadError != null || _finished) return;
+    final Duration delta = elapsed - _lastTick;
+    _lastTick = elapsed;
+    final double dt = (delta.inMicroseconds / 1e6).clamp(0.0, 0.05);
+    if (dt <= 0) return;
+
+    bool dirty = false;
+
+    _spawnCooldown -= dt;
+    if (_spawnCooldown <= 0) {
+      _spawnNext();
+      dirty = true;
+    }
+
+    for (final WordGuardMonster m in List<WordGuardMonster>.from(_monsters)) {
+      if (m.dead) continue;
+      m.progress += m.speed * dt;
+      if (m.progress >= 1.0) {
+        m.progress = 1.0;
+        unawaited(_onBreach(m));
+        dirty = true;
+      } else {
+        dirty = true;
+      }
+    }
+
+      for (final WordGuardProjectile p in List<WordGuardProjectile>.from(_shots)) {
+      p.t += dt * 2.8;
+      if (p.t >= 1.0) {
+        final WordGuardMonster? target = _monsterById(p.targetId);
+        if (target != null && !target.dead) {
+          target.hp -= p.power;
+          if (target.hp <= 0) {
+            target.hp = 0;
+            _clearedWords += 1;
+            _showFx('击败！', AppDesignTokens.brandGreen);
+          }
+        }
+        _shots.remove(p);
+        dirty = true;
+      } else {
+        dirty = true;
+      }
+    }
+
+    _monsters.removeWhere((WordGuardMonster m) => m.dead);
+
+    if (_spawnIndex >= _deck.length &&
+        _monsters.isEmpty &&
+        _shots.isEmpty &&
+        !_finished) {
+      _finish(cleared: _barrier > 0);
+      return;
+    }
+
+    if (dirty && mounted) setState(() {});
+  }
+
+  WordGuardMonster? _monsterById(String id) {
+    for (final WordGuardMonster m in _monsters) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  final List<WordGuardCard> _wrong = <WordGuardCard>[];
+
+  Future<void> _onBreach(WordGuardMonster m) async {
+    if (m.dead || m.answered) {
+      m.hp = 0;
+      return;
+    }
+    m.answered = true;
+    m.hp = 0;
+    final bool shielded = await ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .consumeItem(WordGuardItemId.shieldCharm);
+    if (!mounted || _finished) return;
     setState(() {
-      _answering = true;
+      _wrong.add(m.card);
+      _streak = 0;
+      if (!shielded) {
+        _barrier = (_barrier - WordGuardPlayScreen.breachPenalty)
+            .clamp(0, WordGuardPlayScreen.barrierMax);
+      }
+      _showFx(
+        shielded ? '护盾抵挡！' : '屏障受损！',
+        shielded ? AppDesignTokens.brandGreen : AppDesignTokens.dangerText,
+      );
+      _refreshOptionsForFocus();
+    });
+    unawaited(_gradeListen(m.card, good: false));
+    if (_barrier <= 0) {
+      _finish(cleared: false);
+    }
+  }
+
+  void _showFx(String text, Color color) {
+    _fxText = text;
+    _fxColor = color;
+    Future<void>.delayed(const Duration(milliseconds: 700), () {
+      if (!mounted) return;
+      if (_fxText == text) setState(() => _fxText = null);
+    });
+  }
+
+  Future<void> _onPick(String option) async {
+    if (_picking || _finished) return;
+    final WordGuardMonster? m = _focusMonster;
+    if (m == null) return;
+
+    final bool ok =
+        option.trim().toLowerCase() == m.card.lemma.trim().toLowerCase();
+    setState(() {
+      _picking = true;
       _picked = option;
       _pickedCorrect = ok;
     });
 
     if (ok) {
-      setState(() {
-        _correct += 1;
-        if (_laneProgress > 0) _laneProgress -= 1;
-      });
-      unawaited(_gradeListen(card, good: true));
+      m.answered = true;
+      m.speed = 0;
+      _correct += 1;
+      _streak += 1;
+      final WordGuardPetStage stage = _stage;
+      final int dmg = damageForStage(stage);
+      // Fire from equipped pet (left); if evolved also fire ally if unlocked.
+      _shots.add(
+        WordGuardProjectile(
+          id: 'p${_idSeq++}',
+          fromLeft: true,
+          targetId: m.id,
+          power: dmg,
+        ),
+      );
+      final WordGuardCollectiblesState bag =
+          ref.read(wordGuardCollectiblesProvider);
+      if (bag.unlockedPets.contains('mushScout') &&
+          stage != WordGuardPetStage.base) {
+        _shots.add(
+          WordGuardProjectile(
+            id: 'p${_idSeq++}',
+            fromLeft: false,
+            targetId: m.id,
+            power: 1,
+          ),
+        );
+      }
+      // Instant kill if damage enough (projectile still animates).
+      if (dmg >= m.hp) {
+        // wait for projectile hit for juice; mark answered already
+      }
+      _showFx(
+        stage == WordGuardPetStage.ultimate
+            ? '终极进化出击！'
+            : stage == WordGuardPetStage.evolved
+                ? '进化技能！'
+                : '命中！',
+        AppDesignTokens.brandGreen,
+      );
+      unawaited(_gradeListen(m.card, good: true));
     } else {
+      m.speed *= 1.55;
+      _streak = 0;
       final bool shielded = await ref
           .read(wordGuardCollectiblesProvider.notifier)
           .consumeItem(WordGuardItemId.shieldCharm);
       if (!mounted) return;
       setState(() {
-        _wrong.add(card);
         if (!shielded) {
-          _barrier = (_barrier - WordGuardPlayScreen.wrongPenalty)
-              .clamp(0, WordGuardPlayScreen.barrierMax);
-          _laneProgress = (_laneProgress + 1).clamp(0, 5);
+          _barrier = (_barrier - 8).clamp(0, WordGuardPlayScreen.barrierMax);
         }
-      });
-      if (shielded) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('护盾符抵消了一次答错')),
+        _showFx(
+          shielded ? '护盾挡下误答' : '加速冲刺！',
+          AppDesignTokens.dangerText,
         );
+      });
+      if (!shielded && !_wrong.any((WordGuardCard c) => c.lemma == m.card.lemma)) {
+        _wrong.add(m.card);
       }
-      unawaited(_gradeListen(card, good: false));
+      unawaited(_gradeListen(m.card, good: false));
+      if (_barrier <= 0) {
+        _finish(cleared: false);
+        return;
+      }
     }
 
-    await Future<void>.delayed(const Duration(milliseconds: 650));
-    if (!mounted) return;
-
-    if (_barrier <= 0) {
-      _finish(cleared: false);
-      return;
-    }
-
-    final int next = _index + 1;
-    if (next >= _deck.length) {
-      _finish(cleared: true);
-      return;
-    }
-
+    await Future<void>.delayed(const Duration(milliseconds: 380));
+    if (!mounted || _finished) return;
     setState(() {
-      _index = next;
-      _answering = false;
+      _picking = false;
       _picked = null;
       _pickedCorrect = false;
-      _options = _buildOptions(_deck[next].lemma);
+      _refreshOptionsForFocus();
     });
-    unawaited(_speakCurrent());
+    if (_focusMonster != null) unawaited(_speakFocus());
   }
 
   Future<void> _gradeListen(WordGuardCard card, {required bool good}) async {
@@ -290,6 +486,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   }
 
   void _finish({required bool cleared}) {
+    if (_finished) return;
+    _finished = true;
+    _ticker.stop();
     final WordGuardResult result = WordGuardResult(
       total: _deck.length,
       correctCount: _correct,
@@ -308,72 +507,93 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final WordGuardCollectiblesState bag =
+        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardPetDef pet = petDef(bag.equippedPet);
+    final WordGuardPetDef? ally = bag.unlockedPets.contains('mushScout')
+        ? petDef(WordGuardPetId.mushScout)
+        : null;
+    final WordGuardMonster? focus = _focusMonster;
+
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
-      appBar: AppBar(
-        backgroundColor: AppDesignTokens.softWhite,
-        foregroundColor: AppDesignTokens.textPrimary,
-        elevation: 0,
-        title: Text(
-          '单词守卫森林',
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            color: AppDesignTokens.textPrimary,
-          ),
-        ),
-        actions: <Widget>[
-          IconButton(
-            tooltip: '森林背包',
-            onPressed: () => unawaited(showWordGuardBagSheet(context)),
-            icon: const Icon(Icons.inventory_2_outlined),
-          ),
-        ],
-      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _loadError != null
               ? _ErrorBody(message: _loadError!)
-              : SafeArea(
-                  child: Column(
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              : Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    _Battlefield(
+                      monsters: _monsters,
+                      shots: _shots,
+                      pet: pet,
+                      ally: ally,
+                      stage: _stage,
+                      streak: _streak,
+                    ),
+                    SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
                         child: _HudBar(
                           barrier: _barrier,
                           barrierMax: WordGuardPlayScreen.barrierMax,
-                          index: _index,
+                          cleared: _clearedWords,
                           total: _deck.length,
-                          shields: ref
-                              .watch(wordGuardCollectiblesProvider)
-                              .itemCount(WordGuardItemId.shieldCharm),
+                          shields: bag.itemCount(WordGuardItemId.shieldCharm),
+                          streak: _streak,
+                          stage: _stage,
+                          onBack: () => Navigator.of(context).maybePop(),
+                          onBag: () =>
+                              unawaited(showWordGuardBagSheet(context)),
                         ),
                       ),
-                      Expanded(
-                        flex: 5,
-                        child: _ForestArena(
-                          laneProgress: _laneProgress,
-                          allyEmoji: petDef(
-                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
-                          ).emoji,
-                          allyName: petDef(
-                            ref.watch(wordGuardCollectiblesProvider).equippedPet,
-                          ).name,
+                    ),
+                    if (_fxText != null)
+                      Align(
+                        alignment: const Alignment(0, -0.15),
+                        child: IgnorePointer(
+                          child: AnimatedOpacity(
+                            opacity: 1,
+                            duration: const Duration(milliseconds: 120),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: _fxColor.withValues(alpha: 0.92),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                _fxText!,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                      Expanded(
-                        flex: 6,
-                        child: _QuizPanel(
+                    // Floating quiz — overlaid on battlefield, no modal interrupt.
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: SafeArea(
+                        child: _FloatingQuiz(
+                          glossHint: focus?.card.gloss ?? '',
                           options: _options,
                           speaking: _speaking,
                           picked: _picked,
                           pickedCorrect: _pickedCorrect,
-                          locked: _answering,
-                          onPlay: () => unawaited(_speakCurrent()),
+                          locked: _picking || focus == null,
+                          onPlay: () => unawaited(_speakFocus()),
                           onPick: (String o) => unawaited(_onPick(o)),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
     );
   }
@@ -383,241 +603,468 @@ class _HudBar extends StatelessWidget {
   const _HudBar({
     required this.barrier,
     required this.barrierMax,
-    required this.index,
+    required this.cleared,
     required this.total,
     required this.shields,
+    required this.streak,
+    required this.stage,
+    required this.onBack,
+    required this.onBag,
   });
 
   final int barrier;
   final int barrierMax;
-  final int index;
+  final int cleared;
   final int total;
   final int shields;
+  final int streak;
+  final WordGuardPetStage stage;
+  final VoidCallback onBack;
+  final VoidCallback onBag;
 
   @override
   Widget build(BuildContext context) {
     final double ratio = barrierMax <= 0 ? 0 : barrier / barrierMax;
-    return Row(
+    final String stageLabel = switch (stage) {
+      WordGuardPetStage.base => '萌宠',
+      WordGuardPetStage.evolved => '进化',
+      WordGuardPetStage.ultimate => '终极',
+    };
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
+        Row(
+          children: <Widget>[
+            IconButton(
+              onPressed: onBack,
+              icon: Icon(Icons.arrow_back_rounded,
+                  color: AppDesignTokens.textPrimary),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Icon(Icons.shield_moon_rounded,
-                      size: 18, color: AppDesignTokens.brandGreen),
-                  const SizedBox(width: 6),
                   Text(
-                    '森林屏障',
+                    '森林屏障  $barrier/$barrierMax',
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: AppDesignTokens.textPrimary,
+                      fontSize: 13,
                     ),
                   ),
-                  if (shields > 0) ...<Widget>[
-                    const SizedBox(width: 8),
-                    Text(
-                      '🛡×$shields',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: AppDesignTokens.textSecondary,
-                      ),
+                  const SizedBox(height: 4),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: ratio.clamp(0.0, 1.0),
+                      minHeight: 8,
+                      backgroundColor: AppDesignTokens.softGray,
+                      color: AppDesignTokens.brandGreen,
                     ),
-                  ],
+                  ),
                 ],
               ),
-              const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: LinearProgressIndicator(
-                  value: ratio.clamp(0.0, 1.0),
-                  minHeight: 10,
-                  backgroundColor: AppDesignTokens.softGray,
-                  color: AppDesignTokens.brandGreen,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '$barrier/$barrierMax',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppDesignTokens.textSecondary,
-                ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(width: 8),
+            _Chip(
+              text: '第 ${min(cleared + 1, total)}/$total 词',
+            ),
+            IconButton(
+              tooltip: '森林背包',
+              onPressed: onBag,
+              icon: Icon(Icons.inventory_2_outlined,
+                  color: AppDesignTokens.textPrimary),
+            ),
+          ],
         ),
-        const SizedBox(width: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Row(
-            children: <Widget>[
-              Icon(Icons.auto_awesome,
-                  size: 16, color: AppDesignTokens.yellow),
-              const SizedBox(width: 6),
-              Text(
-                '第 ${index + 1}/$total 词',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: AppDesignTokens.textPrimary,
+        Row(
+          children: <Widget>[
+            if (shields > 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 48),
+                child: Text(
+                  '🛡×$shields',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppDesignTokens.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
               ),
-            ],
-          ),
+            const Spacer(),
+            Text(
+              '连击 $streak · $stageLabel',
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: stage == WordGuardPetStage.base
+                    ? AppDesignTokens.textSecondary
+                    : AppDesignTokens.brandGreen,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
         ),
       ],
     );
   }
 }
 
-class _ForestArena extends StatelessWidget {
-  const _ForestArena({
-    required this.laneProgress,
-    required this.allyEmoji,
-    required this.allyName,
-  });
-
-  final int laneProgress;
-  final String allyEmoji;
-  final String allyName;
+class _Chip extends StatelessWidget {
+  const _Chip({required this.text});
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppDesignTokens.isDark
-                ? const <Color>[Color(0xFF1A2E24), Color(0xFF12181A)]
-                : const <Color>[Color(0xFFC8E6C9), Color(0xFFE8F5E9)],
-          ),
-          border: Border.all(color: AppDesignTokens.borderGray),
-        ),
-        child: Stack(
-          children: <Widget>[
-            Align(
-              alignment: const Alignment(0, -0.55),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    Icons.park_rounded,
-                    size: 36,
-                    color: AppDesignTokens.brandGreen,
-                  ),
-                  Text(
-                    '词汇之门',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 16,
-                      color: AppDesignTokens.textPrimary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Ally pedestal (left) — equipped pet from review collectibles.
-            Align(
-              alignment: const Alignment(-0.72, 0.55),
-              child: _Pedestal(
-                emoji: allyEmoji,
-                label: allyName,
-                hp: '120',
-                def: '35',
-              ),
-            ),
-            // Enemy pedestal (right)
-            Align(
-              alignment: const Alignment(0.72, 0.55),
-              child: _Pedestal(
-                emoji: '👾',
-                label: '臭臭怪',
-                hp: '110',
-                def: '30',
-              ),
-            ),
-            // Advancing slimes along the path
-            for (int i = 0; i < laneProgress; i++)
-              Align(
-                alignment: Alignment(-0.35 + i * 0.18, 0.05 + (i % 2) * 0.08),
-                child: Text(
-                  i.isEven ? '🌱' : '👾',
-                  style: const TextStyle(fontSize: 28),
-                ),
-              ),
-          ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontWeight: FontWeight.w800,
+          color: AppDesignTokens.textPrimary,
+          fontSize: 12,
         ),
       ),
     );
   }
 }
 
-class _Pedestal extends StatelessWidget {
-  const _Pedestal({
+class _Battlefield extends StatelessWidget {
+  const _Battlefield({
+    required this.monsters,
+    required this.shots,
+    required this.pet,
+    required this.ally,
+    required this.stage,
+    required this.streak,
+  });
+
+  final List<WordGuardMonster> monsters;
+  final List<WordGuardProjectile> shots;
+  final WordGuardPetDef pet;
+  final WordGuardPetDef? ally;
+  final WordGuardPetStage stage;
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = AppDesignTokens.isDark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: dark
+              ? const <Color>[Color(0xFF14261C), Color(0xFF0B1214)]
+              : const <Color>[Color(0xFF9CCC65), Color(0xFFC8E6C9), Color(0xFFE8F5E9)],
+        ),
+      ),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints c) {
+          final double w = c.maxWidth;
+          final double h = c.maxHeight;
+          final double laneTop = h * 0.18;
+          final double laneBottom = h * 0.62;
+          final double petY = h * 0.58;
+          final double scale = stage == WordGuardPetStage.ultimate
+              ? 1.35
+              : stage == WordGuardPetStage.evolved
+                  ? 1.18
+                  : 1.0;
+
+          return Stack(
+            children: <Widget>[
+              // Trees / atmosphere
+              Positioned(
+                top: h * 0.08,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: <Widget>[
+                    Icon(Icons.park, size: 42, color: Colors.green.shade800.withValues(alpha: 0.45)),
+                    Icon(Icons.park, size: 56, color: Colors.green.shade900.withValues(alpha: 0.4)),
+                    Icon(Icons.park, size: 42, color: Colors.green.shade800.withValues(alpha: 0.45)),
+                  ],
+                ),
+              ),
+              // Portal
+              Positioned(
+                top: h * 0.12,
+                left: w * 0.5 - 54,
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      width: 108,
+                      height: 88,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(54),
+                        border: Border.all(
+                          color: AppDesignTokens.brandGreen,
+                          width: 3,
+                        ),
+                        gradient: RadialGradient(
+                          colors: <Color>[
+                            AppDesignTokens.brandGreen.withValues(alpha: 0.55),
+                            Colors.transparent,
+                          ],
+                        ),
+                        boxShadow: <BoxShadow>[
+                          BoxShadow(
+                            color: AppDesignTokens.brandGreen.withValues(alpha: 0.35),
+                            blurRadius: 24,
+                            spreadRadius: 4,
+                          ),
+                        ],
+                      ),
+                      child: const Icon(Icons.auto_awesome, color: Colors.white70, size: 28),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '词汇之门',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                        color: dark ? Colors.white : const Color(0xFF1B5E20),
+                        shadows: const <Shadow>[
+                          Shadow(blurRadius: 6, color: Colors.black26),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Lane path
+              Positioned(
+                top: laneTop,
+                left: w * 0.5 - 28,
+                child: Container(
+                  width: 56,
+                  height: laneBottom - laneTop,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    color: Colors.brown.withValues(alpha: dark ? 0.25 : 0.18),
+                  ),
+                ),
+              ),
+              // Barrier line
+              Positioned(
+                top: laneBottom,
+                left: w * 0.2,
+                right: w * 0.2,
+                child: Container(
+                  height: 6,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: AppDesignTokens.brandGreen.withValues(alpha: 0.4),
+                        blurRadius: 12,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // Pets
+              Positioned(
+                left: w * 0.08,
+                top: petY,
+                child: _PetActor(
+                  emoji: pet.emoji,
+                  name: pet.name,
+                  scale: scale,
+                  glow: stage != WordGuardPetStage.base,
+                  streak: streak,
+                ),
+              ),
+              if (ally != null)
+                Positioned(
+                  right: w * 0.08,
+                  top: petY,
+                  child: _PetActor(
+                    emoji: ally!.emoji,
+                    name: ally!.name,
+                    scale: stage == WordGuardPetStage.base ? 1.0 : scale * 0.9,
+                    glow: stage == WordGuardPetStage.ultimate,
+                    streak: streak,
+                  ),
+                ),
+              // Monsters
+              for (final WordGuardMonster m in monsters)
+                if (!m.dead)
+                  Positioned(
+                    left: w * 0.5 - 28,
+                    top: laneTop + (laneBottom - laneTop) * m.progress - 8,
+                    child: _MonsterActor(
+                      emoji: '👾',
+                      lemmaHint: m.answered ? '' : '?',
+                      boosted: m.speed > 0.07,
+                    ),
+                  ),
+              // Projectiles
+              for (final WordGuardProjectile p in shots)
+                Builder(
+                  builder: (BuildContext context) {
+                    WordGuardMonster? target;
+                    for (final WordGuardMonster m in monsters) {
+                      if (m.id == p.targetId) {
+                        target = m;
+                        break;
+                      }
+                    }
+                    final double ty = target == null
+                        ? laneBottom
+                        : laneTop +
+                            (laneBottom - laneTop) * target.progress;
+                    final double sx = p.fromLeft ? w * 0.18 : w * 0.82;
+                    final double sy = petY + 24;
+                    final double ex = w * 0.5;
+                    final double x = sx + (ex - sx) * p.t;
+                    final double y = sy + (ty - sy) * p.t;
+                    return Positioned(
+                      left: x - 10,
+                      top: y - 10,
+                      child: Text(
+                        p.fromLeft ? '🔥' : '💫',
+                        style: const TextStyle(fontSize: 20),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PetActor extends StatelessWidget {
+  const _PetActor({
     required this.emoji,
-    required this.label,
-    required this.hp,
-    required this.def,
+    required this.name,
+    required this.scale,
+    required this.glow,
+    required this.streak,
   });
 
   final String emoji;
-  final String label;
-  final String hp;
-  final String def;
+  final String name;
+  final double scale;
+  final bool glow;
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.scale(
+      scale: scale,
+      child: Column(
+        children: <Widget>[
+          if (glow)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                streak >= 6 ? '终极' : '进化',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 10,
+                ),
+              ),
+            ),
+          Container(
+            width: 72,
+            height: 72,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppDesignTokens.appWhite.withValues(alpha: 0.9),
+              border: Border.all(
+                color: glow
+                    ? AppDesignTokens.brandGreen
+                    : AppDesignTokens.borderGray,
+                width: glow ? 3 : 1.5,
+              ),
+              boxShadow: glow
+                  ? <BoxShadow>[
+                      BoxShadow(
+                        color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
+                        blurRadius: 16,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Text(emoji, style: const TextStyle(fontSize: 36)),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            name,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 12,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MonsterActor extends StatelessWidget {
+  const _MonsterActor({
+    required this.emoji,
+    required this.lemmaHint,
+    required this.boosted,
+  });
+
+  final String emoji;
+  final String lemmaHint;
+  final bool boosted;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
+        if (lemmaHint.isNotEmpty)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: Colors.black54,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              lemmaHint,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+              ),
+            ),
+          ),
         Text(
-          'HP $hp  DEF $def',
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            color: AppDesignTokens.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Container(
-          width: 72,
-          height: 72,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: AppDesignTokens.toyCardShadow,
-          ),
-          child: Text(emoji, style: const TextStyle(fontSize: 34)),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            color: AppDesignTokens.textPrimary,
-          ),
+          emoji,
+          style: TextStyle(fontSize: boosted ? 36 : 30),
         ),
       ],
     );
   }
 }
 
-class _QuizPanel extends StatelessWidget {
-  const _QuizPanel({
+class _FloatingQuiz extends StatelessWidget {
+  const _FloatingQuiz({
+    required this.glossHint,
     required this.options,
     required this.speaking,
     required this.picked,
@@ -627,6 +1074,7 @@ class _QuizPanel extends StatelessWidget {
     required this.onPick,
   });
 
+  final String glossHint;
   final List<String> options;
   final bool speaking;
   final String? picked;
@@ -637,71 +1085,89 @@ class _QuizPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppDesignTokens.borderGray),
-        boxShadow: AppDesignTokens.toyCardShadow,
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Text(
-            '🌿 听音辨词 🌿',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w900,
-              color: AppDesignTokens.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '选择你听到的单词',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 12),
           Material(
-            color: AppDesignTokens.successSoft,
-            shape: const CircleBorder(),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: speaking || locked ? null : onPlay,
-              child: SizedBox(
-                width: 72,
-                height: 72,
-                child: Icon(
-                  speaking ? Icons.volume_up_rounded : Icons.hearing_rounded,
-                  size: 34,
-                  color: AppDesignTokens.brandGreen,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Expanded(
-            child: GridView.count(
-              crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 2.6,
-              physics: const NeverScrollableScrollPhysics(),
-              children: <Widget>[
-                for (final String opt in options)
-                  _OptionChip(
-                    label: opt,
-                    selected: picked == opt,
-                    correct: picked == opt && pickedCorrect,
-                    wrong: picked == opt && !pickedCorrect,
-                    onTap: locked ? null : () => onPick(opt),
+            color: AppDesignTokens.appWhite.withValues(alpha: 0.82),
+            borderRadius: BorderRadius.circular(20),
+            elevation: 6,
+            shadowColor: Colors.black38,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Text(
+                        '听音辨词',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (glossHint.isNotEmpty)
+                        Flexible(
+                          child: Text(
+                            glossHint,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                          ),
+                        ),
+                      IconButton(
+                        onPressed: locked ? null : onPlay,
+                        icon: Icon(
+                          speaking
+                              ? Icons.volume_up_rounded
+                              : Icons.volume_up_outlined,
+                          color: AppDesignTokens.brandGreen,
+                        ),
+                      ),
+                    ],
                   ),
-              ],
+                  Text(
+                    '选对即出招 · 不停局',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (options.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        '等待下一波…',
+                        style: TextStyle(color: AppDesignTokens.textSecondary),
+                      ),
+                    )
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        for (final String o in options)
+                          _FloatChip(
+                            label: o,
+                            selected: picked == o,
+                            correct: picked == o && pickedCorrect,
+                            wrong: picked == o && !pickedCorrect,
+                            enabled: !locked,
+                            onTap: () => onPick(o),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
         ],
@@ -710,12 +1176,13 @@ class _QuizPanel extends StatelessWidget {
   }
 }
 
-class _OptionChip extends StatelessWidget {
-  const _OptionChip({
+class _FloatChip extends StatelessWidget {
+  const _FloatChip({
     required this.label,
     required this.selected,
     required this.correct,
     required this.wrong,
+    required this.enabled,
     required this.onTap,
   });
 
@@ -723,47 +1190,47 @@ class _OptionChip extends StatelessWidget {
   final bool selected;
   final bool correct;
   final bool wrong;
-  final VoidCallback? onTap;
+  final bool enabled;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    Color bg = AppDesignTokens.softGray;
+    Color bg = AppDesignTokens.appWhite;
+    Color border = AppDesignTokens.borderGray;
     Color fg = AppDesignTokens.textPrimary;
     if (correct) {
-      bg = AppDesignTokens.successSoft;
-      fg = AppDesignTokens.brandGreenDark;
+      bg = AppDesignTokens.brandGreen;
+      border = AppDesignTokens.brandGreen;
+      fg = Colors.white;
     } else if (wrong) {
-      bg = AppDesignTokens.dangerSoft;
-      fg = AppDesignTokens.dangerText;
+      bg = AppDesignTokens.dangerText;
+      border = AppDesignTokens.dangerText;
+      fg = Colors.white;
     } else if (selected) {
-      bg = AppDesignTokens.selectedSurface;
+      border = AppDesignTokens.brandGreen;
     }
-
     return Material(
-      color: bg,
+      color: bg.withValues(alpha: 0.95),
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
+        onTap: enabled ? onTap : null,
         borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Stack(
-          children: <Widget>[
-            Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: fg,
-                ),
-              ),
+        child: Container(
+          width: (MediaQuery.sizeOf(context).width - 52) / 2,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: border, width: 1.5),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+              color: fg,
             ),
-            if (correct)
-              const Positioned(
-                top: 6,
-                right: 8,
-                child: Icon(Icons.check_circle, size: 18, color: AppDesignTokens.brandGreen),
-              ),
-          ],
+          ),
         ),
       ),
     );
@@ -772,7 +1239,6 @@ class _OptionChip extends StatelessWidget {
 
 class _ErrorBody extends StatelessWidget {
   const _ErrorBody({required this.message});
-
   final String message;
 
   @override
@@ -783,21 +1249,18 @@ class _ErrorBody extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(Icons.forest_outlined,
-                size: 48, color: AppDesignTokens.textSecondary),
-            const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontWeight: FontWeight.w700,
                 color: AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('返回对战'),
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text('返回'),
             ),
           ],
         ),
