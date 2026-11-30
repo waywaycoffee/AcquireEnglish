@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { AeClient, unlockEligible } from './api/aeClient';
+import { ASSET, getUrl, preloadAll } from './assets/loadAssets';
 import {
   addRandomPet,
   defaultBag,
@@ -15,6 +16,7 @@ import { Hud, type ScreenId } from './ui/hud';
 
 export class ForestApp {
   private stage: HTMLElement;
+  private bgLayer: HTMLElement;
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera: THREE.PerspectiveCamera;
@@ -30,6 +32,10 @@ export class ForestApp {
     this.stage = document.createElement('div');
     this.stage.id = 'stage';
     host.appendChild(this.stage);
+
+    this.bgLayer = document.createElement('div');
+    this.bgLayer.id = 'bg-layer';
+    this.stage.appendChild(this.bgLayer);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -48,6 +54,8 @@ export class ForestApp {
   }
 
   async start(): Promise<void> {
+    await preloadAll();
+
     this.hud = new Hud(this.stage, this.bag, {
       onScreen: (id) => this.setScreen(id),
       onPrimaryAction: () => this.primaryAction(),
@@ -62,6 +70,7 @@ export class ForestApp {
       onRestart: () => this.restart(),
     });
     this.hud.setApiMode(this.api.modeLabel());
+    this.hud.applyAssetIcons();
     this.hud.syncBag(this.bag);
 
     this.pachinko = new PachinkoBoard({
@@ -120,6 +129,7 @@ export class ForestApp {
         });
       },
     });
+    // rebuild after textures are warm so portal/pedestal/pet sprites resolve
     this.td.build(this.bag.stageId);
     this.td.root.visible = false;
     this.scene.add(this.td.root);
@@ -165,6 +175,7 @@ export class ForestApp {
     this.screen = id;
     this.pachinko.root.visible = id === 'pachinko';
     this.td.root.visible = id === 'td';
+    this.applyBackground(id);
     this.hud.setModeLabel(
       { pachinko: '弹珠台', td: '塔防', codex: '图鉴', trade: '交易', learn: '学习' }[id],
     );
@@ -178,6 +189,26 @@ export class ForestApp {
             ? '日课完成保底 +1 弹珠；塔防不耗弹珠'
             : '',
     );
+  }
+
+  private applyBackground(id: ScreenId): void {
+    const map: Partial<Record<ScreenId, string>> = {
+      pachinko: ASSET.bgPachinko,
+      td: ASSET.bgTd,
+      codex: ASSET.bgHub,
+      trade: ASSET.bgHub,
+      learn: ASSET.bgHub,
+    };
+    const base = map[id];
+    const url = base ? getUrl(base) : '';
+    this.stage.dataset.scene = id;
+    if (url) {
+      this.bgLayer.style.backgroundImage = `url('${url}')`;
+      this.bgLayer.style.opacity = id === 'td' ? '0.52' : id === 'pachinko' ? '0.58' : '0.6';
+    } else {
+      this.bgLayer.style.backgroundImage = '';
+      this.bgLayer.style.opacity = '0';
+    }
   }
 
   private primaryAction(): void {

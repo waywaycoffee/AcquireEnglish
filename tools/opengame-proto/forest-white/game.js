@@ -894,40 +894,28 @@ async function applySceneBackgrounds() {
 }
 
 function applyHudIcons() {
-  const bind = async (sel, basename, fallback) => {
-    const el = document.querySelector(sel);
-    if (!el) return;
-    const url = await probeAssetUrl(basename);
-    if (!url) return;
-    el.innerHTML = `<img src="${url}" alt="" width="18" height="18" style="vertical-align:-3px;margin-right:4px"/>` +
-      el.innerHTML.replace(/^[^\d<]+/, '').replace(/^\s*/, '');
-    // Keep the number span: rebuild from known structure
-  };
-  // Safer: replace leading emoji only via data attributes
   const pills = [
     ['.pill.candy', ASSET.uiCandy, '🍬'],
-    ['.topbar .pill:nth-child(2)', ASSET.uiMarble, '⚪'],
+    ['.pill.marble', ASSET.uiMarble, '⚪'],
     ['.pill.shard', ASSET.uiShard, '✨'],
   ];
   for (const [sel, base, emoji] of pills) {
     const el = document.querySelector(sel);
     if (!el) continue;
-    probeAssetUrl(base).then((url) => {
-      if (!url || el.dataset.iconApplied) return;
-      el.dataset.iconApplied = '1';
-      const span = el.querySelector('span');
-      el.textContent = '';
-      const img = document.createElement('img');
-      img.src = url;
-      img.width = 18;
-      img.height = 18;
-      img.alt = emoji;
-      img.style.cssText = 'vertical-align:-3px;margin-right:4px';
-      el.appendChild(img);
-      if (span) el.appendChild(span);
-    });
+    const url = urlCache.get(base) || '';
+    if (!url || el.dataset.iconApplied) continue;
+    el.dataset.iconApplied = '1';
+    const span = el.querySelector('span');
+    el.replaceChildren();
+    const img = document.createElement('img');
+    img.src = url;
+    img.width = 18;
+    img.height = 18;
+    img.alt = emoji;
+    img.style.cssText = 'vertical-align:-3px;margin-right:4px';
+    el.appendChild(img);
+    if (span) el.appendChild(span);
   }
-  void bind;
 }
 
 function avatarHtml(def) {

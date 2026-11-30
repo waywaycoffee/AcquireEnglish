@@ -1,3 +1,4 @@
+import { ASSET, getUrl } from '../assets/loadAssets';
 import { EL_CN, upgradeCost, petDef } from '../data/catalog';
 import {
   buyListing,
@@ -39,9 +40,9 @@ export class Hud {
     host.appendChild(this.root);
     this.root.innerHTML = `
       <div class="topbar">
-        <div class="pill">🍬 <span data-candy>0</span></div>
-        <div class="pill">⚪ <span data-marbles>0</span></div>
-        <div class="pill">✨ <span data-shards>0</span></div>
+        <div class="pill candy">🍬 <span data-candy>0</span></div>
+        <div class="pill marble">⚪ <span data-marbles>0</span></div>
+        <div class="pill shard">✨ <span data-shards>0</span></div>
         <div class="pill" data-mode>弹珠台</div>
         <div class="pill api" data-api>mock</div>
         <div class="spacer"></div>
@@ -103,6 +104,41 @@ export class Hud {
     this.hintEl.textContent = text;
   }
 
+  /** Replace topbar emoji with Doubao UI icons when /assets/wg-ui-*.png exists. */
+  applyAssetIcons(): void {
+    const pills: Array<[string, string, string]> = [
+      ['.pill.candy', ASSET.uiCandy, '🍬'],
+      ['.pill.marble', ASSET.uiMarble, '⚪'],
+      ['.pill.shard', ASSET.uiShard, '✨'],
+    ];
+    for (const [sel, base, emoji] of pills) {
+      const el = this.root.querySelector(sel) as HTMLElement | null;
+      if (!el || el.dataset.iconApplied) continue;
+      const url = getUrl(base);
+      if (!url) continue;
+      el.dataset.iconApplied = '1';
+      const span = el.querySelector('span');
+      el.replaceChildren();
+      const img = document.createElement('img');
+      img.src = url;
+      img.width = 18;
+      img.height = 18;
+      img.alt = emoji;
+      img.className = 'hud-icon';
+      el.appendChild(img);
+      if (span) el.appendChild(span);
+    }
+  }
+
+  private avatarHtml(defId: string, emoji: string, name: string): string {
+    const key = ASSET.pets[defId];
+    const url = key ? getUrl(key) : '';
+    if (url) {
+      return `<img class="pet-avatar" src="${url}" alt="${name}" width="36" height="36" />`;
+    }
+    return `<span class="pet-emoji">${emoji}</span>`;
+  }
+
   syncBag(bag: PlayerBag): void {
     this.bag = bag;
     this.root.querySelector('[data-candy]')!.textContent = String(bag.candy);
@@ -134,7 +170,7 @@ export class Hud {
       const cost = upgradeCost(pet.level);
       const row = document.createElement('div');
       row.className = 'card';
-      row.innerHTML = `<div>${describePet(pet)} · ${EL_CN[def.element]} · ${pet.wordbookId}</div>`;
+      row.innerHTML = `<div class="card-face">${this.avatarHtml(def.id, def.emoji, def.name)}<div>${describePet(pet)} · ${EL_CN[def.element]} · ${pet.wordbookId}</div></div>`;
       const up = document.createElement('button');
       up.type = 'button';
       up.textContent = `升级 ${cost}🍬`;

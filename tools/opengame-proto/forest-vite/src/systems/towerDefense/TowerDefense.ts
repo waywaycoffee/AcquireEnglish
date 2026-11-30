@@ -1,7 +1,7 @@
 /**
  * 俯视竖版属性塔防 — 骨架参考 dorianbayart/TowerDefenseGame
  *（波次 / 放置 / 塔开火 / 基地血量），改造为宠物塔 + 五属性克制。
- * 战斗过程纯游玩，无答题弹窗。
+ * 战斗过程纯游玩，无答题弹窗。豆包立绘经 loadAssets 注入 Sprite。
  */
 import * as THREE from 'three';
 import {
@@ -11,6 +11,7 @@ import {
   type ElementId,
 } from '../../data/catalog';
 import type { PetInstance } from '../../data/inventoryStore';
+import { ASSET, getTex, spriteFromTex } from '../../assets/loadAssets';
 
 export interface TdHooks {
   onToast: (msg: string) => void;
@@ -68,6 +69,44 @@ function pathPoints(): THREE.Vector3[] {
   ];
 }
 
+function petVisual(defId: string): THREE.Object3D {
+  const def = petDef(defId);
+  const key = ASSET.pets[def.id];
+  const tex = key ? getTex(key) : null;
+  if (tex) {
+    const g = new THREE.Group();
+    const sp = spriteFromTex(tex, 1.05, 1.05);
+    sp.position.y = 0.2;
+    g.add(sp);
+    return g;
+  }
+  return new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.26, 0.28, 4, 8),
+    new THREE.MeshStandardMaterial({
+      color: EL_COLOR[def.element],
+      emissive: EL_COLOR[def.element],
+      emissiveIntensity: 0.2,
+    }),
+  );
+}
+
+function mobVisual(elite: boolean): THREE.Object3D {
+  const tex = getTex(elite ? ASSET.mobElite : ASSET.mobSlime);
+  if (tex) {
+    const g = new THREE.Group();
+    g.add(spriteFromTex(tex, elite ? 0.85 : 0.72, elite ? 0.85 : 0.72));
+    return g;
+  }
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(elite ? 0.34 : 0.28, 12, 12),
+    new THREE.MeshStandardMaterial({
+      color: elite ? 0xce93d8 : EL_COLOR.grass,
+      emissive: elite ? 0xce93d8 : EL_COLOR.grass,
+      emissiveIntensity: 0.15,
+    }),
+  );
+}
+
 export class TowerDefense {
   readonly root = new THREE.Group();
   private hooks: TdHooks;
@@ -112,7 +151,7 @@ export class TowerDefense {
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(10, 12),
-      new THREE.MeshStandardMaterial({ color: 0x173325, transparent: true, opacity: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: 0x173325, transparent: true, opacity: 0.55 }),
     );
     ground.position.set(0, 5, -0.5);
     this.root.add(ground);
@@ -134,12 +173,19 @@ export class TowerDefense {
       this.root.add(road);
     }
 
-    const gate = new THREE.Mesh(
-      new THREE.TorusGeometry(0.5, 0.1, 8, 20),
-      new THREE.MeshStandardMaterial({ color: 0x58cc02, emissive: 0x2a8f00 }),
-    );
-    gate.position.copy(this.path[0]!);
-    this.root.add(gate);
+    const portalTex = getTex(ASSET.portal);
+    if (portalTex) {
+      const gate = spriteFromTex(portalTex, 1.4, 1.4);
+      gate.position.copy(this.path[0]!);
+      this.root.add(gate);
+    } else {
+      const gate = new THREE.Mesh(
+        new THREE.TorusGeometry(0.5, 0.1, 8, 20),
+        new THREE.MeshStandardMaterial({ color: 0x58cc02, emissive: 0x2a8f00 }),
+      );
+      gate.position.copy(this.path[0]!);
+      this.root.add(gate);
+    }
 
     this.baseMesh = new THREE.Group();
     const box = new THREE.Mesh(
@@ -154,15 +200,23 @@ export class TowerDefense {
       [-3.1, 7.2], [-0.2, 7.2], [-2.9, 5.2], [0.2, 3.8],
       [2.9, 5.0], [2.9, 3.4], [-0.2, 2.4], [2.4, 1.2],
     ];
+    const pedTex = getTex(ASSET.pedestal);
     for (const [x, y] of candidates) {
-      const pad = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.4, 0.4, 0.1, 14),
-        new THREE.MeshStandardMaterial({ color: 0x2a4a36 }),
-      );
-      pad.rotation.x = Math.PI / 2;
-      pad.position.set(x, y, 0);
-      this.root.add(pad);
-      this.slots.push({ x, y, occupied: false, mesh: pad });
+      if (pedTex) {
+        const pad = spriteFromTex(pedTex, 0.95, 0.6);
+        pad.position.set(x!, y!, 0.02);
+        this.root.add(pad);
+        this.slots.push({ x: x!, y: y!, occupied: false, mesh: pad });
+      } else {
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.4, 0.4, 0.1, 14),
+          new THREE.MeshStandardMaterial({ color: 0x2a4a36 }),
+        );
+        pad.rotation.x = Math.PI / 2;
+        pad.position.set(x!, y!, 0);
+        this.root.add(pad);
+        this.slots.push({ x: x!, y: y!, occupied: false, mesh: pad });
+      }
     }
   }
 
@@ -190,15 +244,7 @@ export class TowerDefense {
 
     const def = petDef(this.selected.defId);
     const g = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.26, 0.28, 4, 8),
-      new THREE.MeshStandardMaterial({
-        color: EL_COLOR[def.element],
-        emissive: EL_COLOR[def.element],
-        emissiveIntensity: 0.2,
-      }),
-    );
-    g.add(body);
+    g.add(petVisual(this.selected.defId));
     g.position.set(best.x, best.y, 0.35);
     this.root.add(g);
     best.occupied = true;
@@ -227,21 +273,18 @@ export class TowerDefense {
 
   private spawnEnemy(): void {
     const el = ELEMENTS[(Math.random() * ELEMENTS.length) | 0]!;
+    const elite = this.wave >= 4 && Math.random() < 0.28;
     const g = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.SphereGeometry(0.28, 12, 12),
-      new THREE.MeshStandardMaterial({ color: EL_COLOR[el], emissive: EL_COLOR[el], emissiveIntensity: 0.15 }),
-    );
-    g.add(body);
+    g.add(mobVisual(elite));
     g.position.copy(this.path[0]!);
     this.root.add(g);
-    const hp = 26 + this.wave * 10;
+    const hp = (26 + this.wave * 10) * (elite ? 1.45 : 1);
     this.enemies.push({
       mesh: g,
       element: el,
       hp,
       maxHp: hp,
-      speed: 1.05 + this.wave * 0.07,
+      speed: (1.05 + this.wave * 0.07) * (elite ? 1.2 : 1),
       dist: 0,
       slowT: 0,
       burnT: 0,
