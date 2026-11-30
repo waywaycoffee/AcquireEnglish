@@ -30,6 +30,7 @@ class WordGuardProjectile {
     required this.targetId,
     this.t = 0,
     this.power = 1,
+    this.emoji = '🔥',
   });
 
   final String id;
@@ -37,20 +38,5 @@ class WordGuardProjectile {
   final String targetId;
   double t;
   final int power;
-}
-
-enum WordGuardPetStage { base, evolved, ultimate }
-
-WordGuardPetStage stageForStreak(int streak) {
-  if (streak >= 6) return WordGuardPetStage.ultimate;
-  if (streak >= 3) return WordGuardPetStage.evolved;
-  return WordGuardPetStage.base;
-}
-
-int damageForStage(WordGuardPetStage stage) {
-  return switch (stage) {
-    WordGuardPetStage.base => 1,
-    WordGuardPetStage.evolved => 2,
-    WordGuardPetStage.ultimate => 3,
-  };
+  final String emoji;
 }

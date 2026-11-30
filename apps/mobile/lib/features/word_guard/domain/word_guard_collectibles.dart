@@ -18,6 +18,9 @@ class WordGuardPetDef {
     required this.blurb,
     required this.candyCost,
     required this.shardCost,
+    this.baseAtk = 28,
+    this.baseHp = 100,
+    this.baseArmor = 20,
     this.starter = false,
   });
 
@@ -27,7 +30,51 @@ class WordGuardPetDef {
   final String blurb;
   final int candyCost;
   final int shardCost;
+  final int baseAtk;
+  final int baseHp;
+  final int baseArmor;
   final bool starter;
+}
+
+/// In-match combat numbers — driven by daily-learning collectibles, not quiz streak.
+enum WordGuardPetStage { hatchling, evolved, ultimate }
+
+class WordGuardCombatProfile {
+  const WordGuardCombatProfile({
+    required this.pet,
+    required this.stage,
+    required this.atk,
+    required this.hp,
+    required this.armor,
+    required this.barrierMax,
+    required this.supportPets,
+  });
+
+  final WordGuardPetDef pet;
+  final WordGuardPetStage stage;
+  final int atk;
+  final int hp;
+  final int armor;
+  final int barrierMax;
+  final List<WordGuardPetDef> supportPets;
+
+  String get stageLabel => switch (stage) {
+        WordGuardPetStage.hatchling => '幼年',
+        WordGuardPetStage.evolved => '进化',
+        WordGuardPetStage.ultimate => '终极',
+      };
+
+  double get scale => switch (stage) {
+        WordGuardPetStage.hatchling => 1.0,
+        WordGuardPetStage.evolved => 1.15,
+        WordGuardPetStage.ultimate => 1.3,
+      };
+
+  /// Breach damage after armor (game-first: strong pets shrug chip damage).
+  int absorbBreach(int raw) {
+    final int mitigated = raw - (armor ~/ 6);
+    return mitigated.clamp(4, raw);
+  }
 }
 
 class WordGuardItemDef {
@@ -51,34 +98,46 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     id: WordGuardPetId.frogGuard,
     name: '守卫蛙',
     emoji: '🐸',
-    blurb: '新手默认出战，守住词汇之门。',
+    blurb: '新手默认出战；复习攒资源可进化变强。',
     candyCost: 0,
     shardCost: 0,
+    baseAtk: 30,
+    baseHp: 120,
+    baseArmor: 25,
     starter: true,
   ),
   WordGuardPetDef(
     id: WordGuardPetId.mushScout,
     name: '菌菌侦察',
     emoji: '🍄',
-    blurb: '复习碎片集齐可解锁；上路探路。',
+    blurb: '日常复习碎片解锁；对局里协助清怪。',
     candyCost: 25,
     shardCost: 8,
+    baseAtk: 26,
+    baseHp: 110,
+    baseArmor: 22,
   ),
   WordGuardPetDef(
     id: WordGuardPetId.frostCat,
     name: '霜霜猫',
     emoji: '🐱',
-    blurb: '答对长词时更稳；日常复习攒糖果兑换。',
+    blurb: '糖果兑换；进化后攻击更高。',
     candyCost: 50,
     shardCost: 15,
+    baseAtk: 38,
+    baseHp: 105,
+    baseArmor: 28,
   ),
   WordGuardPetDef(
     id: WordGuardPetId.flameWorm,
     name: '焰焰虫',
     emoji: '🐛',
-    blurb: '高阶守卫；连续打卡与通关加速收集。',
+    blurb: '高阶收集宠；终极形态火力最猛。',
     candyCost: 90,
     shardCost: 25,
+    baseAtk: 48,
+    baseHp: 130,
+    baseArmor: 32,
   ),
 ];
 
@@ -102,6 +161,8 @@ class WordGuardCollectiblesState {
   const WordGuardCollectiblesState({
     this.candy = 0,
     this.shards = 0,
+    this.lifetimeCandy = 0,
+    this.lifetimeShards = 0,
     this.unlockedPets = const <String>{'frogGuard'},
     this.equippedPetId = 'frogGuard',
     this.items = const <String, int>{},
@@ -112,6 +173,10 @@ class WordGuardCollectiblesState {
 
   final int candy;
   final int shards;
+  /// Cumulative candy from daily learning (never decreases on spend).
+  final int lifetimeCandy;
+  /// Cumulative shards from daily learning (never decreases on spend).
+  final int lifetimeShards;
   final Set<String> unlockedPets;
   final String equippedPetId;
   final Map<String, int> items;
@@ -132,9 +197,48 @@ class WordGuardCollectiblesState {
 
   bool isPetUnlocked(WordGuardPetId id) => unlockedPets.contains(id.name);
 
+  int get rosterSize => unlockedPets.length;
+
+  /// Evolution & power come from collected pets + lifetime daily rewards.
+  WordGuardCombatProfile get combatProfile {
+    final WordGuardPetDef lead = petDef(equippedPet);
+    final WordGuardPetStage stage = switch (rosterSize) {
+      >= 4 => WordGuardPetStage.ultimate,
+      >= 2 => WordGuardPetStage.evolved,
+      _ => WordGuardPetStage.hatchling,
+    };
+    final int growth =
+        (lifetimeCandy ~/ 8) + (lifetimeShards * 3) + (rosterSize * 10);
+    final int atk = lead.baseAtk + growth + switch (stage) {
+          WordGuardPetStage.hatchling => 0,
+          WordGuardPetStage.evolved => 12,
+          WordGuardPetStage.ultimate => 28,
+        };
+    final int hp = lead.baseHp + (lifetimeCandy ~/ 4) + rosterSize * 18;
+    final int armor = lead.baseArmor +
+        (lifetimeShards * 2) +
+        itemCount(WordGuardItemId.shieldCharm) * 4;
+    final int barrierMax = (80 + hp ~/ 2 + armor).clamp(80, 220);
+    final List<WordGuardPetDef> support = <WordGuardPetDef>[
+      for (final WordGuardPetDef p in kWordGuardPets)
+        if (isPetUnlocked(p.id) && p.id != equippedPet) p,
+    ];
+    return WordGuardCombatProfile(
+      pet: lead,
+      stage: stage,
+      atk: atk,
+      hp: hp,
+      armor: armor,
+      barrierMax: barrierMax,
+      supportPets: support,
+    );
+  }
+
   WordGuardCollectiblesState copyWith({
     int? candy,
     int? shards,
+    int? lifetimeCandy,
+    int? lifetimeShards,
     Set<String>? unlockedPets,
     String? equippedPetId,
     Map<String, int>? items,
@@ -145,6 +249,8 @@ class WordGuardCollectiblesState {
     return WordGuardCollectiblesState(
       candy: candy ?? this.candy,
       shards: shards ?? this.shards,
+      lifetimeCandy: lifetimeCandy ?? this.lifetimeCandy,
+      lifetimeShards: lifetimeShards ?? this.lifetimeShards,
       unlockedPets: unlockedPets ?? this.unlockedPets,
       equippedPetId: equippedPetId ?? this.equippedPetId,
       items: items ?? this.items,
@@ -157,6 +263,8 @@ class WordGuardCollectiblesState {
   Map<String, Object?> toJson() => <String, Object?>{
         'candy': candy,
         'shards': shards,
+        'lifetimeCandy': lifetimeCandy,
+        'lifetimeShards': lifetimeShards,
         'unlockedPets': unlockedPets.toList(growable: false),
         'equippedPetId': equippedPetId,
         'items': items,
@@ -180,9 +288,13 @@ class WordGuardCollectiblesState {
         items['$k'] = (v as num?)?.toInt() ?? 0;
       });
     }
+    final int candy = (json['candy'] as num?)?.toInt() ?? 0;
+    final int shards = (json['shards'] as num?)?.toInt() ?? 0;
     return WordGuardCollectiblesState(
-      candy: (json['candy'] as num?)?.toInt() ?? 0,
-      shards: (json['shards'] as num?)?.toInt() ?? 0,
+      candy: candy,
+      shards: shards,
+      lifetimeCandy: (json['lifetimeCandy'] as num?)?.toInt() ?? candy,
+      lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
       unlockedPets: pets,
       equippedPetId: '${json['equippedPetId'] ?? 'frogGuard'}',
       items: items,

@@ -119,7 +119,7 @@ class BattleHubScreen extends ConsumerWidget {
             key: const Key('battle-hub-word-guard'),
             icon: Icons.park_rounded,
             title: '单词守卫森林',
-            subtitle: '词汇之门刷怪 · 悬浮选词出招 · 连击进化 · 不停局答题',
+            subtitle: '刷怪开火为主 · 宠物强弱看日常收集 · 局内尽量简单',
             accent: true,
             onTap: () => Navigator.of(context).push<void>(
               MaterialPageRoute<void>(

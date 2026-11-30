@@ -34,9 +34,8 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   final List<WordGuardCard>? forcedDeck;
   final String bookTitle;
 
-  static const int defaultWordCount = 12;
-  static const int barrierMax = 100;
-  static const int breachPenalty = 18;
+  static const int defaultWordCount = 10;
+  static const int breachPenalty = 22;
 
   @override
   ConsumerState<WordGuardPlayScreen> createState() =>
@@ -52,8 +51,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   int _spawnIndex = 0;
   int _clearedWords = 0;
   int _correct = 0;
-  int _streak = 0;
-  int _barrier = WordGuardPlayScreen.barrierMax;
+  int _barrier = 100;
+  int _barrierMax = 100;
+  WordGuardCombatProfile? _combat;
   String _bookTitle = '';
   String? _loadError;
   bool _loading = true;
@@ -84,13 +84,19 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     return alive.first;
   }
 
-  WordGuardPetStage get _stage => stageForStreak(_streak);
-
   @override
   void initState() {
     super.initState();
     _ticker = createTicker(_onTick)..start();
     unawaited(_bootstrap());
+  }
+
+  void _applyCombatFromBag() {
+    final WordGuardCombatProfile combat =
+        ref.read(wordGuardCollectiblesProvider).combatProfile;
+    _combat = combat;
+    _barrierMax = combat.barrierMax;
+    _barrier = combat.barrierMax;
   }
 
   @override
@@ -104,6 +110,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     if (forced != null && forced.isNotEmpty) {
       final List<WordGuardCard> deck = List<WordGuardCard>.from(forced)
         ..shuffle(_rng);
+      _applyCombatFromBag();
       setState(() {
         _deck = deck;
         _bookTitle = widget.bookTitle.isEmpty ? '错题复盘' : widget.bookTitle;
@@ -158,6 +165,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     final List<WordGuardCard> deck = pool.take(take).toList(growable: false);
 
     if (!mounted) return;
+    _applyCombatFromBag();
     setState(() {
       _deck = deck;
       _loading = false;
@@ -196,21 +204,21 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
         .where((String w) => w != target)
         .toList(growable: false)
       ..shuffle(_rng);
+    // Keep choices light — game first, not a vocab exam.
     for (final String w in pool) {
-      if (opts.length >= 4) break;
+      if (opts.length >= 3) break;
       opts.add(w);
     }
     for (final String pad in <String>[
       '${target}s',
       '${target}ed',
       'un$target',
-      're$target',
     ]) {
-      if (opts.length >= 4) break;
+      if (opts.length >= 3) break;
       if (pad != target && pad.length > 2) opts.add(pad);
     }
     final List<String> list = opts.toList(growable: false)..shuffle(_rng);
-    return list.take(4).toList(growable: false);
+    return list.take(3).toList(growable: false);
   }
 
   void _refreshOptionsForFocus() {
@@ -338,15 +346,17 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
         .read(wordGuardCollectiblesProvider.notifier)
         .consumeItem(WordGuardItemId.shieldCharm);
     if (!mounted || _finished) return;
+    final WordGuardCombatProfile combat =
+        _combat ?? ref.read(wordGuardCollectiblesProvider).combatProfile;
+    final int raw = WordGuardPlayScreen.breachPenalty;
+    final int hit = combat.absorbBreach(raw);
     setState(() {
       _wrong.add(m.card);
-      _streak = 0;
       if (!shielded) {
-        _barrier = (_barrier - WordGuardPlayScreen.breachPenalty)
-            .clamp(0, WordGuardPlayScreen.barrierMax);
+        _barrier = (_barrier - hit).clamp(0, _barrierMax);
       }
       _showFx(
-        shielded ? '护盾抵挡！' : '屏障受损！',
+        shielded ? '护盾抵挡！' : '屏障 -$hit',
         shielded ? AppDesignTokens.brandGreen : AppDesignTokens.dangerText,
       );
       _refreshOptionsForFocus();
@@ -379,65 +389,46 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
       _pickedCorrect = ok;
     });
 
+    final WordGuardCombatProfile combat =
+        _combat ?? ref.read(wordGuardCollectiblesProvider).combatProfile;
+
     if (ok) {
       m.answered = true;
       m.speed = 0;
       _correct += 1;
-      _streak += 1;
-      final WordGuardPetStage stage = _stage;
-      final int dmg = damageForStage(stage);
-      // Fire from equipped pet (left); if evolved also fire ally if unlocked.
+      // Lead pet always fires; collected supports join in — power from daily bag.
       _shots.add(
         WordGuardProjectile(
           id: 'p${_idSeq++}',
           fromLeft: true,
           targetId: m.id,
-          power: dmg,
+          power: combat.atk,
+          emoji: '🔥',
         ),
       );
-      final WordGuardCollectiblesState bag =
-          ref.read(wordGuardCollectiblesProvider);
-      if (bag.unlockedPets.contains('mushScout') &&
-          stage != WordGuardPetStage.base) {
+      for (int i = 0; i < combat.supportPets.length; i++) {
+        final WordGuardPetDef s = combat.supportPets[i];
         _shots.add(
           WordGuardProjectile(
             id: 'p${_idSeq++}',
-            fromLeft: false,
+            fromLeft: i.isEven,
             targetId: m.id,
-            power: 1,
+            power: s.baseAtk ~/ 2,
+            emoji: s.emoji,
           ),
         );
       }
-      // Instant kill if damage enough (projectile still animates).
-      if (dmg >= m.hp) {
-        // wait for projectile hit for juice; mark answered already
-      }
-      _showFx(
-        stage == WordGuardPetStage.ultimate
-            ? '终极进化出击！'
-            : stage == WordGuardPetStage.evolved
-                ? '进化技能！'
-                : '命中！',
-        AppDesignTokens.brandGreen,
-      );
+      _showFx('${combat.pet.emoji} ${combat.stageLabel}出击！', AppDesignTokens.brandGreen);
       unawaited(_gradeListen(m.card, good: true));
     } else {
-      m.speed *= 1.55;
-      _streak = 0;
-      final bool shielded = await ref
-          .read(wordGuardCollectiblesProvider.notifier)
-          .consumeItem(WordGuardItemId.shieldCharm);
-      if (!mounted) return;
+      // Miss = pure game pressure (speed), light chip; armor from daily pets.
+      m.speed = (m.speed * 1.45).clamp(0.035, 0.14);
+      final int chip = combat.absorbBreach(10);
       setState(() {
-        if (!shielded) {
-          _barrier = (_barrier - 8).clamp(0, WordGuardPlayScreen.barrierMax);
-        }
-        _showFx(
-          shielded ? '护盾挡下误答' : '加速冲刺！',
-          AppDesignTokens.dangerText,
-        );
+        _barrier = (_barrier - chip).clamp(0, _barrierMax);
+        _showFx('冲刺！屏障 -$chip', AppDesignTokens.dangerText);
       });
-      if (!shielded && !_wrong.any((WordGuardCard c) => c.lemma == m.card.lemma)) {
+      if (!_wrong.any((WordGuardCard c) => c.lemma == m.card.lemma)) {
         _wrong.add(m.card);
       }
       unawaited(_gradeListen(m.card, good: false));
@@ -494,7 +485,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
       correctCount: _correct,
       wrongWords: List<WordGuardCard>.from(_wrong),
       barrierHp: _barrier,
-      barrierMax: WordGuardPlayScreen.barrierMax,
+      barrierMax: _barrierMax,
       cleared: cleared && _barrier > 0,
       bookTitle: _bookTitle,
     );
@@ -509,10 +500,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   Widget build(BuildContext context) {
     final WordGuardCollectiblesState bag =
         ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardPetDef pet = petDef(bag.equippedPet);
-    final WordGuardPetDef? ally = bag.unlockedPets.contains('mushScout')
-        ? petDef(WordGuardPetId.mushScout)
-        : null;
+    final WordGuardCombatProfile combat = _combat ?? bag.combatProfile;
     final WordGuardMonster? focus = _focusMonster;
 
     return Scaffold(
@@ -527,22 +515,17 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                     _Battlefield(
                       monsters: _monsters,
                       shots: _shots,
-                      pet: pet,
-                      ally: ally,
-                      stage: _stage,
-                      streak: _streak,
+                      combat: combat,
                     ),
                     SafeArea(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
                         child: _HudBar(
                           barrier: _barrier,
-                          barrierMax: WordGuardPlayScreen.barrierMax,
+                          barrierMax: _barrierMax,
                           cleared: _clearedWords,
                           total: _deck.length,
-                          shields: bag.itemCount(WordGuardItemId.shieldCharm),
-                          streak: _streak,
-                          stage: _stage,
+                          combat: combat,
                           onBack: () => Navigator.of(context).maybePop(),
                           onBag: () =>
                               unawaited(showWordGuardBagSheet(context)),
@@ -605,9 +588,7 @@ class _HudBar extends StatelessWidget {
     required this.barrierMax,
     required this.cleared,
     required this.total,
-    required this.shields,
-    required this.streak,
-    required this.stage,
+    required this.combat,
     required this.onBack,
     required this.onBag,
   });
@@ -616,20 +597,13 @@ class _HudBar extends StatelessWidget {
   final int barrierMax;
   final int cleared;
   final int total;
-  final int shields;
-  final int streak;
-  final WordGuardPetStage stage;
+  final WordGuardCombatProfile combat;
   final VoidCallback onBack;
   final VoidCallback onBag;
 
   @override
   Widget build(BuildContext context) {
     final double ratio = barrierMax <= 0 ? 0 : barrier / barrierMax;
-    final String stageLabel = switch (stage) {
-      WordGuardPetStage.base => '萌宠',
-      WordGuardPetStage.evolved => '进化',
-      WordGuardPetStage.ultimate => '终极',
-    };
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -666,9 +640,7 @@ class _HudBar extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            _Chip(
-              text: '第 ${min(cleared + 1, total)}/$total 词',
-            ),
+            _Chip(text: '${cleared}/$total'),
             IconButton(
               tooltip: '森林背包',
               onPressed: onBag,
@@ -677,33 +649,29 @@ class _HudBar extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          children: <Widget>[
-            if (shields > 0)
-              Padding(
-                padding: const EdgeInsets.only(left: 48),
-                child: Text(
-                  '🛡×$shields',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 12,
-                  ),
+        Padding(
+          padding: const EdgeInsets.only(left: 48, right: 12),
+          child: Row(
+            children: <Widget>[
+              Text(
+                '${combat.pet.emoji} ${combat.stageLabel}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.brandGreen,
+                  fontSize: 12,
                 ),
               ),
-            const Spacer(),
-            Text(
-              '连击 $streak · $stageLabel',
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: stage == WordGuardPetStage.base
-                    ? AppDesignTokens.textSecondary
-                    : AppDesignTokens.brandGreen,
-                fontSize: 12,
+              const SizedBox(width: 10),
+              Text(
+                'ATK ${combat.atk} · HP ${combat.hp} · 甲 ${combat.armor}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 12,
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -739,18 +707,12 @@ class _Battlefield extends StatelessWidget {
   const _Battlefield({
     required this.monsters,
     required this.shots,
-    required this.pet,
-    required this.ally,
-    required this.stage,
-    required this.streak,
+    required this.combat,
   });
 
   final List<WordGuardMonster> monsters;
   final List<WordGuardProjectile> shots;
-  final WordGuardPetDef pet;
-  final WordGuardPetDef? ally;
-  final WordGuardPetStage stage;
-  final int streak;
+  final WordGuardCombatProfile combat;
 
   @override
   Widget build(BuildContext context) {
@@ -772,15 +734,12 @@ class _Battlefield extends StatelessWidget {
           final double laneTop = h * 0.18;
           final double laneBottom = h * 0.62;
           final double petY = h * 0.58;
-          final double scale = stage == WordGuardPetStage.ultimate
-              ? 1.35
-              : stage == WordGuardPetStage.evolved
-                  ? 1.18
-                  : 1.0;
+          final double scale = combat.scale;
+          final WordGuardPetDef? ally =
+              combat.supportPets.isEmpty ? null : combat.supportPets.first;
 
           return Stack(
             children: <Widget>[
-              // Trees / atmosphere
               Positioned(
                 top: h * 0.08,
                 left: 0,
@@ -794,7 +753,6 @@ class _Battlefield extends StatelessWidget {
                   ],
                 ),
               ),
-              // Portal
               Positioned(
                 top: h * 0.12,
                 left: w * 0.5 - 54,
@@ -840,7 +798,6 @@ class _Battlefield extends StatelessWidget {
                   ],
                 ),
               ),
-              // Lane path
               Positioned(
                 top: laneTop,
                 left: w * 0.5 - 28,
@@ -853,7 +810,6 @@ class _Battlefield extends StatelessWidget {
                   ),
                 ),
               ),
-              // Barrier line
               Positioned(
                 top: laneBottom,
                 left: w * 0.2,
@@ -872,16 +828,16 @@ class _Battlefield extends StatelessWidget {
                   ),
                 ),
               ),
-              // Pets
               Positioned(
                 left: w * 0.08,
                 top: petY,
                 child: _PetActor(
-                  emoji: pet.emoji,
-                  name: pet.name,
+                  emoji: combat.pet.emoji,
+                  name: combat.pet.name,
+                  hp: combat.hp,
+                  armor: combat.armor,
                   scale: scale,
-                  glow: stage != WordGuardPetStage.base,
-                  streak: streak,
+                  stageLabel: combat.stageLabel,
                 ),
               ),
               if (ally != null)
@@ -889,14 +845,14 @@ class _Battlefield extends StatelessWidget {
                   right: w * 0.08,
                   top: petY,
                   child: _PetActor(
-                    emoji: ally!.emoji,
-                    name: ally!.name,
-                    scale: stage == WordGuardPetStage.base ? 1.0 : scale * 0.9,
-                    glow: stage == WordGuardPetStage.ultimate,
-                    streak: streak,
+                    emoji: ally.emoji,
+                    name: ally.name,
+                    hp: ally.baseHp,
+                    armor: ally.baseArmor,
+                    scale: scale * 0.9,
+                    stageLabel: '助战',
                   ),
                 ),
-              // Monsters
               for (final WordGuardMonster m in monsters)
                 if (!m.dead)
                   Positioned(
@@ -908,7 +864,6 @@ class _Battlefield extends StatelessWidget {
                       boosted: m.speed > 0.07,
                     ),
                   ),
-              // Projectiles
               for (final WordGuardProjectile p in shots)
                 Builder(
                   builder: (BuildContext context) {
@@ -921,8 +876,7 @@ class _Battlefield extends StatelessWidget {
                     }
                     final double ty = target == null
                         ? laneBottom
-                        : laneTop +
-                            (laneBottom - laneTop) * target.progress;
+                        : laneTop + (laneBottom - laneTop) * target.progress;
                     final double sx = p.fromLeft ? w * 0.18 : w * 0.82;
                     final double sy = petY + 24;
                     final double ex = w * 0.5;
@@ -931,10 +885,7 @@ class _Battlefield extends StatelessWidget {
                     return Positioned(
                       left: x - 10,
                       top: y - 10,
-                      child: Text(
-                        p.fromLeft ? '🔥' : '💫',
-                        style: const TextStyle(fontSize: 20),
-                      ),
+                      child: Text(p.emoji, style: const TextStyle(fontSize: 20)),
                     );
                   },
                 ),
@@ -950,39 +901,59 @@ class _PetActor extends StatelessWidget {
   const _PetActor({
     required this.emoji,
     required this.name,
+    required this.hp,
+    required this.armor,
     required this.scale,
-    required this.glow,
-    required this.streak,
+    required this.stageLabel,
   });
 
   final String emoji;
   final String name;
+  final int hp;
+  final int armor;
   final double scale;
-  final bool glow;
-  final int streak;
+  final String stageLabel;
 
   @override
   Widget build(BuildContext context) {
+    final bool glow = stageLabel != '幼年' && stageLabel != '助战';
     return Transform.scale(
       scale: scale,
       child: Column(
         children: <Widget>[
-          if (glow)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                streak >= 6 ? '终极' : '进化',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 10,
-                ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppDesignTokens.borderGray),
+            ),
+            child: Text(
+              '$hp HP · $armor 甲',
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w800,
+                fontSize: 10,
               ),
             ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              stageLabel,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w900,
+                fontSize: 10,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
           Container(
             width: 72,
             height: 72,
@@ -1134,7 +1105,7 @@ class _FloatingQuiz extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '选对即出招 · 不停局',
+                    '点选开火 · 宠物体力看日常收集',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,

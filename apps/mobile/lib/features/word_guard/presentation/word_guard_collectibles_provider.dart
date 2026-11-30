@@ -78,6 +78,7 @@ class WordGuardCollectiblesNotifier
       candyDelta = 1;
       next = next.copyWith(
         candy: next.candy + 1,
+        lifetimeCandy: next.lifetimeCandy + 1,
         candyEarnedToday: next.candyEarnedToday + 1,
       );
     }
@@ -85,7 +86,10 @@ class WordGuardCollectiblesNotifier
     next = next.copyWith(reviewGoodStreak: streak);
     if (streak > 0 && streak % 5 == 0) {
       shardDelta = 1;
-      next = next.copyWith(shards: next.shards + 1);
+      next = next.copyWith(
+        shards: next.shards + 1,
+        lifetimeShards: next.lifetimeShards + 1,
+      );
     }
     await _persist(next);
     if (candyDelta == 0 && shardDelta == 0) {
@@ -109,6 +113,8 @@ class WordGuardCollectiblesNotifier
     next = next.copyWith(
       candy: next.candy + candy,
       shards: next.shards + shards,
+      lifetimeCandy: next.lifetimeCandy + candy,
+      lifetimeShards: next.lifetimeShards + shards,
       candyEarnedToday: next.candyEarnedToday + candy,
     );
     await _persist(next);
@@ -126,6 +132,8 @@ class WordGuardCollectiblesNotifier
     next = next.copyWith(
       candy: next.candy + candy,
       shards: next.shards + 1,
+      lifetimeCandy: next.lifetimeCandy + candy,
+      lifetimeShards: next.lifetimeShards + 1,
       candyEarnedToday: next.candyEarnedToday + candy,
     );
     await _persist(next);
