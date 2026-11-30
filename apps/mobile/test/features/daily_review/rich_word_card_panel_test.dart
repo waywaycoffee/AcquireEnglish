@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'daily_review_screen_test.dart';
 
 void main() {
-  testWidgets('rich word card shows six tabs and reveal unlocks', (
+  testWidgets('rich word card shows four tabs and reveal unlocks', (
     WidgetTester tester,
   ) async {
     const ReviewSource source = ReviewSource(

@@ -11,15 +11,18 @@ import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/domain/word_lookup_entry.dart';
 import '../../words/domain/word_morphology.dart';
+import '../../words/presentation/word_clip_launch.dart';
 import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../words/presentation/widgets/word_root_breakdown_panel.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
 import 'review_spelling_screen.dart';
+import 'widgets/rich_word_card_panel.dart';
 
 class NewWordSession extends ConsumerStatefulWidget {
   const NewWordSession({required this.words, super.key});
@@ -49,6 +52,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   final Map<String, Future<WordLookupEntry>> lookups = {};
   final Set<String> saved = {};
   final Set<String> deferred = {};
+  final Set<String> revealed = {};
   final Map<String, List<String>> firstFoils = {};
   final Map<(String, int), List<String>> questionOptions = {};
   final Set<String> mistakes = {};
@@ -61,8 +65,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   bool busy = false;
   bool complete = false;
   bool phonicsOpen = false;
+  bool speaking = false;
   List<PronunciationPhoneResult>? phones;
   String? feedback;
+  bool _speaking = false;
 
   ReviewSource get word => words[index];
 
@@ -80,10 +86,13 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     super.dispose();
   }
 
-  Future<void> _play(String text) async {
+  Future<void> _play(String text, {String language = 'en-US'}) async {
+    if (_speaking) return;
+    setState(() => _speaking = true);
     try {
-      await speech.speak(text);
+      await speech.speak(text, language: language);
     } catch (_) {}
+    if (mounted) setState(() => _speaking = false);
   }
 
   Future<WordLookupEntry> _lookup(String text) => lookups.putIfAbsent(
@@ -350,45 +359,58 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   }
 
   Widget _wordCard(ReviewSource source, WordLookupEntry? entry) {
+    final String meaning = _meaning(source, entry);
+    final String letterCase = ref.watch(learningSettingsProvider).subtitleLetterCase;
     return ListView(
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text('${words.indexOf(source) + 1} / ${words.length} · 上下滑动'),
-        ColoredVowelHeadword(
-          word: source.question,
-          enableSyllableToggle: true,
-        ),
-        if (entry?.phonetic.isNotEmpty ?? false) Text(entry!.phonetic),
+      physics: const ClampingScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
+      children: <Widget>[
         Text(
-          _meaning(source, entry).isEmpty ? '暂无中文释义' : _meaning(source, entry),
+          '${words.indexOf(source) + 1} / ${words.length} · 上下滑动切换',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: AppDesignTokens.textSecondary,
+          ),
         ),
-        Text(
-          source.english.isEmpty
-              ? entry?.exampleSentenceEn ?? ''
-              : source.english,
+        const SizedBox(height: 8),
+        RichWordCardPanel(
+          source: source,
+          revealed: true,
+          answer: meaning.isEmpty ? source.answer : meaning,
+          speaking: _speaking,
+          onReveal: () {},
+          showRevealControls: false,
+          tabViewHeight: 360,
+          ipa: entry?.phonetic.trim() ?? '',
+          onSpeakWord: () => _play(source.question),
+          onSpeakWordLocale: (String locale) =>
+              _play(source.question, language: locale),
+          onSpeakSentence: () => _play(
+            source.english.isNotEmpty
+                ? source.english
+                : (entry?.exampleSentenceEn ?? source.question),
+          ),
+          onSpeakText: (String text) => _play(text),
+          onLaunchClip: () => unawaited(
+            launchWordClipForCard(
+              context,
+              ref,
+              word: source.question,
+            ),
+          ),
+          letterCase: letterCase,
         ),
-        if (source.chinese.isNotEmpty) Text(source.chinese),
-        const SizedBox(height: 10),
-        WordRootBreakdownPanel(
-          word: source.question,
-          compact: true,
-          initiallyExpanded: true,
-          allowGuess: false,
-        ),
-        TextButton(
-          onPressed: () => _play(source.question),
-          child: const Text('听示范'),
-        ),
-        TextButton(
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
           onPressed: () => _assess(source.question, spelling: false),
-          child: const Text('跟读'),
+          icon: const Icon(Icons.mic_none_rounded),
+          label: const Text('跟读打分'),
         ),
         if (identical(source, words.last))
           FilledButton(
-            onPressed: () {
-              _advance();
-            },
+            onPressed: _advance,
             child: const Text('开始释义四选一'),
           ),
       ],

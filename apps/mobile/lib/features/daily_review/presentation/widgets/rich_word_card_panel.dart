@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../words/data/offline_word_dictionary.dart';
 import '../../../words/domain/word_morphology.dart';
 import '../../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
 import '../../../words/presentation/widgets/phonics_syllable_blocks.dart';
@@ -13,7 +14,7 @@ import '../../../words/domain/word_root_models.dart';
 import '../../domain/daily_review.dart';
 import '../review_source_context_panel.dart';
 
-/// Six-tab rich word card for daily review (认读 → 揭晓 → 讲解｜影视｜…).
+/// Rich word card — 精讲｜例句/影视｜词根联想｜拼读（复习与背词共用）。
 class RichWordCardPanel extends ConsumerStatefulWidget {
   const RichWordCardPanel({
     required this.source,
@@ -27,6 +28,10 @@ class RichWordCardPanel extends ConsumerStatefulWidget {
     required this.letterCase,
     required this.onSpeakText,
     this.onSelectRelatedSource,
+    this.ipa = '',
+    this.onSpeakWordLocale,
+    this.showRevealControls = true,
+    this.tabViewHeight = 340,
     super.key,
   });
 
@@ -41,14 +46,16 @@ class RichWordCardPanel extends ConsumerStatefulWidget {
   final String letterCase;
   final Future<void> Function(String text) onSpeakText;
   final void Function(ReviewSourceLink link)? onSelectRelatedSource;
+  final String ipa;
+  final Future<void> Function(String locale)? onSpeakWordLocale;
+  final bool showRevealControls;
+  final double tabViewHeight;
 
   static const List<String> tabLabels = <String>[
-    '讲解',
-    '影视',
-    '例句',
+    '精讲',
+    '例句/影视',
+    '词根联想',
     '拼读',
-    '词根',
-    '联想',
   ];
 
   @override
@@ -93,23 +100,63 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
         ? analyzeWordMorphology(lemma)
         : null;
 
+    final OfflineWordDictionary dictionary =
+        ref.watch(offlineWordDictionaryProvider);
+    final String ipa = widget.ipa.trim().isNotEmpty
+        ? widget.ipa.trim()
+        : (dictionary.lookupSync(lemma)?.phonetic.trim() ?? '');
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        AtlasIllustrationCard(
-          word: lemma,
-          imageUrl: widget.source.imageUrl,
-          gloss: widget.revealed ? gloss : '',
-          showWord: widget.revealed,
-          height: widget.revealed ? 168 : 190,
-        ),
-        if (widget.revealed) ...<Widget>[
-          const SizedBox(height: 10),
-          _CompactHeader(
+        if (!widget.revealed) ...<Widget>[
+          AtlasIllustrationCard(
+            word: lemma,
+            imageUrl: widget.source.imageUrl,
+            gloss: '',
+            showWord: false,
+            showScenarioChrome: true,
+            height: 190,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '看插画联想词义，英文已隐藏；揭晓后可浏览精讲、例句/影视等页签。',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.45,
+              color: AppDesignTokens.textSecondary,
+            ),
+          ),
+          if (widget.showRevealControls) ...<Widget>[
+            const SizedBox(height: 12),
+            FilledButton(
+              key: const Key('daily-review-reveal'),
+              onPressed: widget.onReveal,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppDesignTokens.brandGreenDark,
+                foregroundColor: AppDesignTokens.softWhite,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: const Text(
+                '揭晓答案',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ] else ...<Widget>[
+          _WordHeroHeader(
             word: lemma,
             gloss: gloss,
+            ipa: ipa,
             speaking: widget.speaking,
-            onSpeak: widget.onSpeakWord,
+            onSpeakUs: widget.onSpeakWord,
+            onSpeakUk: widget.onSpeakWordLocale != null
+                ? () => widget.onSpeakWordLocale!('en-GB')
+                : widget.onSpeakWord,
           ),
           if (widget.source.hasLearnedEncounter) ...<Widget>[
             const SizedBox(height: 10),
@@ -123,40 +170,15 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
               onLaunchClip: widget.onLaunchClip,
             ),
           ],
-        ] else ...<Widget>[
-          const SizedBox(height: 12),
-          Text(
-            '看插画联想词义，英文已隐藏；揭晓后可浏览讲解、影视、例句等页签。',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.45,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            key: const Key('daily-review-reveal'),
-            onPressed: widget.onReveal,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppDesignTokens.brandGreenDark,
-              foregroundColor: AppDesignTokens.softWhite,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: const Text('揭晓答案', style: TextStyle(fontWeight: FontWeight.w800)),
-          ),
         ],
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         _RichTabBar(
           controller: _tabs,
           locked: !widget.revealed,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         SizedBox(
-          height: 280,
+          height: widget.tabViewHeight,
           child: TabBarView(
             controller: _tabs,
             physics: widget.revealed
@@ -173,8 +195,9 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 onSpeakSentence: widget.onSpeakSentence,
                 onSelectRelatedSource: widget.onSelectRelatedSource,
                 onLaunchClip: widget.onLaunchClip,
+                locked: !widget.revealed,
               ),
-              _ClipTab(
+              _ExamplesClipTab(
                 source: widget.source,
                 word: lemma,
                 speaking: widget.speaking,
@@ -182,17 +205,13 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 onLaunchClip: widget.onLaunchClip,
                 onSpeakSentence: widget.onSpeakSentence,
                 onSelectRelatedSource: widget.onSelectRelatedSource,
-              ),
-              _ExamplesTab(
-                source: widget.source,
-                word: lemma,
-                speaking: widget.speaking,
                 onSpeak: widget.onSpeakSentence,
-                onSpeakWord: widget.onSpeakWord,
                 letterCase: widget.letterCase,
                 locked: !widget.revealed,
-                onLaunchClip: widget.onLaunchClip,
-                onSelectRelatedSource: widget.onSelectRelatedSource,
+              ),
+              _RootsAssocTab(
+                word: lemma,
+                locked: !widget.revealed,
               ),
               _PhonicsTab(
                 word: lemma,
@@ -201,14 +220,6 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 speaking: widget.speaking,
                 onSpeak: widget.onSpeakText,
                 onToggleCoach: () => setState(() => _phonicsOpen = !_phonicsOpen),
-                locked: !widget.revealed,
-              ),
-              _RootsTab(
-                word: lemma,
-                locked: !widget.revealed,
-              ),
-              _AssociationsTab(
-                word: lemma,
                 locked: !widget.revealed,
               ),
             ],
@@ -234,18 +245,20 @@ class _RichTabBar extends StatelessWidget {
         controller: controller,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
-        labelPadding: const EdgeInsets.symmetric(horizontal: 6),
-        indicator: BoxDecoration(
-          color: const Color(0xFF243028),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppDesignTokens.brandGreenDark.withValues(alpha: 0.5)),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+        indicator: UnderlineTabIndicator(
+          borderSide: BorderSide(
+            color: AppDesignTokens.brandGreenDark,
+            width: 3,
+          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
         ),
-        dividerColor: Colors.transparent,
+        dividerColor: AppDesignTokens.borderGray.withValues(alpha: 0.35),
         labelColor: AppDesignTokens.brandGreenDark,
         unselectedLabelColor:
             locked ? const Color(0xFF5A6268) : AppDesignTokens.textSecondary,
-        labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
-        unselectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+        unselectedLabelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         onTap: locked ? (_) => controller.index = 0 : null,
         tabs: <Widget>[
           for (int i = 0; i < RichWordCardPanel.tabLabels.length; i++)
@@ -264,55 +277,154 @@ class _RichTabBar extends StatelessWidget {
   }
 }
 
-class _CompactHeader extends StatelessWidget {
-  const _CompactHeader({
+class _WordHeroHeader extends StatelessWidget {
+  const _WordHeroHeader({
     required this.word,
     required this.gloss,
+    required this.ipa,
     required this.speaking,
-    required this.onSpeak,
+    required this.onSpeakUs,
+    required this.onSpeakUk,
   });
 
   final String word;
   final String gloss;
+  final String ipa;
   final bool speaking;
-  final Future<void> Function() onSpeak;
+  final Future<void> Function() onSpeakUs;
+  final Future<void> Function() onSpeakUk;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                word,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppDesignTokens.textPrimary,
-                ),
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    word,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      color: AppDesignTokens.textPrimary,
+                      height: 1.1,
+                    ),
+                  ),
+                  if (ipa.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      ipa.startsWith('/') ? ipa : '/$ipa/',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: <Widget>[
+                      _AccentChip(
+                        label: '英 UK',
+                        speaking: speaking,
+                        onTap: onSpeakUk,
+                      ),
+                      _AccentChip(
+                        label: '美 US',
+                        speaking: speaking,
+                        onTap: onSpeakUs,
+                      ),
+                    ],
+                  ),
+                  if (gloss.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(
+                      gloss,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        height: 1.45,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ],
+                ],
               ),
-              if (gloss.isNotEmpty)
+            ),
+            Column(
+              children: <Widget>[
                 Text(
-                  gloss,
+                  '插画词书',
                   style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
                     color: AppDesignTokens.brandGreenDark,
                   ),
                 ),
+                const SizedBox(height: 6),
+                Icon(
+                  Icons.menu_book_rounded,
+                  color: AppDesignTokens.brandGreenDark.withValues(alpha: 0.85),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AccentChip extends StatelessWidget {
+  const _AccentChip({
+    required this.label,
+    required this.speaking,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool speaking;
+  final Future<void> Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFF243028),
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: speaking ? null : () => onTap(),
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(
+                Icons.volume_up_rounded,
+                size: 16,
+                color: AppDesignTokens.brandGreenDark,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
             ],
           ),
         ),
-        IconButton(
-          tooltip: '播放单词发音',
-          onPressed: speaking ? null : () => onSpeak(),
-          icon: const Icon(Icons.volume_up_rounded),
-          color: AppDesignTokens.brandGreenDark,
-        ),
-      ],
+      ),
     );
   }
 }
@@ -347,6 +459,7 @@ class _GlossTab extends StatelessWidget {
     required this.letterCase,
     required this.speaking,
     required this.onSpeakSentence,
+    required this.locked,
     this.onSelectRelatedSource,
     this.onLaunchClip,
   });
@@ -357,34 +470,86 @@ class _GlossTab extends StatelessWidget {
   final MorphologyInsight? morphology;
   final String letterCase;
   final bool speaking;
+  final bool locked;
   final Future<void> Function() onSpeakSentence;
   final void Function(ReviewSourceLink link)? onSelectRelatedSource;
   final VoidCallback? onLaunchClip;
 
   @override
   Widget build(BuildContext context) {
+    if (locked) {
+      return const _LockedTeaser(message: '揭晓后可浏览精讲与记忆提示。');
+    }
     final String tip = morphology?.etymologyHintCn.trim() ?? '';
+  final String memoryLine = tip.isNotEmpty
+      ? tip
+      : '你能坚持回忆 $lemma，就是在巩固插画词书里的这个词。';
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(
-            '讲解',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: AppDesignTokens.brandGreenDark,
+          AtlasIllustrationCard(
+              word: lemma,
+              imageUrl: source.imageUrl,
+              gloss: '',
+              showWord: false,
+              showScenarioChrome: true,
+              height: 164,
             ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Text(
             gloss.isEmpty ? '暂未找到中文释义' : gloss,
             style: TextStyle(
-              fontSize: 15,
-              height: 1.5,
-              fontWeight: FontWeight.w700,
+              fontSize: 17,
+              height: 1.45,
+              fontWeight: FontWeight.w800,
               color: AppDesignTokens.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: const Color(0xFF243028),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: AppDesignTokens.brandGreenDark.withValues(alpha: 0.55),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Icon(
+                        Icons.lightbulb_outline_rounded,
+                        size: 18,
+                        color: AppDesignTokens.brandGreenDark,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '记忆精讲',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.brandGreenDark,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    memoryLine,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.5,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (source.hasLearnedEncounter) ...<Widget>[
@@ -400,45 +565,105 @@ class _GlossTab extends StatelessWidget {
               dense: true,
             ),
           ],
-          if (tip.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 12),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFF243028),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  '✨ $tip',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.45,
-                    color: AppDesignTokens.brandGreenDark,
-                  ),
-                ),
-              ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExamplesClipTab extends StatelessWidget {
+  const _ExamplesClipTab({
+    required this.source,
+    required this.word,
+    required this.speaking,
+    required this.hasContext,
+    required this.onLaunchClip,
+    required this.onSpeakSentence,
+    required this.onSpeak,
+    required this.letterCase,
+    required this.locked,
+    this.onSelectRelatedSource,
+  });
+
+  final ReviewSource source;
+  final String word;
+  final bool speaking;
+  final bool hasContext;
+  final VoidCallback onLaunchClip;
+  final Future<void> Function() onSpeakSentence;
+  final Future<void> Function() onSpeak;
+  final String letterCase;
+  final bool locked;
+  final void Function(ReviewSourceLink link)? onSelectRelatedSource;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _ClipTab(
+            source: source,
+            word: word,
+            speaking: speaking,
+            hasContext: hasContext,
+            onLaunchClip: onLaunchClip,
+            onSpeakSentence: onSpeakSentence,
+            onSelectRelatedSource: onSelectRelatedSource,
+          ),
+          const SizedBox(height: 14),
+          Text(
+            '词典例句',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppDesignTokens.brandGreenDark,
             ),
-          ] else if (lemma.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 12),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFF243028),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  '✨ 你能坚持回忆 $lemma，就是在巩固插画词书里的这个词。',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.45,
-                    color: AppDesignTokens.brandGreenDark,
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
+          const SizedBox(height: 8),
+          _ExamplesTab(
+            source: source,
+            word: word,
+            speaking: speaking,
+            onSpeak: onSpeak,
+            onSpeakWord: onSpeak,
+            letterCase: letterCase,
+            locked: locked,
+            onLaunchClip: onLaunchClip,
+            onSelectRelatedSource: onSelectRelatedSource,
+            embedded: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RootsAssocTab extends ConsumerWidget {
+  const _RootsAssocTab({required this.word, required this.locked});
+
+  final String word;
+  final bool locked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (locked) {
+      return const _LockedTeaser(message: '揭晓后可查看词根联想。');
+    }
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          WordRootBreakdownPanel(
+            word: word,
+            compact: true,
+            allowGuess: false,
+            initiallyExpanded: true,
+          ),
+          const SizedBox(height: 12),
+          _AssociationsTab(word: word, locked: false),
         ],
       ),
     );
@@ -517,6 +742,7 @@ class _ExamplesTab extends StatelessWidget {
     required this.locked,
     this.onLaunchClip,
     this.onSelectRelatedSource,
+    this.embedded = false,
   });
 
   final ReviewSource source;
@@ -526,13 +752,17 @@ class _ExamplesTab extends StatelessWidget {
   final Future<void> Function() onSpeakWord;
   final String letterCase;
   final bool locked;
+  final bool embedded;
   final VoidCallback? onLaunchClip;
   final void Function(ReviewSourceLink link)? onSelectRelatedSource;
 
   @override
   Widget build(BuildContext context) {
-    if (locked) {
+    if (locked && !embedded) {
       return const _LockedTeaser(message: '揭晓后可浏览例句并跟读。');
+    }
+    if (locked && embedded) {
+      return const _LockedTeaser(message: '揭晓后可浏览词典例句。');
     }
     final List<({String en, String zh})> lines = <({String en, String zh})>[
       if (source.exampleEn.trim().isNotEmpty)
@@ -712,29 +942,6 @@ class _PhonicsTab extends StatelessWidget {
               onSpeak: onSpeak,
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _RootsTab extends StatelessWidget {
-  const _RootsTab({required this.word, required this.locked});
-
-  final String word;
-  final bool locked;
-
-  @override
-  Widget build(BuildContext context) {
-    if (locked) {
-      return const _LockedTeaser(message: '揭晓后可查看词根词缀拆解。');
-    }
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: WordRootBreakdownPanel(
-        word: word,
-        compact: true,
-        allowGuess: false,
-        initiallyExpanded: true,
       ),
     );
   }

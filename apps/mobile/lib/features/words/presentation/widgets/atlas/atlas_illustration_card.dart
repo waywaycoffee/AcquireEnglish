@@ -14,6 +14,7 @@ class AtlasIllustrationCard extends StatelessWidget {
     this.cefr = '',
     this.topic = '',
     this.showWord = true,
+    this.showScenarioChrome = false,
     this.height = 200,
     this.onTap,
     super.key,
@@ -26,6 +27,7 @@ class AtlasIllustrationCard extends StatelessWidget {
   final String cefr;
   final String topic;
   final bool showWord;
+  final bool showScenarioChrome;
   final double height;
   final VoidCallback? onTap;
 
@@ -100,6 +102,25 @@ class AtlasIllustrationCard extends StatelessWidget {
                       if (cefr.isNotEmpty) _Chip(label: cefr),
                       if (topic.isNotEmpty) _Chip(label: topic),
                     ],
+                  ),
+                ),
+              if (showScenarioChrome)
+                Positioned(
+                  left: 10,
+                  bottom: (showWord || gloss.isNotEmpty || ipa.isNotEmpty) ? 72 : 10,
+                  child: _Chip(label: '情景插画'),
+                ),
+              if (showScenarioChrome)
+                Positioned(
+                  right: 10,
+                  bottom: (showWord || gloss.isNotEmpty || ipa.isNotEmpty) ? 72 : 10,
+                  child: Text(
+                    '爱快英语',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.82),
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               if (showWord || gloss.isNotEmpty || ipa.isNotEmpty)

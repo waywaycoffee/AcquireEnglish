@@ -1834,6 +1834,10 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   ),
                 ),
                 letterCase: letterCase,
+                onSpeakWordLocale: (String locale) => _playWordLocale(
+                  source,
+                  locale,
+                ),
                 onSelectRelatedSource: (ReviewSourceLink link) {
                   setState(() {
                     final String? episode = link.episodeId?.trim();
@@ -3434,6 +3438,33 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       return;
     }
     await _speak(source.question);
+  }
+
+  Future<void> _playWordLocale(ReviewSource source, String language) async {
+    if (_speaking) return;
+    final int sequence = _speechSequence;
+    if (!mounted || sequence != _speechSequence || _currentKey != source.key) {
+      return;
+    }
+    setState(() => _speaking = true);
+    try {
+      _speech = ref.read(wordPronunciationServiceProvider);
+      await _speech!.speak(
+        source.question,
+        language: language,
+        allowSynthesisFallback: true,
+        forceCloud: true,
+        rate: 1.0,
+      );
+    } on WordPronunciationException catch (error) {
+      if (mounted && sequence == _speechSequence) _message(error.message);
+    } catch (_) {
+      if (mounted && sequence == _speechSequence) {
+        _message('发音播放失败，请稍后重试。');
+      }
+    } finally {
+      if (mounted && sequence == _speechSequence) setState(() => _speaking = false);
+    }
   }
 
   List<String> _contrastOptions(String target, List<ConfusablePair> pairs) {

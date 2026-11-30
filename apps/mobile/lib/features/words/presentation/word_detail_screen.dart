@@ -14,6 +14,9 @@ import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/domain/subtitle_letter_case.dart';
 import '../../shared/domain/word_lookup_entry.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/review_source_factory.dart';
+import '../../daily_review/presentation/widgets/rich_word_card_panel.dart';
 import '../data/offline_word_dictionary.dart';
 import '../data/vocab_card_enrichment_service.dart';
 import '../domain/word_morphology.dart';
@@ -127,6 +130,24 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
           .setDefinition(entry.word, result.definitionCn);
     }
     setState(() => _translatingWithApi = false);
+  }
+
+  Future<void> _speakLocale(String text, String language) async {
+    if (_speakingText != null) return;
+    setState(() => _speakingText = text);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(
+            text,
+            language: language,
+            recordedUrl: text == widget.word ? _publicEntry?.audioUrl : null,
+          );
+    } on WordPronunciationException catch (error) {
+      if (mounted) _showMessage(error.message);
+    } catch (_) {
+      if (mounted) _showMessage(const WordPronunciationException().message);
+    } finally {
+      if (mounted) setState(() => _speakingText = null);
+    }
   }
 
   Future<void> _speak(String text) async {
@@ -293,6 +314,13 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
           .watch(wordBookProvider)
           .firstWhere((WordEntry item) => item.word == widget.word);
       final String letterCase = ref.watch(learningSettingsProvider).subtitleLetterCase;
+      final String gloss = entry.primaryGloss.isNotEmpty
+          ? entry.primaryGloss
+          : (offline?.translation.trim() ??
+                entry.definitionCn?.trim() ??
+                entry.offlineDefinitionCn ??
+                '');
+      final ReviewSource cardSource = reviewSourceForWordCard(entry);
       return Dialog(
       insetPadding: const EdgeInsets.all(20),
       child: ConstrainedBox(
@@ -324,6 +352,38 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: <Widget>[
+                  RichWordCardPanel(
+                    source: cardSource,
+                    revealed: true,
+                    answer: gloss,
+                    speaking: _speakingText != null,
+                    onReveal: () {},
+                    showRevealControls: false,
+                    tabViewHeight: 320,
+                    ipa: offline?.phonetic.trim() ??
+                        _publicEntry?.phonetic.trim() ??
+                        '',
+                    onSpeakWord: () => _speak(entry.word),
+                    onSpeakWordLocale: (String locale) => _speakLocale(
+                      entry.word,
+                      locale,
+                    ),
+                    onSpeakSentence: () => _speak(
+                      cardSource.english.isNotEmpty
+                          ? cardSource.english
+                          : entry.word,
+                    ),
+                    onSpeakText: _speak,
+                    onLaunchClip: () => unawaited(
+                      launchWordClipForCard(
+                        context,
+                        ref,
+                        word: entry.word,
+                      ),
+                    ),
+                    letterCase: letterCase,
+                  ),
+                  const SizedBox(height: 12),
                   _WordHeader(
                     entry: entry,
                     definition: offline,
