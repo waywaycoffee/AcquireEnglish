@@ -79,17 +79,12 @@ void main() {
     );
     expect(find.text('VIP 磨耳朵精选'), findsOneWidget);
     expect(find.text('i+1 视频'), findsOneWidget);
-    expect(find.text('按你的水平推荐 · 全英原声优先'), findsOneWidget);
-    // Horizontal chips only build visible children; assert early labels + catalog size.
-    expect(find.text('每日精选'), findsWidgets);
-    expect(find.text('为你推荐'), findsWidgets);
-    expect(kVideoHomeCategories.length, greaterThanOrEqualTo(18));
-    expect(
-      videoCategoriesOfKind(VideoColumnKind.interest).length,
-      7,
-    );
+    expect(find.text('按你的水平推荐'), findsOneWidget);
+    expect(find.text('片库'), findsOneWidget);
     expect(find.text('本地文件'), findsOneWidget);
     expect(find.text('搜索视频'), findsOneWidget);
+    expect(find.text('TED Talk: Power'), findsOneWidget);
+    expect(find.text('点此进入学习'), findsWidgets);
     await tester.tap(find.text('本地文件'));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('video-home-vip-strip')));

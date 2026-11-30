@@ -27,12 +27,14 @@ void main() {
     expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
     expect(AppNavDestination.discover.showInNav, isTrue);
-    expect(AppNavDestination.aiTutor.showInNav, isTrue);
+    expect(AppNavDestination.discover.showInBottomNav, isFalse);
+    expect(AppNavDestination.battle.showInNav, isTrue);
     expect(
       AppNavDestination.sidebarRailDestinations
-          .contains(AppNavDestination.aiTutor),
+          .contains(AppNavDestination.battle),
       isTrue,
     );
+    expect(AppNavDestination.exam.showInNav, isFalse);
   });
 
   testWidgets('phone icon rail shows primary entries without bottom bar', (

@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
+import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
@@ -23,8 +25,21 @@ import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
 
-/// Real-time lane TD: monsters leave 词汇之门; floating answers fire pet skills.
-/// Quiz never pauses the match — chips sit on the battlefield.
+enum _QuizKind { listen, enToZh, zhToEn }
+
+class _RoundChoice {
+  const _RoundChoice({
+    required this.id,
+    required this.label,
+    required this.correct,
+  });
+
+  final String id;
+  final String label;
+  final bool correct;
+}
+
+/// In-battle screen: OpenGame WebView arena + listen / meaning quiz.
 class WordGuardPlayScreen extends ConsumerStatefulWidget {
   const WordGuardPlayScreen({
     this.forcedDeck,
@@ -36,11 +51,11 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   final List<WordGuardCard>? forcedDeck;
   final String bookTitle;
 
-  /// Post-learning / review mini-game: no bag, no cultivation, larger type.
-  final bool miniMode;
-
-  static const int defaultWordCount = 10;
-  static const int breachPenalty = 22;
+  static const int defaultWordCount = 12;
+  static const int barrierMax = 100;
+  static const int wrongPenalty = 10;
+  static const int leakPenalty = 9;
+  static const String webAsset = 'assets/webview/word_guard/index.html';
 
   @override
   ConsumerState<WordGuardPlayScreen> createState() =>
@@ -53,12 +68,13 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   late final Ticker _ticker;
 
   List<WordGuardCard> _deck = <WordGuardCard>[];
-  int _spawnIndex = 0;
-  int _clearedWords = 0;
+  List<String> _options = <String>[];
+  List<_RoundChoice> _roundChoices = <_RoundChoice>[];
+  int _index = 0;
   int _correct = 0;
-  int _barrier = 100;
-  int _barrierMax = 100;
-  WordGuardCombatProfile? _combat;
+  int _barrier = WordGuardPlayScreen.barrierMax;
+  int _laneProgress = 0; // 0..5 — monsters advancing (emoji fallback only)
+  final List<WordGuardCard> _wrong = <WordGuardCard>[];
   String _bookTitle = '';
   String? _loadError;
   bool _loading = true;
@@ -67,7 +83,14 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   bool _picking = false;
   String? _picked;
   bool _pickedCorrect = false;
-  List<String> _options = <String>[];
+  _QuizKind _quizKind = _QuizKind.listen;
+
+  WebViewController? _arenaController;
+  bool _arenaReady = false;
+  bool _useWebArena = true;
+  bool _hostEnabled = false;
+  int _arenaWave = 1;
+  int _arenaKills = 0;
 
   final List<WordGuardMonster> _monsters = <WordGuardMonster>[];
   final List<WordGuardProjectile> _shots = <WordGuardProjectile>[];
@@ -89,26 +112,218 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     return alive.first;
   }
 
+  /// Map Flutter barrier 0–100 → OpenGame health ~0–10.
+  int get _gameHealth =>
+      ((_barrier / WordGuardPlayScreen.barrierMax) * 10).round().clamp(0, 10);
+
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_onTick)..start();
+    _initArenaWebView();
     unawaited(_bootstrap());
   }
 
-  void _applyCombatFromBag() {
-    final WordGuardCombatProfile combat = widget.miniMode
-        ? wordGuardMiniCombatProfile()
-        : ref.read(wordGuardCollectiblesProvider).combatProfile;
-    _combat = combat;
-    _barrierMax = combat.barrierMax;
-    _barrier = combat.barrierMax;
+  void _initArenaWebView() {
+    final WebViewController controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(const Color(0xFF0D1A14))
+      ..addJavaScriptChannel(
+        'AcquireWordGuardHost',
+        onMessageReceived: _onArenaHostMessage,
+      )
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageFinished: (_) {
+            unawaited(_enableHostMode());
+          },
+          onWebResourceError: (WebResourceError error) {
+            if (!mounted) return;
+            setState(() {
+              _useWebArena = false;
+              _arenaReady = false;
+            });
+          },
+        ),
+      );
+    _arenaController = controller;
+    unawaited(_loadArenaAsset(controller));
   }
 
-  @override
-  void dispose() {
-    _ticker.dispose();
-    super.dispose();
+  Future<void> _loadArenaAsset(WebViewController controller) async {
+    try {
+      await controller.loadFlutterAsset(WordGuardPlayScreen.webAsset);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _useWebArena = false;
+        _arenaReady = false;
+      });
+    }
+  }
+
+  void _onArenaHostMessage(JavaScriptMessage message) {
+    try {
+      final Object? raw = jsonDecode(message.message);
+      if (raw is! Map) return;
+      final String type = '${raw['type'] ?? ''}';
+      if (!mounted) return;
+
+      void applySnapshot(Map<dynamic, dynamic> map) {
+        final Object? w = map['wave'];
+        final Object? k = map['kills'];
+        if (w is num) _arenaWave = w.toInt();
+        if (k is num) _arenaKills = k.toInt();
+      }
+
+      switch (type) {
+        case 'ready':
+          applySnapshot(raw);
+          setState(() => _arenaReady = true);
+          unawaited(_syncArenaHealth());
+        case 'leak':
+          applySnapshot(raw);
+          unawaited(_onArenaLeak());
+        case 'wave':
+        case 'kills':
+        case 'correct':
+        case 'wrong':
+          applySnapshot(raw);
+          setState(() {});
+        case 'lost':
+          unawaited(_finish(cleared: false));
+        case 'pick':
+          final String id = '${raw['id'] ?? ''}';
+          final String label = '${raw['label'] ?? ''}';
+          unawaited(_onArenaPick(id: id, label: label));
+        case 'barrier':
+          final Object? h = raw['health'];
+          if (h is num) {
+            final int next = (h.toDouble() * WordGuardPlayScreen.barrierMax / 10)
+                .round()
+                .clamp(0, WordGuardPlayScreen.barrierMax);
+            setState(() => _barrier = next);
+          }
+        default:
+          break;
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _onArenaLeak() async {
+    if (!mounted) return;
+    final bool shielded = await ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .consumeItem(WordGuardItemId.shieldCharm);
+    if (!mounted) return;
+    setState(() {
+      if (!shielded) {
+        _barrier = (_barrier - WordGuardPlayScreen.leakPenalty)
+            .clamp(0, WordGuardPlayScreen.barrierMax);
+        _laneProgress = (_laneProgress + 1).clamp(0, 5);
+      }
+    });
+    if (shielded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('护盾符抵消了一次漏怪')),
+      );
+    }
+    await _syncArenaHealth();
+    if (!mounted) return;
+    if (_barrier <= 0) {
+      await _finish(cleared: false);
+    }
+  }
+
+  String _allyJsKey(WordGuardPetId id) => switch (id) {
+        WordGuardPetId.frogGuard => 'frog',
+        WordGuardPetId.mushScout => 'mushroom',
+        WordGuardPetId.frostCat => 'cat',
+        WordGuardPetId.flameWorm => 'worm',
+      };
+
+  Future<void> _enableHostMode() async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena) return;
+    try {
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.enableHost();',
+      );
+      _hostEnabled = true;
+      final String ally =
+          _allyJsKey(ref.read(wordGuardCollectiblesProvider).equippedPet);
+      await c.runJavaScript(
+        "window.AcquireWordGuard && window.AcquireWordGuard.setAlly('$ally');",
+      );
+      await _syncArenaHealth();
+      if (_current != null) {
+        _prepareRound(_current!);
+        await _pushRoundToArena();
+      }
+      if (mounted) setState(() => _arenaReady = true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _useWebArena = false;
+        _arenaReady = false;
+      });
+    }
+  }
+
+  Future<void> _runArena(String call) async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena || !_hostEnabled) return;
+    try {
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.$call;',
+      );
+    } catch (_) {
+      // Best-effort VFX; quiz continues on Flutter side.
+    }
+  }
+
+  Future<void> _syncArenaHealth() async {
+    await _runArena('setHealth($_gameHealth)');
+  }
+
+  Future<void> _pushRoundToArena() async {
+    final WebViewController? c = _arenaController;
+    if (c == null || !_useWebArena || !_hostEnabled || _roundChoices.isEmpty) {
+      return;
+    }
+    try {
+      final List<Map<String, String>> payload = _roundChoices
+          .map(
+            ( _RoundChoice o) => <String, String>{
+              'id': o.id,
+              'label': o.label,
+            },
+          )
+          .toList(growable: false);
+      await c.runJavaScript(
+        'window.AcquireWordGuard && window.AcquireWordGuard.presentChoices(${jsonEncode(payload)});',
+      );
+    } catch (_) {}
+  }
+
+  void _syncRoundChoices(WordGuardCard card) {
+    _roundChoices = _options
+        .map(
+          (String label) => _RoundChoice(
+            id: label,
+            label: label,
+            correct: _isCorrectOption(label, card),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  bool _isCorrectOption(String option, WordGuardCard card) {
+    return switch (_quizKind) {
+      _QuizKind.listen => option.trim().toLowerCase() == card.lemma.trim().toLowerCase(),
+      _QuizKind.enToZh => option.trim() ==
+          (card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim()),
+      _QuizKind.zhToEn => option.trim().toLowerCase() == card.lemma.trim().toLowerCase(),
+    };
   }
 
   Future<void> _bootstrap() async {
@@ -121,8 +336,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
         _deck = deck;
         _bookTitle = widget.bookTitle.isEmpty ? '错题复盘' : widget.bookTitle;
         _loading = false;
+        _prepareRound(_deck.first);
       });
-      _spawnNext(force: true);
+      unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
       return;
     }
 
@@ -176,10 +392,36 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
       _deck = deck;
       _loading = false;
       _loadError = deck.length < 4 ? '词太少，请先选词书或收藏单词' : null;
+      if (_loadError == null) {
+        _prepareRound(deck.first);
+      }
     });
     if (_loadError == null) {
-      _spawnNext(force: true);
+      unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
     }
+  }
+
+  Future<void> _afterRoundPrepared({required bool speak}) async {
+    if (_arenaReady && _hostEnabled) {
+      await _pushRoundToArena();
+    }
+    if (speak) await _speakCurrent();
+  }
+
+  void _prepareRound(WordGuardCard card) {
+    _quizKind = switch (_index % 3) {
+      0 => _QuizKind.listen,
+      1 => _QuizKind.enToZh,
+      _ => _QuizKind.zhToEn,
+    };
+    switch (_quizKind) {
+      case _QuizKind.listen:
+      case _QuizKind.zhToEn:
+        _options = _buildLemmaOptions(card.lemma);
+      case _QuizKind.enToZh:
+        _options = _buildMeaningOptions(card);
+    }
+    _syncRoundChoices(card);
   }
 
   List<WordGuardCard> _fallbackDeck() {
@@ -203,7 +445,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     ];
   }
 
-  List<String> _buildOptions(String target) {
+  List<String> _buildLemmaOptions(String target) {
     final Set<String> opts = <String>{target};
     final List<String> pool = _deck
         .map((WordGuardCard c) => c.lemma)
@@ -227,41 +469,33 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     return list.take(3).toList(growable: false);
   }
 
-  void _refreshOptionsForFocus() {
-    final WordGuardMonster? m = _focusMonster;
-    if (m == null) {
-      _options = <String>[];
-      return;
+  List<String> _buildMeaningOptions(WordGuardCard card) {
+    final String target =
+        card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim();
+    final Set<String> opts = <String>{target};
+    final List<String> pool = _deck
+        .map((WordGuardCard c) {
+          final String g = c.gloss.trim();
+          return g.isEmpty ? c.lemma : g;
+        })
+        .where((String g) => g != target)
+        .toList(growable: false)
+      ..shuffle(_rng);
+    for (final String g in pool) {
+      if (opts.length >= 4) break;
+      opts.add(g);
     }
-    if (_picking && _picked != null) return;
-    _options = _buildOptions(m.card.lemma);
+    for (final String pad in <String>['森林', '守卫', '屏障', '传送门']) {
+      if (opts.length >= 4) break;
+      if (pad != target) opts.add(pad);
+    }
+    final List<String> list = opts.toList(growable: false)..shuffle(_rng);
+    return list.take(4).toList(growable: false);
   }
 
-  void _spawnNext({bool force = false}) {
-    if (_finished || _spawnIndex >= _deck.length) return;
-    final int unanswered =
-        _monsters.where((WordGuardMonster m) => !m.dead && !m.answered).length;
-    if (!force && unanswered >= 2) return;
-
-    final WordGuardCard card = _deck[_spawnIndex++];
-    final double speed = 0.038 + _rng.nextDouble() * 0.02 + (_spawnIndex * 0.002);
-    _monsters.add(
-      WordGuardMonster(
-        id: 'm${_idSeq++}',
-        card: card,
-        speed: speed.clamp(0.035, 0.09),
-        hp: 1,
-        maxHp: 1,
-      ),
-    );
-    _spawnCooldown = 1.8 + _rng.nextDouble() * 1.2;
-    _refreshOptionsForFocus();
-    unawaited(_speakFocus());
-  }
-
-  Future<void> _speakFocus() async {
-    final WordGuardMonster? m = _focusMonster;
-    if (m == null || _speaking) return;
+  Future<void> _speakCurrent() async {
+    final WordGuardCard? card = _current;
+    if (card == null || _speaking) return;
     setState(() => _speaking = true);
     try {
       await ref.read(wordPronunciationServiceProvider).speak(
@@ -273,89 +507,24 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     if (mounted) setState(() => _speaking = false);
   }
 
-  void _onTick(Duration elapsed) {
-    if (_loading || _loadError != null || _finished) return;
-    final Duration delta = elapsed - _lastTick;
-    _lastTick = elapsed;
-    final double dt = (delta.inMicroseconds / 1e6).clamp(0.0, 0.05);
-    if (dt <= 0) return;
-
-    bool dirty = false;
-
-    _spawnCooldown -= dt;
-    if (_spawnCooldown <= 0) {
-      _spawnNext();
-      dirty = true;
-    }
-
-    for (final WordGuardMonster m in List<WordGuardMonster>.from(_monsters)) {
-      if (m.dead) continue;
-      m.progress += m.speed * dt;
-      if (m.progress >= 1.0) {
-        m.progress = 1.0;
-        unawaited(_onBreach(m));
-        dirty = true;
-      } else {
-        dirty = true;
-      }
-    }
-
-      for (final WordGuardProjectile p in List<WordGuardProjectile>.from(_shots)) {
-      p.t += dt * 2.8;
-      if (p.t >= 1.0) {
-        final WordGuardMonster? target = _monsterById(p.targetId);
-        if (target != null && !target.dead) {
-          target.hp -= p.power;
-          if (target.hp <= 0) {
-            target.hp = 0;
-            _clearedWords += 1;
-            _showFx('击败！', AppDesignTokens.brandGreen);
-          }
-        }
-        _shots.remove(p);
-        dirty = true;
-      } else {
-        dirty = true;
-      }
-    }
-
-    _monsters.removeWhere((WordGuardMonster m) => m.dead);
-
-    if (_spawnIndex >= _deck.length &&
-        _monsters.isEmpty &&
-        _shots.isEmpty &&
-        !_finished) {
-      _finish(cleared: _barrier > 0);
-      return;
-    }
-
-    if (dirty && mounted) setState(() {});
+  Future<void> _onArenaPick({required String id, required String label}) async {
+    if (!_useWebArena) return;
+    final String pick = id.isNotEmpty ? id : label;
+    await _resolvePick(pick);
   }
 
-  WordGuardMonster? _monsterById(String id) {
-    for (final WordGuardMonster m in _monsters) {
-      if (m.id == id) return m;
-    }
-    return null;
+  Future<void> _onPick(String option) async {
+    await _resolvePick(option);
   }
 
-  final List<WordGuardCard> _wrong = <WordGuardCard>[];
-
-  Future<void> _onBreach(WordGuardMonster m) async {
-    if (m.dead || m.answered) {
-      m.hp = 0;
-      return;
-    }
-    m.answered = true;
-    m.hp = 0;
-    final bool shielded = await ref
-        .read(wordGuardCollectiblesProvider.notifier)
-        .consumeItem(WordGuardItemId.shieldCharm);
-    if (!mounted || _finished) return;
-    final WordGuardCombatProfile combat =
-        _combat ?? ref.read(wordGuardCollectiblesProvider).combatProfile;
-    final int raw = WordGuardPlayScreen.breachPenalty;
-    final int hit = combat.absorbBreach(raw);
+  Future<void> _resolvePick(String option) async {
+    if (_answering || _current == null) return;
+    final WordGuardCard card = _current!;
+    final bool ok = _roundChoices.any(
+      ( _RoundChoice c) =>
+          (c.id == option || c.label == option) && c.correct,
+    ) ||
+        _isCorrectOption(option, card);
     setState(() {
       _wrong.add(m.card);
       if (!shielded) {
@@ -399,49 +568,48 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
         _combat ?? ref.read(wordGuardCollectiblesProvider).combatProfile;
 
     if (ok) {
-      m.answered = true;
-      m.speed = 0;
-      _correct += 1;
-      // Lead pet always fires; collected supports join in — power from daily bag.
-      _shots.add(
-        WordGuardProjectile(
-          id: 'p${_idSeq++}',
-          fromLeft: true,
-          targetId: m.id,
-          power: combat.atk,
-          emoji: '🔥',
-        ),
-      );
-      for (int i = 0; i < combat.supportPets.length; i++) {
-        final WordGuardPetDef s = combat.supportPets[i];
-        _shots.add(
-          WordGuardProjectile(
-            id: 'p${_idSeq++}',
-            fromLeft: i.isEven,
-            targetId: m.id,
-            power: s.baseAtk ~/ 2,
-            emoji: s.emoji,
-          ),
-        );
-      }
-      _showFx('${combat.pet.emoji} ${combat.stageLabel}出击！', AppDesignTokens.brandGreen);
-      unawaited(_gradeListen(m.card, good: true));
-    } else {
-      // Miss = pure game pressure (speed), light chip; armor from daily pets.
-      m.speed = (m.speed * 1.45).clamp(0.035, 0.14);
-      final int chip = combat.absorbBreach(10);
       setState(() {
-        _barrier = (_barrier - chip).clamp(0, _barrierMax);
-        _showFx('冲刺！屏障 -$chip', AppDesignTokens.dangerText);
+        _correct += 1;
+        if (_laneProgress > 0) _laneProgress -= 1;
       });
-      if (!_wrong.any((WordGuardCard c) => c.lemma == m.card.lemma)) {
-        _wrong.add(m.card);
+      unawaited(_runArena('onCorrect()'));
+      unawaited(_gradeListen(card, good: true));
+    } else {
+      final bool shielded = await ref
+          .read(wordGuardCollectiblesProvider.notifier)
+          .consumeItem(WordGuardItemId.shieldCharm);
+      if (!mounted) return;
+      setState(() {
+        _wrong.add(card);
+        if (!shielded) {
+          _barrier = (_barrier - WordGuardPlayScreen.wrongPenalty)
+              .clamp(0, WordGuardPlayScreen.barrierMax);
+          _laneProgress = (_laneProgress + 1).clamp(0, 5);
+        }
+      });
+      if (shielded) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('护盾符抵消了一次答错')),
+        );
+      } else {
+        unawaited(_runArena('onWrong()'));
+        unawaited(_syncArenaHealth());
       }
-      unawaited(_gradeListen(m.card, good: false));
-      if (_barrier <= 0) {
-        _finish(cleared: false);
-        return;
-      }
+      unawaited(_gradeListen(card, good: false));
+    }
+
+    await Future<void>.delayed(const Duration(milliseconds: 650));
+    if (!mounted) return;
+
+    if (_barrier <= 0) {
+      unawaited(_finish(cleared: false));
+      return;
+    }
+
+    final int next = _index + 1;
+    if (next >= _deck.length) {
+      unawaited(_finish(cleared: true));
+      return;
     }
 
     await Future<void>.delayed(const Duration(milliseconds: 380));
@@ -450,9 +618,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
       _picking = false;
       _picked = null;
       _pickedCorrect = false;
-      _refreshOptionsForFocus();
+      _prepareRound(_deck[next]);
     });
-    if (_focusMonster != null) unawaited(_speakFocus());
+    unawaited(_afterRoundPrepared(speak: _quizKind == _QuizKind.listen));
   }
 
   Future<void> _gradeListen(WordGuardCard card, {required bool good}) async {
@@ -482,17 +650,20 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     }
   }
 
-  void _finish({required bool cleared}) {
-    if (_finished) return;
-    _finished = true;
-    _ticker.stop();
+  Future<void> _finish({required bool cleared}) async {
+    final bool win = cleared && _barrier > 0;
+    if (win) {
+      await _runArena('celebrate()');
+      await Future<void>.delayed(const Duration(milliseconds: 480));
+    }
+    if (!mounted) return;
     final WordGuardResult result = WordGuardResult(
       total: _deck.length,
       correctCount: _correct,
       wrongWords: List<WordGuardCard>.from(_wrong),
       barrierHp: _barrier,
-      barrierMax: _barrierMax,
-      cleared: cleared && _barrier > 0,
+      barrierMax: WordGuardPlayScreen.barrierMax,
+      cleared: win,
       bookTitle: _bookTitle,
     );
     Navigator.of(context).pushReplacement(
@@ -521,75 +692,71 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
               : Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
-                    _Battlefield(
-                      monsters: _monsters,
-                      shots: _shots,
-                      combat: combat,
-                    ),
-                    SafeArea(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
-                        child: _HudBar(
-                          barrier: _barrier,
-                          barrierMax: _barrierMax,
-                          cleared: _clearedWords,
-                          total: _deck.length,
-                          combat: combat,
-                          miniMode: widget.miniMode,
-                          onBack: () => Navigator.of(context).maybePop(),
-                          onBag: widget.miniMode
-                              ? null
-                              : () => unawaited(
-                                    showWordGuardBagSheet(context),
-                                  ),
-                        ),
-                      ),
-                    ),
-                    if (_fxText != null)
-                      Align(
-                        alignment: const Alignment(0, -0.15),
-                        child: IgnorePointer(
-                          child: AnimatedOpacity(
-                            opacity: 1,
-                            duration: const Duration(milliseconds: 120),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 10,
-                              ),
-                              decoration: BoxDecoration(
-                                color: _fxColor.withValues(alpha: 0.92),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Text(
-                                _fxText!,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: widget.miniMode ? 24 : 18,
-                                ),
+                    Positioned.fill(
+                      child: _useWebArena && _arenaController != null
+                          ? _OpenGameArena(
+                              controller: _arenaController!,
+                              ready: _arenaReady,
+                            )
+                          : _ForestArena(
+                              laneProgress: _laneProgress,
+                              ally: petDef(
+                                ref.watch(wordGuardCollectiblesProvider).equippedPet,
                               ),
                             ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              _HudBar(
+                                barrier: _barrier,
+                                barrierMax: WordGuardPlayScreen.barrierMax,
+                                index: _index,
+                                total: _deck.length,
+                                wave: _arenaWave,
+                                kills: _arenaKills,
+                                shields: ref
+                                    .watch(wordGuardCollectiblesProvider)
+                                    .itemCount(WordGuardItemId.shieldCharm),
+                              ),
+                              const SizedBox(height: 6),
+                              _CompactRoundPrompt(
+                                kind: _quizKind,
+                                promptLemma: _current?.lemma ?? '',
+                                promptGloss: _current?.gloss ?? '',
+                                speaking: _speaking,
+                                locked: _answering,
+                                onPlay: () => unawaited(_speakCurrent()),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    // Floating quiz — overlaid on battlefield, no modal interrupt.
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: SafeArea(
-                        child: _FloatingQuiz(
-                          glossHint: focus?.card.gloss ?? '',
-                          options: _options,
-                          speaking: _speaking,
-                          picked: _picked,
-                          pickedCorrect: _pickedCorrect,
-                          locked: _picking || focus == null,
-                          largeType: widget.miniMode,
-                          onPlay: () => unawaited(_speakFocus()),
-                          onPick: (String o) => unawaited(_onPick(o)),
+                    ),
+                    if (!_useWebArena)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: SafeArea(
+                          top: false,
+                          child: _FallbackMonsterOptions(
+                            options: _options,
+                            locked: _answering,
+                            picked: _picked,
+                            pickedCorrect: _pickedCorrect,
+                            onPick: (String o) => unawaited(_onPick(o)),
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
     );
@@ -602,24 +769,267 @@ class _HudBar extends StatelessWidget {
     required this.barrierMax,
     required this.cleared,
     required this.total,
-    required this.combat,
-    required this.onBack,
-    required this.miniMode,
-    this.onBag,
+    required this.wave,
+    required this.kills,
+    required this.shields,
   });
 
   final int barrier;
   final int barrierMax;
   final int cleared;
   final int total;
-  final WordGuardCombatProfile combat;
-  final VoidCallback onBack;
-  final bool miniMode;
-  final VoidCallback? onBag;
+  final int wave;
+  final int kills;
+  final int shields;
 
   @override
   Widget build(BuildContext context) {
     final double ratio = barrierMax <= 0 ? 0 : barrier / barrierMax;
+    final Color hudBg = AppDesignTokens.appWhite.withValues(alpha: 0.88);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: hudBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Icon(Icons.shield_moon_rounded,
+                          size: 16, color: AppDesignTokens.brandGreen),
+                      const SizedBox(width: 4),
+                      Text(
+                        '屏障',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        'W$wave',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '击杀 $kills',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      if (shields > 0) ...<Widget>[
+                        const SizedBox(width: 6),
+                        Text(
+                          '🛡×$shields',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      value: ratio.clamp(0.0, 1.0),
+                      minHeight: 8,
+                      backgroundColor: AppDesignTokens.softGray,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '$barrier/$barrierMax · 词 ${index + 1}/$total',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OpenGameArena extends StatelessWidget {
+  const _OpenGameArena({
+    required this.controller,
+    required this.ready,
+  });
+
+  final WebViewController controller;
+  final bool ready;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: const Color(0xFF0D1A14),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          WebViewWidget(controller: controller),
+          if (!ready)
+            const ColoredBox(
+              color: Color(0xFF0D1A14),
+              child: Center(
+                child: SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: CircularProgressIndicator(strokeWidth: 2.4),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Art fallback arena when the OpenGame WebView fails to load.
+class _ForestArena extends StatelessWidget {
+  const _ForestArena({
+    required this.laneProgress,
+    required this.ally,
+  });
+
+  final int laneProgress;
+  final WordGuardPetDef ally;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: AppDesignTokens.isDark
+                ? const <Color>[Color(0xFF1A2E24), Color(0xFF12181A)]
+                : const <Color>[Color(0xFFC8E6C9), Color(0xFFE8F5E9)],
+          ),
+          border: Border.all(color: AppDesignTokens.borderGray),
+        ),
+        child: Stack(
+          children: <Widget>[
+            Align(
+              alignment: const Alignment(0, -0.55),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      WordGuardAssets.bossTreeForgetPortrait,
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Icon(
+                        Icons.park_rounded,
+                        size: 36,
+                        color: AppDesignTokens.brandGreen,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '词汇之门',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Align(
+              alignment: const Alignment(-0.72, 0.55),
+              child: _Pedestal(
+                imageAsset: WordGuardAssets.petPortrait(ally.id),
+                fallbackEmoji: ally.emoji,
+                label: ally.name,
+                hp: '120',
+                def: '35',
+              ),
+            ),
+            Align(
+              alignment: const Alignment(0.72, 0.55),
+              child: _Pedestal(
+                imageAsset: WordGuardAssets.enemySlimeBlurIcon,
+                fallbackEmoji: '👾',
+                label: '糊糊史莱姆',
+                hp: '110',
+                def: '30',
+              ),
+            ),
+            for (int i = 0; i < laneProgress; i++)
+              Align(
+                alignment: Alignment(-0.35 + i * 0.18, 0.05 + (i % 2) * 0.08),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    i.isEven
+                        ? WordGuardAssets.enemyBatTypoIcon
+                        : WordGuardAssets.enemySlimeBlurIcon,
+                    width: 36,
+                    height: 36,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Text(
+                      i.isEven ? '🦇' : '👾',
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Pedestal extends StatelessWidget {
+  const _Pedestal({
+    required this.imageAsset,
+    required this.fallbackEmoji,
+    required this.label,
+    required this.hp,
+    required this.def,
+  });
+
+  final String imageAsset;
+  final String fallbackEmoji;
+  final String label;
+  final String hp;
+  final String def;
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -666,36 +1076,35 @@ class _HudBar extends StatelessWidget {
               ),
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(left: 48, right: 12),
-          child: Row(
-            children: <Widget>[
-              WordGuardSprite(
-                asset: WordGuardAssets.pet(combat.pet.id),
-                size: miniMode ? 28 : 22,
-                fallbackEmoji: combat.pet.emoji,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                miniMode ? '守卫蛙出击' : combat.stageLabel,
-                style: TextStyle(
-                  fontWeight: FontWeight.w900,
-                  color: AppDesignTokens.brandGreen,
-                  fontSize: miniMode ? 15 : 12,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                miniMode
-                    ? '点选开火'
-                    : 'ATK ${combat.atk} · HP ${combat.hp} · 甲 ${combat.armor}',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 12,
-                ),
-              ),
-            ],
+        const SizedBox(height: 4),
+        Container(
+          width: 72,
+          height: 72,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppDesignTokens.appWhite,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: AppDesignTokens.toyCardShadow,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Image.asset(
+            imageAsset,
+            width: 72,
+            height: 72,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Text(
+              fallbackEmoji,
+              style: const TextStyle(fontSize: 34),
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: AppDesignTokens.textPrimary,
           ),
         ),
       ],
@@ -703,311 +1112,175 @@ class _HudBar extends StatelessWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontWeight: FontWeight.w800,
-          color: AppDesignTokens.textPrimary,
-          fontSize: 12,
-        ),
-      ),
-    );
-  }
-}
-
-class _Battlefield extends StatelessWidget {
-  const _Battlefield({
-    required this.monsters,
-    required this.shots,
-    required this.combat,
+class _CompactRoundPrompt extends StatelessWidget {
+  const _CompactRoundPrompt({
+    required this.kind,
+    required this.promptLemma,
+    required this.promptGloss,
+    required this.speaking,
+    required this.locked,
+    required this.onPlay,
   });
 
-  final List<WordGuardMonster> monsters;
-  final List<WordGuardProjectile> shots;
-  final WordGuardCombatProfile combat;
+  final _QuizKind kind;
+  final String promptLemma;
+  final String promptGloss;
+  final bool speaking;
+  final bool locked;
+  final VoidCallback onPlay;
+
+  String get _modeLabel => switch (kind) {
+        _QuizKind.listen => '听音辨词',
+        _QuizKind.enToZh => '英译中',
+        _QuizKind.zhToEn => '中译英',
+      };
 
   @override
   Widget build(BuildContext context) {
-    final bool dark = AppDesignTokens.isDark;
+    final Color hudBg = AppDesignTokens.appWhite.withValues(alpha: 0.9);
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: dark
-              ? const <Color>[Color(0xFF14261C), Color(0xFF0B1214)]
-              : const <Color>[Color(0xFF9CCC65), Color(0xFFC8E6C9), Color(0xFFE8F5E9)],
-        ),
+        color: hudBg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+        boxShadow: AppDesignTokens.toyCardShadow,
       ),
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints c) {
-          final double w = c.maxWidth;
-          final double h = c.maxHeight;
-          final double laneTop = h * 0.18;
-          final double laneBottom = h * 0.62;
-          final double petY = h * 0.58;
-          final double scale = combat.scale;
-          final WordGuardPetDef? ally =
-              combat.supportPets.isEmpty ? null : combat.supportPets.first;
-
-          return Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              Positioned.fill(
-                child: Opacity(
-                  opacity: dark ? 0.55 : 0.72,
-                  child: Image.asset(
-                    WordGuardAssets.tdBg,
-                    fit: BoxFit.cover,
-                    alignment: const Alignment(0, -0.2),
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
-              ),
-              Positioned(
-                top: h * 0.06,
-                left: w * 0.5 - 64,
-                child: Column(
-                  children: <Widget>[
-                    WordGuardSprite(
-                      asset: WordGuardAssets.portal,
-                      size: 128,
-                      fallbackEmoji: '🚪',
-                    ),
-                    Text(
-                      '词汇之门',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 15,
-                        color: dark ? Colors.white : const Color(0xFF1B5E20),
-                        shadows: const <Shadow>[
-                          Shadow(blurRadius: 6, color: Colors.black26),
-                        ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Icon(Icons.pets_rounded,
+                          size: 15, color: AppDesignTokens.brandGreen),
+                      const SizedBox(width: 4),
+                      Text(
+                        _modeLabel,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          color: AppDesignTokens.textPrimary,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                top: laneTop,
-                left: w * 0.5 - 28,
-                child: Container(
-                  width: 56,
-                  height: laneBottom - laneTop,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(28),
-                    color: Colors.brown.withValues(alpha: dark ? 0.25 : 0.18),
-                  ),
-                ),
-              ),
-              Positioned(
-                top: laneBottom,
-                left: w * 0.2,
-                right: w * 0.2,
-                child: Container(
-                  height: 6,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: AppDesignTokens.brandGreen.withValues(alpha: 0.4),
-                        blurRadius: 12,
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: AppDesignTokens.successSoft,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '点中正确的怪物',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: AppDesignTokens.brandGreenDark,
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 6),
+                  if (kind == _QuizKind.listen)
+                    Text(
+                      '听发音，点对应英文怪',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    )
+                  else if (kind == _QuizKind.enToZh)
+                    Text(
+                      promptLemma,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    )
+                  else
+                    Text(
+                      promptGloss.trim().isEmpty ? promptLemma : promptGloss,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                ],
               ),
-              Positioned(
-                left: w * 0.08,
-                top: petY,
-                child: _PetActor(
-                  asset: WordGuardAssets.pet(combat.pet.id),
-                  emoji: combat.pet.emoji,
-                  name: combat.pet.name,
-                  hp: combat.hp,
-                  armor: combat.armor,
-                  scale: scale,
-                  stageLabel: combat.stageLabel,
-                ),
-              ),
-              if (ally != null)
-                Positioned(
-                  right: w * 0.08,
-                  top: petY,
-                  child: _PetActor(
-                    asset: WordGuardAssets.pet(ally.id),
-                    emoji: ally.emoji,
-                    name: ally.name,
-                    hp: ally.baseHp,
-                    armor: ally.baseArmor,
-                    scale: scale * 0.9,
-                    stageLabel: '助战',
-                  ),
-                ),
-              for (final WordGuardMonster m in monsters)
-                if (!m.dead)
-                  Positioned(
-                    left: w * 0.5 - 28,
-                    top: laneTop + (laneBottom - laneTop) * m.progress - 8,
-                    child: _MonsterActor(
-                      elite: m.speed > 0.07,
-                      lemmaHint: m.answered ? '' : '?',
+            ),
+            if (kind == _QuizKind.listen)
+              Material(
+                color: AppDesignTokens.successSoft,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: speaking || locked ? null : onPlay,
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Icon(
+                      speaking
+                          ? Icons.volume_up_rounded
+                          : Icons.hearing_rounded,
+                      size: 24,
+                      color: AppDesignTokens.brandGreen,
                     ),
                   ),
-              for (final WordGuardProjectile p in shots)
-                Builder(
-                  builder: (BuildContext context) {
-                    WordGuardMonster? target;
-                    for (final WordGuardMonster m in monsters) {
-                      if (m.id == p.targetId) {
-                        target = m;
-                        break;
-                      }
-                    }
-                    final double ty = target == null
-                        ? laneBottom
-                        : laneTop + (laneBottom - laneTop) * target.progress;
-                    final double sx = p.fromLeft ? w * 0.18 : w * 0.82;
-                    final double sy = petY + 24;
-                    final double ex = w * 0.5;
-                    final double x = sx + (ex - sx) * p.t;
-                    final double y = sy + (ty - sy) * p.t;
-                    return Positioned(
-                      left: x - 10,
-                      top: y - 10,
-                      child: Text(p.emoji, style: const TextStyle(fontSize: 20)),
-                    );
-                  },
                 ),
-            ],
-          );
-        },
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _PetActor extends StatelessWidget {
-  const _PetActor({
-    required this.asset,
-    required this.emoji,
-    required this.name,
-    required this.hp,
-    required this.armor,
-    required this.scale,
-    required this.stageLabel,
+/// When WebView fails, keep a slim answer row (canvas still primary).
+class _FallbackMonsterOptions extends StatelessWidget {
+  const _FallbackMonsterOptions({
+    required this.options,
+    required this.locked,
+    required this.picked,
+    required this.pickedCorrect,
+    required this.onPick,
   });
 
-  final String asset;
-  final String emoji;
-  final String name;
-  final int hp;
-  final int armor;
-  final double scale;
-  final String stageLabel;
+  final List<String> options;
+  final bool locked;
+  final String? picked;
+  final bool pickedCorrect;
+  final ValueChanged<String> onPick;
 
   @override
   Widget build(BuildContext context) {
-    final bool glow = stageLabel != '幼年' && stageLabel != '助战';
-    return Transform.scale(
-      scale: scale,
-      child: Column(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        alignment: WrapAlignment.center,
         children: <Widget>[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite.withValues(alpha: 0.9),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppDesignTokens.borderGray),
+          for (final String opt in options)
+            _OptionChip(
+              label: opt,
+              selected: picked == opt,
+              correct: picked == opt && pickedCorrect,
+              wrong: picked == opt && !pickedCorrect,
+              onTap: locked ? null : () => onPick(opt),
             ),
-            child: Text(
-              '$hp HP · $armor 甲',
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 10,
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.brandGreen.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              stageLabel,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w900,
-                fontSize: 10,
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Stack(
-            alignment: Alignment.bottomCenter,
-            children: <Widget>[
-              WordGuardSprite(
-                asset: WordGuardAssets.pedestal,
-                size: 64,
-                fallbackEmoji: '',
-              ),
-              Container(
-                width: 84,
-                height: 84,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppDesignTokens.appWhite.withValues(alpha: 0.55),
-                  border: Border.all(
-                    color: glow
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.borderGray,
-                    width: glow ? 3 : 1.5,
-                  ),
-                  boxShadow: glow
-                      ? <BoxShadow>[
-                          BoxShadow(
-                            color: AppDesignTokens.brandGreen
-                                .withValues(alpha: 0.45),
-                            blurRadius: 16,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: WordGuardSprite(
-                  asset: asset,
-                  size: 72,
-                  fallbackEmoji: emoji,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            name,
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 12,
-              color: AppDesignTokens.textPrimary,
-            ),
-          ),
         ],
       ),
     );
@@ -1220,23 +1493,29 @@ class _FloatChip extends StatelessWidget {
       color: bg.withValues(alpha: 0.95),
       borderRadius: BorderRadius.circular(largeType ? 16 : 14),
       child: InkWell(
-        onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(largeType ? 16 : 14),
-        child: Container(
-          width: (MediaQuery.sizeOf(context).width - (largeType ? 44 : 52)) / 2,
-          padding: EdgeInsets.symmetric(vertical: largeType ? 18 : 14),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(largeType ? 16 : 14),
-            border: Border.all(color: border, width: largeType ? 2.5 : 1.5),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: largeType ? 22 : 16,
-              color: fg,
-            ),
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+              if (correct)
+                const Positioned(
+                  top: -4,
+                  right: -6,
+                  child: Icon(Icons.check_circle,
+                      size: 16, color: AppDesignTokens.brandGreen),
+                ),
+            ],
           ),
         ),
       ),
@@ -1266,8 +1545,12 @@ class _ErrorBody extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('返回'),
+              onPressed: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (_) => const WordGuardPlayScreen(),
+                ),
+              ),
+              child: const Text('重试'),
             ),
           ],
         ),

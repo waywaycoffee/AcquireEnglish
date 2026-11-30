@@ -238,8 +238,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     _applyVideoHomeFromNavQuery();
   }
 
+  @override
+  void dispose() {
+    _biliSearchDebounce?.cancel();
+    transcriptReaderSession.dispose();
+    importFlowController.dispose();
+    queryController.dispose();
+    listScrollController.dispose();
+    super.dispose();
+  }
+
+  void _selectShelf(LibraryShelfTab tab) {
+    setState(() {
+      shelfTab = tab;
+      editMode = false;
+      selectedCourseIds.clear();
+      showDetail = false;
+    });
+  }
+
   void _applyVideoHomeFromNavQuery() {
-    final String? v = GoRouterState.of(context).uri.queryParameters['v'];
+    final String? v =
+        GoRouterState.of(context).uri.queryParameters['v'];
     if (v != _libraryVideoHomeQuery) {
       return;
     }
@@ -280,105 +300,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ),
       ),
     );
-  }
-
-  void _pushDramaHub() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => DramaHubScreen(
-            onSelectCourse: widget.selectForStudy ? _selectCourse : null,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _pushDubbingHub() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => const DubClipHub(),
-        ),
-      ),
-    );
-  }
-
-  /// 「频道书架」— push overlay; never flip [showVideoHome] to legacy tabs.
-  void _pushChannelShelf() {
-    final List<LibraryCourseData> courses = ref.read(libraryCatalogProvider);
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => VideoChannelShelfPage(
-            courses: courses,
-            onOpenCourse: (LibraryCourseData course) {
-              Navigator.of(context).pop();
-              if (!mounted) return;
-              final List<LibraryEpisodeItem> playable = course.episodes
-                  .where((LibraryEpisodeItem e) => !e.videoMissing)
-                  .toList();
-              if (playable.isEmpty) {
-                setState(() {
-                  selectedCourse = course;
-                  showDetail = true;
-                });
-                return;
-              }
-              unawaited(_openEpisodeForLearning(course, playable.first));
-            },
-            onOpenBilibili: () {
-              Navigator.of(context).pop();
-              if (!mounted) return;
-              _pushEnglishBrowse();
-            },
-            onOpenYoutube: () {
-              Navigator.of(context).pop();
-              if (!mounted) return;
-              _pushYoutubeBrowse();
-            },
-            onOpenDrama: () {
-              Navigator.of(context).pop();
-              if (!mounted) return;
-              _pushDramaHub();
-            },
-            onOpenDubbing: widget.selectForStudy
-                ? null
-                : () {
-                    Navigator.of(context).pop();
-                    if (!mounted) return;
-                    _pushDubbingHub();
-                  },
-            onOpenFiles: widget.selectForStudy
-                ? null
-                : () {
-                    Navigator.of(context).pop();
-                    if (!mounted) return;
-                    context.push(LocalFilesHubScreen.route);
-                  },
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _biliSearchDebounce?.cancel();
-    transcriptReaderSession.dispose();
-    importFlowController.dispose();
-    queryController.dispose();
-    listScrollController.dispose();
-    super.dispose();
-  }
-
-  void _selectShelf(LibraryShelfTab tab) {
-    setState(() {
-      shelfTab = tab;
-      editMode = false;
-      selectedCourseIds.clear();
-      showDetail = false;
-    });
   }
 
   void _scheduleBilibiliSearch(String raw) {
@@ -822,18 +743,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             orElse: () => visibleEpisodes.first,
           );
 
-    final Widget built = PadScaffold(
-      // Always show: morphs to「补字幕」while fill jobs run (detail + list).
-      showContinueLearning: !widget.selectForStudy,
-      showNavigation: !widget.selectForStudy,
-      currentDestination: AppNavDestination.library,
-      topBar: PadTopBar(
+    // Video home draws its own ShellTopChrome + brand header (list-row layout).
+    final Widget? libraryTopBar = showVideoHome && !showImport && !showDetail
+        ? null
+        : PadTopBar(
         title: showImport
             ? '导入影视'
             : showDetail
             ? selectedCourse.title
-            : showVideoHome
-            ? '视频'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B站',
                 LibraryShelfTab.englishBrowse => '全英可逛',
@@ -847,8 +764,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? activeEpisode == null
                   ? '暂无剧集'
                   : '第 ${activeEpisode.numberStr} 集'
-            : showVideoHome
-            ? 'B站 · 油管 · 美剧 · 全站'
             : '影视库',
         description: widget.selectForStudy
             ? '点视频加入今日计划（可多选）'
@@ -856,8 +771,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ? '把本地视频和字幕整理成新的学习片库。'
             : showDetail || !roomyTopBar
             ? null
-            : showVideoHome
-            ? '分类分栏逛视频 · 全站即原全英可逛'
             : switch (shelfTab) {
                 LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
                 LibraryShelfTab.englishBrowse =>
@@ -935,7 +848,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 episodeName: activeEpisode?.title,
               )
             : null,
-      ),
+      );
+
+    final Widget built = PadScaffold(
+      // Always show: morphs to「补字幕」while fill jobs run (detail + list).
+      showContinueLearning: !widget.selectForStudy,
+      showNavigation: !widget.selectForStudy,
+      currentDestination: AppNavDestination.library,
+      topBar: libraryTopBar,
       body: showImport
           ? ImportCourseFlow(
               controller: importFlowController,
@@ -1754,18 +1674,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ? VideoHomeCategoriesView(
               courses: courses,
               onOpenCourse: (LibraryCourseData course) {
-                final List<LibraryEpisodeItem> playable = course.episodes
-                    .where((LibraryEpisodeItem e) => !e.videoMissing)
-                    .toList();
-                if (playable.isEmpty) {
-                  setState(() {
-                    selectedCourse = course;
-                    showDetail = true;
-                  });
-                  return;
-                }
-                final LibraryEpisodeItem ep = playable.first;
-                unawaited(_openEpisodeForLearning(course, ep));
+                setState(() {
+                  selectedCourse = course;
+                  selectedEpisodeId =
+                      course.episodes.isEmpty ? '' : course.episodes.first.id;
+                  showDetail = true;
+                });
               },
               onMore: (VideoHomeCategory cat) {
                 if (cat.id == 'ted') {
@@ -1774,16 +1688,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   _pushEnglishBrowse();
                 }
               },
-              onOpenShelves: _pushChannelShelf,
+              onOpenShelves: () => setState(() => showVideoHome = false),
               onSearch: _pushEnglishBrowse,
               onOpenFiles: widget.selectForStudy
                   ? null
                   : () => context.push(LocalFilesHubScreen.route),
               onOpenVip: () => context.push('/ear-grind'),
-              onSelectRemoteVideo: _selectRemoteVideo,
-              isInTodayPlan: _isWatchUrlInTodayPlan,
-              onSelectDramaCourse:
-                  widget.selectForStudy ? _selectCourse : null,
+              onOpenChannel: (String id) {
+                if (id == 'youtube') {
+                  _pushYoutubeBrowse();
+                } else {
+                  _pushEnglishBrowse();
+                }
+              },
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

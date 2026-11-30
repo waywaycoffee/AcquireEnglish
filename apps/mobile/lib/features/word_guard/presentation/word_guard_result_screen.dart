@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import 'word_guard_bag_sheet.dart';
@@ -71,41 +72,84 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 ],
               ),
               const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  const Text('🐸', style: TextStyle(fontSize: 40)),
-                  const SizedBox(width: 12),
-                  Container(
-                    width: 108,
-                    height: 108,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: cleared
-                          ? AppDesignTokens.successSoft
-                          : AppDesignTokens.dangerSoft,
-                      border: Border.all(
-                        color: cleared
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.dangerText,
-                        width: 3,
+              Builder(
+                builder: (BuildContext context) {
+                  final WordGuardPetDef ally = petDef(bag.equippedPet);
+                  return Column(
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.asset(
+                              WordGuardAssets.petPortrait(ally.id),
+                              width: 72,
+                              height: 72,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Text(
+                                ally.emoji,
+                                style: const TextStyle(fontSize: 40),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Container(
+                            width: 108,
+                            height: 108,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: cleared
+                                  ? AppDesignTokens.successSoft
+                                  : AppDesignTokens.dangerSoft,
+                              border: Border.all(
+                                color: cleared
+                                    ? AppDesignTokens.brandGreen
+                                    : AppDesignTokens.dangerText,
+                                width: 3,
+                              ),
+                            ),
+                            child: Text(
+                              cleared ? '通关' : '失守',
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                                color: cleared
+                                    ? AppDesignTokens.brandGreen
+                                    : AppDesignTokens.dangerText,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.asset(
+                              cleared
+                                  ? WordGuardAssets.bossTreeForgetPortrait
+                                  : WordGuardAssets.enemyBatTypoIcon,
+                              width: 72,
+                              height: 72,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const Text(
+                                '👾',
+                                style: TextStyle(fontSize: 40),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    child: Text(
-                      cleared ? '通关' : '失守',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w900,
-                        color: cleared
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.dangerText,
+                      const SizedBox(height: 6),
+                      Text(
+                        ally.name,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text('🍄', style: TextStyle(fontSize: 40)),
-                ],
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 8),
               Text(
@@ -216,11 +260,15 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               ),
               const SizedBox(height: 10),
               _ActionButton(
-                label: '返回对战',
+                label: '返回 Battle',
                 icon: Icons.shield_outlined,
                 primary: false,
                 onTap: () {
-                  Navigator.of(context).popUntil((Route<dynamic> r) => r.isFirst);
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const WordGuardPlayScreen(),
+                    ),
+                  );
                 },
               ),
             ],

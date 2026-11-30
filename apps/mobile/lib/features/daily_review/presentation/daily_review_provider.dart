@@ -437,6 +437,21 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
         }),
       );
     });
+    final newLimit = wordReviewSettingsProvider.select(
+      (settings) => settings.dailyNewLimit,
+    );
+    void syncQuota() {
+      unawaited(Future<void>.microtask(() async {
+        if (_disposed || generation != _generation) return;
+        try {
+          await syncNewLimitFromWordSettings(ref.read(newLimit));
+        } catch (_) {
+          // Keep the existing review records if quota persistence fails.
+        }
+      }));
+    }
+    ref.listen<int>(newLimit, (_, __) => syncQuota());
+    syncQuota();
     final bool legacyKeys = loaded.records.keys.any(
       (String key) => key.startsWith('word:'),
     );

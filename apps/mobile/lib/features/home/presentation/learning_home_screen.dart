@@ -422,62 +422,69 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          if (_homeTab != HomeInpageTab.study)
-                            const ShellTopChrome(
-                              searchHint: '搜索视频',
-                              filesLabeled: true,
+                          const ShellTopChrome(
+                            searchHint: '搜索视频',
+                            filesLabeled: true,
+                          ),
+                          Text(
+                            'ACQUIRE ENGLISH',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.65,
+                              color: AppDesignTokens.brandTeal,
                             ),
+                          ),
+                          const SizedBox(height: 4),
                           Row(
                             children: <Widget>[
-                              Text(
-                                'AE',
-                                style: TextStyle(
-                                  color: accent,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 18,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      pageTitle,
+                                      style: TextStyle(
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w900,
+                                        color: ink,
+                                        height: 1.05,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      pageSubtitle,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        height: 1.3,
+                                        color: muted,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'AcquireEnglish',
-                                style: TextStyle(
-                                  color: ink,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              const Spacer(),
                               IconButton(
                                 tooltip: '优化建议',
+                                visualDensity: VisualDensity.compact,
                                 onPressed: () =>
                                     showProductFeedbackSheet(context, ref),
                                 icon: Icon(
-                                  Icons.notifications_none_rounded,
+                                  Icons.lightbulb_outline,
                                   color: accent,
                                 ),
                               ),
                               IconButton(
                                 tooltip: '我的',
+                                visualDensity: VisualDensity.compact,
                                 onPressed: () => context.go('/settings'),
-                                icon: CircleAvatar(
-                                  radius: 14,
-                                  backgroundColor: accent.withValues(alpha: 0.2),
-                                  child: Text(
-                                    displayName.isEmpty
-                                        ? '?'
-                                        : String.fromCharCode(
-                                            displayName.runes.first,
-                                          ).toUpperCase(),
-                                    style: TextStyle(
-                                      color: accent,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 12,
-                                    ),
-                                  ),
+                                icon: Icon(
+                                  Icons.person_outline,
+                                  color: accent,
                                 ),
                               ),
                             ],
@@ -512,7 +519,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                     Expanded(
                       child: ListView(
                         controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
                         children: switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
                               Row(
@@ -658,7 +665,194 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const LearningActivityStatsCard(),
                             ],
                           HomeInpageTab.recommend => <Widget>[
-                              HomeRecommendTabBody(books: articles),
+                              _RecommendSectionHeader(
+                                title: 'i+1 视频',
+                                action: '按水平',
+                                ink: ink,
+                                accent: accent,
+                                onAction: () => context.go(
+                                  AppNavDestination.library.route,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              const DailyRecommendSection(limit: 6),
+                              const SizedBox(height: 22),
+                              _RecommendSectionHeader(
+                                title: 'i+1 书籍',
+                                action: '按水平',
+                                ink: ink,
+                                accent: accent,
+                                onAction: () => context.push('/reading'),
+                              ),
+                              const SizedBox(height: 10),
+                              if (articles.isEmpty)
+                                InkWell(
+                                  onTap: () => context.push('/reading'),
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.all(14),
+                                    decoration: BoxDecoration(
+                                      color: surface,
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                        color: AppDesignTokens.borderGray,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: <Widget>[
+                                        Icon(
+                                          Icons.auto_stories_outlined,
+                                          color: accent,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: text(
+                                            '打开阅读书库',
+                                            14,
+                                            bold: true,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.chevron_right,
+                                          color: muted,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              else
+                                SizedBox(
+                                  height: 132,
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: articles.length,
+                                    separatorBuilder: (_, __) =>
+                                        const SizedBox(width: 10),
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      final ReadingDoc article =
+                                          articles[index];
+                                      final ReadingIPlus1Match? match =
+                                          iPlus1Async.asData?.value
+                                              .where(
+                                                (ReadingIPlus1Match m) =>
+                                                    m.doc.id == article.id,
+                                              )
+                                              .firstOrNull;
+                                      final String subtitle = match == null
+                                          ? '${article.level} · ${article.wordCount} 词'
+                                          : '${match.band.labelCn} · ${match.rateLabel}';
+                                      return _RecommendBookCoverCard(
+                                        title: article.displayTitle,
+                                        subtitle: subtitle,
+                                        coverUrl: article.coverUrl,
+                                        accent: accent,
+                                        ink: ink,
+                                        muted: muted,
+                                        surface: surface,
+                                        onTap: () => context.push(
+                                          '/reading/${Uri.encodeComponent(article.id)}',
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              const SizedBox(height: 22),
+                              _RecommendSectionHeader(
+                                title: '课程',
+                                action: null,
+                                ink: ink,
+                                accent: accent,
+                              ),
+                              const SizedBox(height: 10),
+                              LayoutBuilder(
+                                builder:
+                                    (BuildContext context, BoxConstraints c) =>
+                                        Wrap(
+                                  spacing: 10,
+                                  runSpacing: 10,
+                                  children: <Widget>[
+                                    for (final (
+                                          String,
+                                          String,
+                                          IconData,
+                                          String
+                                        ) m in modules)
+                                      SizedBox(
+                                        width: (c.maxWidth - 10) / 2,
+                                        child: InkWell(
+                                          onTap: () => context.push(m.$4),
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          child: Container(
+                                            padding: const EdgeInsets.all(12),
+                                            decoration: BoxDecoration(
+                                              color: surface,
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              border: Border.all(
+                                                color:
+                                                    AppDesignTokens.borderGray,
+                                              ),
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Icon(m.$3, color: accent),
+                                                const SizedBox(height: 8),
+                                                text(m.$1, 14, bold: true),
+                                                const SizedBox(height: 2),
+                                                text(m.$2, 11, color: muted),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              InkWell(
+                                onTap: () => context.push('/peer-oral'),
+                                borderRadius: BorderRadius.circular(14),
+                                child: Container(
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: surface,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: AppDesignTokens.borderGray,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Icon(
+                                        Icons.record_voice_over_outlined,
+                                        size: 26,
+                                        color: accent,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: <Widget>[
+                                            text('真人口语', 15, bold: true),
+                                            text(
+                                              '话题房间 · 邀请 · AI改写',
+                                              11,
+                                              color: muted,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Icon(Icons.chevron_right, color: accent),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),
@@ -669,6 +863,158 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                   ],
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RecommendSectionHeader extends StatelessWidget {
+  const _RecommendSectionHeader({
+    required this.title,
+    required this.action,
+    required this.ink,
+    required this.accent,
+    this.onAction,
+  });
+
+  final String title;
+  final String? action;
+  final Color ink;
+  final Color accent;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Text(
+          title,
+          style: TextStyle(
+            color: ink,
+            fontWeight: FontWeight.w800,
+            fontSize: 16,
+          ),
+        ),
+        const Spacer(),
+        if (action != null)
+          InkWell(
+            onTap: onAction,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+              child: Text(
+                action!,
+                style: TextStyle(
+                  color: accent,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _RecommendBookCoverCard extends StatelessWidget {
+  const _RecommendBookCoverCard({
+    required this.title,
+    required this.subtitle,
+    required this.coverUrl,
+    required this.accent,
+    required this.ink,
+    required this.muted,
+    required this.surface,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final String coverUrl;
+  final Color accent;
+  final Color ink;
+  final Color muted;
+  final Color surface;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 118,
+      child: Material(
+        color: surface,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppDesignTokens.borderGray),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: coverUrl.trim().isEmpty
+                        ? ColoredBox(
+                            color: AppDesignTokens.borderGray
+                                .withValues(alpha: 0.45),
+                            child: Center(
+                              child: Icon(
+                                Icons.menu_book_rounded,
+                                color: accent,
+                              ),
+                            ),
+                          )
+                        : Image.network(
+                            coverUrl,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            errorBuilder: (_, __, ___) => ColoredBox(
+                              color: AppDesignTokens.borderGray
+                                  .withValues(alpha: 0.45),
+                              child: Center(
+                                child: Icon(
+                                  Icons.menu_book_rounded,
+                                  color: accent,
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: ink,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: muted,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
             ),
           ),
         ),

@@ -53,8 +53,7 @@ class WordGuardBagSheet extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   _CurrencyChip(
-                    iconAsset: WordGuardAssets.uiCandy,
-                    fallbackEmoji: '🍬',
+                    iconAsset: WordGuardAssets.iconWordCandy,
                     label: '糖果 ${bag.candy}',
                   ),
                   const SizedBox(width: 8),
@@ -65,8 +64,7 @@ class WordGuardBagSheet extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   _CurrencyChip(
-                    iconAsset: WordGuardAssets.uiShield,
-                    fallbackEmoji: '🛡️',
+                    iconAsset: WordGuardAssets.iconShieldCharm,
                     label: '护盾 ${bag.itemCount(WordGuardItemId.shieldCharm)}',
                   ),
                 ],
@@ -179,13 +177,13 @@ class WordGuardBagSheet extends ConsumerWidget {
 
 class _CurrencyChip extends StatelessWidget {
   const _CurrencyChip({
-    required this.iconAsset,
-    required this.fallbackEmoji,
     required this.label,
+    this.emoji,
+    this.iconAsset,
   });
 
-  final String iconAsset;
-  final String fallbackEmoji;
+  final String? emoji;
+  final String? iconAsset;
   final String label;
 
   @override
@@ -201,16 +199,27 @@ class _CurrencyChip extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            WordGuardSprite(
-              asset: iconAsset,
-              size: 18,
-              fallbackEmoji: fallbackEmoji,
-            ),
+            if (iconAsset != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Image.asset(
+                  iconAsset!,
+                  width: 22,
+                  height: 22,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Text(
+                    emoji ?? '•',
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ),
+              )
+            else
+              Text(emoji ?? '•', style: const TextStyle(fontSize: 14)),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
                 label,
-                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 12,
@@ -260,10 +269,18 @@ class _PetTile extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                WordGuardSprite(
-                  asset: WordGuardAssets.pet(pet.id),
-                  size: 44,
-                  fallbackEmoji: pet.emoji,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    WordGuardAssets.petIcon(pet.id),
+                    width: 56,
+                    height: 56,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Text(
+                      pet.emoji,
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -345,10 +362,18 @@ class _ItemTile extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: <Widget>[
-            WordGuardSprite(
-              asset: WordGuardAssets.uiShield,
-              size: 36,
-              fallbackEmoji: item.emoji,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                WordGuardAssets.iconShieldCharm,
+                width: 56,
+                height: 56,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Text(
+                  item.emoji,
+                  style: const TextStyle(fontSize: 28),
+                ),
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -375,7 +400,19 @@ class _ItemTile extends StatelessWidget {
             ),
             FilledButton(
               onPressed: candy >= item.candyCost ? onBuy : null,
-              child: Text('${item.candyCost}🍬'),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Image.asset(
+                    WordGuardAssets.iconWordCandy,
+                    width: 18,
+                    height: 18,
+                    errorBuilder: (_, __, ___) => const Text('🍬'),
+                  ),
+                  const SizedBox(width: 4),
+                  Text('${item.candyCost}'),
+                ],
+              ),
             ),
           ],
         ),

@@ -171,15 +171,18 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   void _scheduleProgressSync(TodayJourneyStore store) {
-    if (_syncScheduled) return;
+    if (_syncScheduled || !store.canPersist) return;
     _syncScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      _syncScheduled = false;
-      if (!mounted) return;
-      final bool seeded = await _ensureTodayContinuity(store);
-      if (!mounted) return;
-      final bool changed = await _syncProgress(store);
-      if ((seeded || changed) && mounted) setState(() {});
+      try {
+        if (!mounted) return;
+        final bool seeded = await _ensureTodayContinuity(store);
+        if (!mounted) return;
+        final bool changed = await _syncProgress(store);
+        if ((seeded || changed) && mounted) setState(() {});
+      } finally {
+        _syncScheduled = false;
+      }
     });
   }
 

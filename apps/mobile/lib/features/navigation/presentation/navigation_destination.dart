@@ -121,9 +121,9 @@ enum AppNavDestination {
   ),
   battle(
     route: '/battle',
-    label: '游戏',
-    title: '森林守卫',
-    subtitle: '弹珠台、属性塔防与图鉴养成；车道小游戏在今日学习后弹出。',
+    label: 'Battle',
+    title: 'Battle',
+    subtitle: '单词守卫森林 — 听音辨词守住屏障。',
     icon: Icons.sports_esports_outlined,
     activeIcon: Icons.sports_esports_rounded,
   ),
@@ -194,10 +194,10 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail:
-  /// 学习 · 视频 · 阅读 · 背词 · 导师 · 漫剧 · 绘本 · 应试 · 游戏 · 社区 · 成长 · 我的(footer).
-  /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail columns).
-  /// 收藏 / 语法 via deep link or 我的.
+  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·漫剧·社区·Battle·收藏·成长.
+  /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
+  /// 数字人改为内容页唤起；口语陪练仍可深链。应试 stay under 我的.
+  /// Battle is primary (2026-11-30); 语法 remains reachable via deep link / 我的.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
@@ -210,6 +210,8 @@ enum AppNavDestination {
         exam,
         battle,
         discover,
+        battle,
+        phrases,
         growth,
       ];
 
