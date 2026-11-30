@@ -83,6 +83,7 @@ export 'widgets/video_channel_tabs.dart' show LibraryShelfTab;
 const String _libraryViewModePrefsKey = 'library_course_view_mode_v1';
 const String _librarySortPrefsKey = 'library_course_sort_v1';
 const String _libraryCefrFilterPrefsKey = 'library_course_cefr_filter_v1';
+const String _libraryVideoHomeQuery = 'home';
 
 /// Backward-compatible alias used by older deep links / call sites.
 const LibraryShelfTab libraryShelfTabVideos = LibraryShelfTab.bilibili;
@@ -228,6 +229,56 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ..put(_libraryViewModePrefsKey, viewMode.storageValue)
       ..put(_librarySortPrefsKey, courseSort.storageValue)
       ..put(_libraryCefrFilterPrefsKey, cefrFilter ?? '');
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _applyVideoHomeFromNavQuery();
+  }
+
+  void _applyVideoHomeFromNavQuery() {
+    final String? v = GoRouterState.of(context).uri.queryParameters['v'];
+    if (v != _libraryVideoHomeQuery) {
+      return;
+    }
+    if (showVideoHome && !showDetail && !showImport) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() {
+        showVideoHome = true;
+        showDetail = false;
+        showImport = false;
+      });
+    });
+  }
+
+  void _pushEnglishBrowse() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => EnglishBrowseScreen(
+            onSelectVideo: _selectRemoteVideo,
+            isInTodayPlan: _isWatchUrlInTodayPlan,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _pushYoutubeBrowse() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => YoutubeBrowseScreen(
+            onSelectVideo: _selectRemoteVideo,
+            isInTodayPlan: _isWatchUrlInTodayPlan,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -766,6 +817,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   onPressed: () {
                     setState(() {
                       showDetail = false;
+                      showVideoHome = true;
                     });
                   },
                   style: TextButton.styleFrom(
@@ -1610,7 +1662,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           : showVideoHome
           ? VideoHomeCategoriesView(
               courses: courses,
-              dailyFeedBvids: ref.watch(homepageRecommendedBvidsProvider),
               onOpenCourse: (LibraryCourseData course) {
                 final List<LibraryEpisodeItem> playable = course.episodes
                     .where((LibraryEpisodeItem e) => !e.videoMissing)
@@ -1619,7 +1670,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   setState(() {
                     selectedCourse = course;
                     showDetail = true;
-                    showVideoHome = false;
                   });
                   return;
                 }
@@ -1627,29 +1677,24 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 unawaited(_openEpisodeForLearning(course, ep));
               },
               onMore: (VideoHomeCategory cat) {
-                setState(() {
-                  showVideoHome = false;
-                  shelfTab = cat.id == 'ted'
-                      ? LibraryShelfTab.youtube
-                      : LibraryShelfTab.bilibili;
-                });
+                if (cat.id == 'ted') {
+                  _pushYoutubeBrowse();
+                } else {
+                  _pushEnglishBrowse();
+                }
               },
               onOpenShelves: () => setState(() => showVideoHome = false),
-              onSearch: () {
-                setState(() => showVideoHome = false);
-                _selectShelf(LibraryShelfTab.bilibili);
-              },
+              onSearch: _pushEnglishBrowse,
               onOpenFiles: widget.selectForStudy
                   ? null
                   : () => context.push(LocalFilesHubScreen.route),
               onOpenVip: () => context.push('/ear-grind'),
               onOpenChannel: (String id) {
-                setState(() => showVideoHome = false);
-                _selectShelf(
-                  id == 'youtube'
-                      ? LibraryShelfTab.youtube
-                      : LibraryShelfTab.bilibili,
-                );
+                if (id == 'youtube') {
+                  _pushYoutubeBrowse();
+                } else {
+                  _pushEnglishBrowse();
+                }
               },
             )
           : Column(

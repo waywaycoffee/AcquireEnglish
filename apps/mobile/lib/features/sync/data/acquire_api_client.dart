@@ -847,7 +847,7 @@ class AcquireDailyFeedItemDto {
         title: json['title'] as String? ?? '',
         author: json['author'] as String? ?? '',
         authorId: json['authorId'] as String?,
-        coverUrl: json['coverUrl'] as String?,
+        coverUrl: (json['coverUrl'] ?? json['cover_url']) as String?,
         durationSec: (json['durationSec'] as num?)?.toDouble(),
         watchUrl: json['watchUrl'] as String? ?? '',
         description: json['description'] as String?,

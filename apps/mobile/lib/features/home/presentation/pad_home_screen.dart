@@ -22,6 +22,7 @@ import '../../player/presentation/learning_resume_provider.dart';
 import '../../settings/presentation/app_update_provider.dart';
 import '../../settings/presentation/learning_preferences_screen.dart';
 import '../../shared/presentation/app_loading_overlay.dart';
+import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -371,15 +372,13 @@ class DailyRecommendSection extends ConsumerWidget {
                         )
                       : ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            item.coverUrl!,
+                          child: SizedBox(
                             width: 56,
                             height: 56,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const SizedBox(
-                              width: 56,
-                              height: 56,
-                              child: ColoredBox(
+                            child: CoverImage(
+                              path: item.coverUrl!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const ColoredBox(
                                 color: Color(0xFFFFE4EC),
                                 child: Icon(
                                   Icons.play_arrow_rounded,

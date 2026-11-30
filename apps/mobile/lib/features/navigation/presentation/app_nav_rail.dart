@@ -86,7 +86,13 @@ class AppNavRail extends StatelessWidget {
                     accent: accent,
                     onTap: () {
                       if (!selected) {
-                        context.go(destination.route);
+                        context.go(
+                          destination == AppNavDestination.library
+                              ? kLibraryVideoHomeRoute
+                              : destination.route,
+                        );
+                      } else if (destination == AppNavDestination.library) {
+                        context.go(kLibraryVideoHomeRoute);
                       }
                     },
                   );
