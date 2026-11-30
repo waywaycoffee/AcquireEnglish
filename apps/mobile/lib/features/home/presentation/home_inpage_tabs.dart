@@ -289,7 +289,7 @@ class _SettingsTabPreview extends StatelessWidget {
           colors: colors,
           icon: Icons.menu_book_rounded,
           title: '设置词书',
-          subtitle: '单词 / 短语 / 句型词书',
+          subtitle: '选择单词 / 短语 / 句型词书',
           cta: '去配置',
         ),
         const SizedBox(height: 10),
@@ -297,35 +297,26 @@ class _SettingsTabPreview extends StatelessWidget {
           colors: colors,
           icon: Icons.flag_rounded,
           title: '学习目标',
-          subtitle: '考试 / 阶段目标 · 用于选材难度',
-          cta: '去设置',
+          subtitle: '考试 / 阶段目标 · 不自动推定水平',
+          cta: '去配置',
         ),
         const SizedBox(height: 10),
         _ConfigTile(
           colors: colors,
-          icon: Icons.insights_rounded,
+          icon: Icons.assignment_outlined,
           title: '水平测试',
           subtitle: '词汇量 · CEFR 估级',
-          cta: '去测试',
+          cta: '去配置',
         ),
         const SizedBox(height: 10),
         _ConfigTile(
           colors: colors,
-          icon: Icons.face_retouching_natural_rounded,
+          icon: Icons.smart_toy_outlined,
           title: '选定数字人',
-          subtitle: '学习伙伴形象与音色',
-          cta: '管理',
+          subtitle: '点下方头像即可切换伙伴',
+          cta: '去配置',
         ),
         const SizedBox(height: 16),
-        Text(
-          '当前伙伴',
-          style: TextStyle(
-            color: colors.textPrimary,
-            fontWeight: FontWeight.w800,
-            fontSize: 15,
-          ),
-        ),
-        const SizedBox(height: 10),
         Row(
           children: <Widget>[
             for (int i = 0; i < 4; i++)
@@ -348,14 +339,27 @@ class _SettingsTabPreview extends StatelessWidget {
                   ),
                 ),
               ),
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.accent, style: BorderStyle.solid),
-              ),
-              child: Icon(Icons.add, color: colors.accent),
+            Column(
+              children: <Widget>[
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: colors.accent),
+                  ),
+                  child: Icon(Icons.add, color: colors.accent),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '添加伙伴',
+                  style: TextStyle(
+                    color: colors.accent,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

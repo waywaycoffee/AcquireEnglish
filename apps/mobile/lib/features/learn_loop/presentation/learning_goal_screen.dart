@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../digital_human/data/digital_human_catalog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/learn_loop_client.dart';
@@ -145,6 +146,8 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
     final Color muted = AppDesignTokens.textSecondary;
     final Color card = AppDesignTokens.appWhite;
     final Color border = AppDesignTokens.borderGray;
+    final DigitalHumanPersona persona =
+        ref.watch(learningSettingsProvider).selectedDigitalHuman;
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
@@ -152,10 +155,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: ink,
         elevation: 0,
-        title: Text(
-          '学习目标',
-          style: TextStyle(color: ink, fontWeight: FontWeight.w800),
-        ),
+        title: const SizedBox.shrink(),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -163,8 +163,18 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
               children: <Widget>[
                 Expanded(
                   child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                     children: <Widget>[
+                      Text(
+                        '学习目标',
+                        style: TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 28,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
                       Text(
                         '考试目标会映射到辅导选材，不会自动替你推定水平',
                         style: TextStyle(
@@ -173,38 +183,57 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                           fontSize: 14,
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 16),
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: card,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(18),
                           border: Border.all(color: border),
                         ),
                         child: Row(
                           children: <Widget>[
-                            Container(
-                              width: 56,
-                              height: 56,
-                              decoration: BoxDecoration(
-                                color: AppDesignTokens.navAccentSoft,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Icon(
-                                Icons.face_retouching_natural_rounded,
-                                color: accent,
-                                size: 28,
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(14),
+                              child: Image.asset(
+                                persona.assetPath,
+                                width: 64,
+                                height: 64,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  width: 64,
+                                  height: 64,
+                                  color: AppDesignTokens.navAccentSoft,
+                                  child: Icon(
+                                    Icons.face_retouching_natural_rounded,
+                                    color: accent,
+                                  ),
+                                ),
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: 14),
                             Expanded(
-                              child: Text(
-                                '来自配置 · 影响导师选材',
-                                style: TextStyle(
-                                  color: ink,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14,
-                                ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    persona.displayName,
+                                    style: TextStyle(
+                                      color: ink,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    '来自配置 · 影响导师选材',
+                                    style: TextStyle(
+                                      color: muted,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -217,17 +246,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                           style: TextStyle(color: AppDesignTokens.dangerText),
                         ),
                       ],
-                      if (_confirmed && _selected.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 12),
-                        Text(
-                          '当前已确认：$_selected',
-                          style: TextStyle(
-                            color: accent,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 20),
                       Text(
                         '我的目标',
                         style: TextStyle(
@@ -236,24 +255,39 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                           fontSize: 16,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: <Widget>[
-                          for (final Map<String, dynamic> row in _catalog)
-                            _GoalChip(
-                              label: _shortTitle(row),
-                              selected: '${row['code'] ?? ''}' == _selected,
-                              accent: accent,
-                              ink: ink,
-                              card: card,
-                              border: border,
-                              onTap: () => setState(
-                                () => _selected = '${row['code'] ?? ''}',
-                              ),
-                            ),
-                        ],
+                      const SizedBox(height: 12),
+                      LayoutBuilder(
+                        builder:
+                            (BuildContext context, BoxConstraints constraints) {
+                          const int columns = 4;
+                          const double gap = 10;
+                          final double width =
+                              (constraints.maxWidth - gap * (columns - 1)) /
+                                  columns;
+                          return Wrap(
+                            spacing: gap,
+                            runSpacing: gap,
+                            children: <Widget>[
+                              for (final Map<String, dynamic> row in _catalog)
+                                SizedBox(
+                                  width: width,
+                                  child: _GoalChip(
+                                    label: _shortTitle(row),
+                                    selected:
+                                        '${row['code'] ?? ''}' == _selected,
+                                    accent: accent,
+                                    ink: ink,
+                                    card: card,
+                                    border: border,
+                                    onTap: () => setState(
+                                      () =>
+                                          _selected = '${row['code'] ?? ''}',
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 22),
                       Text(
@@ -269,7 +303,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
                         decoration: BoxDecoration(
                           color: card,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(18),
                           border: Border.all(color: border),
                         ),
                         child: Column(
@@ -282,27 +316,27 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                                 fontSize: 13,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 18),
                             SizedBox(
-                              height: 140,
+                              height: 160,
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: <Widget>[
                                   CustomPaint(
-                                    size: const Size(140, 140),
+                                    size: const Size(160, 160),
                                     painter: _RadarPlaceholderPainter(
-                                      color: border,
+                                      color: border.withValues(alpha: 0.85),
                                     ),
                                   ),
                                   Icon(
                                     Icons.lock_rounded,
-                                    color: ink.withValues(alpha: 0.85),
-                                    size: 36,
+                                    color: ink.withValues(alpha: 0.9),
+                                    size: 40,
                                   ),
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 10),
                             Text(
                               '雷达预览 · 即将开放',
                               style: TextStyle(
@@ -325,7 +359,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                       children: <Widget>[
                         SizedBox(
                           width: double.infinity,
-                          height: 50,
+                          height: 52,
                           child: FilledButton(
                             onPressed: _selected.isEmpty || _saving
                                 ? null
@@ -356,7 +390,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                             onPressed: _later,
                             style: OutlinedButton.styleFrom(
                               foregroundColor: accent,
-                              side: BorderSide(color: accent),
+                              side: BorderSide(color: accent, width: 1.4),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -410,14 +444,13 @@ class _GoalChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          width: 76,
-          height: 44,
+          height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: selected ? accent : border,
-              width: selected ? 1.6 : 1,
+              width: selected ? 1.8 : 1,
             ),
           ),
           child: Stack(
@@ -435,9 +468,9 @@ class _GoalChip extends StatelessWidget {
               ),
               if (selected)
                 Positioned(
-                  right: -2,
-                  top: -2,
-                  child: Icon(Icons.check_circle, size: 16, color: accent),
+                  right: 4,
+                  top: 4,
+                  child: Icon(Icons.check_circle, size: 15, color: accent),
                 ),
             ],
           ),

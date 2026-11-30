@@ -425,7 +425,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     final String pageSubtitle = switch (_homeTab) {
       HomeInpageTab.study => "Let's keep building your English edge.",
       HomeInpageTab.recommend => '按水平推荐的视频、读物与课程',
-      HomeInpageTab.settings => '目标、词书、水平与数字人',
+      HomeInpageTab.settings => "Let's keep building your English edge.",
     };
     final List<ReadingDoc> readingCovers = () {
       final List<ReadingDoc> covers = <ReadingDoc>[];
@@ -515,17 +515,17 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                             ],
                           ),
                           const SizedBox(height: 10),
-                          if (_homeTab == HomeInpageTab.study) ...<Widget>[
+                          if (_homeTab == HomeInpageTab.recommend) ...<Widget>[
                             Text(
-                              '$greeting, $displayName!',
+                              pageTitle,
                               style: TextStyle(
-                                fontSize: 24,
+                                fontSize: 28,
                                 fontWeight: FontWeight.w900,
                                 color: ink,
-                                height: 1.15,
+                                height: 1.1,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 6),
                             Text(
                               pageSubtitle,
                               style: TextStyle(
@@ -537,15 +537,15 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                             ),
                           ] else ...<Widget>[
                             Text(
-                              pageTitle,
+                              '$greeting, $displayName!',
                               style: TextStyle(
-                                fontSize: 28,
+                                fontSize: 24,
                                 fontWeight: FontWeight.w900,
                                 color: ink,
-                                height: 1.1,
+                                height: 1.15,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Text(
                               pageSubtitle,
                               style: TextStyle(
