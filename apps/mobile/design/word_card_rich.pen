@@ -1,0 +1,250 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "wcr-jingjiang",
+      "name": "01 丰富磁卡 · 精讲",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "jj-back", "x": 16, "y": 44, "content": "‹", "fontSize": 26, "fill": "#58CC02", "fontFamily": "Inter"},
+        {"type": "text", "id": "jj-title", "x": 44, "y": 48, "content": "背单词", "fontSize": 16, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "text", "id": "jj-progress", "x": 300, "y": 50, "content": "8 / 20", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+        {"type": "frame", "id": "jj-prog-bar", "x": 20, "y": 78, "width": 350, "height": 4, "fill": "#2A2E38", "cornerRadius": 2, "children": [
+          {"type": "frame", "id": "jj-prog-fill", "x": 0, "y": 0, "width": 140, "height": 4, "fill": "#58CC02", "cornerRadius": 2}
+        ]},
+        {"type": "frame", "id": "jj-hero", "x": 20, "y": 96, "width": 350, "height": 88, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "jj-word", "x": 16, "y": 12, "content": "motivate", "fontSize": 30, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "jj-ipa", "x": 16, "y": 50, "content": "/ˈməʊtɪveɪt/", "fontSize": 14, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "jj-uk", "x": 220, "y": 46, "width": 52, "height": 28, "fill": "#2A2E38", "cornerRadius": 8, "children": [{"type": "text", "id": "jj-uk-t", "content": "▶ 英", "fontSize": 12, "fill": "#4DBAF0", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "jj-us", "x": 280, "y": 46, "width": 52, "height": 28, "fill": "#2A2E38", "cornerRadius": 8, "children": [{"type": "text", "id": "jj-us-t", "content": "▶ 美", "fontSize": 12, "fill": "#4DBAF0", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "jj-book-chip", "x": 16, "y": 72, "width": 92, "height": 22, "fill": "#1E3A28", "cornerRadius": 6, "children": [{"type": "text", "id": "jj-book-t", "content": "插画词书 · B2", "fontSize": 10, "fill": "#58CC02", "fontFamily": "Inter"}]}
+        ]},
+        {"type": "frame", "id": "jj-tabs", "x": 20, "y": 196, "width": 350, "height": 36, "fill": "transparent", "children": [
+          {"type": "text", "id": "jj-tab-a", "x": 0, "y": 8, "content": "精讲", "fontSize": 14, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "jj-tab-b", "x": 56, "y": 8, "content": "例句/影视", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "jj-tab-c", "x": 148, "y": 8, "content": "词根联想", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "jj-tab-d", "x": 236, "y": 8, "content": "拼读", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "jj-tab-under", "x": 4, "y": 30, "width": 28, "height": 3, "fill": "#58CC02", "cornerRadius": 2}
+        ]},
+        {"type": "frame", "id": "jj-card", "x": 20, "y": 240, "width": 350, "height": 448, "fill": "#22252E", "cornerRadius": 20, "children": [
+          {"type": "frame", "id": "jj-illus", "x": 12, "y": 12, "width": 326, "height": 164, "fill": "#2A3540", "cornerRadius": 14, "children": [
+            {"type": "text", "id": "jj-illus-lbl", "x": 12, "y": 12, "content": "情景插画", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "jj-illus-cap", "x": 24, "y": 72, "content": "两人一起锻炼 · 互相激励", "fontSize": 15, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "frame", "id": "jj-illus-badge", "x": 248, "y": 12, "width": 66, "height": 22, "fill": "#1C2A3A", "cornerRadius": 6, "children": [{"type": "text", "id": "jj-illus-bt", "content": "爱快英语", "fontSize": 10, "fill": "#4DBAF0", "fontFamily": "Inter"}]}
+          ]},
+          {"type": "text", "id": "jj-gloss", "x": 16, "y": 188, "content": "激励；激发积极性；成为……的动机", "fontSize": 15, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+          {"type": "text", "id": "jj-pos", "x": 16, "y": 212, "content": "vt. · education · CEFR B2", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "jj-tip", "x": 12, "y": 236, "width": 326, "height": 72, "fill": "#1E3A28", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "jj-tip-h", "x": 12, "y": 10, "content": "记忆精讲", "fontSize": 11, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+            {"type": "text", "id": "jj-tip-b", "x": 12, "y": 30, "content": "mot = 动 · 让内心「动起来」→ 激励。\n想到伙伴等你，你就更想动起来了。", "fontSize": 12, "fill": "#D0D4DA", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "jj-meta-a", "x": 12, "y": 320, "width": 154, "height": 56, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "jj-meta-a1", "x": 12, "y": 10, "content": "下次复习", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "jj-meta-a2", "x": 12, "y": 30, "content": "约 2 天", "fontSize": 15, "fontWeight": "bold", "fill": "#FFC800", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "jj-meta-b", "x": 176, "y": 320, "width": 162, "height": 56, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "jj-meta-b1", "x": 12, "y": 10, "content": "学习痕迹", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "jj-meta-b2", "x": 12, "y": 30, "content": "跟读 1 · 场景 2", "fontSize": 15, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "jj-foot", "x": 16, "y": 392, "content": "轻点插画可放大 · 长按收藏到词本", "fontSize": 11, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "jj-fsrs", "x": 0, "y": 756, "width": 390, "height": 88, "fill": "#16181C", "children": [
+          {"type": "frame", "id": "jj-fsrs-a", "x": 12, "y": 12, "width": 84, "height": 52, "fill": "#3A2226", "cornerRadius": 14, "children": [{"type": "text", "id": "jj-fsrs-at", "content": "忘记\n<10分", "fontSize": 11, "fill": "#FF8A80", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "jj-fsrs-b", "x": 104, "y": 12, "width": 84, "height": 52, "fill": "#3A3420", "cornerRadius": 14, "children": [{"type": "text", "id": "jj-fsrs-bt", "content": "模糊\n1天", "fontSize": 11, "fill": "#FFC800", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "jj-fsrs-c", "x": 196, "y": 12, "width": 84, "height": 52, "fill": "#1E3A28", "cornerRadius": 14, "children": [{"type": "text", "id": "jj-fsrs-ct", "content": "记得\n3天", "fontSize": 11, "fill": "#58CC02", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "jj-fsrs-d", "x": 288, "y": 12, "width": 90, "height": 52, "fill": "#1C2A3A", "cornerRadius": 14, "children": [{"type": "text", "id": "jj-fsrs-dt", "content": "掌握\n12天", "fontSize": 11, "fill": "#4DBAF0", "fontFamily": "Inter"}]}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wcr-scenes",
+      "name": "02 丰富磁卡 · 例句/影视",
+      "x": 430,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "sc-back", "x": 16, "y": 44, "content": "‹", "fontSize": 26, "fill": "#58CC02", "fontFamily": "Inter"},
+        {"type": "text", "id": "sc-title", "x": 44, "y": 48, "content": "背单词", "fontSize": 16, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "text", "id": "sc-progress", "x": 300, "y": 50, "content": "8 / 20", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+        {"type": "frame", "id": "sc-hero", "x": 20, "y": 88, "width": 350, "height": 72, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "sc-word", "x": 16, "y": 14, "content": "motivate", "fontSize": 26, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "sc-gloss", "x": 16, "y": 44, "content": "激励；激发积极性", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "sc-tabs", "x": 20, "y": 172, "width": 350, "height": 36, "fill": "transparent", "children": [
+          {"type": "text", "id": "sc-tab-a", "x": 0, "y": 8, "content": "精讲", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "sc-tab-b", "x": 56, "y": 8, "content": "例句/影视", "fontSize": 14, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "sc-tab-c", "x": 148, "y": 8, "content": "词根联想", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "sc-tab-d", "x": 236, "y": 8, "content": "拼读", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "sc-tab-under", "x": 72, "y": 30, "width": 56, "height": 3, "fill": "#58CC02", "cornerRadius": 2}
+        ]},
+        {"type": "frame", "id": "sc-card", "x": 20, "y": 216, "width": 350, "height": 472, "fill": "#22252E", "cornerRadius": 20, "children": [
+          {"type": "frame", "id": "sc-player", "x": 12, "y": 12, "width": 326, "height": 184, "fill": "#141820", "cornerRadius": 14, "children": [
+            {"type": "text", "id": "sc-play-lbl", "x": 12, "y": 10, "content": "主打场景片段", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "frame", "id": "sc-play-btn", "x": 139, "y": 64, "width": 48, "height": 48, "fill": "#58CC02", "cornerRadius": 24, "children": [{"type": "text", "id": "sc-play-ic", "content": "▶", "fontSize": 18, "fill": "#FFFFFF", "fontFamily": "Inter"}]},
+            {"type": "text", "id": "sc-play-src", "x": 12, "y": 148, "content": "校园口语 · S02E04  12:08–12:14", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-play-line", "x": 12, "y": 166, "content": "Training with a friend motivates me.", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "sc-ex-h", "x": 16, "y": 208, "content": "词典例句", "fontSize": 12, "fontWeight": "bold", "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "sc-ex1", "x": 12, "y": 232, "width": 326, "height": 88, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "sc-ex1-en", "x": 12, "y": 12, "content": "Training with a friend motivates me to exercise regularly.", "fontSize": 13, "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-ex1-zh", "x": 12, "y": 52, "content": "和朋友一起训练能激励我坚持锻炼。", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-ex1-audio", "x": 280, "y": 12, "content": "▶", "fontSize": 14, "fill": "#58CC02", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "sc-more-h", "x": 16, "y": 332, "content": "更多真实场景", "fontSize": 12, "fontWeight": "bold", "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "sc-mini-a", "x": 12, "y": 356, "width": 158, "height": 96, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "sc-mini-a1", "x": 10, "y": 10, "content": "跟读低分回流", "fontSize": 10, "fill": "#FF9600", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-mini-a2", "x": 10, "y": 36, "content": "▶ 04:22", "fontSize": 12, "fill": "#58CC02", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-mini-a3", "x": 10, "y": 58, "content": "…really motivates the team.", "fontSize": 11, "fill": "#D0D4DA", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "sc-mini-b", "x": 180, "y": 356, "width": 158, "height": 96, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "sc-mini-b1", "x": 10, "y": 10, "content": "阅读收藏", "fontSize": 10, "fill": "#4DBAF0", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-mini-b2", "x": 10, "y": 36, "content": "《Weekend Plans》", "fontSize": 12, "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "sc-mini-b3", "x": 10, "y": 58, "content": "Tap to open context", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]}
+        ]},
+        {"type": "frame", "id": "sc-fsrs", "x": 0, "y": 756, "width": 390, "height": 88, "fill": "#16181C", "children": [
+          {"type": "frame", "id": "sc-fsrs-a", "x": 12, "y": 12, "width": 84, "height": 52, "fill": "#3A2226", "cornerRadius": 14, "children": [{"type": "text", "id": "sc-fsrs-at", "content": "忘记", "fontSize": 13, "fill": "#FF8A80", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "sc-fsrs-b", "x": 104, "y": 12, "width": 84, "height": 52, "fill": "#3A3420", "cornerRadius": 14, "children": [{"type": "text", "id": "sc-fsrs-bt", "content": "模糊", "fontSize": 13, "fill": "#FFC800", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "sc-fsrs-c", "x": 196, "y": 12, "width": 84, "height": 52, "fill": "#1E3A28", "cornerRadius": 14, "children": [{"type": "text", "id": "sc-fsrs-ct", "content": "记得", "fontSize": 13, "fill": "#58CC02", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "sc-fsrs-d", "x": 288, "y": 12, "width": 90, "height": 52, "fill": "#1C2A3A", "cornerRadius": 14, "children": [{"type": "text", "id": "sc-fsrs-dt", "content": "掌握", "fontSize": 13, "fill": "#4DBAF0", "fontFamily": "Inter"}]}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wcr-roots",
+      "name": "03 丰富磁卡 · 词根联想",
+      "x": 860,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "rt-back", "x": 16, "y": 44, "content": "‹", "fontSize": 26, "fill": "#58CC02", "fontFamily": "Inter"},
+        {"type": "frame", "id": "rt-hero", "x": 20, "y": 88, "width": 350, "height": 72, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "rt-word", "x": 16, "y": 14, "content": "motivate", "fontSize": 26, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "rt-gloss", "x": 16, "y": 44, "content": "mot ← 拉丁语 movere「动」", "fontSize": 13, "fill": "#58CC02", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "rt-tabs", "x": 20, "y": 172, "width": 350, "height": 36, "fill": "transparent", "children": [
+          {"type": "text", "id": "rt-tab-c", "x": 148, "y": 8, "content": "词根联想", "fontSize": 14, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "frame", "id": "rt-tab-under", "x": 164, "y": 30, "width": 56, "height": 3, "fill": "#58CC02", "cornerRadius": 2}
+        ]},
+        {"type": "frame", "id": "rt-card", "x": 20, "y": 216, "width": 350, "height": 472, "fill": "#22252E", "cornerRadius": 20, "children": [
+          {"type": "frame", "id": "rt-tree", "x": 12, "y": 12, "width": 326, "height": 120, "fill": "#1C2A3A", "cornerRadius": 14, "children": [
+            {"type": "text", "id": "rt-tree-h", "x": 12, "y": 10, "content": "词根树", "fontSize": 11, "fill": "#4DBAF0", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-tree-b", "x": 12, "y": 36, "content": "mot / mov / mob  →  运动、推动", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-tree-l", "x": 12, "y": 64, "content": "motion · motor · promote · remote", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-tree-v", "x": 12, "y": 88, "content": "-ate 动词后缀：使…化", "fontSize": 12, "fill": "#FFC800", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "rt-chip-a", "x": 12, "y": 144, "width": 154, "height": 64, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "rt-chip-a1", "x": 12, "y": 12, "content": "motivation", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-chip-a2", "x": 12, "y": 36, "content": "动机；动力", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "rt-chip-b", "x": 176, "y": 144, "width": 162, "height": 64, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "rt-chip-b1", "x": 12, "y": 12, "content": "motivated", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-chip-b2", "x": 12, "y": 36, "content": "有积极性的", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "rt-chip-c", "x": 12, "y": 220, "width": 154, "height": 64, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "rt-chip-c1", "x": 12, "y": 12, "content": "unmotivated", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-chip-c2", "x": 12, "y": 36, "content": "缺乏动力的", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "rt-chip-d", "x": 176, "y": 220, "width": 162, "height": 64, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "rt-chip-d1", "x": 12, "y": 12, "content": "self-motivated", "fontSize": 12, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-chip-d2", "x": 12, "y": 36, "content": "自驱的", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "rt-mnemonic", "x": 12, "y": 300, "width": 326, "height": 92, "fill": "#1E3A28", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "rt-mn-h", "x": 12, "y": 10, "content": "联想串记", "fontSize": 11, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+            {"type": "text", "id": "rt-mn-b", "x": 12, "y": 32, "content": "教练一句 motivates the whole team，\n整队都动起来了 → 集体激励感。", "fontSize": 12, "fill": "#D0D4DA", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "rt-tap", "x": 16, "y": 408, "content": "点词条可跳转到同词根卡片", "fontSize": 11, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "rt-fsrs", "x": 0, "y": 756, "width": 390, "height": 88, "fill": "#16181C", "children": [
+          {"type": "text", "id": "rt-fsrs-note", "x": 20, "y": -28, "content": "（底栏 FSRS 同 01）", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wcr-phonics",
+      "name": "04 丰富磁卡 · 拼读",
+      "x": 1290,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "frame", "id": "ph-hero", "x": 20, "y": 88, "width": 350, "height": 72, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "ph-word", "x": 16, "y": 14, "content": "motivate", "fontSize": 26, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "ph-ipa", "x": 16, "y": 44, "content": "英式 · 美式 可切换", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "ph-tabs", "x": 20, "y": 172, "width": 350, "height": 36, "fill": "transparent", "children": [
+          {"type": "text", "id": "ph-tab-d", "x": 236, "y": 8, "content": "拼读", "fontSize": 14, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "frame", "id": "ph-tab-under", "x": 252, "y": 30, "width": 28, "height": 3, "fill": "#58CC02", "cornerRadius": 2}
+        ]},
+        {"type": "frame", "id": "ph-card", "x": 20, "y": 216, "width": 350, "height": 472, "fill": "#22252E", "cornerRadius": 20, "children": [
+          {"type": "text", "id": "ph-syl-h", "x": 16, "y": 16, "content": "音节切分", "fontSize": 12, "fontWeight": "bold", "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "ph-s1", "x": 12, "y": 44, "width": 72, "height": 48, "fill": "#3D2A36", "cornerRadius": 10, "children": [{"type": "text", "id": "ph-s1t", "content": "mo", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"}]},
+          {"type": "frame", "id": "ph-s2", "x": 92, "y": 44, "width": 56, "height": 48, "fill": "#1C3038", "cornerRadius": 10, "children": [{"type": "text", "id": "ph-s2t", "content": "ti", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"}]},
+          {"type": "frame", "id": "ph-s3", "x": 156, "y": 44, "width": 88, "height": 48, "fill": "#2A2438", "cornerRadius": 10, "children": [{"type": "text", "id": "ph-s3t", "content": "vate", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"}]},
+          {"type": "text", "id": "ph-stress", "x": 16, "y": 104, "content": "重音在第 1 音节 moˈ", "fontSize": 13, "fill": "#FFC800", "fontFamily": "Inter"},
+          {"type": "frame", "id": "ph-pattern", "x": 12, "y": 132, "width": 326, "height": 100, "fill": "#2A2E38", "cornerRadius": 12, "children": [
+            {"type": "text", "id": "ph-pat-h", "x": 12, "y": 10, "content": "自然拼读提示", "fontSize": 11, "fill": "#4DBAF0", "fontFamily": "Inter"},
+            {"type": "text", "id": "ph-pat-b", "x": 12, "y": 34, "content": "o → /əʊ/   ti → /tɪ/   vate → /veɪt/", "fontSize": 13, "fill": "#F3F4F6", "fontFamily": "Inter"},
+            {"type": "text", "id": "ph-pat-c", "x": 12, "y": 60, "content": "magic e：v + a 读长音 /eɪ/", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "ph-shadow", "x": 12, "y": 248, "width": 326, "height": 120, "fill": "#1E3A28", "cornerRadius": 14, "children": [
+            {"type": "text", "id": "ph-sh-h", "x": 16, "y": 14, "content": "跟读打分", "fontSize": 12, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+            {"type": "frame", "id": "ph-mic", "x": 139, "y": 44, "width": 48, "height": 48, "fill": "#58CC02", "cornerRadius": 24, "children": [{"type": "text", "id": "ph-mic-i", "content": "🎤", "fontSize": 20, "fontFamily": "Inter"}]},
+            {"type": "text", "id": "ph-sh-score", "x": 16, "y": 98, "content": "上次 86 分 · 低分自动回流 FSRS", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "ph-slow", "x": 12, "y": 384, "width": 154, "height": 44, "fill": "#2A2E38", "cornerRadius": 12, "children": [{"type": "text", "id": "ph-slow-t", "content": "慢速朗读", "fontSize": 13, "fill": "#F3F4F6", "fontFamily": "Inter"}]},
+          {"type": "frame", "id": "ph-spell", "x": 176, "y": 384, "width": 162, "height": 44, "fill": "#2A2E38", "cornerRadius": 12, "children": [{"type": "text", "id": "ph-spell-t", "content": "拼写练习", "fontSize": 13, "fill": "#F3F4F6", "fontFamily": "Inter"}]}
+        ]},
+        {"type": "frame", "id": "ph-fsrs", "x": 0, "y": 756, "width": 390, "height": 88, "fill": "#16181C", "children": []}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "wcr-playing",
+      "name": "05 丰富磁卡 · 片段播放中",
+      "x": 1720,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "frame", "id": "pl-dim", "x": 0, "y": 0, "width": 390, "height": 844, "fill": "#99000000"},
+        {"type": "frame", "id": "pl-card", "x": 20, "y": 120, "width": 350, "height": 520, "fill": "#22252E", "cornerRadius": 20, "children": [
+          {"type": "frame", "id": "pl-video", "x": 12, "y": 12, "width": 326, "height": 280, "fill": "#0D1014", "cornerRadius": 14, "children": [
+            {"type": "text", "id": "pl-sub", "x": 16, "y": 200, "content": "Training with a friend motivates me.", "fontSize": 15, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"},
+            {"type": "text", "id": "pl-sub-zh", "x": 16, "y": 228, "content": "和朋友一起训练能激励我。", "fontSize": 12, "fill": "#B8BCC6", "fontFamily": "Inter"},
+            {"type": "frame", "id": "pl-bar", "x": 12, "y": 252, "width": 302, "height": 4, "fill": "#343845", "cornerRadius": 2, "children": [
+              {"type": "frame", "id": "pl-bar-fill", "x": 0, "y": 0, "width": 168, "height": 4, "fill": "#58CC02", "cornerRadius": 2}
+            ]},
+            {"type": "text", "id": "pl-time", "x": 12, "y": 262, "content": "12:10 / 12:14", "fontSize": 10, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "frame", "id": "pl-pause", "x": 147, "y": 108, "width": 32, "height": 32, "fill": "#58CC02", "cornerRadius": 8, "children": [{"type": "text", "id": "pl-pause-i", "content": "❚❚", "fontSize": 12, "fill": "#FFF", "fontFamily": "Inter"}]}
+          ]},
+          {"type": "text", "id": "pl-src", "x": 16, "y": 304, "content": "校园口语 · 爱快精选库", "fontSize": 12, "fill": "#4DBAF0", "fontFamily": "Inter"},
+          {"type": "text", "id": "pl-actions", "x": 16, "y": 332, "content": "⟲ 前后 2 秒    ⤢ 全屏    ★ 收藏句子", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "pl-close", "x": 300, "y": 12, "width": 32, "height": 32, "fill": "#2A2E38", "cornerRadius": 16, "children": [{"type": "text", "id": "pl-close-x", "content": "✕", "fontSize": 14, "fill": "#F3F4F6", "fontFamily": "Inter"}]}
+        ]},
+        {"type": "frame", "id": "pl-fsrs", "x": 0, "y": 756, "width": 390, "height": 88, "fill": "#16181C", "children": [
+          {"type": "text", "id": "pl-fsrs-hint", "x": 20, "y": 20, "content": "播放时不遮挡 FSRS 底栏", "fontSize": 11, "fill": "#667085", "fontFamily": "Inter"}
+        ]}
+      ]
+    }
+  ]
+}
