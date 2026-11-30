@@ -124,7 +124,9 @@ class _SharedNovelReaderScreenState
   List<InlineSpan> _buildSpans(SharedNovelChapterContent chapter) {
     final Color ink = AppDesignTokens.textPrimary;
     final Color accent = AppDesignTokens.navAccent;
-    final RegExp re = RegExp(r'\*\*([A-Za-z][A-Za-z\']*)\*\*(?:\s*\(([^)]*)\))?');
+    final RegExp re = RegExp(
+      r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\(([^)]*)\))?",
+    );
     final String text = chapter.content;
     final List<InlineSpan> spans = <InlineSpan>[];
     int cursor = 0;
