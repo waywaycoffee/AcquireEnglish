@@ -118,6 +118,8 @@ def test_session_store_reset_no_deadlock(tmp_path: Path, monkeypatch):
     )
     store._memory = None
     store._sessions.clear()
+    store._redis_client = None
+    store._redis_checked = False
     s = store.reset_session(7)
     assert s.state == "level_test"
     s2 = store.get_or_create_session(7)
@@ -125,3 +127,76 @@ def test_session_store_reset_no_deadlock(tmp_path: Path, monkeypatch):
     s3 = store.reset_session(7)
     assert s3 is not s
     assert s3.state == "level_test"
+
+
+def test_session_store_redis_restore(tmp_path: Path, monkeypatch):
+    """In-memory miss + Redis hit restores state; bad Redis never crashes."""
+    from app.services.tutor_curriculum import session_store as store
+
+    monkeypatch.setattr(
+        store.settings, "media_cache_dir", str(tmp_path / "media")
+    )
+    monkeypatch.setattr(store.settings, "tutor_curriculum_redis_url", "")
+    monkeypatch.setattr(store.settings, "tutor_gpu_redis_url", "")
+    store._memory = None
+    store._sessions.clear()
+    store._redis_client = None
+    store._redis_checked = False
+
+    # No Redis configured → plain memory path.
+    s = store.get_or_create_session("u-redis")
+    s.state = "shadow_read"
+    s.history = [("user", "hi"), ("assistant", "hello")]
+    s.new_words = ["commit"]
+    store.touch_session(s)
+
+    # Simulate process-local miss + fake Redis hit.
+    class _FakeRedis:
+        def __init__(self):
+            self.data = {}
+
+        def ping(self):
+            return True
+
+        def get(self, key):
+            return self.data.get(key)
+
+        def setex(self, key, _ttl, value):
+            self.data[key] = value
+
+        def delete(self, key):
+            self.data.pop(key, None)
+
+    fake = _FakeRedis()
+    store.persist_session(s)
+    # persist with no redis is no-op; inject client and persist again
+    store._redis_client = fake
+    store._redis_checked = True
+    store.persist_session(s)
+    assert fake.data
+
+    store._sessions.clear()
+    restored = store.get_or_create_session("u-redis")
+    assert restored.state == "shadow_read"
+    assert restored.history[-1] == ("assistant", "hello")
+    assert "commit" in restored.new_words
+
+    # Broken Redis must not raise.
+    class _Broken:
+        def ping(self):
+            raise RuntimeError("down")
+
+        def get(self, *_a, **_k):
+            raise RuntimeError("down")
+
+        def setex(self, *_a, **_k):
+            raise RuntimeError("down")
+
+        def delete(self, *_a, **_k):
+            raise RuntimeError("down")
+
+    store._redis_client = _Broken()
+    store.touch_session(restored)
+    store._sessions.clear()
+    again = store.get_or_create_session("u-redis")
+    assert again.state == "level_test"
