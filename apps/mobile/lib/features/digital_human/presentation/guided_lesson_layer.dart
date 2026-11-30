@@ -16,8 +16,11 @@ import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../data/digital_human_catalog.dart';
 import '../data/guided_lesson_client.dart';
+import '../domain/coach_animation_timeline.dart';
 import '../domain/guided_lesson.dart';
+import 'widgets/coach_avatar_stage.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
 ///
@@ -68,7 +71,8 @@ class GuidedLessonLayer extends ConsumerStatefulWidget {
   ConsumerState<GuidedLessonLayer> createState() => _GuidedLessonLayerState();
 }
 
-class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
+class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
+    with SingleTickerProviderStateMixin {
   DhGuideState _state = DhGuideState.loading;
   String? _error;
   DhScript? _script;
@@ -82,16 +86,85 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   bool _speaking = false;
   Map<String, dynamic>? _todayAfter;
 
+  late final AnimationController _pulse;
+  CoachViseme _coachMouth = CoachViseme.closed;
+  CoachAnimationTimeline? _mouthTimeline;
+  DateTime? _mouthClockStart;
+  Timer? _mouthTicker;
+  int _speakGen = 0;
+
   @override
   void initState() {
     super.initState();
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    )..repeat(reverse: true);
     unawaited(_boot());
   }
 
   @override
   void dispose() {
+    _mouthTicker?.cancel();
+    _pulse.dispose();
     _duplexInput.dispose();
     super.dispose();
+  }
+
+  /// Drive closed/wide mouth beats while TTS speaks (~4–5 fps).
+  void _beginDigitalMouth(String text, {Duration? estimated}) {
+    final String speak = text.trim();
+    if (speak.isEmpty) return;
+    final Duration dur =
+        estimated ??
+        Duration(milliseconds: (speak.length * 55).clamp(800, 12000));
+    _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
+    _mouthClockStart = DateTime.now();
+    _mouthTicker?.cancel();
+    setState(() => _coachMouth = CoachViseme.open);
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 200), (_) {
+      if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
+        return;
+      }
+      final CoachViseme next = _mouthTimeline!.mouthAt(
+        DateTime.now().difference(_mouthClockStart!),
+        playing: true,
+      );
+      final CoachViseme stable = next == CoachViseme.closed
+          ? CoachViseme.closed
+          : CoachViseme.open;
+      if (stable != _coachMouth) {
+        setState(() => _coachMouth = stable);
+      }
+    });
+  }
+
+  void _endDigitalMouth() {
+    _mouthTicker?.cancel();
+    _mouthTicker = null;
+    _mouthTimeline = null;
+    _mouthClockStart = null;
+    if (!mounted) {
+      _coachMouth = CoachViseme.closed;
+      return;
+    }
+    if (_coachMouth != CoachViseme.closed) {
+      setState(() => _coachMouth = CoachViseme.closed);
+    }
+  }
+
+  Future<void> _abortSpeech() async {
+    _speakGen++;
+    _endDigitalMouth();
+    try {
+      await ref.read(wordPronunciationServiceProvider).stop();
+    } catch (_) {}
+    if (mounted) setState(() => _speaking = false);
+  }
+
+  void _closeLayer() {
+    unawaited(_abortSpeech());
+    Navigator.of(context).pop();
   }
 
   GuidedLessonClient _client() {
@@ -149,6 +222,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final DhSegment? seg = _current;
     final DhSession? session = _session;
     if (seg == null || session == null) return;
+    if (_speaking) {
+      await _abortSpeech();
+    }
     try {
       final DhSession updated = await _client().completeNode(
         sessionId: session.sessionId,
@@ -257,13 +333,21 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   Future<void> _speakUtterance(String text, {String? recordedUrl}) async {
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
-    await ref.read(wordPronunciationServiceProvider).speak(
-          spoken,
-          language: _ttsLanguageFor(spoken),
-          recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
-              ? null
-              : recordedUrl.trim(),
-        );
+    final int gen = ++_speakGen;
+    _beginDigitalMouth(spoken);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(
+            spoken,
+            language: _ttsLanguageFor(spoken),
+            recordedUrl: (recordedUrl == null || recordedUrl.trim().isEmpty)
+                ? null
+                : recordedUrl.trim(),
+          );
+    } finally {
+      if (gen == _speakGen) {
+        _endDigitalMouth();
+      }
+    }
   }
 
   bool _shouldAutoSpeakDemo(DhSegment seg) {
@@ -423,6 +507,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       return;
     }
     if (action == 'handoff_tutor') {
+      unawaited(_abortSpeech());
       Navigator.of(context).pop();
       unawaited(
         context.push(
@@ -444,6 +529,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         _current?.nextAction?.materialId.isNotEmpty ?? false
             ? _current!.nextAction!.materialId
             : widget.materialId;
+    unawaited(_abortSpeech());
     Navigator.of(context).pop();
     unawaited(
       context.push(
@@ -488,7 +574,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
               child: Row(
                 children: <Widget>[
                   IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: _closeLayer,
                     icon: Icon(
                       Icons.close_rounded,
                       color: AppDesignTokens.textPrimary,
@@ -578,9 +664,42 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     }
     final bool interactive = seg.needsResponse;
     final String cue = _interactionCue(seg);
+    final LearningSettingsState settings =
+        ref.watch(learningSettingsProvider);
+    final DigitalHumanPersona persona = settings.selectedDigitalHuman;
+    final bool useCartoonLips =
+        settings.cartoonDigitalHuman && persona.hasCartoonAtlas;
+    final Widget avatar = ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: SizedBox(
+        height: 220,
+        width: double.infinity,
+        child: CoachAvatarStage(
+          pulse: _pulse,
+          speaking: _speaking,
+          listening: _state == DhGuideState.asking,
+          label: _speaking
+              ? (useCartoonLips ? '老师正在讲解…' : '老师在说…')
+              : (_state == DhGuideState.asking
+                  ? '轮到你开口…'
+                  : (useCartoonLips
+                      ? '${persona.displayName} · 数字人'
+                      : persona.displayName)),
+          imageAsset: persona.assetPath,
+          spriteAsset: useCartoonLips ? persona.cartoonAssetPath : null,
+          displayName: persona.displayName,
+          // Cartoon atlas only — LiveTalking stays behind usesRealtimeLipSync.
+          mouth: !_speaking
+              ? CoachViseme.closed
+              : (_mouthTimeline != null ? _coachMouth : null),
+        ),
+      ),
+    );
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: <Widget>[
+        avatar,
+        const SizedBox(height: 12),
         if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
           Container(
             width: double.infinity,

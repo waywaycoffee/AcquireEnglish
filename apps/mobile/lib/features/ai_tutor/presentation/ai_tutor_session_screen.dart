@@ -9,7 +9,9 @@ import 'package:record/record.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
+import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
@@ -710,8 +712,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: _DhStage(
                   pulse: _pulse,
-                  assetPath: persona.assetPath,
+                  persona: persona,
                   personaName: personaName,
+                  cartoonEnabled: ref
+                      .watch(learningSettingsProvider)
+                      .cartoonDigitalHuman,
                   focus: _focus,
                   nodeIndex: _nodeIndex,
                   nodeTotal: _nodeTotal,
@@ -1187,8 +1192,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
 class _DhStage extends StatelessWidget {
   const _DhStage({
     required this.pulse,
-    required this.assetPath,
+    required this.persona,
     required this.personaName,
+    required this.cartoonEnabled,
     required this.focus,
     required this.nodeIndex,
     required this.nodeTotal,
@@ -1199,8 +1205,9 @@ class _DhStage extends StatelessWidget {
   });
 
   final Animation<double> pulse;
-  final String assetPath;
+  final DigitalHumanPersona persona;
   final String personaName;
+  final bool cartoonEnabled;
   final TutorFocusMaterial focus;
   final int nodeIndex;
   final int nodeTotal;
@@ -1211,6 +1218,8 @@ class _DhStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool useCartoon =
+        cartoonEnabled && persona.hasCartoonAtlas && !paused;
     return AspectRatio(
       aspectRatio: 16 / 10,
       child: ClipRRect(
@@ -1218,52 +1227,21 @@ class _DhStage extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: <Widget>[
-            ColoredBox(color: AppDesignTokens.softGray),
-            AnimatedBuilder(
-              animation: pulse,
-              builder: (BuildContext context, Widget? child) {
-                final double scale = 1.0 + (paused ? 0 : pulse.value * 0.012);
-                return Transform.scale(scale: scale, child: child);
-              },
-              child: Image.asset(
-                assetPath,
-                fit: BoxFit.cover,
-                alignment: const Alignment(0, -0.15),
-                errorBuilder:
-                    (BuildContext context, Object error, StackTrace? st) {
-                  return ColoredBox(
-                    color: AppDesignTokens.navAccentSoft,
-                    child: Icon(
-                      Icons.person_rounded,
-                      size: 80,
-                      color: AppDesignTokens.navAccent,
-                    ),
-                  );
-                },
-              ),
-            ),
-            Positioned(
-              left: 12,
-              top: 12,
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: AppDesignTokens.navAccent,
-                  shape: BoxShape.circle,
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: AppDesignTokens.navAccent.withValues(alpha: 0.35),
-                      blurRadius: 10,
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.mic_rounded,
-                  color: Colors.white,
-                  size: 22,
-                ),
-              ),
+            CoachAvatarStage(
+              pulse: pulse,
+              speaking: false,
+              listening: false,
+              thinking: !paused,
+              label: paused
+                  ? '已暂停 · $personaName'
+                  : (useCartoon
+                      ? '$personaName · 数字人'
+                      : personaName),
+              imageAsset: persona.assetPath,
+              spriteAsset:
+                  useCartoon ? persona.cartoonAssetPath : null,
+              displayName: personaName,
+              mouth: CoachViseme.closed,
             ),
             Positioned(
               left: 16,
@@ -1353,16 +1331,6 @@ class _DhStage extends StatelessWidget {
                       ),
                     ),
                   ],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 12,
-              top: 12,
-              child: IgnorePointer(
-                child: Opacity(
-                  opacity: 0,
-                  child: Text(personaName),
                 ),
               ),
             ),
