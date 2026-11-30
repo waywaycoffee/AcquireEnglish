@@ -225,6 +225,7 @@ const btnLearn = document.getElementById('btnLearn');
 const btnShoot = document.getElementById('btnShoot');
 const btnRestart = document.getElementById('btnRestart');
 const btnSimPractice = document.getElementById('btnSimPractice');
+const btnDailyMission = document.getElementById('btnDailyMission');
 const btnBoostUnlock = document.getElementById('btnBoostUnlock');
 const btnUnlockPet = document.getElementById('btnUnlockPet');
 const btnUnlockCandy = document.getElementById('btnUnlockCandy');
@@ -383,7 +384,9 @@ function refreshHud() {
     : mode !== 'td';
   btnShoot.textContent = mode === 'pachinko' ? '发射' : mode === 'td' ? '下一波' : '—';
   elHint.textContent = mode === 'pachinko'
-    ? '学习获得弹珠 · 抽奖只得糖果/碎片（不自动恢复）'
+    ? (state.marbles <= 0
+        ? '弹珠用完了 · 去完成今日学习领保底，或先打塔防（不耗弹珠）'
+        : '学习产弹珠 · 抽奖得糖果/碎片（不自动恢复）')
     : mode === 'td'
       ? `${stage.name} · 选萌宠点空地 · 克制：火→草→水→火，电→草，岩抗火`
       : mode === 'learn'
@@ -803,6 +806,15 @@ async function finishStage() {
     stageId: state.stageId,
     stageProgress: state.stageId,
   });
+  // 教学关首通软引导：回一点弹珠，不强迫先抽奖
+  if (state.stageId === 1) {
+    const tut = await api.claimTdTutorialMarble();
+    if (tut.ok && tut.marblesGranted) {
+      state.marbles = tut.marbles;
+      toast(tut.message || '教学关 · 弹珠 +1', true);
+      floatReward('弹珠 +1', 50, 48);
+    }
+  }
   refreshHud();
 }
 
@@ -1366,11 +1378,28 @@ btnRestart.onclick = () => {
 btnSimPractice.onclick = async () => {
   const res = await api.completePractice({ task: selectedPracticeTask });
   if (!res.ok) {
-    toast(res.reason === 'daily_cap' ? '今日弹珠已达上限' : '回调失败');
+    toast(
+      res.reason === 'daily_cap'
+        ? (res.hint || '过程奖已达上限 · 去领日课保底')
+        : '回调失败',
+    );
     return;
   }
   state.marbles = res.marbles;
   toast(`${res.task} 完成 · 弹珠 +${res.marblesGranted}`);
+  refreshHud();
+  renderLearn();
+};
+
+btnDailyMission.onclick = async () => {
+  const res = await api.completeDailyMission();
+  if (!res.ok) {
+    toast(res.reason === 'already_claimed' ? '今日日课弹珠已领过' : '领取失败');
+    return;
+  }
+  state.marbles = res.marbles;
+  toast(res.message || '日课完成 · 弹珠 +1', true);
+  floatReward('日课 ⚪+1', 50, 42);
   refreshHud();
   renderLearn();
 };
@@ -1420,6 +1449,16 @@ async function boot() {
   const stats = await api.getStats();
   mergeStatsIntoGameState(state, stats);
   elApiMode.textContent = api.modeLabel();
+
+  // 新手礼包：对齐塔塔「初始资源」，避免一进门零弹珠卡死抽奖体验
+  const starter = await api.claimStarterPack();
+  if (starter.ok && starter.marblesGranted) {
+    state.marbles = starter.marbles;
+    toast(starter.message || `新手礼包 · 弹珠 +${starter.marblesGranted}`, true);
+  } else {
+    state.marbles = (await api.getStats()).marbles;
+  }
+
   buildPachinko();
   buildTd();
   setMode('pachinko');

@@ -9,14 +9,18 @@ const MOCK_KEY = 'forest_white_api_mock_v3';
 const INVENTORY_KEY = 'forest_white_inventory_v3';
 const PRACTICE_LOG_KEY = 'forest_practice_grants_v1';
 
+/** 单项练习：轻量过程奖；日课完成另发保底 1（见 completeDailyMission） */
 const TASK_MARBLE_REWARD = {
-  fsrs_review: 2,
+  fsrs_review: 1,
   word_checkin: 1,
   listen_choice: 1,
-  sentence_shadowing: 2,
+  sentence_shadowing: 1,
 };
 
-const DAILY_MARBLE_CAP = 12;
+const DAILY_MARBLE_CAP = 8;
+const STARTER_MARBLES = 8;
+const DAILY_MISSION_MARBLE = 1;
+const TD_TUTORIAL_MARBLE = 1;
 const UNLOCK_CANDY_REWARD = 48;
 const RARE_THRESH = { fsrsStableRemembered: 120, videoShadowingCount: 80 };
 
@@ -26,11 +30,14 @@ const DEFAULT_MOCK_STATS = {
   fsrsStableRemembered: 12,
   videoShadowingCount: 8,
   readingCheckInStreakDays: 1,
-  marbles: 3,
+  marbles: 0,
   marblesCap: 24,
   candy: 20,
   petShards: 0,
   unlockClaims: 0,
+  starterPackClaimed: false,
+  dailyMissionClaimedDay: '',
+  tdTutorialMarbleClaimed: false,
   stageProgress: { maxStageCleared: 1, bests: {} },
 };
 
@@ -236,8 +243,98 @@ export class ForestGameApi {
   }
 
   /**
+   * 首次进入：新手礼包（弹珠），保证零进度也能立刻玩弹珠台。
+   * 塔防本身不耗弹珠——即使礼包已花光仍可闯关。
+   */
+  async claimStarterPack() {
+    if (this.useMock) {
+      const m = mockStore();
+      if (m.stats.starterPackClaimed) {
+        return {
+          ok: true,
+          already: true,
+          marblesGranted: 0,
+          marbles: m.stats.marbles,
+          source: 'mock',
+        };
+      }
+      const cap = m.stats.marblesCap ?? 24;
+      m.stats.starterPackClaimed = true;
+      m.stats.marbles = Math.min(cap, (m.stats.marbles ?? 0) + STARTER_MARBLES);
+      saveMock(m);
+      return {
+        ok: true,
+        already: false,
+        marblesGranted: STARTER_MARBLES,
+        marbles: m.stats.marbles,
+        message: `新手礼包 · 弹珠 +${STARTER_MARBLES}（塔防不耗弹珠）`,
+        source: 'mock',
+      };
+    }
+    return httpJson('POST', '/api/game/forest/starter/claim', {});
+  }
+
+  /**
+   * 彻底完成「今日学习日课」→ 保底 +1 弹珠（每天一次）。
+   * mock：勾选即视为日课完成；真服由主站 daily mission 状态校验。
+   */
+  async completeDailyMission() {
+    if (this.useMock) {
+      const m = mockStore();
+      const today = todayKey();
+      if (m.stats.dailyMissionClaimedDay === today) {
+        return {
+          ok: false,
+          reason: 'already_claimed',
+          marblesGranted: 0,
+          marbles: m.stats.marbles,
+          source: 'mock',
+        };
+      }
+      const cap = m.stats.marblesCap ?? 24;
+      m.stats.dailyMissionClaimedDay = today;
+      m.stats.marbles = Math.min(
+        cap,
+        (m.stats.marbles ?? 0) + DAILY_MISSION_MARBLE,
+      );
+      saveMock(m);
+      return {
+        ok: true,
+        marblesGranted: DAILY_MISSION_MARBLE,
+        marbles: m.stats.marbles,
+        message: '今日学习已完成 · 弹珠 +1',
+        source: 'mock',
+      };
+    }
+    return httpJson('POST', '/api/game/forest/daily-mission/complete', {});
+  }
+
+  /** 塔防教学关首通：软引导回弹珠台，不阻塞塔防。 */
+  async claimTdTutorialMarble() {
+    if (this.useMock) {
+      const m = mockStore();
+      if (m.stats.tdTutorialMarbleClaimed) {
+        return { ok: true, already: true, marblesGranted: 0, marbles: m.stats.marbles, source: 'mock' };
+      }
+      const cap = m.stats.marblesCap ?? 24;
+      m.stats.tdTutorialMarbleClaimed = true;
+      m.stats.marbles = Math.min(cap, (m.stats.marbles ?? 0) + TD_TUTORIAL_MARBLE);
+      saveMock(m);
+      return {
+        ok: true,
+        already: false,
+        marblesGranted: TD_TUTORIAL_MARBLE,
+        marbles: m.stats.marbles,
+        message: '教学关通关 · 弹珠 +1',
+        source: 'mock',
+      };
+    }
+    return httpJson('POST', '/api/game/forest/td/tutorial-marble', {});
+  }
+
+  /**
    * 完成练习回调发弹珠（单词打卡 / 听音 / 跟读 / FSRS）
-   * 防刷：mock 每日上限 DAILY_MARBLE_CAP
+   * 防刷：mock 每日过程奖上限 DAILY_MARBLE_CAP（不含新手礼包 / 日课保底）
    */
   async completePractice({ task = 'fsrs_review', sessionId = 'local' } = {}) {
     const marblesGranted = TASK_MARBLE_REWARD[task] ?? 1;
@@ -250,6 +347,7 @@ export class ForestGameApi {
           marblesGranted: 0,
           cap: DAILY_MARBLE_CAP,
           used: grants.total,
+          hint: '过程奖已达上限 · 仍可领「今日日课完成」保底弹珠',
           source: 'mock',
         };
       }
@@ -491,4 +589,12 @@ export function mergeStatsIntoGameState(state, stats) {
   return state;
 }
 
-export { TASK_MARBLE_REWARD, DAILY_MARBLE_CAP, UNLOCK_CANDY_REWARD, RARE_THRESH };
+export {
+  TASK_MARBLE_REWARD,
+  DAILY_MARBLE_CAP,
+  STARTER_MARBLES,
+  DAILY_MISSION_MARBLE,
+  TD_TUTORIAL_MARBLE,
+  UNLOCK_CANDY_REWARD,
+  RARE_THRESH,
+};
