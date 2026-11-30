@@ -2,7 +2,8 @@
 
 Boundary vs tapbooks:
 - nce-player = sentence text + timeline / per-sentence OSS audio
-- tapbooks   = PDF canvas word hotspots
+- tapbooks   = picture-book pages + wordTimings karaoke captions
+               (OCR hotspots optional secondary in the App)
 """
 
 from __future__ import annotations

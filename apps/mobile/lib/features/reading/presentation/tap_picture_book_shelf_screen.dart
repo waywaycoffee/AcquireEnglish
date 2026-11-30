@@ -71,7 +71,7 @@ class _TapPictureBookShelfScreenState
         showContinueLearning: false,
         topBar: const PadTopBar(
           title: '互动点读',
-          description: '点读绘本 · 单词发音 · 双语朗读',
+          description: '绘本跟读 · 字幕卡拉OK · 双语朗读',
         ),
         body: _buildBody(),
       );
