@@ -377,7 +377,8 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
   }
 
   Future<void> _afterRoundPrepared({required bool speak}) async {
-    if (_arenaReady && _hostEnabled) {
+    // Host WebView may finish before/after the deck; always retry presentChoices.
+    if (_useWebArena && _hostEnabled) {
       await _pushRoundToArena();
     }
     if (speak) await _speakCurrent();
@@ -389,13 +390,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
       1 => _QuizKind.enToZh,
       _ => _QuizKind.zhToEn,
     };
-    switch (_quizKind) {
-      case _QuizKind.listen:
-      case _QuizKind.zhToEn:
-        _options = _buildLemmaOptions(card.lemma);
-      case _QuizKind.enToZh:
-        _options = _buildMeaningOptions(card);
-    }
+    _options = switch (_quizKind) {
+      _QuizKind.listen || _QuizKind.zhToEn => _buildLemmaOptions(card.lemma),
+      _QuizKind.enToZh => _buildMeaningOptions(card),
+    };
     _syncRoundChoices(card);
   }
 
@@ -640,74 +638,85 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
           ? const Center(child: CircularProgressIndicator())
           : _loadError != null
               ? _ErrorBody(message: _loadError!)
-              : Stack(
-                  fit: StackFit.expand,
+              : Column(
                   children: <Widget>[
-                    Positioned.fill(
-                      child: _useWebArena && _arenaController != null
-                          ? _OpenGameArena(
-                              controller: _arenaController!,
-                              ready: _arenaReady,
-                            )
-                          : _ForestArena(
-                              laneProgress: _laneProgress,
-                              ally: petDef(
-                                ref.watch(wordGuardCollectiblesProvider).equippedPet,
+                    Expanded(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          Positioned.fill(
+                            child: _useWebArena && _arenaController != null
+                                ? _OpenGameArena(
+                                    controller: _arenaController!,
+                                    ready: _arenaReady,
+                                  )
+                                : _ForestArena(
+                                    laneProgress: _laneProgress,
+                                    ally: petDef(
+                                      ref
+                                          .watch(wordGuardCollectiblesProvider)
+                                          .equippedPet,
+                                    ),
+                                  ),
+                          ),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            child: SafeArea(
+                              bottom: false,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    _HudBar(
+                                      barrier: _barrier,
+                                      barrierMax:
+                                          WordGuardPlayScreen.barrierMax,
+                                      index: _index,
+                                      total: _deck.length,
+                                      wave: _arenaWave,
+                                      kills: _arenaKills,
+                                      shields: ref
+                                          .watch(
+                                            wordGuardCollectiblesProvider,
+                                          )
+                                          .itemCount(
+                                            WordGuardItemId.shieldCharm,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    _CompactRoundPrompt(
+                                      kind: _quizKind,
+                                      promptLemma: _current?.lemma ?? '',
+                                      promptGloss: _current?.gloss ?? '',
+                                      speaking: _speaking,
+                                      locked: _answering,
+                                      onPlay: () =>
+                                          unawaited(_speakCurrent()),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      child: SafeArea(
-                        bottom: false,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              _HudBar(
-                                barrier: _barrier,
-                                barrierMax: WordGuardPlayScreen.barrierMax,
-                                index: _index,
-                                total: _deck.length,
-                                wave: _arenaWave,
-                                kills: _arenaKills,
-                                shields: ref
-                                    .watch(wordGuardCollectiblesProvider)
-                                    .itemCount(WordGuardItemId.shieldCharm),
-                              ),
-                              const SizedBox(height: 6),
-                              _CompactRoundPrompt(
-                                kind: _quizKind,
-                                promptLemma: _current?.lemma ?? '',
-                                promptGloss: _current?.gloss ?? '',
-                                speaking: _speaking,
-                                locked: _answering,
-                                onPlay: () => unawaited(_speakCurrent()),
-                              ),
-                            ],
                           ),
-                        ),
+                        ],
                       ),
                     ),
-                    if (!_useWebArena)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: SafeArea(
-                          top: false,
-                          child: _FallbackMonsterOptions(
-                            options: _options,
-                            locked: _answering,
-                            picked: _picked,
-                            pickedCorrect: _pickedCorrect,
-                            onPick: (String o) => unawaited(_onPick(o)),
-                          ),
-                        ),
+                    // Always show Flutter choices — WebView taps are unreliable
+                    // on some devices; without this the screen looks “unplayable”.
+                    SafeArea(
+                      top: false,
+                      child: _FallbackMonsterOptions(
+                        options: _options,
+                        locked: _answering,
+                        picked: _picked,
+                        pickedCorrect: _pickedCorrect,
+                        onPick: (String o) => unawaited(_onPick(o)),
                       ),
+                    ),
                   ],
                 ),
     );
@@ -1092,7 +1101,7 @@ class _CompactRoundPrompt extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          '点中正确的怪物',
+                          '点下方选项',
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
@@ -1105,7 +1114,7 @@ class _CompactRoundPrompt extends StatelessWidget {
                   const SizedBox(height: 6),
                   if (kind == _QuizKind.listen)
                     Text(
-                      '听发音，点对应英文怪',
+                      '听发音，点下方对应英文',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -1164,7 +1173,7 @@ class _CompactRoundPrompt extends StatelessWidget {
   }
 }
 
-/// When WebView fails, keep a slim answer row (canvas still primary).
+/// Answer chips under the arena (primary input; WebView tap is optional).
 class _FallbackMonsterOptions extends StatelessWidget {
   const _FallbackMonsterOptions({
     required this.options,
@@ -1182,22 +1191,35 @@ class _FallbackMonsterOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
-      child: Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        alignment: WrapAlignment.center,
-        children: <Widget>[
-          for (final String opt in options)
-            _OptionChip(
-              label: opt,
-              selected: picked == opt,
-              correct: picked == opt && pickedCorrect,
-              wrong: picked == opt && !pickedCorrect,
-              onTap: locked ? null : () => onPick(opt),
-            ),
-        ],
+    return Material(
+      color: AppDesignTokens.appWhite,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+        child: options.isEmpty
+            ? Text(
+                '词库加载中…',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              )
+            : Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: <Widget>[
+                  for (final String opt in options)
+                    _OptionChip(
+                      label: opt,
+                      selected: picked == opt,
+                      correct: picked == opt && pickedCorrect,
+                      wrong: picked == opt && !pickedCorrect,
+                      onTap: locked ? null : () => onPick(opt),
+                    ),
+                ],
+              ),
       ),
     );
   }
@@ -1239,14 +1261,14 @@ class _OptionChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Stack(
             clipBehavior: Clip.none,
             children: <Widget>[
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: FontWeight.w800,
                   color: fg,
                 ),
