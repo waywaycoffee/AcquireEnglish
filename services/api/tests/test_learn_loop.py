@@ -117,6 +117,26 @@ async def test_goal_levels_and_events():
         speaking = next(d for d in body["dimensions"] if d["dimension"] == "speaking")
         assert speaking["sample_count"] >= 1
 
+        listen_ev = await client.post(
+            "/api/learn-loop/events",
+            headers=headers,
+            json={
+                "module": "player",
+                "event_type": "meaningful_listen",
+                "payload": {
+                    "material_id": "ep_demo",
+                    "completion_ratio": 0.8,
+                },
+                "event_id": "meaningful_listen_ep_demo",
+            },
+        )
+        assert listen_ev.status_code == 200
+        levels2 = await client.get("/api/learn-loop/levels", headers=headers)
+        listening = next(
+            d for d in levels2.json()["dimensions"] if d["dimension"] == "listening"
+        )
+        assert listening["sample_count"] >= 1
+
         today = await client.get("/api/learn-loop/today", headers=headers)
         assert today.status_code == 200
 

@@ -54,6 +54,7 @@ class ImmersiveTutorLaunchContext {
   String get askRouteQuery {
     final Map<String, String> q = <String, String>{
       'mode': 'ask',
+      'auto': 'explain',
       if (materialId.isNotEmpty) 'material': materialId,
       if (materialType.isNotEmpty) 'type': materialType,
       if (contextExcerpt.isNotEmpty) 'excerpt': contextExcerpt,

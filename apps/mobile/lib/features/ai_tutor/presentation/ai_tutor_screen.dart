@@ -33,6 +33,8 @@ import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 import 'level_probe_screen.dart';
+import 'tutor_audio_overview_sheet.dart';
+import 'tutor_more_sheet.dart';
 import 'tutor_mastery_path_sheet.dart';
 
 /// Fused AI 导师 · 数字人 home (Pencil confirm-ai-tutor-home).
@@ -236,7 +238,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     }
   }
 
-  void _openSession({bool guidedFirst = true}) {
+  void _openSession({bool guidedFirst = false}) {
     final Uri uri = Uri(
       path: '/ai-tutor/session',
       queryParameters: <String, String>{
@@ -246,6 +248,26 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       },
     );
     unawaited(context.push(uri.toString()));
+  }
+
+  Future<void> _openListenOverview() async {
+    final ({List<String> words, String context})? material =
+        _usesToday ? _todayMaterial() : null;
+    final String passage = (material?.context ?? _focus.subtitle).trim();
+    if (passage.length < 24) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('先完成一项学习或选素材，再生成听概要')),
+      );
+      return;
+    }
+    await showTutorAudioOverviewSheet(
+      context: context,
+      ref: ref,
+      passage: passage,
+      materialId: material == null ? _focus.materialId : 'today_journey',
+      title: _focus.label,
+    );
   }
 
   Future<void> _startTodayBasicLesson(
@@ -435,9 +457,12 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                         setState(() => _preferGuided = guided);
                       },
                       onChangeFocus: _usesToday ? null : _openMaterials,
-                      onStart: _usesToday
+                      onStartAsk: _usesToday
                           ? null
-                          : () => _openSession(guidedFirst: _preferGuided),
+                          : () => _openSession(guidedFirst: false),
+                      onStartGuided: _usesToday
+                          ? null
+                          : () => _openSession(guidedFirst: true),
                       onStartBasic:
                           _basicBusy || (material?.context.isEmpty ?? false)
                           ? null
@@ -472,92 +497,64 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: _masteryPathBusy
-                            ? null
-                            : () => unawaited(_openMasteryPath()),
-                        icon: _masteryPathBusy
-                            ? SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppDesignTokens.navAccent,
-                                ),
-                              )
-                            : Icon(
-                                Icons.timeline_rounded,
-                                color: AppDesignTokens.navAccent,
-                              ),
-                        label: Text(
-                          '生成掌握路径（DeepTutor）',
-                          style: TextStyle(
-                            color: AppDesignTokens.textPrimary,
-                            fontWeight: FontWeight.w800,
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () =>
+                                unawaited(context.push(LevelProbeScreen.route)),
+                            icon: Icon(
+                              Icons.radar_outlined,
+                              color: AppDesignTokens.navAccent,
+                              size: 20,
+                            ),
+                            label: const Text('水平探针（内测）'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppDesignTokens.textPrimary,
+                              backgroundColor: AppDesignTokens.appWhite,
+                              side: BorderSide(color: AppDesignTokens.borderGray),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
                           ),
                         ),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: AppDesignTokens.borderGray),
-                          backgroundColor: AppDesignTokens.appWhite,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () => unawaited(_openListenOverview()),
+                            icon: Icon(
+                              Icons.headphones_rounded,
+                              color: AppDesignTokens.navAccent,
+                              size: 20,
+                            ),
+                            label: const Text('听概要'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppDesignTokens.textPrimary,
+                              backgroundColor: AppDesignTokens.appWhite,
+                              side: BorderSide(color: AppDesignTokens.borderGray),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () =>
-                            unawaited(context.push(LevelProbeScreen.route)),
-                        icon: Icon(
-                          Icons.radar_outlined,
-                          color: AppDesignTokens.navAccent,
+                    const SizedBox(height: 10),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => unawaited(
+                          showTutorMoreSheet(
+                            context,
+                            onMasteryPath: _openMasteryPath,
+                            masteryBusy: _masteryPathBusy,
+                            onOralPractice: () => _openSession(guidedFirst: false),
+                          ),
                         ),
+                        icon: Icon(Icons.more_horiz_rounded, color: AppDesignTokens.textSecondary),
                         label: Text(
-                          '六维水平探针（内测）',
+                          '更多',
                           style: TextStyle(
-                            color: AppDesignTokens.textPrimary,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: AppDesignTokens.borderGray),
-                          backgroundColor: AppDesignTokens.appWhite,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () =>
-                            unawaited(context.push('/ai-tutor/curriculum')),
-                        icon: Icon(
-                          Icons.route_rounded,
-                          color: AppDesignTokens.navAccent,
-                        ),
-                        label: Text(
-                          '课程模式（定级→阅读→跟读→对话）',
-                          style: TextStyle(
-                            color: AppDesignTokens.textPrimary,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: AppDesignTokens.borderGray),
-                          backgroundColor: AppDesignTokens.appWhite,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            color: AppDesignTokens.textSecondary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -584,7 +581,8 @@ class _HeroCard extends StatelessWidget {
     required this.preferGuided,
     required this.onToggleMode,
     required this.onChangeFocus,
-    required this.onStart,
+    this.onStartAsk,
+    this.onStartGuided,
     this.onStartBasic,
     this.basicBusy = false,
   });
@@ -596,7 +594,8 @@ class _HeroCard extends StatelessWidget {
   final bool preferGuided;
   final ValueChanged<bool> onToggleMode;
   final VoidCallback? onChangeFocus;
-  final VoidCallback? onStart;
+  final VoidCallback? onStartAsk;
+  final VoidCallback? onStartGuided;
   final VoidCallback? onStartBasic;
   final bool basicBusy;
 
@@ -616,7 +615,8 @@ class _HeroCard extends StatelessWidget {
       preferGuided: preferGuided,
       onToggleMode: onToggleMode,
       onChangeFocus: onChangeFocus,
-      onStart: onStart,
+      onStartAsk: onStartAsk,
+      onStartGuided: onStartGuided,
       onStartBasic: onStartBasic,
       basicBusy: basicBusy,
     );
@@ -734,7 +734,8 @@ class _FocusPanel extends StatelessWidget {
     required this.preferGuided,
     required this.onToggleMode,
     required this.onChangeFocus,
-    required this.onStart,
+    this.onStartAsk,
+    this.onStartGuided,
     this.onStartBasic,
     this.basicBusy = false,
   });
@@ -743,7 +744,8 @@ class _FocusPanel extends StatelessWidget {
   final bool preferGuided;
   final ValueChanged<bool> onToggleMode;
   final VoidCallback? onChangeFocus;
-  final VoidCallback? onStart;
+  final VoidCallback? onStartAsk;
+  final VoidCallback? onStartGuided;
   final VoidCallback? onStartBasic;
   final bool basicBusy;
 
@@ -814,77 +816,67 @@ class _FocusPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          if (onStart != null)
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: _ModeChip(
-                    label: '精讲跟读',
-                    selected: preferGuided,
-                    onTap: () => onToggleMode(true),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _ModeChip(
-                    label: '文字答疑',
-                    selected: !preferGuided,
-                    onTap: () => onToggleMode(false),
-                  ),
-                ),
-              ],
-            ),
-          const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: basicBusy ? null : onStartBasic,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppDesignTokens.navAccent,
-                foregroundColor: AppDesignTokens.onAccent,
-                disabledBackgroundColor: AppDesignTokens.navAccent.withValues(
-                  alpha: 0.45,
-                ),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: Text(
-                basicBusy ? '正在生成今日基础课…' : '开始今日基础课',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (onStart != null)
+          const SizedBox(height: 10),
+          if (onStartAsk != null)
             SizedBox(
               width: double.infinity,
-              child: OutlinedButton(
-                onPressed: onStart,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppDesignTokens.textPrimary,
-                  side: BorderSide(color: AppDesignTokens.borderGray),
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+              child: FilledButton(
+                onPressed: onStartAsk,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.navAccent,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: Text(
-                  preferGuided ? '素材精讲跟读' : '文字答疑',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
+                child: const Text(
+                  '开始答疑',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                 ),
               ),
             ),
+          if (onStartGuided != null) ...<Widget>[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: onStartGuided,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppDesignTokens.textPrimary,
+                  side: BorderSide(color: AppDesignTokens.borderGray),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+                child: const Text(
+                  '精讲跟读',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ],
+          if (onStartBasic != null) ...<Widget>[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: basicBusy ? null : onStartBasic,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.navAccent,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  disabledBackgroundColor:
+                      AppDesignTokens.navAccent.withValues(alpha: 0.45),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                child: Text(
+                  basicBusy ? '正在生成今日基础课…' : '开始今日基础课',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           Text(
-            onStart == null ? '从今天的素材和复习记录生成讲解与跟读。' : '精讲和答疑围绕当前素材。',
+            onStartAsk == null ? '从今天的学习记录生成讲解与跟读。' : '答疑会带上当前素材与导师记忆。',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 11,

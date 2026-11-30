@@ -28,6 +28,7 @@ from app.services.tutor_curriculum.session_store import (
     get_or_create_session as get_curriculum_session,
     reset_session as reset_curriculum_session,
 )
+from app.services.tutor_audio_overview import attach_overview_audio
 
 router = APIRouter(prefix="/learn-loop", tags=["learn-loop"])
 
@@ -192,6 +193,28 @@ class BasicLessonIn(BaseModel):
         description="If true, also start a dh_guided_lesson session (consumes quota).",
     )
     mode: str = Field(default="simplex", max_length=16)
+
+
+async def _tutor_memory_excerpt(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str = "",
+) -> str:
+    return await loop.resolve_tutor_memory_excerpt(
+        db, user_id=user_id, session_id=session_id
+    )
+
+
+async def _tutor_memory_note(
+    user_id: int,
+    note: str,
+    *,
+    kind: str = "tutor",
+) -> None:
+    await deeptutor.push_memory_summary_stub(
+        user_id, summary=note, kind=kind
+    )
 
 
 def _tutor_fallback_reply(
@@ -502,6 +525,9 @@ async def tutor_ask(
             reading_id = (
                 (body.timed_media_id or body.material_id or "").strip() or None
             )
+            memory_excerpt = await _tutor_memory_excerpt(
+                db, user_id=int(user.id), session_id=session_id
+            )
             try:
                 turn = await deeptutor.ask(
                     tutor_endpoint,
@@ -511,6 +537,7 @@ async def tutor_ask(
                     workspace_mode=workspace_mode,
                     reading_material_id=reading_id,
                     reading_viewport=viewport,
+                    memory_excerpt=memory_excerpt or None,
                 )
                 reply = turn.text
                 if turn.upstream_session_id and session_id:
@@ -522,6 +549,12 @@ async def tutor_ask(
                     )
             except deeptutor.DeepTutorUnavailable as exc:
                 raise HTTPException(503, "DeepTutor 暂时无法答疑，请稍后重试") from exc
+            await _tutor_memory_note(
+                int(user.id),
+                f"ask/{body.material_type or 'misc'}:"
+                f" {(body.material_id or '-')[:40]} · {message[:100]}",
+                kind="ask",
+            )
             source = "deeptutor"
             model = f"deeptutor/{capability}"
         else:
@@ -622,6 +655,9 @@ async def tutor_quiz_generate(
             db, user_id=int(user.id), session_id=session_id
         )
 
+    memory_excerpt = await _tutor_memory_excerpt(
+        db, user_id=int(user.id), session_id=session_id
+    )
     try:
         parsed, turn = await deeptutor.generate_quiz_items(
             tutor_endpoint,
@@ -629,6 +665,7 @@ async def tutor_quiz_generate(
             passage=passage,
             count=body.count,
             upstream_session_id=upstream or None,
+            memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
         raise HTTPException(503, "DeepTutor 出题暂不可用，请稍后重试") from exc
@@ -720,20 +757,37 @@ async def tutor_mastery_path(
 
     goal = (body.goal or "").strip() or "steady vocabulary mastery"
     level = (body.level or "").strip() or "auto"
+    levels_body = await loop.get_levels(db, int(user.id))
+    dim_lines: list[str] = []
+    for row in levels_body.get("dimensions") or []:
+        if not isinstance(row, dict):
+            continue
+        dim = str(row.get("dimension") or "").strip()
+        if not dim:
+            continue
+        dim_lines.append(
+            f"{dim}={row.get('score')} (n={row.get('sample_count')})"
+        )
+    profile = "; ".join(dim_lines[:8]) or "no_levels_yet"
     prompt = (
         "Design a staged English learning mastery path for a Chinese learner.\n"
         "Return ONLY JSON with keys: title, summary, stages (array). "
         "Each stage: name, days (int), focus_words (array), tasks (array, Chinese OK).\n\n"
         f"Goal: {goal}\nLevel hint: {level}\n"
+        f"Six-dimension profile (internal, not shown to user): {profile}\n"
         f"Book: {book_title or book_id or '(custom sample)'}\n"
         f"Sample words ({len(vocab)}): {', '.join(vocab[:60])}"
     )
 
+    memory_excerpt = await _tutor_memory_excerpt(
+        db, user_id=int(user.id), session_id=session_id
+    )
     try:
         parsed, turn = await deeptutor.mastery_path_turn(
             tutor_endpoint,
             prompt=prompt,
             upstream_session_id=upstream or None,
+            memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
         raise HTTPException(503, "DeepTutor 学习路径暂不可用，请稍后重试") from exc
@@ -802,11 +856,15 @@ async def tutor_oral_practice(
         f"Context:\n{context[:3500]}"
     )
 
+    memory_excerpt = await _tutor_memory_excerpt(
+        db, user_id=int(user.id), session_id=session_id
+    )
     try:
         parsed, turn = await deeptutor.oral_practice_turn(
             tutor_endpoint,
             prompt=prompt,
             upstream_session_id=upstream or None,
+            memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
         raise HTTPException(503, "DeepTutor 口语句暂不可用，请稍后重试") from exc
@@ -869,12 +927,16 @@ async def tutor_audio_overview(
         f"Title: {title}\n\n{passage[:6000]}"
     )
 
+    memory_excerpt = await _tutor_memory_excerpt(
+        db, user_id=int(user.id), session_id=session_id
+    )
     try:
         parsed, turn = await deeptutor.audio_overview_turn(
             tutor_endpoint,
             prompt=prompt,
             upstream_session_id=upstream or None,
             reading_material_id=(body.material_id or "").strip() or None,
+            memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
         raise HTTPException(503, "DeepTutor 概要暂不可用，请稍后重试") from exc
@@ -887,13 +949,28 @@ async def tutor_audio_overview(
             upstream_session_id=turn.upstream_session_id,
         )
 
-    parsed["audio_todo"] = True
-    parsed["audio_note"] = (
-        "TTS audio will be published via OSS in a follow-up; text outline only for now."
+    parsed = await attach_overview_audio(
+        user_id=int(user.id),
+        material_id=(body.material_id or "").strip() or "overview",
+        parsed=parsed,
+    )
+    audio_url = str(parsed.get("audio_url") or "").strip()
+
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_audio_overview",
+        payload={
+            "session_id": session_id,
+            "material_id": body.material_id,
+            "has_audio": bool(audio_url),
+        },
     )
 
     return {
         "overview": parsed,
+        "audio_url": audio_url,
         "source": "deeptutor",
         "session_id": session_id,
         "deeptutor_capability": "audio_overview",
@@ -924,6 +1001,11 @@ async def tutor_mark_hard(
             "hard": body.hard,
         },
     )
+    await _tutor_memory_note(
+        int(user.id),
+        f"mark-hard: {word} score={score:.0f}",
+        kind="mark_hard",
+    )
     return event
 
 
@@ -947,6 +1029,12 @@ async def tutor_quiz_answer(
         },
         event_id=f"tutor_quiz_{body.item_id}_{int(body.correct)}",
     )
+    if not body.correct:
+        await _tutor_memory_note(
+            int(user.id),
+            f"quiz-wrong: item={body.item_id} lemma={lemma[:60]}",
+            kind="quiz_wrong",
+        )
     return event
 
 

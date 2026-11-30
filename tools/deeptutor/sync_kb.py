@@ -178,13 +178,20 @@ def main() -> int:
     items.extend(_sample_nce_text(out_dir, max_lessons=args.max_nce_lessons))
     items.extend(_sample_reading_snippets(out_dir))
 
+    ingest_hint = (
+        "On 5060 Ti (after export): "
+        "`deeptutor kb ingest --path <out-dir>` or point DEEPTUTOR_HOME/kb at ae_corpus. "
+        "Keys: tools/deeptutor/.env only."
+    )
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "repo": str(_REPO),
         "items": items,
-        "deeptutor_cli_hint": (
-            "Point DeepTutor KB ingest at this folder; keys live in tools/deeptutor/.env"
-        ),
+        "deeptutor_cli_hint": ingest_hint,
+        "ingest_commands": [
+            f"deeptutor kb ingest --path {out_dir}",
+            "deeptutor kb status",
+        ],
     }
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2),

@@ -138,12 +138,14 @@ class _LevelProbeScreenState extends ConsumerState<LevelProbeScreen> {
       );
       final List<dynamic> ingested = res['ingested'] as List<dynamic>? ?? <dynamic>[];
       if (!mounted) return;
-      setState(() {
-        _finished = true;
-        _finishCopy =
-            '已根据探针更新选材用的内部分（${ingested.length} 条），不对外展示雷达图。'
-            ' FSRS 复习节奏不变。';
-      });
+      final String hint = '${res['profile_hint'] ?? ''}'.trim();
+      if (!mounted) return;
+      final String msg = hint.isNotEmpty
+          ? hint
+          : '已更新选材画像（${ingested.length} 条内分），不展示雷达图。';
+      context.pop();
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      return;
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

@@ -13,6 +13,7 @@ import '../domain/word_guard_models.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_play_screen.dart';
+import '../../ai_tutor/presentation/tutor_quiz_sheet.dart';
 
 /// End-of-run summary: stats + 复盘 / 再来 / 返回.
 class WordGuardResultScreen extends ConsumerStatefulWidget {
@@ -47,15 +48,22 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
         count: 3,
       );
       if (!mounted) return;
-      final int count = (res['count'] as num?)?.toInt() ?? 0;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            count > 0
-                ? '导师已根据错题出了 $count 道题（learn-loop）'
-                : '导师出题暂不可用',
-          ),
-        ),
+      final List<Map<String, dynamic>> items = (res['items'] as List<dynamic>?)
+              ?.whereType<Map<dynamic, dynamic>>()
+              .map((Map<dynamic, dynamic> m) => Map<String, dynamic>.from(m))
+              .toList(growable: false) ??
+          const <Map<String, dynamic>>[];
+      if (items.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('导师出题暂不可用')),
+        );
+        return;
+      }
+      await showTutorQuizSheet(
+        context: context,
+        ref: ref,
+        items: items,
+        materialId: 'word_guard_review',
       );
     } catch (_) {
       if (!mounted) return;

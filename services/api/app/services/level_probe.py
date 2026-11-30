@@ -318,11 +318,15 @@ async def probe_turn(
     upstream = await loop.tutor_deeptutor_upstream_id(
         db, user_id=user_id, session_id=session_id
     )
+    memory_excerpt = await loop.resolve_tutor_memory_excerpt(
+        db, user_id=user_id, session_id=session_id
+    )
     turn = await deeptutor.ask_questions_turn(
         deeptutor_url,
         prompt=prompt,
         upstream_session_id=upstream or None,
         reading_material_id="level_probe",
+        memory_excerpt=memory_excerpt or None,
     )
     if turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -476,6 +480,7 @@ async def finish_probe(
         "session_id": session_id,
         "ingested": ingested,
         "observed_scores": rows,
+        "profile_hint": "已更新选材画像，掌握路径与导师会按最新六维内分选材（不展示雷达）。",
         "levels": {
             "dimensions": levels.get("dimensions") or [],
             "viz_allowed": levels.get("viz_allowed"),

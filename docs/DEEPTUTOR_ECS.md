@@ -23,7 +23,9 @@ Tailscale/LAN must allow ECS → GPU box on the chosen port.
 - **Quiz**: `POST /api/learn-loop/tutor/quiz/generate` → `ask_questions`, items saved via existing quiz-items store.
 - **Mastery path**: `POST /api/learn-loop/tutor/mastery-path` → `mastery_path` (syllabus book id or `vocab_sample`).
 - **Oral line**: `POST /api/learn-loop/tutor/oral-practice` → practice sentence; App scores via `/api/pronunciation/evaluate`.
-- **Audio overview**: `POST /api/learn-loop/tutor/audio-overview` → text outline stub (`audio_todo` until OSS TTS).
+- **Audio overview**: `POST /api/learn-loop/tutor/audio-overview` → DeepTutor outline + DashScope TTS → OSS `misc/tutor_overview/…` (`audio_url` in response; text-only if TTS fails).
+- **Memory**: tutor start/ask/quiz/mark-hard push+pull DeepTutor L2/chat (`DEEPTUTOR_HTTP_URL` or WS host); excerpt in `start_turn` + cached in `tutor_sessions.meta_json`.
+- **Listening evidence**: App `meaningful_listen` events → `user_levels.listening` (viz still off).
 - **FSRS**: `tutor_word_marked` / `tutor_quiz_answered` events only — App FSRS scheduler unchanged.
 - **Fallback**: no `DEEPTUTOR_WS_URL` → ask uses ECS DeepSeek; quiz route returns 503.
 - **Level probe** (`POST /api/learn-loop/assessment/*`): rubric-driven six-dimension probe → `user_levels` via `level_probe` events (`viz_allowed` stays false). **No DeepSeek fallback** — unset URL returns 503 so levels are not faked.

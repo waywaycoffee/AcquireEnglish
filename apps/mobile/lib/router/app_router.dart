@@ -916,6 +916,7 @@ GoRouter goRouter(Ref ref) {
       path: '/ai-tutor/session',
       builder: (BuildContext context, GoRouterState state) {
         final String? timeRaw = state.uri.queryParameters['time']?.trim();
+        final String auto = state.uri.queryParameters['auto']?.trim() ?? '';
         return AiTutorSessionScreen(
           materialId: state.uri.queryParameters['material']?.trim() ?? '',
           materialType: state.uri.queryParameters['type']?.trim() ?? '',
@@ -925,6 +926,7 @@ GoRouter goRouter(Ref ref) {
           timedMediaId: state.uri.queryParameters['media']?.trim() ?? '',
           timeSeconds:
               timeRaw == null || timeRaw.isEmpty ? null : double.tryParse(timeRaw),
+          autoExplain: auto == 'explain',
         );
       },
     ).fade(),

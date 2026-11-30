@@ -20,6 +20,7 @@ import '../../daily_path/presentation/enable_course_mode_sheet.dart';
 import '../../daily_review/data/memory_item_store.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
+import '../../learn_loop/data/meaningful_listen_reporter.dart';
 import '../domain/episode_clip_due.dart';
 import '../../import_course/data/bilibili_collection_download.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
@@ -6904,6 +6905,13 @@ class PadPortraitPlayerScreenState
   Future<void> _markEpisodeWatched() {
     _didMarkWatched = true;
     _studyPlanDone.add(StudyPlanStep.watch);
+    unawaited(
+      reportMeaningfulListen(
+        ref,
+        materialId: widget.episodeId,
+        completionRatio: 0.75,
+      ),
+    );
     return ref
         .read(episodeStudyProgressProvider.notifier)
         .markWatched(widget.episodeId, requireOutput: widget.dramaPlan);

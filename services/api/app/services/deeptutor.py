@@ -49,6 +49,19 @@ def require_endpoint() -> str:
     return url
 
 
+def kb_tools(*extra: str) -> list[str]:
+    """HKUDS protocol tools when sidecar is configured."""
+    if not is_configured():
+        return list(extra)
+    out: list[str] = ["kb"]
+    for t in extra:
+        if t and t not in out:
+            out.append(t)
+    if "reason" not in out:
+        out.append("reason")
+    return out
+
+
 def build_start_turn_payload(
     *,
     capability: str,
@@ -179,6 +192,7 @@ async def ask(
         workspace_mode=workspace_mode,
         reading_material_id=reading_material_id,
         reading_viewport=reading_viewport,
+        tools=kb_tools(),
         memory_excerpt=excerpt or None,
     )
     return await run_turn(url, payload)
@@ -191,6 +205,7 @@ async def ask_questions_turn(
     upstream_session_id: str | None = None,
     reading_material_id: str | None = None,
     passage: str = "",
+    memory_excerpt: str | None = None,
 ) -> TurnResult:
     viewport: dict[str, Any] | None = None
     if passage.strip():
@@ -202,7 +217,8 @@ async def ask_questions_turn(
         workspace_mode="immersive_reading" if passage.strip() else None,
         reading_material_id=reading_material_id,
         reading_viewport=viewport,
-        tools=["reason"],
+        tools=kb_tools("reason"),
+        memory_excerpt=memory_excerpt,
     )
     return await run_turn(url, payload)
 
@@ -482,12 +498,14 @@ async def mastery_path_turn(
     *,
     prompt: str,
     upstream_session_id: str | None = None,
+    memory_excerpt: str | None = None,
 ) -> tuple[dict[str, Any], TurnResult]:
     payload = build_start_turn_payload(
         capability="mastery_path",
         content=prompt,
         upstream_session_id=upstream_session_id,
-        tools=["reason", "plan"],
+        tools=kb_tools("plan"),
+        memory_excerpt=memory_excerpt,
     )
     turn = await run_turn(url, payload)
     return parse_mastery_path_payload(turn.text), turn
@@ -498,13 +516,15 @@ async def oral_practice_turn(
     *,
     prompt: str,
     upstream_session_id: str | None = None,
+    memory_excerpt: str | None = None,
 ) -> tuple[dict[str, Any], TurnResult]:
     payload = build_start_turn_payload(
         capability="chat",
         content=prompt,
         upstream_session_id=upstream_session_id,
         workspace_mode="oral_shadow",
-        tools=["reason"],
+        tools=kb_tools("reason"),
+        memory_excerpt=memory_excerpt,
     )
     turn = await run_turn(url, payload)
     return parse_oral_practice_payload(turn.text), turn
@@ -516,13 +536,15 @@ async def audio_overview_turn(
     prompt: str,
     upstream_session_id: str | None = None,
     reading_material_id: str | None = None,
+    memory_excerpt: str | None = None,
 ) -> tuple[dict[str, Any], TurnResult]:
     payload = build_start_turn_payload(
         capability="audio_overview",
         content=prompt,
         upstream_session_id=upstream_session_id,
         reading_material_id=reading_material_id,
-        tools=["summarize"],
+        tools=kb_tools("summarize"),
+        memory_excerpt=memory_excerpt,
     )
     turn = await run_turn(url, payload)
     return parse_audio_overview_payload(turn.text), turn
@@ -535,6 +557,7 @@ async def generate_quiz_items(
     passage: str,
     count: int = 3,
     upstream_session_id: str | None = None,
+    memory_excerpt: str | None = None,
 ) -> tuple[list[dict[str, Any]], TurnResult]:
     prompt = (
         f"Based on the English learning material below, write {count} quiz questions "
@@ -549,6 +572,7 @@ async def generate_quiz_items(
         upstream_session_id=upstream_session_id,
         reading_material_id=material_id or None,
         passage=passage,
+        memory_excerpt=memory_excerpt,
     )
     return parse_quiz_payload(turn.text), turn
 

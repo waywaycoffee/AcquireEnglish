@@ -262,6 +262,27 @@ class LearnLoopClient {
     return _asMap(response.data);
   }
 
+  Future<Map<String, dynamic>> answerTutorQuiz({
+    required String itemId,
+    required bool correct,
+    String materialId = '',
+    String lemma = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/tutor/quiz/answer')
+          .toString(),
+      data: <String, Object?>{
+        'item_id': itemId,
+        'correct': correct,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (lemma.isNotEmpty) 'lemma': lemma,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
   Future<Map<String, dynamic>> markTutorHardWord({
     required String word,
     String sessionId = '',

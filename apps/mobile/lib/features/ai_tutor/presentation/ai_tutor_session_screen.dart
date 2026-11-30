@@ -17,6 +17,8 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../domain/tutor_focus_material.dart';
 import 'immersive_tutor_launch.dart';
+import 'tutor_audio_overview_sheet.dart';
+import 'tutor_quiz_sheet.dart';
 
 class _ChatTurn {
   const _ChatTurn({required this.role, required this.text});
@@ -35,6 +37,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.contextPassage = '',
     this.timedMediaId = '',
     this.timeSeconds,
+    this.autoExplain = false,
     super.key,
   });
 
@@ -49,6 +52,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
   final String contextPassage;
   final String timedMediaId;
   final double? timeSeconds;
+  final bool autoExplain;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -157,8 +161,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       }
     });
 
-    if (!_askMode) {
-      // Soft-start guided overlay so home→session keeps DH+精讲 fused.
+    if (widget.autoExplain && _contextExcerpt.isNotEmpty) {
+      await _send('请用中文简要讲解这句，并给一个生活例句。');
+    } else if (!_askMode) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
       if (mounted) await _openGuided(announce: false);
     }
@@ -319,6 +324,20 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         context,
         target: PronunciationAssessmentTarget.wordOnly(sentence),
         readingPractice: true,
+        onResult: (PronunciationAssessmentResult result) {
+          final int? score = result.suggestedScore;
+          if (score == null) return;
+          unawaited(
+            _loop().postEvent(
+              module: 'tutor',
+              eventType: 'dh_read_score',
+              payload: <String, Object?>{
+                'score': score.round(),
+                'material_id': _focus.materialId,
+              },
+            ),
+          );
+        },
       );
     } catch (_) {
       if (!mounted) return;
@@ -333,6 +352,21 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       });
     }
     _scrollToEnd();
+  }
+
+  Future<void> _openListenOverview() async {
+    final String passage = _contextPassage.isNotEmpty
+        ? _contextPassage
+        : _contextExcerpt;
+    if (passage.trim().length < 12) return;
+    await showTutorAudioOverviewSheet(
+      context: context,
+      ref: ref,
+      passage: passage,
+      materialId: _focus.materialId,
+      title: _focus.label,
+      sessionId: _tutorSessionId ?? '',
+    );
   }
 
   Future<void> _generateQuiz() async {
@@ -355,22 +389,37 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       final List<dynamic> items =
           (res['items'] as List<dynamic>?) ?? const <dynamic>[];
       if (!mounted) return;
-      final StringBuffer buf = StringBuffer('根据当前焦点出了 ${items.length} 道题：\n');
-      var i = 0;
-      for (final dynamic raw in items) {
-        if (raw is! Map) continue;
-        i += 1;
-        final String stem = '${raw['stem'] ?? ''}'.trim();
-        if (stem.isEmpty) continue;
-        buf.writeln('$i. $stem');
+      final List<Map<String, dynamic>> parsed = items
+          .whereType<Map<dynamic, dynamic>>()
+          .map((Map<dynamic, dynamic> m) => Map<String, dynamic>.from(m))
+          .where((Map<String, dynamic> m) => '${m['stem'] ?? ''}'.trim().isNotEmpty)
+          .toList(growable: false);
+      setState(() => _busy = false);
+      if (parsed.isEmpty) {
+        setState(() {
+          _turns.add(
+            const _ChatTurn(
+              role: 'assistant',
+              text: '出题服务暂不可用，请稍后再试。',
+            ),
+          );
+        });
+      } else {
+        setState(() {
+          _turns.add(
+            _ChatTurn(
+              role: 'assistant',
+              text: '出了 ${parsed.length} 道题，直接在弹层里作答即可。',
+            ),
+          );
+        });
+        await showTutorQuizSheet(
+          context: context,
+          ref: ref,
+          items: parsed,
+          materialId: _focus.materialId,
+        );
       }
-      if (i == 0) {
-        buf.write('出题服务暂不可用，请稍后再试。');
-      }
-      setState(() {
-        _turns.add(_ChatTurn(role: 'assistant', text: buf.toString().trim()));
-        _busy = false;
-      });
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -565,28 +614,19 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       selected: _askMode,
                       onTap: () => setState(() => _askMode = true),
                     ),
+                    if (_contextPassage.isNotEmpty || _contextExcerpt.isNotEmpty)
+                      _Pill(
+                        label: '听概要',
+                        selected: false,
+                        accent: true,
+                        onTap: () => unawaited(_openListenOverview()),
+                      ),
                     _Pill(
-                      label: '课程模式',
-                      selected: false,
-                      accent: true,
-                      onTap: () =>
-                          unawaited(context.push('/ai-tutor/curriculum')),
-                    ),
-                    _Pill(
-                      label: '出几道题',
+                      label: '出题巩固',
                       selected: false,
                       onTap: () {
                         if (_busy) return;
                         unawaited(_generateQuiz());
-                      },
-                    ),
-                    _Pill(
-                      label: '导师给一句跟读',
-                      selected: false,
-                      accent: true,
-                      onTap: () {
-                        if (_busy) return;
-                        unawaited(_tutorOralSentence());
                       },
                     ),
                     if (_contextExcerpt.isNotEmpty)

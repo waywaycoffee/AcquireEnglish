@@ -33,7 +33,7 @@ Unset `DEEPTUTOR_WS_URL` → tutor **ask** falls back to ECS DeepSeek; **quiz/ge
 | `POST …/tutor/quiz/generate` | `ask_questions` (optional `words[]`) |
 | `POST …/tutor/mastery-path` | `mastery_path` |
 | `POST …/tutor/oral-practice` | `chat` + `oral_shadow` workspace (SOE still ECS) |
-| `POST …/tutor/audio-overview` | `audio_overview` (text outline; TTS → OSS later) |
+| `POST …/tutor/audio-overview` | `audio_overview` + ECS TTS → OSS `misc/tutor_overview/` |
 | `POST …/assessment/start|turn|finish` | `ask_questions` + rubric `data/level_rubric_v1.json` → `level_probe` events |
 
 AE maps `learn-loop` tutor `session_id` → DeepTutor upstream `session_id` in `tutor_sessions.meta_json`.
@@ -47,7 +47,14 @@ cd D:\AcquireEnglish
 python tools\deeptutor\sync_kb.py --out-dir D:\deeptutor-data\kb\ae_corpus
 ```
 
-Copy or mount that folder into your DeepTutor `DEEPTUTOR_HOME` KB ingest path (see upstream DeepTutor docs). No media blobs are exported.
+Then on the sidecar (venv with `deeptutor` installed):
+
+```powershell
+deeptutor kb ingest --path D:\deeptutor-data\kb\ae_corpus
+deeptutor kb status
+```
+
+Optional HTTP for Memory (parallel to FSRS): set `DEEPTUTOR_HTTP_URL=http://<tailscale-ip>:8765` on ECS if not inferrable from `DEEPTUTOR_WS_URL`. No media blobs are exported from `sync_kb.py`.
 
 ## Smoke
 

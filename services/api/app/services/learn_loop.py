@@ -136,6 +136,8 @@ _EVENT_LEVEL_HINT: dict[str, tuple[str, float]] = {
     "serial_chapter_word_tap": ("vocab", 0.3),
     # Per-dimension payload; see _apply_level_update level_probe branch.
     "level_probe": ("reading", 1.25),
+  # Video / player meaningful listen (completion_ratio in payload).
+    "meaningful_listen": ("listening", 0.85),
 }
 
 
@@ -303,8 +305,18 @@ async def _apply_level_update(
     row = next((r for r in rows if r.dimension == dim), None)
     if row is None:
         return
-    score_in = payload.get("score")
-    if score_in is not None:
+    if event_type == "meaningful_listen":
+        try:
+            ratio = float(
+                payload.get("completion_ratio")
+                or payload.get("ratio")
+                or 0.65
+            )
+        except (TypeError, ValueError):
+            ratio = 0.65
+        ratio = max(0.0, min(1.0, ratio))
+        observed = 52.0 + ratio * 38.0
+    elif (score_in := payload.get("score")) is not None:
         try:
             observed = float(score_in)
         except (TypeError, ValueError):
@@ -466,6 +478,36 @@ async def upsert_dh_read(
     }
 
 
+async def resolve_tutor_memory_excerpt(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str = "",
+) -> str:
+    """Pull DeepTutor L2/chat excerpt once per session (cached in meta_json)."""
+    from app.services import deeptutor
+
+    if session_id:
+        cached = await tutor_memory_excerpt(
+            db, user_id=user_id, session_id=session_id
+        )
+        if cached:
+            return cached
+    excerpt = await deeptutor.fetch_learner_memory_excerpt(user_id)
+    if session_id and excerpt:
+        try:
+            await touch_tutor_session(
+                db,
+                user_id=user_id,
+                session_id=session_id,
+                turns_delta=0,
+                meta_patch={"deeptutor_memory_excerpt": excerpt[:2000]},
+            )
+        except KeyError:
+            pass
+    return excerpt
+
+
 async def start_tutor_session(
     db: AsyncSession,
     *,
@@ -474,14 +516,20 @@ async def start_tutor_session(
     intent: str = "general",
     meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    from app.services import deeptutor
+
     sid = uuid.uuid4().hex
+    session_meta = dict(meta or {})
+    excerpt = await deeptutor.fetch_learner_memory_excerpt(user_id)
+    if excerpt:
+        session_meta["deeptutor_memory_excerpt"] = excerpt[:2000]
     row = TutorSessionRow(
         session_id=sid,
         user_id=user_id,
         material_id=(material_id or "")[:120],
         intent=(intent or "general")[:64],
         turns=0,
-        meta_json=json.dumps(meta or {}, ensure_ascii=False),
+        meta_json=json.dumps(session_meta, ensure_ascii=False),
     )
     db.add(row)
     await ingest_event(
