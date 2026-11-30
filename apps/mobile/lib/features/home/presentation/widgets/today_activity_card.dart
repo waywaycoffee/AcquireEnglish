@@ -32,7 +32,6 @@ import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../player/presentation/learning_resume_provider.dart';
 import '../../../reading/data/reading_slice_store.dart';
 import '../../../reading/domain/reading_doc.dart';
-import '../../../reading/presentation/reading_daily_slice_card.dart';
 import '../../../reading/presentation/reading_library_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -866,218 +865,103 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: AppDesignTokens.toyCardShadow,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  nextStep == null && plan.quotasConfigured
-                      ? '今日计划已完成'
-                      : (todayVideos.isNotEmpty || todayReadings.isNotEmpty
-                          ? '接着昨天的内容继续'
-                          : '按计划接着学'),
-                  style: TextStyle(
+        if (todayVideos.isEmpty && todayReadings.isEmpty)
+          InkWell(
+            onTap: _chooseStudyMaterial,
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 28),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.appWhite,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppDesignTokens.borderGray),
+              ),
+              child: Column(
+                children: <Widget>[
+                  Icon(
+                    Icons.play_circle_outline_rounded,
+                    size: 36,
                     color: AppDesignTokens.navAccent,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
                   ),
-                ),
-                const SizedBox(height: 6),
-                TextButton(
-                  onPressed: _chooseStudyMaterial,
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    foregroundColor: AppDesignTokens.textPrimary,
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text('今日学习', style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 24,
-                      )),
-                      Icon(Icons.arrow_drop_down_rounded, size: 28),
-                    ],
-                  ),
-                ),
-                if (todayVideos.isEmpty && todayReadings.isEmpty)
+                  const SizedBox(height: 8),
                   Text(
-                    '点三角可选择或更换学习内容',
+                    '选择今日要看的视频',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    nextStep == null && plan.quotasConfigured
+                        ? '今日计划已完成，也可再加一部'
+                        : '点此从片库挑选',
                     style: TextStyle(
                       color: AppDesignTokens.textSecondary,
                       fontSize: 12,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                if (todayVideos.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 10),
-                  _TodayVideoStrip(
-                    videos: todayVideos,
-                    onOpen: (JourneyActivity item) =>
-                        unawaited(_openSelectedVideo(item)),
-                    onPickMore: _chooseStudyMaterial,
-                  ),
                 ],
-                TextButton.icon(
-                  onPressed: () => context.push('/ai-tutor/photo'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('拍照识词'),
-                ),
-                if (todayVideos.isNotEmpty)
-                  Text(
-                    '今日视频 · ${todayVideos.map((JourneyActivity e) => e.title).join(' · ')}',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
-                  ),
-                if (todayReadings.isNotEmpty)
-                  Text(
-                    '今日读物 · ${todayReadings.map((JourneyActivity e) => e.title).join(' · ')}',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
-                  ),
-                const ReadingDailySliceCard(
-                  margin: EdgeInsets.only(top: 12, bottom: 4),
-                ),
-                if (plan.quotasConfigured) ...<Widget>[
-                  const SizedBox(height: 16),
-                  _QuotaProgressRow(
-                    label: '视频',
-                    detail: plan.videoMinutes <= 0
-                        ? '今日跳过'
-                        : '${(plan.videoDoneMs / 60000).floor()}/${plan.videoMinutes} 分钟',
-                    progress: plan.videoMinutes <= 0 ? 0 : plan.videoProgress,
-                    skipped: plan.videoMinutes <= 0,
-                    done: plan.videoDone,
-                  ),
-                  const SizedBox(height: 8),
-                  _QuotaProgressRow(
-                    label: '单词',
-                    detail: plan.vocabCount <= 0
-                        ? '今日跳过'
-                        : '${plan.vocabDone}/${plan.vocabCount} 个',
-                    progress: plan.vocabCount <= 0 ? 0 : plan.vocabProgress,
-                    skipped: plan.vocabCount <= 0,
-                    done: plan.vocabTrackDone,
-                  ),
-                  if (plan.quotasConfigured &&
-                      plan.vocabCount > 0 &&
-                      plan.vocabTrackDone) ...<Widget>[
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: OutlinedButton.icon(
-                        key: const Key('home-vocab-bonus'),
-                        onPressed: _busy
-                            ? null
-                            : () => unawaited(_addMoreVocab(store)),
-                        icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('再背几个'),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  _QuotaProgressRow(
-                    label: '阅读',
-                    detail: plan.readingWords <= 0
-                        ? '今日跳过'
-                        : '${plan.readingWordsDone}/${plan.readingWords} 词',
-                    progress:
-                        plan.readingWords <= 0 ? 0 : plan.readingProgress,
-                    skipped: plan.readingWords <= 0,
-                    done: plan.readingDone,
-                  ),
-                ],
-                const SizedBox(height: 14),
-                Text(
-                  store.learningOrder.map((TodayLearningStep step) => step.label).join(' → '),
-                ),
-                TextButton(
-                  onPressed: _busy ? null : () => _editLearningOrder(store),
-                  child: const Text('调整学习顺序'),
-                ),
-                if (nextStep != null || !plan.quotasConfigured) ...<Widget>[
-                  const SizedBox(height: 12),
-                  _JourneyNextStepPanel(
-                    stepLabel: nextStep == null ? '设好今日配额' : nextStep.label,
-                    detail: nextStep == null
-                        ? '三轨填好后会自动串好复习与新学'
-                        : _nextStepPanelDetail(nextStep, due),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                FilledButton(
-                  onPressed: _busy || (plan.quotasConfigured && nextStep == null)
-                      ? null
-                      : _runNext,
-                  child: Text(nextStep == null && plan.quotasConfigured
-                      ? '今日计划已完成'
-                      : nextStep == null || !plan.quotasConfigured
-                          ? '继续学习'
-                          : '继续学习 · ${nextStep.label}'),
-                ),
-                if (nextStep == null && plan.quotasConfigured) ...<Widget>[
-                  const SizedBox(height: 12),
-                  Text(
-                    '学完放松一下',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppDesignTokens.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const WordGuardMiniCta(),
-                ],
-                if (plan.quotasConfigured) ...<Widget>[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: <Widget>[
-                      TextButton(
-                        onPressed: _busy ? null : () => _editQuotas(store),
-                        child: Text(
-                          '改配额',
-                          style: TextStyle(
-                            color: AppDesignTokens.textSecondary,
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: _busy ? null : () => _openRefreshBatch(),
-                        child: Text(
-                          '刷一批',
-                          style: TextStyle(
-                            color: AppDesignTokens.textSecondary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ],
+              ),
+            ),
+          )
+        else if (todayVideos.isNotEmpty)
+          _TodayVideoStrip(
+            videos: todayVideos,
+            onOpen: (JourneyActivity item) =>
+                unawaited(_openSelectedVideo(item)),
+            onPickMore: _chooseStudyMaterial,
+          ),
+        if (todayReadings.isNotEmpty && todayVideos.isEmpty) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            '今日读物 · ${todayReadings.map((JourneyActivity e) => e.title).join(' · ')}',
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 12,
             ),
           ),
-        ),
-        const SizedBox(height: 10),
-        Align(
-          alignment: Alignment.center,
-          child: TextButton(
-            onPressed: _busy
+        ],
+        const SizedBox(height: 12),
+        if (nextStep != null || !plan.quotasConfigured) ...<Widget>[
+          _JourneyNextStepPanel(
+            stepLabel: nextStep == null ? '设好今日配额' : nextStep.label,
+            detail: nextStep == null
+                ? '三轨填好后会自动串好复习与新学'
+                : _nextStepPanelDetail(nextStep, due),
+          ),
+          const SizedBox(height: 10),
+        ],
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppDesignTokens.navAccent,
+              foregroundColor: AppDesignTokens.onAccent,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            onPressed: _busy || (plan.quotasConfigured && nextStep == null)
                 ? null
-                : () => context.push(
-                      due > 0 ? '/review/session?due=1' : '/review',
-                    ),
+                : _runNext,
             child: Text(
-              due > 0 ? '去今日复习 · 到期 $due' : '自己去复习 / 词书',
-              style: TextStyle(color: AppDesignTokens.textSecondary),
+              nextStep == null && plan.quotasConfigured
+                  ? '今日计划已完成'
+                  : nextStep == null || !plan.quotasConfigured
+                      ? '继续学习'
+                      : '继续学习 · ${nextStep.label}',
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
             ),
           ),
         ),
+        if (nextStep == null && plan.quotasConfigured) ...<Widget>[
+          const SizedBox(height: 12),
+          const WordGuardMiniCta(),
+        ],
       ],
     );
   }
@@ -1367,105 +1251,152 @@ class _TodayVideoStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Text(
-              '今日视频',
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 14,
-              ),
-            ),
-            const Spacer(),
-            TextButton(
-              onPressed: onPickMore,
-              child: Text(
-                '换一部',
-                style: TextStyle(
-                  color: AppDesignTokens.navAccent,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
+    final List<JourneyActivity> shown = videos.take(2).toList(growable: false);
+    return SizedBox(
+      height: 148,
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < shown.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(
+              child: _TodayVideoHeroCard(
+                item: shown[i],
+                overlay: i == 0
+                    ? (shown[i].durationMinutes > 0
+                        ? '精听 ${shown[i].durationMinutes} 分'
+                        : '今日视频')
+                    : '换一部',
+                onTap: () =>
+                    i == 0 ? onOpen(shown[i]) : onPickMore(),
+                onLongPress: () => onOpen(shown[i]),
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 6),
-        SizedBox(
-          height: 132,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: videos.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (BuildContext context, int index) {
-              final JourneyActivity item = videos[index];
-              final resolved = _resolveJourneyVideo(ref, item);
-              final BorderRadius radius = BorderRadius.circular(12);
-              return Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => onOpen(item),
-                  child: SizedBox(
-                    width: 168,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: radius,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: <Widget>[
-                                _JourneyVideoCover(
-                                  course: resolved.course,
-                                  episode: resolved.episode,
-                                  route: item.route,
-                                  borderRadius: radius,
-                                ),
-                                Positioned(
-                                  right: 8,
-                                  bottom: 8,
-                                  child: Icon(
-                                    Icons.play_circle_fill_rounded,
-                                    color: Colors.white.withValues(alpha: 0.92),
-                                    size: 28,
-                                    shadows: const <Shadow>[
-                                      Shadow(
-                                        blurRadius: 6,
-                                        color: Colors.black54,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          item.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: AppDesignTokens.textPrimary,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
+          if (shown.length == 1) ...<Widget>[
+            const SizedBox(width: 10),
+            Expanded(
+              child: _TodayVideoPickMoreCard(onTap: onPickMore),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TodayVideoHeroCard extends ConsumerWidget {
+  const _TodayVideoHeroCard({
+    required this.item,
+    required this.overlay,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final JourneyActivity item;
+  final String overlay;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final resolved = _resolveJourneyVideo(ref, item);
+    final BorderRadius radius = BorderRadius.circular(16);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              _JourneyVideoCover(
+                course: resolved.course,
+                episode: resolved.episode,
+                route: item.route,
+                borderRadius: radius,
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color(0x00000000),
+                      Color(0x99000000),
+                    ],
                   ),
                 ),
-              );
-            },
+              ),
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 12,
+                child: Text(
+                  overlay,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    shadows: <Shadow>[
+                      Shadow(blurRadius: 6, color: Colors.black54),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _TodayVideoPickMoreCard extends StatelessWidget {
+  const _TodayVideoPickMoreCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.swap_horiz_rounded,
+                  color: AppDesignTokens.navAccent,
+                  size: 28,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '换一部',
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
