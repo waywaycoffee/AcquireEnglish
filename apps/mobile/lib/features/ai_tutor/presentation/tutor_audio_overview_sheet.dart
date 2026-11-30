@@ -102,7 +102,7 @@ class _TutorAudioOverviewBodyState extends ConsumerState<_TutorAudioOverviewBody
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '概要暂不可用，请确认已登录且 AI 导师服务已开通';
+        _error = '概要暂不可用，请确认已登录且伴学服务已开通';
       });
     }
   }

@@ -2229,7 +2229,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                   );
                 },
                 icon: const Icon(Icons.psychology_alt_outlined),
-                label: const Text('AI 导师讲解'),
+                label: const Text('随时问伴学'),
               ),
               if (_soeEnabled) ...<Widget>[
                 const SizedBox(height: 12),

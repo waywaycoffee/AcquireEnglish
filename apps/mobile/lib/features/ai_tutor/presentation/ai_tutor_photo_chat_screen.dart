@@ -20,7 +20,7 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../domain/tutor_focus_material.dart';
 
 /// 拍照识词 under tutor IA (Pencil confirm-ai-tutor-photo-chat).
-/// Same persona / explain style as 导师 · 数字人 — not a free-chat side door.
+/// Same persona / explain style as 伴学 · 数字人 — not a free-chat side door.
 class AiTutorPhotoChatScreen extends ConsumerStatefulWidget {
   const AiTutorPhotoChatScreen({super.key});
 
@@ -519,7 +519,7 @@ class _AiTutorPhotoChatScreenState
               ),
               const SizedBox(height: 4),
               Text(
-                '讲完回归今日复习 · 拍照一行；属于导师辅导，不另开自由陪聊',
+                '讲完回归今日复习 · 拍照一行；属于每天一节课辅导，不另开自由陪聊',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,

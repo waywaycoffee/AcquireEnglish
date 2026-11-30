@@ -84,6 +84,11 @@ class TutorAskIn(BaseModel):
         max_length=24,
         description="cn_teacher | native_teacher — spoken persona for chat/TTS.",
     )
+    companion_mode: str = Field(
+        default="ask_anytime",
+        max_length=24,
+        description="ask_anytime (随时问伴学) | daily_lesson (每天一节课).",
+    )
 
 
 class TutorQuizGenerateIn(BaseModel):
@@ -229,11 +234,13 @@ def _tutor_fallback_reply(
     message: str,
     material_id: str,
     material_type: str,
+    companion_mode: str = "ask_anytime",
 ) -> str:
     return tutor_persona.warm_fallback_reply(
         message=message,
         material_id=material_id,
         material_type=material_type,
+        companion_mode=companion_mode,
     )
 
 
@@ -267,7 +274,7 @@ async def assessment_start(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """六维水平探针会话（AI 导师 内测）；不写 FSRS，仅 user_levels。"""
+    """六维水平探针会话（伴学内测）；不写 FSRS，仅 user_levels。"""
     try:
         return await probe_svc.start_probe(
             db,
@@ -278,7 +285,7 @@ async def assessment_start(
     except deeptutor.DeepTutorNotConfigured as exc:
         raise HTTPException(
             503,
-            "水平探针需要云端 AI 导师，请稍后再试",
+            "水平探针需要云端伴学服务，请稍后再试",
         ) from exc
 
 
@@ -296,7 +303,7 @@ async def assessment_turn(
     except deeptutor.DeepTutorNotConfigured as exc:
         raise HTTPException(
             503,
-            "水平探针需要云端 AI 导师，请稍后再试",
+            "水平探针需要云端伴学服务，请稍后再试",
         ) from exc
     try:
         return await probe_svc.probe_turn(
@@ -311,7 +318,7 @@ async def assessment_turn(
     except probe_svc.LevelProbeError as exc:
         raise HTTPException(400, str(exc)) from exc
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "AI 导师探针出题暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "伴学探针出题暂不可用，请稍后重试") from exc
 
 
 @router.post("/assessment/finish")
@@ -429,7 +436,7 @@ async def touch_tutor(
             meta_patch=body.meta_patch,
         )
     except KeyError as exc:
-        raise HTTPException(404, "导师会话不存在") from exc
+        raise HTTPException(404, "伴学会话不存在") from exc
 
 
 @router.post("/tutor/ask")
@@ -483,6 +490,7 @@ async def tutor_ask(
         system = tutor_persona.build_chat_system(
             context_lines=context_bits,
             voice_style=body.tutor_voice_style,
+            companion_mode=body.companion_mode,
         )
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
@@ -553,7 +561,7 @@ async def tutor_ask(
                         upstream_session_id=turn.upstream_session_id,
                     )
             except deeptutor.DeepTutorUnavailable as exc:
-                raise HTTPException(503, "AI 导师暂时无法答疑，请稍后重试") from exc
+                raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
             await _tutor_memory_note(
                 int(user.id),
                 f"ask/{body.material_type or 'misc'}:"
@@ -600,12 +608,14 @@ async def tutor_ask(
             message=message,
             material_id=body.material_id,
             material_type=body.material_type,
+            companion_mode=body.companion_mode,
         )
         source = "fallback"
 
     followups = tutor_persona.followups_for_turn(
         reply=reply,
         user_message=message,
+        companion_mode=body.companion_mode,
     )
 
     if session_id:
@@ -650,11 +660,15 @@ async def tutor_ask(
             "session_id": session_id,
             "material_id": body.material_id,
             "material_type": body.material_type,
+            "companion_mode": tutor_persona.normalize_companion_mode(
+                body.companion_mode
+            ),
             "source": source,
             "has_audio": bool(audio_url),
         },
     )
 
+    mode = tutor_persona.normalize_companion_mode(body.companion_mode)
     return {
         "reply": reply,
         "session_id": session_id,
@@ -665,7 +679,8 @@ async def tutor_ask(
         "audio_base64": audio_base64 or None,
         "tts_error": tts_error or None,
         "timings": timings,
-        "suggest_guided_lesson": True,
+        "suggest_guided_lesson": mode == tutor_persona.MODE_DAILY_LESSON,
+        "companion_mode": mode,
         "material_id": body.material_id,
         "material_type": body.material_type,
     }
@@ -736,7 +751,7 @@ async def tutor_quiz_generate(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "AI 导师出题暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "伴学出题暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -936,7 +951,7 @@ async def tutor_oral_practice(
             memory_excerpt=memory_excerpt or None,
         )
     except deeptutor.DeepTutorUnavailable as exc:
-        raise HTTPException(503, "导师口语句暂不可用，请稍后重试") from exc
+        raise HTTPException(503, "伴学口语句暂不可用，请稍后重试") from exc
 
     if session_id and turn.upstream_session_id:
         await loop.persist_tutor_deeptutor_upstream(
@@ -1391,7 +1406,7 @@ async def create_basic_lesson(
             with_tts=body.with_tts,
         )
     except basic_lesson_svc.TodayLessonUnavailable as exc:
-        raise HTTPException(503, "今日导师课暂未生成，请稍后重试") from exc
+        raise HTTPException(503, "今日伴学课暂未生成，请稍后重试") from exc
 
     await loop.ingest_event(
         db,

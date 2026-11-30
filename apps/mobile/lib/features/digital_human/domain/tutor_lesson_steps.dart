@@ -1,4 +1,4 @@
-/// Guided AI 外教课 steps for selected source material (not free chat).
+/// Formal「每天一节课」steps for selected source material (not 随时问伴学).
 enum TutorLessonStep {
   intro,
   demo,
@@ -12,21 +12,21 @@ extension TutorLessonStepX on TutorLessonStep {
   int get index1 => index + 1;
 
   String get title => switch (this) {
-    TutorLessonStep.intro => '开场',
-    TutorLessonStep.demo => '示范',
-    TutorLessonStep.shadow => '跟读',
-    TutorLessonStep.substitute => '替换',
+    TutorLessonStep.intro => '开场定目标',
+    TutorLessonStep.demo => '讲解示范',
+    TutorLessonStep.shadow => '跟读练习',
+    TutorLessonStep.substitute => '替换再练',
     TutorLessonStep.dialogue => '场景对话',
-    TutorLessonStep.summary => '小结',
+    TutorLessonStep.summary => '反馈小结',
   };
 
   String get detail => switch (this) {
-    TutorLessonStep.intro => '了解今天要学会的表达',
-    TutorLessonStep.demo => '外教演示来源中的真实句子',
-    TutorLessonStep.shadow => '放慢语速，分句开口',
-    TutorLessonStep.substitute => '换词说出自己的句子',
-    TutorLessonStep.dialogue => '和外教完成 2～3 轮交流',
-    TutorLessonStep.summary => '查看表现并领取复习任务',
+    TutorLessonStep.intro => '寒暄并确认今天要学会的表达',
+    TutorLessonStep.demo => '老师语音讲解示范来源中的真实句子',
+    TutorLessonStep.shadow => '放慢语速分句开口；听反馈后纠错再试',
+    TutorLessonStep.substitute => '换词说出自己的句子，老师给脚手架提示',
+    TutorLessonStep.dialogue => '和老师完成 2～3 轮交流并即时纠错',
+    TutorLessonStep.summary => '查看表现、复习要点，可切到随时问伴学深挖',
   };
 
   static const List<TutorLessonStep> all = TutorLessonStep.values;

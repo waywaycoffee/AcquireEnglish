@@ -1156,7 +1156,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       TodayLearningStep.newWords => '按今日单词配额继续新学',
       TodayLearningStep.video => '点继续会打开今日视频或上次进度',
       TodayLearningStep.reading => '按今日阅读字数配额继续',
-      TodayLearningStep.guidedOrTutor => '数字人 / 导师跟练一段',
+      TodayLearningStep.guidedOrTutor => '数字人 / 伴学跟练一段',
       TodayLearningStep.photoChat => '拍照识别场景，开口聊几句',
     };
   }

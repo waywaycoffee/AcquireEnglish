@@ -951,6 +951,8 @@ GoRouter goRouter(Ref ref) {
           materialId: state.uri.queryParameters['material']?.trim() ?? '',
           materialType: state.uri.queryParameters['type']?.trim() ?? '',
           initialMode: state.uri.queryParameters['mode']?.trim() ?? 'guided',
+          companionModeRaw:
+              state.uri.queryParameters['companion']?.trim() ?? '',
           contextExcerpt: state.uri.queryParameters['excerpt']?.trim() ?? '',
           contextPassage: state.uri.queryParameters['passage']?.trim() ?? '',
           timedMediaId: state.uri.queryParameters['media']?.trim() ?? '',

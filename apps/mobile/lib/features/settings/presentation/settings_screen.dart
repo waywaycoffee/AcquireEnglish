@@ -1172,7 +1172,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   },
                 ),
                 _ActionRow(
-                  title: 'Papermorph 导师预览',
+                  title: 'Papermorph 伴学预览',
                   description: '加载内置 tutor-papermorph WebView（调试用，非正式课）。',
                   icon: Icons.auto_awesome_motion_rounded,
                   onTap: () => context.push('/ai-tutor/papermorph'),

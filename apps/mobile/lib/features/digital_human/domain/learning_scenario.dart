@@ -30,10 +30,13 @@ class LearningScenario {
 
   bool get isFreeChat => id == 'freechat';
 
-  /// Voice Q&A with the digital-human tutor (simplex hold-to-talk).
+  /// Voice Q&A with the digital-human companion (随时问伴学, simplex hold-to-talk).
   bool get isTutorQa => id == 'tutor_qa';
 
-  /// Open-ended chat (no video line drill): freechat or tutor Q&A.
+  /// Alias: content-module anytime companion (same seed id).
+  bool get isAskAnytimeCompanion => isTutorQa;
+
+  /// Open-ended chat (no video line drill): freechat or anytime companion Q&A.
   bool get isOpenChat => isFreeChat || isTutorQa;
 
   /// Offline fallback when the API is unreachable.
@@ -48,11 +51,12 @@ class LearningScenario {
     ),
     LearningScenario(
       id: 'tutor_qa',
-      title: '语音答疑',
-      goal: '用按住说话轮流提问：词义、语法、用法、怎么说；导师简短解答并给例句',
+      title: '随时问伴学',
+      goal: '按住说话轮流提问：词义、语法、用法、怎么说；伴学简短解答、轻纠错并给一句例句，不打断主学习',
       prompt:
           'Ask me anything about English — a word, grammar point, usage, or how to say something. '
-          'I will answer clearly, give one short example, then wait for your next question.',
+          'I am your anytime companion (not a formal lesson): answer briefly, give one short example, '
+          'correct lightly if needed, then wait for your next question.',
       difficulty: 'B1',
     ),
     LearningScenario(

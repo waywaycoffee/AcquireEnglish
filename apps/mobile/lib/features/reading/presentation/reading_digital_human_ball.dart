@@ -102,7 +102,7 @@ class _ReadingDigitalHumanBallHostState
                     color: AppDesignTokens.primaryBlue,
                   ),
                   title: Text(
-                    '问 AI 导师',
+                    '随时问伴学',
                     style: TextStyle(color: AppDesignTokens.textPrimary),
                   ),
                   subtitle: Text(
@@ -139,7 +139,8 @@ class _ReadingDigitalHumanBallHostState
     }
     if (action == 'tutor') {
       context.push(
-        '/ai-tutor?material=${Uri.encodeComponent(widget.doc.id)}'
+        '/ai-tutor/session?mode=ask&companion=ask_anytime'
+        '&material=${Uri.encodeComponent(widget.doc.id)}'
         '&type=reading',
       );
       return;

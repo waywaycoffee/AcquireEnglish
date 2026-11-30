@@ -20,6 +20,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../domain/companion_mode.dart';
 import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
 import 'immersive_tutor_launch.dart';
@@ -39,6 +40,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.materialId = '',
     this.materialType = '',
     this.initialMode = 'guided',
+    this.companionModeRaw = '',
     this.contextExcerpt = '',
     this.contextPassage = '',
     this.timedMediaId = '',
@@ -52,8 +54,11 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
   final String materialId;
   final String materialType;
 
-  /// `guided` | `ask`
+  /// Legacy session query: `guided` | `ask`
   final String initialMode;
+
+  /// Optional explicit `companion=` (`ask_anytime` | `daily_lesson`).
+  final String companionModeRaw;
   final String contextExcerpt;
   final String contextPassage;
   final String timedMediaId;
@@ -74,6 +79,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   late TutorFocusMaterial _focus;
   late List<TutorFocusMaterial> _chips;
   late AnimationController _pulse;
+  late CompanionMode _companionMode;
   String? _tutorSessionId;
   bool _busy = false;
   bool _askMode = false;
@@ -126,8 +132,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         (TutorFocusMaterial m) => m.materialId != _focus.materialId,
       ),
     ].take(3).toList(growable: false);
-    _askMode = widget.initialMode.trim() == 'ask' ||
-        _contextExcerpt.isNotEmpty;
+    _companionMode = CompanionModeX.parse(
+      mode: widget.initialMode,
+      companion: widget.companionModeRaw,
+    );
+    // Content excerpt (subtitle/passage) defaults to anytime companion.
+    if (_contextExcerpt.isNotEmpty && widget.companionModeRaw.trim().isEmpty) {
+      _companionMode = CompanionMode.askAnytime;
+    }
+    _askMode = _companionMode.isAskAnytime || _contextExcerpt.isNotEmpty;
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1600),
@@ -159,30 +172,34 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
 
     if (!mounted) return;
     setState(() {
+      final String excerptPreview = _contextExcerpt.length > 160
+          ? '${_contextExcerpt.substring(0, 160)}…'
+          : _contextExcerpt;
       _turns
         ..clear()
         ..add(
           _ChatTurn(
             role: 'assistant',
             text: _contextExcerpt.isNotEmpty
-                ? '你好，我是你的英语私教～\n'
-                    '已挂上当前字幕/段落：\n「${_contextExcerpt.length > 160 ? '${_contextExcerpt.substring(0, 160)}…' : _contextExcerpt}」\n\n'
-                    '我会一步步带你：先弄清重点，再举例，最后一起确认你是否听懂。\n'
-                    '直接打字问我，或点下面的快捷追问就行。'
+                ? '你好，我是你的伴学～随时问就行。\n'
+                    '已挂上当前字幕/段落：\n「$excerptPreview」\n\n'
+                    '${_companionMode.greetingHint}\n'
+                    '直接打字/按住说话，或点快捷追问；我会边讲边读给你听。'
                 : _askMode
-                    ? '你好，我是你的英语私教～像老师一样跟你说。\n'
-                        '默认语音对话：按住下方麦克风开口问我，我会读给你听。\n'
+                    ? '你好，我是随时问伴学～像懂英语的朋友帮你解惑。\n'
+                        '${_companionMode.greetingHint}\n'
+                        '默认语音：按住下方麦克风开口，我会读给你听。\n'
                         '焦点：${_focus.focusLine}'
-                    : '你好，今天一起把 ${_focus.materialId} 练透～\n'
-                        '${_focus.subtitle.isEmpty ? '先看精讲，再在下面文字问我。' : _focus.subtitle}\n'
-                        '例句可以跟读：It turns out she was right.',
+                    : '你好，今天上「每天一节课」——一起把 ${_focus.materialId} 练透～\n'
+                        '${_companionMode.greetingHint}\n'
+                        '${_focus.subtitle.isEmpty ? '先听精讲示范，再开口练；随时可切到问答。' : _focus.subtitle}',
           ),
         );
       if (!_askMode) {
         _turns.add(
           const _ChatTurn(
             role: 'system',
-            text: '精讲在上方 · 文字答疑随时切换，不用怕问「笨问题」',
+            text: '课堂节奏：目标 → 讲解 → 练习 → 反馈纠错 → 再试 · 也可随时切到「随时问伴学」',
           ),
         );
       }
@@ -213,6 +230,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     setState(() {
       _busy = true;
       _askMode = true;
+      _companionMode = CompanionMode.askAnytime;
       _turns.add(_ChatTurn(role: 'user', text: text));
     });
     _input.clear();
@@ -245,6 +263,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         timeSeconds: _timeSeconds,
         withTts: _voiceDialogue,
         tutorVoiceStyle: _tutorVoiceStyle,
+        companionMode: _companionMode.apiValue,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
       final String sid = '${res['session_id'] ?? ''}'.trim();
@@ -486,7 +505,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'assistant',
-            text: '导师口语句需要云端导师与口语评测，当前暂不可用。',
+            text: '伴学口语句需要云端伴学与口语评测，当前暂不可用。',
           ),
         );
         _busy = false;
@@ -567,7 +586,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'assistant',
-            text: '出题需要连接爱快英语 AI 导师，当前暂不可用。',
+            text: '出题需要连接爱快英语伴学服务，当前暂不可用。',
           ),
         );
         _busy = false;
@@ -582,7 +601,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     try {
       await _loop().saveQuizItem(
         sourceMaterialId: _focus.materialId,
-        stem: '开口互动：向导师解释「${_focus.materialId}」并用它说一句生活里的英文。',
+        stem: '开口互动：向伴学解释「${_focus.materialId}」并用它说一句生活里的英文。',
         answer: _focus.materialId,
         itemType: 'open',
       );
@@ -687,7 +706,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            '导师 · 数字人',
+                            _companionMode.railTitle,
                             style: TextStyle(
                               color: AppDesignTokens.textPrimary,
                               fontSize: 20,
@@ -695,7 +714,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                             ),
                           ),
                           Text(
-                            '焦点： ${_focus.focusLine}',
+                            '${_companionMode.shortLabel} · ${_focus.focusLine}',
                             style: TextStyle(
                               color: AppDesignTokens.textSecondary,
                               fontSize: 13,
@@ -746,17 +765,23 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   runSpacing: 8,
                   children: <Widget>[
                     _Pill(
-                      label: _askMode ? '精讲' : '精讲 ✓',
+                      label: _askMode ? '每天一节课' : '每天一节课 ✓',
                       selected: !_askMode,
                       onTap: () {
-                        setState(() => _askMode = false);
+                        setState(() {
+                          _askMode = false;
+                          _companionMode = CompanionMode.dailyLesson;
+                        });
                         unawaited(_openGuided());
                       },
                     ),
                     _Pill(
-                      label: _askMode ? '答疑进行中' : '答疑',
+                      label: _askMode ? '随时问进行中' : '随时问伴学',
                       selected: _askMode,
-                      onTap: () => setState(() => _askMode = true),
+                      onTap: () => setState(() {
+                        _askMode = true;
+                        _companionMode = CompanionMode.askAnytime;
+                      }),
                     ),
                     if (_contextPassage.isNotEmpty || _contextExcerpt.isNotEmpty)
                       _Pill(

@@ -169,7 +169,7 @@ async def test_tutor_ask_routes_to_configured_engine(monkeypatch):
         assert url == "ws://test/tutor"
         assert messages[-1]["content"] == "请解释这个句子"
         assert messages[0]["role"] == "system"
-        assert "【爱快英语·导师人格】" in messages[0]["content"]
+        assert "【爱快英语·伴学人格】" in messages[0]["content"]
         return deeptutor.TurnResult(
             text="这是一个简单句。",
             upstream_session_id="sess_mock",

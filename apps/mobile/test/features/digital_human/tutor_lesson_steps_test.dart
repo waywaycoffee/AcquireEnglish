@@ -4,12 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('six guided steps keep preview copy titles', () {
     expect(TutorLessonStepX.all, hasLength(6));
-    expect(TutorLessonStep.intro.title, '开场');
-    expect(TutorLessonStep.demo.title, '示范');
-    expect(TutorLessonStep.shadow.title, '跟读');
-    expect(TutorLessonStep.substitute.title, '替换');
+    expect(TutorLessonStep.intro.title, '开场定目标');
+    expect(TutorLessonStep.demo.title, '讲解示范');
+    expect(TutorLessonStep.shadow.title, '跟读练习');
+    expect(TutorLessonStep.substitute.title, '替换再练');
     expect(TutorLessonStep.dialogue.title, '场景对话');
-    expect(TutorLessonStep.summary.title, '小结');
+    expect(TutorLessonStep.summary.title, '反馈小结');
   });
 
   test('tutorSourceLines splits material into short practice lines', () {

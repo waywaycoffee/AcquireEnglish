@@ -54,6 +54,7 @@ class ImmersiveTutorLaunchContext {
   String get askRouteQuery {
     final Map<String, String> q = <String, String>{
       'mode': 'ask',
+      'companion': 'ask_anytime',
       'auto': 'explain',
       if (materialId.isNotEmpty) 'material': materialId,
       if (materialType.isNotEmpty) 'type': materialType,
@@ -67,7 +68,7 @@ class ImmersiveTutorLaunchContext {
   }
 }
 
-/// Logged-in learners → AI tutor答疑; otherwise grammar sheet fallback.
+/// Logged-in learners → 随时问伴学; otherwise grammar sheet fallback.
 Future<void> openImmersiveTutorOrGrammar(
   BuildContext context,
   WidgetRef ref, {

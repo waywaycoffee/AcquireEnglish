@@ -67,7 +67,7 @@ void main() {
     expect(find.text('今日学习'), findsOneWidget);
     expect(find.text('继续学习'), findsOneWidget);
     expect(
-      find.text('背单词 → 看视频 → 复习单词 → 阅读书籍 → 数字人/导师 → 拍照聊天'),
+      find.text('背单词 → 看视频 → 复习单词 → 阅读书籍 → 数字人/伴学 → 拍照聊天'),
       findsOneWidget,
     );
     expect(find.textContaining('第 1'), findsNothing);

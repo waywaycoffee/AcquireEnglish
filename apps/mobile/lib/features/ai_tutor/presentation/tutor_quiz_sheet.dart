@@ -109,7 +109,7 @@ class _TutorQuizSheetBodyState extends ConsumerState<_TutorQuizSheetBody> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
-            '导师小测 ${_index + 1}/${widget.items.length}',
+            '伴学小测 ${_index + 1}/${widget.items.length}',
             style: TextStyle(
               color: AppDesignTokens.textPrimary,
               fontWeight: FontWeight.w800,

@@ -45,7 +45,7 @@ def require_endpoint() -> str:
     url = endpoint()
     if not url:
         raise DeepTutorNotConfigured(
-            "AI 导师服务暂未开通，请稍后重试"
+            "伴学服务暂未开通，请稍后重试"
         )
     return url
 

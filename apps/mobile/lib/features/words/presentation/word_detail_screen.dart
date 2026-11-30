@@ -439,12 +439,13 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                           final String lemma = entry.word.trim().toLowerCase();
                           Navigator.of(context, rootNavigator: true).pop();
                           router.push(
-                            '/ai-tutor?material=${Uri.encodeComponent(lemma)}'
+                            '/ai-tutor/session?mode=ask&companion=ask_anytime'
+                            '&material=${Uri.encodeComponent(lemma)}'
                             '&type=word',
                           );
                         },
                         icon: const Icon(Icons.school_rounded),
-                        label: const Text('问导师'),
+                        label: const Text('随时问伴学'),
                       ),
                       if (entry.favorite)
                         OutlinedButton.icon(

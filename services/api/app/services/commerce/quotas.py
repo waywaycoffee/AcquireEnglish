@@ -20,7 +20,7 @@ FREE_CAPS: dict[str, dict] = {
     "ai_explain": {"period": "week", "limit": 2, "title": "AI 精讲"},
     # Guided digital-human lessons (PRD M2); shares free AI-explain economy.
     "dh_guided_lesson": {"period": "day", "limit": 2, "title": "数字人精讲"},
-    "tutor_session": {"period": "day", "limit": 3, "title": "AI 导师会话"},
+    "tutor_session": {"period": "day", "limit": 3, "title": "伴学会话"},
     "coach_minutes": {"period": "week", "limit": 10, "title": "外教对话分钟"},
     # Soft free duplex try; paid explore tier uses MODULE_DEFS duplex_minutes_day.
     "duplex_minutes": {"period": "day", "limit": 5, "title": "全双工分钟"},

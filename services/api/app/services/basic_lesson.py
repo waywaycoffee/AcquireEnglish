@@ -1,4 +1,4 @@
-"""AI 导师基础课：一次 DeepSeek → scene JSON → 数字人节点脚本."""
+"""每天一节课基础课：一次 DeepSeek → scene JSON → 数字人节点脚本."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ _SCENE_SCHEMA = {
     },
 }
 
-_PROMPT = """你是爱快英语 AI 导师的课件编排器。根据给定素材与目标词，生成一节「基础课」课件。
+_PROMPT = """你是爱快英语「每天一节课」伴学的课件编排器。根据给定素材与目标词，生成一节正式课堂课件。
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
@@ -231,7 +231,7 @@ def adapt_scenes_to_dh_script(
                 "node_id": "outro",
                 "kind": "summary",
                 "title": "小结",
-                "narration": f"今天围绕「{label}」练完了讲解与开口。可以再问 AI 导师，或明天继续基础课。",
+                "narration": f"今天围绕「{label}」练完了讲解与开口。可以切到随时问伴学深挖，或明天继续每天一节课。",
                 "board": (words[:4] if words else [label]),
                 "demo_text": "",
                 "demo_audio_url": "",

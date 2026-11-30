@@ -58,7 +58,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
           const <Map<String, dynamic>>[];
       if (items.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('导师出题暂不可用')),
+          const SnackBar(content: Text('伴学出题暂不可用')),
         );
         return;
       }
@@ -71,7 +71,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要登录并连接 AI 导师服务才能导师出题')),
+        const SnackBar(content: Text('需要登录并连接伴学服务才能出题')),
       );
     } finally {
       if (mounted) setState(() => _tutorQuizBusy = false);
@@ -282,7 +282,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               const SizedBox(height: 10),
               if (result.wrongWords.isNotEmpty) ...<Widget>[
                 _ActionButton(
-                  label: _tutorQuizBusy ? '导师出题中…' : '导师错题小测',
+                  label: _tutorQuizBusy ? '伴学出题中…' : '伴学错题小测',
                   icon: Icons.quiz_outlined,
                   primary: false,
                   onTap: _tutorQuizBusy

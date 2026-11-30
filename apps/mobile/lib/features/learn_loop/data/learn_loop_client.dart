@@ -138,6 +138,8 @@ class LearnLoopClient {
     bool withTts = true,
     bool voiceFast = true,
     String tutorVoiceStyle = 'cn_teacher',
+    /// `ask_anytime` | `daily_lesson` — 随时问伴学 vs 每天一节课.
+    String companionMode = 'ask_anytime',
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
@@ -154,6 +156,7 @@ class LearnLoopClient {
         'with_tts': withTts,
         'voice_fast': voiceFast,
         if (tutorVoiceStyle.isNotEmpty) 'tutor_voice_style': tutorVoiceStyle,
+        if (companionMode.isNotEmpty) 'companion_mode': companionMode,
       },
       options: Options(
         headers: _headers,

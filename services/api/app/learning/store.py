@@ -24,8 +24,8 @@ SEED_TASKS: list[TaskDefinition] = [
     ),
     TaskDefinition(
         id='tutor_qa',
-        title='语音答疑',
-        goal='用按住说话轮流提问：词义、语法、用法、怎么说；导师简短解答并给例句',
+        title='随时问伴学',
+        goal='用按住说话轮流提问：词义、语法、用法、怎么说；伴学简短解答、轻纠错并给例句',
         prompt=(
             'Ask me anything about English — a word, grammar point, usage, or how to say something. '
             'I will answer clearly, give one short example, then wait for your next question.'

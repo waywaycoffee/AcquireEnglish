@@ -227,7 +227,7 @@ def classify_duplex_input(text: str, *, material_title: str = "") -> dict[str, s
         return {
             "kind": "out_of_scope",
             "action": "handoff_tutor",
-            "reply": "这篇长文批改与学习规划请去 AI 导师。我先带你把当前素材讲完。",
+            "reply": "这篇长文批改与学习规划请去伴学。我先带你把当前素材讲完。",
         }
     if any(
         k in raw

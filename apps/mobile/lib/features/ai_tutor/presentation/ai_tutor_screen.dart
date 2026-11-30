@@ -36,9 +36,9 @@ import 'tutor_audio_overview_sheet.dart';
 import 'tutor_more_sheet.dart';
 import 'tutor_mastery_path_sheet.dart';
 
-/// Fused AI 导师 · 数字人 home (Pencil confirm-ai-tutor-home).
+/// Fused 伴学 · 数字人 home (Pencil confirm-ai-tutor-home).
 ///
-/// Avatar stage + 精讲/答疑 share one focus material. Learning goals live only
+/// Two modes: 每天一节课 (guided) + 随时问伴学 (ask). Learning goals live only
 /// on Home › 配置 — never on this surface.
 class AiTutorScreen extends ConsumerStatefulWidget {
   const AiTutorScreen({
@@ -216,7 +216,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('掌握路径需要云端 AI 导师，当前暂不可用。'),
+          content: Text('掌握路径需要云端伴学服务，当前暂不可用。'),
         ),
       );
     } finally {
@@ -231,6 +231,10 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
         'material': _focus.materialId,
         'type': _focus.materialType,
         if (guidedFirst) 'mode': 'guided' else 'mode': 'ask',
+        if (guidedFirst)
+          'companion': 'daily_lesson'
+        else
+          'companion': 'ask_anytime',
       },
     );
     unawaited(context.push(uri.toString()));
@@ -366,7 +370,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     if (!_paintReady) {
       return const TabSwitchPlaceholder(
         destination: AppNavDestination.aiTutor,
-        title: '导师',
+        title: '伴学',
       );
     }
 
@@ -409,7 +413,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       filesLabeled: true,
                     ),
                     Text(
-                      '导师 · 数字人',
+                      '伴学 · 数字人',
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
                         fontSize: 26,
@@ -419,7 +423,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '同一素材 · 精讲跟读 + 文字答疑',
+                      '每天一节课 · 随时问伴学',
                       style: TextStyle(
                         color: AppDesignTokens.textSecondary,
                         fontSize: 14,
@@ -752,7 +756,7 @@ class _FocusPanel extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '精讲跟读与文字答疑共用同一焦点',
+            '课堂精讲与随时问答共用同一焦点',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 12,
@@ -817,7 +821,7 @@ class _FocusPanel extends StatelessWidget {
                   ),
                 ),
                 child: const Text(
-                  '开始答疑',
+                  '随时问伴学',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                 ),
               ),
@@ -854,7 +858,7 @@ class _FocusPanel extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 child: Text(
-                  basicBusy ? '正在生成今日基础课…' : '开始今日基础课',
+                  basicBusy ? '正在生成每天一节课…' : '每天一节课',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
@@ -862,7 +866,9 @@ class _FocusPanel extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           Text(
-            onStartAsk == null ? '从今天的学习记录生成讲解与跟读。' : '答疑会带上当前素材与导师记忆。',
+            onStartAsk == null
+                ? '从今天的学习记录生成课堂讲解与跟读。'
+                : '随时问会带上当前素材与伴学记忆；课堂模式按教学步骤推进。',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 11,
@@ -951,8 +957,8 @@ class _TodayLoopStrip extends StatelessWidget {
                     fontSize: 13,
                   ),
                 ),
-                _LoopNode(label: '精讲', done: guided),
-                _LoopNode(label: '答疑', done: tutor),
+                _LoopNode(label: '一节课', done: guided),
+                _LoopNode(label: '随时问', done: tutor),
                 _LoopNode(label: '节点 $nodes', done: nodes > 0),
                 _LoopNode(label: '会话 $sessions', done: sessions > 0),
               ],

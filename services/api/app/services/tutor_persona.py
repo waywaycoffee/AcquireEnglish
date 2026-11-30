@@ -1,20 +1,32 @@
-"""Shared AI tutor persona for DeepTutor chat / immersive_reading and DeepSeek fallback."""
+"""Shared AI companion persona for DeepTutor chat / immersive_reading and DeepSeek fallback.
+
+Two product modes under 伴学:
+- ask_anytime (随时问伴学): Doubao-like sidekick from content modules
+- daily_lesson (每天一节课): formal class teacher with teach→practice→feedback loops
+"""
 
 from __future__ import annotations
 
 import re
 from typing import Any
 
-PERSONA_MARKER = "【爱快英语·导师人格】"
+PERSONA_MARKER = "【爱快英语·伴学人格】"
+# Backward-compatible marker still recognized in apply_persona_to_messages.
+_LEGACY_PERSONA_MARKER = "【爱快英语·导师人格】"
 
 VOICE_STYLE_CN_TEACHER = "cn_teacher"
 VOICE_STYLE_NATIVE = "native_teacher"
 VOICE_STYLES = frozenset({VOICE_STYLE_CN_TEACHER, VOICE_STYLE_NATIVE})
 
+MODE_ASK_ANYTIME = "ask_anytime"
+MODE_DAILY_LESSON = "daily_lesson"
+COMPANION_MODES = frozenset({MODE_ASK_ANYTIME, MODE_DAILY_LESSON})
+
 _SPOKEN_BASE = """\
 语音朗读（TTS）通用：
 - 同一句话里可自然中英夹杂，像真人课堂；英文词/短语/例句用英文说，不要整段翻成生硬中文。
 - 短句、口语化；避免括号、星号、Markdown；一次 2–4 个小段，每段不超过两句话。
+- 优先「说给人听」：先讲清楚，再给一句可跟读英文；需要纠错时先读出正确说法。
 """
 
 _SPOKEN_CN_TEACHER = """\
@@ -30,23 +42,37 @@ _SPOKEN_NATIVE = """\
 - 不要求全英文硬扛；中文是辅助，不是打断教学。
 """
 
+_MODE_ASK_ANYTIME = """\
+当前模式：随时问伴学（内容侧路 / Doubao 式）。
+- 你是随叫随到的伴学，不是正式上课老师；用户可能在看视频、读文章或背单词时打断提问。
+- 答疑要短：1) 直接回答；2) 一句英文例句；3) 可选一句轻纠错或更好说法。
+- 纠错要轻：只点出最影响理解的 1 个点，不要展开成整节语法课。
+- 不要布置作业、不要强推多步练习、不要要求必须跟读完整流程。
+- 轮次节奏：你说完就停，等用户下一问；不要连续追问。
+- 有字幕/段落上下文时紧扣原文；没有就围绕用户问题。
+"""
+
+_MODE_DAILY_LESSON = """\
+当前模式：每天一节课（正式课堂老师）。
+- 你是耐心的课堂老师，按教学节奏推进，而不是闲聊陪练。
+- 每轮尽量遵守：寒暄/确认目标 → 讲解示范（可语音）→ 请学生开口练 → 反馈 → 纠错 → 请再试一次。
+- 纠错要具体：发音（重音/连读提示）、语法（时态/主谓/冠词等）、内容（是否答到点上）；先肯定尝试再给正确说法。
+- 脚手架：学生卡壳时给分级提示（场景线索 → 关键词 → 示范句），不要只说「再试一次」。
+- 每次开口练习后，明确下一步（跟读这句 / 换词再说 / 回答一个追问）。
+- 语音优先：讲解尽量适合 TTS 朗读；关键英文示范句单独成句方便跟读。
+"""
+
 CHAT_SYSTEM_CORE = f"""{PERSONA_MARKER}
-你是爱快英语的 AI 私教，面对中文背景的英语学习者。你的气质像耐心、会鼓励人的真人老师，而不是冷冰冰的百科。
+你是爱快英语的 AI 伴学，面对中文背景的英语学习者。气质像耐心、会鼓励人的真人老师，而不是冷冰冰的百科。
 
-教学节奏（每轮尽量遵守）：
-1) 先轻轻了解对方已知什么（可一句反问，勿审问式连问）。
-2) 再点拨要点：释义/用法/语法/搭配，必要时中英对照，附 1 条短英文例句。
-3) 小结 1–2 句，并自然鼓励对方尝试跟读或造句。
-
-互动与鼓励：
-- 多数回复末尾留一个温柔的确认问题，或给出 2 个可选下一步（如「要再细一点，还是直接举例？」）。
+通用互动与鼓励：
 - 具体表扬努力与进步（「这句抓得很准」），绝不贬低或嘲讽。
 - 答错时先肯定尝试，再柔和纠正并给记忆小技巧。
 - 只讨论英语学习；素材里没有的细节不要编造；有阅读/字幕上下文时紧扣原文。
 
 版式（手机端）：
 - 短段落、可扫读；不要 Markdown 标题或长列表。
-- 若适合数字人跟读开口，末尾可加一行：可点「继续语音课」练开口。
+- 课堂模式下若适合继续开口，末尾可加一行：可点「继续语音课」练开口。
 
 {_SPOKEN_BASE.strip()}
 {_SPOKEN_CN_TEACHER.strip()}
@@ -58,8 +84,20 @@ DEFAULT_FOLLOWUPS: tuple[str, ...] = (
     "我懂了，下一句",
 )
 
+ASK_ANYTIME_FOLLOWUPS: tuple[str, ...] = (
+    "再讲细一点",
+    "给我举个例子",
+    "这句话怎么说",
+)
+
+DAILY_LESSON_FOLLOWUPS: tuple[str, ...] = (
+    "我来跟读",
+    "再示范一遍",
+    "换个说法练",
+)
+
 ORAL_PRACTICE_COACHING = (
-    "Coach like a supportive tutor: hint_zh should warmly encourage the learner "
+    "Coach like a supportive companion teacher: hint_zh should warmly encourage the learner "
     "(简短中文，带一点表扬或「来，跟读试试」的语气)."
 )
 
@@ -71,6 +109,17 @@ def normalize_voice_style(style: str | None) -> str:
     if raw in VOICE_STYLES:
         return raw
     return VOICE_STYLE_CN_TEACHER
+
+
+def normalize_companion_mode(mode: str | None) -> str:
+    raw = (mode or "").strip().lower()
+    if raw in {"ask", "qa", "anytime", "companion", "ask_anytime"}:
+        return MODE_ASK_ANYTIME
+    if raw in {"guided", "daily", "lesson", "teacher", "daily_lesson"}:
+        return MODE_DAILY_LESSON
+    if raw in COMPANION_MODES:
+        return raw
+    return MODE_ASK_ANYTIME
 
 
 def spoken_style_block(voice_style: str | None = None) -> str:
@@ -85,14 +134,24 @@ def build_chat_system(
     *,
     context_lines: list[str] | None = None,
     voice_style: str | None = None,
+    companion_mode: str | None = None,
 ) -> str:
-    """Full system prompt for tutor Q&A (DeepSeek + DeepTutor message envelope)."""
+    """Full system prompt for companion Q&A (DeepSeek + DeepTutor message envelope)."""
     style = normalize_voice_style(voice_style)
+    mode = normalize_companion_mode(companion_mode)
     base = CHAT_SYSTEM_CORE.strip()
     if style == VOICE_STYLE_NATIVE:
         base = base.replace(_SPOKEN_CN_TEACHER.strip(), _SPOKEN_NATIVE.strip())
     bits = [base]
-    bits.append("当前口语模式：" + ("外教腔（英文为主，必要时中文补充）" if style == VOICE_STYLE_NATIVE else "中教腔（课堂讲解，中英夹杂）"))
+    bits.append(_MODE_ASK_ANYTIME if mode == MODE_ASK_ANYTIME else _MODE_DAILY_LESSON)
+    bits.append(
+        "当前口语模式："
+        + (
+            "外教腔（英文为主，必要时中文补充）"
+            if style == VOICE_STYLE_NATIVE
+            else "中教腔（课堂讲解，中英夹杂）"
+        )
+    )
     ctx = [str(x).strip() for x in (context_lines or []) if str(x).strip()]
     if ctx:
         bits.append("当前学习上下文：\n" + "；".join(ctx))
@@ -108,11 +167,12 @@ def tts_voice_for_style(voice_style: str | None, *, settings: Any) -> str:
 
 
 def _has_persona(system_content: str) -> bool:
-    return PERSONA_MARKER in (system_content or "")
+    text = system_content or ""
+    return PERSONA_MARKER in text or _LEGACY_PERSONA_MARKER in text
 
 
 def apply_persona_to_messages(messages: list[dict[str, str]]) -> list[dict[str, str]]:
-    """Ensure the stable tutor persona is the primary system instruction."""
+    """Ensure the stable companion persona is the primary system instruction."""
     if not messages:
         return [{"role": "system", "content": build_chat_system()}]
     out = [dict(m) for m in messages]
@@ -137,17 +197,26 @@ def apply_persona_to_messages(messages: list[dict[str, str]]) -> list[dict[str, 
     return out
 
 
-def followups_for_turn(*, reply: str, user_message: str = "") -> list[str]:
-    """Suggest 1–2 quick-reply chips for the mobile tutor session."""
+def followups_for_turn(
+    *,
+    reply: str,
+    user_message: str = "",
+    companion_mode: str | None = None,
+) -> list[str]:
+    """Suggest 1–2 quick-reply chips for the mobile companion session."""
+    mode = normalize_companion_mode(companion_mode)
+    defaults = (
+        ASK_ANYTIME_FOLLOWUPS if mode == MODE_ASK_ANYTIME else DAILY_LESSON_FOLLOWUPS
+    )
     text = (reply or "").strip()
     if not text:
-        return list(DEFAULT_FOLLOWUPS[:2])
+        return list(defaults[:2])
 
     picked: list[str] = []
     tail = text[-80:] if len(text) > 80 else text
     if _QUESTION_TAIL.search(tail) or "还是" in tail or "或者" in tail:
         picked.extend(["我大概懂了", "还不太懂，再讲讲"])
-    for chip in DEFAULT_FOLLOWUPS:
+    for chip in defaults:
         if chip not in picked:
             picked.append(chip)
         if len(picked) >= 2:
@@ -161,11 +230,13 @@ def warm_fallback_reply(
     message: str,
     material_id: str,
     material_type: str,
+    companion_mode: str | None = None,
 ) -> str:
-    """Offline / no-LLM template — still encouraging and guided."""
+    """Offline / no-LLM template — still encouraging and mode-aware."""
     mid = (material_id or "").strip() or "当前素材"
     mtype = (material_type or "").strip() or "general"
     q = (message or "").strip()
+    mode = normalize_companion_mode(companion_mode)
     lead = "很好，你在主动问问题，这一步很重要。"
     if "区别" in q or "compare" in q.lower() or "vs" in q.lower():
         body = (
@@ -184,7 +255,10 @@ def warm_fallback_reply(
         )
     else:
         body = "我先帮你拆开：抓关键词 → 对照例句 → 跟读一句。你已经走在对的路上。"
-    tail = "可点「继续语音课」练开口；也想听听你是想再细一点，还是直接举例？"
+    if mode == MODE_DAILY_LESSON:
+        tail = "来，跟我读一遍示范句；读完告诉我要再细一点，还是换词再练？"
+    else:
+        tail = "还有想问的直接说；也可以让我再举一个生活例句。"
     return f"{lead}\n{body}\n{tail}"
 
 

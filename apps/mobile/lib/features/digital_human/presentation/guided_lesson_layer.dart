@@ -521,7 +521,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       setState(() => _pullbackHint = '好，继续听当前示范句。');
       return;
     }
-    setState(() => _pullbackHint = '已记下你的问题，讲解结束后可去 AI 导师深挖。');
+    setState(() => _pullbackHint = '已记下你的问题，讲解结束后可去随时问伴学深挖。');
   }
 
   void _openTutor() {
@@ -640,14 +640,14 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (_state == DhGuideState.finished) {
       final Map<String, dynamic>? today = _todayAfter;
       final String todayLine = today == null
-          ? '刚才都是和老师的语音互动。可以回去继续学内容，或接着和导师开口聊。'
+          ? '刚才都是和老师的语音互动。可以回去继续学内容，或接着和伴学开口聊。'
           : '今日一起练了 ${today['dh_nodes'] ?? 0} 段，'
               '完成 ${today['dh_sessions'] ?? 0} 次对话。'
               '${today['guided_done'] == true ? ' 口语轨道已推进。' : ''}';
       return _MessagePane(
-        title: '这节互动课先到这里',
+        title: '这节课先到这里',
         body: todayLine,
-        actionLabel: '继续和导师语音聊',
+        actionLabel: '继续和伴学语音聊',
         onAction: _openTutor,
         secondaryLabel: '先结束',
         onSecondary: () => Navigator.of(context).pop(),

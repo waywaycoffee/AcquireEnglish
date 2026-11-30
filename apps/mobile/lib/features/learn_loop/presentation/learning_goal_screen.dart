@@ -226,7 +226,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '来自配置 · 影响导师选材',
+                                    '来自配置 · 影响伴学选材',
                                     style: TextStyle(
                                       color: muted,
                                       fontWeight: FontWeight.w600,

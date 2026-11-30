@@ -12,7 +12,7 @@ enum TodayLearningStep {
   video('看视频'),
   reviewWords('复习单词'),
   reading('阅读书籍'),
-  guidedOrTutor('数字人/导师'),
+  guidedOrTutor('数字人/伴学'),
   photoChat('拍照聊天');
 
   const TodayLearningStep(this.label);
