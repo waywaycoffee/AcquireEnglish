@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -85,6 +86,34 @@ Future<void> saveReadingTtsGender(ReadingTtsGender gender) async {
   await Hive.box<String>(
     'prefs',
   ).put(kReadingTtsGenderKey, gender.asBookPairVoice.storageValue);
+}
+
+
+/// User-facing reading TTS errors — never vendor key prompts.
+String readingSpeechFailureMessage(Object error) {
+  if (error is DioException) {
+    final int? code = error.response?.statusCode;
+    if (code == 401 || code == 403) {
+      return '请先登录后再使用朗读';
+    }
+    if (code == 503) {
+      return '评测服务暂未开通，请稍后重试';
+    }
+    if (error.type == DioExceptionType.connectionTimeout ||
+        error.type == DioExceptionType.receiveTimeout ||
+        error.type == DioExceptionType.sendTimeout ||
+        error.type == DioExceptionType.connectionError) {
+      return '网络不稳定，请稍后重试';
+    }
+  }
+  final String raw = '$error';
+  if (raw.contains('401') || raw.toLowerCase().contains('unauthorized')) {
+    return '请先登录后再使用朗读';
+  }
+  if (raw.contains('503')) {
+    return '评测服务暂未开通，请稍后重试';
+  }
+  return '朗读暂不可用，请稍后重试';
 }
 
 /// Kick off ECS TTS without awaiting playback (continuous / prefetch).

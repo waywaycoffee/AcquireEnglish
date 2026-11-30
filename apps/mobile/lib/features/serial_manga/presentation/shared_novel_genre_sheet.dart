@@ -9,7 +9,30 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../domain/shared_vocab_novel.dart';
 
-/// Multi-select genres after word-book import/activate; enqueue silent generation.
+/// After word-book activate: silently ensure campus (or first) genre is
+/// generating/ready. No modal — hub should open cached chapters instantly.
+Future<void> ensureSharedNovelsForBook(
+  WidgetRef ref, {
+  required SyllabusBook book,
+}) async {
+  if (!ref.read(authSessionProvider).isLoggedIn) return;
+  final AcquireApiClient api = ref.read(acquireApiClientProvider);
+  final List<SharedNovelGenreItem> items = await api.fetchSharedNovelCatalog(
+    bookId: book.id,
+  );
+  if (items.isEmpty) return;
+  if (items.any((SharedNovelGenreItem i) => i.ready || i.isGenerating)) {
+    return;
+  }
+  final SharedNovelGenreItem? campus = items
+      .where((SharedNovelGenreItem i) => i.genre == '校园')
+      .firstOrNull;
+  final String genre = campus?.genre ?? items.first.genre;
+  await api.enqueueSharedNovels(bookId: book.id, genres: <String>[genre]);
+}
+
+/// Optional multi-select sheet (hub «换题材»); prefer [ensureSharedNovelsForBook]
+/// on book activate so 漫剧 opens without a blocking prompt.
 Future<void> showSharedNovelGenreSheet(
   BuildContext context,
   WidgetRef ref, {

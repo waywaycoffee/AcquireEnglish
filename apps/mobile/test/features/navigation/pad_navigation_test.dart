@@ -95,7 +95,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('词汇'));
+    await tester.tap(find.text('背词'));
     await tester.pumpAndSettle();
     expect(find.text('vocabulary page'), findsOneWidget);
 
@@ -189,12 +189,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Legacy FloatingBottomNav mirrors primary rail IA (社区 is primary).
+    // Legacy FloatingBottomNav mirrors primary rail IA.
     expect(find.text('学习'), findsOneWidget);
-    expect(find.text('词汇'), findsOneWidget);
+    expect(find.text('背词'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
     expect(find.text('对战'), findsNothing);
-    expect(find.text('应试'), findsNothing);
+    expect(find.text('应试'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.byKey(const Key('bottom-nav-more')),

@@ -1,6 +1,6 @@
 import '../presentation/reading_text_spans.dart';
 
-/// One spoken unit for continuous reading (usually a sentence).
+/// One spoken unit for continuous reading (sentence, paragraph, or page chunk).
 class ReadingSpeakUnit {
   const ReadingSpeakUnit({
     required this.text,
@@ -17,6 +17,15 @@ class ReadingSpeakUnit {
   /// Absolute word index of the first word in the document.
   final int firstWordIndex;
   final int wordCount;
+}
+
+/// Match ECS `normalize_speech_text` / content-addressed TTS hashes.
+String normalizeReadingSpeechText(String text) {
+  return text
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((String s) => s.isNotEmpty)
+      .join(' ');
 }
 
 /// Split [text] into sentence units with absolute word indices.
@@ -67,6 +76,197 @@ List<ReadingSpeakUnit> splitReadingSpeakUnits(String text) {
     }
     cursor = bounds.end;
     if (cursor <= bounds.start) cursor = bounds.start + 1;
+  }
+  return units;
+}
+
+/// Group sentences into larger synth units (paragraph / page) to cut CosyVoice RTT.
+///
+/// ECS `/api/reading/speech` accepts up to 2000 chars; keep a safety margin.
+List<ReadingSpeakUnit> splitReadingSpeakChunks(
+  String text, {
+  int maxChars = 1400,
+}) {
+  final List<ReadingSpeakUnit> sentences = splitReadingSpeakUnits(text);
+  if (sentences.isEmpty) return const <ReadingSpeakUnit>[];
+  final int budget = maxChars.clamp(200, 1800);
+  final List<ReadingSpeakUnit> chunks = <ReadingSpeakUnit>[];
+  final StringBuffer buf = StringBuffer();
+  int startChar = sentences.first.startChar;
+  int endChar = sentences.first.endChar;
+  int firstWord = sentences.first.firstWordIndex;
+  int wordCount = 0;
+
+  void flush() {
+    final String spoken = buf.toString().trim();
+    if (spoken.isEmpty || wordCount <= 0) {
+      buf.clear();
+      wordCount = 0;
+      return;
+    }
+    chunks.add(
+      ReadingSpeakUnit(
+        text: spoken,
+        startChar: startChar,
+        endChar: endChar,
+        firstWordIndex: firstWord,
+        wordCount: wordCount,
+      ),
+    );
+    buf.clear();
+    wordCount = 0;
+  }
+
+  for (final ReadingSpeakUnit sentence in sentences) {
+    final String piece = sentence.text.trim();
+    if (piece.isEmpty) continue;
+    final int nextLen =
+        buf.isEmpty ? piece.length : buf.length + 1 + piece.length;
+    if (buf.isNotEmpty && nextLen > budget) {
+      flush();
+    }
+    if (buf.isEmpty) {
+      startChar = sentence.startChar;
+      firstWord = sentence.firstWordIndex;
+      wordCount = 0;
+    } else {
+      buf.write(' ');
+    }
+    buf.write(piece);
+    endChar = sentence.endChar;
+    wordCount += sentence.wordCount;
+    if (buf.length > budget && wordCount == sentence.wordCount) {
+      flush();
+    }
+  }
+  flush();
+  return chunks;
+}
+
+/// Map pack sentence rows → absolute audio URLs keyed by normalized text.
+Map<String, String> readingPackUrlByText(
+  Map<String, dynamic>? pack, {
+  required String Function(String rawUrl) absoluteUrl,
+}) {
+  if (pack == null) return const <String, String>{};
+  final Object? raw = pack['sentences'];
+  if (raw is! List) return const <String, String>{};
+  final Map<String, String> out = <String, String>{};
+  for (final Object? row in raw) {
+    if (row is! Map) continue;
+    final Map<String, dynamic> item = row is Map<String, dynamic>
+        ? row
+        : Map<String, dynamic>.from(row);
+    final bool ready = item['ready'] == true;
+    final String text = normalizeReadingSpeechText('${item['text'] ?? ''}');
+    final String url = absoluteUrl('${item['audio_url'] ?? ''}').trim();
+    if (!ready || text.isEmpty || url.isEmpty) continue;
+    out[text] = url;
+  }
+  return out;
+}
+
+/// True when the pack has at least one ready sentence with audio.
+bool readingPackHasPlayableAudio(Map<String, String> packUrls) =>
+    packUrls.isNotEmpty;
+
+/// True when every speak unit has a ready pack URL.
+bool readingPackCoversUnits(
+  List<ReadingSpeakUnit> units,
+  Map<String, String> packUrls,
+) {
+  if (units.isEmpty || packUrls.isEmpty) return false;
+  for (final ReadingSpeakUnit unit in units) {
+    final String key = normalizeReadingSpeechText(unit.text);
+    final String? url = packUrls[key];
+    if (url == null || url.isEmpty) return false;
+  }
+  return true;
+}
+
+/// Build speak units from pack sentence order (server split) so URLs always match.
+List<ReadingSpeakUnit> speakUnitsFromReadingPack(
+  String pageText,
+  Map<String, dynamic>? pack,
+) {
+  if (pack == null) return const <ReadingSpeakUnit>[];
+  final Object? raw = pack['sentences'];
+  if (raw is! List || raw.isEmpty) return const <ReadingSpeakUnit>[];
+
+  final List<ReadingToken> tokens = tokenizeReadingText(pageText);
+  final List<int> wordAbs = <int>[
+    for (int i = 0; i < tokens.length; i++)
+      if (tokens[i].isWord) i,
+  ];
+  if (wordAbs.isEmpty) return const <ReadingSpeakUnit>[];
+
+  int charCursor = 0;
+  final List<ReadingSpeakUnit> units = <ReadingSpeakUnit>[];
+
+  for (final Object? row in raw) {
+    if (row is! Map) continue;
+    final Map<String, dynamic> item = row is Map<String, dynamic>
+        ? row
+        : Map<String, dynamic>.from(row);
+    if (item['ready'] != true) continue;
+    final String spoken = normalizeReadingSpeechText('${item['text'] ?? ''}');
+    final String url = '${item['audio_url'] ?? ''}'.trim();
+    if (spoken.isEmpty || url.isEmpty) continue;
+
+    final String firstToken = spoken.split(' ').first;
+    int startChar = pageText.indexOf(firstToken, charCursor);
+    if (startChar < 0) {
+      startChar = pageText.toLowerCase().indexOf(
+        firstToken.toLowerCase(),
+        charCursor,
+      );
+    }
+    if (startChar < 0) {
+      startChar = charCursor.clamp(0, pageText.length);
+    }
+    final int spokenWords = spoken
+        .split(' ')
+        .where((String w) => RegExp(r'[A-Za-z]').hasMatch(w))
+        .length
+        .clamp(1, 500);
+    int endChar = startChar;
+    int matched = 0;
+    for (int wi = 0; wi < wordAbs.length; wi++) {
+      final ReadingToken t = tokens[wordAbs[wi]];
+      if (t.end <= startChar) continue;
+      endChar = t.end;
+      matched += 1;
+      if (matched >= spokenWords) break;
+    }
+    if (endChar <= startChar) {
+      endChar = (startChar + spoken.length).clamp(0, pageText.length);
+    }
+    charCursor = endChar;
+
+    int firstWord = -1;
+    int count = 0;
+    for (int wi = 0; wi < wordAbs.length; wi++) {
+      final ReadingToken t = tokens[wordAbs[wi]];
+      if (t.end <= startChar) continue;
+      if (t.start >= endChar) break;
+      if (firstWord < 0) firstWord = wi;
+      count += 1;
+    }
+    if (firstWord < 0) {
+      firstWord = units.isEmpty
+          ? 0
+          : units.last.firstWordIndex + units.last.wordCount;
+      count = spokenWords;
+    }
+    units.add(
+      ReadingSpeakUnit(
+        text: spoken,
+        startChar: startChar,
+        endChar: endChar,
+        firstWordIndex: firstWord,
+        wordCount: count,
+      ),
+    );
   }
   return units;
 }
