@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -52,17 +53,20 @@ class WordGuardBagSheet extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   _CurrencyChip(
-                    emoji: '🍬',
+                    iconAsset: WordGuardAssets.uiCandy,
+                    fallbackEmoji: '🍬',
                     label: '糖果 ${bag.candy}',
                   ),
                   const SizedBox(width: 8),
                   _CurrencyChip(
-                    emoji: '✨',
+                    iconAsset: WordGuardAssets.uiShard,
+                    fallbackEmoji: '✨',
                     label: '碎片 ${bag.shards}',
                   ),
                   const SizedBox(width: 8),
                   _CurrencyChip(
-                    emoji: '🛡️',
+                    iconAsset: WordGuardAssets.uiShield,
+                    fallbackEmoji: '🛡️',
                     label: '护盾 ${bag.itemCount(WordGuardItemId.shieldCharm)}',
                   ),
                 ],
@@ -77,15 +81,28 @@ class WordGuardBagSheet extends ConsumerWidget {
                       color: AppDesignTokens.softGray,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Text(
-                      '出战 ${c.pet.emoji}${c.pet.name} · ${c.stageLabel}\n'
-                      'ATK ${c.atk} · HP ${c.hp} · 甲 ${c.armor} · 屏障 ${c.barrierMax}\n'
-                      '累计学习 🍬${bag.lifetimeCandy} · ✨${bag.lifetimeShards} · 宠 ${bag.rosterSize}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: AppDesignTokens.textPrimary,
-                        height: 1.35,
-                      ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        WordGuardSprite(
+                          asset: WordGuardAssets.pet(c.pet.id),
+                          size: 48,
+                          fallbackEmoji: c.pet.emoji,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            '出战 ${c.pet.name} · ${c.stageLabel}\n'
+                            'ATK ${c.atk} · HP ${c.hp} · 甲 ${c.armor} · 屏障 ${c.barrierMax}\n'
+                            '累计学习 🍬${bag.lifetimeCandy} · ✨${bag.lifetimeShards} · 宠 ${bag.rosterSize}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppDesignTokens.textPrimary,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 },
@@ -161,9 +178,14 @@ class WordGuardBagSheet extends ConsumerWidget {
 }
 
 class _CurrencyChip extends StatelessWidget {
-  const _CurrencyChip({required this.emoji, required this.label});
+  const _CurrencyChip({
+    required this.iconAsset,
+    required this.fallbackEmoji,
+    required this.label,
+  });
 
-  final String emoji;
+  final String iconAsset;
+  final String fallbackEmoji;
   final String label;
 
   @override
@@ -176,14 +198,27 @@ class _CurrencyChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppDesignTokens.borderGray),
         ),
-        child: Text(
-          '$emoji $label',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 12,
-            color: AppDesignTokens.textPrimary,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            WordGuardSprite(
+              asset: iconAsset,
+              size: 18,
+              fallbackEmoji: fallbackEmoji,
+            ),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                  color: AppDesignTokens.textPrimary,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -225,7 +260,11 @@ class _PetTile extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Text(pet.emoji, style: const TextStyle(fontSize: 28)),
+                WordGuardSprite(
+                  asset: WordGuardAssets.pet(pet.id),
+                  size: 44,
+                  fallbackEmoji: pet.emoji,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -306,7 +345,11 @@ class _ItemTile extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: <Widget>[
-            Text(item.emoji, style: const TextStyle(fontSize: 28)),
+            WordGuardSprite(
+              asset: WordGuardAssets.uiShield,
+              size: 36,
+              fallbackEmoji: item.emoji,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

@@ -7,6 +7,7 @@ import '../../community/presentation/study_play_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../word_guard/domain/word_guard_assets.dart';
 import '../../word_guard/domain/word_guard_collectibles.dart';
 import '../../word_guard/presentation/word_guard_bag_sheet.dart';
 import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
@@ -54,7 +55,11 @@ class BattleHubScreen extends ConsumerWidget {
                 ),
                 child: Row(
                   children: <Widget>[
-                    Text(pet.emoji, style: const TextStyle(fontSize: 28)),
+                    WordGuardSprite(
+                      asset: WordGuardAssets.pet(pet.id),
+                      size: 44,
+                      fallbackEmoji: pet.emoji,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(

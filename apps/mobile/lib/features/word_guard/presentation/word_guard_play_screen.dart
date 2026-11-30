@@ -15,6 +15,7 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
+import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_td.dart';
@@ -653,8 +654,14 @@ class _HudBar extends StatelessWidget {
           padding: const EdgeInsets.only(left: 48, right: 12),
           child: Row(
             children: <Widget>[
+              WordGuardSprite(
+                asset: WordGuardAssets.pet(combat.pet.id),
+                size: 22,
+                fallbackEmoji: combat.pet.emoji,
+              ),
+              const SizedBox(width: 6),
               Text(
-                '${combat.pet.emoji} ${combat.stageLabel}',
+                combat.stageLabel,
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   color: AppDesignTokens.brandGreen,
@@ -739,51 +746,29 @@ class _Battlefield extends StatelessWidget {
               combat.supportPets.isEmpty ? null : combat.supportPets.first;
 
           return Stack(
+            fit: StackFit.expand,
             children: <Widget>[
-              Positioned(
-                top: h * 0.08,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: <Widget>[
-                    Icon(Icons.park, size: 42, color: Colors.green.shade800.withValues(alpha: 0.45)),
-                    Icon(Icons.park, size: 56, color: Colors.green.shade900.withValues(alpha: 0.4)),
-                    Icon(Icons.park, size: 42, color: Colors.green.shade800.withValues(alpha: 0.45)),
-                  ],
+              Positioned.fill(
+                child: Opacity(
+                  opacity: dark ? 0.55 : 0.72,
+                  child: Image.asset(
+                    WordGuardAssets.tdBg,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -0.2),
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
                 ),
               ),
               Positioned(
-                top: h * 0.12,
-                left: w * 0.5 - 54,
+                top: h * 0.06,
+                left: w * 0.5 - 64,
                 child: Column(
                   children: <Widget>[
-                    Container(
-                      width: 108,
-                      height: 88,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(54),
-                        border: Border.all(
-                          color: AppDesignTokens.brandGreen,
-                          width: 3,
-                        ),
-                        gradient: RadialGradient(
-                          colors: <Color>[
-                            AppDesignTokens.brandGreen.withValues(alpha: 0.55),
-                            Colors.transparent,
-                          ],
-                        ),
-                        boxShadow: <BoxShadow>[
-                          BoxShadow(
-                            color: AppDesignTokens.brandGreen.withValues(alpha: 0.35),
-                            blurRadius: 24,
-                            spreadRadius: 4,
-                          ),
-                        ],
-                      ),
-                      child: const Icon(Icons.auto_awesome, color: Colors.white70, size: 28),
+                    WordGuardSprite(
+                      asset: WordGuardAssets.portal,
+                      size: 128,
+                      fallbackEmoji: '🚪',
                     ),
-                    const SizedBox(height: 4),
                     Text(
                       '词汇之门',
                       style: TextStyle(
@@ -832,6 +817,7 @@ class _Battlefield extends StatelessWidget {
                 left: w * 0.08,
                 top: petY,
                 child: _PetActor(
+                  asset: WordGuardAssets.pet(combat.pet.id),
                   emoji: combat.pet.emoji,
                   name: combat.pet.name,
                   hp: combat.hp,
@@ -845,6 +831,7 @@ class _Battlefield extends StatelessWidget {
                   right: w * 0.08,
                   top: petY,
                   child: _PetActor(
+                    asset: WordGuardAssets.pet(ally.id),
                     emoji: ally.emoji,
                     name: ally.name,
                     hp: ally.baseHp,
@@ -859,9 +846,8 @@ class _Battlefield extends StatelessWidget {
                     left: w * 0.5 - 28,
                     top: laneTop + (laneBottom - laneTop) * m.progress - 8,
                     child: _MonsterActor(
-                      emoji: '👾',
+                      elite: m.speed > 0.07,
                       lemmaHint: m.answered ? '' : '?',
-                      boosted: m.speed > 0.07,
                     ),
                   ),
               for (final WordGuardProjectile p in shots)
@@ -899,6 +885,7 @@ class _Battlefield extends StatelessWidget {
 
 class _PetActor extends StatelessWidget {
   const _PetActor({
+    required this.asset,
     required this.emoji,
     required this.name,
     required this.hp,
@@ -907,6 +894,7 @@ class _PetActor extends StatelessWidget {
     required this.stageLabel,
   });
 
+  final String asset;
   final String emoji;
   final String name;
   final int hp;
@@ -954,29 +942,44 @@ class _PetActor extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Container(
-            width: 72,
-            height: 72,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppDesignTokens.appWhite.withValues(alpha: 0.9),
-              border: Border.all(
-                color: glow
-                    ? AppDesignTokens.brandGreen
-                    : AppDesignTokens.borderGray,
-                width: glow ? 3 : 1.5,
+          Stack(
+            alignment: Alignment.bottomCenter,
+            children: <Widget>[
+              WordGuardSprite(
+                asset: WordGuardAssets.pedestal,
+                size: 64,
+                fallbackEmoji: '',
               ),
-              boxShadow: glow
-                  ? <BoxShadow>[
-                      BoxShadow(
-                        color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
-                        blurRadius: 16,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Text(emoji, style: const TextStyle(fontSize: 36)),
+              Container(
+                width: 84,
+                height: 84,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppDesignTokens.appWhite.withValues(alpha: 0.55),
+                  border: Border.all(
+                    color: glow
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.borderGray,
+                    width: glow ? 3 : 1.5,
+                  ),
+                  boxShadow: glow
+                      ? <BoxShadow>[
+                          BoxShadow(
+                            color: AppDesignTokens.brandGreen
+                                .withValues(alpha: 0.45),
+                            blurRadius: 16,
+                          ),
+                        ]
+                      : null,
+                ),
+                child: WordGuardSprite(
+                  asset: asset,
+                  size: 72,
+                  fallbackEmoji: emoji,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 4),
           Text(
@@ -995,14 +998,12 @@ class _PetActor extends StatelessWidget {
 
 class _MonsterActor extends StatelessWidget {
   const _MonsterActor({
-    required this.emoji,
+    required this.elite,
     required this.lemmaHint,
-    required this.boosted,
   });
 
-  final String emoji;
+  final bool elite;
   final String lemmaHint;
-  final bool boosted;
 
   @override
   Widget build(BuildContext context) {
@@ -1024,9 +1025,10 @@ class _MonsterActor extends StatelessWidget {
               ),
             ),
           ),
-        Text(
-          emoji,
-          style: TextStyle(fontSize: boosted ? 36 : 30),
+        WordGuardSprite(
+          asset: elite ? WordGuardAssets.mobElite : WordGuardAssets.mobSlime,
+          size: elite ? 56 : 48,
+          fallbackEmoji: elite ? '👾' : '🟢',
         ),
       ],
     );
