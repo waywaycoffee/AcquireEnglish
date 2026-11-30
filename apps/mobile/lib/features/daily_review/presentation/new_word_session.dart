@@ -66,6 +66,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   List<PronunciationPhoneResult>? phones;
   String? feedback;
   bool _speaking = false;
+  late final PageController _browsePage = PageController();
 
   ReviewSource get word => words[index];
 
@@ -83,8 +84,23 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
 
   @override
   void dispose() {
+    _browsePage.dispose();
     unawaited(speech.stop());
     super.dispose();
+  }
+
+  Future<void> _goBrowsePage(int page) async {
+    if (page < 0 || page >= words.length) return;
+    if (!_browsePage.hasClients) {
+      setState(() => index = page);
+      unawaited(_play(words[page].question));
+      return;
+    }
+    await _browsePage.animateToPage(
+      page,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   Future<void> _play(String text, {String language = 'en-US'}) async {
@@ -319,23 +335,46 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
           child: complete
               ? Center(child: Text('今日新学完成 · ${saved.length} 个词'))
               : stage == 0
-              ? PageView.builder(
-                  scrollDirection: Axis.vertical,
-                  itemCount: words.length,
-                  allowImplicitScrolling: true,
-                  onPageChanged: (int page) {
-                    setState(() => index = page);
-                    unawaited(_play(words[page].question));
-                    // Warm next lookup.
-                    if (page + 1 < words.length) {
-                      unawaited(_lookup(words[page + 1].question));
-                    }
-                  },
-                  itemBuilder: (_, int page) => FutureBuilder<WordLookupEntry>(
-                    future: _lookup(words[page].question),
-                    builder: (_, snapshot) =>
-                        _wordCard(words[page], snapshot.data),
-                  ),
+              ? Column(
+                  children: <Widget>[
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _browsePage,
+                        scrollDirection: Axis.vertical,
+                        itemCount: words.length,
+                        allowImplicitScrolling: true,
+                        onPageChanged: (int page) {
+                          setState(() => index = page);
+                          unawaited(_play(words[page].question));
+                          if (page + 1 < words.length) {
+                            unawaited(_lookup(words[page + 1].question));
+                          }
+                          if (page > 0) {
+                            unawaited(_lookup(words[page - 1].question));
+                          }
+                        },
+                        itemBuilder: (_, int page) =>
+                            FutureBuilder<WordLookupEntry>(
+                          future: _lookup(words[page].question),
+                          builder: (_, snapshot) =>
+                              _wordCard(words[page], snapshot.data),
+                        ),
+                      ),
+                    ),
+                    _BrowseNavBar(
+                      current: index,
+                      total: words.length,
+                      onPrevious: index > 0
+                          ? () => unawaited(_goBrowsePage(index - 1))
+                          : null,
+                      onNext: index < words.length - 1
+                          ? () => unawaited(_goBrowsePage(index + 1))
+                          : null,
+                      onStartSelect: index >= words.length - 1
+                          ? _advance
+                          : null,
+                    ),
+                  ],
                 )
               : ListView(
                   key: ValueKey((stage, index, round, sentenceIndex)),
@@ -368,13 +407,12 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     final String level = source.levelLabel.trim().isNotEmpty
         ? source.levelLabel.trim()
         : (entry?.level?.trim() ?? '');
-    final bool isLast = identical(source, words.last);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
       child: Column(
         children: <Widget>[
           Text(
-            '${words.indexOf(source) + 1} / ${words.length} · 上下滑动切换',
+            '${words.indexOf(source) + 1} / ${words.length} · 滑动或点按钮切换',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -427,16 +465,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               },
             ),
           ),
-          if (isLast) ...<Widget>[
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _advance,
-                child: const Text('开始释义四选一'),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -590,6 +618,111 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _BrowseNavBar extends StatelessWidget {
+  const _BrowseNavBar({
+    required this.current,
+    required this.total,
+    this.onPrevious,
+    this.onNext,
+    this.onStartSelect,
+  });
+
+  final int current;
+  final int total;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final VoidCallback? onStartSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+      child: Column(
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: onPrevious,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppDesignTokens.textPrimary,
+                    side: BorderSide(
+                      color: AppDesignTokens.borderGray.withValues(alpha: 0.7),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.keyboard_arrow_up_rounded, size: 20),
+                  label: const Text(
+                    '上一个',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  '${current + 1}/$total',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: onNext,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: onNext == null
+                        ? AppDesignTokens.softGray
+                        : AppDesignTokens.brandGreenDark,
+                    foregroundColor: onNext == null
+                        ? AppDesignTokens.textSecondary
+                        : AppDesignTokens.onAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+                  label: const Text(
+                    '下一个',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (onStartSelect != null) ...<Widget>[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: onStartSelect,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  '开始释义四选一',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
