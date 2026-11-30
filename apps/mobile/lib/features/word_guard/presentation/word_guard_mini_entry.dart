@@ -7,7 +7,7 @@ import 'word_guard_play_screen.dart';
 Future<void> openWordGuardMiniGame(BuildContext context) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
-      builder: (_) => const WordGuardPlayScreen(miniMode: true),
+      builder: (_) => const WordGuardPlayScreen(),
     ),
   );
 }
