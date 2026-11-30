@@ -63,4 +63,35 @@ void main() {
     );
     expect(lesson.displayTitle, "Lesson 1 · What's Your Hobby");
   });
+
+  test('parses server page_to_seq maps', () {
+    final K12TextbookMedia book = K12TextbookMedia.fromJson(
+      <String, dynamic>{
+        'book_id': 'pep-demo',
+        'catalog_id': 'k12-textbook:pep:k12_g3:a',
+        'title': 'Demo',
+        'title_zh': '演示',
+        'edition': '人教版 PEP',
+        'publisher': '人民教育出版社',
+        'grade_id': 'k12_g3',
+        'volume': '上册',
+        'pdf_url': 'https://example.com/book.pdf',
+        'page_to_seq': <String, int>{'1': 1, '8': 2},
+        'seq_to_start_page': <String, int>{'1': 1, '2': 8},
+        'lessons': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'seq': 1,
+            'unit': 1,
+            'unit_label': 'Unit 1',
+            'kind': 'lesson',
+            'title': 'Listen and chant',
+            'audio_key': 'u01',
+            'audio_url': 'https://example.com/1.mp3',
+          },
+        ],
+      },
+    );
+    expect(book.pageToSeq[8], 2);
+    expect(book.seqToStartPage[2], 8);
+  });
 }

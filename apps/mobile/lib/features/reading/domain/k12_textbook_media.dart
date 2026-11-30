@@ -64,6 +64,8 @@ class K12TextbookMedia {
     required this.pdfUrl,
     required this.lessons,
     this.level = 'A1',
+    this.pageToSeq = const <int, int>{},
+    this.seqToStartPage = const <int, int>{},
   });
 
   final String bookId;
@@ -77,6 +79,10 @@ class K12TextbookMedia {
   final String level;
   final String pdfUrl;
   final List<K12TextbookLesson> lessons;
+
+  /// Optional server-baked PDF page → lesson seq (1-based pages).
+  final Map<int, int> pageToSeq;
+  final Map<int, int> seqToStartPage;
 
   String get displayTitle {
     final String zh = titleZh.trim();
@@ -97,6 +103,19 @@ class K12TextbookMedia {
         }
       }
     }
+    Map<int, int> readIntMap(Object? value) {
+      if (value is! Map) return const <int, int>{};
+      final Map<int, int> out = <int, int>{};
+      for (final MapEntry<dynamic, dynamic> e in value.entries) {
+        final int? k = int.tryParse('${e.key}');
+        final int? v = (e.value is num)
+            ? (e.value as num).toInt()
+            : int.tryParse('${e.value}');
+        if (k != null && v != null) out[k] = v;
+      }
+      return Map<int, int>.unmodifiable(out);
+    }
+
     return K12TextbookMedia(
       bookId: '${json['book_id'] ?? ''}'.trim(),
       catalogId: '${json['catalog_id'] ?? ''}'.trim(),
@@ -109,6 +128,9 @@ class K12TextbookMedia {
       level: '${json['level'] ?? 'A1'}'.trim(),
       pdfUrl: '${json['pdf_url'] ?? ''}'.trim(),
       lessons: List<K12TextbookLesson>.unmodifiable(lessons),
+      pageToSeq: readIntMap(json['page_to_seq'] ?? json['pageToSeq']),
+      seqToStartPage:
+          readIntMap(json['seq_to_start_page'] ?? json['seqToStartPage']),
     );
   }
 }

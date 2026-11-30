@@ -141,6 +141,10 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
                 "audio_url": audio_url,
             }
         )
+    page_to_seq = detail.get("page_to_seq") or detail.get("pageToSeq") or {}
+    seq_to_start = (
+        detail.get("seq_to_start_page") or detail.get("seqToStartPage") or {}
+    )
     return {
         "book_id": book_id,
         "catalog_id": detail.get("catalog_id") or raw.get("catalog_id"),
@@ -163,6 +167,8 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
             if (book_dir / "cover.jpg").is_file()
             else None
         ),
+        "page_to_seq": page_to_seq if isinstance(page_to_seq, dict) else {},
+        "seq_to_start_page": seq_to_start if isinstance(seq_to_start, dict) else {},
         "lessons": lessons_out,
         "built_at": detail.get("built_at"),
         "license_note": detail.get("license_note"),

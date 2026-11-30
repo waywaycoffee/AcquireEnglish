@@ -70,24 +70,49 @@ class _K12TextbookStudyScreenState
   }
 
   void _onPageChanged(int? page) {
-    if (page == null || page == _pageNumber) return;
+    if (page == null) return;
+    final bool pageChanged = page != _pageNumber;
     _pageNumber = page;
-    if (!_followPages || _sync.isEmpty) {
+    if (!pageChanged) {
       if (mounted) setState(() {});
       return;
     }
+    if (!_followPages) {
+      if (mounted) setState(() {});
+      return;
+    }
+    unawaited(_playForPage(page));
+  }
+
+  Future<void> _playForPage(int page) async {
+    if (!_followPages) return;
     final int? seq = _sync.seqForPage(page);
     if (seq == null) {
       if (mounted) setState(() {});
       return;
     }
-    if (seq == _playingSeq) {
+    // Same lesson already audible — keep it; otherwise (idle / finished / other
+    // track) start the track that belongs to this PDF page.
+    if (seq == _playingSeq && (_playing || _caching)) {
       if (mounted) setState(() {});
       return;
     }
     final K12TextbookLesson? lesson = _lessonBySeq(seq);
     if (lesson == null) return;
-    unawaited(_play(lesson, fromPageSync: true));
+    await _play(lesson, fromPageSync: true);
+  }
+
+  void _applySync(K12PdfAudioSyncMap sync, {required String source}) {
+    if (!mounted) return;
+    setState(() {
+      _sync = sync;
+      _aligning = false;
+    });
+    // ignore: avoid_print
+    debugPrint('k12 sync ready via $source pages=${sync.pageToSeq.length}');
+    if (_followPages && !sync.isEmpty) {
+      unawaited(_playForPage(_pageNumber));
+    }
   }
 
   K12TextbookLesson? _lessonBySeq(int seq) {
@@ -121,7 +146,18 @@ class _K12TextbookStudyScreenState
         _book = book;
         _loading = false;
       });
-      unawaited(_alignAudioToPdf(book));
+      // Prefer server-baked page maps (no second PDF download on phone).
+      if (book.pageToSeq.isNotEmpty) {
+        _applySync(
+          K12PdfAudioSyncMap(
+            pageToSeq: book.pageToSeq,
+            seqToStartPage: book.seqToStartPage,
+          ),
+          source: 'book.json',
+        );
+      } else if (book.lessons.isNotEmpty) {
+        if (mounted) setState(() => _aligning = true);
+      }
     } catch (error) {
       if (!mounted) return;
       setState(() {
@@ -131,39 +167,36 @@ class _K12TextbookStudyScreenState
     }
   }
 
-  Future<void> _alignAudioToPdf(K12TextbookMedia book) async {
-    final String pdfUrl = book.pdfUrl.trim();
-    final Uri? uri = Uri.tryParse(pdfUrl);
-    if (uri == null || book.lessons.isEmpty) return;
+  Future<void> _alignFromViewerDocument(PdfDocument doc) async {
+    final K12TextbookMedia? book = _book;
+    if (book == null || book.lessons.isEmpty) return;
+    // Already have a rich server map — keep it.
+    if (!_sync.isEmpty && book.pageToSeq.isNotEmpty) return;
     if (mounted) setState(() => _aligning = true);
     try {
-      final PdfDocument doc = await PdfDocument.openUri(uri);
-      try {
-        final List<String> texts = <String>[];
-        for (final PdfPage page in doc.pages) {
-          final PdfPageRawText? raw = await page.loadText();
-          texts.add(raw?.fullText ?? '');
-        }
-        final K12PdfAudioSyncMap sync = buildK12PdfAudioSyncMap(
-          lessons: book.lessons,
-          pageTexts: texts,
-        );
-        if (!mounted) return;
-        setState(() {
-          _sync = sync;
-          _aligning = false;
-        });
-        if (_followPages && !sync.isEmpty) {
-          final int page = _pdfController.pageNumber ?? 1;
-          final int? seq = sync.seqForPage(page);
-          final K12TextbookLesson? lesson =
-              seq == null ? null : _lessonBySeq(seq);
-          if (lesson != null) {
-            unawaited(_play(lesson, fromPageSync: true));
-          }
-        }
-      } finally {
-        unawaited(doc.dispose());
+      // Instant proportional map so flip-to-play works while OCR text loads.
+      final K12PdfAudioSyncMap quick = buildK12PdfAudioSyncMap(
+        lessons: book.lessons,
+        pageTexts: List<String>.filled(doc.pages.length, ''),
+      );
+      if (!mounted) return;
+      if (_sync.isEmpty && !quick.isEmpty) {
+        _applySync(quick, source: 'proportional');
+      }
+      final List<String> texts = <String>[];
+      for (final PdfPage page in doc.pages) {
+        final PdfPageRawText? raw = await page.loadText();
+        texts.add(raw?.fullText ?? '');
+      }
+      final K12PdfAudioSyncMap sync = buildK12PdfAudioSyncMap(
+        lessons: book.lessons,
+        pageTexts: texts,
+      );
+      if (!mounted) return;
+      if (!sync.isEmpty) {
+        _applySync(sync, source: 'viewer-text');
+      } else if (mounted) {
+        setState(() => _aligning = false);
       }
     } catch (_) {
       if (mounted) setState(() => _aligning = false);
@@ -299,12 +332,10 @@ class _K12TextbookStudyScreenState
             IconButton(
               tooltip: _followPages ? '翻页跟读：开' : '翻页跟读：关',
               onPressed: () {
-                setState(() => _followPages = !_followPages);
-                if (_followPages) {
-                  final int? seq = _sync.seqForPage(_pageNumber);
-                  final K12TextbookLesson? lesson =
-                      seq == null ? null : _lessonBySeq(seq);
-                  if (lesson != null) unawaited(_play(lesson, fromPageSync: true));
+                final bool next = !_followPages;
+                setState(() => _followPages = next);
+                if (next) {
+                  unawaited(_playForPage(_pageNumber));
                 }
               },
               icon: Icon(
@@ -412,6 +443,16 @@ class _K12TextbookStudyScreenState
                     params: PdfViewerParams(
                       backgroundColor: AppDesignTokens.softWhite,
                       onPageChanged: _onPageChanged,
+                      onViewerReady: (PdfDocument document, PdfViewerController _) {
+                        // Align against the same document the viewer already
+                        // downloaded — do not open a second OSS PDF copy.
+                        Future<void>.microtask(() {
+                          if (!mounted) return;
+                          final int page = _pdfController.pageNumber ?? _pageNumber;
+                          _pageNumber = page;
+                          unawaited(_alignFromViewerDocument(document));
+                        });
+                      },
                       loadingBannerBuilder:
                           (
                             BuildContext context,

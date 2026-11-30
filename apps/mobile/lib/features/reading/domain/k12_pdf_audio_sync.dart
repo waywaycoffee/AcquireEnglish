@@ -143,6 +143,7 @@ K12PdfAudioSyncMap _proportionalFallback(List<K12TextbookLesson> lessons, int pa
         (start + ((i * usable) / ordered.length).floor()).clamp(1, pageCount);
     seqToStart[ordered[i].seq] = page;
   }
+  final int firstSeq = ordered.first.seq;
   for (int p = 1; p <= pageCount; p++) {
     int? bestSeq;
     int bestStart = -1;
@@ -152,7 +153,9 @@ K12PdfAudioSyncMap _proportionalFallback(List<K12TextbookLesson> lessons, int pa
         bestSeq = e.key;
       }
     }
-    if (bestSeq != null) pageToSeq[p] = bestSeq;
+    // Front matter before the first activity still maps to lesson 1 so
+    // opening the PDF can autoplay instead of staying silent.
+    pageToSeq[p] = bestSeq ?? firstSeq;
   }
   return K12PdfAudioSyncMap(
     pageToSeq: Map<int, int>.unmodifiable(pageToSeq),
@@ -256,6 +259,16 @@ K12PdfAudioSyncMap buildK12PdfAudioSyncMap({
   }
 
   final Map<int, int> pageToSeq = <int, int>{};
+  final int? firstUnitStart = ranges.isEmpty
+      ? null
+      : ranges.values.map(((int, int) r) => r.$1).reduce(
+            (int a, int b) => a < b ? a : b,
+          );
+  final int? firstLessonSeq = lessons.isEmpty
+      ? null
+      : lessons
+          .map((K12TextbookLesson l) => l.seq)
+          .reduce((int a, int b) => a < b ? a : b);
   for (int p = 1; p <= pageCount; p++) {
     int? unit;
     for (final MapEntry<int, (int start, int end)> e in ranges.entries) {
@@ -264,7 +277,14 @@ K12PdfAudioSyncMap buildK12PdfAudioSyncMap({
         break;
       }
     }
-    if (unit == null) continue;
+    if (unit == null) {
+      if (firstLessonSeq != null &&
+          firstUnitStart != null &&
+          p < firstUnitStart) {
+        pageToSeq[p] = firstLessonSeq;
+      }
+      continue;
+    }
     final int unitId = unit;
     final List<MapEntry<int, int>> pool = seqToStart.entries
         .where(
