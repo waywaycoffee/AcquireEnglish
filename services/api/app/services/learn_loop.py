@@ -525,6 +525,50 @@ async def touch_tutor_session(
     }
 
 
+async def tutor_deeptutor_upstream_id(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str,
+) -> str:
+    row = (
+        await db.execute(
+            select(TutorSessionRow).where(
+                TutorSessionRow.session_id == session_id,
+                TutorSessionRow.user_id == user_id,
+            )
+        )
+    ).scalar_one_or_none()
+    if row is None:
+        return ""
+    try:
+        meta = json.loads(row.meta_json or "{}")
+    except json.JSONDecodeError:
+        return ""
+    if not isinstance(meta, dict):
+        return ""
+    return str(meta.get("deeptutor_upstream_session_id") or "").strip()
+
+
+async def persist_tutor_deeptutor_upstream(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str,
+    upstream_session_id: str,
+) -> None:
+    upstream_session_id = (upstream_session_id or "").strip()
+    if not upstream_session_id:
+        return
+    await touch_tutor_session(
+        db,
+        user_id=user_id,
+        session_id=session_id,
+        turns_delta=0,
+        meta_patch={"deeptutor_upstream_session_id": upstream_session_id},
+    )
+
+
 async def save_quiz_item(
     db: AsyncSession,
     *,

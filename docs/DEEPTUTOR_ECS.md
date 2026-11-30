@@ -1,0 +1,27 @@
+# DeepTutor on ECS (orchestration only)
+
+Production **vendor / model keys** for DeepTutor live on the **5060 Ti sidecar** (`tools/deeptutor/.env`), not in the App or git.
+
+## Wiring
+
+| Layer | Responsibility |
+|-------|----------------|
+| Flutter App | `LearnLoopClient.askTutor` → ECS only |
+| Guangzhou ECS API | `services/api/app/services/deeptutor.py` WebSocket client |
+| 5060 Ti | `deeptutor serve` (`tools/deeptutor/start.ps1`) |
+
+```env
+# services/api/.env
+DEEPTUTOR_WS_URL=ws://100.115.252.55:8765/ws
+```
+
+Tailscale/LAN must allow ECS → GPU box on the chosen port.
+
+## Behaviour
+
+- **Ask**: protocol `2.0`, `start_turn`, capability `chat` or `immersive_reading` when passage/subtitle context is sent.
+- **Quiz**: `POST /api/learn-loop/tutor/quiz/generate` → `ask_questions`, items saved via existing quiz-items store.
+- **FSRS**: `tutor_word_marked` / `tutor_quiz_answered` events only — App FSRS scheduler unchanged.
+- **Fallback**: no `DEEPTUTOR_WS_URL` → ask uses ECS DeepSeek; quiz route returns 503.
+
+See `tools/deeptutor/README.md` for local install and smoke tests.

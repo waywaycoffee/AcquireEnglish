@@ -70,6 +70,33 @@ class TutorAskIn(BaseModel):
     material_id: str = Field(default="", max_length=120)
     material_type: str = Field(default="", max_length=40)
     history: list[dict[str, str]] = Field(default_factory=list)
+    context_passage: str = Field(default="", max_length=8000)
+    context_excerpt: str = Field(default="", max_length=4000)
+    timed_media_id: str = Field(default="", max_length=120)
+    time_seconds: float | None = Field(default=None, ge=0)
+
+
+class TutorQuizGenerateIn(BaseModel):
+    session_id: str = Field(default="", max_length=64)
+    material_id: str = Field(default="", max_length=120)
+    material_type: str = Field(default="", max_length=40)
+    passage: str = Field(default="", max_length=8000)
+    count: int = Field(default=3, ge=1, le=8)
+
+
+class TutorWordMarkIn(BaseModel):
+    word: str = Field(..., min_length=1, max_length=80)
+    session_id: str = Field(default="", max_length=64)
+    material_id: str = Field(default="", max_length=120)
+    hard: bool = True
+    score: float | None = Field(default=None, ge=0, le=100)
+
+
+class TutorQuizAnswerIn(BaseModel):
+    item_id: str = Field(..., min_length=1, max_length=64)
+    correct: bool
+    lemma: str = Field(default="", max_length=80)
+    material_id: str = Field(default="", max_length=120)
 
 
 class CurriculumChatIn(BaseModel):
@@ -321,14 +348,56 @@ async def tutor_ask(
             content = str(row.get("content") or "").strip()
             if role in {"user", "assistant"} and content:
                 messages.append({"role": role, "content": content[:1500]})
+        excerpt = (body.context_excerpt or body.context_passage or "").strip()
+        if excerpt and not any(excerpt in m.get("content", "") for m in messages):
+            messages.insert(
+                1,
+                {
+                    "role": "system",
+                    "content": f"Learner context excerpt:\n{excerpt[:3500]}",
+                },
+            )
         messages.append({"role": "user", "content": message[:2000]})
         if tutor_endpoint:
+            upstream = ""
+            if session_id:
+                upstream = await loop.tutor_deeptutor_upstream_id(
+                    db, user_id=int(user.id), session_id=session_id
+                )
+            use_immersive = bool(excerpt or body.context_passage.strip())
+            viewport: dict[str, Any] | None = None
+            if excerpt:
+                viewport = {"selection": excerpt[:4000]}
+            if body.time_seconds is not None:
+                viewport = dict(viewport or {})
+                viewport["time_seconds"] = float(body.time_seconds)
+            capability = "immersive_reading" if use_immersive else "chat"
+            workspace_mode = "immersive_reading" if use_immersive else None
+            reading_id = (
+                (body.timed_media_id or body.material_id or "").strip() or None
+            )
             try:
-                reply = await deeptutor.ask(tutor_endpoint, messages)
+                turn = await deeptutor.ask(
+                    tutor_endpoint,
+                    messages,
+                    upstream_session_id=upstream or None,
+                    capability=capability,
+                    workspace_mode=workspace_mode,
+                    reading_material_id=reading_id,
+                    reading_viewport=viewport,
+                )
+                reply = turn.text
+                if turn.upstream_session_id and session_id:
+                    await loop.persist_tutor_deeptutor_upstream(
+                        db,
+                        user_id=int(user.id),
+                        session_id=session_id,
+                        upstream_session_id=turn.upstream_session_id,
+                    )
             except deeptutor.DeepTutorUnavailable as exc:
                 raise HTTPException(503, "DeepTutor 暂时无法答疑，请稍后重试") from exc
             source = "deeptutor"
-            model = "deeptutor/chat"
+            model = f"deeptutor/{capability}"
         else:
             try:
                 async with httpx.AsyncClient(timeout=45.0) as client:
@@ -399,6 +468,135 @@ async def tutor_ask(
         "material_id": body.material_id,
         "material_type": body.material_type,
     }
+
+
+@router.post("/tutor/quiz/generate")
+async def tutor_quiz_generate(
+    body: TutorQuizGenerateIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    passage = (body.passage or "").strip()
+    if not passage:
+        raise HTTPException(400, "请提供 passage 或素材文本")
+    try:
+        tutor_endpoint = deeptutor.require_endpoint()
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    session_id = (body.session_id or "").strip()
+    upstream = ""
+    if session_id:
+        upstream = await loop.tutor_deeptutor_upstream_id(
+            db, user_id=int(user.id), session_id=session_id
+        )
+
+    try:
+        parsed, turn = await deeptutor.generate_quiz_items(
+            tutor_endpoint,
+            material_id=(body.material_id or "").strip(),
+            passage=passage,
+            count=body.count,
+            upstream_session_id=upstream or None,
+        )
+    except deeptutor.DeepTutorUnavailable as exc:
+        raise HTTPException(503, "DeepTutor 出题暂不可用，请稍后重试") from exc
+
+    if session_id and turn.upstream_session_id:
+        await loop.persist_tutor_deeptutor_upstream(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            upstream_session_id=turn.upstream_session_id,
+        )
+
+    saved: list[dict[str, Any]] = []
+    for row in parsed[: body.count]:
+        item = await loop.save_quiz_item(
+            db,
+            user_id=int(user.id),
+            source_material_id=(body.material_id or "")[:120],
+            item_type=str(row.get("item_type") or "mcq"),
+            stem=str(row.get("stem") or ""),
+            answer=str(row.get("answer") or ""),
+            level=str(row.get("level") or ""),
+            payload={
+                **(row.get("payload") if isinstance(row.get("payload"), dict) else {}),
+                "source": "deeptutor",
+                "capability": "ask_questions",
+            },
+        )
+        await loop.ingest_event(
+            db,
+            user_id=int(user.id),
+            module="tutor",
+            event_type="tutor_quiz_generated",
+            payload={
+                "item_id": item["item_id"],
+                "material_id": body.material_id,
+                "item_type": row.get("item_type"),
+                "source": "deeptutor",
+            },
+            event_id=f"quiz_{item['item_id']}",
+        )
+        saved.append({**item, "stem": row.get("stem"), "answer": row.get("answer"), "payload": row.get("payload")})
+
+    return {
+        "items": saved,
+        "count": len(saved),
+        "source": "deeptutor",
+        "session_id": session_id,
+    }
+
+
+@router.post("/tutor/mark-hard")
+async def tutor_mark_hard(
+    body: TutorWordMarkIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    word = body.word.strip()
+    if not word:
+        raise HTTPException(400, "word 不能为空")
+    score = float(body.score if body.score is not None else (35 if body.hard else 85))
+    event = await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_word_marked",
+        payload={
+            "word": word,
+            "lemma": word,
+            "material_id": body.material_id,
+            "session_id": body.session_id,
+            "score": score,
+            "hard": body.hard,
+        },
+    )
+    return event
+
+
+@router.post("/tutor/quiz/answer")
+async def tutor_quiz_answer(
+    body: TutorQuizAnswerIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    lemma = (body.lemma or body.material_id or "").strip()
+    event = await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_quiz_answered",
+        payload={
+            "item_id": body.item_id,
+            "correct": body.correct,
+            "lemma": lemma,
+            "material_id": body.material_id,
+        },
+        event_id=f"tutor_quiz_{body.item_id}_{int(body.correct)}",
+    )
+    return event
 
 
 # ---------- Curriculum mode (6-state FSM from tools/aitutor) ----------

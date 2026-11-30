@@ -131,6 +131,10 @@ class LearnLoopClient {
     String materialId = '',
     String materialType = '',
     List<Map<String, String>> history = const <Map<String, String>>[],
+    String contextPassage = '',
+    String contextExcerpt = '',
+    String timedMediaId = '',
+    double? timeSeconds,
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
@@ -140,11 +144,60 @@ class LearnLoopClient {
         if (materialId.isNotEmpty) 'material_id': materialId,
         if (materialType.isNotEmpty) 'material_type': materialType,
         if (history.isNotEmpty) 'history': history,
+        if (contextPassage.isNotEmpty) 'context_passage': contextPassage,
+        if (contextExcerpt.isNotEmpty) 'context_excerpt': contextExcerpt,
+        if (timedMediaId.isNotEmpty) 'timed_media_id': timedMediaId,
+        if (timeSeconds != null) 'time_seconds': timeSeconds,
       },
       options: Options(
         headers: _headers,
         receiveTimeout: const Duration(seconds: 55),
       ),
+    );
+    return _asMap(response.data);
+  }
+
+  /// DeepTutor ask_questions → persisted quiz bank on ECS.
+  Future<Map<String, dynamic>> generateTutorQuiz({
+    String sessionId = '',
+    String materialId = '',
+    String materialType = '',
+    required String passage,
+    int count = 3,
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/tutor/quiz/generate')
+          .toString(),
+      data: <String, Object?>{
+        'passage': passage,
+        'count': count,
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (materialType.isNotEmpty) 'material_type': materialType,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> markTutorHardWord({
+    required String word,
+    String sessionId = '',
+    String materialId = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/mark-hard').toString(),
+      data: <String, Object?>{
+        'word': word,
+        'hard': true,
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+      },
+      options: Options(headers: _headers),
     );
     return _asMap(response.data);
   }

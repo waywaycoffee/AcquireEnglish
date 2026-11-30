@@ -180,7 +180,16 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       final String sid = '${res['session_id'] ?? ''}'.trim();
       if (sid.isNotEmpty) _tutorSessionId = sid;
       if (!mounted) return;
+      final String source = '${res['source'] ?? ''}'.trim();
       setState(() {
+        if (source == 'deeptutor') {
+          _turns.add(
+            const _ChatTurn(
+              role: 'system',
+              text: '本轮由 DeepTutor 引擎作答',
+            ),
+          );
+        }
         _turns.add(
           _ChatTurn(
             role: 'assistant',
@@ -223,6 +232,54 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         );
       }
     });
+    _scrollToEnd();
+  }
+
+  Future<void> _generateQuiz() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final String passage =
+        'Material: ${_focus.materialId} (${_focus.materialType}). '
+        '${_focus.subtitle}\n${_focus.focusLine}';
+    try {
+      final Map<String, dynamic> res = await _loop().generateTutorQuiz(
+        sessionId: _tutorSessionId ?? '',
+        materialId: _focus.materialId,
+        materialType: _focus.materialType,
+        passage: passage,
+        count: 3,
+      );
+      final List<dynamic> items =
+          (res['items'] as List<dynamic>?) ?? const <dynamic>[];
+      if (!mounted) return;
+      final StringBuffer buf = StringBuffer('根据当前焦点出了 ${items.length} 道题：\n');
+      var i = 0;
+      for (final dynamic raw in items) {
+        if (raw is! Map) continue;
+        i += 1;
+        final String stem = '${raw['stem'] ?? ''}'.trim();
+        if (stem.isEmpty) continue;
+        buf.writeln('$i. $stem');
+      }
+      if (i == 0) {
+        buf.write('出题服务暂不可用，请稍后再试。');
+      }
+      setState(() {
+        _turns.add(_ChatTurn(role: 'assistant', text: buf.toString().trim()));
+        _busy = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '出题需要服务器连接 DeepTutor，当前暂不可用。',
+          ),
+        );
+        _busy = false;
+      });
+    }
     _scrollToEnd();
   }
 
@@ -389,6 +446,14 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       accent: true,
                       onTap: () =>
                           unawaited(context.push('/ai-tutor/curriculum')),
+                    ),
+                    _Pill(
+                      label: '出几道题',
+                      selected: false,
+                      onTap: () {
+                        if (_busy) return;
+                        unawaited(_generateQuiz());
+                      },
                     ),
                   ],
                 ),

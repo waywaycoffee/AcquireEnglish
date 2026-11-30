@@ -165,10 +165,15 @@ async def test_basic_lesson_uses_local_generator_when_configured(monkeypatch):
 async def test_tutor_ask_routes_to_configured_engine(monkeypatch):
     monkeypatch.setattr(deeptutor, "endpoint", lambda: "ws://test/tutor")
 
-    async def respond(url, messages):
+    async def respond(url, messages, **_kwargs):
         assert url == "ws://test/tutor"
         assert messages[-1]["content"] == "请解释这个句子"
-        return "这是一个简单句。"
+        return deeptutor.TurnResult(
+            text="这是一个简单句。",
+            upstream_session_id="sess_mock",
+            capability="chat",
+            status="completed",
+        )
 
     monkeypatch.setattr(deeptutor, "ask", respond)
     async with AsyncClient(
