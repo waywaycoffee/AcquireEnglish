@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 37,
+  "title": "Making a bookcase",
+  "titleZh": "做书架",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "cezdI",
+      "cn": "丹:你干得真辛苦.乔治。"
+    },
+    {
+      "id": "1",
+      "en": "IBMM",
+      "cn": "你在干什么呢?"
+    },
+    {
+      "id": "2",
+      "en": "You're working hard, George.",
+      "cn": "乔治:我正在做书架O"
+    },
+    {
+      "id": "3",
+      "en": "What are you doing?",
+      "cn": "乔治:请把那把锤子拿给我,丹0"
+    },
+    {
+      "id": "4",
+      "en": "I'm making a bookcase.",
+      "cn": "丹:哪一把?是这把叫?"
+    },
+    {
+      "id": "5",
+      "en": "Give me that hammer please, Dan.",
+      "cn": "乔治:不:不是那把。"
+    },
+    {
+      "id": "6",
+      "en": "Which hammer?",
+      "cn": "是那把大的。"
+    },
+    {
+      "id": "7",
+      "en": "This one?",
+      "cn": "丹:给你。"
+    },
+    {
+      "id": "8",
+      "en": "No, not that one.",
+      "cn": "乔治:谢谢、丹。"
+    },
+    {
+      "id": "9",
+      "en": "The big one.",
+      "cn": "丹:你现在打算干什么,乔治?"
+    },
+    {
+      "id": "10",
+      "en": "Here you are.",
+      "cn": "乔治:我打算把它漆一卜0"
+    },
+    {
+      "id": "11",
+      "en": "Thanks, Dan.",
+      "cn": "丹:你打算把它漆成什么颜色?"
+    },
+    {
+      "id": "12",
+      "en": "What are you going to do now, George?",
+      "cn": "乔治:我想漆成粉红色C"
+    },
+    {
+      "id": "13",
+      "en": "rm going to paint it.",
+      "cn": "丹:粉红色!"
+    },
+    {
+      "id": "14",
+      "en": "What colour are you going to paint it?",
+      "cn": "乔治:这个书架不是为我做的,是为我的女儿苏珊做的。"
+    },
+    {
+      "id": "15",
+      "en": "I'm going to paint it pink.",
+      "cn": "粉红色是她最喜欢的颜色。"
+    },
+    {
+      "id": "16",
+      "en": "Pink!",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "This bookcase isn't for me.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Ifs for my daughter, Susan.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Pink's her favourite colour.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

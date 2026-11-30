@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 116,
+  "title": "Every, nos any and some",
+  "titleZh": "每一、无、若干和一些",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Is there anybody at home?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "C Rewrite these sentences. 模仿例句改写以下句子",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Example:",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "They're all watching television.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "They're all looking out of the window.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "They're all hurrying to work.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Answer these questions. 模仿例句回答以下问题。",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Example:",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Have you got anything to wear? 一N®, 9 (pl cuufiki^ ta 丁呢神 M",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "What about Penny ? — Ske k 祕",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Have you got anything to eat? What about Sam?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Have you got anything to do? What about the children?",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Have you got anything to drink? What about Jane?",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Have you got anything to read? What about Alan?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

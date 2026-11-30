@@ -1,7 +1,8 @@
 import '../../exam/domain/exam_registry.dart';
+import 'nce_textbook_catalog.dart';
 
-/// K12 English textbook shelf metadata only — no copyrighted book bodies.
-enum K12TextbookStage { primary, junior, senior }
+/// K12 + 自学教材 shelf metadata only — no copyrighted book bodies.
+enum K12TextbookStage { primary, junior, senior, curriculum }
 
 class K12TextbookEntry {
   const K12TextbookEntry({
@@ -45,18 +46,30 @@ class K12TextbookEntry {
       ..writeln('Volume: $volume')
       ..writeln('Publisher: $publisher')
       ..writeln('Grade shelf: $gradeId')
-      ..writeln()
-      ..writeln(
-        'This shelf entry is a catalog placeholder. Acquire English does not '
-        'ship commercial textbook scans. Import a text, EPUB, or PDF you are '
-        'allowed to use (school license, personal purchase, or official '
-        'platform export), then open it from your reading library.',
-      )
-      ..writeln()
-      ..writeln(
-        '本页仅为年级教材目录占位，不含受版权保护的教材正文。'
-        '请导入你有权使用的 TXT / EPUB / PDF 后，在阅读书架中打开学习。',
-      );
+      ..writeln();
+    if (isNceTextbookCatalogId(id)) {
+      buf
+        ..writeln(kNceAuthorizedNotice)
+        ..writeln()
+        ..writeln(
+          'Open this cover to browse Unit / Lesson outlines, open authorized '
+          'lesson text in the sentence player, and jump to linked vocab books. '
+          'Lesson audio streams from OSS when uploaded (never bundled in the APK).',
+        );
+    } else {
+      buf
+        ..writeln(
+          'This shelf entry is a catalog placeholder. Acquire English does not '
+          'ship commercial textbook scans. Import a text, EPUB, or PDF you are '
+          'allowed to use (school license, personal purchase, or official '
+          'platform export), then open it from your reading library.',
+        )
+        ..writeln()
+        ..writeln(
+          '本页仅为年级教材目录占位，不含受版权保护的教材正文。'
+          '请导入你有权使用的 TXT / EPUB / PDF 后，在阅读书架中打开学习。',
+        );
+    }
     return buf.toString();
   }
 }
@@ -65,9 +78,13 @@ String k12TextbookStageLabel(K12TextbookStage stage) => switch (stage) {
   K12TextbookStage.primary => '小学',
   K12TextbookStage.junior => '初中',
   K12TextbookStage.senior => '高中',
+  K12TextbookStage.curriculum => '新概念',
 };
 
 K12TextbookStage? k12TextbookStageForGradeId(String gradeId) {
+  if (gradeId == 'nce' || gradeId.startsWith('nce')) {
+    return K12TextbookStage.curriculum;
+  }
   if (gradeId.startsWith('k12_g')) return K12TextbookStage.primary;
   if (gradeId.startsWith('k12_j') || gradeId == 'zhongkao') {
     return K12TextbookStage.junior;
@@ -78,6 +95,17 @@ K12TextbookStage? k12TextbookStageForGradeId(String gradeId) {
   return null;
 }
 
+/// Virtual grade chip for the 新概念 curriculum shelf (not a K12 exam family).
+const ExamFamily kNceTextbookGradeFamily = ExamFamily(
+  id: 'nce',
+  label: '新概念英语',
+  track: ExamTrack.k12,
+  defaultCefr: 'A2',
+  targetHint: '全四册自学教材',
+  skills: <String>['vocab', 'reading', 'listening', 'speaking'],
+  syllabusExamTags: <String>['NCE', 'NCE1', 'NCE2', 'NCE3', 'NCE4'],
+);
+
 List<ExamFamily> k12TextbookGradesForStage(K12TextbookStage stage) =>
     switch (stage) {
       K12TextbookStage.primary => k12FamiliesPrimary(),
@@ -87,6 +115,9 @@ List<ExamFamily> k12TextbookGradesForStage(K12TextbookStage stage) =>
       K12TextbookStage.senior => k12FamiliesSenior()
           .where((ExamFamily f) => f.id != 'gaokao')
           .toList(growable: false),
+      K12TextbookStage.curriculum => const <ExamFamily>[
+          kNceTextbookGradeFamily,
+        ],
     };
 
 List<K12TextbookEntry> k12TextbooksForGrade(String gradeId) => kK12TextbookCatalog
@@ -181,6 +212,8 @@ List<K12TextbookEntry> _volumes({
 
 /// Popular edition catalog for the grade bookshelf (metadata only).
 final List<K12TextbookEntry> kK12TextbookCatalog = <K12TextbookEntry>[
+  // —— 新概念英语全四册（自学教材）——
+  ...kNceTextbookShelfEntries(),
   // —— 小学 ——
   ..._primaryEdition(
     editionKey: 'pep-y1',

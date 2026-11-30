@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 24,
+  "title": "It could be worse",
+  "titleZh": "不幸中之万幸",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "entered the hotel manager's office and sat down.",
+      "cn": "我走进饭店经理的办公室,坐了下来。"
+    },
+    {
+      "id": "1",
+      "en": "I had just lost £50 and I felt very upset.",
+      "cn": "我刚刚丢了 50英镑,感到非常烦恼。"
+    },
+    {
+      "id": "2",
+      "en": "‘I left the money in my room/ I said, land it's not there now.' The manager was sympathetic, but he could do nothing.",
+      "cn": "“我把钱放在房间里;我说, “可现在没有了。"
+    },
+    {
+      "id": "3",
+      "en": "'Everyone's losing money these days,' he said.",
+      "cn": "”经理深表同情,但却无能为力。"
+    },
+    {
+      "id": "4",
+      "en": "He started 5 to complain about this wicked world but was interrupted by a knock at the door.",
+      "cn": "“现在大家都在丢钱,”他说。"
+    },
+    {
+      "id": "5",
+      "en": "A girl came in and put an envelope on his desk.",
+      "cn": "他开始抱怨起这个邪恶的 世道来,却被一阵敲门声打断了。"
+    },
+    {
+      "id": "6",
+      "en": "It contained £50.",
+      "cn": "一个姑娘走了进来,把一个信封放在了他桌上。"
+    },
+    {
+      "id": "7",
+      "en": "'I found this outside this gentleman's room/ she said.",
+      "cn": "它里面装着50英镑。"
+    },
+    {
+      "id": "8",
+      "en": "'Well,' I said to the manager, 'there is still some honesty in this world!5",
+      "cn": "“这 是我在这位先生的房门外捡到的她说。"
+    }
+  ],
+  "source": "student_docx"
+}

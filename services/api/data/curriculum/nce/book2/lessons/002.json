@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 2,
+  "title": "Breakfast or lunch?",
+  "titleZh": "早餐还是午餐?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "It was Sunday.",
+      "cn": "那是个星期天,而在星期天我是从来不早起的,有时我要一直躺到吃午饭的时候o上个星期天,我起得很 晚。"
+    },
+    {
+      "id": "1",
+      "en": "I never get up early on Sundays.",
+      "cn": "我望望窗外,外面一片昏暗。"
+    },
+    {
+      "id": "2",
+      "en": "I sometimes stay in bed until lunchtime.",
+      "cn": "“鬼天气! ”我想,“又下雨了。"
+    },
+    {
+      "id": "3",
+      "en": "Last Sunday I got up very late.",
+      "cn": "”正在这时,电话铃响了。"
+    },
+    {
+      "id": "4",
+      "en": "I looked out of the window.",
+      "cn": "是我姑母露西打 来的。"
+    },
+    {
+      "id": "5",
+      "en": "It was dark outside. 4What a day!' I thought.",
+      "cn": "“我刚下火车,”她说,“我这就来看你。"
+    },
+    {
+      "id": "6",
+      "en": "It's raining again/ Just then, the telephone rang.",
+      "cn": "”"
+    },
+    {
+      "id": "7",
+      "en": "It was my aunt 5 Lucy.",
+      "cn": "“但我还在吃早饭,”我说°"
+    },
+    {
+      "id": "8",
+      "en": "'I've just arrived by train/ she said.",
+      "cn": "“你在干什么?”她问道。"
+    },
+    {
+      "id": "9",
+      "en": "'I'm coming to see",
+      "cn": "“我正在吃早饭,”我又说了一遍。"
+    },
+    {
+      "id": "10",
+      "en": "you/",
+      "cn": "“天啊她说,“你总是起得这么晚吗?现在已经1点钟了!”"
+    },
+    {
+      "id": "11",
+      "en": "'But I'm still having breakfast/ I said.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "'What are you doing?5 she asked.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "'I'm having breakfast/ I repeated.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "'Dear me/ she said.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "'Do you always get up so late?",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "It's one o'clock!'",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

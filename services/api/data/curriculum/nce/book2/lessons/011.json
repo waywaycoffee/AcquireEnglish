@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 11,
+  "title": "One good turn deserves another",
+  "titleZh": "礼尚往来",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I was having dinner at a restaurant when Tony Steele came in.",
+      "cn": "我正在一家饭馆吃饭,托尼•斯蒂尔走了进来。"
+    },
+    {
+      "id": "1",
+      "en": "Tony worked in a lawyer's office years ago, but he is now working at a bank.",
+      "cn": "托尼曾在一家律师事务所工作,而现在正在一家银行上班0 他的薪水很高,但他却总是向朋友借钱,并且从来不还。"
+    },
+    {
+      "id": "2",
+      "en": "He gets a good salary, but he always borrows money from his friends and never pays it back.",
+      "cn": "托尼看见了我,就走过来和我坐到一张桌子前o他从未 向我借过钱o当他吃饭时,我提出向他借20英镑o令我惊奇的是,他立刻把钱给了我。"
+    },
+    {
+      "id": "3",
+      "en": "Tony saw me and came and sat at the 5 same table.",
+      "cn": "“我还从未向你借过钱,” 托尼说道,“所以现在你可以替我付饭钱了!”"
+    },
+    {
+      "id": "4",
+      "en": "He has never borrowed money from me.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "While he was eating, I asked him to lend me twenty pounds.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "To my surprise, he gave me the money immediately. 1 have never borrowed any money from you/ Tony said, 'so now you can pay for my dinner!*",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

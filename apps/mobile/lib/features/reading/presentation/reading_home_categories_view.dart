@@ -13,6 +13,7 @@ import '../data/reading_cover_cache.dart';
 import '../data/reading_home_taxonomy.dart';
 import '../data/reading_iplus1.dart';
 import '../data/reading_slice_store.dart';
+import '../domain/nce_textbook_catalog.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
 import 'reading_catalog_provider.dart';
@@ -635,13 +636,70 @@ class _ReadingHomeCategoriesViewState
         onMore: () =>
             _openFolder(ReadingCatalogKind.lit2go, 'lit2go:root', 'Lit2Go'),
       ),
-      // 9 · K12 教材精选
+      // 9 · K12 教材精选 + 新概念全四册
       _railHeader(ReadingDiscoverRail.k12),
       const SizedBox(height: 10),
       _linkTile(
         '人教 / 北师大 / 译林等课次音频教材。点这里按年级浏览。',
         () => context.push('/reading/textbooks'),
         key: const Key('reading-discover-k12'),
+      ),
+      const SizedBox(height: 12),
+      _SectionHeader(
+        title: '新概念英语全四册',
+        onMore: () => context.push(
+          '/reading/textbooks?stage=curriculum&grade=nce',
+        ),
+      ),
+      const SizedBox(height: 10),
+      SizedBox(
+        height: 176,
+        child: ListView.separated(
+          key: const Key('reading-discover-nce'),
+          scrollDirection: Axis.horizontal,
+          itemCount: kNceTextbookBooks.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 12),
+          itemBuilder: (BuildContext context, int index) {
+            final NceTextbookBook book = kNceTextbookBooks[index];
+            return SizedBox(
+              width: 118,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => context.push(
+                    '/reading/textbooks/nce/${book.bookNumber}',
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: ReadingBookCover(
+                          standing: false,
+                          title: book.titleZh,
+                          level: book.level,
+                          paletteIndex: book.bookNumber + 1,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        book.titleZh,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ),
       _catalogSection(
         title: 'OpenStax 教材',

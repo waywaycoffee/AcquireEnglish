@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 56,
+  "title": "Faster than sound!",
+  "titleZh": "比声音还快!",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Once a year, a race is held for old cars.",
+      "cn": "旧式汽车的比赛每年举行一次O去年有很多汽车参加了这项比赛。"
+    },
+    {
+      "id": "1",
+      "en": "A lot of cars entered for this race last year and there was a great deal of excitement just before it began.",
+      "cn": "比赛开始之前,人们异常激动。"
+    },
+    {
+      "id": "2",
+      "en": "One of the most handsome cars was a Rolls-Royce Silver Ghost.",
+      "cn": "最漂亮 的汽车之一是罗尔斯一罗伊斯生产的银鬼汽车,而最不寻常的一辆则要属只有3只轮子的奔驰牌汽车了。"
+    },
+    {
+      "id": "3",
+      "en": "The most unusual car was a Benz which had only three 5 wheels.",
+      "cn": "该车 造r- 1885年,是参赛车中最老的一辆。"
+    },
+    {
+      "id": "4",
+      "en": "Built in 1885, it was the oldest car taking part.",
+      "cn": "在好一阵喧闹的爆炸声之后,比赛开始了 o很多汽车在途中就抛了锚, 而有些驾驶员花在汽车底下的时间比坐在汽车里面的时间还长。"
+    },
+    {
+      "id": "5",
+      "en": "After a great",
+      "cn": "然而还是有几辆汽车跑完了全程。"
+    },
+    {
+      "id": "6",
+      "en": "many loud explosions, the race began.",
+      "cn": "获胜的那辆 乍达到了时速40英里——远远超过任何对手;它在接近终点时,冲下了山坡,驾驶员费了好大劲才把车停下 來c这次比赛使毎个人都挺开心。"
+    },
+    {
+      "id": "7",
+      "en": "Many of the cars broke down on the course and some drivers spent more time under their cars than in them!",
+      "cn": "它虽然与现代汽车比赛大不相同,但激动人心的程度并不亚于现代汽车大赛O"
+    },
+    {
+      "id": "8",
+      "en": "A few cars, however, completed the race.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "The win-",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "ning car reached a speed of forty miles an hour — much faster than any of its rivals.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "It sped downhill at the",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "10 end of the race and its driver had a lot of trouble trying to stop it.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "The race gave everyone a great deal of",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "pleasure.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "It was very different from modern car races but no less exciting.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

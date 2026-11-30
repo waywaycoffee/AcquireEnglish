@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 29,
+  "title": "Come in, Amy.",
+  "titleZh": "进来,艾米。",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Come in, Amy.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Shut the door, please.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "This bedroom's very untidy.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "What must I do, Mrs. Jones?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Open the window and air the room.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": ", Then put these clothes in the wardrobe.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Then make the bed.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Dust the dressing table.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Then sweep the floor.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 105,
+  "title": "Full of mistakes",
+  "titleZh": "错误百出",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where's Sandra, Bob?",
+      "cn": "老 板:鲍勃:桑德拉在哪儿?我要找她。"
+    },
+    {
+      "id": "1",
+      "en": "I want her.",
+      "cn": "鲍勃:您要同她谈话吗?"
+    },
+    {
+      "id": "2",
+      "en": "Do you want to speak to her?",
+      "cn": "老板:是的,我要她到我的办公室来。"
+    },
+    {
+      "id": "3",
+      "en": "Yes, I do.",
+      "cn": "叫她马上就来。"
+    },
+    {
+      "id": "4",
+      "en": "I want her to come to my office.",
+      "cn": "桑德拉:您找我吗?"
+    },
+    {
+      "id": "5",
+      "en": "Tell her to come at once.",
+      "cn": "老 板:啊,是的,桑德拉。"
+    },
+    {
+      "id": "6",
+      "en": "Did you want to see me?",
+      "cn": "“intelligent”怎样拼写?你能告诉我吗?"
+    },
+    {
+      "id": "7",
+      "en": "Ah, yes, Sandra.",
+      "cn": "桑徳拉:I — X — T — E — L — L — I — G — E — X — T 0"
+    },
+    {
+      "id": "8",
+      "en": "How do you spell intelligent1? Can you tell me?",
+      "cn": "老 板:对的。"
+    },
+    {
+      "id": "9",
+      "en": "I-N-T-E-L-L-LG-E-N-T.",
+      "cn": "但你只打了 1个“L”。"
+    },
+    {
+      "id": "10",
+      "en": "Thafs right.",
+      "cn": "这封信里错误百出。"
+    },
+    {
+      "id": "11",
+      "en": "You've typed it with only one 'L'.",
+      "cn": "我要你重打一遍。"
+    },
+    {
+      "id": "12",
+      "en": "This letter5s full of mistakes.",
+      "cn": "桑德拉:是,我重打。"
+    },
+    {
+      "id": "13",
+      "en": "I want you to type it again.",
+      "cn": "对此我感到很抱歉。"
+    },
+    {
+      "id": "14",
+      "en": "Yes, 111 do that.",
+      "cn": "老板:这里有一件小礼物送你O"
+    },
+    {
+      "id": "15",
+      "en": "I'm sorry about that.",
+      "cn": "桑德拉:是什么?"
+    },
+    {
+      "id": "16",
+      "en": "And here's a little present for you. SANDRA : What is it?",
+      "cn": "老 板:是本词典O我希望它能对你有所帮助。"
+    },
+    {
+      "id": "17",
+      "en": "K's a dictionary.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "I hope it'll help you.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 81,
+  "title": "Roast beef and potatoes",
+  "titleZh": "烤牛肉和土豆",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Hi, Carol!",
+      "cn": "诉姆:你好、卡罗尔!汤姆在哪儿?"
+    },
+    {
+      "id": "1",
+      "en": "Where's Tom?",
+      "cn": "卡罗尔:他在楼上。"
+    },
+    {
+      "id": "2",
+      "en": "He's upstairs.",
+      "cn": "他正在洗澡O •"
+    },
+    {
+      "id": "3",
+      "en": "He's having a bath.",
+      "cn": "\"岁尔:汤姆!"
+    },
+    {
+      "id": "4",
+      "en": "Tom!",
+      "cn": "汤姆:什么事,"
+    },
+    {
+      "id": "5",
+      "en": "Yes?",
+      "cn": "卡罗尔:萨姆来了 O"
+    },
+    {
+      "id": "6",
+      "en": "Sam's here.",
+      "cn": "汤姆:我马上就好。"
+    },
+    {
+      "id": "7",
+      "en": "I'm nearly ready.",
+      "cn": "汤姆:你好•萨姆。"
+    },
+    {
+      "id": "8",
+      "en": "Sam and I had lunch together today. 5",
+      "cn": "请抽烟。"
+    },
+    {
+      "id": "9",
+      "en": "We went to a restaurant.",
+      "cn": "萨姆:不,谢谢,汤姆0"
+    },
+    {
+      "id": "10",
+      "en": "What did you have?",
+      "cn": "汤姆:那么,来杯威士忌吧。"
+    },
+    {
+      "id": "11",
+      "en": "We had roast",
+      "cn": "萨姆:好的,谢谢。"
+    },
+    {
+      "id": "12",
+      "en": "beef and potatoes.",
+      "cn": "•"
+    },
+    {
+      "id": "13",
+      "en": "Oh!",
+      "cn": "汤姆:卡罗尔、饭好了吗?"
+    },
+    {
+      "id": "14",
+      "en": "What's the matter, Carol?",
+      "cn": "K罗尔:4上就好。"
+    },
+    {
+      "id": "15",
+      "en": "Well, you're going to have",
+      "cn": "7点的我们可以吃饭。"
+    },
+    {
+      "id": "16",
+      "en": "roast beef and potatoes again tonight!",
+      "cn": "汤姆:我和护姆今天一起吃的午饭。"
+    }
+  ],
+  "source": "student_docx"
+}

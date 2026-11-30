@@ -3715,6 +3715,9 @@ class AcquireApiClient {
   }
 
   /// Adapt ECS TTS pack → nce-player segment manifest.
+  ///
+  /// Authorized NCE curriculum ids (`nce-b1-l3`) hit the public curriculum
+  /// route first (text packs; audio optional on OSS).
   Future<Map<String, dynamic>?> getNcePlayerManifest({
     required String docId,
     String? voice,
@@ -3723,6 +3726,28 @@ class AcquireApiClient {
   }) async {
     final String id = docId.trim();
     if (id.isEmpty) return null;
+    final RegExpMatch? nce = RegExp(
+      r'^nce-b([1-4])-l(\d{1,3})$',
+      caseSensitive: false,
+    ).firstMatch(id);
+    if (nce != null) {
+      final int book = int.parse(nce.group(1)!);
+      final int lesson = int.parse(nce.group(2)!);
+      try {
+        final Response<dynamic> curriculum = await _dio.get(
+          Endpoints.readingNcePlayerCurriculum,
+          queryParameters: <String, dynamic>{
+            'book': book,
+            'lesson': lesson,
+          },
+        );
+        final Object? data = curriculum.data;
+        if (data is Map<String, dynamic>) return data;
+        if (data is Map) return Map<String, dynamic>.from(data);
+      } on DioException catch (error) {
+        if (error.response?.statusCode != 404) rethrow;
+      }
+    }
     try {
       final Response<dynamic> response = await _dio.get(
         Endpoints.readingNcePlayerManifest,

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 87,
+  "title": "A perfect alibi",
+  "titleZh": "极好的不在犯罪现场的证据",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "'At the time the murder was committed, I was travelling on the 8 o'clock train to London/ said the man.",
+      "cn": "在凶杀发生的时候,我正坐在8点钟开往伦敦的火车上。"
+    },
+    {
+      "id": "1",
+      "en": "'Do you always catch such an early train?' asked the inspector.",
+      "cn": "”那人说 您总是赶这样早的火车吗?”探长问。"
+    },
+    {
+      "id": "2",
+      "en": "'Of course I do/ answered the man.",
+      "cn": "“当然是的」那人回答。"
+    },
+    {
+      "id": "3",
+      "en": "‘I must be at work at 10 5 o'clock.",
+      "cn": "“我必须在10点钟上班,我的雇主会证明我是按时到了那儿的。"
+    },
+    {
+      "id": "4",
+      "en": "My employer will confirm that I was there on time/",
+      "cn": "\""
+    },
+    {
+      "id": "5",
+      "en": "'Would a later train get you to work on Hme?' asked the inspector.",
+      "cn": "“晚一点儿的车也能送您按时上班吗?”"
+    },
+    {
+      "id": "6",
+      "en": "'I suppose it would, but I never catch a later train/",
+      "cn": "“我认为可以,但我从来不乘晚一点儿的车。"
+    },
+    {
+      "id": "7",
+      "en": "'At what time did you arrive at the station?5",
+      "cn": "*'"
+    },
+    {
+      "id": "8",
+      "en": "10 'At ten to eight.",
+      "cn": "“您儿点钟到的火车站?"
+    },
+    {
+      "id": "9",
+      "en": "I bought a paper and waited for the train/",
+      "cn": "“"
+    },
+    {
+      "id": "10",
+      "en": "'And you didn't notice anything unusual?1",
+      "cn": "“7点泯)分。"
+    },
+    {
+      "id": "11",
+      "en": "'Of course not/",
+      "cn": "我买了张报纸,等着车来0 *'"
+    },
+    {
+      "id": "12",
+      "en": "I suggest/ said the inspector, 'that you are not telling the truth.",
+      "cn": "“您没冇注意到有什么异常情况发生吗?\""
+    },
+    {
+      "id": "13",
+      "en": "I suggest that you did not catch the 8 o'clock train, but that you caught the 8.25 which would still get you to work on time.",
+      "cn": "“ •当然没有。"
+    },
+    {
+      "id": "14",
+      "en": "You see, on the 15 morning of the murder, the 8 o'clock train did not run at all.",
+      "cn": "”"
+    },
+    {
+      "id": "15",
+      "en": "It broke down at Ferngreen station and was taken off the line.5",
+      "cn": "“我提醒您,”探长说,“您讲的不是实话0您乘的不是8点钟的火车,而是8点25分的,这次车同样能使 您按时上班。"
+    }
+  ],
+  "source": "student_docx"
+}

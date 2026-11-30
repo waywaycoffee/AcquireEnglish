@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 12,
+  "title": "Whose is this . . . ? This is my/your/his/her . . .",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "x ees",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "handbag",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "It’s Stella’s.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "umbrella",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "It’s Steven’s.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "It’s my son’s.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "= Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "TREFTSAR",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "coat",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "It’s Sophie’s.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "suit",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "It’s my father’s.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "skirt",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "It’s my mother’s.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "It’s my brother’s.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "blouse",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "It’s my sister's.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p26"
+}

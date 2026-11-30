@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 90,
+  "title": "Have you ...yet?",
+  "titleZh": "你已经 了吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Have you done your homework yet?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Yes, I have.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "When did you do it?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "I did it half an hour ago.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Has he gone yet?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Yes, he has.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "When did he go?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "He went an hour ago.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Study these verbs.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

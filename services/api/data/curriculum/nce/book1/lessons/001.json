@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 1,
+  "title": "Lesson 1",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "[=] Listen to the tape then answer this question. Whose handbag is it?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "TRE, REARS M. RRR TR?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Excuse me!",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Yes?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Is this your handbag?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Pardon?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Is this your handbag?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Yes, it is.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Thank you very much.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p4"
+}

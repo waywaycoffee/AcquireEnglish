@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 8,
+  "title": "Thfe best and the worst",
+  "titleZh": "最好的和最差的",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Joe Sanders has the most beautiful garden in our town.",
+      "cn": "乔•桑德斯拥有我们镇上最漂亮的花园O几乎每个人都参加每年举办的“最佳花园竞赛”,而每次都是乔 获胜。"
+    },
+    {
+      "id": "1",
+      "en": "Nearly everybody enters for 'The Nicest Garden Competition, each year, but Joe wins every time.",
+      "cn": "比尔•弗里斯的花园比乔的花园大,他比乔也更为勤奋,种植的花卉和蔬菜也更多,但乔的花园更富有 情趣。"
+    },
+    {
+      "id": "2",
+      "en": "Bill Frith's garden is larger than Joe's.",
+      "cn": "他修筑了一条条整洁的小路,并在一个池塘上架了一座小木桥。"
+    },
+    {
+      "id": "3",
+      "en": "Bill works harder than Joe and grows more flowers and vegetables, but 5 Joe's garden is more interesting.",
+      "cn": "我也喜欢花园,但我却不愿意辛勤劳 动O每年的花园竞赛我也参加,但总因是镇上最劣的花园而获得一个小奖!"
+    },
+    {
+      "id": "4",
+      "en": "He has made neat paths and has built a wooden bridge over a pool.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "I like gardens too, but I do not like hard work.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Every year I enter for the garden competition too, and I always win a little prize for the worst garden in the town!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

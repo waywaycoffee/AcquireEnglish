@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 88,
+  "title": "Trapped in a mine",
+  "titleZh": "困在矿井里",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Six men have been trapped in a mine for seventeen hours.",
+      "cn": "6个人被困在矿冲里已有17个小时了 0如果不把他们尽快救到地面上来,他们就有可能丧生O然而,事实 证明*《救工作非常困难 如果用炸药爆破,震动会引起矿顶塌落O因此,营救人员在矿井的北侧钻了一个洞。"
+    },
+    {
+      "id": "1",
+      "en": "If they are not brought to the surface soon they may lose their lives.",
+      "cn": "他们准备用一种特制的容器把这6个人救上来。"
+    },
+    {
+      "id": "2",
+      "en": "However, rescue operations are proving difficult.",
+      "cn": "如果不是因为土壤下面有-层坚硬的岩石:他们的营救工作仅 用几个小时就可以完成了 c实际情况是.他们已连续钻了 16个小时了,但离钻透还早着呢。"
+    },
+    {
+      "id": "3",
+      "en": "If explosives are used, vibrations will cause the roof of the mine to collapse.",
+      "cn": "与此同时.两个小 时以前放卜井去的一只麦克风使井下的人可以与其亲属保持联系o虽然他们的食物和饮料都快消耗尽了,但这 些人的心情很好,坚信他们很快就会出去。"
+    },
+    {
+      "id": "4",
+      "en": "Rescue 5 workers are therefore drilling a hole on the north side of the mine.",
+      "cn": "他们一直被告知营救工作进行得非常顺利。"
+    },
+    {
+      "id": "5",
+      "en": "They intend to bring the men up in a special capsule.",
+      "cn": "如果他们知道了钻透那 坚硬的岩石有多么困难,他们会丧失信心的O"
+    },
+    {
+      "id": "6",
+      "en": "If there had not been a hard layer of rock beneath the soil, they would have",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "completed the job in a few hours.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "As it is, they have been drilling for sixteen hours and they still have a long",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "way to go.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Meanwhile, a microphone, which was lowered into the mine two hours ago, has enabled the men",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "10 to keep in touch with their closest relatives.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Though they are running out of food and drink, the men are",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "cheerful and confident that they will get out soon.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "They have been told that rescue operations are progressing",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "smoothly.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "If they knew how difficult it was to drill through the hard rock, they would lose heart.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

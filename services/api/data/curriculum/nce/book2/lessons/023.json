@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 23,
+  "title": "A new house",
+  "titleZh": "新居",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "had a letter from my sister yesterday.",
+      "cn": "昨天我收到了姐姐的一封信,她住在尼日利亚。"
+    },
+    {
+      "id": "1",
+      "en": "She lives in Nigeria.",
+      "cn": "在信中她说她明年将到英国来O如果她来了,她会感到 非常惊奇的。"
+    },
+    {
+      "id": "2",
+      "en": "In her letter, she said that she would come to England next year.",
+      "cn": "我们现在住在乡间的一栋漂亮的新住宅里。"
+    },
+    {
+      "id": "3",
+      "en": "If she comes, she will get a surprise.",
+      "cn": "这栋房子在我姐姐离开之前就已动工了,是在5个月 以前竣工的。"
+    },
+    {
+      "id": "4",
+      "en": "We are now living in a beautiful new house in the country.",
+      "cn": "我在信中告诉她,她可以和我们住在一起。"
+    },
+    {
+      "id": "5",
+      "en": "Work on it had begun before my sister 5 left.",
+      "cn": "这栋房子里有许多房间,还有一个漂亮的花园。"
+    },
+    {
+      "id": "6",
+      "en": "The house was completed five months ago.",
+      "cn": "它 是一栋非常现代化的住宅,因此在有些人看来很古怪0它肯定是这个地区唯一的一栋现代化住宅O"
+    },
+    {
+      "id": "7",
+      "en": "In my letter, 1 told her that she could stay with us.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "The house has many large rooms and there is a lovely garden.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "It is a very modem house, so it looks strange to some people.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "It must be the only modern house in the district.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

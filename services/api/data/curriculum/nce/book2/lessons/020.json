@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 20,
+  "title": "One man in a boat",
+  "titleZh": "独坐孤舟",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Fishing is my favourite sport.",
+      "cn": "钓鱼是我特别喜爱的一项运动。"
+    },
+    {
+      "id": "1",
+      "en": "I often fish for hours without catching anything.",
+      "cn": "我经常一钓数小时却一无所获,但我从不为此烦恼。"
+    },
+    {
+      "id": "2",
+      "en": "But this does not worry me.",
+      "cn": "有些垂钓者就是不 走运,他们往往鱼钓不到,却钓上来些旧靴子和垃圾。"
+    },
+    {
+      "id": "3",
+      "en": "Some fishermen are unlucky.",
+      "cn": "我的运气甚至还不及他们。"
+    },
+    {
+      "id": "4",
+      "en": "Instead of catching fish, they catch old boots and rubbish.",
+      "cn": "我什么东西也未钓到过 —— 就连旧靴子也没有。"
+    },
+    {
+      "id": "5",
+      "en": "I am even less lucky.",
+      "cn": "我总是在河上呆上整整一上午,然后空着袋子回家。"
+    },
+    {
+      "id": "6",
+      "en": "I never catch anything 一 not even old boots.",
+      "cn": "“你可别再钓鱼了!”我的朋友们说,"
+    },
+    {
+      "id": "7",
+      "en": "After having 5 spent whole mornings on the river, I always go home with an empty",
+      "cn": "“这是浪费时间。"
+    },
+    {
+      "id": "8",
+      "en": "bag.",
+      "cn": "”然而他们没有认识到重要的一点,我并不是真的对钓鱼有兴趣,我感兴趣的只是独坐孤舟, 无所事事!"
+    },
+    {
+      "id": "9",
+      "en": "'You must give up fishing!7 my friends say.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "'It's a waste of time/ But they don'l realize one important thing.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "I'm not really interested in fishing.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "I am only interested in sitting in a boat and doing nothing at all!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

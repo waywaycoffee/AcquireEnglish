@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 25,
+  "title": "Mrs. Smith's kitchen",
+  "titleZh": "史密斯太太的厨房",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Mrs. Smith's kitchen is small.",
+      "cn": "史密斯夫人的厨房很小 厨房里冇个电冰箱° 冰箱的颜色是口的0 它位于房间右侧 厨1房里有个电灶。"
+    },
+    {
+      "id": "1",
+      "en": "There is a refrigerator in the kitchen. The refrigerator is white.",
+      "cn": "电灶的颜色是蓝的。"
+    },
+    {
+      "id": "2",
+      "en": "It is on the right.",
+      "cn": "它位于房间左侧。"
+    },
+    {
+      "id": "3",
+      "en": "There is an electric cooker in the kitchen.",
+      "cn": "房间的中央有张桌子O 桌f上有个瓶子。"
+    },
+    {
+      "id": "4",
+      "en": "The cooker is blue.",
+      "cn": "瓶了•是空的。"
+    },
+    {
+      "id": "5",
+      "en": "It is on the left.",
+      "cn": "桌了-上还有一只杯子O 杯了很f■净0"
+    },
+    {
+      "id": "6",
+      "en": "There is a table in the middle of the room.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "There is a bottle on the table.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "The bottle is empty.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "There is a cup on the table, too.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "The cup is clean.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

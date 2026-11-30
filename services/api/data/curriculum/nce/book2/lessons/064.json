@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 64,
+  "title": "The Channel Tunnel",
+  "titleZh": "海峡隧道",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "In 1858, a French engineer, Aime Thome de Gamond, arrived in England with a plan for a twenty-one-mile tunnel under the English Channel.",
+      "cn": "1858年、一位名叫埃梅,托梅•德•干蒙的法国工程师带着建造一条长21英里、穿越英吉利海峡的隧道计 划到广英国°他说,可以在隧道中央建造一座平台,这座平台将用作码头和火车站o如果再建些伸出海面的高大 的烟囱状通丿xl管,隧道就具备了良好的通风条件o i860年,一位名叫威廉•洛的英国人提出了一项更好的计划o 他提议建一条双轨隧道,这样就解决了通风问题0因为如果有一列火车开进隧道,它就把新鲜空气随之抽进了隧 道o 42年以后’隧道实际已经开始建了。"
+    },
+    {
+      "id": "1",
+      "en": "He said that it would be possible to build a platform in the centre of the Channel.",
+      "cn": "如果不是因为那时英国人害怕入侵,隧道早已建成了。"
+    },
+    {
+      "id": "2",
+      "en": "This platform would serve as a port and a 5 railway station.",
+      "cn": "世界不得不再 等将近100年才看到海峡隧道竣工0它于1994年3月7日正式开通,将英国与欧洲大陆连到了一起0"
+    },
+    {
+      "id": "3",
+      "en": "The tunnel would be well-ventilated if tall chimneys were built above sea level.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "In 1860, a better plan was put forward by an Englishman, William Low.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "He suggested that a double railwaytunnel should be built.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "This would solve the problem of ventilation,",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "for if a train entered this tunnel, it would draw in fresh air behind it.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Forty-two years later a tunnel was actually",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "io begun.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "If, at the time, the British had not feared invasion, it would have been completed.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "The world had to wait almost another 100 years for the Channel Tunnel.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "It was officially opened on March 7, 1994, finally",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "connecting Britain to the European continent.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,610 @@
+{
+  "book_id": "nce-book3",
+  "book_number": 3,
+  "lesson_count_expected": 60,
+  "lesson_count_with_text": 0,
+  "has_media": false,
+  "audio_namespace": "media/reading/nce/nce-book3/audio",
+  "lessons": [
+    {
+      "seq": 1,
+      "lesson": 1,
+      "unit": 1,
+      "title": "Lesson 1",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 2,
+      "lesson": 2,
+      "unit": 1,
+      "title": "Lesson 2",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 3,
+      "lesson": 3,
+      "unit": 1,
+      "title": "Lesson 3",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 4,
+      "lesson": 4,
+      "unit": 1,
+      "title": "Lesson 4",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 5,
+      "lesson": 5,
+      "unit": 1,
+      "title": "Lesson 5",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 6,
+      "lesson": 6,
+      "unit": 1,
+      "title": "Lesson 6",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 7,
+      "lesson": 7,
+      "unit": 2,
+      "title": "Lesson 7",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 8,
+      "lesson": 8,
+      "unit": 2,
+      "title": "Lesson 8",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 9,
+      "lesson": 9,
+      "unit": 2,
+      "title": "Lesson 9",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 10,
+      "lesson": 10,
+      "unit": 2,
+      "title": "Lesson 10",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 11,
+      "lesson": 11,
+      "unit": 2,
+      "title": "Lesson 11",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 12,
+      "lesson": 12,
+      "unit": 2,
+      "title": "Lesson 12",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 13,
+      "lesson": 13,
+      "unit": 3,
+      "title": "Lesson 13",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 14,
+      "lesson": 14,
+      "unit": 3,
+      "title": "Lesson 14",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 15,
+      "lesson": 15,
+      "unit": 3,
+      "title": "Lesson 15",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 16,
+      "lesson": 16,
+      "unit": 3,
+      "title": "Lesson 16",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 17,
+      "lesson": 17,
+      "unit": 3,
+      "title": "Lesson 17",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 18,
+      "lesson": 18,
+      "unit": 3,
+      "title": "Lesson 18",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 19,
+      "lesson": 19,
+      "unit": 4,
+      "title": "Lesson 19",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 20,
+      "lesson": 20,
+      "unit": 4,
+      "title": "Lesson 20",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 21,
+      "lesson": 21,
+      "unit": 4,
+      "title": "Lesson 21",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 22,
+      "lesson": 22,
+      "unit": 4,
+      "title": "Lesson 22",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 23,
+      "lesson": 23,
+      "unit": 4,
+      "title": "Lesson 23",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 24,
+      "lesson": 24,
+      "unit": 4,
+      "title": "Lesson 24",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 25,
+      "lesson": 25,
+      "unit": 5,
+      "title": "Lesson 25",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 26,
+      "lesson": 26,
+      "unit": 5,
+      "title": "Lesson 26",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 27,
+      "lesson": 27,
+      "unit": 5,
+      "title": "Lesson 27",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 28,
+      "lesson": 28,
+      "unit": 5,
+      "title": "Lesson 28",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 29,
+      "lesson": 29,
+      "unit": 5,
+      "title": "Lesson 29",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 30,
+      "lesson": 30,
+      "unit": 5,
+      "title": "Lesson 30",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 31,
+      "lesson": 31,
+      "unit": 6,
+      "title": "Lesson 31",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 32,
+      "lesson": 32,
+      "unit": 6,
+      "title": "Lesson 32",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 33,
+      "lesson": 33,
+      "unit": 6,
+      "title": "Lesson 33",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 34,
+      "lesson": 34,
+      "unit": 6,
+      "title": "Lesson 34",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 35,
+      "lesson": 35,
+      "unit": 6,
+      "title": "Lesson 35",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 36,
+      "lesson": 36,
+      "unit": 6,
+      "title": "Lesson 36",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 37,
+      "lesson": 37,
+      "unit": 7,
+      "title": "Lesson 37",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 38,
+      "lesson": 38,
+      "unit": 7,
+      "title": "Lesson 38",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 39,
+      "lesson": 39,
+      "unit": 7,
+      "title": "Lesson 39",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 40,
+      "lesson": 40,
+      "unit": 7,
+      "title": "Lesson 40",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 41,
+      "lesson": 41,
+      "unit": 7,
+      "title": "Lesson 41",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 42,
+      "lesson": 42,
+      "unit": 7,
+      "title": "Lesson 42",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 43,
+      "lesson": 43,
+      "unit": 8,
+      "title": "Lesson 43",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 44,
+      "lesson": 44,
+      "unit": 8,
+      "title": "Lesson 44",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 45,
+      "lesson": 45,
+      "unit": 8,
+      "title": "Lesson 45",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 46,
+      "lesson": 46,
+      "unit": 8,
+      "title": "Lesson 46",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 47,
+      "lesson": 47,
+      "unit": 8,
+      "title": "Lesson 47",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 48,
+      "lesson": 48,
+      "unit": 8,
+      "title": "Lesson 48",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 49,
+      "lesson": 49,
+      "unit": 9,
+      "title": "Lesson 49",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 50,
+      "lesson": 50,
+      "unit": 9,
+      "title": "Lesson 50",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 51,
+      "lesson": 51,
+      "unit": 9,
+      "title": "Lesson 51",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 52,
+      "lesson": 52,
+      "unit": 9,
+      "title": "Lesson 52",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 53,
+      "lesson": 53,
+      "unit": 9,
+      "title": "Lesson 53",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 54,
+      "lesson": 54,
+      "unit": 9,
+      "title": "Lesson 54",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 55,
+      "lesson": 55,
+      "unit": 10,
+      "title": "Lesson 55",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 56,
+      "lesson": 56,
+      "unit": 10,
+      "title": "Lesson 56",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 57,
+      "lesson": 57,
+      "unit": 10,
+      "title": "Lesson 57",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 58,
+      "lesson": 58,
+      "unit": 10,
+      "title": "Lesson 58",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 59,
+      "lesson": 59,
+      "unit": 10,
+      "title": "Lesson 59",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 60,
+      "lesson": 60,
+      "unit": 10,
+      "title": "Lesson 60",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    }
+  ]
+}

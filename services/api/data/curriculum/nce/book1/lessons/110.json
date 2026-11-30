@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 110,
+  "title": "How do they compare?",
+  "titleZh": "它们的比较级和最高级是什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "haven't got much.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

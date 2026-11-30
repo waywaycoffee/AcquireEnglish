@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 95,
+  "title": "Tickets, please,",
+  "titleZh": "请把车票拿出来。",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Why did George and Ken miss the train?",
+      "cn": "乔 治:买两张到伦敦的往返票,下一班火车什么时候开? 服务貝:8点19分。"
+    },
+    {
+      "id": "1",
+      "en": "Two return tickets to London, please.",
+      "cn": "乔治:在哪个站台? 服务员:2号站台o过天桥"
+    },
+    {
+      "id": "2",
+      "en": "What time will the next train leave?",
+      "cn": "卩「卜一班火乍什么时候幵?"
+    },
+    {
+      "id": "3",
+      "en": "At nineteen minutes past eight.",
+      "cn": "乔治:K点19分。"
+    },
+    {
+      "id": "4",
+      "en": "Which platform?",
+      "cn": "行:我们的时间还很宽裕。"
+    },
+    {
+      "id": "5",
+      "en": "Platform Two.",
+      "cn": "乔治:现7点57分。"
+    },
+    {
+      "id": "6",
+      "en": "Over the bridge.",
+      "cn": "片:让我们去喝力、东西吧,车站旁有-个酒吧。"
+    },
+    {
+      "id": "7",
+      "en": "What time will the next train leave?",
+      "cn": "乔 治:肯、我们现在最好回到车站去."
+    },
+    {
+      "id": "8",
+      "en": "At eight nineteen.",
+      "cn": "收票员:请把个票拿出来。"
+    },
+    {
+      "id": "9",
+      "en": "We've got plenty of time.",
+      "cn": "乔治:我们要乘8点19分的车去伦敦。"
+    },
+    {
+      "id": "10",
+      "en": "H's only three minutes to eight.",
+      "cn": "收票员:你们刚好错过r那班车。"
+    },
+    {
+      "id": "11",
+      "en": "Let's go and have a drink.",
+      "cn": "乔治:什么!现在只右8点15分c"
+    },
+    {
+      "id": "12",
+      "en": "There's a bar 、",
+      "cn": "收票员:对不起、先'匚那个钟慢了 1()分钟G"
+    },
+    {
+      "id": "13",
+      "en": "next door to the station.",
+      "cn": "乔治:卜-班车是什么时候?"
+    },
+    {
+      "id": "14",
+      "en": "We had better",
+      "cn": "收票员:5个小时以后!"
+    },
+    {
+      "id": "15",
+      "en": "go back to the station now, Ken.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

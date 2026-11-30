@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 141,
+  "title": "Sally's first train ride",
+  "titleZh": "萨莉第一次乘火车旅行",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Ksa Listen to the tape then answer this question, Why was the mother embarrassed?",
+      "cn": "上周,我4岁的女儿萨莉被邀请去参加一个儿童聚会。"
+    },
+    {
+      "id": "1",
+      "en": "Last week, my four-year-old daughter, Sally, was invited to a children's party.",
+      "cn": "我决定带她乘火车去。"
+    },
+    {
+      "id": "2",
+      "en": "decided to take her by train.",
+      "cn": "萨莉非常激动,因 为她从未乘过火车。"
+    },
+    {
+      "id": "3",
+      "en": "Sally was very excited",
+      "cn": "她靠车窗坐着,对她所看到的一切都要问个明白。"
+    },
+    {
+      "id": "4",
+      "en": "because she had never travelled",
+      "cn": "突然,一个中年妇女上了火车, 坐在萨莉的对面。"
+    },
+    {
+      "id": "5",
+      "en": "on a train before.",
+      "cn": "“你好,小姑娘,”她说。"
+    },
+    {
+      "id": "6",
+      "en": "She sat near the window",
+      "cn": "萨莉没回答,却好奇地看着她。"
+    },
+    {
+      "id": "7",
+      "en": "and asked questions about everything she saw.",
+      "cn": "那位妇女穿着一 件蓝色的大衣,戴着一顶大而滑稽的帽子。"
+    },
+    {
+      "id": "8",
+      "en": "Suddenly, a middle-aged lady",
+      "cn": "火车开出车站后,那位妇女打开了手提包,拿出了粉 盒。"
+    },
+    {
+      "id": "9",
+      "en": "got on the train , and sat opposite Sally. \"Hello, little girl/ she said.",
+      "cn": "然后她开始打扮起来o “你为什么要那样做呢?”萨莉问。"
+    },
+    {
+      "id": "10",
+      "en": "Sally did not answer,",
+      "cn": "“为了把自己打扮漂亮啊,”那位 妇女答道。"
+    },
+    {
+      "id": "11",
+      "en": "but looked at her curiously.",
+      "cn": "她放好了粉盒,慈祥地微笑着。"
+    },
+    {
+      "id": "12",
+      "en": "The lady was dressed in a blue coat",
+      "cn": "“可是你仍然难看呀,”萨莉说。"
+    },
+    {
+      "id": "13",
+      "en": "and a large, funny hat.",
+      "cn": "萨莉感到很有趣, 而我却很尴尬。"
+    },
+    {
+      "id": "14",
+      "en": "After the train had left the station,",
+      "cn": "有■人邀请萨莉出席一个聚会。"
+    },
+    {
+      "id": "15",
+      "en": "the lady opened her handbag and took out her powder compact. She then began to make up her face.",
+      "cn": "Sally was invited to a party.萨莉应邀出席一个聚会。"
+    },
+    {
+      "id": "16",
+      "en": "'Why are you doing that?1 Sally asked.",
+      "cn": "」「丿 the tape and answer the questions, j w厂矛闽多问题"
+    },
+    {
+      "id": "17",
+      "en": "'To make myself beautiful/ the lady answered.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "She put away her compact and smiled kindly.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "'But you are still ugly,1 Sally said.",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "Sally was amused,",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "but I was very embarrassed!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

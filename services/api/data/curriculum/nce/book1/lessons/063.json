@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 63,
+  "title": "Thank you, doctor.",
+  "titleZh": "谢谢你,医生。",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "How's Jimrpy today?",
+      "cn": "医 生:吉米今天怎么样了?"
+    },
+    {
+      "id": "1",
+      "en": "Better. Thank you, doctor.",
+      "cn": "威廉斯夫人:他好些了。"
+    },
+    {
+      "id": "2",
+      "en": "Can I see him please, Mrs. Williams?",
+      "cn": "谢谢您,医生。"
+    },
+    {
+      "id": "3",
+      "en": "Certainly, doctor.",
+      "cn": "医 生:我可以看看他吗,威廉斯夫人?"
+    },
+    {
+      "id": "4",
+      "en": "Come upstairs.",
+      "cn": "威廉斯夫人:当然可以,医生。"
+    },
+    {
+      "id": "5",
+      "en": "You look very well, Jimmy.",
+      "cn": "上楼吧。"
+    },
+    {
+      "id": "6",
+      "en": "You are better now, but you mustn't get up yet.",
+      "cn": "医 生:你看上去很好,吉米。"
+    },
+    {
+      "id": "7",
+      "en": "You must stay in bed for another two days.",
+      "cn": "你现在好些了,但你还不应该起床。"
+    },
+    {
+      "id": "8",
+      "en": ". The boy mustn't",
+      "cn": "你必须再卧床两天。"
+    },
+    {
+      "id": "9",
+      "en": "go to school yet, Mrs. Williams.",
+      "cn": "这孩子还不能去上学,威廉斯夫人,而且不能吃油腻的食物。"
+    },
+    {
+      "id": "10",
+      "en": "And he mustn't eat rich food.",
+      "cn": "他还发烧吗,医生? 不,他不发烧了 O 他还必须卧床吗? 是的,他还必须卧床两天。"
+    },
+    {
+      "id": "11",
+      "en": "Does he have a temperature, doctor?",
+      "cn": "他每天可以起来两个小时,但您必须保持房间温暖。"
+    },
+    {
+      "id": "12",
+      "en": "No, he doesn't.",
+      "cn": "医 生:威廉斯先生今晚去哪儿了?"
+    },
+    {
+      "id": "13",
+      "en": "Must he stay in bed?",
+      "cn": "威廉斯夫人:他在床上呢,医生。"
+    },
+    {
+      "id": "14",
+      "en": "Yes.",
+      "cn": "您能看看他吗?他也得了重感冒!"
+    },
+    {
+      "id": "15",
+      "en": "He must remain in bed",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "for another two days.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "He can get up",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "for about two hours each day, but you must keep the room warm.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Where's Mr. Williams this evening?",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "He's in bed, doctor.",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "Can you see him please?",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "He has a bad cold, too!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

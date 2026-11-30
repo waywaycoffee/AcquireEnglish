@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse
 from app.deps import get_current_user
 from app.models import User
 from app.services import content_media as cm
+from app.services import nce_curriculum as nce
 from app.services import reading_speech_cache as rsc
 from app.services import reading_tts_queue as rtq
 
@@ -132,15 +133,39 @@ def _reading_media_exists(rel: str) -> bool:
         return False
 
 
+def _normalize_reading_rel(rel: str) -> str:
+    clean = (rel or "").replace("\\", "/").lstrip("/")
+    if clean.startswith("media/reading/"):
+        clean = clean[len("media/reading/") :]
+    if clean.startswith("reading/"):
+        clean = clean[len("reading/") :]
+    return clean
+
+
 def enrich_demo_audio(data: dict[str, Any]) -> dict[str, Any]:
     """Fill empty sentence audioUrl from nce-demo/ keys or reading TTS cache.
 
     Sample JSON in git stays URL-free (signed OSS URLs expire). Once
     ``tools/nce_flow/generate_demo_audio.py`` has uploaded blobs, this
     resolves fresh public/signed URLs per request.
+
+    Curriculum packs may also set top-level ``audioRel`` under
+    ``reading/nce/nce-book{{N}}/audio/`` for timeline whole-lesson play.
     """
     lesson_id = str(data.get("lessonId") or "demo-nce-hello").strip() or "demo-nce-hello"
     voice = str(data.get("voice") or _DEMO_VOICE).strip() or _DEMO_VOICE
+    data = dict(data)
+
+    # Resolve whole-lesson timeline audio (authorized NCE OSS keys).
+    top_audio = str(data.get("audioUrl") or data.get("audio_url") or "").strip()
+    top_rel = _normalize_reading_rel(str(data.get("audioRel") or ""))
+    if not top_audio and top_rel and _reading_media_exists(top_rel):
+        top_audio = cm.public_url("reading", top_rel)
+        data["audioRel"] = top_rel
+    if top_audio:
+        data["audioUrl"] = top_audio
+        data["hasMedia"] = True
+
     sentences_in = data.get("sentences")
     if not isinstance(sentences_in, list):
         return data
@@ -154,13 +179,21 @@ def enrich_demo_audio(data: dict[str, Any]) -> dict[str, Any]:
         en = " ".join(str(item.get("en") or item.get("text") or "").split())
         audio = str(item.get("audioUrl") or item.get("audio_url") or "").strip()
         if not audio:
-            rel = str(item.get("audioRel") or "").replace("\\", "/").lstrip("/")
+            rel = _normalize_reading_rel(str(item.get("audioRel") or ""))
             if not rel:
-                rel = f"nce-demo/{lesson_id}/{sid}.mp3"
-            if _reading_media_exists(rel):
+                # Demo fallback path only — curriculum packs keep empty until OSS.
+                if str(data.get("source") or "").startswith("demo") or lesson_id.startswith(
+                    "demo"
+                ):
+                    rel = f"nce-demo/{lesson_id}/{sid}.mp3"
+            if rel and _reading_media_exists(rel):
                 audio = cm.public_url("reading", rel)
                 item["audioRel"] = rel
-            elif en:
+            elif en and (
+                str(data.get("source") or "").startswith("demo")
+                or lesson_id.startswith("demo")
+                or not top_rel
+            ):
                 hit = rsc.lookup_url(text=en, voice=voice, language="en")
                 if isinstance(hit, dict) and hit.get("audio_url"):
                     audio = str(hit["audio_url"]).strip()
@@ -168,25 +201,52 @@ def enrich_demo_audio(data: dict[str, Any]) -> dict[str, Any]:
                         item["audioRel"] = str(hit["relative"])
         item["en"] = en or str(item.get("en") or "")
         item["audioUrl"] = audio
-        item["ready"] = bool(audio)
-        if audio:
+        item["ready"] = bool(audio) or bool(top_audio)
+        if audio or top_audio:
             ready += 1
         out.append(item)
-    data = dict(data)
     data["sentences"] = out
     data["voice"] = voice
     data["audioReadyCount"] = ready
     data["audioTotal"] = len(out)
-    data["audioSource"] = "oss" if ready else "web_speech_fallback"
-    if ready:
-        data["subtitle"] = (
-            f"样例课 · {ready}/{len(out)} 句已接 OSS/API 音频（{voice}）"
+    data["audioSource"] = "oss" if (ready or top_audio) else "web_speech_fallback"
+    if top_audio or ready:
+        data["hasMedia"] = True
+    tap = str(data.get("tapRead") or "").strip()
+    if not tap:
+        timed = sum(
+            1
+            for s in out
+            if float(s.get("end") or 0) > float(s.get("start") or 0)
         )
-    else:
+        if (top_audio or ready) and timed >= max(1, len(out) // 2):
+            tap = "live"
+        elif top_audio or ready:
+            tap = "play_only"
+        else:
+            tap = "none"
+        data["tapRead"] = tap
+    is_demo = str(data.get("source") or "").startswith("demo") or lesson_id.startswith(
+        "demo"
+    )
+    if is_demo:
+        if ready:
+            data["subtitle"] = (
+                f"样例课 · {ready}/{len(out)} 句已接 OSS/API 音频（{voice}）"
+            )
+        else:
+            data["subtitle"] = (
+                "样例课（音频未上传；点读将回退 Web Speech。"
+                "本机跑 tools/nce_flow/generate_demo_audio.py 上传后即生效）"
+            )
+    elif top_audio and tap == "play_only":
         data["subtitle"] = (
-            "样例课（音频未上传；点读将回退 Web Speech。"
-            "本机跑 tools/nce_flow/generate_demo_audio.py 上传后即生效）"
+            f"新概念 · 整课音频已接 OSS（点读需句级时间轴，当前为整课播放）"
         )
+    elif top_audio and tap == "live":
+        data["subtitle"] = "新概念 · 整课音频 + 句级时间轴（点读可用）"
+    elif not ready and not top_audio:
+        data["subtitle"] = "课文文本已就绪；音频待 OSS 上传，点读可回退系统朗读"
     return data
 
 
@@ -223,6 +283,24 @@ async def demo_manifest() -> dict[str, Any]:
     return enrich_demo_audio(data)
 
 
+@router.get("/curriculum")
+async def curriculum_manifest(
+    book: int = Query(..., ge=1, le=4),
+    lesson: int = Query(..., ge=1, le=200),
+) -> dict[str, Any]:
+    """Serve an authorized NCE curriculum lesson as an nce-player manifest.
+
+    Audio may be empty until OSS ``media/reading/nce/`` is filled; the H5
+    player falls back to Web Speech for text-only packs.
+    """
+    pack = nce.load_lesson_pack(book, lesson)
+    if pack is None:
+        raise HTTPException(404, "该课课文尚未入库")
+    manifest = nce.lesson_to_player_manifest(pack)
+    # Optional: resolve OSS audioRel under reading/nce/... when present.
+    return enrich_demo_audio(manifest)
+
+
 @router.get("/manifest")
 async def lesson_manifest(
     doc_id: str = Query(..., min_length=1, max_length=220),
@@ -231,8 +309,19 @@ async def lesson_manifest(
     title: str = Query(""),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """Build nce-player manifest from a shared TTS pack on ECS."""
+    """Build nce-player manifest from curriculum pack or shared TTS pack."""
     del user
+    parsed = nce.parse_nce_doc_id(doc_id.strip())
+    if parsed is not None:
+        book, lesson = parsed
+        pack = nce.load_lesson_pack(book, lesson)
+        if pack is None:
+            raise HTTPException(404, "该课课文尚未入库")
+        manifest = nce.lesson_to_player_manifest(pack)
+        if (title or "").strip():
+            manifest["title"] = title.strip()
+        return enrich_demo_audio(manifest)
+
     voice_id = (voice or "").strip() or "longanfengyue"
     pack = rtq.load_shared_pack(
         doc_id=doc_id.strip(),

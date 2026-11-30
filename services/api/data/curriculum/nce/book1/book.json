@@ -1,0 +1,1450 @@
+{
+  "book_id": "nce-book1",
+  "book_number": 1,
+  "lesson_count_expected": 144,
+  "lesson_count_with_text": 131,
+  "has_media": false,
+  "audio_namespace": "media/reading/nce/nce-book1/audio",
+  "lessons": [
+    {
+      "seq": 1,
+      "lesson": 1,
+      "unit": 1,
+      "title": "Lesson 1",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/001.json"
+    },
+    {
+      "seq": 2,
+      "lesson": 2,
+      "unit": 1,
+      "title": "Is this your... ? ix#¢RH---- 13?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 3,
+      "lesson_rel": "lessons/002.json"
+    },
+    {
+      "seq": 3,
+      "lesson": 3,
+      "unit": 1,
+      "title": "Sorry, sir.",
+      "title_zh": "对不起,先生。",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/003.json"
+    },
+    {
+      "seq": 4,
+      "lesson": 4,
+      "unit": 1,
+      "title": "Is this your... ?",
+      "title_zh": "这是你的 吗?",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/004.json"
+    },
+    {
+      "seq": 5,
+      "lesson": 5,
+      "unit": 1,
+      "title": "Nice to meet you.",
+      "title_zh": "很高兴见到你。",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/005.json"
+    },
+    {
+      "seq": 6,
+      "lesson": 6,
+      "unit": 1,
+      "title": "What make is it?",
+      "title_zh": "它是什么牌子的?",
+      "has_text": true,
+      "sentence_count": 6,
+      "lesson_rel": "lessons/006.json"
+    },
+    {
+      "seq": 7,
+      "lesson": 7,
+      "unit": 1,
+      "title": "Are you a teacher?",
+      "title_zh": "你是教师吗?",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/007.json"
+    },
+    {
+      "seq": 8,
+      "lesson": 8,
+      "unit": 1,
+      "title": "Whafs your job?",
+      "title_zh": "你是做什么工作的?",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/008.json"
+    },
+    {
+      "seq": 9,
+      "lesson": 9,
+      "unit": 1,
+      "title": "How are you today?",
+      "title_zh": "你今天好吗?",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/009.json"
+    },
+    {
+      "seq": 10,
+      "lesson": 10,
+      "unit": 1,
+      "title": "Look at...",
+      "title_zh": "看",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/010.json"
+    },
+    {
+      "seq": 11,
+      "lesson": 11,
+      "unit": 1,
+      "title": "Is this your shirt ?",
+      "title_zh": "这是你的衬衫吗?",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/011.json"
+    },
+    {
+      "seq": 12,
+      "lesson": 12,
+      "unit": 1,
+      "title": "Whose is this . . . ? This is my/your/his/her . . .",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/012.json"
+    },
+    {
+      "seq": 13,
+      "lesson": 13,
+      "unit": 2,
+      "title": "A new dress",
+      "title_zh": "一件新连衣裙",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/013.json"
+    },
+    {
+      "seq": 14,
+      "lesson": 14,
+      "unit": 2,
+      "title": "What colour’s your. ..? #RAY----- BtAReN?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/014.json"
+    },
+    {
+      "seq": 15,
+      "lesson": 15,
+      "unit": 2,
+      "title": "Your passports, please.",
+      "title_zh": "请出示你们的护照。",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/015.json"
+    },
+    {
+      "seq": 16,
+      "lesson": 16,
+      "unit": 2,
+      "title": "Are you・..?",
+      "title_zh": "你是 吗?",
+      "has_text": true,
+      "sentence_count": 10,
+      "lesson_rel": "lessons/016.json"
+    },
+    {
+      "seq": 17,
+      "lesson": 17,
+      "unit": 2,
+      "title": "How do you do?",
+      "title_zh": "你好!",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/017.json"
+    },
+    {
+      "seq": 18,
+      "lesson": 18,
+      "unit": 2,
+      "title": "What are their jobs?",
+      "title_zh": "他们是做什么工作的?",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/018.json"
+    },
+    {
+      "seq": 19,
+      "lesson": 19,
+      "unit": 2,
+      "title": "Tired and thirsty",
+      "title_zh": "又累又渴",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/019.json"
+    },
+    {
+      "seq": 20,
+      "lesson": 20,
+      "unit": 2,
+      "title": "Look at them! 8#h ei!",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 7,
+      "lesson_rel": "lessons/020.json"
+    },
+    {
+      "seq": 21,
+      "lesson": 21,
+      "unit": 2,
+      "title": "Which book?",
+      "title_zh": "哪一本书?",
+      "has_text": true,
+      "sentence_count": 7,
+      "lesson_rel": "lessons/021.json"
+    },
+    {
+      "seq": 22,
+      "lesson": 22,
+      "unit": 2,
+      "title": "Give me/him/her/us/them a ...",
+      "title_zh": "给我/他/她/我们/他们 、 Which one?哪一......?",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/022.json"
+    },
+    {
+      "seq": 23,
+      "lesson": 23,
+      "unit": 2,
+      "title": "Which glasses?",
+      "title_zh": "哪几只杯子?",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/023.json"
+    },
+    {
+      "seq": 24,
+      "lesson": 24,
+      "unit": 2,
+      "title": "Give me/him/her/us/them some Which ones?",
+      "title_zh": "给我/他/她/我们/他们 些 Which ones?哪些?",
+      "has_text": true,
+      "sentence_count": 7,
+      "lesson_rel": "lessons/024.json"
+    },
+    {
+      "seq": 25,
+      "lesson": 25,
+      "unit": 3,
+      "title": "Mrs. Smith's kitchen",
+      "title_zh": "史密斯太太的厨房",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/025.json"
+    },
+    {
+      "seq": 26,
+      "lesson": 26,
+      "unit": 3,
+      "title": "Where is it?",
+      "title_zh": "它在哪里?",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/026.json"
+    },
+    {
+      "seq": 27,
+      "lesson": 27,
+      "unit": 3,
+      "title": "Mrs. Smith's living room",
+      "title_zh": "史密斯太太的客厅",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/027.json"
+    },
+    {
+      "seq": 28,
+      "lesson": 28,
+      "unit": 3,
+      "title": "Where are they?",
+      "title_zh": "它们在哪里?",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/028.json"
+    },
+    {
+      "seq": 29,
+      "lesson": 29,
+      "unit": 3,
+      "title": "Come in, Amy.",
+      "title_zh": "进来,艾米。",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/029.json"
+    },
+    {
+      "seq": 30,
+      "lesson": 30,
+      "unit": 3,
+      "title": "What must I do?",
+      "title_zh": "我应该做什么?",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/030.json"
+    },
+    {
+      "seq": 31,
+      "lesson": 31,
+      "unit": 3,
+      "title": "Whereas Sally?",
+      "title_zh": "萨莉在哪里?",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/031.json"
+    },
+    {
+      "seq": 32,
+      "lesson": 32,
+      "unit": 3,
+      "title": "Whafs he/she/it doing?",
+      "title_zh": "他/她/它正在做什么?",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/032.json"
+    },
+    {
+      "seq": 33,
+      "lesson": 33,
+      "unit": 3,
+      "title": "A fine day fax",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/033.json"
+    },
+    {
+      "seq": 34,
+      "lesson": 34,
+      "unit": 3,
+      "title": ". What are they doing? Hi] ita?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/034.json"
+    },
+    {
+      "seq": 35,
+      "lesson": 35,
+      "unit": 3,
+      "title": "Lesson 35",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 36,
+      "lesson": 36,
+      "unit": 3,
+      "title": "Where..",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/036.json"
+    },
+    {
+      "seq": 37,
+      "lesson": 37,
+      "unit": 4,
+      "title": "Making a bookcase",
+      "title_zh": "做书架",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/037.json"
+    },
+    {
+      "seq": 38,
+      "lesson": 38,
+      "unit": 4,
+      "title": "What are you going to do?",
+      "title_zh": "你准备做什么?",
+      "has_text": true,
+      "sentence_count": 24,
+      "lesson_rel": "lessons/038.json"
+    },
+    {
+      "seq": 39,
+      "lesson": 39,
+      "unit": 4,
+      "title": "Don't drop it!",
+      "title_zh": "别摔了 !",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/039.json"
+    },
+    {
+      "seq": 40,
+      "lesson": 40,
+      "unit": 4,
+      "title": "What are you going to do?",
+      "title_zh": "你准备做什么?",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/040.json"
+    },
+    {
+      "seq": 41,
+      "lesson": 41,
+      "unit": 4,
+      "title": "Penny's bag",
+      "title_zh": "彭妮的提包",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/041.json"
+    },
+    {
+      "seq": 42,
+      "lesson": 42,
+      "unit": 4,
+      "title": "Is there a ■.. in/on that ...?",
+      "title_zh": "在那个 中/上有 个 吗? Is there any ... in/on that ...?在那个 中/上有 吗?",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/042.json"
+    },
+    {
+      "seq": 43,
+      "lesson": 43,
+      "unit": 4,
+      "title": "Lesson 43",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 44,
+      "lesson": 44,
+      "unit": 4,
+      "title": "Are there any.",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 33,
+      "lesson_rel": "lessons/044.json"
+    },
+    {
+      "seq": 45,
+      "lesson": 45,
+      "unit": 4,
+      "title": "The boss9s letter",
+      "title_zh": "老板的信",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/045.json"
+    },
+    {
+      "seq": 46,
+      "lesson": 46,
+      "unit": 4,
+      "title": "Can you ... ?",
+      "title_zh": "你能 吗?",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/046.json"
+    },
+    {
+      "seq": 47,
+      "lesson": 47,
+      "unit": 4,
+      "title": "A cup of coffee",
+      "title_zh": "一杯咖啡",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/047.json"
+    },
+    {
+      "seq": 48,
+      "lesson": 48,
+      "unit": 4,
+      "title": "Do you like ・.・?",
+      "title_zh": "你喜欢 吗?",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/048.json"
+    },
+    {
+      "seq": 49,
+      "lesson": 49,
+      "unit": 5,
+      "title": "At the butchefs",
+      "title_zh": "在肉店",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/049.json"
+    },
+    {
+      "seq": 50,
+      "lesson": 50,
+      "unit": 5,
+      "title": "He likes ...",
+      "title_zh": "他喜欢",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/050.json"
+    },
+    {
+      "seq": 51,
+      "lesson": 51,
+      "unit": 5,
+      "title": "A pleasant climate",
+      "title_zh": "宜人的气候",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/051.json"
+    },
+    {
+      "seq": 52,
+      "lesson": 52,
+      "unit": 5,
+      "title": "What nationality are they?",
+      "title_zh": "他们是哪国人?",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/052.json"
+    },
+    {
+      "seq": 53,
+      "lesson": 53,
+      "unit": 5,
+      "title": "An interesting climate",
+      "title_zh": "有趣的气候",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/053.json"
+    },
+    {
+      "seq": 54,
+      "lesson": 54,
+      "unit": 5,
+      "title": "What nationality are they?",
+      "title_zh": "他们是哪国人?",
+      "has_text": true,
+      "sentence_count": 33,
+      "lesson_rel": "lessons/054.json"
+    },
+    {
+      "seq": 55,
+      "lesson": 55,
+      "unit": 5,
+      "title": "The Sawyer family",
+      "title_zh": "索耶一家人",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/055.json"
+    },
+    {
+      "seq": 56,
+      "lesson": 56,
+      "unit": 5,
+      "title": "What do they usually do?",
+      "title_zh": "他们通常做什么?",
+      "has_text": true,
+      "sentence_count": 6,
+      "lesson_rel": "lessons/056.json"
+    },
+    {
+      "seq": 57,
+      "lesson": 57,
+      "unit": 5,
+      "title": "An unusual day",
+      "title_zh": "很不平常的一天",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/057.json"
+    },
+    {
+      "seq": 58,
+      "lesson": 58,
+      "unit": 5,
+      "title": "Whafs the time?",
+      "title_zh": "几点钟?",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/058.json"
+    },
+    {
+      "seq": 59,
+      "lesson": 59,
+      "unit": 5,
+      "title": "Is that all?",
+      "title_zh": "就这些吗?",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/059.json"
+    },
+    {
+      "seq": 60,
+      "lesson": 60,
+      "unit": 5,
+      "title": "Whafs the time?",
+      "title_zh": "几点钟?",
+      "has_text": true,
+      "sentence_count": 47,
+      "lesson_rel": "lessons/060.json"
+    },
+    {
+      "seq": 61,
+      "lesson": 61,
+      "unit": 6,
+      "title": "A bad cold",
+      "title_zh": "重感冒",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/061.json"
+    },
+    {
+      "seq": 62,
+      "lesson": 62,
+      "unit": 6,
+      "title": "Whafs the matter with them?",
+      "title_zh": "他们怎么啦? What must they do?他们该怎么办?",
+      "has_text": true,
+      "sentence_count": 3,
+      "lesson_rel": "lessons/062.json"
+    },
+    {
+      "seq": 63,
+      "lesson": 63,
+      "unit": 6,
+      "title": "Thank you, doctor.",
+      "title_zh": "谢谢你,医生。",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/063.json"
+    },
+    {
+      "seq": 64,
+      "lesson": 64,
+      "unit": 6,
+      "title": "Don't ...!",
+      "title_zh": "不要 !",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/064.json"
+    },
+    {
+      "seq": 65,
+      "lesson": 65,
+      "unit": 6,
+      "title": "Notababy *#—-*KRF",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 28,
+      "lesson_rel": "lessons/065.json"
+    },
+    {
+      "seq": 66,
+      "lesson": 66,
+      "unit": 6,
+      "title": "Lesson 66",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 67,
+      "lesson": 67,
+      "unit": 6,
+      "title": ". The weekend Ax",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 25,
+      "lesson_rel": "lessons/067.json"
+    },
+    {
+      "seq": 68,
+      "lesson": 68,
+      "unit": 6,
+      "title": "Whafs the time?",
+      "title_zh": "几点钟?",
+      "has_text": true,
+      "sentence_count": 25,
+      "lesson_rel": "lessons/068.json"
+    },
+    {
+      "seq": 69,
+      "lesson": 69,
+      "unit": 6,
+      "title": "Lesson 69",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 70,
+      "lesson": 70,
+      "unit": 6,
+      "title": "When were they there?",
+      "title_zh": "他们是什么时候在那里的?",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/070.json"
+    },
+    {
+      "seq": 71,
+      "lesson": 71,
+      "unit": 6,
+      "title": "He5s awful!",
+      "title_zh": "他讨厌透了!",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/071.json"
+    },
+    {
+      "seq": 72,
+      "lesson": 72,
+      "unit": 6,
+      "title": "When did you ... ?",
+      "title_zh": "你什么时候 ?",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/072.json"
+    },
+    {
+      "seq": 73,
+      "lesson": 73,
+      "unit": 7,
+      "title": "The way to King Street",
+      "title_zh": "到国王街的走法",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/073.json"
+    },
+    {
+      "seq": 74,
+      "lesson": 74,
+      "unit": 7,
+      "title": "What did they do?",
+      "title_zh": "他们干了 什么?",
+      "has_text": true,
+      "sentence_count": 6,
+      "lesson_rel": "lessons/074.json"
+    },
+    {
+      "seq": 75,
+      "lesson": 75,
+      "unit": 7,
+      "title": "Uncomfortable shoes",
+      "title_zh": "不舒适的鞋子",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/075.json"
+    },
+    {
+      "seq": 76,
+      "lesson": 76,
+      "unit": 7,
+      "title": "When did you ... ?",
+      "title_zh": "你什么时候 ?",
+      "has_text": true,
+      "sentence_count": 21,
+      "lesson_rel": "lessons/076.json"
+    },
+    {
+      "seq": 77,
+      "lesson": 77,
+      "unit": 7,
+      "title": "Terrible toothache",
+      "title_zh": "要命的牙痛",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/077.json"
+    },
+    {
+      "seq": 78,
+      "lesson": 78,
+      "unit": 7,
+      "title": "Lesson 78",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 79,
+      "lesson": 79,
+      "unit": 7,
+      "title": "Carofs shopping list",
+      "title_zh": "卡罗尔的购物单",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/079.json"
+    },
+    {
+      "seq": 80,
+      "lesson": 80,
+      "unit": 7,
+      "title": "I must go to the.・・",
+      "title_zh": "我必须去",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/080.json"
+    },
+    {
+      "seq": 81,
+      "lesson": 81,
+      "unit": 7,
+      "title": "Roast beef and potatoes",
+      "title_zh": "烤牛肉和土豆",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/081.json"
+    },
+    {
+      "seq": 82,
+      "lesson": 82,
+      "unit": 7,
+      "title": "Thad... BM (WB. MH) To",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/082.json"
+    },
+    {
+      "seq": 83,
+      "lesson": 83,
+      "unit": 7,
+      "title": "Going on holiday",
+      "title_zh": "度假",
+      "has_text": true,
+      "sentence_count": 25,
+      "lesson_rel": "lessons/083.json"
+    },
+    {
+      "seq": 84,
+      "lesson": 84,
+      "unit": 7,
+      "title": "Have you had ・.・?",
+      "title_zh": "你已经 了 口马?",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/084.json"
+    },
+    {
+      "seq": 85,
+      "lesson": 85,
+      "unit": 8,
+      "title": "Paris in the spring",
+      "title_zh": "巴黎之春",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/085.json"
+    },
+    {
+      "seq": 86,
+      "lesson": 86,
+      "unit": 8,
+      "title": "What have you done?",
+      "title_zh": "你已经做了什么?",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/086.json"
+    },
+    {
+      "seq": 87,
+      "lesson": 87,
+      "unit": 8,
+      "title": "A car crash",
+      "title_zh": "车祸",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/087.json"
+    },
+    {
+      "seq": 88,
+      "lesson": 88,
+      "unit": 8,
+      "title": "Have you... yet? #734: 7B?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 26,
+      "lesson_rel": "lessons/088.json"
+    },
+    {
+      "seq": 89,
+      "lesson": 89,
+      "unit": 8,
+      "title": "Lesson 89",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 90,
+      "lesson": 90,
+      "unit": 8,
+      "title": "Have you ...yet?",
+      "title_zh": "你已经 了吗?",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/090.json"
+    },
+    {
+      "seq": 91,
+      "lesson": 91,
+      "unit": 8,
+      "title": "Poor Ian!",
+      "title_zh": "可怜的伊恩!",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/091.json"
+    },
+    {
+      "seq": 92,
+      "lesson": 92,
+      "unit": 8,
+      "title": "When will... ?",
+      "title_zh": "什么时候要 ?",
+      "has_text": true,
+      "sentence_count": 26,
+      "lesson_rel": "lessons/092.json"
+    },
+    {
+      "seq": 93,
+      "lesson": 93,
+      "unit": 8,
+      "title": "Our new neighbour",
+      "title_zh": "我们的新邻居",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/093.json"
+    },
+    {
+      "seq": 94,
+      "lesson": 94,
+      "unit": 8,
+      "title": "When did you/will you go to ・・.?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/094.json"
+    },
+    {
+      "seq": 95,
+      "lesson": 95,
+      "unit": 8,
+      "title": "Tickets, please,",
+      "title_zh": "请把车票拿出来。",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/095.json"
+    },
+    {
+      "seq": 96,
+      "lesson": 96,
+      "unit": 8,
+      "title": "Whafs the exact time?",
+      "title_zh": "确切的时间是几点?",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/096.json"
+    },
+    {
+      "seq": 97,
+      "lesson": 97,
+      "unit": 9,
+      "title": "A small blue case",
+      "title_zh": "一只蓝色的小箱子",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/097.json"
+    },
+    {
+      "seq": 98,
+      "lesson": 98,
+      "unit": 9,
+      "title": "Whose is it?",
+      "title_zh": "它是谁的?",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/098.json"
+    },
+    {
+      "seq": 99,
+      "lesson": 99,
+      "unit": 9,
+      "title": "Lesson 99",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 100,
+      "lesson": 100,
+      "unit": 9,
+      "title": "He says that... She says that... They say that...",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 21,
+      "lesson_rel": "lessons/100.json"
+    },
+    {
+      "seq": 101,
+      "lesson": 101,
+      "unit": 9,
+      "title": "A card from Jimmy",
+      "title_zh": "吉米的明信片",
+      "has_text": true,
+      "sentence_count": 21,
+      "lesson_rel": "lessons/101.json"
+    },
+    {
+      "seq": 102,
+      "lesson": 102,
+      "unit": 9,
+      "title": "He says he ... She says she ・・・ They say they ・・.",
+      "title_zh": "他/她/他们说他/她/他们......",
+      "has_text": true,
+      "sentence_count": 3,
+      "lesson_rel": "lessons/102.json"
+    },
+    {
+      "seq": 103,
+      "lesson": 103,
+      "unit": 9,
+      "title": "Lesson 103",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 104,
+      "lesson": 104,
+      "unit": 9,
+      "title": "Too, very, enough",
+      "title_zh": "太、非常、足够",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/104.json"
+    },
+    {
+      "seq": 105,
+      "lesson": 105,
+      "unit": 9,
+      "title": "Full of mistakes",
+      "title_zh": "错误百出",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/105.json"
+    },
+    {
+      "seq": 106,
+      "lesson": 106,
+      "unit": 9,
+      "title": "| want you/him/her/them to...",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/106.json"
+    },
+    {
+      "seq": 107,
+      "lesson": 107,
+      "unit": 9,
+      "title": "Its too small.",
+      "title_zh": "太小了。",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/107.json"
+    },
+    {
+      "seq": 108,
+      "lesson": 108,
+      "unit": 9,
+      "title": "How do they compare? G/M LRN RSRETA?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/108.json"
+    },
+    {
+      "seq": 109,
+      "lesson": 109,
+      "unit": 10,
+      "title": "Lesson 109",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 110,
+      "lesson": 110,
+      "unit": 10,
+      "title": "How do they compare?",
+      "title_zh": "它们的比较级和最高级是什么?",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/110.json"
+    },
+    {
+      "seq": 111,
+      "lesson": 111,
+      "unit": 10,
+      "title": "The most expensive model",
+      "title_zh": "最品贵的型号",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/111.json"
+    },
+    {
+      "seq": 112,
+      "lesson": 112,
+      "unit": 10,
+      "title": "How do they compare?",
+      "title_zh": "它们的比较级和最高级是什么?",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/112.json"
+    },
+    {
+      "seq": 113,
+      "lesson": 113,
+      "unit": 10,
+      "title": "Small change",
+      "title_zh": "零钱",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/113.json"
+    },
+    {
+      "seq": 114,
+      "lesson": 114,
+      "unit": 10,
+      "title": "I’ve gotnone. RLF ©",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/114.json"
+    },
+    {
+      "seq": 115,
+      "lesson": 115,
+      "unit": 10,
+      "title": "Lesson 115",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 116,
+      "lesson": 116,
+      "unit": 10,
+      "title": "Every, nos any and some",
+      "title_zh": "每一、无、若干和一些",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/116.json"
+    },
+    {
+      "seq": 117,
+      "lesson": 117,
+      "unit": 10,
+      "title": "Tommy's breakfast",
+      "title_zh": "汤米的早餐",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/117.json"
+    },
+    {
+      "seq": 118,
+      "lesson": 118,
+      "unit": 10,
+      "title": "What were you doing?",
+      "title_zh": "你那时正在做什么?",
+      "has_text": true,
+      "sentence_count": 7,
+      "lesson_rel": "lessons/118.json"
+    },
+    {
+      "seq": 119,
+      "lesson": 119,
+      "unit": 10,
+      "title": "A true story —",
+      "title_zh": "个真实的故事",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/119.json"
+    },
+    {
+      "seq": 120,
+      "lesson": 120,
+      "unit": 10,
+      "title": "Ithad already happened. TR ARET",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 5,
+      "lesson_rel": "lessons/120.json"
+    },
+    {
+      "seq": 121,
+      "lesson": 121,
+      "unit": 11,
+      "title": "The man in a hat",
+      "title_zh": "戴帽子的男士",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/121.json"
+    },
+    {
+      "seq": 122,
+      "lesson": 122,
+      "unit": 11,
+      "title": "Lesson 122",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 123,
+      "lesson": 123,
+      "unit": 11,
+      "title": "A trip to Australia",
+      "title_zh": "澳大利亚之行",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/123.json"
+    },
+    {
+      "seq": 124,
+      "lesson": 124,
+      "unit": 11,
+      "title": "(Who) / (whom), (which) and (that)",
+      "title_zh": "关系代词",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/124.json"
+    },
+    {
+      "seq": 125,
+      "lesson": 125,
+      "unit": 11,
+      "title": "Tea for two",
+      "title_zh": "两个人一起喝茶",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/125.json"
+    },
+    {
+      "seq": 126,
+      "lesson": 126,
+      "unit": 11,
+      "title": "Have to and do not need to",
+      "title_zh": "不得不和不必要",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/126.json"
+    },
+    {
+      "seq": 127,
+      "lesson": 127,
+      "unit": 11,
+      "title": "A famous actress",
+      "title_zh": "著名的女演员",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/127.json"
+    },
+    {
+      "seq": 128,
+      "lesson": 128,
+      "unit": 11,
+      "title": "He can't be ...",
+      "title_zh": "他不可能",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/128.json"
+    },
+    {
+      "seq": 129,
+      "lesson": 129,
+      "unit": 11,
+      "title": "Seventy miles an hour",
+      "title_zh": "时速 70 英里",
+      "has_text": true,
+      "sentence_count": 26,
+      "lesson_rel": "lessons/129.json"
+    },
+    {
+      "seq": 130,
+      "lesson": 130,
+      "unit": 11,
+      "title": "He can^ have been ...",
+      "title_zh": "他那时不可能",
+      "has_text": true,
+      "sentence_count": 2,
+      "lesson_rel": "lessons/130.json"
+    },
+    {
+      "seq": 131,
+      "lesson": 131,
+      "unit": 11,
+      "title": "Don1! be so sure!",
+      "title_zh": "另!l那么肯定!",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/131.json"
+    },
+    {
+      "seq": 132,
+      "lesson": 132,
+      "unit": 11,
+      "title": "He may be...",
+      "title_zh": "他可能是",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/132.json"
+    },
+    {
+      "seq": 133,
+      "lesson": 133,
+      "unit": 12,
+      "title": "Sensational news!",
+      "title_zh": "爆炸性新闻!",
+      "has_text": true,
+      "sentence_count": 20,
+      "lesson_rel": "lessons/133.json"
+    },
+    {
+      "seq": 134,
+      "lesson": 134,
+      "unit": 12,
+      "title": "He said (that) he ...",
+      "title_zh": "他曾说他",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/134.json"
+    },
+    {
+      "seq": 135,
+      "lesson": 135,
+      "unit": 12,
+      "title": "The latest report",
+      "title_zh": "最新消息",
+      "has_text": true,
+      "sentence_count": 23,
+      "lesson_rel": "lessons/135.json"
+    },
+    {
+      "seq": 136,
+      "lesson": 136,
+      "unit": 12,
+      "title": "He said (that) he ...",
+      "title_zh": "他(曾)说他",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/136.json"
+    },
+    {
+      "seq": 137,
+      "lesson": 137,
+      "unit": 12,
+      "title": "Lesson 137",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 138,
+      "lesson": 138,
+      "unit": 12,
+      "title": "if... M8:",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/138.json"
+    },
+    {
+      "seq": 139,
+      "lesson": 139,
+      "unit": 12,
+      "title": "Is that you, John?",
+      "title_zh": "是你吗,约翰?",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/139.json"
+    },
+    {
+      "seq": 140,
+      "lesson": 140,
+      "unit": 12,
+      "title": "Lesson 140",
+      "title_zh": "",
+      "has_text": false,
+      "sentence_count": 0,
+      "lesson_rel": null
+    },
+    {
+      "seq": 141,
+      "lesson": 141,
+      "unit": 12,
+      "title": "Sally's first train ride",
+      "title_zh": "萨莉第一次乘火车旅行",
+      "has_text": true,
+      "sentence_count": 22,
+      "lesson_rel": "lessons/141.json"
+    },
+    {
+      "seq": 142,
+      "lesson": 142,
+      "unit": 12,
+      "title": "Someone invited Sally to a party.",
+      "title_zh": "有人邀请萨莉出席一个聚会。",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/142.json"
+    },
+    {
+      "seq": 143,
+      "lesson": 143,
+      "unit": 12,
+      "title": "A walk through the woods",
+      "title_zh": "林中散步",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/143.json"
+    },
+    {
+      "seq": 144,
+      "lesson": 144,
+      "unit": 12,
+      "title": "He hasn't been served yet.",
+      "title_zh": "还没有人来侍候他。 He will be served soon.很快会有人来侍候他的。",
+      "has_text": true,
+      "sentence_count": 1,
+      "lesson_rel": "lessons/144.json"
+    }
+  ]
+}

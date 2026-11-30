@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 111,
+  "title": "The most expensive model",
+  "titleZh": "最品贵的型号",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Can Mr. Frith buy the television on instalments? How does it work?",
+      "cn": "弗里斯先生:我非常喜欢这台电视机。"
+    },
+    {
+      "id": "1",
+      "en": "I like this television very much.",
+      "cn": "请问它多少钱?"
+    },
+    {
+      "id": "2",
+      "en": "How much does it cost?",
+      "cn": "店 员:这是店里最贵的型号o它的售价是500英镑o"
+    },
+    {
+      "id": "3",
+      "en": "It's the most expensive model",
+      "cn": "弗里斯夫人:这对我们来说是太贵了。"
+    },
+    {
+      "id": "4",
+      "en": "in the shop.",
+      "cn": "我们花不起那么多钱。"
+    },
+    {
+      "id": "5",
+      "en": "It costs five hundred pounds.",
+      "cn": "店 员:这种型号的比那种要便宜些。"
+    },
+    {
+      "id": "6",
+      "en": "That's too expensive for us.",
+      "cn": "它只要300英镑。"
+    },
+    {
+      "id": "7",
+      "en": "We can't afford all that money.",
+      "cn": "但是,它当然没有价钱高的那种好"
+    },
+    {
+      "id": "8",
+      "en": "This modeFs less expensive",
+      "cn": "弗里斯先生:我不喜欢这种型号。"
+    },
+    {
+      "id": "9",
+      "en": "than that one.",
+      "cn": "那一种型号价格是贵一些,但它值这么多钱。"
+    },
+    {
+      "id": "10",
+      "en": "It's only three hundred pounds.",
+      "cn": "弗里斯先生:我们可以用分期付款的方式购买吗?"
+    },
+    {
+      "id": "11",
+      "en": "But, of course, it's not as good as the expensive one.",
+      "cn": "店 员:当然可以。"
+    },
+    {
+      "id": "12",
+      "en": "I don't like this model.",
+      "cn": "您可以先付30英镑定金,然后每月14镑,3年付清。"
+    },
+    {
+      "id": "13",
+      "en": "The other model's more expensive, but it's worth the money.",
+      "cn": "弗里斯先生:你喜欢吗,亲爱的?"
+    },
+    {
+      "id": "14",
+      "en": "Can we buy it on instalments? ASSISTANT : Of course.",
+      "cn": "弗里斯夫人:我当然喜欢,但是我不喜欢这个价钱。"
+    },
+    {
+      "id": "15",
+      "en": "You can pay a deposit of thirty pounds, and then fourteen pounds a month for three years.",
+      "cn": "你总是要买最好的,可我们买不起°有时候 你认为自己是个百万富翁!"
+    },
+    {
+      "id": "16",
+      "en": "Do you like it, dear? MRS. FRITH : I certainly do,",
+      "cn": "弗里斯先生:百万富翁是不会分期付款买东西的!"
+    },
+    {
+      "id": "17",
+      "en": "but I don't like the price.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "You always want the best, but we can't afford it.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Sometimes you think you're a millionaire!",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "Millionaires don't buy things",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "on instalments!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

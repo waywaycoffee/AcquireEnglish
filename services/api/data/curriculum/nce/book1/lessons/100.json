@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 100,
+  "title": "He says that... She says that... They say that...",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "fh ate, / AAT",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Se Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "= HRAHAISMM.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "says is...",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "thinks feels ...",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "believes has (got) ...",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "He knows that he needs ...",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "understands wants ...",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "is afraid can...",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "is sorry must ...",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "is sure will ...",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "is/are",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "feel(s)",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "has/have",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "(got)",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "need(s)",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "want(s)",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "can",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "must",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "will",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "repair",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p206"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 79,
+  "title": "Carofs shopping list",
+  "titleZh": "卡罗尔的购物单",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What are you doing, Carol? CAROL : I'm making a shopping list, Tom.",
+      "cn": "汤姆:卡罗尔,你在干什么?"
+    },
+    {
+      "id": "1",
+      "en": "What do we need?",
+      "cn": "K罗尔:我在写购物单、汤姆。"
+    },
+    {
+      "id": "2",
+      "en": "We need a lot of things this week.",
+      "cn": "汤姆:我们都需要什么?"
+    },
+    {
+      "id": "3",
+      "en": "I must go to the grocer's.",
+      "cn": "K罗尔:这星期我们需要很多东西。"
+    },
+    {
+      "id": "4",
+      "en": "We haven't got much tea or coffee, and we haven't got any sugar or jam.",
+      "cn": "K罗尔:我得去一下食品店。"
+    },
+    {
+      "id": "5",
+      "en": "What about vegetables?",
+      "cn": "我们的茶叶和咖啡不多了,糖和果酱也没有了。"
+    },
+    {
+      "id": "6",
+      "en": "I must go to the greengrocer^. We haven't got many tomatoes, but we've got a lot of potatoes.",
+      "cn": "汤姆:蔬菜呢?"
+    },
+    {
+      "id": "7",
+      "en": "I must go to the butcher7 s, too.",
+      "cn": "K罗尔:我还得到蔬菜水果店去一下。"
+    },
+    {
+      "id": "8",
+      "en": "We need some meat.",
+      "cn": "我们的番茄不多了,但土豆还有不少。"
+    },
+    {
+      "id": "9",
+      "en": "We haven't got any meat at all.",
+      "cn": "k罗尔:我还要到肉店去--下。"
+    },
+    {
+      "id": "10",
+      "en": "Have we got any beer and wine? CAROL : No, we haven't.",
+      "cn": "我们需要些肉。"
+    },
+    {
+      "id": "11",
+      "en": "And I'm not going to get any!",
+      "cn": "我们一点肉也没有了。"
+    },
+    {
+      "id": "12",
+      "en": "I hope that you've got some money.",
+      "cn": "汤 姆:我们还有啤酒和葡萄酒吗?"
+    },
+    {
+      "id": "13",
+      "en": "I haven't got much.",
+      "cn": "尸罗尔:没有了',不过,我不打算去买!"
+    },
+    {
+      "id": "14",
+      "en": "Well, I haven't got much either!",
+      "cn": "汤姆:我希望你还有钱O"
+    }
+  ],
+  "source": "student_docx"
+}

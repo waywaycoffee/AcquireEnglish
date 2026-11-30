@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 96,
+  "title": "Whafs the exact time?",
+  "titleZh": "确切的时间是几点?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "When did he/will he go to ...?他曾/将在什么时候去 T",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Athens",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Beijing",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Berlin",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Bombay",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "New York",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Rome",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Seoul",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

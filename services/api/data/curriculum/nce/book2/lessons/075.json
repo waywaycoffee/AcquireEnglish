@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 75,
+  "title": "SOS",
+  "titleZh": "呼救信号",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "When a light passenger plane flew off course some time ago, it crashed in the mountains and its pilot was killed.",
+      "cn": "不久前,一架轻型客机偏离了航线,在山区坠毁,飞行员丧生0机上仅有的乘客,一位年轻的妇女和她的两 个女婴却平安无事°此时正值隆冬季节.地上积着厚厚的雪。"
+    },
+    {
+      "id": "1",
+      "en": "The only passengers, a young woman and her two baby daughters, were unhurt.",
+      "cn": "这位妇女知道,即使最近的村庄也有数英里远O 天黑下来的时候,她把提箱当作小床,把两个孩子放了进去,又把所有能找到的衣服都盖在了孩子们身上。"
+    },
+    {
+      "id": "2",
+      "en": "It was the middle of winter.",
+      "cn": "夜 里.天冷得厉害0这位妇女尽可能地靠近孩子,甚至自己也想钻进箱子里去,只是箱子太小了 O第二天一大早, 她听到头顶上有飞机飞过,但不知道怎样才能发个信号0后来她有了一个主意o她在雪地上踩岀了 “SOS”这 3个字母c幸运得很,一位飞行员看到这个信号,用无线电给最近的城镇发了报。"
+    },
+    {
+      "id": "3",
+      "en": "Snow lay thick on the ground.",
+      "cn": "不久,一架直升飞机飞抵飞机 失事现场,来搭救这几个幸存者。"
+    },
+    {
+      "id": "4",
+      "en": "The",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "5 woman knew that the nearest village was miles away.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "When it grew dark, she turned a suitcase into a bed and put the children inside it, covering them with all the clothes she could find.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "During the night, it got terribly cold.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "The woman kept as near as she could to the",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "children and even tried to get into the case herself, but it was too small.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Early next morning, she heard planes",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "10 passing overhead and wondered how she could send a signal.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Then she had an idea.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "She stamped out the letters 'SOS' in the snow.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Fortunately, a pilot saw the signal and sent a message by radio to the nearest town.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "It was not long before a helicopter arrived on the scene to rescue the survivors of the plane crash.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

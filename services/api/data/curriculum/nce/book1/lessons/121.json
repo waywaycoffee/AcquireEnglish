@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 121,
+  "title": "The man in a hat",
+  "titleZh": "戴帽子的男士",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Why didn't Caroline recognize the customer straight away?",
+      "cn": "顾客:半小时以前我在这里买了两本很贵的辞典,但是我忘了拿走。"
+    },
+    {
+      "id": "1",
+      "en": "I bought",
+      "cn": "经理:是谁接待您的.先生?"
+    },
+    {
+      "id": "2",
+      "en": "two expensive dictionaries here half an hour ago,",
+      "cn": "顾客:站在柜台后面的那位女士 °"
+    },
+    {
+      "id": "3",
+      "en": "but I forgot",
+      "cn": "经理:您买的是两本什么书?"
+    },
+    {
+      "id": "4",
+      "en": "to take them with me.",
+      "cn": "顾客:就是柜台上的那两本0"
+    },
+    {
+      "id": "5",
+      "en": "Who served you, sir? CUSTOMER : The lady who is standing behind the counter.",
+      "cn": "经 理:卡罗琳,半小时前你接待过这位先生吗?他说他就是买这两本书的人 K罗琳:我记不起来了。"
+    },
+    {
+      "id": "6",
+      "en": "Which books did you buy?",
+      "cn": "我接待的那个人戴着一顶帽子。"
+    },
+    {
+      "id": "7",
+      "en": "The books",
+      "cn": "经.理:先生、您有帽予吗?"
+    },
+    {
+      "id": "8",
+      "en": "which are on the counter.",
+      "cn": "顾客:冇的.我有帽子0"
+    },
+    {
+      "id": "9",
+      "en": "Did you serve this gentleman half an hour ago, Caroline? He says he's the man who bought these books.",
+      "cn": "经 理:请您把帽子戴上好吗? 顾客•-好吧."
+    },
+    {
+      "id": "10",
+      "en": "I can't remember.",
+      "cn": "经 理:R罗琳,这就是你接待过的那个人吗? 长罗琳:是他。"
+    },
+    {
+      "id": "11",
+      "en": "The man who I served was wearing a hat.",
+      "cn": "我现在认岀他来了。"
+    },
+    {
+      "id": "12",
+      "en": "Have you got a hat, sir?",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Yes,l have.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "Would you put it on, please? CUSTOMER : All right.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Is this the man",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "that you served, Caroline?",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "Yes.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "I recognize him now.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

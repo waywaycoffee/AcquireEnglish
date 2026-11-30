@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 39,
+  "title": "Don't drop it!",
+  "titleZh": "别摔了 !",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What are you going to do with that vase, Penny?",
+      "cn": "萨姆:你打算如何处理那花瓶?"
+    },
+    {
+      "id": "1",
+      "en": "I'm going to put it",
+      "cn": "彭妮:我打算把它放在这张桌子上.萨姆。"
+    },
+    {
+      "id": "2",
+      "en": "on this table, Sam.",
+      "cn": "萨姆:不要放在那儿、把它给我0"
+    },
+    {
+      "id": "3",
+      "en": "Don't do that.",
+      "cn": "彭妮:你打算怎么办?"
+    },
+    {
+      "id": "4",
+      "en": "Give it to me.",
+      "cn": "萨姆:我准备把它放在这儿.放在窗前。"
+    },
+    {
+      "id": "5",
+      "en": "What are you going to do with it? SAM : I'm going to put it here,",
+      "cn": "彭妮:小心点!别摔f!"
+    },
+    {
+      "id": "6",
+      "en": "in front of the window.",
+      "cn": "彭妮:别放在那儿,萨姆。"
+    },
+    {
+      "id": "7",
+      "en": "Be careful!",
+      "cn": "放在这儿,这个架子上°"
+    },
+    {
+      "id": "8",
+      "en": "Don't drop it!",
+      "cn": "萨姆:这是只漂亮的花瓶。"
+    },
+    {
+      "id": "9",
+      "en": "Don't put it there, Sam.",
+      "cn": "彭妮:那些花也很漂亮啊。"
+    },
+    {
+      "id": "10",
+      "en": "Put it here, on this shelf.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "There we are!",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "It's a lovely vase.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Those flowers are lovely, too.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

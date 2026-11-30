@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 88,
+  "title": "Have you... yet? #734: 7B?",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "geummg) LiSten to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Et RE PSSM",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Have you met Mrs. Jones yet?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Yes, | have.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "When did you meet her?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "1 met her two weeks ago.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Have you had breakfast yet?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Yes, we have.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "When did you have it?",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "We had it at half past seven.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Study these verbs.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Has the boss left yet?",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Yes, he has.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "When did he leave?",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "He left ten minutes ago.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Yes, she has.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "When did she find it?",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "She found it an hour ago.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "EVA RAM ai HEAP AED A o",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "buy bought bought lose lost lost",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "| find found found make made made",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "| get got got meet met met",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "| have had had send sent sent",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "hear heard heard sweep swept swept",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "leave left left",
+      "cn": ""
+    },
+    {
+      "id": "25",
+      "en": "told told",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p182"
+}

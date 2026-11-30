@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 130,
+  "title": "He can^ have been ...",
+  "titleZh": "他那时不可能",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "He must have been.・・他那时肯定是",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "It must have been my old one.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

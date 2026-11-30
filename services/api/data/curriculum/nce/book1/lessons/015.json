@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 15,
+  "title": "Your passports, please.",
+  "titleZh": "请出示你们的护照。",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Are you Swedish?",
+      "cn": "海关官员:你们是瑞典人吗?"
+    },
+    {
+      "id": "1",
+      "en": "No, we are not.",
+      "cn": "姑娘4】:不,我们不是瑞典人。"
+    },
+    {
+      "id": "2",
+      "en": "We are Danish.",
+      "cn": "我们是丹麦人0"
+    },
+    {
+      "id": "3",
+      "en": "Are your friends Danish, too? GIRLS : No, they aren't.",
+      "cn": "海关官员:你们的朋友也是丹麦人吗?"
+    },
+    {
+      "id": "4",
+      "en": "They are Norwegian.",
+      "cn": "姑 娘们:不,他们不是丹麦人。"
+    },
+    {
+      "id": "5",
+      "en": "Your passports, please.",
+      "cn": "他们是挪威人。"
+    },
+    {
+      "id": "6",
+      "en": "Here they are.",
+      "cn": "海关官员:请出示你们的护照0"
+    },
+    {
+      "id": "7",
+      "en": "Are these your cases?",
+      "cn": "姑娘〕:给您。"
+    },
+    {
+      "id": "8",
+      "en": "No, they aren't.",
+      "cn": "海关官员:这些是你们的箱子吗?"
+    },
+    {
+      "id": "9",
+      "en": "Our cases are brown.",
+      "cn": "姑娘们:不,不是。"
+    },
+    {
+      "id": "10",
+      "en": "Here they are.",
+      "cn": "姑娘们:我们的箱子是棕色的。"
+    },
+    {
+      "id": "11",
+      "en": "Are you tourists?",
+      "cn": "在这儿呢。"
+    },
+    {
+      "id": "12",
+      "en": "Yes, we are.",
+      "cn": "海关官员:你们是大旅游的吗?"
+    },
+    {
+      "id": "13",
+      "en": "Are your friends tourists too? GIRLS : Yes, they are.",
+      "cn": "姑娘们:是的.我们是来旅游的0"
+    },
+    {
+      "id": "14",
+      "en": "Thafs fine.",
+      "cn": "海关官员:你们的朋友也是来旅游的吗?"
+    },
+    {
+      "id": "15",
+      "en": "Thank you very much.",
+      "cn": "姑娘们:是的.他们也是O"
+    },
+    {
+      "id": "16",
+      "en": "Note on the text 课文注释",
+      "cn": "海关官员:好了 0"
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 97,
+  "title": "A small blue case",
+  "titleZh": "一只蓝色的小箱子",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I left a suitcase",
+      "cn": "霍尔先牛.:几天前我把一只F提箱忘在幵往伦敦的火车上了 0"
+    },
+    {
+      "id": "1",
+      "en": "on the train to London the other day.",
+      "cn": "服 务员:先生•您能描述一下它是什么样子的吗?"
+    },
+    {
+      "id": "2",
+      "en": "Can you describe it, sir?",
+      "cn": "霍尔先生:是只蓝色的小箱孔上面有拉链◎箱把上有一标签.上面与着我的姓名和住址。"
+    },
+    {
+      "id": "3",
+      "en": "It's a small blue case",
+      "cn": "服务员:这箱r•是您的叫?"
+    },
+    {
+      "id": "4",
+      "en": "and it's got a zip.",
+      "cn": "霍尔光卞:不 ' 那不是我的0"
+    },
+    {
+      "id": "5",
+      "en": "There's a label on the handle with my name and address on it.",
+      "cn": "服务员:这只是不是?这只箱r冇张标签。"
+    },
+    {
+      "id": "6",
+      "en": "Is this case yours?",
+      "cn": "雀尔先牛::计.我看右"
+    },
+    {
+      "id": "7",
+      "en": "No, that's not mine.",
+      "cn": "服务员:您的妳名和住址?"
+    },
+    {
+      "id": "8",
+      "en": "What about this one?",
+      "cn": "霍尔先4\" 大卩•霍尔.大桥街83号。"
+    },
+    {
+      "id": "9",
+      "en": "This one's got a label.",
+      "cn": "服务员:那就向「o D N霍尔,大桥街83亏o"
+    },
+    {
+      "id": "10",
+      "en": "Let me see it.",
+      "cn": "服弁员:请付3英镑初便丄L"
+    },
+    {
+      "id": "11",
+      "en": "What's your name and address?",
+      "cn": "霍尔先牛::给您’"
+    },
+    {
+      "id": "12",
+      "en": "David HalL",
+      "cn": "服务员:谢浏您..."
+    },
+    {
+      "id": "13",
+      "en": "83, Bridge Street. ATTENDANT : That's right.",
+      "cn": "霍尔先生:嗨!"
+    },
+    {
+      "id": "14",
+      "en": "D. N. HalL",
+      "cn": "服务员:怎么回事?"
+    },
+    {
+      "id": "15",
+      "en": "83, Bridge Street.",
+      "cn": "霍尔先生:这箱「不是我的!您给错了!"
+    },
+    {
+      "id": "16",
+      "en": "Three pounds fifty pence, please. MR. HALL : Here you are.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "Thank you.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Hey!",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "What\\ the matter?",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "This case doesn't belong to me!",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "You've given me the wrong case!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 96,
+  "title": "The dead return",
+  "titleZh": "亡灵返乡",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "A Festival for the Dead is held once a year in Japan.",
+      "cn": "日本每年过一次.'亡灵节”。"
+    },
+    {
+      "id": "1",
+      "en": "This festival is a cheerful occasion, for on this day, the dead are said to return to their homes and they are welcomed by the living.",
+      "cn": "这个节日是个欢乐的日子,因为在这一天,据说死去的人要回到他们的家里 来,活着的人则对他们表示欢迎。"
+    },
+    {
+      "id": "2",
+      "en": "As they are expected to be hungry after their long journey, food is laid out for 5 them.",
+      "cn": "因为预料到他们在经过长途旅行之后会感到饥饿,所以为他们摆放好了食品。"
+    },
+    {
+      "id": "3",
+      "en": "Specially-made lanterns are hung outside each house to help the dead to find their way.",
+      "cn": "特制的灯笼挂在各家的门外,为的是帮助亡灵看清道路o整个夜晚人们载歌载舞。"
+    },
+    {
+      "id": "4",
+      "en": "All night long, people dance and sing.",
+      "cn": "一大早,人们便把为死者摆 放的食品扔逬河中或海里,因为人们认为活着的人吃了这些东西是不吉利的0在靠海的城镇中,头天夜里挂在 大街小巷的小灯笼在节后就放在了水里o成千上万只灯笼慢慢漂向大海,指引着亡灵返回另一个世界。"
+    },
+    {
+      "id": "5",
+      "en": "In the early morning, the food that had been laid out for the dead is thrown into a river or into the sea as it is considered unlucky for",
+      "cn": "这是一 个感人的场面,人们成群地伫立在海岸上,注视着灯笼远去,直到再也看不见为止0"
+    },
+    {
+      "id": "6",
+      "en": "anyone living to eat it.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "In towns that are near the sea, the tiny lanterns which had been hung in the streets the",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "10 night before, are placed into the water when the festival is over.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Thousands of lanterns slowly drift out to sea",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "guiding the dead on their return journey to the other world.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "This is a moving spectacle, for crowds of people stand on the shore watching the lanterns drifting away until they can be seen no more.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

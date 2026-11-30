@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 21,
+  "title": "Which book?",
+  "titleZh": "哪一本书?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Give me a book please, Jane.",
+      "cn": "丈夫:请拿本书给我,简O"
+    },
+    {
+      "id": "1",
+      "en": "Which book?",
+      "cn": "妻子:哪一本?"
+    },
+    {
+      "id": "2",
+      "en": "This one?",
+      "cn": "妻子:是这本吗?"
+    },
+    {
+      "id": "3",
+      "en": "No, not that one. The red one.",
+      "cn": "丈夫:不,不是那本。"
+    },
+    {
+      "id": "4",
+      "en": "This one?",
+      "cn": "是那本红皮的。"
+    },
+    {
+      "id": "5",
+      "en": "Yes, please.",
+      "cn": "妻子:这本吗?"
+    },
+    {
+      "id": "6",
+      "en": "Here you are. MAN : Thank you.",
+      "cn": "丈夫:是的,请给我0"
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 92,
+  "title": "When will... ?",
+  "titleZh": "什么时候要 ?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "rain",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "3rd",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "leave",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "5th",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "arrive",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "6th",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "finish work",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "7 th",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "TRAWEfa",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "have a holiday",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "8th",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "drive home",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "9th",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "have a haircut",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "10th",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "telephone me",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "11th",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "have a shave",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "12th",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "pack his bags",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "13th",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "sweep the floor",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "14th",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "paint this room",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "16th",
+      "cn": ""
+    },
+    {
+      "id": "25",
+      "en": "make an appointment",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

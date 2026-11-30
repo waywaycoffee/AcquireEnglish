@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 113,
+  "title": "Small change",
+  "titleZh": "零钱",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Fares, please!",
+      "cn": "售票员:请买票!"
+    },
+    {
+      "id": "1",
+      "en": "Trafalgar Square, please.",
+      "cn": "男 子:请买一张到特拉法加广场的票。"
+    },
+    {
+      "id": "2",
+      "en": "Fm sorry, sir.",
+      "cn": "售票员:对不起,我找不开10英镑的钞票。"
+    },
+    {
+      "id": "3",
+      "en": "can't change a ten-pound note. Haven't you got any small change?",
+      "cn": "您没有零钱吗?"
+    },
+    {
+      "id": "4",
+      "en": "Fve got no small change,",
+      "cn": "男 子:恐怕我没有零钱。"
+    },
+    {
+      "id": "5",
+      "en": "I'm afraid.",
+      "cn": "售票员:我来问问其他乘客O"
+    },
+    {
+      "id": "6",
+      "en": "ril ask some of the passengers.",
+      "cn": "售票员:先生,您有零钱吗,"
+    },
+    {
+      "id": "7",
+      "en": "Have you any small change, sir? 1st PASSENGER : Fm sorry.",
+      "cn": "乘客1 :对不起,我没有。"
+    },
+    {
+      "id": "8",
+      "en": "Fve got none.",
+      "cn": "乘客2 :我也没有"
+    },
+    {
+      "id": "9",
+      "en": "2nd PASSENGER : I haven't got any either.",
+      "cn": "售票员:夫人,您能把这顶英镑的钞票换开吗?"
+    },
+    {
+      "id": "10",
+      "en": "Can you change",
+      "cn": "乘客3 :恐怕不能0"
+    },
+    {
+      "id": "11",
+      "en": "this ten-pound note, madam?",
+      "cn": "乘客4 :我也不能o"
+    },
+    {
+      "id": "12",
+      "en": "3rd PASSENGER : I'm afraid I can't.",
+      "cn": "售票员:非常抱歉,先生。"
+    },
+    {
+      "id": "13",
+      "en": "4th PASSENGER : Neither can I.",
+      "cn": "您必须下车。"
+    },
+    {
+      "id": "14",
+      "en": "I'm very sorry, sir.",
+      "cn": "我们的乘客中没人能换开这张钞票。"
+    },
+    {
+      "id": "15",
+      "en": "You must get off the bus. None of our passengers can change this note. They're all millionaires!",
+      "cn": "他们都是百万富翁!"
+    },
+    {
+      "id": "16",
+      "en": "Except us.",
+      "cn": "二流浪以:我们俩除外O"
+    },
+    {
+      "id": "17",
+      "en": "I've got some small change.",
+      "cn": "流浪汉1 :我有零钱。"
+    },
+    {
+      "id": "18",
+      "en": "So have I.",
+      "cn": "流浪汉2 :我也有。"
+    }
+  ],
+  "source": "student_docx"
+}

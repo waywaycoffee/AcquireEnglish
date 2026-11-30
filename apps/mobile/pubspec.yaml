@@ -173,6 +173,7 @@ flutter:
     - assets/img/word_guard/
     - assets/webview/nce_player/
     - assets/webview/nce_player/samples/
+    - assets/curriculum/
 
   fonts:
     - family: Nunito

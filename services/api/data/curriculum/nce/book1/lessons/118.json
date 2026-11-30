@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 118,
+  "title": "What were you doing?",
+  "titleZh": "你那时正在做什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "when I was having breakfast.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "When I was leaving the house,",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Just as I was opening the front door, the telephone rang.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "the postman arrived.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "while she was getting off the bus.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "while he was shaving.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "My wife was cooking the dinner while I was working in the garden.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

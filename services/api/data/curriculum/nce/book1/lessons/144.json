@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 144,
+  "title": "He hasn't been served yet.",
+  "titleZh": "还没有人来侍候他。 He will be served soon.很快会有人来侍候他的。",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "these exercise books yet?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 126,
+  "title": "Have to and do not need to",
+  "titleZh": "不得不和不必要",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Do you have to go now?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Yes, I have to leave immediately.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Do you have to get up early tomorrow morning?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Yes, Uli have to get up at six o'clock.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "I'm afraid I had to.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "I couldn't get a bus.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Hasn't your friend arrived yet?",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "How long have you had to wait?",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "I've had to wait for two hours!",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Do we have to walk to the station?",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "Do you have to water the garden?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "No, I don't need to water it now.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "It's going to rain.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "No, we don't need to.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "We can catch a bus.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

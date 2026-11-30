@@ -21,7 +21,9 @@ void main() {
     expect(k12TextbookStageForGradeId('k12_g1'), K12TextbookStage.primary);
     expect(k12TextbookStageForGradeId('k12_j2'), K12TextbookStage.junior);
     expect(k12TextbookStageForGradeId('gaokao'), K12TextbookStage.senior);
+    expect(k12TextbookStageForGradeId('nce'), K12TextbookStage.curriculum);
     expect(k12TextbookGradesForStage(K12TextbookStage.primary).length, 6);
+    expect(k12TextbookGradesForStage(K12TextbookStage.curriculum).length, 1);
   });
 
   test('beijing grade 4 volume 2 is on the shelf', () {

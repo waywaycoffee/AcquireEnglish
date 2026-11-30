@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 50,
+  "title": "He likes ...",
+  "titleZh": "他喜欢",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "But he doesn5t like .... 但是他不喜欢",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "i——I Listen to the tape and answer the questions. W」听录音并回答问题o",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}
