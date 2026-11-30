@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 GPU_LOCK_KEY = "gpu:llm:lock"
 
 
-async def generate_json(system: str, user: str) -> str | None:
+async def generate_json(system: str, user: str, *, schema: dict) -> str | None:
     """Run one structured Ollama turn. A missing lock service blocks GPU work."""
     if not settings.tutor_gpu_redis_url:
         log.warning("Local tutor configured without the GPU lock service")
@@ -41,7 +41,7 @@ async def generate_json(system: str, user: str) -> str | None:
                                 ],
                                 "stream": False,
                                 "think": False,
-                                "format": "json",
+                                "format": schema,
                                 "keep_alive": 0,
                                 "options": {"num_ctx": 8192, "num_predict": 1800},
                             },

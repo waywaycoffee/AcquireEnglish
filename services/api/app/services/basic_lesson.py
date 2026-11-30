@@ -19,11 +19,38 @@ from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
 
+_SCENE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["title", "goal", "scene_list"],
+    "properties": {
+        "title": {"type": "string"},
+        "goal": {"type": "string"},
+        "scene_list": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 8,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["type", "title", "narration", "board", "demo_text"],
+                "properties": {
+                    "type": {"enum": ["lecture", "quiz_spoken", "summary"]},
+                    "title": {"type": "string"},
+                    "narration": {"type": "string"},
+                    "board": {"type": "array", "items": {"type": "string"}},
+                    "demo_text": {"type": "string"},
+                },
+            },
+        },
+    },
+}
+
 _PROMPT = """你是爱快英语 AI 导师的课件编排器。根据给定素材与目标词，生成一节「基础课」课件。
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
-2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice。
+2. scene_list 含 4–8 个场景；类型仅允许 lecture / quiz_spoken / quiz_choice / summary。
 3. lecture：讲解（mic_state 必须 off）；quiz_spoken：跟读或口头回答（mic_state 必须 on）；quiz_choice：轻提问（mic_state 建议 on）。
 4. 从素材中选一个可练习的情境，以一条英文例句开场。只有标题时，把补充例句标成练习示例，不引用假想的原文。
 5. 场景依次完成引入、示范、跟读、替换练习与小结。每幕集中讲一个用法，title 写具体知识点，旁白用简洁中文，英文例句适合出声读。
@@ -356,12 +383,22 @@ async def _generate_content(
         "请生成今日基础课 scene_list。"
     )
     if settings.tutor_ollama_base_url:
-        content = await tutor_local_model.generate_json(_PROMPT, user_msg)
+        local_prompt = (
+            _PROMPT
+            + "\n按 JSON Schema 输出。quiz_spoken 的 demo_text 必须是学员要跟读的英文。"
+            + "用 summary 作为最后一幕。"
+        )
+        content = await tutor_local_model.generate_json(local_prompt, user_msg, schema=_SCENE_SCHEMA)
         try:
-            return (
-                _normalize_llm_payload(json.loads(content)) if content else None,
-                "qwen_local",
-            )
+            lesson = _normalize_llm_payload(json.loads(content)) if content else None
+            if lesson is not None:
+                scenes = lesson["scene_list"]
+                if len(scenes) < 4 or not any(
+                    scene["type"] == "quiz_spoken" and scene["demo_text"].strip()
+                    for scene in scenes
+                ):
+                    lesson = None
+            return lesson, "qwen_local"
         except (ValueError, TypeError):
             log.warning("Local tutor returned invalid JSON")
             return None, "qwen_local"

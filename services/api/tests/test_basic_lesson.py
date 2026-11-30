@@ -135,15 +135,17 @@ def test_lesson_activity_without_recall_evidence_does_not_grade_fsrs(event):
 async def test_basic_lesson_uses_local_generator_when_configured(monkeypatch):
     monkeypatch.setattr(basic_lesson.settings, "tutor_ollama_base_url", "http://127.0.0.1:11434")
 
-    async def local_turn(system, user):
+    async def local_turn(system, user, *, schema):
         assert "scene_list" in system
         assert "review sample" in user
+        assert schema["properties"]["scene_list"]["minItems"] == 4
         return json.dumps({
             "title": "Local lesson",
             "scene_list": [
                 {"type": "lecture", "narration": "示范"},
                 {"type": "quiz_spoken", "demo_text": "Review this."},
-                {"type": "lecture", "narration": "小结"},
+                {"type": "lecture", "narration": "换个说法"},
+                {"type": "summary", "narration": "小结"},
             ],
         })
 
