@@ -1,0 +1,53 @@
+import 'package:common_learn_english/features/library/data/video_home_taxonomy.dart';
+import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
+import 'package:common_learn_english/features/library/presentation/widgets/video_home_categories_view.dart';
+import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('taxonomy keywords align feed and course matchers', () {
+    final VideoHomeCategory ted = videoCategoryById('ted')!;
+    final LibraryCourseData course = LibraryCourseData(
+      id: '1',
+      title: 'TED Talk: Power',
+      description: '',
+      sourceLabel: 'B站',
+      coverImage: '',
+      level: 'B1',
+      category: 'general',
+      progressPercent: 0,
+      totalWords: 0,
+      completedEpisodes: 0,
+      totalEpisodes: 1,
+      lastStudiedStr: '',
+      rating: 4,
+      episodes: const <LibraryEpisodeItem>[],
+    );
+    expect(ted.matchesCourse(course), isTrue);
+    expect(
+      ted.matchesFeed(title: 'TED Talk: Power', tags: const <String>['speech']),
+      isTrue,
+    );
+    expect(ted.matchesFeed(title: 'Airport Dialogue'), isFalse);
+
+    final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
+      category: ted,
+      feed: const <AcquireDailyFeedItemDto>[
+        AcquireDailyFeedItemDto(
+          id: '1',
+          bvid: 'BV1',
+          title: 'TED Talk: Power',
+          watchUrl: 'https://bilibili.com/1',
+        ),
+        AcquireDailyFeedItemDto(
+          id: '2',
+          bvid: 'BV2',
+          title: 'Airport Dialogue',
+          watchUrl: 'https://bilibili.com/2',
+        ),
+      ],
+      courses: <LibraryCourseData>[course],
+    );
+    expect(items.length, 2);
+  });
+}

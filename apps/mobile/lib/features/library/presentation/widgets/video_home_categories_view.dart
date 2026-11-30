@@ -7,6 +7,7 @@ import '../../../community/data/english_browse_actions.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
+import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -14,10 +15,8 @@ import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../data/video_home_taxonomy.dart';
-import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
-
 
 export '../../data/video_home_taxonomy.dart'
     show
@@ -45,6 +44,7 @@ class VideoHomeShelfItem {
   String get title => feed?.title ?? libraryCourseDisplayTitle(course!);
 }
 
+/// Filter daily feed + library courses with the same taxonomy matchers.
 List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   required VideoHomeCategory category,
   required List<AcquireDailyFeedItemDto> feed,
@@ -86,7 +86,9 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   final Set<String> seen = <String>{};
   final List<VideoHomeShelfItem> deduped = <VideoHomeShelfItem>[];
   for (final VideoHomeShelfItem item in out) {
-    if (seen.add(item.key)) deduped.add(item);
+    if (seen.add(item.key)) {
+      deduped.add(item);
+    }
     if (deduped.length >= limit) break;
   }
   return deduped;
@@ -118,44 +120,6 @@ String _normalizeFeedCoverUrl(String? raw) {
   return trimmed;
 }
 
-/// Small list-row thumb — visible placeholder when URL missing or load fails.
-class _VideoRowThumbnail extends StatelessWidget {
-  const _VideoRowThumbnail({required this.coverPath});
-
-  final String coverPath;
-
-  @override
-  Widget build(BuildContext context) {
-    final String path = _normalizeFeedCoverUrl(coverPath);
-    if (!isDisplayableCover(path)) {
-      return const _VideoRowThumbnailPlaceholder();
-    }
-    return CoverImage(
-      path: path,
-      fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => const _VideoRowThumbnailPlaceholder(),
-    );
-  }
-}
-
-class _VideoRowThumbnailPlaceholder extends StatelessWidget {
-  const _VideoRowThumbnailPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppDesignTokens.borderGray.withValues(alpha: 0.45),
-      child: Center(
-        child: Icon(
-          Icons.movie_outlined,
-          color: AppDesignTokens.textSecondary,
-          size: 28,
-        ),
-      ),
-    );
-  }
-}
-
 String _formatDurationSec(double? sec) {
   if (sec == null || sec <= 0) {
     return '';
@@ -181,7 +145,7 @@ String _courseWatchUrl(LibraryCourseData course) {
   return '';
 }
 
-/// Video module home — search chrome, brand header, vertical i+1 list rows.
+/// Video module home — taxonomy rails; feed + 片库 share the same matchers.
 class VideoHomeCategoriesView extends ConsumerWidget {
   const VideoHomeCategoriesView({
     required this.courses,
@@ -201,17 +165,12 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   final ValueChanged<VideoHomeCategory> onMore;
   final VoidCallback onOpenShelves;
   final VoidCallback? onSearch;
-
-  /// 本地文件 → `/library/local-files`.
   final VoidCallback? onOpenFiles;
   final VoidCallback? onOpenVip;
-
-  /// `bilibili` | `youtube`.
   final ValueChanged<String>? onOpenChannel;
 
   /// 趣配音 · DubClip hub.
   final VoidCallback? onOpenFunDub;
-
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -337,7 +296,6 @@ class VideoHomeCategoriesView extends ConsumerWidget {
               },
             ),
           ],
-
         ],
       ),
     );
@@ -454,6 +412,7 @@ class _FeedVideoListRow extends ConsumerWidget {
       ),
     ];
     final String meta = metaBits.join(' · ');
+    final String cover = _normalizeFeedCoverUrl(item.coverUrl);
 
     return Material(
       color: AppDesignTokens.appWhite,
@@ -473,7 +432,27 @@ class _FeedVideoListRow extends ConsumerWidget {
                 child: SizedBox(
                   width: 64,
                   height: 64,
-                  child: _VideoRowThumbnail(coverPath: item.coverUrl ?? ''),
+                  child: isDisplayableCover(cover)
+                      ? CoverImage(
+                          path: cover,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => ColoredBox(
+                            color: AppDesignTokens.borderGray
+                                .withValues(alpha: 0.45),
+                            child: Icon(
+                              Icons.movie_outlined,
+                              color: AppDesignTokens.textSecondary,
+                            ),
+                          ),
+                        )
+                      : ColoredBox(
+                          color: AppDesignTokens.borderGray
+                              .withValues(alpha: 0.45),
+                          child: Icon(
+                            Icons.movie_outlined,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -840,7 +819,6 @@ class _FunDubEntryCard extends StatelessWidget {
   }
 }
 
-/// VIP 磨耳朵精选 strip → ear-grind hub.
 class _VipStrip extends StatelessWidget {
   const _VipStrip({this.onTap});
 

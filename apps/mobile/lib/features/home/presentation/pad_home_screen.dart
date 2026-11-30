@@ -272,7 +272,7 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
             ),
             SizedBox(height: compact ? 14 : 18),
             _QuickAccessRow(
-              onOpenLibrary: () => context.go(AppNavDestination.library.route),
+              onOpenLibrary: () => context.go(kLibraryVideoHomeRoute),
               onOpenGuide: () => context.go(AppNavDestination.guide.route),
             ),
           ],
