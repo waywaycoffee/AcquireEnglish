@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     production_mode: bool = False
     app_name: str = "AcquireEnglish API"
     deeptutor_ws_url: str = ""
+    # Optional HTTP base for DeepTutor Memory API (defaults from DEEPTUTOR_WS_URL host).
+    deeptutor_http_url: str = ""
     tutor_ollama_base_url: str = ""
     tutor_ollama_model: str = "ae-qwen3:8b-q5km"
     tutor_gpu_redis_url: str = ""

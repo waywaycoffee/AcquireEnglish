@@ -8,6 +8,9 @@ from app.services.deeptutor import (
     DeepTutorUnavailable,
     TurnResult,
     build_start_turn_payload,
+    parse_audio_overview_payload,
+    parse_mastery_path_payload,
+    parse_oral_practice_payload,
     parse_quiz_payload,
     run_turn,
 )
@@ -124,6 +127,81 @@ async def test_deeptutor_ask_questions_capability():
         assert turn.text.startswith("[")
         items = parse_quiz_payload(turn.text)
         assert items[0]["stem"] == "Fill in"
+
+
+def test_parse_mastery_path_json():
+    payload = {
+        "title": "CET4 sprint",
+        "summary": "8 weeks",
+        "stages": [
+            {
+                "name": "Week 1",
+                "days": 7,
+                "focus_words": ["abandon", "ability"],
+                "tasks": ["听写", "跟读"],
+            }
+        ],
+    }
+    parsed = parse_mastery_path_payload(json.dumps(payload, ensure_ascii=False))
+    assert parsed["title"] == "CET4 sprint"
+    assert len(parsed["stages"]) == 1
+    assert parsed["stages"][0]["focus_words"][0] == "abandon"
+
+
+def test_parse_oral_practice_json():
+    text = json.dumps(
+        {
+            "sentence": "It turns out we need more practice.",
+            "hint_zh": "注意连读",
+            "focus_words": ["turns out"],
+        },
+        ensure_ascii=False,
+    )
+    parsed = parse_oral_practice_payload(text)
+    assert "turns out" in parsed["sentence"]
+    assert parsed["hint_zh"]
+
+
+def test_parse_audio_overview_json():
+    text = json.dumps(
+        {"outline": "Intro", "sections": [{"title": "A", "summary": "B"}]},
+        ensure_ascii=False,
+    )
+    parsed = parse_audio_overview_payload(text)
+    assert parsed["outline"] == "Intro"
+    assert parsed["sections"][0]["title"] == "A"
+
+
+@pytest.mark.asyncio
+async def test_mastery_path_turn_ws(monkeypatch):
+    async def engine(socket):
+        request = json.loads(await socket.recv())
+        assert request["capability"] == "mastery_path"
+        await socket.send(
+            json.dumps(
+                {
+                    "type": "content",
+                    "content": json.dumps(
+                        {
+                            "title": "Path",
+                            "summary": "ok",
+                            "stages": [],
+                        },
+                        ensure_ascii=False,
+                    ),
+                }
+            )
+        )
+        await socket.send(
+            json.dumps({"type": "done", "metadata": {"status": "completed"}})
+        )
+
+    async with serve(engine, "127.0.0.1", 0) as server:
+        port = server.sockets[0].getsockname()[1]
+        url = f"ws://127.0.0.1:{port}/ws"
+        parsed, turn = await deeptutor.mastery_path_turn(url, prompt="plan")
+        assert turn.capability == "mastery_path"
+        assert parsed["title"] == "Path"
 
 
 def test_endpoint_unset(monkeypatch):

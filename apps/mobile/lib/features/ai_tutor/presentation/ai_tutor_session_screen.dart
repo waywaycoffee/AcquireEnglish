@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../player/domain/pronunciation_assessment.dart';
+import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -269,6 +271,70 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _scrollToEnd();
   }
 
+  Future<void> _tutorOralSentence() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final Map<String, dynamic> res = await _loop().fetchTutorOralPractice(
+        sessionId: _tutorSessionId ?? '',
+        materialId: _focus.materialId,
+        words: _focus.materialType == 'word'
+            ? <String>[_focus.materialId]
+            : const <String>[],
+        context: _contextPassage.isNotEmpty
+            ? _contextPassage
+            : _contextExcerpt,
+        theme: _focus.materialType,
+      );
+      final Map<String, dynamic> practice = Map<String, dynamic>.from(
+        (res['practice'] as Map?) ?? const <String, dynamic>{},
+      );
+      final String sentence = '${practice['sentence'] ?? ''}'.trim();
+      final String hint = '${practice['hint_zh'] ?? ''}'.trim();
+      if (!mounted) return;
+      if (sentence.isEmpty) {
+        setState(() {
+          _turns.add(
+            const _ChatTurn(
+              role: 'assistant',
+              text: '口语句生成暂不可用，请稍后重试。',
+            ),
+          );
+          _busy = false;
+        });
+        return;
+      }
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: hint.isEmpty
+                ? '跟读这句：$sentence'
+                : '跟读这句：$sentence\n（$hint）',
+          ),
+        );
+        _busy = false;
+      });
+      await showPronunciationAssessmentDialog(
+        context,
+        target: PronunciationAssessmentTarget.wordOnly(sentence),
+        readingPractice: true,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '导师口语句需要 DeepTutor + SOE，当前暂不可用。',
+          ),
+        );
+        _busy = false;
+      });
+    }
+    _scrollToEnd();
+  }
+
   Future<void> _generateQuiz() async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -512,6 +578,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       onTap: () {
                         if (_busy) return;
                         unawaited(_generateQuiz());
+                      },
+                    ),
+                    _Pill(
+                      label: '导师给一句跟读',
+                      selected: false,
+                      accent: true,
+                      onTap: () {
+                        if (_busy) return;
+                        unawaited(_tutorOralSentence());
                       },
                     ),
                     if (_contextExcerpt.isNotEmpty)

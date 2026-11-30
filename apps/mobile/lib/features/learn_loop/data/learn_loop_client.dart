@@ -162,7 +162,8 @@ class LearnLoopClient {
     String sessionId = '',
     String materialId = '',
     String materialType = '',
-    required String passage,
+    String passage = '',
+    List<String> words = const <String>[],
     int count = 3,
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
@@ -170,11 +171,88 @@ class LearnLoopClient {
           .resolve('api/learn-loop/tutor/quiz/generate')
           .toString(),
       data: <String, Object?>{
-        'passage': passage,
+        if (passage.isNotEmpty) 'passage': passage,
         'count': count,
         if (sessionId.isNotEmpty) 'session_id': sessionId,
         if (materialId.isNotEmpty) 'material_id': materialId,
         if (materialType.isNotEmpty) 'material_type': materialType,
+        if (words.isNotEmpty) 'words': words,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> fetchTutorMasteryPath({
+    String sessionId = '',
+    String syllabusBookId = '',
+    List<String> vocabSample = const <String>[],
+    String level = '',
+    String goal = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/tutor/mastery-path')
+          .toString(),
+      data: <String, Object?>{
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (syllabusBookId.isNotEmpty) 'syllabus_book_id': syllabusBookId,
+        if (vocabSample.isNotEmpty) 'vocab_sample': vocabSample,
+        if (level.isNotEmpty) 'level': level,
+        if (goal.isNotEmpty) 'goal': goal,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> fetchTutorOralPractice({
+    String sessionId = '',
+    String materialId = '',
+    List<String> words = const <String>[],
+    String context = '',
+    String theme = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/tutor/oral-practice')
+          .toString(),
+      data: <String, Object?>{
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (words.isNotEmpty) 'words': words,
+        if (context.isNotEmpty) 'context': context,
+        if (theme.isNotEmpty) 'theme': theme,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 90),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> fetchTutorAudioOverview({
+    String sessionId = '',
+    String materialId = '',
+    required String passage,
+    String title = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/tutor/audio-overview')
+          .toString(),
+      data: <String, Object?>{
+        'passage': passage,
+        if (sessionId.isNotEmpty) 'session_id': sessionId,
+        if (materialId.isNotEmpty) 'material_id': materialId,
+        if (title.isNotEmpty) 'title': title,
       },
       options: Options(
         headers: _headers,

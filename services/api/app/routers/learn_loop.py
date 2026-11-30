@@ -17,6 +17,7 @@ from app.services import basic_lesson as basic_lesson_svc
 from app.services import basic_lesson_store as basic_lesson_store
 from app.services import deeptutor
 from app.services import learn_loop as loop
+from app.services import syllabus_books as syllabus_books_svc
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 from app.services.llm_env import resolve_deepseek
 from app.services.tutor_curriculum import streaming as tutor_streaming
@@ -81,7 +82,31 @@ class TutorQuizGenerateIn(BaseModel):
     material_id: str = Field(default="", max_length=120)
     material_type: str = Field(default="", max_length=40)
     passage: str = Field(default="", max_length=8000)
+    words: list[str] = Field(default_factory=list, max_length=40)
     count: int = Field(default=3, ge=1, le=8)
+
+
+class TutorMasteryPathIn(BaseModel):
+    session_id: str = Field(default="", max_length=64)
+    syllabus_book_id: str = Field(default="", max_length=120)
+    level: str = Field(default="", max_length=32)
+    vocab_sample: list[str] = Field(default_factory=list, max_length=60)
+    goal: str = Field(default="", max_length=200)
+
+
+class TutorOralPracticeIn(BaseModel):
+    session_id: str = Field(default="", max_length=64)
+    material_id: str = Field(default="", max_length=120)
+    words: list[str] = Field(default_factory=list, max_length=24)
+    context: str = Field(default="", max_length=4000)
+    theme: str = Field(default="", max_length=120)
+
+
+class TutorAudioOverviewIn(BaseModel):
+    session_id: str = Field(default="", max_length=64)
+    material_id: str = Field(default="", max_length=120)
+    passage: str = Field(default="", max_length=8000)
+    title: str = Field(default="", max_length=200)
 
 
 class TutorWordMarkIn(BaseModel):
@@ -477,8 +502,13 @@ async def tutor_quiz_generate(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     passage = (body.passage or "").strip()
+    words = [str(w).strip() for w in (body.words or []) if str(w).strip()]
+    if not passage and words:
+        passage = "Vocabulary list for quiz:\n" + "\n".join(
+            f"- {w}" for w in words[:40]
+        )
     if not passage:
-        raise HTTPException(400, "请提供 passage 或素材文本")
+        raise HTTPException(400, "请提供 passage、words 或素材文本")
     try:
         tutor_endpoint = deeptutor.require_endpoint()
     except deeptutor.DeepTutorNotConfigured as exc:
@@ -546,6 +576,226 @@ async def tutor_quiz_generate(
         "count": len(saved),
         "source": "deeptutor",
         "session_id": session_id,
+    }
+
+
+@router.post("/tutor/mastery-path")
+async def tutor_mastery_path(
+    body: TutorMasteryPathIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    try:
+        tutor_endpoint = deeptutor.require_endpoint()
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    book_id = (body.syllabus_book_id or "").strip()
+    vocab = [str(w).strip() for w in (body.vocab_sample or []) if str(w).strip()]
+    book_title = ""
+    if book_id:
+        try:
+            book = syllabus_books_svc.load_book_json(book_id)
+            book_title = str(book.get("title") or book_id).strip()
+            if not vocab:
+                for row in (book.get("words") or [])[:80]:
+                    if isinstance(row, dict):
+                        w = str(row.get("word") or "").strip()
+                    else:
+                        w = str(row).strip()
+                    if w:
+                        vocab.append(w)
+        except (FileNotFoundError, ValueError, OSError, TypeError):
+            raise HTTPException(404, "词书不存在或无法读取") from None
+    if not book_id and not vocab:
+        raise HTTPException(400, "请提供 syllabus_book_id 或 vocab_sample")
+
+    session_id = (body.session_id or "").strip()
+    upstream = ""
+    if session_id:
+        upstream = await loop.tutor_deeptutor_upstream_id(
+            db, user_id=int(user.id), session_id=session_id
+        )
+
+    goal = (body.goal or "").strip() or "steady vocabulary mastery"
+    level = (body.level or "").strip() or "auto"
+    prompt = (
+        "Design a staged English learning mastery path for a Chinese learner.\n"
+        "Return ONLY JSON with keys: title, summary, stages (array). "
+        "Each stage: name, days (int), focus_words (array), tasks (array, Chinese OK).\n\n"
+        f"Goal: {goal}\nLevel hint: {level}\n"
+        f"Book: {book_title or book_id or '(custom sample)'}\n"
+        f"Sample words ({len(vocab)}): {', '.join(vocab[:60])}"
+    )
+
+    try:
+        parsed, turn = await deeptutor.mastery_path_turn(
+            tutor_endpoint,
+            prompt=prompt,
+            upstream_session_id=upstream or None,
+        )
+    except deeptutor.DeepTutorUnavailable as exc:
+        raise HTTPException(503, "DeepTutor 学习路径暂不可用，请稍后重试") from exc
+
+    if session_id and turn.upstream_session_id:
+        await loop.persist_tutor_deeptutor_upstream(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            upstream_session_id=turn.upstream_session_id,
+        )
+
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_mastery_path",
+        payload={
+            "session_id": session_id,
+            "syllabus_book_id": book_id,
+            "stage_count": len(parsed.get("stages") or []),
+            "source": "deeptutor",
+        },
+    )
+
+    return {
+        "path": parsed,
+        "source": "deeptutor",
+        "session_id": session_id,
+        "syllabus_book_id": book_id or None,
+        "deeptutor_capability": "mastery_path",
+    }
+
+
+@router.post("/tutor/oral-practice")
+async def tutor_oral_practice(
+    body: TutorOralPracticeIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    try:
+        tutor_endpoint = deeptutor.require_endpoint()
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    words = [str(w).strip() for w in (body.words or []) if str(w).strip()]
+    context = (body.context or "").strip()
+    theme = (body.theme or "").strip() or "daily life"
+    if not words and not context:
+        raise HTTPException(400, "请提供 words 或 context")
+
+    session_id = (body.session_id or "").strip()
+    upstream = ""
+    if session_id:
+        upstream = await loop.tutor_deeptutor_upstream_id(
+            db, user_id=int(user.id), session_id=session_id
+        )
+
+    prompt = (
+        "Write ONE short English sentence (8–18 words) for shadowing pronunciation practice "
+        "by a Chinese learner. Return ONLY JSON: "
+        '{"sentence": "...", "hint_zh": "...", "focus_words": [...]}. '
+        "Sentence must be natural spoken English; hint_zh is brief coaching in Chinese.\n\n"
+        f"Theme: {theme}\n"
+        f"Target words: {', '.join(words[:24]) or '(from context)'}\n"
+        f"Context:\n{context[:3500]}"
+    )
+
+    try:
+        parsed, turn = await deeptutor.oral_practice_turn(
+            tutor_endpoint,
+            prompt=prompt,
+            upstream_session_id=upstream or None,
+        )
+    except deeptutor.DeepTutorUnavailable as exc:
+        raise HTTPException(503, "DeepTutor 口语句暂不可用，请稍后重试") from exc
+
+    if session_id and turn.upstream_session_id:
+        await loop.persist_tutor_deeptutor_upstream(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            upstream_session_id=turn.upstream_session_id,
+        )
+
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="tutor_oral_practice",
+        payload={
+            "session_id": session_id,
+            "material_id": body.material_id,
+            "sentence_len": len(parsed.get("sentence") or ""),
+            "source": "deeptutor",
+        },
+    )
+
+    return {
+        "practice": parsed,
+        "source": "deeptutor",
+        "session_id": session_id,
+        "pronunciation_route": "/api/pronunciation/evaluate",
+        "deeptutor_capability": "oral_shadow",
+    }
+
+
+@router.post("/tutor/audio-overview")
+async def tutor_audio_overview(
+    body: TutorAudioOverviewIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    passage = (body.passage or "").strip()
+    if not passage:
+        raise HTTPException(400, "请提供 passage 文本")
+    try:
+        tutor_endpoint = deeptutor.require_endpoint()
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    session_id = (body.session_id or "").strip()
+    upstream = ""
+    if session_id:
+        upstream = await loop.tutor_deeptutor_upstream_id(
+            db, user_id=int(user.id), session_id=session_id
+        )
+
+    title = (body.title or body.material_id or "学习概要").strip()
+    prompt = (
+        "Create a spoken-lesson style TEXT outline (no audio file). "
+        "Return ONLY JSON: outline (string), sections (array of {title, summary}).\n\n"
+        f"Title: {title}\n\n{passage[:6000]}"
+    )
+
+    try:
+        parsed, turn = await deeptutor.audio_overview_turn(
+            tutor_endpoint,
+            prompt=prompt,
+            upstream_session_id=upstream or None,
+            reading_material_id=(body.material_id or "").strip() or None,
+        )
+    except deeptutor.DeepTutorUnavailable as exc:
+        raise HTTPException(503, "DeepTutor 概要暂不可用，请稍后重试") from exc
+
+    if session_id and turn.upstream_session_id:
+        await loop.persist_tutor_deeptutor_upstream(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            upstream_session_id=turn.upstream_session_id,
+        )
+
+    parsed["audio_todo"] = True
+    parsed["audio_note"] = (
+        "TTS audio will be published via OSS in a follow-up; text outline only for now."
+    )
+
+    return {
+        "overview": parsed,
+        "source": "deeptutor",
+        "session_id": session_id,
+        "deeptutor_capability": "audio_overview",
     }
 
 

@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../authentication/presentation/auth_session.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
+import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
@@ -25,6 +28,44 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
 class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
   String? _earnHint;
   bool _granted = false;
+  bool _tutorQuizBusy = false;
+
+  LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  Future<void> _tutorReviewQuiz() async {
+    final List<String> words = widget.result.wrongWords;
+    if (words.isEmpty || _tutorQuizBusy) return;
+    setState(() => _tutorQuizBusy = true);
+    try {
+      final Map<String, dynamic> res = await _loop().generateTutorQuiz(
+        materialId: 'word_guard_review',
+        materialType: 'battle',
+        words: words.take(20).toList(growable: false),
+        count: 3,
+      );
+      if (!mounted) return;
+      final int count = (res['count'] as num?)?.toInt() ?? 0;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            count > 0
+                ? '导师已根据错题出了 $count 道题（learn-loop）'
+                : '导师出题暂不可用',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('需要登录并连接 DeepTutor 才能导师出题')),
+      );
+    } finally {
+      if (mounted) setState(() => _tutorQuizBusy = false);
+    }
+  }
 
   @override
   void initState() {
@@ -229,6 +270,15 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               ),
               const SizedBox(height: 10),
               if (result.wrongWords.isNotEmpty) ...<Widget>[
+                _ActionButton(
+                  label: _tutorQuizBusy ? '导师出题中…' : '导师错题小测',
+                  icon: Icons.quiz_outlined,
+                  primary: false,
+                  onTap: _tutorQuizBusy
+                      ? () {}
+                      : () => unawaited(_tutorReviewQuiz()),
+                ),
+                const SizedBox(height: 10),
                 _ActionButton(
                   label: '复盘错题',
                   icon: Icons.replay_circle_filled_outlined,

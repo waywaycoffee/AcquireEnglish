@@ -21,6 +21,9 @@ Tailscale/LAN must allow ECS → GPU box on the chosen port.
 
 - **Ask**: protocol `2.0`, `start_turn`, capability `chat` or `immersive_reading` when passage/subtitle context is sent.
 - **Quiz**: `POST /api/learn-loop/tutor/quiz/generate` → `ask_questions`, items saved via existing quiz-items store.
+- **Mastery path**: `POST /api/learn-loop/tutor/mastery-path` → `mastery_path` (syllabus book id or `vocab_sample`).
+- **Oral line**: `POST /api/learn-loop/tutor/oral-practice` → practice sentence; App scores via `/api/pronunciation/evaluate`.
+- **Audio overview**: `POST /api/learn-loop/tutor/audio-overview` → text outline stub (`audio_todo` until OSS TTS).
 - **FSRS**: `tutor_word_marked` / `tutor_quiz_answered` events only — App FSRS scheduler unchanged.
 - **Fallback**: no `DEEPTUTOR_WS_URL` → ask uses ECS DeepSeek; quiz route returns 503.
 

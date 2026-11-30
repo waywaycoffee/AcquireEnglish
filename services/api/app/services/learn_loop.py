@@ -525,6 +525,31 @@ async def touch_tutor_session(
     }
 
 
+async def tutor_memory_excerpt(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str,
+) -> str:
+    row = (
+        await db.execute(
+            select(TutorSessionRow).where(
+                TutorSessionRow.session_id == session_id,
+                TutorSessionRow.user_id == user_id,
+            )
+        )
+    ).scalar_one_or_none()
+    if row is None:
+        return ""
+    try:
+        meta = json.loads(row.meta_json or "{}")
+    except json.JSONDecodeError:
+        return ""
+    if not isinstance(meta, dict):
+        return ""
+    return str(meta.get("deeptutor_memory_excerpt") or "").strip()
+
+
 async def tutor_deeptutor_upstream_id(
     db: AsyncSession,
     *,

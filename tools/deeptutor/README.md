@@ -30,9 +30,23 @@ Unset `DEEPTUTOR_WS_URL` → tutor **ask** falls back to ECS DeepSeek; **quiz/ge
 | Route | DeepTutor capability |
 |-------|---------------------|
 | `POST …/tutor/ask` | `chat` or `immersive_reading` (+ `session_id` continuity) |
-| `POST …/tutor/quiz/generate` | `ask_questions` |
+| `POST …/tutor/quiz/generate` | `ask_questions` (optional `words[]`) |
+| `POST …/tutor/mastery-path` | `mastery_path` |
+| `POST …/tutor/oral-practice` | `chat` + `oral_shadow` workspace (SOE still ECS) |
+| `POST …/tutor/audio-overview` | `audio_overview` (text outline; TTS → OSS later) |
 
 AE maps `learn-loop` tutor `session_id` → DeepTutor upstream `session_id` in `tutor_sessions.meta_json`.
+
+## Knowledge base sync (text only)
+
+Export syllabus / NCE lesson text into a DeepTutor KB folder on this PC:
+
+```powershell
+cd D:\AcquireEnglish
+python tools\deeptutor\sync_kb.py --out-dir D:\deeptutor-data\kb\ae_corpus
+```
+
+Copy or mount that folder into your DeepTutor `DEEPTUTOR_HOME` KB ingest path (see upstream DeepTutor docs). No media blobs are exported.
 
 ## Smoke
 

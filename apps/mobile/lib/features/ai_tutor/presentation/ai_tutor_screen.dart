@@ -32,6 +32,7 @@ import '../../shared/presentation/shell_top_chrome.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
+import 'tutor_mastery_path_sheet.dart';
 
 /// Fused AI 导师 · 数字人 home (Pencil confirm-ai-tutor-home).
 ///
@@ -56,6 +57,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   bool _booting = true;
   bool _preferGuided = true;
   bool _basicBusy = false;
+  bool _masteryPathBusy = false;
   Map<String, dynamic>? _today;
   late TutorFocusMaterial _focus;
 
@@ -199,6 +201,38 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       if (!mounted) return;
       setState(() => _today = today);
     } catch (_) {}
+  }
+
+  Future<void> _openMasteryPath() async {
+    if (_masteryPathBusy) return;
+    setState(() => _masteryPathBusy = true);
+    final ({List<String> words, String context}) material = _todayMaterial();
+    const String defaultBook = 'gaokao_core';
+    try {
+      final Map<String, dynamic> res = await _loop().fetchTutorMasteryPath(
+        syllabusBookId: defaultBook,
+        vocabSample: material.words.take(24).toList(growable: false),
+        goal: 'steady_vocab_mastery',
+      );
+      if (!mounted) return;
+      final Map<String, dynamic> path = Map<String, dynamic>.from(
+        (res['path'] as Map?) ?? const <String, dynamic>{},
+      );
+      await showTutorMasteryPathSheet(
+        context: context,
+        path: path,
+        syllabusBookId: '${res['syllabus_book_id'] ?? defaultBook}',
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('掌握路径需要 ECS 连接 DeepTutor，当前暂不可用。'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _masteryPathBusy = false);
+    }
   }
 
   void _openSession({bool guidedFirst = true}) {
@@ -435,6 +469,43 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _masteryPathBusy
+                            ? null
+                            : () => unawaited(_openMasteryPath()),
+                        icon: _masteryPathBusy
+                            ? SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppDesignTokens.navAccent,
+                                ),
+                              )
+                            : Icon(
+                                Icons.timeline_rounded,
+                                color: AppDesignTokens.navAccent,
+                              ),
+                        label: Text(
+                          '生成掌握路径（DeepTutor）',
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     SizedBox(
