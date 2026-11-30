@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
@@ -16,6 +19,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../domain/tutor_focus_material.dart';
+import '../domain/tutor_reply_audio.dart';
 import 'immersive_tutor_launch.dart';
 import 'tutor_audio_overview_sheet.dart';
 import 'tutor_quiz_sheet.dart';
@@ -71,6 +75,18 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   String? _tutorSessionId;
   bool _busy = false;
   bool _askMode = false;
+  List<String> _quickReplies = const <String>[
+    '再讲细一点',
+    '给我举个例子',
+  ];
+  bool _voiceDialogue = true;
+  bool _captionsExpanded = false;
+  bool _holdPressed = false;
+  bool _recording = false;
+  String? _recordingPath;
+  final AudioRecorder _recorder = AudioRecorder();
+  final TutorReplyAudio _replyAudio = TutorReplyAudio();
+  bool _tutorSpeaking = false;
   bool _stagePaused = false;
   int _nodeIndex = 2;
   static const int _nodeTotal = 4;
@@ -123,6 +139,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _pulse.dispose();
     _input.dispose();
     _scroll.dispose();
+    unawaited(_recorder.dispose());
+    unawaited(_replyAudio.dispose());
     super.dispose();
   }
 
@@ -143,19 +161,24 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
           _ChatTurn(
             role: 'assistant',
             text: _contextExcerpt.isNotEmpty
-                ? '已挂上当前字幕/段落：\n「${_contextExcerpt.length > 160 ? '${_contextExcerpt.substring(0, 160)}…' : _contextExcerpt}」\n'
-                    '你可以问释义、语法、文化背景或要我举例。'
+                ? '你好，我是你的英语私教～\n'
+                    '已挂上当前字幕/段落：\n「${_contextExcerpt.length > 160 ? '${_contextExcerpt.substring(0, 160)}…' : _contextExcerpt}」\n\n'
+                    '我会一步步带你：先弄清重点，再举例，最后一起确认你是否听懂。\n'
+                    '直接打字问我，或点下面的快捷追问就行。'
                 : _askMode
-                    ? '已锚定 ${_focus.focusLine}。你可以追问用法、对比近义或求例句。'
-                    : '${_focus.materialId} = ${_focus.subtitle.isEmpty ? '核心用法见精讲层' : _focus.subtitle}。'
-                        '例如：It turns out she was right. 请跟读。',
+                    ? '你好，我是你的英语私教～像老师一样跟你说。\n'
+                        '默认语音对话：按住下方麦克风开口问我，我会读给你听。\n'
+                        '焦点：${_focus.focusLine}'
+                    : '你好，今天一起把 ${_focus.materialId} 练透～\n'
+                        '${_focus.subtitle.isEmpty ? '先看精讲，再在下面文字问我。' : _focus.subtitle}\n'
+                        '例句可以跟读：It turns out she was right.',
           ),
         );
       if (!_askMode) {
         _turns.add(
           const _ChatTurn(
             role: 'system',
-            text: '已进入精讲层 · 可随时切回文字答疑',
+            text: '精讲在上方 · 文字答疑随时切换，不用怕问「笨问题」',
           ),
         );
       }
@@ -216,18 +239,25 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : _contextExcerpt,
         timedMediaId: _timedMediaId,
         timeSeconds: _timeSeconds,
+        withTts: _voiceDialogue,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
       final String sid = '${res['session_id'] ?? ''}'.trim();
       if (sid.isNotEmpty) _tutorSessionId = sid;
       if (!mounted) return;
       final String source = '${res['source'] ?? ''}'.trim();
+      final List<String> followups = (res['followups'] as List<dynamic>?)
+              ?.map((dynamic e) => '$e'.trim())
+              .where((String s) => s.isNotEmpty)
+              .take(2)
+              .toList(growable: false) ??
+          const <String>['再讲细一点', '给我举个例子'];
       setState(() {
         if (source == 'deeptutor') {
           _turns.add(
             const _ChatTurn(
               role: 'system',
-              text: '本轮由 DeepTutor 引擎作答',
+              text: '私教引擎已作答 · 有问题继续追问就好',
             ),
           );
         }
@@ -237,8 +267,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             text: reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply,
           ),
         );
+        _quickReplies = followups;
         _busy = false;
       });
+      final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
+      if (_voiceDialogue && audioUrl.isNotEmpty) {
+        await _playTutorReply(audioUrl);
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -252,6 +287,99 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       });
     }
     _scrollToEnd();
+  }
+
+  Future<void> _playTutorReply(String rawUrl) async {
+    final String base =
+        ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
+    if (!mounted) return;
+    setState(() => _tutorSpeaking = true);
+    try {
+      await _replyAudio.playUrl(rawUrl, apiBase: base);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('语音播放失败，可展开字幕阅读')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _tutorSpeaking = false);
+    }
+  }
+
+  Future<void> _onVoiceHoldStart() async {
+    _holdPressed = true;
+    if (_busy || _recording) return;
+    if (_tutorSpeaking) await _replyAudio.stop();
+    if (!await _recorder.hasPermission()) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('需要麦克风权限才能语音对话')),
+      );
+      _holdPressed = false;
+      return;
+    }
+    final Directory dir = await getTemporaryDirectory();
+    final String path =
+        '${dir.path}/tutor-voice-${DateTime.now().millisecondsSinceEpoch}.m4a';
+    await _recorder.start(
+      const RecordConfig(encoder: AudioEncoder.aacLc),
+      path: path,
+    );
+    if (!mounted) return;
+    setState(() {
+      _recording = true;
+      _recordingPath = path;
+      _askMode = true;
+    });
+    if (!_holdPressed) {
+      await _onVoiceHoldEnd();
+    }
+  }
+
+  Future<void> _onVoiceHoldEnd() async {
+    _holdPressed = false;
+    if (!_recording) return;
+    final String? recorded = await _recorder.stop();
+    final String filePath = (recorded ?? _recordingPath ?? '').trim();
+    setState(() {
+      _recording = false;
+      _recordingPath = null;
+    });
+    if (filePath.isEmpty || !File(filePath).existsSync()) return;
+    final List<int> bytes = await File(filePath).readAsBytes();
+    if (bytes.length < 256) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('录音太短，按住多说一会儿')),
+      );
+      return;
+    }
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final Map<String, dynamic> asr = await _loop().transcribeTutorVoice(
+        bytes: bytes,
+        filename: 'tutor.m4a',
+      );
+      final String text = '${asr['text'] ?? ''}'.trim();
+      if (text.isEmpty) {
+        if (!mounted) return;
+        setState(() => _busy = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('没听清，请靠近麦克风再说一次')),
+        );
+        return;
+      }
+      setState(() => _busy = false);
+      await _send(text);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('语音识别暂不可用，可改用打字')),
+      );
+    }
   }
 
   Future<void> _openGuided({bool announce = true}) async {
@@ -676,19 +804,179 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   ],
                 ),
               ),
-              Expanded(
-                child: ListView.builder(
-                  controller: _scroll,
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                  itemCount: _turns.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return _Bubble(
-                      turn: _turns[index],
-                      personaAsset: persona.assetPath,
-                    );
-                  },
+              if (_voiceDialogue && !_captionsExpanded)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.appWhite,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppDesignTokens.borderGray),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          _tutorSpeaking
+                              ? Icons.graphic_eq_rounded
+                              : Icons.subtitles_outlined,
+                          color: AppDesignTokens.navAccent,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _tutorSpeaking
+                                ? '老师在说…'
+                                : (_turns.reversed
+                                        .firstWhere(
+                                          (_ChatTurn t) => t.role == 'assistant',
+                                          orElse: () => const _ChatTurn(
+                                            role: 'assistant',
+                                            text: '按住麦克风，像上课一样问我',
+                                          ),
+                                        )
+                                        .text)
+                                    .replaceAll('\n', ' ')
+                                    .trim(),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => setState(
+                            () => _captionsExpanded = true,
+                          ),
+                          child: const Text('展开字幕'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (!_voiceDialogue || _captionsExpanded)
+                Expanded(
+                  child: ListView.builder(
+                    controller: _scroll,
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                    itemCount: _turns.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return _Bubble(
+                        turn: _turns[index],
+                        personaAsset: persona.assetPath,
+                      );
+                    },
+                  ),
+                )
+              else
+                const Spacer(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                child: Row(
+                  children: <Widget>[
+                    _Pill(
+                      label: _voiceDialogue ? '语音对话 ✓' : '语音对话',
+                      selected: _voiceDialogue,
+                      accent: true,
+                      onTap: () => setState(() {
+                        _voiceDialogue = true;
+                        _askMode = true;
+                      }),
+                    ),
+                    const SizedBox(width: 8),
+                    _Pill(
+                      label: !_voiceDialogue ? '打字答疑 ✓' : '打字答疑',
+                      selected: !_voiceDialogue,
+                      onTap: () => setState(() {
+                        _voiceDialogue = false;
+                        _captionsExpanded = true;
+                        _askMode = true;
+                      }),
+                    ),
+                    const Spacer(),
+                    if (_voiceDialogue && _captionsExpanded)
+                      TextButton(
+                        onPressed: () => setState(
+                          () => _captionsExpanded = false,
+                        ),
+                        child: const Text('收起字幕'),
+                      ),
+                  ],
                 ),
               ),
+              if (_voiceDialogue && _askMode)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                  child: Material(
+                    color: AppDesignTokens.navAccent,
+                    borderRadius: BorderRadius.circular(18),
+                    child: Listener(
+                      behavior: HitTestBehavior.opaque,
+                      onPointerDown: _busy
+                          ? null
+                          : (_) => unawaited(_onVoiceHoldStart()),
+                      onPointerUp: (_) => unawaited(_onVoiceHoldEnd()),
+                      onPointerCancel: (_) => unawaited(_onVoiceHoldEnd()),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 16,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Icon(
+                              _recording
+                                  ? Icons.graphic_eq_rounded
+                                  : Icons.mic_rounded,
+                              color: AppDesignTokens.onAccent,
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              _recording
+                                  ? '松开发送给老师'
+                                  : (_busy
+                                      ? '老师思考中…'
+                                      : '按住说话 · 像老师一样跟你说'),
+                              style: TextStyle(
+                                color: AppDesignTokens.onAccent,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              if (_quickReplies.isNotEmpty && _askMode)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: <Widget>[
+                        for (final String chip in _quickReplies)
+                          _Pill(
+                            label: chip,
+                            selected: false,
+                            accent: true,
+                            onTap: () {
+                              if (_busy) return;
+                              unawaited(_send(chip));
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                 child: Row(
@@ -731,7 +1019,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           ),
                         ),
                         child: const Text(
-                          '追问老师',
+                          '向老师追问',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -760,21 +1048,22 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   ],
                 ),
               ),
-              SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: TextField(
-                          controller: _input,
-                          minLines: 1,
-                          maxLines: 4,
-                          enabled: !_busy,
-                          style: TextStyle(color: AppDesignTokens.textPrimary),
-                          decoration: InputDecoration(
-                            hintText: '跟导师说一句，或打字追问…',
+              if (!_voiceDialogue)
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: TextField(
+                            controller: _input,
+                            minLines: 1,
+                            maxLines: 4,
+                            enabled: !_busy,
+                            style: TextStyle(color: AppDesignTokens.textPrimary),
+                            decoration: InputDecoration(
+                              hintText: '打字追问老师…',
                             hintStyle: TextStyle(
                               color: AppDesignTokens.textSecondary,
                             ),
@@ -800,26 +1089,42 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                           onSubmitted: (_) => unawaited(_send()),
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      FilledButton(
-                        onPressed: _busy ? null : () => unawaited(_send()),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppDesignTokens.navAccent,
-                          foregroundColor: AppDesignTokens.onAccent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 14,
+                        const SizedBox(width: 8),
+                        FilledButton(
+                          onPressed: _busy ? null : () => unawaited(_send()),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppDesignTokens.navAccent,
+                            foregroundColor: AppDesignTokens.onAccent,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 14,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
+                          child: const Text('发送'),
                         ),
-                        child: const Text('发送'),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: Text(
+                      '语音为主 · 也可点「打字答疑」或在下方点快捷追问',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

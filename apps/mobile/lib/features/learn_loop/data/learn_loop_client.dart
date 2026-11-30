@@ -135,6 +135,7 @@ class LearnLoopClient {
     String contextExcerpt = '',
     String timedMediaId = '',
     double? timeSeconds,
+    bool withTts = true,
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
@@ -148,10 +149,34 @@ class LearnLoopClient {
         if (contextExcerpt.isNotEmpty) 'context_excerpt': contextExcerpt,
         if (timedMediaId.isNotEmpty) 'timed_media_id': timedMediaId,
         if (timeSeconds != null) 'time_seconds': timeSeconds,
+        'with_tts': withTts,
       },
       options: Options(
         headers: _headers,
-        receiveTimeout: const Duration(seconds: 55),
+        receiveTimeout: const Duration(seconds: 90),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  /// Hold-to-talk: learner audio → ECS DashScope ASR.
+  Future<Map<String, dynamic>> transcribeTutorVoice({
+    required List<int> bytes,
+    String filename = 'tutor.m4a',
+  }) async {
+    final FormData form = FormData.fromMap(<String, dynamic>{
+      'audio': MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+      ),
+    });
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/asr').toString(),
+      data: form,
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+        sendTimeout: const Duration(seconds: 60),
       ),
     );
     return _asMap(response.data);

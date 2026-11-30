@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -29,15 +29,11 @@ from app.services.tutor_curriculum.session_store import (
     reset_session as reset_curriculum_session,
 )
 from app.services.tutor_audio_overview import attach_overview_audio
+from app.services import tutor_asr as tutor_asr_svc
+from app.services import tutor_persona
+from app.services.tutor_reply_tts import attach_reply_audio
 
 router = APIRouter(prefix="/learn-loop", tags=["learn-loop"])
-
-_TUTOR_SYSTEM = (
-    "你是爱快英语的 AI 导师，面向中文学习者。"
-    "用简洁中文讲解，必要处夹带英文例句；不要编造用户没给的素材细节。"
-    "若问题适合数字人跟读精讲，在回复末尾用一行提示：可点「数字人精讲」练开口。"
-    "不要输出 Markdown 标题；段落短、可扫读。"
-)
 
 
 class LearnEventIn(BaseModel):
@@ -77,6 +73,7 @@ class TutorAskIn(BaseModel):
     context_excerpt: str = Field(default="", max_length=4000)
     timed_media_id: str = Field(default="", max_length=120)
     time_seconds: float | None = Field(default=None, ge=0)
+    with_tts: bool = True
 
 
 class TutorQuizGenerateIn(BaseModel):
@@ -223,27 +220,10 @@ def _tutor_fallback_reply(
     material_id: str,
     material_type: str,
 ) -> str:
-    mid = (material_id or "").strip() or "当前素材"
-    mtype = (material_type or "").strip() or "general"
-    q = (message or "").strip()
-    if "区别" in q or "compare" in q.lower() or "vs" in q.lower():
-        return (
-            f"围绕「{mid}」：先记住核心用法，再对比近义表达的搭配差异。"
-            "举例时各造一句短英文，跟读一遍。可点「数字人精讲」练开口。"
-        )
-    if mtype == "word":
-        return (
-            f"单词「{mid}」：先看词义与搭配，再放进一句生活场景。"
-            "记住拼写后跟读例句。可点「数字人精讲」练开口。"
-        )
-    if mtype == "chunk":
-        return (
-            f"语块「{mid}」常用来组织因果或结果。"
-            "先听懂例句，再口头复述。可点「数字人精讲」练开口。"
-        )
-    return (
-        "我先帮你拆开问题：抓住关键词、对照例句、再开口跟读。"
-        "需要示范跟读时，点「数字人精讲」。"
+    return tutor_persona.warm_fallback_reply(
+        message=message,
+        material_id=material_id,
+        material_type=material_type,
     )
 
 
@@ -488,9 +468,7 @@ async def tutor_ask(
                     narration = str(row.get("narration") or "").strip()
                     if narration:
                         context_bits.append(narration[:250])
-        system = _TUTOR_SYSTEM
-        if context_bits:
-            system = system + "\n" + "；".join(context_bits)
+        system = tutor_persona.build_chat_system(context_lines=context_bits)
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
             role = str(row.get("role") or "").strip().lower()
@@ -593,6 +571,11 @@ async def tutor_ask(
         )
         source = "fallback"
 
+    followups = tutor_persona.followups_for_turn(
+        reply=reply,
+        user_message=message,
+    )
+
     if session_id:
         try:
             await loop.touch_tutor_session(
@@ -605,6 +588,18 @@ async def tutor_ask(
         except KeyError:
             pass
 
+    audio_url = ""
+    tts_error = ""
+    if body.with_tts and reply:
+        tts = await attach_reply_audio(
+            user_id=int(user.id),
+            session_id=session_id,
+            material_id=body.material_id,
+            reply_text=reply,
+        )
+        audio_url = str(tts.get("audio_url") or "").strip()
+        tts_error = str(tts.get("tts_error") or "").strip()
+
     await loop.ingest_event(
         db,
         user_id=int(user.id),
@@ -615,6 +610,7 @@ async def tutor_ask(
             "material_id": body.material_id,
             "material_type": body.material_type,
             "source": source,
+            "has_audio": bool(audio_url),
         },
     )
 
@@ -623,10 +619,32 @@ async def tutor_ask(
         "session_id": session_id,
         "source": source,
         "model": model,
+        "followups": followups,
+        "audio_url": audio_url,
+        "tts_error": tts_error or None,
         "suggest_guided_lesson": True,
         "material_id": body.material_id,
         "material_type": body.material_type,
     }
+
+
+@router.post("/tutor/asr")
+async def tutor_asr(
+    audio: UploadFile = File(...),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Hold-to-talk: learner audio → plain text (DashScope on ECS)."""
+    raw = await audio.read()
+    if len(raw) > 8_000_000:
+        raise HTTPException(400, "录音过大，请缩短后再试")
+    try:
+        text = await tutor_asr_svc.transcribe_tutor_audio(
+            raw,
+            filename=(audio.filename or "tutor.m4a"),
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"text": text, "source": "dashscope"}
 
 
 @router.post("/tutor/quiz/generate")
@@ -850,7 +868,8 @@ async def tutor_oral_practice(
         "Write ONE short English sentence (8–18 words) for shadowing pronunciation practice "
         "by a Chinese learner. Return ONLY JSON: "
         '{"sentence": "...", "hint_zh": "...", "focus_words": [...]}. '
-        "Sentence must be natural spoken English; hint_zh is brief coaching in Chinese.\n\n"
+        "Sentence must be natural spoken English; hint_zh is brief coaching in Chinese. "
+        f"{tutor_persona.oral_practice_prompt_prefix()}\n\n"
         f"Theme: {theme}\n"
         f"Target words: {', '.join(words[:24]) or '(from context)'}\n"
         f"Context:\n{context[:3500]}"

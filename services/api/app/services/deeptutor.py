@@ -15,6 +15,7 @@ from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
 from app.config import settings
+from app.services import tutor_persona
 
 log = logging.getLogger(__name__)
 
@@ -170,7 +171,7 @@ async def ask(
     reading_viewport: dict[str, Any] | None = None,
     memory_excerpt: str | None = None,
 ) -> TurnResult:
-    enriched = list(messages)
+    enriched = tutor_persona.apply_persona_to_messages(list(messages))
     excerpt = (memory_excerpt or "").strip()
     if excerpt:
         memory_msg = {
