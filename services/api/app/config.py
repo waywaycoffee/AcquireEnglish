@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     tutor_ollama_base_url: str = ""
     tutor_ollama_model: str = "ae-qwen3:8b-q5km"
     tutor_gpu_redis_url: str = ""
+    # Optional Redis for curriculum FSM session snapshots (falls back to tutor_gpu_redis_url).
+    tutor_curriculum_redis_url: str = ""
     tutor_gpu_lock_file: str = ""
     tutor_ollama_timeout_seconds: int = 60
     tutor_ollama_num_gpu: int | None = None

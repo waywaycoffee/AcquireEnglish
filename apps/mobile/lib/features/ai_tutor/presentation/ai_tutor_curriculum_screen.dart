@@ -6,7 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../player/domain/pronunciation_assessment.dart';
+import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../data/tutor_curriculum_client.dart';
@@ -32,20 +35,35 @@ class _AiTutorCurriculumScreenState
   final TextEditingController _input = TextEditingController();
   final ScrollController _scroll = ScrollController();
   final List<_Turn> _turns = <_Turn>[];
-  final TutorTtsQueue _ttsQueue = TutorTtsQueue();
+  late final TutorTtsQueue _ttsQueue;
 
   String _state = 'level_test';
-  String _uiTitle = '课程模式';
+  String _uiTitle = '定级测评';
   String _uiHint = '';
   String _liveSubtitle = '';
+  String _lastAssistantLine = '';
   List<String> _allowedEvents = <String>[];
   bool _busy = false;
   bool _booting = true;
+  bool _shadowScoring = false;
 
   TutorCurriculumClient _client() => TutorCurriculumClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
         authToken: ref.read(authSessionProvider).accessToken,
       );
+
+  WordPronunciationService get _speech =>
+      ref.read(wordPronunciationServiceProvider);
+
+  /// Prefer server `ui_title`; local map covers missing/offline meta.
+  static const Map<String, String> _stateTitles = <String, String>{
+    'level_test': '定级测评',
+    'reading': '阅读',
+    'shadow_read': '跟读',
+    'speaking_convo': '口语对话',
+    'review_summary': '本课复盘',
+    'fsrs_review': '生词复习',
+  };
 
   static const Map<String, String> _eventLabels = <String, String>{
     'test_done': '测评完成',
@@ -58,9 +76,32 @@ class _AiTutorCurriculumScreenState
     'review_done': '复习完成',
   };
 
+  static const String _defaultShadowLine = 'I used to live in the city.';
+
+  String _resolveTitle(String state, Object? serverTitle) {
+    final String fromServer = '$serverTitle'.trim();
+    if (fromServer.isNotEmpty &&
+        fromServer != state &&
+        fromServer != 'null') {
+      return fromServer;
+    }
+    return _stateTitles[state] ??
+        (fromServer.isEmpty ? '课程模式' : fromServer);
+  }
+
   @override
   void initState() {
     super.initState();
+    _ttsQueue = TutorTtsQueue(
+      speak: (String text) async {
+        await _speech.speak(text, language: 'en-US');
+      },
+      stop: () => _speech.stop(),
+      onSpeaking: (String text) {
+        if (!mounted) return;
+        setState(() => _liveSubtitle = text);
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_boot());
     });
@@ -68,8 +109,8 @@ class _AiTutorCurriculumScreenState
 
   @override
   void dispose() {
+    unawaited(_ttsQueue.clear());
     unawaited(_client().abort().catchError((_) => <String, dynamic>{}));
-    _ttsQueue.clear();
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -79,9 +120,10 @@ class _AiTutorCurriculumScreenState
     try {
       final Map<String, dynamic> started = await _client().start(reset: true);
       if (!mounted) return;
+      final String state = '${started['state'] ?? 'level_test'}';
       setState(() {
-        _state = '${started['state'] ?? 'level_test'}';
-        _uiTitle = '${started['ui_title'] ?? '课程模式'}';
+        _state = state;
+        _uiTitle = _resolveTitle(state, started['ui_title']);
         _allowedEvents = _asStringList(started['allowed_events']);
         final String enter = '${started['enter_copy'] ?? ''}'.trim();
         _turns
@@ -94,6 +136,9 @@ class _AiTutorCurriculumScreenState
                   : enter,
             ),
           );
+        if (enter.isNotEmpty) {
+          _lastAssistantLine = enter;
+        }
         _booting = false;
       });
     } catch (_) {
@@ -126,6 +171,60 @@ class _AiTutorCurriculumScreenState
     });
   }
 
+  String _shadowTargetText() {
+    final String fromLive = _liveSubtitle.trim();
+    if (fromLive.isNotEmpty && RegExp('[A-Za-z]').hasMatch(fromLive)) {
+      return fromLive;
+    }
+    final String last = _lastAssistantLine.trim();
+    if (last.isNotEmpty && RegExp('[A-Za-z]').hasMatch(last)) {
+      // Prefer the last English-looking sentence if the reply is bilingual.
+      final List<String> parts = last
+          .split(RegExp(r'[\n。！？.!?]+'))
+          .map((String s) => s.trim())
+          .where((String s) => s.isNotEmpty && RegExp('[A-Za-z]').hasMatch(s))
+          .toList();
+      if (parts.isNotEmpty) return parts.last;
+      return last;
+    }
+    return _defaultShadowLine;
+  }
+
+  Future<void> _openShadowScore() async {
+    if (_shadowScoring || _busy) return;
+    setState(() => _shadowScoring = true);
+    await _ttsQueue.clear();
+    try {
+      final String target = _shadowTargetText();
+      if (!mounted) return;
+      await showPronunciationAssessmentDialog(
+        context,
+        target: PronunciationAssessmentTarget.wordOnly(target),
+        episodeId: 'tutor:curriculum:shadow',
+        readingPractice: true,
+        onResult: (PronunciationAssessmentResult result) {
+          final int? score =
+              result.scoreForReference(target) ??
+                  (result.suggestedScore ?? result.accuracy)?.round();
+          if (!mounted) return;
+          setState(() {
+            _turns.add(
+              _Turn(
+                role: 'system',
+                text: score == null
+                    ? '跟读已完成，可继续或点「跟读完成→对话」。'
+                    : '跟读得分 $score。可再练一句，或点「跟读完成→对话」。',
+              ),
+            );
+          });
+          _scrollToEnd();
+        },
+      );
+    } finally {
+      if (mounted) setState(() => _shadowScoring = false);
+    }
+  }
+
   Future<void> _send() async {
     final String text = _input.text.trim();
     if (text.isEmpty || _busy) return;
@@ -137,6 +236,7 @@ class _AiTutorCurriculumScreenState
     });
     _input.clear();
     _scrollToEnd();
+    await _ttsQueue.clear();
     _ttsQueue.reset();
 
     final StringBuffer replyBuf = StringBuffer();
@@ -145,36 +245,41 @@ class _AiTutorCurriculumScreenState
         if (!mounted) return;
         final String type = '${ev['type'] ?? ''}';
         if (type == 'meta') {
+          final String state = '${ev['state'] ?? _state}';
           setState(() {
-            _state = '${ev['state'] ?? _state}';
-            _uiTitle = '${ev['ui_title'] ?? _uiTitle}';
+            _state = state;
+            _uiTitle = _resolveTitle(state, ev['ui_title']);
             _uiHint = '${ev['ui_hint'] ?? ''}'.trim();
           });
         } else if (type == 'delta') {
           final String delta = '${ev['text'] ?? ''}';
           replyBuf.write(delta);
-          setState(() => _liveSubtitle = replyBuf.toString());
+          if (!_ttsQueue.isSpeaking) {
+            setState(() => _liveSubtitle = replyBuf.toString());
+          }
         } else if (type == 'sentence') {
           final String sentence = '${ev['text'] ?? ''}'.trim();
           if (sentence.isNotEmpty) {
             _ttsQueue.enqueue(sentence);
-            // Text+subtitle first; DH TTS can consume queue later.
+            if (mounted) setState(() {});
           }
         } else if (type == 'end') {
           final String reply = '${ev['reply'] ?? replyBuf}'.trim();
           final bool cancelled = ev['cancelled'] == true;
+          final String state = '${ev['state'] ?? _state}';
           setState(() {
-            _state = '${ev['state'] ?? _state}';
-            _uiTitle = '${ev['ui_title'] ?? _uiTitle}';
-            _liveSubtitle = '';
-            _turns.add(
-              _Turn(
-                role: 'assistant',
-                text: reply.isEmpty
-                    ? (cancelled ? '已打断。' : '评测服务暂未开通，请稍后重试。')
-                    : reply,
-              ),
-            );
+            _state = state;
+            _uiTitle = _resolveTitle(state, ev['ui_title']);
+            if (!_ttsQueue.isSpeaking) {
+              _liveSubtitle = '';
+            }
+            final String shown = reply.isEmpty
+                ? (cancelled ? '已打断。' : '评测服务暂未开通，请稍后重试。')
+                : reply;
+            _turns.add(_Turn(role: 'assistant', text: shown));
+            if (reply.isNotEmpty) {
+              _lastAssistantLine = reply;
+            }
             if (_uiHint.isNotEmpty) {
               _turns.add(_Turn(role: 'system', text: _uiHint));
             }
@@ -211,20 +316,24 @@ class _AiTutorCurriculumScreenState
   Future<void> _fireEvent(String name) async {
     if (_busy) return;
     setState(() => _busy = true);
+    await _ttsQueue.clear();
+    _ttsQueue.reset();
     try {
       final Map<String, dynamic> res = await _client().event(name);
       if (!mounted) return;
       final String transition = '${res['transition_copy'] ?? ''}'.trim();
       final String enter = '${res['enter_copy'] ?? ''}'.trim();
+      final String state = '${res['state'] ?? _state}';
       setState(() {
-        _state = '${res['state'] ?? _state}';
-        _uiTitle = '${res['ui_title'] ?? _uiTitle}';
+        _state = state;
+        _uiTitle = _resolveTitle(state, res['ui_title']);
         _allowedEvents = _asStringList(res['allowed_events']);
         if (transition.isNotEmpty) {
           _turns.add(_Turn(role: 'system', text: transition));
         }
         if (enter.isNotEmpty) {
           _turns.add(_Turn(role: 'assistant', text: enter));
+          _lastAssistantLine = enter;
         }
         _busy = false;
       });
@@ -241,7 +350,7 @@ class _AiTutorCurriculumScreenState
   }
 
   Future<void> _abort() async {
-    _ttsQueue.clear();
+    await _ttsQueue.clear();
     await _client().abort().catchError((_) => <String, dynamic>{});
     if (!mounted) return;
     setState(() {
@@ -253,6 +362,7 @@ class _AiTutorCurriculumScreenState
 
   @override
   Widget build(BuildContext context) {
+    final bool inShadow = _state == 'shadow_read';
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
       showContinueLearning: false,
@@ -337,6 +447,27 @@ class _AiTutorCurriculumScreenState
                         side: BorderSide(color: AppDesignTokens.borderGray),
                         onPressed: _busy ? null : () => unawaited(_fireEvent(ev)),
                       ),
+                    if (inShadow)
+                      ActionChip(
+                        avatar: Icon(
+                          Icons.mic_none_rounded,
+                          size: 16,
+                          color: AppDesignTokens.navAccent,
+                        ),
+                        label: Text(
+                          '跟读评分',
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        backgroundColor: AppDesignTokens.navAccentSoft,
+                        side: BorderSide(color: AppDesignTokens.navAccent),
+                        onPressed: (_busy || _shadowScoring)
+                            ? null
+                            : () => unawaited(_openShadowScore()),
+                      ),
                   ],
                 ),
               ),
@@ -364,11 +495,13 @@ class _AiTutorCurriculumScreenState
                       },
                     ),
             ),
-            if (_ttsQueue.length > 0)
+            if (_ttsQueue.length > 0 || _ttsQueue.isSpeaking)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  '待播句子 ${_ttsQueue.length}（字幕优先，TTS 队列已就绪）',
+                  _ttsQueue.isSpeaking
+                      ? '正在朗读… 待播 ${_ttsQueue.length}'
+                      : '待播句子 ${_ttsQueue.length}',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     fontSize: 11,
@@ -380,13 +513,25 @@ class _AiTutorCurriculumScreenState
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
               child: Row(
                 children: <Widget>[
+                  if (inShadow) ...<Widget>[
+                    IconButton(
+                      tooltip: '跟读评分',
+                      onPressed: (_busy || _shadowScoring)
+                          ? null
+                          : () => unawaited(_openShadowScore()),
+                      icon: Icon(
+                        Icons.mic_rounded,
+                        color: AppDesignTokens.navAccent,
+                      ),
+                    ),
+                  ],
                   Expanded(
                     child: TextField(
                       controller: _input,
                       enabled: !_busy,
                       style: TextStyle(color: AppDesignTokens.textPrimary),
                       decoration: InputDecoration(
-                        hintText: '输入回答…',
+                        hintText: inShadow ? '跟读后可文字补充…' : '输入回答…',
                         hintStyle: TextStyle(color: AppDesignTokens.textSecondary),
                         filled: true,
                         fillColor: AppDesignTokens.appWhite,

@@ -25,6 +25,7 @@ from app.services.tutor_curriculum.fsm import STATE_FLOW as CURRICULUM_STATE_FLO
 from app.services.tutor_curriculum.session_store import (
     get_or_create_session as get_curriculum_session,
     reset_session as reset_curriculum_session,
+    touch_session as touch_curriculum_session,
 )
 
 router = APIRouter(prefix="/learn-loop", tags=["learn-loop"])
@@ -440,6 +441,7 @@ async def curriculum_chat(
         reset_curriculum_session(user.id)
     session = get_curriculum_session(user.id)
     res = session.chat(text)
+    touch_curriculum_session(session)
     await loop.ingest_event(
         db,
         user_id=int(user.id),
@@ -474,6 +476,7 @@ async def curriculum_chat_stream(
         finally:
             tutor_streaming.controller.finish(uid)
             session.cancel_event = None
+            touch_curriculum_session(session)
 
     return StreamingResponse(
         gen(),
@@ -492,6 +495,7 @@ async def curriculum_event(
     res = session.event((body.event or "").strip())
     if not res.get("ok"):
         raise HTTPException(400, res.get("error") or "当前环节不支持该事件")
+    touch_curriculum_session(session)
     await loop.ingest_event(
         db,
         user_id=int(user.id),
@@ -545,7 +549,9 @@ async def curriculum_add_word(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     session = get_curriculum_session(user.id)
-    return session.add_word(body.word.strip(), body.meaning, body.pos)
+    out = session.add_word(body.word.strip(), body.meaning, body.pos)
+    touch_curriculum_session(session)
+    return out
 
 
 @router.post("/tutor/curriculum/review")
@@ -557,7 +563,9 @@ async def curriculum_review_word(
         raise HTTPException(400, "rating 必须为 hard/mid/easy")
     session = get_curriculum_session(user.id)
     # Curriculum-local spacing only; does not write App main FSRS.
-    return session.review_word(body.word.strip(), body.rating)
+    out = session.review_word(body.word.strip(), body.rating)
+    touch_curriculum_session(session)
+    return out
 
 
 @router.post("/quiz-items")
