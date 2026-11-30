@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     production_mode: bool = False
     app_name: str = "AcquireEnglish API"
+    deeptutor_ws_url: str = ""
     secret_key: str = "dev-change-me-acquire-english"
     access_token_expire_minutes: int = 60 * 24 * 7
     # Max concurrent login terminals per account (oldest kicked on overflow).

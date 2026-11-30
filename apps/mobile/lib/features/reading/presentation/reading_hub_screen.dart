@@ -283,8 +283,8 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.subtitles_outlined),
-              title: const Text('句子点读'),
-              subtitle: const Text('课文短文 · nce 内核（与绘本并存）'),
+              title: const Text('新概念英语'),
+              subtitle: const Text('句子点读 · 演示课'),
               onTap: () => Navigator.pop(sheetContext, 'ncePlayer'),
             ),
             ListTile(
