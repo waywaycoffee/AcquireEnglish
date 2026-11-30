@@ -25,6 +25,7 @@ class ScriptBookScreen extends StatefulWidget {
     this.episodeTitle = 'Episode 1',
     this.courseTitleZh = '王冠',
     this.episodeTitleZh = '第1集',
+    this.coverPath,
     this.lines = const <PlayerSubtitleLine>[],
   });
 
@@ -34,6 +35,9 @@ class ScriptBookScreen extends StatefulWidget {
   final String episodeTitle;
   final String courseTitleZh;
   final String episodeTitleZh;
+
+  /// Video cover for PDF export preview hero.
+  final String? coverPath;
   final List<PlayerSubtitleLine> lines;
 
   @override
@@ -191,10 +195,35 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
       // No ProviderScope (previews) or offline data missing → no appendix.
     }
     if (!mounted) return;
+    final String videoTitle = () {
+      final String episode = widget.episodeTitleZh.trim().isNotEmpty
+          ? widget.episodeTitleZh.trim()
+          : widget.episodeTitle.trim();
+      final String course = widget.courseTitleZh.trim().isNotEmpty
+          ? widget.courseTitleZh.trim()
+          : widget.courseTitle.trim();
+      if (episode.isNotEmpty &&
+          episode != '本集' &&
+          !episode.startsWith('第 ') &&
+          episode != 'Episode' &&
+          episode != course) {
+        return episode;
+      }
+      if (course.isNotEmpty) return course;
+      return episode.isNotEmpty ? episode : '爱快英语台词本';
+    }();
+    final String stamp = () {
+      final DateTime now = DateTime.now();
+      final String m = now.month.toString().padLeft(2, '0');
+      final String d = now.day.toString().padLeft(2, '0');
+      return '${now.year}.$m.$d';
+    }();
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => PdfExportPreviewScreen(
-          title: '${widget.courseTitleZh} · ${widget.episodeTitleZh}',
+          title: videoTitle,
+          subtitleDate: stamp,
+          coverPath: widget.coverPath,
           lines: lines
               .map(
                 (_ScriptLine l) =>
@@ -626,6 +655,7 @@ Future<String?> openScriptBookScreen(
   String episodeTitle = 'Episode 1',
   String courseTitleZh = '王冠',
   String episodeTitleZh = '第1集',
+  String? coverPath,
   List<PlayerSubtitleLine> lines = const <PlayerSubtitleLine>[],
 }) {
   return Navigator.of(context).push<String>(
@@ -635,6 +665,7 @@ Future<String?> openScriptBookScreen(
         episodeTitle: episodeTitle,
         courseTitleZh: courseTitleZh,
         episodeTitleZh: episodeTitleZh,
+        coverPath: coverPath,
         lines: lines,
       ),
     ),

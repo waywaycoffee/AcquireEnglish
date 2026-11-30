@@ -22,6 +22,7 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../domain/episode_clip_due.dart';
 import '../../import_course/data/bilibili_collection_download.dart';
+import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../import_course/data/bilibili_open_or_import.dart';
 import '../../learning_modules/official_skill_course_media.dart';
 import '../../import_course/presentation/bilibili_collection_reservation.dart';
@@ -4321,16 +4322,33 @@ class PadPortraitPlayerScreenState
                     onSeek: _handleSeek,
                     onOpenScriptBook: () {
                       unawaited(() async {
+                        final String videoTitle = () {
+                          final String epTitle = (episode?.title ?? '').trim();
+                          if (epTitle.isNotEmpty &&
+                              episode?.customTitle == true) {
+                            return epTitle;
+                          }
+                          final String courseTitle =
+                              (course?.title ?? '').trim();
+                          if (courseTitle.isNotEmpty) return courseTitle;
+                          if (epTitle.isNotEmpty) return epTitle;
+                          return '爱快英语';
+                        }();
+                        final String cover = course == null
+                            ? (episode?.coverImage ?? '').trim()
+                            : displayCoverForCourse(
+                                course: course,
+                                episode: episode,
+                              );
                         final String? action = await openScriptBookScreen(
                           context,
                           courseTitle: course?.title ?? 'AcquireEnglish',
                           episodeTitle: episode == null
                               ? 'Episode'
                               : 'Episode ${episode.numberStr}',
-                          courseTitleZh: course?.title ?? '爱快英语',
-                          episodeTitleZh: episode == null
-                              ? '本集'
-                              : '第 ${episode.numberStr} 集',
+                          courseTitleZh: videoTitle,
+                          episodeTitleZh: videoTitle,
+                          coverPath: cover.isEmpty ? null : cover,
                           lines: state.lines,
                         );
                         if (!mounted || action == null) return;

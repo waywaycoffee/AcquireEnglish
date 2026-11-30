@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
+import '../../import_course/data/bilibili_cover_refresh.dart';
+import '../../shared/presentation/media/cover_image.dart';
 import '../domain/subtitle_vocab_freq.dart';
 import 'widgets/study_shell_tokens.dart';
 
@@ -22,17 +24,24 @@ class PdfExportPreviewScreen extends StatefulWidget {
   const PdfExportPreviewScreen({
     super.key,
     this.title = '环球资讯 · 宇航员在太空过感恩节',
-    this.subtitleDate = '2026.11.27',
+    this.subtitleDate = '',
     this.heroAsset,
+    this.coverPath,
     this.lines = const <PdfExportLine>[],
     this.vocabAppendix = const <SubtitleVocabEntry>[],
   });
 
   static const String route = '/pdf-export-preview';
 
+  /// Video title shown under the cover.
   final String title;
   final String subtitleDate;
+
+  /// Optional bundled asset (legacy demos).
   final String? heroAsset;
+
+  /// Video cover — local file / http / ECS path. Preferred over [heroAsset].
+  final String? coverPath;
   final List<PdfExportLine> lines;
 
   /// 附录 · 字幕词汇（词频）— appended after the script when non-empty.
@@ -319,71 +328,21 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                     borderRadius: BorderRadius.circular(12),
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: <Color>[
-                              colors.surfaceRaised,
-                              colors.accentSoft,
-                              colors.card,
-                            ],
-                          ),
-                        ),
-                        child: Stack(
-                          children: <Widget>[
-                            Positioned.fill(
-                              child: Icon(
-                                Icons.public_rounded,
-                                size: 88,
-                                color: colors.accent.withValues(alpha: 0.35),
-                              ),
-                            ),
-                            Positioned(
-                              left: 12,
-                              bottom: 12,
-                              child: Row(
-                                children: <Widget>[
-                                  Container(
-                                    width: 4,
-                                    height: 28,
-                                    color: colors.accent,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'NEXT · Thanksgiving in Space',
-                                    style: TextStyle(
-                                      color: colors.textPrimary,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Positioned(
-                              right: 12,
-                              bottom: 12,
-                              child: Text(
-                                '爱快英语',
-                                style: TextStyle(
-                                  color: colors.accent,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      child: _ExportHeroCover(
+                        coverPath: widget.coverPath,
+                        heroAsset: widget.heroAsset,
+                        colors: colors,
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    title.contains(subtitleDate)
-                        ? title
-                        : '$title · $subtitleDate',
+                    () {
+                      final String date = subtitleDate.trim();
+                      if (date.isEmpty) return title;
+                      if (title.contains(date)) return title;
+                      return '$title · $date';
+                    }(),
                     style: TextStyle(
                       color: colors.textPrimary,
                       fontSize: 18 * _fontScale,
@@ -457,6 +416,52 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExportHeroCover extends StatelessWidget {
+  const _ExportHeroCover({
+    required this.coverPath,
+    required this.heroAsset,
+    required this.colors,
+  });
+
+  final String? coverPath;
+  final String? heroAsset;
+  final StudyShellColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final String cover = (coverPath ?? '').trim();
+    if (cover.isNotEmpty && isDisplayableCover(cover)) {
+      return CoverImage(
+        path: cover,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _fallback(),
+      );
+    }
+    final String asset = (heroAsset ?? '').trim();
+    if (asset.isNotEmpty) {
+      return Image.asset(
+        asset,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _fallback(),
+      );
+    }
+    return _fallback();
+  }
+
+  Widget _fallback() {
+    return ColoredBox(
+      color: colors.surfaceRaised,
+      child: Center(
+        child: Icon(
+          Icons.movie_outlined,
+          size: 56,
+          color: colors.accent.withValues(alpha: 0.55),
         ),
       ),
     );
