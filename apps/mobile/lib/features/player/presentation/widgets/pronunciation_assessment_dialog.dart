@@ -728,73 +728,75 @@ class _PronunciationAssessmentDialogState
                   child: Column(
                     children: <Widget>[
                       const Spacer(),
-                      Padding(
-                        padding: sheetPadding,
-                        child: Material(
-                          color: AppDesignTokens.appWhite,
-                          elevation: 12,
-                          shadowColor: Colors.black45,
-                          borderRadius: BorderRadius.circular(24),
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.fromLTRB(20, 16, 12, 20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                _buildHeader(context),
-                                const SizedBox(height: 12),
-                                _buildReferenceBox(),
-                                if (pronunciationScoringEnabled) ...<Widget>[
-                                  const SizedBox(height: 14),
-                                  _buildScoringModeToggle(),
-                                ],
-                                const SizedBox(height: 16),
-                                _buildPrimaryActions(),
-                                if (_message != null) ...<Widget>[
+                      Flexible(
+                        child: Padding(
+                          padding: sheetPadding,
+                          child: Material(
+                            color: AppDesignTokens.appWhite,
+                            elevation: 12,
+                            shadowColor: Colors.black45,
+                            borderRadius: BorderRadius.circular(24),
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(20, 16, 12, 20),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: <Widget>[
+                                  _buildHeader(context),
                                   const SizedBox(height: 12),
-                                  Text(
-                                    _message!,
-                                    key: const ValueKey<String>(
-                                      'pronunciation-message',
+                                  _buildReferenceBox(),
+                                  if (pronunciationScoringEnabled) ...<Widget>[
+                                    const SizedBox(height: 14),
+                                    _buildScoringModeToggle(),
+                                  ],
+                                  const SizedBox(height: 16),
+                                  _buildPrimaryActions(),
+                                  if (_message != null) ...<Widget>[
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      _message!,
+                                      key: const ValueKey<String>(
+                                        'pronunciation-message',
+                                      ),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: AppDesignTokens.dangerText,
+                                        height: 1.45,
+                                        fontSize: 13,
+                                      ),
                                     ),
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: AppDesignTokens.dangerText,
-                                      height: 1.45,
-                                      fontSize: 13,
+                                  ],
+                                  if (pronunciationScoringEnabled &&
+                                      _result != null) ...<Widget>[
+                                    const SizedBox(height: 20),
+                                    _buildResult(_result!),
+                                  ],
+                                  const SizedBox(height: 8),
+                                  _buildWaveformExpansion(compact),
+                                  if (!compact) ...<Widget>[
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      '空格键：开始 / 停止录音',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: AppDesignTokens.textSecondary,
+                                        fontSize: 12,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                                if (pronunciationScoringEnabled &&
-                                    _result != null) ...<Widget>[
-                                  const SizedBox(height: 20),
-                                  _buildResult(_result!),
-                                ],
-                                const SizedBox(height: 8),
-                                _buildWaveformExpansion(compact),
-                                if (!compact) ...<Widget>[
-                                  const SizedBox(height: 6),
+                                  ],
+                                  const SizedBox(height: 8),
                                   Text(
-                                    '空格键：开始 / 停止录音',
+                                    pronunciationScoringEnabled
+                                        ? '录音在本地处理；评分经爱快英语服务器完成，无需填写密钥。'
+                                        : '录音与波形仅在本机处理，可反复录制并与原声对照。',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: AppDesignTokens.textSecondary,
-                                      fontSize: 12,
+                                      fontSize: 11,
+                                      height: 1.5,
                                     ),
                                   ),
                                 ],
-                                const SizedBox(height: 8),
-                                Text(
-                                  pronunciationScoringEnabled
-                                      ? '录音在本地处理；评分经爱快英语服务器完成，无需填写密钥。'
-                                      : '录音与波形仅在本机处理，可反复录制并与原声对照。',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: AppDesignTokens.textSecondary,
-                                    fontSize: 11,
-                                    height: 1.5,
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
@@ -1025,14 +1027,14 @@ class _PronunciationAssessmentDialogState
               label: '视频原声',
               color: _originalColor,
               audio: _reference?.audio,
-              playKey: 'pronunciation-reference-play',
+              playKey: 'pronunciation-reference-play-wave',
               path: _reference?.path,
             ),
             _buildLegend(
               label: '我的录音',
               color: _ownColor,
               audio: own,
-              playKey: 'pronunciation-recording-play',
+              playKey: 'pronunciation-recording-play-wave',
               path: _recordingPath,
             ),
           ],

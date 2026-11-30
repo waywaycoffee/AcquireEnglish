@@ -1,6 +1,6 @@
 import 'package:common_learn_english/features/player/domain/pronunciation_assessment.dart';
 import 'package:common_learn_english/features/player/presentation/widgets/shadowing_word_legend.dart';
-import 'package:flutter/material.dart';
+import 'package:common_learn_english/features/shared/presentation/pad/app_design_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -14,7 +14,7 @@ void main() {
           accuracy: 90,
         ),
       ),
-      const Color(0xFF43A047),
+      AppDesignTokens.brandGreen,
     );
     expect(
       shadowingMatchColor(
@@ -24,7 +24,7 @@ void main() {
           matchTag: 3,
         ),
       ),
-      const Color(0xFFE53935),
+      AppDesignTokens.orange,
     );
     expect(
       shadowingMatchColor(
@@ -34,7 +34,7 @@ void main() {
           matchTag: 2,
         ),
       ),
-      const Color(0xFFFFB300),
+      AppDesignTokens.textSecondary,
     );
     expect(
       shadowingMatchColor(
@@ -44,7 +44,7 @@ void main() {
           matchTag: 1,
         ),
       ),
-      const Color(0xFF7E57C2),
+      AppDesignTokens.dangerText,
     );
   });
 }

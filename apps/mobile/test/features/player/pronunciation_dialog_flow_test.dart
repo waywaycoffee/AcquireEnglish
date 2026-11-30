@@ -8,13 +8,38 @@ import 'package:common_learn_english/features/player/data/pronunciation_provider
 import 'package:common_learn_english/features/player/data/tencent_pronunciation_service.dart';
 import 'package:common_learn_english/features/player/domain/pronunciation_assessment.dart';
 import 'package:common_learn_english/features/player/presentation/widgets/pronunciation_assessment_dialog.dart';
+import 'package:common_learn_english/features/player/presentation/widgets/shadowing_score_ring.dart';
+import 'package:common_learn_english/features/player/presentation/widgets/shadowing_word_legend.dart';
 import 'package:common_learn_english/features/settings/data/pronunciation_credentials.dart';
+import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:riverpod/src/framework.dart';
+
+class ReviewApi extends Fake implements AcquireApiClient {
+  int calls = 0;
+  final List<Completer<Map<String, dynamic>>> pendings =
+      <Completer<Map<String, dynamic>>>[];
+
+  Completer<Map<String, dynamic>> get latestPending => pendings.last;
+
+  @override
+  Future<Map<String, dynamic>> evaluateRecording(
+    String reference,
+    String pcm,
+  ) {
+    calls++;
+    expect(reference, 'Take a break.');
+    expect(pcm, isNotEmpty);
+    final Completer<Map<String, dynamic>> pending =
+        Completer<Map<String, dynamic>>();
+    pendings.add(pending);
+    return pending.future;
+  }
+}
 
 class ReviewPaths extends PathProviderPlatform {
   ReviewPaths(this.directory);
@@ -159,6 +184,7 @@ void main() {
       final ReviewMicrophone mic = ReviewMicrophone();
       final ReviewPreview preview = ReviewPreview();
       final ReviewService service = ReviewService();
+      final ReviewApi api = ReviewApi();
       final ReviewStore store = ReviewStore();
       await tester.pumpWidget(
         ProviderScope(
@@ -172,6 +198,7 @@ void main() {
               () => preview,
             ),
             tencentPronunciationServiceProvider.overrideWithValue(service),
+            acquireApiClientProvider.overrideWithValue(api),
           ],
           child: MaterialApp(
             home: Builder(
@@ -198,6 +225,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(service.calls, 0);
+      expect(api.calls, 0);
       expect(store.reads, 0);
       await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
       await tester.pump();
@@ -211,8 +239,14 @@ void main() {
       mic.stream.add(Uint8List(32000));
       mic.stream.add(speech().bytes);
       await tester.pump();
+      // Primary play controls stay hidden while recording; waveform legend
+      // may still expose *-wave keys when the expansion tile is open.
       expect(
         find.byKey(const ValueKey<String>('pronunciation-reference-play')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('pronunciation-recording-play')),
         findsNothing,
       );
       if (pronunciationScoringEnabled) {
@@ -347,13 +381,28 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
         );
       }
-      await tester.pumpAndSettle();
-      await tester.tap(
-        find.byKey(const ValueKey<String>('pronunciation-score-button')),
+      // Finishing WAV write is async; wait until score CTA is back.
+      Finder scoreBtn = find.byKey(
+        const ValueKey<String>('pronunciation-score-button'),
       );
+      for (int i = 0; i < 40 && scoreBtn.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        scoreBtn = find.byKey(
+          const ValueKey<String>('pronunciation-score-button'),
+        );
+      }
+      expect(scoreBtn, findsOneWidget);
+      final VoidCallback? scoreTap = _gradientButtonTap(tester, scoreBtn);
+      expect(scoreTap, isNotNull);
+      scoreTap!();
       await tester.pump();
-      expect(service.calls, 1);
-      expect(store.reads, 1);
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(api.calls, 1);
+      expect(service.calls, 0);
+      expect(store.reads, 0);
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await tester.pump();
       expect(mic.starts, 2, reason: 'Space cannot re-record while scoring');
@@ -364,82 +413,33 @@ void main() {
         ),
         isNull,
       );
-      service.pending.complete(
-        const PronunciationAssessmentResult(
-          suggestedScore: 86,
-          accuracy: 84,
-          fluency: .9,
-          completion: 1,
-          words: <PronunciationWordResult>[
-            PronunciationWordResult(
-              word: 'break',
-              referenceWord: 'break',
-              matchTag: 3,
-              accuracy: 50,
-            ),
-          ],
-        ),
-      );
+      api.latestPending.complete(<String, dynamic>{
+        'score': 86,
+        'accuracy': 84,
+        'fluency': 0.9,
+        'completion': 1,
+        'words': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'word': 'break',
+            'reference_word': 'break',
+            'match_tag': 3,
+            'accuracy': 50,
+          },
+        ],
+      });
       await tester.pumpAndSettle();
-      expect(find.bySemanticsLabel('逐词结果'), findsOneWidget);
-      expect(find.textContaining('86'), findsWidgets);
+      expect(find.byType(ShadowingWordChips), findsOneWidget);
+      expect(find.byType(ShadowingScoreRing), findsOneWidget);
       expect(find.text('已评分'), findsOneWidget);
       expect(find.text('获取评分'), findsNothing);
-      expect(service.calls, 1);
+      expect(api.calls, 1);
       expect(tester.takeException(), isNull);
 
-      // A fresh recording may be scored, but dismissing while the system is
-      // reading the key must cancel before the route's exit animation finishes.
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      for (int i = 0; i < 8; i++) {
-        await tester.pump();
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)),
-        );
-      }
-      expect(mic.starts, 3);
-      expect(service.calls, 1);
-      mic.stream.add(speech().bytes);
-      await tester.pump();
-      await tester.tap(
-        find.byKey(const ValueKey<String>('pronunciation-record-stop')),
-      );
-      final Finder scoreButton = find.byKey(
-        const ValueKey<String>('pronunciation-score-button'),
-      );
-      final Stopwatch waitForRecording = Stopwatch()..start();
-      while (_gradientButtonTap(tester, scoreButton) == null &&
-          waitForRecording.elapsed < const Duration(seconds: 4)) {
-        await tester.pump();
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)),
-        );
-      }
-      expect(_gradientButtonTap(tester, scoreButton), isNotNull);
-      final Completer<PronunciationCredentials> delayedKey =
-          Completer<PronunciationCredentials>();
-      store.pendingRead = delayedKey;
-      ProviderScope.containerOf(
-        tester.element(find.byType(PronunciationAssessmentDialog)),
-        listen: false,
-      ).invalidate(pronunciationCredentialsProvider);
-      await tester.tap(
-        find.byKey(const ValueKey<String>('pronunciation-score-button')),
-      );
-      await tester.pump();
-      expect(store.reads, 2);
       await tester.tap(
         find.byKey(const ValueKey<String>('pronunciation-dialog-close')),
       );
-      delayedKey.complete(
-        const PronunciationCredentials(
-          appId: '1250000000',
-          secretId: 'test-id',
-          secretKey: 'test-key',
-        ),
-      );
       await tester.pump();
-      expect(service.calls, 1);
+      expect(service.calls, 0);
       await tester.pumpAndSettle();
       final Stopwatch waitForCleanup = Stopwatch()..start();
       while (temp.listSync(recursive: true).whereType<File>().isNotEmpty &&

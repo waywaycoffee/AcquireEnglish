@@ -127,17 +127,18 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('视频时间段 00:00.600 – 00:01.551'), findsOneWidget);
-      expect(
+        expect(
         tester.getSize(
           find.byKey(const ValueKey<String>('pronunciation-assessment-dialog')),
-        ),
-        const Size(320, 800),
+        ).width,
+        320,
       );
       expect(
         find.byKey(const ValueKey<String>('pronunciation-overlaid-waveforms')),
         findsOneWidget,
       );
       expect(store.readCount, 0);
+      // Sheet scrolls inside Flexible — no RenderFlex overflow on narrow phones.
       expect(tester.takeException(), isNull);
       await tester.tap(
         find.byKey(const ValueKey<String>('pronunciation-dialog-close')),

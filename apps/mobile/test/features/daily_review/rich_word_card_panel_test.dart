@@ -1,17 +1,52 @@
 import 'package:common_learn_english/features/daily_review/domain/daily_review.dart';
 import 'package:common_learn_english/features/daily_review/presentation/widgets/rich_word_card_panel.dart';
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
+import 'package:common_learn_english/features/words/domain/word_review_settings.dart';
 import 'package:common_learn_english/features/words/presentation/word_review_settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:riverpod/src/framework.dart' show Override;
 
-import 'daily_review_screen_test.dart';
+class _RecognizeOnlySettings extends WordReviewSettingsNotifier {
+  @override
+  WordReviewSettings build() => const WordReviewSettings(
+    enabledModes: <WordPracticeMode>[WordPracticeMode.recognize],
+  );
+}
+
+Widget _wrap(Widget child, {required List<Override> overrides}) {
+  return ProviderScope(
+    overrides: overrides,
+    child: MaterialApp(
+      home: Scaffold(
+        body: ListView(
+          children: <Widget>[child],
+        ),
+      ),
+    ),
+  );
+}
+
+List<Override> _baseOverrides() => <Override>[
+  wordPronunciationServiceProvider.overrideWithValue(
+    WordPronunciationService(
+      speakOverride: (_) async {},
+      stopOverride: () async {},
+    ),
+  ),
+  wordReviewSettingsProvider.overrideWith(_RecognizeOnlySettings.new),
+];
 
 void main() {
   testWidgets('rich word card shows four tabs and reveal unlocks', (
     WidgetTester tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 1200);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     const ReviewSource source = ReviewSource(
       key: 'entry:perseverance:recognize',
       kind: ReviewKind.word,
@@ -26,44 +61,42 @@ void main() {
     );
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: <Override>[
-          wordPronunciationServiceProvider.overrideWithValue(
-            WordPronunciationService(
-              speakOverride: (_) async {},
-              stopOverride: () async {},
-            ),
-          ),
-          wordReviewSettingsProvider.overrideWith(_RecognizeOnlySettings.new),
-        ],
-        child: MaterialApp(
-          home: Scaffold(
-            body: RichWordCardPanel(
-              source: source,
-              revealed: false,
-              answer: source.answer,
-              speaking: false,
-              onReveal: () {},
-              onSpeakWord: () async {},
-              onSpeakSentence: () async {},
-              onSpeakText: (_) async {},
-              onLaunchClip: () {},
-              letterCase: 'sentence',
-            ),
-          ),
+      _wrap(
+        RichWordCardPanel(
+          source: source,
+          revealed: false,
+          answer: source.answer,
+          speaking: false,
+          onReveal: () {},
+          onSpeakWord: () async {},
+          onSpeakSentence: () async {},
+          onSpeakText: (_) async {},
+          onLaunchClip: () {},
+          letterCase: 'sentence',
         ),
+        overrides: _baseOverrides(),
       ),
     );
+    await tester.pump();
 
     for (final String label in RichWordCardPanel.tabLabels) {
-      expect(find.textContaining(label), findsOneWidget);
+      expect(
+        find.byKey(Key('rich-word-tab-$label')),
+        findsOneWidget,
+      );
     }
     expect(find.byKey(const Key('daily-review-reveal')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('revealed rich card shows encounter strip labels', (
     WidgetTester tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 1200);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     const ReviewSource source = ReviewSource(
       key: 'entry:forest:recognize',
       kind: ReviewKind.word,
@@ -76,32 +109,20 @@ void main() {
     );
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: <Override>[
-          wordPronunciationServiceProvider.overrideWithValue(
-            WordPronunciationService(
-              speakOverride: (_) async {},
-              stopOverride: () async {},
-            ),
-          ),
-          wordReviewSettingsProvider.overrideWith(_RecognizeOnlySettings.new),
-        ],
-        child: MaterialApp(
-          home: Scaffold(
-            body: RichWordCardPanel(
-              source: source,
-              revealed: true,
-              answer: source.answer,
-              speaking: false,
-              onReveal: () {},
-              onSpeakWord: () async {},
-              onSpeakSentence: () async {},
-              onSpeakText: (_) async {},
-              onLaunchClip: () {},
-              letterCase: 'sentence',
-            ),
-          ),
+      _wrap(
+        RichWordCardPanel(
+          source: source,
+          revealed: true,
+          answer: source.answer,
+          speaking: false,
+          onReveal: () {},
+          onSpeakWord: () async {},
+          onSpeakSentence: () async {},
+          onSpeakText: (_) async {},
+          onLaunchClip: () {},
+          letterCase: 'sentence',
         ),
+        overrides: _baseOverrides(),
       ),
     );
     await tester.pump();
@@ -109,5 +130,6 @@ void main() {
     expect(find.text('原句'), findsWidgets);
     expect(find.text('来源'), findsWidgets);
     expect(find.textContaining('爱快英语'), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 }
