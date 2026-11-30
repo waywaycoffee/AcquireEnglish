@@ -13,56 +13,18 @@ import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
+import '../../data/video_home_taxonomy.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
 
-class VideoHomeCategory {
-  const VideoHomeCategory({
-    required this.id,
-    required this.title,
-    required this.match,
-  });
-
-  final String id;
-  final String title;
-  final bool Function(LibraryCourseData course) match;
-}
-
-final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
-  VideoHomeCategory(
-    id: 'daily',
-    title: '每日精选',
-    match: (_) => true,
-  ),
-  VideoHomeCategory(
-    id: 'ted',
-    title: 'TED / 演讲',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description} ${c.category}'.toLowerCase();
-      return h.contains('ted');
-    },
-  ),
-  VideoHomeCategory(
-    id: 'oral',
-    title: '口语实战',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description} ${c.category}'.toLowerCase();
-      return h.contains('oral') ||
-          h.contains('dialogue') ||
-          h.contains('conversation') ||
-          h.contains('口语') ||
-          h.contains('对话');
-    },
-  ),
-  VideoHomeCategory(
-    id: 'bilingual',
-    title: '双语精选',
-    match: (LibraryCourseData c) {
-      final String h = '${c.title} ${c.description}'.toLowerCase();
-      return h.contains('双语') || h.contains('bilingual');
-    },
-  ),
-];
+export '../../data/video_home_taxonomy.dart'
+    show
+        VideoColumnKind,
+        VideoHomeCategory,
+        kVideoColumnCollectionSlots,
+        kVideoHomeCategories,
+        videoCategoriesOfKind,
+        videoCategoryById;
 
 /// Subtitle-language badge for a course card: 双语 / 仅英 / null when unknown.
 String? videoCourseSubtitleBadge(LibraryCourseData course) {
@@ -241,10 +203,15 @@ class VideoHomeCategoriesView extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           _VipStrip(onTap: onOpenVip),
+          const SizedBox(height: 16),
+          _CategoryChipStrip(
+            categories: kVideoHomeCategories,
+            onTap: onMore,
+          ),
           const SizedBox(height: 18),
           _SectionHeader(
             title: 'i+1 视频',
-            subtitle: '按你的水平推荐',
+            subtitle: '按你的水平推荐 · 全英原声优先',
             actionLabel: '更多',
             onAction: () => onMore(kVideoHomeCategories.first),
           ),
@@ -265,6 +232,57 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _FeedVideoListRow(item: item),
               ),
+          const SizedBox(height: 18),
+          _SectionHeader(
+            title: '兴趣专栏',
+            subtitle: '每栏固定 $kVideoColumnCollectionSlots 个全英合集（筹备中）',
+          ),
+          const SizedBox(height: 10),
+          for (final VideoHomeCategory cat
+              in videoCategoriesOfKind(VideoColumnKind.interest))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _ColumnPlaceholderCard(
+                category: cat,
+                matched: courses.where(cat.match).take(3).toList(),
+                onOpenCourse: onOpenCourse,
+                onMore: () => onMore(cat),
+              ),
+            ),
+          const SizedBox(height: 8),
+          _SectionHeader(
+            title: '技能专栏',
+            subtitle: '演讲 · 口语 · 听力 · 发音 · 考试',
+          ),
+          const SizedBox(height: 10),
+          for (final VideoHomeCategory cat
+              in videoCategoriesOfKind(VideoColumnKind.skill))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _ColumnPlaceholderCard(
+                category: cat,
+                matched: courses.where(cat.match).take(3).toList(),
+                onOpenCourse: onOpenCourse,
+                onMore: () => onMore(cat),
+              ),
+            ),
+          const SizedBox(height: 8),
+          _SectionHeader(
+            title: '年级专栏',
+            subtitle: '小学到职场成人 · 难度分轨',
+          ),
+          const SizedBox(height: 10),
+          for (final VideoHomeCategory cat
+              in videoCategoriesOfKind(VideoColumnKind.grade))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _ColumnPlaceholderCard(
+                category: cat,
+                matched: courses.where(cat.match).take(3).toList(),
+                onOpenCourse: onOpenCourse,
+                onMore: () => onMore(cat),
+              ),
+            ),
           if (libraryItems.isNotEmpty) ...<Widget>[
             const SizedBox(height: 12),
             _SectionHeader(
@@ -284,6 +302,144 @@ class VideoHomeCategoriesView extends ConsumerWidget {
               ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _CategoryChipStrip extends StatelessWidget {
+  const _CategoryChipStrip({
+    required this.categories,
+    required this.onTap,
+  });
+
+  final List<VideoHomeCategory> categories;
+  final ValueChanged<VideoHomeCategory> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (BuildContext context, int i) {
+          final VideoHomeCategory cat = categories[i];
+          return ActionChip(
+            label: Text(
+              cat.title,
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+            backgroundColor: AppDesignTokens.appWhite,
+            side: BorderSide(color: AppDesignTokens.borderGray),
+            onPressed: () => onTap(cat),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ColumnPlaceholderCard extends StatelessWidget {
+  const _ColumnPlaceholderCard({
+    required this.category,
+    required this.matched,
+    required this.onOpenCourse,
+    required this.onMore,
+  });
+
+  final VideoHomeCategory category;
+  final List<LibraryCourseData> matched;
+  final ValueChanged<LibraryCourseData> onOpenCourse;
+  final VoidCallback onMore;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onMore,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          category.title,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: AppDesignTokens.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          category.subtitle,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    '${category.collectionSlots} 合集',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (matched.isEmpty)
+                Text(
+                  '全英合集筹备中 · 稍后自动填充并预存软字幕',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: <Widget>[
+                    for (final LibraryCourseData c in matched)
+                      ActionChip(
+                        label: Text(
+                          c.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onPressed: () => onOpenCourse(c),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
