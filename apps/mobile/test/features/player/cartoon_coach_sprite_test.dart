@@ -27,11 +27,11 @@ void main() {
     );
     expect(
       sprite(CoachMotion.speaking, CoachViseme.open, 0).frame,
-      CoachViseme.open.index,
+      CoachViseme.wide.index,
     );
     expect(
       sprite(CoachMotion.speaking, CoachViseme.wide, 0).frame,
-      CoachViseme.open.index,
+      CoachViseme.wide.index,
     );
   });
 }

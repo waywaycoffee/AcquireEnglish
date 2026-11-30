@@ -890,10 +890,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         rate: rate ?? _effectiveRate,
         gender: _ttsGender,
       );
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('阿里云朗读暂不可用，请检查登录与网络后重试')),
+        SnackBar(content: Text(readingSpeechFailureMessage(error))),
       );
     }
   }
@@ -1069,35 +1069,96 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     await _applyPlaybackRate(picked);
   }
 
-  /// Ask ECS / 5060 Ti to pre-generate this page into shared+personal packs.
-  Future<void> _enqueuePageSpeechPregen(ReadingDoc doc) async {
-    final String page = _pageText.trim();
-    if (page.isEmpty) return;
+  /// Warm page packs: enqueue GPU pregen + seed client cache when ready.
+  Future<Map<String, dynamic>?> _warmPageSpeech(
+    ReadingDoc doc, {
+    required int pageIndex,
+    bool fetchIfMissing = true,
+  }) async {
+    if (pageIndex < 0 || pageIndex >= _pages.length) return null;
+    final String page = _pages[pageIndex].trim();
+    if (page.isEmpty) return null;
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    final String voiceId = _ttsGender.aliyunVoiceId;
     try {
-      await ref.read(acquireApiClientProvider).enqueueReadingSpeechPregen(
-            docId: doc.id,
-            text: page,
-            voice: _ttsGender.aliyunVoiceId,
-            pageIndex: _pageIndex,
-          );
-      // Warm the next page in the background too.
-      final int next = _pageIndex + 1;
-      if (next < _pages.length) {
-        final String nextText = _pages[next].trim();
-        if (nextText.isNotEmpty) {
+      final Map<String, dynamic>? enqueued = await api.enqueueReadingSpeechPregen(
+        docId: doc.id,
+        text: page,
+        voice: voiceId,
+        pageIndex: pageIndex,
+      );
+      final Object? packFromJob = enqueued?['pack'];
+      if (packFromJob is Map) {
+        final Map<String, dynamic> pack = packFromJob is Map<String, dynamic>
+            ? packFromJob
+            : Map<String, dynamic>.from(packFromJob);
+        api.seedReadingSpeechPackUrls(pack: pack, voice: voiceId);
+        return pack;
+      }
+      if (!fetchIfMissing) return null;
+      return await api.fetchReadingSpeechPack(
+        docId: doc.id,
+        voice: voiceId,
+        pageIndex: pageIndex,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Ask ECS / 5060 Ti to pre-generate this page (+ next) into shared packs.
+  /// If pack is not ready yet, also warm a page-level CosyVoice URL for instant play.
+  Future<void> _enqueuePageSpeechPregen(ReadingDoc doc) async {
+    _ensurePages(doc);
+    try {
+      final AcquireApiClient api = ref.read(acquireApiClientProvider);
+      final String voiceId = _ttsGender.aliyunVoiceId;
+      final Map<String, dynamic>? pack = await _warmPageSpeech(
+        doc,
+        pageIndex: _pageIndex,
+      );
+      final String page = _pageText.trim();
+      if (page.isNotEmpty) {
+        final List<ReadingSpeakUnit> packUnits =
+            speakUnitsFromReadingPack(page, pack);
+        final Map<String, String> packUrls = readingPackUrlByText(
+          pack,
+          absoluteUrl: api.absoluteReadingMediaUrl,
+        );
+        final bool packReady =
+            packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
+        if (!packReady) {
           unawaited(
-            ref.read(acquireApiClientProvider).enqueueReadingSpeechPregen(
-                  docId: doc.id,
-                  text: nextText,
-                  voice: _ttsGender.aliyunVoiceId,
-                  pageIndex: next,
-                ),
+            api.readingSpeech(page, voiceId).timeout(
+              const Duration(seconds: 90),
+              onTimeout: () => '',
+            ),
           );
         }
+      }
+      final int next = _pageIndex + 1;
+      if (next < _pages.length) {
+        unawaited(_warmPageSpeech(doc, pageIndex: next, fetchIfMissing: true));
       }
     } catch (_) {
       // Prefetch is best-effort; playback can still synth on demand.
     }
+  }
+
+  Future<String> _resolveSpeakUrl({
+    required ReadingSpeakUnit unit,
+    required String voiceId,
+    required Map<String, String> packUrls,
+  }) {
+    final String key = normalizeReadingSpeechText(unit.text);
+    final String? packUrl = packUrls[key];
+    if (packUrl != null && packUrl.isNotEmpty) {
+      return Future<String>.value(packUrl);
+    }
+    return ref
+        .read(acquireApiClientProvider)
+        .readingSpeech(unit.text, voiceId)
+        .timeout(const Duration(seconds: 90));
   }
 
   Future<void> _playContinuous(ReadingDoc doc) async {
@@ -1107,7 +1168,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
     if (!await _allowReadingAudio()) return;
     // Long novels still enqueue full-book packs on 5060 Ti, but never block
-    // continuous read — fall back to on-demand ECS sentence TTS.
+    // continuous read — fall back to on-demand ECS page/chunk TTS.
     if (readingDocNeedsCloudPrep(doc)) {
       final ReadingBookPrepStatus? prep =
           ref.read(readingBookPrepProvider(doc.id)).asData?.value;
@@ -1116,7 +1177,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           SnackBar(
             content: Text(
               prep == null
-                  ? '全书 AI 配音仍在后台准备，先按句云端连续朗读'
+                  ? '全书 AI 配音仍在后台准备，先连续朗读本节'
                   : '全书配音中：${prep.progressLabel} · 先连续朗读本节',
             ),
             duration: const Duration(seconds: 2),
@@ -1127,8 +1188,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final int generation = ++_continuousGeneration;
     // Never tokenize / synth the whole novel — page-scoped only (crash fix).
     _ensurePages(doc);
-    final List<ReadingSpeakUnit> units = splitReadingSpeakUnits(_pageText);
-    if (units.isEmpty) {
+    final String pageText = _pageText;
+    final List<ReadingSpeakUnit> sentenceUnits =
+        splitReadingSpeakUnits(pageText);
+    if (sentenceUnits.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('本节没有可朗读的英文句子')),
@@ -1136,6 +1199,55 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       }
       return;
     }
+
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    final String voiceId = _ttsGender.aliyunVoiceId;
+    final Map<String, dynamic>? pack = await _warmPageSpeech(
+      doc,
+      pageIndex: _pageIndex,
+    );
+    // Warm next page while we speak this one.
+    final int nextPage = _pageIndex + 1;
+    if (nextPage < _pages.length) {
+      unawaited(_warmPageSpeech(doc, pageIndex: nextPage));
+    }
+
+    final Map<String, String> packUrls = readingPackUrlByText(
+      pack,
+      absoluteUrl: api.absoluteReadingMediaUrl,
+    );
+    final List<ReadingSpeakUnit> packUnits =
+        speakUnitsFromReadingPack(pageText, pack);
+    final bool usePack =
+        packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
+
+    // Pack ready → play pack sentence URLs (no CosyVoice RTT).
+    // Else one page-level synth (pages ≤1800; API allows 2000) or chunks.
+    final List<ReadingSpeakUnit> units;
+    if (usePack) {
+      units = packUnits;
+    } else {
+      final String pageSpoken = normalizeReadingSpeechText(pageText);
+      final int totalWords = sentenceUnits.fold<int>(
+        0,
+        (int sum, ReadingSpeakUnit u) => sum + u.wordCount,
+      );
+      if (pageSpoken.length <= 1800 && totalWords > 0) {
+        units = <ReadingSpeakUnit>[
+          ReadingSpeakUnit(
+            text: pageSpoken,
+            startChar: sentenceUnits.first.startChar,
+            endChar: sentenceUnits.last.endChar,
+            firstWordIndex: sentenceUnits.first.firstWordIndex,
+            wordCount: totalWords,
+          ),
+        ];
+      } else {
+        units = splitReadingSpeakChunks(pageText, maxChars: 1400);
+      }
+    }
+    if (units.isEmpty) return;
+
     setState(() {
       _continuousPlaying = true;
       _speakUnitIndex = 0;
@@ -1144,20 +1256,35 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       _audioDur = Duration.zero;
       _audioSeeking = false;
     });
-    unawaited(_enqueuePageSpeechPregen(doc));
     if (mounted) {
+      final String modeLabel = usePack
+          ? '缓存配音'
+          : (units.length == 1 ? '整节配音' : '分段配音');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             _pages.length > 1
-                ? '连续朗读本节（${_pageIndex + 1}/${_pages.length}）· ${units.length} 句'
-                : '连续朗读 · ${units.length} 句',
+                ? '连续朗读本节（${_pageIndex + 1}/${_pages.length}）· $modeLabel · ${units.length} 段'
+                : '连续朗读 · $modeLabel · ${units.length} 段',
           ),
           duration: const Duration(seconds: 2),
         ),
       );
     }
-    final String voiceId = _ttsGender.aliyunVoiceId;
+
+    // Live path: prefetch next page as one CosyVoice call while this page plays.
+    if (!usePack && nextPage < _pages.length) {
+      final String nextText = _pages[nextPage].trim();
+      if (nextText.isNotEmpty) {
+        unawaited(
+          api.readingSpeech(nextText, voiceId).timeout(
+            const Duration(seconds: 90),
+            onTimeout: () => '',
+          ),
+        );
+      }
+    }
+
     final Player player = Player();
     _readingAudio = player;
     Future<String>? prefetchNext;
@@ -1173,27 +1300,41 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             _audioDur = Duration.zero;
           });
         }
-        final Future<String> urlFuture =
-            prefetchNext ??
-            ref
-                .read(acquireApiClientProvider)
-                .readingSpeech(unit.text, voiceId)
-                .timeout(const Duration(seconds: 45));
-        // Prefetch two sentences ahead to shrink CosyVoice gaps.
+        final Future<String> urlFuture = prefetchNext ??
+            _resolveSpeakUrl(
+              unit: unit,
+              voiceId: voiceId,
+              packUrls: packUrls,
+            );
+        // Prefetch 2–3 units ahead (pack = CDN open; live = CosyVoice).
         prefetchNext = i + 1 < units.length
             ? (prefetchAhead ??
-                ref
-                    .read(acquireApiClientProvider)
-                    .readingSpeech(units[i + 1].text, voiceId)
-                    .timeout(const Duration(seconds: 45)))
+                _resolveSpeakUrl(
+                  unit: units[i + 1],
+                  voiceId: voiceId,
+                  packUrls: packUrls,
+                ))
             : null;
         prefetchAhead = i + 2 < units.length
-            ? ref
-                .read(acquireApiClientProvider)
-                .readingSpeech(units[i + 2].text, voiceId)
-                .timeout(const Duration(seconds: 45))
+            ? _resolveSpeakUrl(
+                unit: units[i + 2],
+                voiceId: voiceId,
+                packUrls: packUrls,
+              )
             : null;
+        if (i + 3 < units.length) {
+          unawaited(
+            _resolveSpeakUrl(
+              unit: units[i + 3],
+              voiceId: voiceId,
+              packUrls: packUrls,
+            ),
+          );
+        }
         final String url = await urlFuture;
+        if (url.isEmpty) {
+          throw StateError('朗读暂不可用，请稍后重试');
+        }
         if (!mounted || generation != _continuousGeneration) return;
         final Completer<void> done = Completer<void>();
         _readingDone = done;
@@ -1202,7 +1343,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         bool finishing = false;
         final Duration endGrace = pronunciationEndGraceFor(unit.text);
         // media_kit often keeps completed=true across open(); ignore EOS until
-        // this sentence has actually started and advanced.
+        // this unit has actually started and advanced.
         void scheduleFinish() {
           if (done.isCompleted || finishing) return;
           if (!started || !sawProgress) return;
@@ -1274,7 +1415,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             await player.setRate(cloudRate);
           }
           await done.future.timeout(
-            const Duration(minutes: 3) + endGrace,
+            const Duration(minutes: 5) + endGrace,
           );
         } finally {
           if (identical(_readingDone, done)) _readingDone = null;
@@ -1284,11 +1425,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           await position.cancel();
         }
       }
-    } catch (_) {
+    } catch (error) {
       if (mounted && generation == _continuousGeneration) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('朗读暂不可用，请稍后重试')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(readingSpeechFailureMessage(error))),
+        );
       }
     } finally {
       if (identical(_readingAudio, player)) _readingAudio = null;

@@ -33,8 +33,8 @@ class CoachAnimationTimeline {
   /// five visemes makes every coach look like it is shaking.
   factory CoachAnimationTimeline.estimate(String text, Duration duration) {
     final int totalMs = duration.inMilliseconds.clamp(400, 20000);
-    // Longer beats for longer lines — fewer atlas cuts = less shake.
-    final int beatMs = text.trim().length > 80 ? 260 : 300;
+    // Slightly snappier beats so closed↔wide lips stay visible while speaking.
+    final int beatMs = text.trim().length > 80 ? 200 : 240;
     final List<CoachMouthCue> cues = <CoachMouthCue>[];
     int startMs = 0;
     bool open = true;

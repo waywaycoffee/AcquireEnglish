@@ -39,10 +39,10 @@ class CartoonCoachSprite extends StatelessWidget {
 
   int get frame {
     if (motion == CoachMotion.speaking) {
-      // Only closed/open — other mouth cells add little and can feel jumpy.
+      // Closed vs wide (cell 2) — clearer lips than closed/open (0/1).
       return mouth == CoachViseme.closed
           ? CoachViseme.closed.index
-          : CoachViseme.open.index;
+          : CoachViseme.wide.index;
     }
     if (motion == CoachMotion.thinking) return 7;
     if (motion == CoachMotion.encouraging) return 8;
