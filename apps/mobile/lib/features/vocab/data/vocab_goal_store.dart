@@ -8,6 +8,19 @@ import '../domain/vocab_goal.dart';
 
 const String kVocabGoalPrefsKey = 'vocab_knowledge_goal_id';
 
+/// Full illustrated lexicon (情景插画词书). Media blobs live on OSS under
+/// `media/misc/word_atlas/`; the App streams via MEDIA_PUBLIC_BASE.
+const String kIllustratedAtlasBookId = 'word_atlas';
+
+const List<String> kIllustratedAtlasCefrBookIds = <String>[
+  'word_atlas_a1',
+  'word_atlas_a2',
+  'word_atlas_b1',
+  'word_atlas_b2',
+  'word_atlas_c1',
+  'word_atlas_c2',
+];
+
 class VocabGoalNotifier extends Notifier<VocabGoal> {
   @override
   VocabGoal build() {
@@ -21,6 +34,8 @@ class VocabGoalNotifier extends Notifier<VocabGoal> {
       await Hive.box<String>('prefs').put(kVocabGoalPrefsKey, goal.id);
     }
     await ensureGoalBookDownloaded(goal);
+    // Companion art pack — does not replace the exam goal book.
+    await ensureIllustratedAtlasBookDownloaded();
   }
 
   /// Download exam core book when missing (progress card needs local words).
@@ -33,11 +48,50 @@ class VocabGoalNotifier extends Notifier<VocabGoal> {
       final SyllabusBook book = await ref
           .read(acquireApiClientProvider)
           .downloadSyllabusBook(g.syllabusBookId);
-      return ref.read(syllabusBooksProvider.notifier).saveImportedBook(
+      return await ref.read(syllabusBooksProvider.notifier).saveImportedBook(
             book.copyWith(builtin: false),
           );
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Ensure the illustrated companion lexicon is on device for word-card art.
+  ///
+  /// Keeps the user's active exam book (e.g. 高考) unchanged; only installs
+  /// `word_atlas` (or CEFR slices) so lemma → image lookup works.
+  Future<SyllabusBook?> ensureIllustratedAtlasBookDownloaded() async {
+    final SyllabusBooksNotifier shelf = ref.read(syllabusBooksProvider.notifier);
+    final SyllabusBooksState books = ref.read(syllabusBooksProvider);
+    final SyllabusBook? full = books.bookById(kIllustratedAtlasBookId);
+    if (full != null && full.words.isNotEmpty) {
+      return full;
+    }
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    try {
+      final SyllabusBook book = await api.downloadSyllabusBook(
+        kIllustratedAtlasBookId,
+        receiveTimeout: const Duration(seconds: 120),
+      );
+      return await shelf.saveImportedBook(book.copyWith(builtin: false));
+    } catch (_) {
+      // Fall back to CEFR packs so partial art still lands.
+      SyllabusBook? last;
+      for (final String id in kIllustratedAtlasCefrBookIds) {
+        if (books.bookById(id) != null) continue;
+        try {
+          final SyllabusBook part = await api.downloadSyllabusBook(
+            id,
+            receiveTimeout: const Duration(seconds: 90),
+          );
+          last = await shelf.saveImportedBook(part.copyWith(builtin: false));
+        } catch (_) {
+          continue;
+        }
+      }
+      return last ?? ref.read(syllabusBooksProvider).bookById(
+            kIllustratedAtlasBookId,
+          );
     }
   }
 }

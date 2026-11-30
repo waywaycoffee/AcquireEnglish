@@ -38,7 +38,10 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
     _tab = widget.initialTab.clamp(0, 2);
     _listFilter = widget.initialListFilter;
     Future<void>.microtask(() async {
-      await ref.read(vocabGoalProvider.notifier).ensureGoalBookDownloaded();
+      final VocabGoalNotifier goals = ref.read(vocabGoalProvider.notifier);
+      await goals.ensureGoalBookDownloaded();
+      // Install companion 情景插画词书 for card art (OSS-backed media).
+      await goals.ensureIllustratedAtlasBookDownloaded();
       if (mounted) setState(() {});
     });
   }

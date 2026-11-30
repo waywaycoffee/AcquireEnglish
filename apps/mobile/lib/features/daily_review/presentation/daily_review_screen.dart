@@ -47,6 +47,7 @@ import '../../reading/data/reading_gloss.dart';
 import '../../words/presentation/learner_level_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
+import '../../vocab/data/vocab_goal_store.dart';
 import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
 import '../../words/presentation/widgets/atlas/atlas_listen_pick.dart';
 import '../../words/presentation/widgets/atlas/atlas_picture_cloze.dart';
@@ -183,6 +184,10 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       if (widget.session) {
         unawaited(review.drainEncounterSoftCredits());
       }
+      // Companion illustrated lexicon for card art (does not change active book).
+      unawaited(
+        ref.read(vocabGoalProvider.notifier).ensureIllustratedAtlasBookDownloaded(),
+      );
     });
     _activeTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted &&

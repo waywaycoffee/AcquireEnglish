@@ -3528,9 +3528,19 @@ class AcquireApiClient {
     return ServerSyllabusCatalog.empty;
   }
 
-  Future<SyllabusBook> downloadSyllabusBook(String bookId) async {
+  Future<SyllabusBook> downloadSyllabusBook(
+    String bookId, {
+    Duration? receiveTimeout,
+  }) async {
     final Response<dynamic> response = await _dio.get(
       Endpoints.syllabusBook(bookId),
+      options: Options(
+        // Illustrated atlas books are multi‑MB JSON.
+        receiveTimeout: receiveTimeout ??
+            (bookId.startsWith('word_atlas')
+                ? const Duration(seconds: 120)
+                : const Duration(seconds: 45)),
+      ),
     );
     final Object? data = response.data;
     final Map<String, dynamic> json;
