@@ -13,10 +13,16 @@ int libraryCourseDurationMinutes(LibraryCourseData course) {
   return total;
 }
 
-String libraryWatchPlanRoute(String watchUrl) => Uri(
-      path: '/library',
-      queryParameters: <String, String>{'watchUrl': watchUrl.trim()},
-    ).toString();
+String libraryWatchPlanRoute(String watchUrl, {String? coverUrl}) {
+  final String cover = (coverUrl ?? '').trim();
+  return Uri(
+    path: '/library',
+    queryParameters: <String, String>{
+      'watchUrl': watchUrl.trim(),
+      if (cover.isNotEmpty) 'coverUrl': cover,
+    },
+  ).toString();
+}
 
 String libraryCoursePlanRoute(String courseId) => Uri(
       path: '/library',

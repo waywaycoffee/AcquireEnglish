@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Approved Pencil 「复习」方向：深炭底 + 亮石灰强调（R01–R07）。
+/// 「复习」方向：深炭底 + 珊瑚红强调（与首页设计稿一致）。
 abstract final class ReviewRecallTheme {
   static const Color bg = Color(0xFF1A1B1E);
   static const Color card = Color(0xFF25262B);
   static const Color cardOlive = Color(0xFF2A3324);
   static const Color cardDanger = Color(0xFF2C2222);
-  static const Color lime = Color(0xFF6EC207);
-  static const Color limeMuted = Color(0xFF4F8A12);
+  static const Color lime = Color(0xFFF26D5B);
+  static const Color limeMuted = Color(0xFFC45A4B);
   static const Color textPrimary = Color(0xFFF4F5F7);
   static const Color textSecondary = Color(0xFF9AA0AE);
   static const Color textMuted = Color(0xFF6F7585);
@@ -19,7 +19,7 @@ abstract final class ReviewRecallTheme {
 
   static ButtonStyle get primaryButton => FilledButton.styleFrom(
         backgroundColor: lime,
-        foregroundColor: const Color(0xFF102000),
+        foregroundColor: Colors.white,
         disabledBackgroundColor: const Color(0xFF3A3D45),
         disabledForegroundColor: textMuted,
         minimumSize: const Size(0, 52),

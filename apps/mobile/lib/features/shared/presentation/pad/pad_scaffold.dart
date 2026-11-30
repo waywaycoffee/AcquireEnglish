@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../ear_grind/data/ear_grind_controller.dart';
+import '../../../ear_grind/presentation/widgets/ear_grind_floating_cd.dart';
 import '../../../navigation/presentation/app_nav_rail.dart';
 import '../../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
@@ -102,9 +104,11 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       ),
     );
 
+    final bool earGrindActive =
+        ref.watch(earGrindProvider.select((EarGrindState s) => s.session != null));
     final Widget scaffold = Scaffold(
       backgroundColor: scaffoldColor,
-      floatingActionButton: widget.showContinueLearning
+      floatingActionButton: widget.showContinueLearning && !earGrindActive
           ? const ContinueLearningButton()
           : null,
       body: SafeArea(
@@ -126,14 +130,15 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       ),
     );
 
-    if (!tourActive) {
-      return scaffold;
-    }
-
-    return Stack(
+    final Widget withCd = Stack(
       fit: StackFit.expand,
-      children: <Widget>[scaffold, const FeatureTourOverlay()],
+      children: <Widget>[
+        scaffold,
+        const EarGrindFloatingCd(),
+        if (tourActive) const FeatureTourOverlay(),
+      ],
     );
+    return withCd;
   }
 }
 

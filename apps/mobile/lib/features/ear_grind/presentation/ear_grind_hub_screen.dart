@@ -49,8 +49,9 @@ class EarGrindHubScreen extends ConsumerWidget {
                     !mediaPath.toLowerCase().endsWith('.m3u8')),
           ),
         );
+    // Prefer shell floating CD over full-screen player.
     if (context.mounted) {
-      context.push('/ear-grind/play');
+      context.go('/home');
     }
   }
 

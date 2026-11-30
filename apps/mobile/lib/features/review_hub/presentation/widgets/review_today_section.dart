@@ -102,21 +102,6 @@ class ReviewTodaySection extends ConsumerWidget {
     final String activeBookTitle =
         ref.watch(syllabusBooksProvider).activeBook?.title ?? '';
 
-    final String headline = empty
-        ? '先背词，再来复习'
-        : done
-            ? '今天暂时没有待复习内容'
-            : '把学过的，真正记住';
-    final String subtitle = empty
-        ? '去词书架选一本词书，开始学新词。'
-        : done
-            ? (plan.nextDue == null
-                ? '可以自由练习已学内容，或去词书架继续背新词。'
-                : '下次待复习：${_formatNextDue(plan.nextDue!, now)}。')
-            : activeBookTitle.isEmpty
-                ? '有待复习内容，也可以去词书架学新词。'
-                : '先完成待复习内容。学新词请点词书「$activeBookTitle」封面继续背。';
-
     final String ctaLabel = empty
         ? '去词书架背新词'
         : done
@@ -144,25 +129,6 @@ class ReviewTodaySection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          headline,
-          style: const TextStyle(
-            fontSize: 28,
-            height: 1.25,
-            fontWeight: FontWeight.w900,
-            color: ReviewRecallTheme.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          subtitle,
-          style: const TextStyle(
-            fontSize: 15,
-            height: 1.55,
-            color: ReviewRecallTheme.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 22),
         if (empty)
           ReviewBoundaryCard(
             kind: ReviewBoundaryKind.empty,
@@ -191,29 +157,29 @@ class ReviewTodaySection extends ConsumerWidget {
             minutes: minutes,
             ctaLabel: ctaLabel,
             onCta: onCta,
-            footer: '先回忆，再核对答案。每条评分后立即保存。',
+            footer: '先回忆，再核对；评分立即保存',
           ),
         const SizedBox(height: 14),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: <Widget>[
-            Expanded(
-              child: _StatChip(
-                value: '$wordFavorites',
-                label: '收藏单词',
+            _KindChip(
+              label: '单词 $wordFavorites',
+              onTap: () => context.push(
+                '${SGRoute.reviewSession.route}?due=1&kind=word',
               ),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _StatChip(
-                value: '$phraseFavorites',
-                label: '收藏短语',
+            _KindChip(
+              label: '短语 $phraseFavorites',
+              onTap: () => context.push(
+                '${SGRoute.reviewSession.route}?due=1&kind=phrase',
               ),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _StatChip(
-                value: '$sentenceCount',
-                label: '收藏句子',
+            _KindChip(
+              label: '句子 $sentenceCount',
+              onTap: () => context.push(
+                '${SGRoute.reviewSession.route}?due=1&kind=pattern',
               ),
             ),
           ],
@@ -283,13 +249,6 @@ class ReviewTodaySection extends ConsumerWidget {
     return out;
   }
 
-  static String _formatNextDue(DateTime due, DateTime now) {
-    final DateTime local = due.toLocal();
-    final String hm =
-        '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
-    if (reviewDayKey(due) == reviewDayKey(now)) return '今天 $hm';
-    return '${local.month}月${local.day}日 $hm';
-  }
 }
 
 class _PreviewItem {
@@ -325,9 +284,7 @@ class _TodayPlanCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       decoration: BoxDecoration(
-        color: empty || done
-            ? ReviewRecallTheme.card
-            : ReviewRecallTheme.cardOlive,
+        color: ReviewRecallTheme.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: ReviewRecallTheme.border.withValues(alpha: 0.55)),
       ),
@@ -336,42 +293,42 @@ class _TodayPlanCard extends StatelessWidget {
         children: <Widget>[
           Text(
             empty
-                ? 'EMPTY / 还没有内容'
+                ? '先背词，再来复习'
                 : done
-                    ? 'TODAY / 今日已清'
-                    : 'TODAY / 今日计划',
+                    ? '今天暂时没有待复习内容'
+                    : '把学过的，真正记住',
             style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.4,
-              color: ReviewRecallTheme.lime,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            empty
-                ? '从一段好内容开始收藏'
-                : done
-                    ? '暂无待复习 · 可自由练习'
-                    : '$due 条待复习 · $newCount 条可新学',
-            style: const TextStyle(
-              fontSize: 24,
+              fontSize: 22,
               height: 1.25,
               fontWeight: FontWeight.w900,
               color: ReviewRecallTheme.textPrimary,
             ),
           ),
+          const SizedBox(height: 8),
+          Text(
+            empty
+                ? '去词书架选一本词书，开始学新词。'
+                : done
+                    ? '可以自由练习已学内容'
+                    : '今天优先巩固到期内容',
+            style: const TextStyle(
+              fontSize: 14,
+              height: 1.45,
+              color: ReviewRecallTheme.textSecondary,
+            ),
+          ),
           if (!empty && !done) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Text(
-              '约 $minutes 分钟 · 可随时暂停',
+              '$due 条到期 · 约 $minutes 分钟',
               style: const TextStyle(
                 fontSize: 14,
-                color: ReviewRecallTheme.textSecondary,
+                fontWeight: FontWeight.w800,
+                color: ReviewRecallTheme.lime,
               ),
             ),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             child: FilledButton(
@@ -395,41 +352,31 @@ class _TodayPlanCard extends StatelessWidget {
   }
 }
 
-class _StatChip extends StatelessWidget {
-  const _StatChip({required this.value, required this.label});
+class _KindChip extends StatelessWidget {
+  const _KindChip({required this.label, this.onTap});
 
-  final String value;
   final String label;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      decoration: BoxDecoration(
-        color: ReviewRecallTheme.card,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-              color: ReviewRecallTheme.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
+    return Material(
+      color: ReviewRecallTheme.card,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Text(
             label,
             style: const TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: ReviewRecallTheme.textSecondary,
+              fontWeight: FontWeight.w700,
+              color: ReviewRecallTheme.textPrimary,
             ),
           ),
-        ],
+        ),
       ),
     );
   }
