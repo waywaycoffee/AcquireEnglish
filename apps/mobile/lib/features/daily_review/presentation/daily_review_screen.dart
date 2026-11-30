@@ -60,6 +60,7 @@ import '../../word_guard/presentation/word_guard_bag_sheet.dart';
 import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../micro_review/presentation/micro_review_controller.dart';
 import '../data/missed_review_book.dart';
+import '../data/new_word_session_draft.dart';
 import '../data/review_session_draft.dart';
 import '../data/word_encounter_store.dart';
 import '../domain/cloze_sentence.dart';
@@ -774,18 +775,51 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       }
       final Set<String> waiting = plan.waiting.map((record) => record.key).toSet();
       final Set<String> seenWords = <String>{};
-      _newWordBatch ??= sources
-          .where((source) =>
-              source.kind == ReviewKind.word &&
-              waiting.contains(source.key) &&
-              (source.cardType == null || source.cardType == 'recognize') &&
-              seenWords.add(source.question.trim().toLowerCase()))
-          .take(plan.newAvailable)
-          .toList(growable: false);
+      final NewWordSessionDraft? newWordDraft = NewWordSessionDraftStore(
+        account: ref.read(studyAccountProvider),
+      ).load(now);
+      _newWordBatch ??= () {
+        final List<ReviewSource> candidates = sources
+            .where((source) =>
+                source.kind == ReviewKind.word &&
+                waiting.contains(source.key) &&
+                (source.cardType == null || source.cardType == 'recognize') &&
+                seenWords.add(source.question.trim().toLowerCase()))
+            .toList(growable: false);
+        if (newWordDraft != null && newWordDraft.wordKeys.isNotEmpty) {
+          final Map<String, ReviewSource> byKey = <String, ReviewSource>{
+            for (final ReviewSource s in candidates) s.key: s,
+          };
+          final List<ReviewSource> restored = <ReviewSource>[
+            for (final String key in newWordDraft.wordKeys)
+              if (byKey.containsKey(key)) byKey[key]!,
+          ];
+          if (restored.length == newWordDraft.wordKeys.length &&
+              restored.isNotEmpty) {
+            return restored;
+          }
+        }
+        return candidates.take(plan.newAvailable).toList(growable: false);
+      }();
       if (_newWordBatch!.isNotEmpty) {
+        NewWordSessionDraft? draftForSession;
+        if (newWordDraft != null &&
+            newWordDraft.wordKeys.length == _newWordBatch!.length) {
+          bool same = true;
+          for (int i = 0; i < _newWordBatch!.length; i++) {
+            if (_newWordBatch![i].key != newWordDraft.wordKeys[i]) {
+              same = false;
+              break;
+            }
+          }
+          if (same) draftForSession = newWordDraft;
+        }
         return NewWordSession(
-          key: ValueKey(ref.read(studyAccountProvider)),
+          key: ValueKey(
+            '${ref.read(studyAccountProvider)}:${_newWordBatch!.map((ReviewSource w) => w.key).join('|')}',
+          ),
           words: _newWordBatch!,
+          initialDraft: draftForSession,
         );
       }
     }

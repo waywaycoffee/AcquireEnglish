@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_review_settings.dart';
 import 'word_review_settings_provider.dart';
 
@@ -9,7 +10,7 @@ Future<void> showWordReviewSettingsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF1A2332),
+    backgroundColor: AppDesignTokens.appWhite,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -64,28 +65,30 @@ class WordReviewSettingsSheet extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               '让计划适合你',
               style: TextStyle(
-                color: Colors.white,
+                color: AppDesignTokens.textPrimary,
                 fontSize: 20,
                 fontWeight: FontWeight.w900,
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
+            Text(
               '点选即生效，无需保存。',
-              style: TextStyle(color: Color(0xFF94A3B8), height: 1.4),
+              style: TextStyle(color: AppDesignTokens.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 18),
             _WordRecallOptions(settings: settings),
             const SizedBox(height: 8),
+            _NewWordPipelineOptions(settings: settings),
+            const SizedBox(height: 8),
             _WordModeOptions(settings: settings),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               '每日新学',
               style: TextStyle(
-                color: Colors.white,
+                color: AppDesignTokens.textPrimary,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -181,34 +184,85 @@ class _WordRecallOptions extends ConsumerWidget {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text(
+          title: Text(
             '自动显示词根拆解',
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: AppDesignTokens.textPrimary),
           ),
-          subtitle: const Text(
+          subtitle: Text(
             '背词 / 查词 / 词卡里展示构词与同根词；可关闭',
-            style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+            style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 12),
           ),
           value: settings.showWordRoots,
-          activeThumbColor: const Color(0xFF22C55E),
+          activeThumbColor: AppDesignTokens.brandGreen,
           onChanged: (bool value) => notifier.update(
             settings.copyWith(showWordRoots: value),
           ),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text(
+          title: Text(
             '认记后强制拼写门禁',
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: AppDesignTokens.textPrimary),
           ),
-          subtitle: const Text(
+          subtitle: Text(
             '未开启「拼写」关卡时生效；开启拼写关卡后由关卡本身计分',
-            style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+            style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 12),
           ),
           value: settings.requireSpelling,
+          activeThumbColor: AppDesignTokens.brandGreen,
           onChanged: (bool value) =>
               notifier.update(settings.copyWith(requireSpelling: value)),
         ),
+      ],
+    );
+  }
+}
+
+class _NewWordPipelineOptions extends ConsumerWidget {
+  const _NewWordPipelineOptions({required this.settings});
+
+  final WordReviewSettings settings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final WordReviewSettingsNotifier notifier = ref.read(
+      wordReviewSettingsProvider.notifier,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          '新学五步（刷选拼句扩）',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '关闭后，今日新学将跳过该步骤；至少保留一步。',
+          style: TextStyle(
+            color: AppDesignTokens.textSecondary,
+            fontSize: 12,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 6),
+        for (final NewWordPipelineStep step in NewWordPipelineStep.values)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              '${step.label} · ${step.hint}',
+              style: TextStyle(color: AppDesignTokens.textPrimary),
+            ),
+            value: settings.isNewWordStepEnabled(step),
+            activeThumbColor: AppDesignTokens.brandGreen,
+            onChanged: (settings.enabledNewWordSteps.length <= 1 &&
+                    settings.isNewWordStepEnabled(step))
+                ? null
+                : (bool value) =>
+                    notifier.setNewWordStepEnabled(step, enabled: value),
+          ),
       ],
     );
   }
@@ -227,20 +281,30 @@ class _WordModeOptions extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const Text(
-          '练习关卡',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+        Text(
+          '复习练习关卡',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 6),
         for (final WordPracticeMode mode in WordPracticeMode.values)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(mode.label, style: const TextStyle(color: Colors.white)),
+            title: Text(
+              mode.label,
+              style: TextStyle(color: AppDesignTokens.textPrimary),
+            ),
             subtitle: Text(
               mode.hint,
-              style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+              ),
             ),
             value: settings.isEnabled(mode),
+            activeThumbColor: AppDesignTokens.brandGreen,
             onChanged: mode == WordPracticeMode.recognize
                 ? null
                 : (bool value) =>

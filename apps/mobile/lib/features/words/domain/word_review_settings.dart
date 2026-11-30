@@ -60,6 +60,58 @@ extension WordPracticeModeX on WordPracticeMode {
 
 enum WordRecallStyle { flashcard, multipleChoice }
 
+/// Pipeline steps inside 「今日新学」NewWordSession (刷→选→拼→句→扩).
+enum NewWordPipelineStep {
+  browse,
+  select,
+  spell,
+  sentence,
+  expand,
+}
+
+extension NewWordPipelineStepX on NewWordPipelineStep {
+  String get label => switch (this) {
+        NewWordPipelineStep.browse => '刷',
+        NewWordPipelineStep.select => '选',
+        NewWordPipelineStep.spell => '拼',
+        NewWordPipelineStep.sentence => '句',
+        NewWordPipelineStep.expand => '扩',
+      };
+
+  String get hint => switch (this) {
+        NewWordPipelineStep.browse => '浏览词卡，熟悉形音义',
+        NewWordPipelineStep.select => '释义四选一，巩固词义',
+        NewWordPipelineStep.spell => '横线填空拼写',
+        NewWordPipelineStep.sentence => '原句挖空 / 跟读',
+        NewWordPipelineStep.expand => '词根词缀扩展',
+      };
+
+  /// Absolute stage index used by [NewWordSession].
+  int get stageIndex => index;
+
+  static NewWordPipelineStep? tryParse(String? raw) {
+    switch (raw) {
+      case 'browse':
+      case '刷':
+        return NewWordPipelineStep.browse;
+      case 'select':
+      case '选':
+        return NewWordPipelineStep.select;
+      case 'spell':
+      case '拼':
+        return NewWordPipelineStep.spell;
+      case 'sentence':
+      case '句':
+        return NewWordPipelineStep.sentence;
+      case 'expand':
+      case '扩':
+        return NewWordPipelineStep.expand;
+      default:
+        return null;
+    }
+  }
+}
+
 class WordReviewSettings {
   const WordReviewSettings({
     this.recallStyle = WordRecallStyle.flashcard,
@@ -70,6 +122,13 @@ class WordReviewSettings {
     this.enabledModes = const <WordPracticeMode>[
       WordPracticeMode.recognize,
       WordPracticeMode.listen,
+    ],
+    this.enabledNewWordSteps = const <NewWordPipelineStep>[
+      NewWordPipelineStep.browse,
+      NewWordPipelineStep.select,
+      NewWordPipelineStep.spell,
+      NewWordPipelineStep.sentence,
+      NewWordPipelineStep.expand,
     ],
   });
 
@@ -82,6 +141,9 @@ class WordReviewSettings {
   final bool showWordRoots;
   final List<WordPracticeMode> enabledModes;
 
+  /// Which 刷选拼句扩 steps run in the new-word pipeline.
+  final List<NewWordPipelineStep> enabledNewWordSteps;
+
   static const WordReviewSettings defaults = WordReviewSettings();
 
   List<WordPracticeMode> get orderedModes {
@@ -91,6 +153,14 @@ class WordReviewSettings {
 
   bool isEnabled(WordPracticeMode mode) => enabledModes.contains(mode);
 
+  bool isNewWordStepEnabled(NewWordPipelineStep step) =>
+      enabledNewWordSteps.contains(step);
+
+  /// Absolute stage indexes (0..4) still enabled, in pipeline order.
+  List<int> get enabledNewWordStageIndexes => enabledNewWordSteps
+      .map((NewWordPipelineStep s) => s.stageIndex)
+      .toList(growable: false);
+
   WordReviewSettings copyWith({
     WordRecallStyle? recallStyle,
     bool? requireSpelling,
@@ -98,8 +168,11 @@ class WordReviewSettings {
     int? dailyReviewLimit,
     bool? showWordRoots,
     List<WordPracticeMode>? enabledModes,
+    List<NewWordPipelineStep>? enabledNewWordSteps,
   }) {
     final List<WordPracticeMode> modes = enabledModes ?? this.enabledModes;
+    final List<NewWordPipelineStep> steps =
+        enabledNewWordSteps ?? this.enabledNewWordSteps;
     return WordReviewSettings(
       recallStyle: recallStyle ?? this.recallStyle,
       requireSpelling: requireSpelling ?? this.requireSpelling,
@@ -112,6 +185,11 @@ class WordReviewSettings {
       enabledModes: modes.isEmpty
           ? const <WordPracticeMode>[WordPracticeMode.recognize]
           : List<WordPracticeMode>.unmodifiable(modes),
+      enabledNewWordSteps: steps.isEmpty
+          ? const <NewWordPipelineStep>[NewWordPipelineStep.browse]
+          : List<NewWordPipelineStep>.unmodifiable(
+              NewWordPipelineStep.values.where(steps.contains),
+            ),
     );
   }
 
@@ -122,6 +200,8 @@ class WordReviewSettings {
     'dailyReviewLimit': dailyReviewLimit,
     'showWordRoots': showWordRoots,
     'enabledModes': enabledModes.map((WordPracticeMode m) => m.name).toList(),
+    'enabledNewWordSteps':
+        enabledNewWordSteps.map((NewWordPipelineStep s) => s.name).toList(),
   };
 
   factory WordReviewSettings.fromJson(Map<String, dynamic> json) {
@@ -132,6 +212,17 @@ class WordReviewSettings {
         final WordPracticeMode? mode = WordPracticeModeX.tryParse('$item');
         if (mode != null && !modes.contains(mode)) {
           modes.add(mode);
+        }
+      }
+    }
+    final List<NewWordPipelineStep> steps = <NewWordPipelineStep>[];
+    final Object? rawSteps = json['enabledNewWordSteps'];
+    if (rawSteps is List) {
+      for (final Object? item in rawSteps) {
+        final NewWordPipelineStep? step =
+            NewWordPipelineStepX.tryParse('$item');
+        if (step != null && !steps.contains(step)) {
+          steps.add(step);
         }
       }
     }
@@ -146,6 +237,9 @@ class WordReviewSettings {
       enabledModes: modes.isEmpty
           ? WordReviewSettings.defaults.enabledModes
           : modes,
+      enabledNewWordSteps: steps.isEmpty
+          ? WordReviewSettings.defaults.enabledNewWordSteps
+          : steps,
     );
   }
 }

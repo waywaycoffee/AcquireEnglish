@@ -73,6 +73,28 @@ class WordReviewSettingsNotifier extends Notifier<WordReviewSettings> {
       ),
     );
   }
+
+  Future<void> setNewWordStepEnabled(
+    NewWordPipelineStep step, {
+    required bool enabled,
+  }) {
+    final Set<NewWordPipelineStep> next = state.enabledNewWordSteps.toSet();
+    if (enabled) {
+      next.add(step);
+    } else {
+      next.remove(step);
+    }
+    if (next.isEmpty) {
+      next.add(NewWordPipelineStep.browse);
+    }
+    return _persist(
+      state.copyWith(
+        enabledNewWordSteps: NewWordPipelineStep.values
+            .where(next.contains)
+            .toList(growable: false),
+      ),
+    );
+  }
 }
 
 final NotifierProvider<WordReviewSettingsNotifier, WordReviewSettings>

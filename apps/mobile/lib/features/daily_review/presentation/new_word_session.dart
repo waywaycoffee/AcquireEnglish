@@ -17,23 +17,26 @@ import '../../shared/domain/word_lookup_entry.dart';
 import '../../words/domain/word_morphology.dart';
 import '../../words/presentation/word_clip_launch.dart';
 import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
+import '../../authentication/presentation/account_storage.dart';
+import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
+import '../data/new_word_session_draft.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
 import 'review_spelling_screen.dart';
 import 'widgets/rich_word_card_panel.dart';
 
 class NewWordSession extends ConsumerStatefulWidget {
-  const NewWordSession({required this.words, super.key});
+  const NewWordSession({required this.words, this.initialDraft, super.key});
 
   final List<ReviewSource> words;
+  final NewWordSessionDraft? initialDraft;
 
   @override
   ConsumerState<NewWordSession> createState() => _NewWordSessionState();
 }
 
 class _NewWordSessionState extends ConsumerState<NewWordSession> {
-  static const List<String> stages = <String>['刷', '选', '拼', '句', '扩'];
   static const List<String> spareMeanings = <String>[
     '安排会议',
     '解释原因',
@@ -47,6 +50,9 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   late final List<ReviewSource> words = List<ReviewSource>.of(widget.words);
   late final WordPronunciationService speech = ref.read(
     wordPronunciationServiceProvider,
+  );
+  late final NewWordSessionDraftStore _draftStore = NewWordSessionDraftStore(
+    account: ref.read(studyAccountProvider),
   );
   final Map<String, Future<WordLookupEntry>> lookups = {};
   final Set<String> saved = {};
@@ -66,19 +72,43 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   List<PronunciationPhoneResult>? phones;
   String? feedback;
   bool _speaking = false;
+  bool _restored = false;
   late final PageController _browsePage = PageController();
 
-  ReviewSource get word => words[index];
+  ReviewSource get word => words[index.clamp(0, words.length - 1)];
+
+  List<int> get _enabledStages =>
+      ref.read(wordReviewSettingsProvider).enabledNewWordStageIndexes;
+
+  List<String> get _stageLabels => _enabledStages
+      .map((int i) => NewWordPipelineStep.values[i].label)
+      .toList(growable: false);
+
+  int get _routeIndex {
+    final List<int> enabled = _enabledStages;
+    final int at = enabled.indexOf(stage);
+    if (at >= 0) return at;
+    for (int i = 0; i < enabled.length; i++) {
+      if (enabled[i] > stage) return i;
+    }
+    return enabled.isEmpty ? 0 : enabled.length - 1;
+  }
 
   @override
   void initState() {
     super.initState();
+    _restoreProgress();
     // Prefetch first few lookups so the 刷 PageView is not jammed on first paint.
     for (int i = 0; i < words.length && i < 3; i++) {
       unawaited(_lookup(words[i].question));
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(_play(word.question));
+      if (!mounted) return;
+      if (stage == 0 && index > 0 && _browsePage.hasClients) {
+        _browsePage.jumpToPage(index);
+      }
+      unawaited(_play(word.question));
+      unawaited(_persistProgress());
     });
   }
 
@@ -87,6 +117,88 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     _browsePage.dispose();
     unawaited(speech.stop());
     super.dispose();
+  }
+
+  void _restoreProgress() {
+    final NewWordSessionDraft? draft = widget.initialDraft;
+    if (draft == null || draft.wordKeys.isEmpty) {
+      stage = _firstEnabledStage();
+      return;
+    }
+    final List<String> keys = words.map((ReviewSource w) => w.key).toList();
+    if (keys.length != draft.wordKeys.length) {
+      stage = _firstEnabledStage();
+      return;
+    }
+    for (int i = 0; i < keys.length; i++) {
+      if (keys[i] != draft.wordKeys[i]) {
+        stage = _firstEnabledStage();
+        return;
+      }
+    }
+    _restored = true;
+    stage = draft.stage;
+    index = draft.index.clamp(0, words.length - 1);
+    round = draft.round.clamp(0, 1);
+    deferred.addAll(draft.deferred);
+    mistakes.addAll(draft.mistakes);
+    saved.addAll(draft.saved);
+    phonicsOpen = draft.phonicsOpen;
+    sentenceIndex = draft.sentenceIndex;
+    sentenceFilled = draft.sentenceFilled;
+    complete = draft.complete;
+    _normalizeStageToEnabled();
+  }
+
+  int _firstEnabledStage() {
+    final List<int> enabled = _enabledStages;
+    return enabled.isEmpty ? 0 : enabled.first;
+  }
+
+  void _normalizeStageToEnabled() {
+    if (complete || stage >= 5) return;
+    final List<int> enabled = _enabledStages;
+    if (enabled.isEmpty) {
+      stage = 5;
+      return;
+    }
+    if (enabled.contains(stage)) return;
+    final int next = enabled.firstWhere(
+      (int s) => s > stage,
+      orElse: () => 5,
+    );
+    stage = next;
+    index = 0;
+    round = 0;
+    phonicsOpen = false;
+  }
+
+  Future<void> _persistProgress() async {
+    if (complete) {
+      await _draftStore.clear();
+      return;
+    }
+    await _draftStore.save(
+      NewWordSessionDraft(
+        wordKeys: words.map((ReviewSource w) => w.key).toList(growable: false),
+        stage: stage,
+        index: index,
+        round: round,
+        updatedAt: DateTime.now(),
+        deferred: Set<String>.of(deferred),
+        mistakes: Set<String>.of(mistakes),
+        saved: Set<String>.of(saved),
+        phonicsOpen: phonicsOpen,
+        sentenceIndex: sentenceIndex,
+        sentenceFilled: sentenceFilled,
+        complete: complete,
+      ),
+    );
+  }
+
+  void _setProgress(VoidCallback mutate) {
+    setState(mutate);
+    unawaited(_persistProgress());
   }
 
   Future<void> _goBrowsePage(int page) async {
@@ -123,7 +235,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   );
 
   void _advance() {
-    setState(() {
+    _setProgress(() {
       feedback = null;
       phonicsOpen = false;
       phones = null;
@@ -134,11 +246,18 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       index = 0;
       if (stage == 1 && round == 0) {
         round = 1;
+        return;
+      }
+      final List<int> enabled = _enabledStages;
+      final int at = enabled.indexOf(stage);
+      if (at >= 0 && at + 1 < enabled.length) {
+        stage = enabled[at + 1];
+        round = 0;
       } else {
-        stage++;
+        stage = 5;
       }
     });
-    if (stage < stages.length && !deferred.contains(word.key)) {
+    if (stage < 5 && !deferred.contains(word.key)) {
       unawaited(_play(word.question));
     } else {
       unawaited(speech.stop());
@@ -276,7 +395,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       ),
     );
     if (!mounted || result == null) return;
-    setState(() {
+    _setProgress(() {
       phonicsOpen = result.rating != fsrs.Rating.again;
       if (result.hadMistake) mistakes.add(word.key);
     });
@@ -311,7 +430,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             );
         saved.add(source.key);
       }
-      if (mounted) setState(() => complete = true);
+      if (mounted) {
+        setState(() => complete = true);
+        unawaited(_draftStore.clear());
+      }
     } catch (_) {
       if (mounted) setState(() => feedback = '部分进度未保存，请重试。');
     } finally {
@@ -321,19 +443,54 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
 
   @override
   Widget build(BuildContext context) {
+    final List<String> labels = _stageLabels;
+    final int routeIndex = _routeIndex;
+    // Keep stage aligned if user toggled steps mid-session.
+    if (!complete && stage < 5 && !_enabledStages.contains(stage)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _setProgress(_normalizeStageToEnabled);
+      });
+    }
     return Column(
       children: <Widget>[
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
           child: _StageRouteBar(
-            stages: stages,
-            current: stage,
-            complete: complete,
+            stages: labels,
+            current: routeIndex,
+            complete: complete || stage >= 5,
           ),
         ),
+        if (_restored)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              '已恢复上次进度',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.brandGreen,
+              ),
+            ),
+          ),
         Expanded(
-          child: complete
-              ? Center(child: Text('今日新学完成 · ${saved.length} 个词'))
+          child: complete || stage >= 5
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text('今日新学完成 · ${saved.length} 个词'),
+                      if (!complete) ...<Widget>[
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          onPressed: busy ? null : _finish,
+                          child: const Text('完成并保存'),
+                        ),
+                      ],
+                    ],
+                  ),
+                )
               : stage == 0
               ? Column(
                   children: <Widget>[
@@ -344,7 +501,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
                         itemCount: words.length,
                         allowImplicitScrolling: true,
                         onPageChanged: (int page) {
-                          setState(() => index = page);
+                          _setProgress(() => index = page);
                           unawaited(_play(words[page].question));
                           if (page + 1 < words.length) {
                             unawaited(_lookup(words[page + 1].question));
@@ -380,18 +537,11 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
                   key: ValueKey((stage, index, round, sentenceIndex)),
                   padding: const EdgeInsets.all(20),
                   children: [
-                    if (stage < stages.length)
-                      Text('${index + 1} / ${words.length}'),
-                    if (stage < 5)
-                      FutureBuilder<WordLookupEntry>(
-                        future: _lookup(word.question),
-                        builder: (_, snapshot) => _exercise(snapshot.data),
-                      ),
-                    if (stage >= 5)
-                      FilledButton(
-                        onPressed: busy ? null : _finish,
-                        child: const Text('完成并保存'),
-                      ),
+                    Text('${index + 1} / ${words.length}'),
+                    FutureBuilder<WordLookupEntry>(
+                      future: _lookup(word.question),
+                      builder: (_, snapshot) => _exercise(snapshot.data),
+                    ),
                     if (feedback case final String message) Text(message),
                   ],
                 ),
