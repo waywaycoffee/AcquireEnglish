@@ -80,6 +80,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     '给我举个例子',
   ];
   bool _voiceDialogue = true;
+  /// `cn_teacher` | `native_teacher`
+  String _tutorVoiceStyle = 'cn_teacher';
   bool _captionsExpanded = false;
   bool _holdPressed = false;
   bool _recording = false;
@@ -240,6 +242,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         timedMediaId: _timedMediaId,
         timeSeconds: _timeSeconds,
         withTts: _voiceDialogue,
+        tutorVoiceStyle: _tutorVoiceStyle,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
       final String sid = '${res['session_id'] ?? ''}'.trim();
@@ -270,9 +273,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _quickReplies = followups;
         _busy = false;
       });
+      final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
       final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
-      if (_voiceDialogue && audioUrl.isNotEmpty) {
-        await _playTutorReply(audioUrl);
+      if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
+        await _playTutorReply(audioBase64: audioB64, audioUrl: audioUrl);
       }
     } catch (_) {
       if (!mounted) return;
@@ -289,13 +293,20 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _scrollToEnd();
   }
 
-  Future<void> _playTutorReply(String rawUrl) async {
+  Future<void> _playTutorReply({
+    String audioBase64 = '',
+    String audioUrl = '',
+  }) async {
     final String base =
         ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
     if (!mounted) return;
     setState(() => _tutorSpeaking = true);
     try {
-      await _replyAudio.playUrl(rawUrl, apiBase: base);
+      await _replyAudio.playReply(
+        audioBase64: audioBase64,
+        audioUrl: audioUrl,
+        apiBase: base,
+      );
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -833,7 +844,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                                           (_ChatTurn t) => t.role == 'assistant',
                                           orElse: () => const _ChatTurn(
                                             role: 'assistant',
-                                            text: '按住麦克风，像上课一样问我',
+                                            text: '像口语课堂：中英都能说，按住问我',
                                           ),
                                         )
                                         .text)
@@ -908,6 +919,46 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   ],
                 ),
               ),
+              if (_voiceDialogue)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                  child: Row(
+                    children: <Widget>[
+                      _Pill(
+                        label: _tutorVoiceStyle == 'cn_teacher'
+                            ? '中教腔 ✓'
+                            : '中教腔',
+                        selected: _tutorVoiceStyle == 'cn_teacher',
+                        onTap: () => setState(
+                          () => _tutorVoiceStyle = 'cn_teacher',
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _Pill(
+                        label: _tutorVoiceStyle == 'native_teacher'
+                            ? '外教腔 ✓'
+                            : '外教腔',
+                        selected: _tutorVoiceStyle == 'native_teacher',
+                        onTap: () => setState(
+                          () => _tutorVoiceStyle = 'native_teacher',
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '像口语课堂：中英都能说',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               if (_voiceDialogue && _askMode)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
@@ -941,7 +992,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                                   ? '松开发送给老师'
                                   : (_busy
                                       ? '老师思考中…'
-                                      : '按住说话 · 像老师一样跟你说'),
+                                      : '按住说话 · 中英课堂答疑'),
                               style: TextStyle(
                                 color: AppDesignTokens.onAccent,
                                 fontSize: 16,

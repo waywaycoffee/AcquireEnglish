@@ -24,6 +24,7 @@ Tailscale/LAN must allow ECS → GPU box on the chosen port.
 - **Mastery path**: `POST /api/learn-loop/tutor/mastery-path` → `mastery_path` (syllabus book id or `vocab_sample`).
 - **Oral line**: `POST /api/learn-loop/tutor/oral-practice` → practice sentence; App scores via `/api/pronunciation/evaluate`.
 - **Audio overview**: `POST /api/learn-loop/tutor/audio-overview` → DeepTutor outline + DashScope TTS → OSS `misc/tutor_overview/…` (`audio_url` in response; text-only if TTS fails).
+- **Hold-to-talk voice tutor** (`/tutor/asr` → `/tutor/ask`): half-duplex only; `with_tts` uses DashScope **CosyVoice** bilingual ids (`TUTOR_TTS_VOICE_CN` default `longanfengyue`, `TUTOR_TTS_VOICE_NATIVE` default `longxiaocheng_v3.1`) so one utterance can mix Chinese explanation + English examples. Persona: `tutor_voice_style` `cn_teacher` (课堂中教腔) or `native_teacher` (英文为主、不懂时中文补充). Fast path returns `audio_base64` + async OSS upload (`voice_fast`).
 - **Memory**: tutor start/ask/quiz/mark-hard push+pull DeepTutor L2/chat (`DEEPTUTOR_HTTP_URL` or WS host); excerpt in `start_turn` + cached in `tutor_sessions.meta_json`.
 - **Listening evidence**: App `meaningful_listen` events → `user_levels.listening` (viz still off).
 - **FSRS**: `tutor_word_marked` / `tutor_quiz_answered` events only — App FSRS scheduler unchanged.

@@ -136,6 +136,8 @@ class LearnLoopClient {
     String timedMediaId = '',
     double? timeSeconds,
     bool withTts = true,
+    bool voiceFast = true,
+    String tutorVoiceStyle = 'cn_teacher',
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
@@ -150,6 +152,8 @@ class LearnLoopClient {
         if (timedMediaId.isNotEmpty) 'timed_media_id': timedMediaId,
         if (timeSeconds != null) 'time_seconds': timeSeconds,
         'with_tts': withTts,
+        'voice_fast': voiceFast,
+        if (tutorVoiceStyle.isNotEmpty) 'tutor_voice_style': tutorVoiceStyle,
       },
       options: Options(
         headers: _headers,

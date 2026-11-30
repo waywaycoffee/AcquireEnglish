@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 import httpx
@@ -74,6 +75,15 @@ class TutorAskIn(BaseModel):
     timed_media_id: str = Field(default="", max_length=120)
     time_seconds: float | None = Field(default=None, ge=0)
     with_tts: bool = True
+    voice_fast: bool = Field(
+        default=True,
+        description="Low-latency voice path: skip heavy memory, short TTS lead.",
+    )
+    tutor_voice_style: str = Field(
+        default="cn_teacher",
+        max_length=24,
+        description="cn_teacher | native_teacher — spoken persona for chat/TTS.",
+    )
 
 
 class TutorQuizGenerateIn(BaseModel):
@@ -429,6 +439,8 @@ async def tutor_ask(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Server-side router for AI-tutor turns (no vendor keys in the App)."""
+    t_route = time.perf_counter()
+    timings: dict[str, int] = {}
     message = (body.message or "").strip()
     if not message:
         raise HTTPException(400, "请输入问题")
@@ -468,7 +480,10 @@ async def tutor_ask(
                     narration = str(row.get("narration") or "").strip()
                     if narration:
                         context_bits.append(narration[:250])
-        system = tutor_persona.build_chat_system(context_lines=context_bits)
+        system = tutor_persona.build_chat_system(
+            context_lines=context_bits,
+            voice_style=body.tutor_voice_style,
+        )
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
             role = str(row.get("role") or "").strip().lower()
@@ -503,10 +518,21 @@ async def tutor_ask(
             reading_id = (
                 (body.timed_media_id or body.material_id or "").strip() or None
             )
-            memory_excerpt = await _tutor_memory_excerpt(
-                db, user_id=int(user.id), session_id=session_id
+            hot_voice = (
+                body.with_tts
+                and body.voice_fast
+                and not excerpt
+                and not body.context_passage.strip()
             )
+            t_mem = time.perf_counter()
+            memory_excerpt = ""
+            if not hot_voice:
+                memory_excerpt = await _tutor_memory_excerpt(
+                    db, user_id=int(user.id), session_id=session_id
+                )
+            timings["memory_ms"] = int((time.perf_counter() - t_mem) * 1000)
             try:
+                t_llm = time.perf_counter()
                 turn = await deeptutor.ask(
                     tutor_endpoint,
                     messages,
@@ -518,6 +544,7 @@ async def tutor_ask(
                     memory_excerpt=memory_excerpt or None,
                 )
                 reply = turn.text
+                timings["llm_ms"] = int((time.perf_counter() - t_llm) * 1000)
                 if turn.upstream_session_id and session_id:
                     await loop.persist_tutor_deeptutor_upstream(
                         db,
@@ -537,6 +564,7 @@ async def tutor_ask(
             model = f"deeptutor/{capability}"
         else:
             try:
+                t_llm = time.perf_counter()
                 async with httpx.AsyncClient(timeout=45.0) as client:
                     response = await client.post(
                         f"{llm['base']}/chat/completions",
@@ -547,7 +575,9 @@ async def tutor_ask(
                         json={
                             "model": llm["model"],
                             "temperature": 0.4,
-                            "max_tokens": 700,
+                            "max_tokens": 480
+                            if (body.with_tts and body.voice_fast)
+                            else 700,
                             "messages": messages,
                         },
                     )
@@ -557,11 +587,13 @@ async def tutor_ask(
                     (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
                     or ""
                 ).strip()
+                timings["llm_ms"] = int((time.perf_counter() - t_llm) * 1000)
                 if reply:
                     source = "deepseek"
                     model = llm["model"]
             except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
                 reply = ""
+                timings.setdefault("llm_ms", 0)
 
     if not reply:
         reply = _tutor_fallback_reply(
@@ -589,6 +621,7 @@ async def tutor_ask(
             pass
 
     audio_url = ""
+    audio_base64 = ""
     tts_error = ""
     if body.with_tts and reply:
         tts = await attach_reply_audio(
@@ -596,9 +629,17 @@ async def tutor_ask(
             session_id=session_id,
             material_id=body.material_id,
             reply_text=reply,
+            fast=body.voice_fast,
+            voice_style=body.tutor_voice_style,
         )
         audio_url = str(tts.get("audio_url") or "").strip()
+        audio_base64 = str(tts.get("audio_base64") or "").strip()
         tts_error = str(tts.get("tts_error") or "").strip()
+        tts_timings = dict(tts.get("timings") or {})
+        timings["tts_ms"] = int(tts_timings.get("tts_ms") or 0)
+        timings["oss_ms"] = int(tts_timings.get("oss_ms") or 0)
+
+    timings["route_ms"] = int((time.perf_counter() - t_route) * 1000)
 
     await loop.ingest_event(
         db,
@@ -621,7 +662,9 @@ async def tutor_ask(
         "model": model,
         "followups": followups,
         "audio_url": audio_url,
+        "audio_base64": audio_base64 or None,
         "tts_error": tts_error or None,
+        "timings": timings,
         "suggest_guided_lesson": True,
         "material_id": body.material_id,
         "material_type": body.material_type,
@@ -634,17 +677,24 @@ async def tutor_asr(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Hold-to-talk: learner audio → plain text (DashScope on ECS)."""
+    t0 = time.perf_counter()
     raw = await audio.read()
     if len(raw) > 8_000_000:
         raise HTTPException(400, "录音过大，请缩短后再试")
     try:
+        t_asr = time.perf_counter()
         text = await tutor_asr_svc.transcribe_tutor_audio(
             raw,
             filename=(audio.filename or "tutor.m4a"),
         )
+        asr_ms = int((time.perf_counter() - t_asr) * 1000)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-    return {"text": text, "source": "dashscope"}
+    return {
+        "text": text,
+        "source": "dashscope",
+        "timings": {"asr_ms": asr_ms, "route_ms": int((time.perf_counter() - t0) * 1000)},
+    }
 
 
 @router.post("/tutor/quiz/generate")

@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:media_kit/media_kit.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../../constants/endpoints.dart';
 
-/// Plays tutor reply TTS from ECS/OSS URLs.
+/// Plays tutor reply TTS from inline base64 or ECS/OSS URLs.
 class TutorReplyAudio {
   TutorReplyAudio({Player? player}) : _player = player ?? Player();
 
@@ -24,6 +28,36 @@ class TutorReplyAudio {
           : '$base$u';
     }
     return u;
+  }
+
+  Future<void> playBase64(String b64) async {
+    final String trimmed = b64.trim();
+    if (trimmed.isEmpty) return;
+    final List<int> bytes = base64Decode(trimmed);
+    if (bytes.length < 64) return;
+    final Directory dir = await getTemporaryDirectory();
+    final String path =
+        '${dir.path}/tutor-reply-${DateTime.now().millisecondsSinceEpoch}.mp3';
+    final File file = File(path);
+    await file.writeAsBytes(bytes, flush: true);
+    await playUrl(file.path);
+  }
+
+  /// Prefer [audioBase64] to avoid waiting on OSS/CDN fetch after ask.
+  Future<void> playReply({
+    String audioBase64 = '',
+    String audioUrl = '',
+    String apiBase = '',
+  }) async {
+    final String b64 = audioBase64.trim();
+    if (b64.isNotEmpty) {
+      await playBase64(b64);
+      return;
+    }
+    final String url = audioUrl.trim();
+    if (url.isNotEmpty) {
+      await playUrl(url, apiBase: apiBase);
+    }
   }
 
   Future<void> playUrl(String raw, {String apiBase = ''}) async {

@@ -7,6 +7,29 @@ from typing import Any
 
 PERSONA_MARKER = "【爱快英语·导师人格】"
 
+VOICE_STYLE_CN_TEACHER = "cn_teacher"
+VOICE_STYLE_NATIVE = "native_teacher"
+VOICE_STYLES = frozenset({VOICE_STYLE_CN_TEACHER, VOICE_STYLE_NATIVE})
+
+_SPOKEN_BASE = """\
+语音朗读（TTS）通用：
+- 同一句话里可自然中英夹杂，像真人课堂；英文词/短语/例句用英文说，不要整段翻成生硬中文。
+- 短句、口语化；避免括号、星号、Markdown；一次 2–4 个小段，每段不超过两句话。
+"""
+
+_SPOKEN_CN_TEACHER = """\
+口语风格·中教腔（默认）：像国内英语老师上课讲评。
+- 用中文讲清逻辑、步骤和记忆点；关键词、搭配、例句用英文原样带出（如 turn out, It turns out…）。
+- 语气亲切、会鼓励；可自问自答式点拨，但别审问连珠炮。
+"""
+
+_SPOKEN_NATIVE = """\
+口语风格·外教腔：像外教带班，但以学习者能跟上为准。
+- 以英文为主讲要点和例句；表达尽量简洁、课堂化。
+- 若用户用中文提问，或出现「不懂」「什么意思」「听不懂」「用中文」等，立刻用简短中文补充讲解，再回到英文示范。
+- 不要求全英文硬扛；中文是辅助，不是打断教学。
+"""
+
 CHAT_SYSTEM_CORE = f"""{PERSONA_MARKER}
 你是爱快英语的 AI 私教，面对中文背景的英语学习者。你的气质像耐心、会鼓励人的真人老师，而不是冷冰冰的百科。
 
@@ -25,9 +48,8 @@ CHAT_SYSTEM_CORE = f"""{PERSONA_MARKER}
 - 短段落、可扫读；不要 Markdown 标题或长列表。
 - 若适合数字人跟读开口，末尾可加一行：可点「继续语音课」练开口。
 
-语音朗读（TTS）：
-- 像老师当面讲课：短句、口语化，可自然中英夹杂；避免括号、星号、Markdown。
-- 一次只说 2–4 个短段，每段不超过两句话，方便听者跟上。
+{_SPOKEN_BASE.strip()}
+{_SPOKEN_CN_TEACHER.strip()}
 """
 
 DEFAULT_FOLLOWUPS: tuple[str, ...] = (
@@ -44,13 +66,45 @@ ORAL_PRACTICE_COACHING = (
 _QUESTION_TAIL = re.compile(r"[?？]\s*$|[吗呢吧]\s*$")
 
 
-def build_chat_system(*, context_lines: list[str] | None = None) -> str:
+def normalize_voice_style(style: str | None) -> str:
+    raw = (style or "").strip().lower()
+    if raw in VOICE_STYLES:
+        return raw
+    return VOICE_STYLE_CN_TEACHER
+
+
+def spoken_style_block(voice_style: str | None = None) -> str:
+    """Extra system lines for 中教腔 vs 外教腔 (LLM only; TTS voice is separate)."""
+    style = normalize_voice_style(voice_style)
+    if style == VOICE_STYLE_NATIVE:
+        return _SPOKEN_NATIVE.strip()
+    return _SPOKEN_CN_TEACHER.strip()
+
+
+def build_chat_system(
+    *,
+    context_lines: list[str] | None = None,
+    voice_style: str | None = None,
+) -> str:
     """Full system prompt for tutor Q&A (DeepSeek + DeepTutor message envelope)."""
-    bits = [CHAT_SYSTEM_CORE.strip()]
+    style = normalize_voice_style(voice_style)
+    base = CHAT_SYSTEM_CORE.strip()
+    if style == VOICE_STYLE_NATIVE:
+        base = base.replace(_SPOKEN_CN_TEACHER.strip(), _SPOKEN_NATIVE.strip())
+    bits = [base]
+    bits.append("当前口语模式：" + ("外教腔（英文为主，必要时中文补充）" if style == VOICE_STYLE_NATIVE else "中教腔（课堂讲解，中英夹杂）"))
     ctx = [str(x).strip() for x in (context_lines or []) if str(x).strip()]
     if ctx:
         bits.append("当前学习上下文：\n" + "；".join(ctx))
     return "\n\n".join(bits)
+
+
+def tts_voice_for_style(voice_style: str | None, *, settings: Any) -> str:
+    """DashScope CosyVoice id for mixed CN–EN tutor reply (not English-only)."""
+    style = normalize_voice_style(voice_style)
+    if style == VOICE_STYLE_NATIVE:
+        return (getattr(settings, "tutor_tts_voice_native", "") or "longxiaocheng_v3.1").strip()
+    return (getattr(settings, "tutor_tts_voice_cn", "") or "longanfengyue").strip()
 
 
 def _has_persona(system_content: str) -> bool:
@@ -140,6 +194,28 @@ def oral_practice_prompt_prefix() -> str:
 
 _MDISH = re.compile(r"[#*`_\[\]]+")
 _TTS_REPLY_MAX = 1200
+_TTS_FAST_MAX = 380
+_SENTENCE_BOUNDARY = re.compile(r"(?<=[。！？!?])")
+
+
+def first_spoken_chunk(text: str, *, max_chars: int = _TTS_FAST_MAX, max_sentences: int = 2) -> str:
+    """Short lead for low-latency tutor TTS (1–2 sentences)."""
+    raw = (text or "").strip()
+    if not raw:
+        return ""
+    if len(raw) <= max_chars:
+        return raw
+    parts = [p.strip() for p in _SENTENCE_BOUNDARY.split(raw) if p.strip()]
+    if not parts:
+        return raw[:max_chars]
+    picked: list[str] = []
+    for part in parts:
+        picked.append(part)
+        joined = " ".join(picked)
+        if len(picked) >= max_sentences or len(joined) >= int(max_chars * 0.55):
+            break
+    out = " ".join(picked).strip() or raw[:max_chars]
+    return out[:max_chars]
 
 
 def text_for_tts(reply: str) -> str:

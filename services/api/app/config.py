@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     bilibili_oauth_callback: str = ""
     # Optional global DashScope / 百炼 API key for web AI subtitles / scene VL.
     dashscope_api_key: str = ""
+    # Tutor reply TTS (CosyVoice / qwen-audio bilingual ids — one utterance CN+EN).
+    tutor_tts_voice_cn: str = "longanfengyue"
+    tutor_tts_voice_native: str = "longxiaocheng_v3.1"
     # Optional dedicated OpenAI-compatible podcast backend. Set all three together.
     podcast_api_base: str = ""
     podcast_api_key: str = ""
