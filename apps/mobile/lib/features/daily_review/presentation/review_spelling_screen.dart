@@ -7,6 +7,7 @@ import 'package:fsrs/fsrs.dart' as fsrs;
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
 import '../../words/presentation/widgets/atlas/atlas_network_image.dart';
+import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../domain/weakest_rating.dart';
 
 enum SpellPromptKind {
@@ -35,10 +36,12 @@ class ReviewSpellingScreen extends StatefulWidget {
     this.prompt = SpellPromptKind.meaning,
     this.onListen,
     this.onLaunchClip,
+    this.onSpeakSegment,
     this.fillMissingLetters = false,
     this.imageUrl = '',
     this.clipLabel = '',
     this.clipSentence = '',
+    this.showPhonics = true,
     super.key,
   });
 
@@ -47,6 +50,10 @@ class ReviewSpellingScreen extends StatefulWidget {
   final SpellPromptKind prompt;
   final VoidCallback? onListen;
   final VoidCallback? onLaunchClip;
+
+  /// Speak a phonics segment / guide step (自然拼读).
+  final Future<void> Function(String text)? onSpeakSegment;
+
   final bool fillMissingLetters;
 
   /// Word Atlas / syllabus illustration (plate shown when empty).
@@ -57,6 +64,9 @@ class ReviewSpellingScreen extends StatefulWidget {
 
   /// Optional English line shown on the video strip.
   final String clipSentence;
+
+  /// Show natural-phonics coach above the spelling blanks.
+  final bool showPhonics;
 
   @override
   State<ReviewSpellingScreen> createState() => _ReviewSpellingScreenState();
@@ -261,7 +271,7 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
                 gloss: '',
                 showWord: false,
                 showScenarioChrome: true,
-                height: 168,
+                height: 148,
               ),
               const SizedBox(height: 12),
               _ClipStrip(
@@ -274,6 +284,23 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
                 imageUrl: widget.imageUrl,
                 onTap: widget.onLaunchClip,
               ),
+              if (widget.showPhonics) ...<Widget>[
+                const SizedBox(height: 14),
+                ColoredVowelHeadword(
+                  word: widget.word,
+                  fontSize: 28,
+                  enableSyllableToggle: true,
+                  showLegend: true,
+                ),
+                const SizedBox(height: 10),
+                PhonicsCoachPanel(
+                  word: widget.word,
+                  onSpeak: widget.onSpeakSegment ??
+                      (String text) async {
+                        widget.onListen?.call();
+                      },
+                ),
+              ],
               const SizedBox(height: 18),
               Text(
                 listen

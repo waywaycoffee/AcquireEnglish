@@ -488,7 +488,9 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
           clipSentence: source.english.isNotEmpty
               ? source.english
               : (source.exampleEn.isNotEmpty ? source.exampleEn : ''),
+          showPhonics: true,
           onListen: () => unawaited(_play(source.question)),
+          onSpeakSegment: (String text) => _play(text),
           onLaunchClip: () => unawaited(
             launchWordClipForCard(
               context,
@@ -777,45 +779,116 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (stage == 4)
+        if (stage == 2) ...[
+          Text(
+            '拼 · 自然拼读 → 拼写',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w900,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          ColoredVowelHeadword(
+            word: word.question,
+            enableSyllableToggle: true,
+            showLegend: true,
+          ),
+          if (entry?.phonetic.trim().isNotEmpty ?? false) ...[
+            const SizedBox(height: 6),
+            Text(
+              entry!.phonetic.trim(),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ],
+          if (meaning.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              meaning,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          PhonicsCoachPanel(
+            word: word.question,
+            speaking: _speaking,
+            onSpeak: (String text) => _play(text),
+          ),
+          const SizedBox(height: 14),
+          if (!phonicsOpen)
+            FilledButton.icon(
+              onPressed: () => unawaited(_spell(meaning)),
+              icon: const Icon(Icons.edit_rounded),
+              label: const Text('开始拼写练习'),
+            )
+          else ...[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.successSoft,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '拼写过关 · 再跟读巩固自然拼读',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.brandGreenDark,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (final PronunciationPhoneResult sound in phones ?? const [])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: ActionChip(
+                  label: Text(
+                    '${sound.referencePhone} · ${sound.accuracy?.round() ?? '未评分'}',
+                  ),
+                  backgroundColor: (sound.accuracy ?? 0) < 60
+                      ? AppDesignTokens.dangerSoft
+                      : AppDesignTokens.softGray,
+                  onPressed: (sound.accuracy ?? 0) < 60
+                      ? () => _openSoundVideo(sound)
+                      : null,
+                ),
+              ),
+            TextButton.icon(
+              onPressed: () => unawaited(_play(word.question)),
+              icon: const Icon(Icons.volume_up_rounded),
+              label: const Text('听整词示范'),
+            ),
+            FilledButton.icon(
+              onPressed: () =>
+                  unawaited(_assess(word.question, spelling: true)),
+              icon: const Icon(Icons.mic_rounded),
+              label: const Text('跟读整词'),
+            ),
+            if (_pronunciationPassed) ...[
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: _advance,
+                child: const Text('下一词'),
+              ),
+            ],
+          ],
+        ],
+        if (stage == 3) _sentences(entry),
+        if (stage == 4) ...[
           ColoredVowelHeadword(
             word: word.question,
             enableSyllableToggle: true,
           ),
-        if (stage == 2 && !phonicsOpen)
-          FilledButton(
-            onPressed: () => _spell(meaning),
-            child: const Text('开始拼写'),
-          ),
-        if (stage == 2 && phonicsOpen) ...[
-          _SyllableMerge(word: word.question),
-          PhonicsSyllableBlocks(word: word.question),
-          if (entry?.phonetic.isNotEmpty ?? false) Text(entry!.phonetic),
-          for (final PronunciationPhoneResult sound in phones ?? const [])
-            ActionChip(
-              label: Text(
-                '${sound.referencePhone} · ${sound.accuracy?.round() ?? '未评分'}',
-              ),
-              backgroundColor: (sound.accuracy ?? 0) < 60
-                  ? Colors.red.shade200
-                  : null,
-              onPressed: (sound.accuracy ?? 0) < 60
-                  ? () => _openSoundVideo(sound)
-                  : null,
-            ),
-          TextButton(
-            onPressed: () => _play(word.question),
-            child: const Text('听整词示范'),
-          ),
-          FilledButton(
-            onPressed: () => _assess(word.question, spelling: true),
-            child: const Text('跟读整词'),
-          ),
-          if (_pronunciationPassed)
-            FilledButton(onPressed: _advance, child: const Text('下一词')),
-        ],
-        if (stage == 3) _sentences(entry),
-        if (stage == 4) ...[
           for (final AffixHit part in analyzeWordMorphology(
             word.question,
           ).affixes)
@@ -1119,51 +1192,6 @@ class _StageNode extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _SyllableMerge extends StatelessWidget {
-  const _SyllableMerge({required this.word});
-
-  final String word;
-
-  @override
-  Widget build(BuildContext context) {
-    final List<String> syllables = splitEnglishSyllables(word);
-    if (syllables.length < 2 || MediaQuery.disableAnimationsOf(context)) {
-      return ColoredVowelHeadword(word: word);
-    }
-    return Semantics(
-      label: word,
-      excludeSemantics: true,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween<double>(begin: 1, end: 0),
-        duration: const Duration(milliseconds: 1050),
-        curve: const Interval(0.35, 1, curve: Curves.easeInOut),
-        builder: (context, separation, _) {
-          if (separation == 0) return ColoredVowelHeadword(word: word);
-          return FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (int i = 0; i < syllables.length; i++) ...[
-                  if (i > 0)
-                    SizedBox(
-                      width: 18 * separation,
-                      child: Opacity(
-                        opacity: separation,
-                        child: const Center(child: Text('·')),
-                      ),
-                    ),
-                  ColoredVowelHeadword(word: syllables[i]),
-                ],
-              ],
-            ),
-          );
-        },
-      ),
     );
   }
 }
