@@ -32,6 +32,7 @@ import '../../shared/presentation/shell_top_chrome.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
+import 'level_probe_screen.dart';
 import 'tutor_mastery_path_sheet.dart';
 
 /// Fused AI 导师 · 数字人 home (Pencil confirm-ai-tutor-home).
@@ -492,6 +493,33 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                               ),
                         label: Text(
                           '生成掌握路径（DeepTutor）',
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          backgroundColor: AppDesignTokens.appWhite,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () =>
+                            unawaited(context.push(LevelProbeScreen.route)),
+                        icon: Icon(
+                          Icons.radar_outlined,
+                          color: AppDesignTokens.navAccent,
+                        ),
+                        label: Text(
+                          '六维水平探针（内测）',
                           style: TextStyle(
                             color: AppDesignTokens.textPrimary,
                             fontWeight: FontWeight.w800,

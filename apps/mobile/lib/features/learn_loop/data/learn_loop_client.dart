@@ -280,6 +280,57 @@ class LearnLoopClient {
     return _asMap(response.data);
   }
 
+  /// DeepTutor 六维水平探针（内测）— requires ECS DEEPTUTOR_WS_URL.
+  Future<Map<String, dynamic>> startLevelAssessment({String goalCode = ''}) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/assessment/start')
+          .toString(),
+      data: <String, Object?>{
+        if (goalCode.isNotEmpty) 'goal_code': goalCode,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> levelAssessmentTurn({
+    required String sessionId,
+    String answer = '',
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/assessment/turn')
+          .toString(),
+      data: <String, Object?>{
+        'session_id': sessionId,
+        'answer': answer,
+      },
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> finishLevelAssessment({
+    required String sessionId,
+    List<Map<String, Object?>> observedScores = const <Map<String, Object?>>[],
+  }) async {
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve('api/learn-loop/assessment/finish')
+          .toString(),
+      data: <String, Object?>{
+        'session_id': sessionId,
+        if (observedScores.isNotEmpty) 'observed_scores': observedScores,
+      },
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
   Future<Map<String, dynamic>> today() async {
     final Response<dynamic> response = await _dio.get<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/today').toString(),

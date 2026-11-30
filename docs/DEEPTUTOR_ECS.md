@@ -26,5 +26,8 @@ Tailscale/LAN must allow ECS → GPU box on the chosen port.
 - **Audio overview**: `POST /api/learn-loop/tutor/audio-overview` → text outline stub (`audio_todo` until OSS TTS).
 - **FSRS**: `tutor_word_marked` / `tutor_quiz_answered` events only — App FSRS scheduler unchanged.
 - **Fallback**: no `DEEPTUTOR_WS_URL` → ask uses ECS DeepSeek; quiz route returns 503.
+- **Level probe** (`POST /api/learn-loop/assessment/*`): rubric-driven six-dimension probe → `user_levels` via `level_probe` events (`viz_allowed` stays false). **No DeepSeek fallback** — unset URL returns 503 so levels are not faked.
+
+Rubric file: `services/api/data/level_rubric_v1.json`. App entry: AI 导师 home ›「六维水平探针（内测）」.
 
 See `tools/deeptutor/README.md` for local install and smoke tests.

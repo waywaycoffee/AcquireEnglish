@@ -17,6 +17,7 @@ from app.services import basic_lesson as basic_lesson_svc
 from app.services import basic_lesson_store as basic_lesson_store
 from app.services import deeptutor
 from app.services import learn_loop as loop
+from app.services import level_probe as probe_svc
 from app.services import syllabus_books as syllabus_books_svc
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
 from app.services.llm_env import resolve_deepseek
@@ -124,6 +125,29 @@ class TutorQuizAnswerIn(BaseModel):
     material_id: str = Field(default="", max_length=120)
 
 
+class AssessmentStartIn(BaseModel):
+    goal_code: str = Field(default="", max_length=32)
+
+
+class AssessmentTurnIn(BaseModel):
+    session_id: str = Field(..., min_length=8, max_length=64)
+    answer: str = Field(default="", max_length=4000)
+
+
+class ObservedScoreIn(BaseModel):
+    dimension: str = Field(..., min_length=1, max_length=32)
+    score: float = Field(..., ge=0, le=100)
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    rationale: str = Field(default="", max_length=500)
+    evidence: str = Field(default="probe", max_length=64)
+
+
+class AssessmentFinishIn(BaseModel):
+    session_id: str = Field(..., min_length=8, max_length=64)
+    observed_scores: list[ObservedScoreIn] = Field(default_factory=list)
+    finish_summary: str = Field(default="", max_length=12000)
+
+
 class CurriculumChatIn(BaseModel):
     text: str = Field(..., min_length=1, max_length=2000)
     reset: bool = False
@@ -222,6 +246,83 @@ async def get_levels(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     return await loop.get_levels(db, int(user.id))
+
+
+@router.post("/assessment/start")
+async def assessment_start(
+    body: AssessmentStartIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """六维水平探针会话（DeepTutor 内测）；不写 FSRS，仅 user_levels。"""
+    try:
+        return await probe_svc.start_probe(
+            db,
+            user_id=int(user.id),
+            goal_code=(body.goal_code or "").strip(),
+            deeptutor_required=True,
+        )
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(
+            503,
+            "水平探针需要 DeepTutor，请稍后再试（未配置 DEEPTUTOR_WS_URL）",
+        ) from exc
+
+
+@router.post("/assessment/turn")
+async def assessment_turn(
+    body: AssessmentTurnIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    session_id = (body.session_id or "").strip()
+    if not session_id:
+        raise HTTPException(400, "缺少 session_id")
+    try:
+        tutor_endpoint = deeptutor.require_endpoint()
+    except deeptutor.DeepTutorNotConfigured as exc:
+        raise HTTPException(
+            503,
+            "水平探针需要 DeepTutor，请稍后再试（未配置 DEEPTUTOR_WS_URL）",
+        ) from exc
+    try:
+        return await probe_svc.probe_turn(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            answer=(body.answer or "").strip(),
+            deeptutor_url=tutor_endpoint,
+        )
+    except KeyError as exc:
+        raise HTTPException(404, "探针会话不存在") from exc
+    except probe_svc.LevelProbeError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except deeptutor.DeepTutorUnavailable as exc:
+        raise HTTPException(503, "DeepTutor 探针出题暂不可用，请稍后重试") from exc
+
+
+@router.post("/assessment/finish")
+async def assessment_finish(
+    body: AssessmentFinishIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    session_id = (body.session_id or "").strip()
+    if not session_id:
+        raise HTTPException(400, "缺少 session_id")
+    try:
+        scores = [s.model_dump() for s in body.observed_scores]
+        return await probe_svc.finish_probe(
+            db,
+            user_id=int(user.id),
+            session_id=session_id,
+            observed_scores=scores or None,
+            finish_summary=(body.finish_summary or "").strip(),
+        )
+    except KeyError as exc:
+        raise HTTPException(404, "探针会话不存在") from exc
+    except probe_svc.LevelProbeError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 @router.get("/goals/catalog")

@@ -1,0 +1,148 @@
+{
+  "version": "level_rubric_v1",
+  "title": "六维水平探针",
+  "dimensions": [
+    "vocab",
+    "listening",
+    "reading",
+    "speaking",
+    "writing",
+    "grammar"
+  ],
+  "bands": [
+    {
+      "code": "A1",
+      "label": "入门",
+      "score_min": 0,
+      "score_max": 35
+    },
+    {
+      "code": "A2",
+      "label": "基础",
+      "score_min": 36,
+      "score_max": 50
+    },
+    {
+      "code": "B1",
+      "label": "中级",
+      "score_min": 51,
+      "score_max": 65
+    },
+    {
+      "code": "B2",
+      "label": "中高级",
+      "score_min": 66,
+      "score_max": 78
+    },
+    {
+      "code": "C1",
+      "label": "高级",
+      "score_min": 79,
+      "score_max": 90
+    },
+    {
+      "code": "C2",
+      "label": "精通",
+      "score_min": 91,
+      "score_max": 100
+    }
+  ],
+  "dimension_rubric": {
+    "vocab": {
+      "title": "词汇",
+      "probe_hints": [
+        "释义选择、同义替换、搭配与词性",
+        "根据语境猜词义（中文题干）"
+      ],
+      "evidence": "quiz"
+    },
+    "listening": {
+      "title": "听力",
+      "probe_hints": [
+        "口述短文要点复述（无音频时用文字模拟听写场景）",
+        "听音辨词/句子理解（描述音频情境，让学习者回答内容）"
+      ],
+      "evidence": "soft_llm"
+    },
+    "reading": {
+      "title": "阅读",
+      "probe_hints": [
+        "短段落主旨与细节",
+        "推理题与指代"
+      ],
+      "evidence": "quiz"
+    },
+    "speaking": {
+      "title": "口语",
+      "probe_hints": [
+        "给出一句需跟读的英文，附中文场景",
+        "简短口头回答（文字作答作软证据；SOE 可选）"
+      ],
+      "evidence": "soft_llm_or_soe",
+      "optional_soe_sentence": true
+    },
+    "writing": {
+      "title": "写作",
+      "probe_hints": [
+        "3–5 句连贯表述或邮件开头",
+        "语法与衔接是否达标"
+      ],
+      "evidence": "soft_llm"
+    },
+    "grammar": {
+      "title": "语法",
+      "probe_hints": [
+        "时态、语态、从句、非谓语",
+        "改错题或选择正确形式"
+      ],
+      "evidence": "quiz"
+    }
+  },
+  "session": {
+    "max_turns": 6,
+    "min_dimensions_covered": 4
+  },
+  "turn_output_schema": {
+    "type": "object",
+    "required": ["question", "dimension", "turn_index"],
+    "properties": {
+      "question": { "type": "string", "description": "给学习者的中文题干，可含英文材料" },
+      "dimension": {
+        "type": "string",
+        "enum": ["vocab", "listening", "reading", "speaking", "writing", "grammar"]
+      },
+      "feedback": { "type": "string", "description": "上一轮简短反馈，首题可空" },
+      "turn_index": { "type": "integer", "minimum": 1 },
+      "done": { "type": "boolean", "description": "若 true 表示可结束探针" },
+      "speaking_shadow_sentence": {
+        "type": "string",
+        "description": "口语维建议跟读句，供客户端可选 SOE"
+      },
+      "partial_scores": {
+        "type": "object",
+        "description": "本轮观察分 0-100",
+        "additionalProperties": { "type": "number" }
+      }
+    }
+  },
+  "finish_output_schema": {
+    "type": "object",
+    "required": ["observed_scores"],
+    "properties": {
+      "observed_scores": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["dimension", "score"],
+          "properties": {
+            "dimension": { "type": "string" },
+            "score": { "type": "number", "minimum": 0, "maximum": 100 },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "rationale": { "type": "string" },
+            "evidence": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

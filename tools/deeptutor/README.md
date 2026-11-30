@@ -34,6 +34,7 @@ Unset `DEEPTUTOR_WS_URL` → tutor **ask** falls back to ECS DeepSeek; **quiz/ge
 | `POST …/tutor/mastery-path` | `mastery_path` |
 | `POST …/tutor/oral-practice` | `chat` + `oral_shadow` workspace (SOE still ECS) |
 | `POST …/tutor/audio-overview` | `audio_overview` (text outline; TTS → OSS later) |
+| `POST …/assessment/start|turn|finish` | `ask_questions` + rubric `data/level_rubric_v1.json` → `level_probe` events |
 
 AE maps `learn-loop` tutor `session_id` → DeepTutor upstream `session_id` in `tutor_sessions.meta_json`.
 
@@ -61,7 +62,7 @@ cd D:\AcquireEnglish\tools\deeptutor
 API unit tests (no live WS required for mocks):
 
 ```powershell
-python -m pytest services/api/tests/test_deeptutor.py -q
+python -m pytest services/api/tests/test_deeptutor.py services/api/tests/test_level_probe.py -q
 ```
 
 With sidecar running, hit ECS (auth required):

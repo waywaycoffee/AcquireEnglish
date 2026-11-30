@@ -134,6 +134,8 @@ _EVENT_LEVEL_HINT: dict[str, tuple[str, float]] = {
     # 词书连载漫剧读完一章（目标词回流）。
     "serial_chapter_complete": ("vocab", 0.8),
     "serial_chapter_word_tap": ("vocab", 0.3),
+    # Per-dimension payload; see _apply_level_update level_probe branch.
+    "level_probe": ("reading", 1.25),
 }
 
 
@@ -283,10 +285,20 @@ async def _apply_level_update(
     event_type: str,
     payload: dict[str, Any],
 ) -> None:
-    hint = _EVENT_LEVEL_HINT.get(event_type)
-    if hint is None:
-        return
-    dim, weight = hint
+    probe = event_type == "level_probe"
+    if probe:
+        dim = str(payload.get("dimension") or "").strip().lower()
+        if dim not in LEVEL_DIMENSIONS:
+            return
+        try:
+            weight = float(payload.get("probe_weight") or 1.25)
+        except (TypeError, ValueError):
+            weight = 1.25
+    else:
+        hint = _EVENT_LEVEL_HINT.get(event_type)
+        if hint is None:
+            return
+        dim, weight = hint
     rows = await _ensure_level_rows(db, user_id)
     row = next((r for r in rows if r.dimension == dim), None)
     if row is None:
@@ -303,7 +315,10 @@ async def _apply_level_update(
         observed = 70.0
     observed = max(0.0, min(100.0, observed))
     n = int(row.sample_count or 0)
-    alpha = min(0.35, 0.12 + weight * 0.08)
+    if probe:
+        alpha = min(0.48, 0.18 + weight * 0.12)
+    else:
+        alpha = min(0.35, 0.12 + weight * 0.08)
     if n == 0:
         row.score = observed
     else:
