@@ -103,7 +103,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
     return PadScaffold(
       currentDestination: AppNavDestination.settings,
-      topBar: const PadTopBar(title: 'AcquireEnglish', subtitle: '我的'),
+      topBar: PadTopBar(
+        title: 'AcquireEnglish',
+        subtitle: '我的',
+        leading: padSidebarRevealLeading(ref),
+      ),
       body: ListView(
         padding: EdgeInsets.all(context.padPagePadding),
         children: <Widget>[

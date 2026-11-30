@@ -12,6 +12,7 @@ import '../../daily_review/domain/memory_item.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
@@ -619,6 +620,15 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen> {
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         elevation: 0,
+        leading: PadBackButton(
+          tooltip: '打开导航',
+          revealSidebarOnlyWhenCollapsed: true,
+          onPressed: () {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            }
+          },
+        ),
         title: Text(
           '单词守卫森林',
           style: TextStyle(

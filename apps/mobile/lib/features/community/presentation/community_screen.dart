@@ -103,6 +103,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
       topBar: PadTopBar(
         title: '学习社区',
         description: '冒险地图 · 咖啡馆语伴 · 真题与素材共建，不靠灌水榜',
+        leading: padSidebarRevealLeading(ref),
         actions: <Widget>[
           IconButton(
             tooltip: '同桌学习桌',

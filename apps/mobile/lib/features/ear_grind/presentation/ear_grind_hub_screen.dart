@@ -121,14 +121,10 @@ class EarGrindHubScreen extends ConsumerWidget {
         topBar: PadTopBar(
           title: '磨耳朵',
           description: 'CD 球后台循环 · 息屏继续听',
-          leading: IconButton(
+          leading: PadBackButton(
             tooltip: '返回',
             onPressed: () =>
                 context.canPop() ? context.pop() : context.go('/home'),
-            icon: const Icon(
-              Icons.arrow_back_rounded,
-              color: EarPolishTheme.textPrimary,
-            ),
           ),
         ),
         body: Stack(

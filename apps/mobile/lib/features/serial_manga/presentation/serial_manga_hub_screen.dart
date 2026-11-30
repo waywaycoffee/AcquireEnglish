@@ -153,6 +153,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
         description: book == null
             ? '词书单词植入 · 全网共享题材'
             : '当前词书「${book.title}」· 一书一题材只生成一次',
+        leading: padSidebarRevealLeading(ref),
         actions: <Widget>[
           IconButton(
             tooltip: '选题材',

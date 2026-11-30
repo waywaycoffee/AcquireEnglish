@@ -85,6 +85,7 @@ class _ExamHomeScreenState extends ConsumerState<ExamHomeScreen>
             ? '先选目标，再进入教材与专项页签'
             : '${family.label} · CEFR ${profile.resolvedCefr}'
                 '${_countdownSuffix(profile.targetDateIso)}',
+        leading: padSidebarRevealLeading(ref),
       ),
       body: family == null
           ? ListView(

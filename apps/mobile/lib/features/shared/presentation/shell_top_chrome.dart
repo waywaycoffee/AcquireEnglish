@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import 'pad/app_design_tokens.dart';
+import 'pad/pad_top_bar.dart';
 
 /// 本地文件 hub (frame 02). `/local-files` stays the import deep-link.
 const String kLocalFilesHubRoute = '/library/local-files';
 
-/// Pencil shell header: search field + local-files (+ optional notifications).
-class ShellTopChrome extends StatelessWidget {
+/// Pencil shell header: optional back (reveals left rail) + search + files.
+class ShellTopChrome extends ConsumerWidget {
   const ShellTopChrome({
     super.key,
     this.searchHint = '搜索',
@@ -16,6 +19,7 @@ class ShellTopChrome extends StatelessWidget {
     this.onFilesTap,
     this.showNotifications = true,
     this.filesLabeled = false,
+    this.showSidebarBack = true,
   });
 
   final String searchHint;
@@ -26,12 +30,26 @@ class ShellTopChrome extends StatelessWidget {
   /// Pencil video-home: show「本地文件」caption under the folder icon.
   final bool filesLabeled;
 
+  /// When the left rail is collapsed, show a back control that expands it.
+  final bool showSidebarBack;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool railCollapsed = ref.watch(sidebarCollapsedProvider);
+    final bool showBack = showSidebarBack && railCollapsed;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
       child: Row(
         children: <Widget>[
+          if (showBack) ...<Widget>[
+            PadBackButton(
+              tooltip: '打开导航',
+              revealSidebarOnlyWhenCollapsed: true,
+              onPressed: () {},
+            ),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Material(
               color: AppDesignTokens.appWhite,

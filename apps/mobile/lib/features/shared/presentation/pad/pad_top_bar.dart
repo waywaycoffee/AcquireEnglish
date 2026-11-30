@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../home/presentation/learning_dashboard_provider.dart';
+import '../../../navigation/presentation/sidebar_collapsed_provider.dart';
 import 'app_design_tokens.dart';
 
 class PadTopBar extends ConsumerWidget {
@@ -196,22 +199,46 @@ void _showLearningStatus(
   );
 }
 
-class PadBackButton extends StatelessWidget {
+/// Leading control for module roots: only while the left rail is hidden.
+Widget? padSidebarRevealLeading(WidgetRef ref) {
+  if (!ref.watch(sidebarCollapsedProvider)) return null;
+  return PadBackButton(
+    tooltip: '打开导航',
+    revealSidebarOnlyWhenCollapsed: true,
+    onPressed: () {},
+  );
+}
+
+/// Shell back control: always reveals the left rail, then runs [onPressed].
+///
+/// Non-home modules auto-collapse the rail; tapping back must bring it back
+/// so the user can switch sections without hunting for the edge › handle.
+class PadBackButton extends ConsumerWidget {
   const PadBackButton({
     required this.onPressed,
     this.tooltip = '返回上一页',
+    this.revealSidebarOnlyWhenCollapsed = false,
     super.key,
   });
 
   final VoidCallback onPressed;
   final String tooltip;
 
+  /// When true and the rail is hidden, only expand it (skip [onPressed]).
+  /// Use on module roots where back means「打开导航」.
+  final bool revealSidebarOnlyWhenCollapsed;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Tooltip(
       message: tooltip,
       child: TextButton(
-        onPressed: onPressed,
+        onPressed: () {
+          final bool collapsed = ref.read(sidebarCollapsedProvider);
+          unawaited(ref.read(sidebarCollapsedProvider.notifier).reveal());
+          if (revealSidebarOnlyWhenCollapsed && collapsed) return;
+          onPressed();
+        },
         style: TextButton.styleFrom(
           backgroundColor: AppDesignTokens.appWhite,
           foregroundColor: AppDesignTokens.brandGreenDark,

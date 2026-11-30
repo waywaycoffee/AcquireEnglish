@@ -772,67 +772,37 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   '爱快英语 · 看过的视频切成 1–3 分钟 · 人声分离',
               },
         leading: widget.selectForStudy
-            ? BackButton(onPressed: () => context.pop())
+            ? PadBackButton(onPressed: () => context.pop())
             : showImport
             ? AnimatedBuilder(
                 animation: importFlowController,
                 builder: (BuildContext context, _) {
-                  return Tooltip(
-                    message: importFlowController.canGoBack ? '返回上一步' : '返回影视库',
-                    child: TextButton(
-                      onPressed: importFlowController.canGoBack
-                          ? importFlowController.goBack
-                          : () {
-                              setState(() {
-                                showImport = false;
-                                showDetail = false;
-                              });
-                            },
-                      style: TextButton.styleFrom(
-                        backgroundColor: AppDesignTokens.appWhite,
-                        foregroundColor: AppDesignTokens.brandGreenDark,
-                        minimumSize: const Size(44, 44),
-                        padding: EdgeInsets.zero,
-                        side: BorderSide(
-                          color: AppDesignTokens.borderGray,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        elevation: 0,
-                      ),
-                      child: const Icon(Icons.arrow_back_rounded, size: 18),
-                    ),
+                  return PadBackButton(
+                    tooltip: importFlowController.canGoBack
+                        ? '返回上一步'
+                        : '返回影视库',
+                    onPressed: importFlowController.canGoBack
+                        ? importFlowController.goBack
+                        : () {
+                            setState(() {
+                              showImport = false;
+                              showDetail = false;
+                            });
+                          },
                   );
                 },
               )
             : showDetail
-            ? Tooltip(
-                message: '返回影视库',
-                child: TextButton(
-                  onPressed: () {
-                    setState(() {
-                      showDetail = false;
-                      showVideoHome = true;
-                    });
-                  },
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppDesignTokens.appWhite,
-                    foregroundColor: AppDesignTokens.brandGreenDark,
-                    minimumSize: const Size(44, 44),
-                    padding: EdgeInsets.zero,
-                    side: BorderSide(
-                      color: AppDesignTokens.borderGray,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: const Icon(Icons.arrow_back_rounded, size: 18),
-                ),
+            ? PadBackButton(
+                tooltip: '返回影视库',
+                onPressed: () {
+                  setState(() {
+                    showDetail = false;
+                    showVideoHome = true;
+                  });
+                },
               )
-            : null,
+            : padSidebarRevealLeading(ref),
         trailing: showDetail
             ? _LibraryDetailTopStatus(
                 courseMeta:

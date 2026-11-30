@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -79,10 +81,18 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
   }
 
   void _maybeAutoCollapse() {
-    if (!mounted || !_shouldAutoCollapse) return;
+    if (!mounted) return;
+    final SidebarCollapsedNotifier rail =
+        ref.read(sidebarCollapsedProvider.notifier);
+    rail.noteDestination(
+      widget.currentDestination,
+      autoCollapse: _shouldAutoCollapse,
+    );
+    if (!_shouldAutoCollapse) return;
+    // Keep a local guard so we don't spam ensure on every rebuild.
     if (_collapsedForDestination == widget.currentDestination) return;
     _collapsedForDestination = widget.currentDestination;
-    ref.read(sidebarCollapsedProvider.notifier).setCollapsed(true);
+    unawaited(rail.ensureAutoCollapsedFor(widget.currentDestination));
   }
 
   @override

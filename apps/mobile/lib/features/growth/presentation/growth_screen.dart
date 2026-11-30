@@ -65,6 +65,7 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
       topBar: PadTopBar(
         title: '成长',
         description: '看投入与收获，水平另算',
+        leading: padSidebarRevealLeading(ref),
         actions: <Widget>[
           IconButton(
             tooltip: '分享打卡',

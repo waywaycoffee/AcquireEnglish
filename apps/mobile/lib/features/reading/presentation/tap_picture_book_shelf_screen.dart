@@ -69,9 +69,10 @@ class _TapPictureBookShelfScreenState
       return PadScaffold(
         currentDestination: AppNavDestination.tapReading,
         showContinueLearning: false,
-        topBar: const PadTopBar(
+        topBar: PadTopBar(
           title: '互动点读',
           description: '绘本跟读 · 字幕卡拉OK · 双语朗读',
+          leading: padSidebarRevealLeading(ref),
         ),
         body: _buildBody(),
       );

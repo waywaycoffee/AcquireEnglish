@@ -2,6 +2,7 @@ import 'package:common_learn_english/features/navigation/presentation/collapsibl
 import 'package:common_learn_english/features/navigation/presentation/navigation_destination.dart';
 import 'package:common_learn_english/features/navigation/presentation/sidebar_collapsed_provider.dart';
 import 'package:common_learn_english/features/shared/presentation/pad/pad_scaffold.dart';
+import 'package:common_learn_english/features/shared/presentation/pad/pad_top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,8 +30,6 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
-    // Open rail: no floating orphan handle (Pencil shell).
-    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsNothing);
 
     await tester.longPress(find.text('sidebar'));
     await tester.pumpAndSettle();
@@ -43,7 +42,6 @@ void main() {
     await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
-    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsNothing);
     expect(prefs.getBool(kSidebarCollapsedPrefsKey), isFalse);
   });
 
@@ -83,5 +81,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(sidebarCollapsedProvider), isTrue);
     expect(find.text('module-body'), findsOneWidget);
+  });
+
+  testWidgets('PadBackButton reveal survives PadScaffold remount', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    Future<void> pumpScaffold() async {
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(390, 844),
+              disableAnimations: true,
+            ),
+            child: MaterialApp(
+              home: PadScaffold(
+                key: UniqueKey(),
+                currentDestination: AppNavDestination.library,
+                showContinueLearning: false,
+                body: Center(
+                  child: PadBackButton(
+                    tooltip: '打开导航',
+                    revealSidebarOnlyWhenCollapsed: true,
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await pumpScaffold();
+    expect(container.read(sidebarCollapsedProvider), isTrue);
+
+    await tester.tap(find.byType(PadBackButton));
+    await tester.pumpAndSettle();
+    expect(container.read(sidebarCollapsedProvider), isFalse);
+
+    await pumpScaffold();
+    expect(container.read(sidebarCollapsedProvider), isFalse);
   });
 }

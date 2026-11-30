@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/vocab_goal_store.dart';
 import 'vocab_graph_tab.dart';
 import 'vocab_list_tab.dart';
@@ -44,12 +45,24 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? railBack = padSidebarRevealLeading(ref);
     return PadScaffold(
       currentDestination: AppNavDestination.words,
       showContinueLearning: false,
       backgroundColor: VocabTheme.bg,
       body: Column(
         children: <Widget>[
+          if (railBack != null)
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: railBack,
+                ),
+              ),
+            ),
           Expanded(
             child: IndexedStack(
               index: _tab,
