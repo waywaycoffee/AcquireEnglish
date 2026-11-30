@@ -223,11 +223,12 @@ void main() {
       );
       if (pronunciationScoringEnabled) {
         expect(
-          _gradientButtonTap(
-            tester,
-            find.byKey(const ValueKey<String>('pronunciation-score-button')),
-          ),
-          isNull,
+          find.byKey(const ValueKey<String>('pronunciation-score-button')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('pronunciation-record-stop')),
+          findsOneWidget,
         );
       } else {
         expect(
