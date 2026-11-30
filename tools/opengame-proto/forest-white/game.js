@@ -185,6 +185,11 @@ function petMesh(def) {
 
 const wrap = document.getElementById('stage-wrap');
 const canvas = document.getElementById('c');
+const fxLayer = document.getElementById('fx-layer');
+const waveBar = document.getElementById('wave-bar');
+const waveLabel = document.getElementById('wave-label');
+const waveFillIn = document.getElementById('wave-fill-in');
+const enemyCountEl = document.getElementById('enemy-count');
 const elCandy = document.getElementById('candy');
 const elMarbles = document.getElementById('marbles');
 const elShards = document.getElementById('shards');
@@ -225,6 +230,16 @@ const btnUnlockPet = document.getElementById('btnUnlockPet');
 const btnUnlockCandy = document.getElementById('btnUnlockCandy');
 const btnUnlockDismiss = document.getElementById('btnUnlockDismiss');
 
+const navBtns = {
+  pachinko: btnPachinko,
+  td: btnTd,
+  codex: btnCodex,
+  trade: btnTrade,
+  stages: btnStages,
+  leaderboard: btnLeaderboard,
+  learn: btnLearn,
+};
+
 let mode = 'pachinko';
 let toastT = 0;
 let selectedPracticeTask = 'fsrs_review';
@@ -233,7 +248,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xa8dcc0);
+scene.background = null;
 const camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 100);
 camera.position.set(0, 10.2, 16);
 camera.lookAt(0, 3.2, 0);
@@ -252,10 +267,104 @@ const rootTd = new THREE.Group();
 scene.add(rootPachinko, rootTd);
 rootTd.visible = false;
 
-function toast(msg) {
+function toast(msg, juicy = false) {
   elToast.textContent = msg;
+  elToast.classList.toggle('juicy', juicy);
   elToast.classList.add('show');
-  toastT = 1.6;
+  toastT = juicy ? 2.1 : 1.6;
+}
+
+const juice = {
+  pegFlashT: 0,
+  slotGlow: null,
+  previewGhost: null,
+  previewSlot: null,
+  elementalFlash: 0,
+  flashColor: 0xffffff,
+};
+
+function screenShake() {
+  wrap.classList.remove('shake');
+  void wrap.offsetWidth;
+  wrap.classList.add('shake');
+}
+
+function floatReward(text, xPct = 50, yPct = 45, color = '#ffb703') {
+  const el = document.createElement('div');
+  el.className = 'float-reward';
+  el.textContent = text;
+  el.style.left = `${xPct}%`;
+  el.style.top = `${yPct}%`;
+  el.style.color = color;
+  fxLayer.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+}
+
+function flyCandyToHud(emoji, fromX, fromY) {
+  const candyPill = document.querySelector('.pill.candy');
+  if (!candyPill) return;
+  const pr = candyPill.getBoundingClientRect();
+  const wr = wrap.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'fly-candy';
+  el.textContent = emoji;
+  el.style.left = `${fromX - wr.left}px`;
+  el.style.top = `${fromY - wr.top}px`;
+  el.style.setProperty('--tx', `${pr.left + pr.width / 2 - fromX}px`);
+  el.style.setProperty('--ty', `${pr.top + pr.height / 2 - fromY}px`);
+  fxLayer.appendChild(el);
+  setTimeout(() => el.remove(), 700);
+}
+
+const sparkPool = [];
+function getSparkMat(color) {
+  let m = sparkPool.find((s) => s.color === color && !s.inUse);
+  if (!m) {
+    m = { color, mesh: new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), toonMat(color)), inUse: false };
+    sparkPool.push(m);
+  }
+  m.inUse = true;
+  return m;
+}
+
+const particles = [];
+function burstParticles(x, y, color, n = 8, parent = rootPachinko) {
+  for (let i = 0; i < n; i++) {
+    const sm = getSparkMat(color);
+    const p = sm.mesh;
+    p.position.set(x, y, 0.15);
+    parent.add(p);
+    particles.push({
+      mesh: p,
+      parent,
+      vx: rand(-3, 3),
+      vy: rand(1, 4),
+      life: rand(0.25, 0.55),
+      spark: sm,
+    });
+  }
+}
+
+function updateParticles(dt) {
+  for (const p of particles) {
+    p.life -= dt;
+    p.vy -= 9 * dt;
+    p.mesh.position.x += p.vx * dt;
+    p.mesh.position.y += p.vy * dt;
+    p.mesh.scale.setScalar(Math.max(0.1, p.life * 2));
+    if (p.life <= 0) {
+      p.parent.remove(p.mesh);
+      p.spark.inUse = false;
+      p.dead = true;
+    }
+  }
+  for (let i = particles.length - 1; i >= 0; i--) {
+    if (particles[i].dead) particles.splice(i, 1);
+  }
+}
+
+function setSceneBackdrop(sceneKey) {
+  wrap.dataset.scene = sceneKey;
 }
 
 function ownedInstances() {
@@ -284,12 +393,13 @@ function refreshHud() {
 }
 
 /* ---------- Pachinko ---------- */
-const pachinko = { pegs: [], slots: [], marble: null };
+const pachinko = { pegs: [], slots: [], marble: null, pegMeshes: [], lastSlotIdx: -1 };
 
 function buildPachinko() {
   while (rootPachinko.children.length) rootPachinko.remove(rootPachinko.children[0]);
   pachinko.pegs = [];
   pachinko.slots = [];
+  pachinko.pegMeshes = [];
 
   const back = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 13), toonMat(0xb8e8c8));
   back.position.set(0, 4.2, -0.45);
@@ -308,8 +418,10 @@ function buildPachinko() {
       peg.position.set(x, y, 0);
       rootPachinko.add(peg);
       pachinko.pegs.push({ x, y, r: 0.2 });
+      pachinko.pegMeshes.push(peg);
     }
   }
+  pachinko.lastSlotIdx = -1;
 
   const wallGeo = new THREE.BoxGeometry(0.16, 10.6, 0.35);
   const left = new THREE.Mesh(wallGeo, toonMat(0xf8bbd0));
@@ -331,7 +443,7 @@ function buildPachinko() {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(slotW * 0.9, 0.65, 0.3), toonMat(r.color, r.color));
     mesh.position.set(x, 0.55, 0);
     rootPachinko.add(mesh);
-    pachinko.slots.push({ x, w: slotW * 0.9, ...r });
+    pachinko.slots.push({ x, w: slotW * 0.9, mesh, idx: i, ...r });
   });
 
   const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 0.3, 14), toonMat(0x81c784));
@@ -349,7 +461,8 @@ function spawnMarble() {
   const x = rand(-0.7, 0.7);
   ball.position.set(x, 10.35, 0);
   rootPachinko.add(ball);
-  pachinko.marble = { mesh: ball, x, y: 10.35, vx: rand(-0.5, 0.5), vy: -0.15, r: 0.22 };
+  pachinko.marble = { mesh: ball, x, y: 10.35, vx: rand(-0.55, 0.55), vy: -0.2, r: 0.22, pegHits: 0 };
+  burstParticles(x, 10.35, 0xe3f2fd, 5);
   refreshHud();
 }
 
@@ -368,22 +481,42 @@ function resolvePeg(m, peg) {
     m.vx -= 1.6 * vn * nx;
     m.vy -= 1.6 * vn * ny;
   }
-  m.vx += rand(-0.35, 0.35);
+  m.vx += rand(-0.42, 0.42);
+  m.pegHits = (m.pegHits || 0) + 1;
+  juice.pegFlashT = 0.08;
+  burstParticles(peg.x, peg.y, 0xfff9c4, 3);
+  if (m.pegHits % 4 === 0) m.vy += rand(0.4, 0.9);
 }
 
 function grantSlotReward(slot) {
+  screenShake();
+  const rect = canvas.getBoundingClientRect();
+  const sx = rect.left + rect.width * (0.5 + slot.x / 8.2);
+  const sy = rect.top + rect.height * 0.78;
+  if (slot.mesh) {
+    slot.mesh.scale.set(1.25, 1.25, 1.35);
+    setTimeout(() => slot.mesh?.scale?.set(1, 1, 1), 320);
+    burstParticles(slot.x, 0.55, slot.color, 14);
+  }
   if (slot.kind === 'candy') {
     state.candy += slot.amount;
-    toast(`糖果 +${slot.amount}`);
+    toast(`糖果 +${slot.amount}`, true);
+    floatReward(`+${slot.amount} 🍬`, 48, 52, '#ffb703');
+    for (let i = 0; i < Math.min(slot.amount, 4); i++) {
+      setTimeout(() => flyCandyToHud('🍬', sx + rand(-20, 20), sy), i * 90);
+    }
   } else {
     state.petShards += slot.amount;
-    toast(`碎片 +${slot.amount}`);
+    toast(`碎片 +${slot.amount}`, true);
+    floatReward(`+${slot.amount} ✨`, 48, 52, '#a5d6a7');
+    flyCandyToHud('✨', sx, sy);
     if (state.petShards >= SHARD_CRAFT) {
       state.petShards -= SHARD_CRAFT;
       const def = pick(PET_DEFS.filter((d) => !d.rare));
       const inst = { id: uid(), defId: def.id, level: 1, wordbookId: state.wordbookId, listed: false };
       state.instances.push(inst);
-      toast(`碎片合成 ${def.emoji}${def.name}`);
+      toast(`碎片合成 ${def.emoji}${def.name}`, true);
+      screenShake();
       checkCollectionAward();
     }
   }
@@ -392,16 +525,39 @@ function grantSlotReward(slot) {
 }
 
 function updatePachinko(dt) {
+  if (juice.pegFlashT > 0) {
+    juice.pegFlashT -= dt;
+    const s = 1 + juice.pegFlashT * 2.5;
+    for (const peg of pachinko.pegMeshes) peg.scale.setScalar(s);
+  } else {
+    for (const peg of pachinko.pegMeshes) peg.scale.setScalar(1);
+  }
   const m = pachinko.marble;
-  if (!m) return;
-  m.vy -= 13 * dt;
-  m.vx *= 0.998;
+  if (!m) {
+    if (juice.slotGlow?.mesh) juice.slotGlow.mesh.scale.set(1, 1, 1);
+    return;
+  }
+  m.vy -= 16 * dt;
+  m.vx *= 0.996;
   m.x += m.vx * dt;
   m.y += m.vy * dt;
-  if (m.x - m.r < -3.5) { m.x = -3.5 + m.r; m.vx = Math.abs(m.vx) * 0.72; }
-  if (m.x + m.r > 3.5) { m.x = 3.5 - m.r; m.vx = -Math.abs(m.vx) * 0.72; }
+  if (m.x - m.r < -3.5) { m.x = -3.5 + m.r; m.vx = Math.abs(m.vx) * 0.78; }
+  if (m.x + m.r > 3.5) { m.x = 3.5 - m.r; m.vx = -Math.abs(m.vx) * 0.78; }
   for (const peg of pachinko.pegs) resolvePeg(m, peg);
   m.mesh.position.set(m.x, m.y, 0);
+  let nearIdx = 0;
+  let nearD = Infinity;
+  for (const s of pachinko.slots) {
+    const d = Math.abs(m.x - s.x);
+    if (d < nearD) { nearD = d; nearIdx = s.idx ?? 0; }
+    const pulse = d < s.w * 0.55 ? 1.08 + Math.sin(performance.now() * 0.012) * 0.06 : 1;
+    s.mesh.scale.set(pulse, pulse, pulse);
+  }
+  if (nearIdx !== pachinko.lastSlotIdx && m.y < 3.5) {
+    pachinko.lastSlotIdx = nearIdx;
+    const slot = pachinko.slots[nearIdx];
+    if (slot) floatReward(slot.label, 50, 58, '#fff9c4');
+  }
   if (m.y < 0.95) {
     let hit = pachinko.slots[0];
     let best = Infinity;
@@ -434,7 +590,67 @@ const td = {
   slots: [],
   baseMesh: null,
   reportedWave: 0,
+  pressureGlow: null,
 };
+
+function updateWaveHud() {
+  if (mode !== 'td') {
+    waveBar.classList.remove('show', 'pressure');
+    return;
+  }
+  waveBar.classList.add('show');
+  const st = currentStage();
+  const progress = td.maxWaves ? (td.wave / td.maxWaves) * 100 : 0;
+  waveLabel.textContent = `波 ${td.wave}/${td.maxWaves} · ${st.name}`;
+  waveFillIn.style.width = `${progress}%`;
+  const alive = td.enemies.length;
+  const pending = td.spawnLeft;
+  enemyCountEl.textContent = `👾 ${alive}${pending > 0 ? `+${pending}` : ''}`;
+  const pressure = alive + pending >= 6 || td.baseHp < 35;
+  waveBar.classList.toggle('pressure', pressure);
+  if (td.pressureGlow) {
+    td.pressureGlow.visible = pressure;
+    td.pressureGlow.material.opacity = 0.12 + Math.sin(performance.now() * 0.008) * 0.05;
+  }
+}
+
+function clearPlacementPreview() {
+  if (juice.previewGhost) {
+    rootTd.remove(juice.previewGhost);
+    juice.previewGhost = null;
+  }
+  juice.previewSlot = null;
+}
+
+function showPlacementPreview(slot) {
+  if (!slot || slot.occupied || !td.selectedInstId) {
+    clearPlacementPreview();
+    return;
+  }
+  if (juice.previewSlot === slot && juice.previewGhost) return;
+  juice.previewSlot = slot;
+  const inst = state.instances.find((i) => i.id === td.selectedInstId);
+  if (!inst) return;
+  const def = defForInst(inst);
+  clearPlacementPreview();
+  const g = petMesh(def);
+  g.position.set(slot.x, slot.y, 0.35);
+  g.traverse((o) => {
+    if (o.material) {
+      o.material = o.material.clone();
+      o.material.transparent = true;
+      o.material.opacity = 0.45;
+    }
+  });
+  rootTd.add(g);
+  juice.previewGhost = g;
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.42, 0.52, 24),
+    new THREE.MeshBasicMaterial({ color: EL_COLOR[def.element], transparent: true, opacity: 0.55 }),
+  );
+  ring.position.set(slot.x, slot.y, 0.05);
+  g.add(ring);
+}
 
 function currentStage() {
   return STAGES.find((s) => s.id === state.stageId) || STAGES[0];
@@ -470,8 +686,18 @@ function buildTd() {
   td.slots = [];
 
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(10, 12), toonMat(0x9ad7b4));
+  ground.material.transparent = true;
+  ground.material.opacity = 0.72;
   ground.position.set(0, 5, -0.55);
   rootTd.add(ground);
+
+  const pressurePlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(10.2, 12.2),
+    new THREE.MeshBasicMaterial({ color: 0xff5a5f, transparent: true, opacity: 0 }),
+  );
+  pressurePlane.position.set(0, 5, -0.48);
+  rootTd.add(pressurePlane);
+  td.pressureGlow = pressurePlane;
 
   for (let i = 0; i < td.path.length - 1; i++) {
     const a = td.path[i];
@@ -536,8 +762,10 @@ function startWave() {
   td.wave += 1;
   td.running = true;
   td.spawnLeft = 3 + td.wave * 2;
-  td.spawnCd = 0.2;
-  toast(`第 ${td.wave}/${td.maxWaves} 波`);
+  td.spawnCd = 0.08;
+  toast(`第 ${td.wave}/${td.maxWaves} 波`, true);
+  screenShake();
+  updateWaveHud();
 }
 
 function spawnEnemy() {
@@ -566,7 +794,9 @@ async function finishStage() {
   const best = Math.max(state.maxWaveByStage[state.stageId] || 0, td.wave);
   state.maxWaveByStage[state.stageId] = best;
   td.reportedWave = best;
-  toast(`通关 +${st.reward} 糖果`);
+  toast(`通关 +${st.reward} 糖果`, true);
+  screenShake();
+  floatReward(`通关 +${st.reward} 🍬`, 50, 40);
   await api.postLeaderboardScore({
     displayName: state.displayName,
     maxWave: best,
@@ -603,7 +833,11 @@ function placeTowerAt(slot) {
     stageId: state.stageId,
     wave: td.wave,
   });
-  toast(`${def.emoji} 上报词书 ${inst.wordbookId || state.wordbookId}`);
+  burstParticles(slot.x, slot.y, EL_COLOR[def.element], 10, rootTd);
+  screenShake();
+  clearPlacementPreview();
+  toast(`${def.emoji} 上阵 · ${EL_CN[def.element]}系`, true);
+  renderTdBar();
 }
 
 function updateTd(dt) {
@@ -615,9 +849,10 @@ function updateTd(dt) {
     if (td.spawnCd <= 0) {
       spawnEnemy();
       td.spawnLeft -= 1;
-      td.spawnCd = 0.8;
+      td.spawnCd = clamp(0.55 - td.wave * 0.03, 0.28, 0.55);
     }
   }
+  updateWaveHud();
 
   const segs = [];
   let total = 0;
@@ -636,6 +871,8 @@ function updateTd(dt) {
       td.baseHp -= 10;
       rootTd.remove(e.mesh);
       e.dead = true;
+      screenShake();
+      burstParticles(e.mesh.position.x, e.mesh.position.y, 0xff5a5f, 6, rootTd);
       if (td.baseHp <= 0) {
         td.baseHp = 0;
         td.lost = true;
@@ -665,6 +902,7 @@ function updateTd(dt) {
       rootTd.remove(e.mesh);
       e.dead = true;
       state.candy += 1;
+      burstParticles(e.mesh.position.x, e.mesh.position.y, EL_COLOR[e.element], 5, rootTd);
     }
   }
   td.enemies = td.enemies.filter((e) => !e.dead);
@@ -684,11 +922,12 @@ function updateTd(dt) {
     }
     if (target && tw.cd <= 0) {
       tw.cd = tw.cdNeed;
-      const dmg = petAtk(tw.inst.level, tw.inst) * elementMul(tw.def.element, target.element);
+      const mul = elementMul(tw.def.element, target.element);
+      const dmg = petAtk(tw.inst.level, tw.inst) * mul;
       const bolt = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), toonMat(EL_COLOR[tw.def.element]));
       bolt.position.set(tw.x, tw.y, 0.4);
       rootTd.add(bolt);
-      td.projectiles.push({ mesh: bolt, target, speed: 7.5, dmg, skill: tw.def.skill, element: tw.def.element });
+      td.projectiles.push({ mesh: bolt, target, speed: 9.5, dmg, skill: tw.def.skill, element: tw.def.element, mul });
     }
   }
 
@@ -705,6 +944,13 @@ function updateTd(dt) {
       p.target.hp -= p.dmg;
       if (p.skill === 'slow') p.target.slowT = 1.5;
       if (p.skill === 'burn') { p.target.burnT = 2; p.target.burnDps = 5 + p.dmg * 0.07; }
+      const m = p.mul ?? 1;
+      if (m >= 1.5) {
+        burstParticles(tp.x, tp.y, EL_COLOR[p.element], 7, rootTd);
+        floatReward('克制!', 50 + tp.x * 5, 35 - tp.y * 2, '#80ed99');
+      } else if (m < 0.8) {
+        floatReward('抵抗', 50 + tp.x * 5, 35 - tp.y * 2, '#9bb6a4');
+      }
       rootTd.remove(p.mesh);
       p.dead = true;
     } else {
@@ -723,7 +969,9 @@ function updateTd(dt) {
       td.won = true;
       finishStage();
     } else {
-      toast(`波次清除 · 最高 ${best}`);
+      toast(`波次清除 · 最高 ${best}`, true);
+      screenShake();
+      floatReward(`+${3 + td.wave} 🍬`, 50, 38);
       api.postLeaderboardScore({
         displayName: state.displayName,
         maxWave: best,
@@ -1030,6 +1278,9 @@ function setMode(next) {
   hidePanels();
   rootPachinko.visible = next === 'pachinko';
   rootTd.visible = next === 'td';
+  setSceneBackdrop(next === 'pachinko' ? 'pachinko' : next === 'td' ? 'td' : 'hub');
+  Object.entries(navBtns).forEach(([k, btn]) => btn?.classList.toggle('active', k === next));
+  if (next !== 'td') clearPlacementPreview();
   if (panels[next]) panels[next].classList.add('show');
   if (next === 'td') {
     tdBar.classList.add('show');
@@ -1041,6 +1292,7 @@ function setMode(next) {
   if (next === 'stages') renderStages();
   if (next === 'leaderboard') renderLeaderboard();
   if (next === 'learn') renderLearn();
+  updateWaveHud();
   refreshHud();
 }
 
@@ -1080,6 +1332,12 @@ canvas.addEventListener('pointerdown', (ev) => {
     const slot = hitTdSlot(ev);
     if (slot) placeTowerAt(slot);
   }
+});
+
+canvas.addEventListener('pointermove', (ev) => {
+  if (mode !== 'td' || !td.selectedInstId) return;
+  const slot = hitTdSlot(ev);
+  showPlacementPreview(slot);
 });
 
 btnPachinko.onclick = () => setMode('pachinko');
@@ -1188,6 +1446,10 @@ function frame(now) {
   }
   if (mode === 'pachinko') updatePachinko(dt);
   if (mode === 'td') updateTd(dt);
+  updateParticles(dt);
+  if (juice.previewGhost) {
+    juice.previewGhost.rotation.z = Math.sin(now * 0.005) * 0.08;
+  }
   rootPachinko.rotation.y = Math.sin(now * 0.0003) * 0.02;
   rootTd.rotation.y = Math.sin(now * 0.00028) * 0.018;
   renderer.render(scene, camera);

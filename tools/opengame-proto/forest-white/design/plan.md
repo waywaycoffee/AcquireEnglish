@@ -122,10 +122,13 @@ python3 -m http.server 8765
 ## 视觉说明（诚实边界）
 
 - 已实现：`MeshToonMaterial`、粉彩光、圆角萌宠/史莱姆、糖果色弹珠台 — **程序生成**。
+- 试玩衬底：`assets/wg-*.jpg`（来自 `docs/product/mockups/word-guard-*.jpg`，白标非塔塔正版）。
+- Juice：屏震、粒子、浮动奖励、糖果飞入 HUD、弹珠槽位预选提示、塔防放置幽灵预览、波次压力条。
 - **未**达到：定稿插画级森林场景 / 塔塔冒险队官方 Q 版资源；需后续 OpenGame 换皮或导入 glTF 资产。
 
 ## 文件
 
-- `index.html` — 竖屏 HUD + 面板  
+- `index.html` — 竖屏 HUD + 面板 + mockup 衬底  
 - `game.js` — Three.js 双模块玩法  
 - `api.js` — 接口形态 + localStorage mock  
+- `assets/` — Word Guard 风格 mockup 引用（见 `assets/README.md`）

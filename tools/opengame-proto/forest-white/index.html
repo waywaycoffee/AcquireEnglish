@@ -38,8 +38,83 @@
       background: radial-gradient(circle at 50% 18%, #1d3a2a, var(--bg) 55%);
       overflow: hidden;
       box-shadow: 0 0 0 1px var(--line);
+      transition: transform 0.05s linear;
     }
-    canvas { display: block; width: 100%; height: 100%; }
+    #stage-wrap.shake { animation: screenShake 0.32s ease-out; }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px) rotate(-0.3deg); }
+      40% { transform: translate(4px, -2px) rotate(0.3deg); }
+      60% { transform: translate(-3px, -1px); }
+      80% { transform: translate(2px, 3px); }
+    }
+    #bg-layer {
+      position: absolute; inset: 0; z-index: 0;
+      background-size: cover; background-position: center 22%;
+      opacity: 0.38;
+      transition: opacity 0.35s ease, background-image 0.35s ease;
+      pointer-events: none;
+    }
+  #stage-wrap[data-scene="pachinko"] #bg-layer {
+    background-image: url('./assets/wg-pachinko-bg.jpg');
+    opacity: 0.42;
+  }
+  #stage-wrap[data-scene="td"] #bg-layer {
+    background-image: url('./assets/wg-td-bg.jpg');
+    opacity: 0.36;
+  }
+  #stage-wrap[data-scene="hub"] #bg-layer {
+    background-image: url('./assets/wg-hub-bg.jpg');
+    opacity: 0.5;
+  }
+  canvas { display: block; width: 100%; height: 100%; position: relative; z-index: 1; }
+    #fx-layer {
+      position: absolute; inset: 0; z-index: 15;
+      pointer-events: none; overflow: hidden;
+    }
+    .float-reward {
+      position: absolute;
+      font-weight: 900; font-size: 15px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.55);
+      animation: floatUp 0.9s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      15% { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
+    }
+    .fly-candy {
+      position: absolute; width: 28px; height: 28px;
+      font-size: 22px; line-height: 28px; text-align: center;
+      animation: flyToHud 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes flyToHud {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0.2; transform: translate(var(--tx), var(--ty)) scale(0.35); }
+    }
+    #wave-bar {
+      position: absolute; left: 10px; right: 10px; top: 64px;
+      display: none; gap: 6px; align-items: center; z-index: 12;
+      padding: 6px 10px; border-radius: 12px;
+      background: rgba(8,14,11,.72); border: 1px solid var(--line);
+      font-size: 11px; font-weight: 800;
+    }
+    #wave-bar.show { display: flex; }
+    #wave-fill {
+      flex: 1; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,.1); overflow: hidden;
+    }
+    #wave-fill > i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--candy));
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    #wave-bar.pressure #wave-fill > i {
+      background: linear-gradient(90deg, var(--danger), #ff9f1c);
+    }
     #hud {
       position: absolute; inset: 0;
       pointer-events: none;
@@ -72,6 +147,10 @@
       cursor: pointer;
     }
     .btn:active { transform: scale(0.97); }
+    .nav .btn.active {
+      outline: 2px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--panel));
+    }
     .btn.primary { background: var(--accent); color: #083000; border-color: transparent; }
     .btn.ghost { background: rgba(255,255,255,0.06); }
     .btn.danger { background: color-mix(in srgb, var(--danger) 25%, transparent); color: #ffd4d4; }
@@ -123,6 +202,12 @@
       white-space: nowrap; z-index: 20;
     }
     .toast.show { opacity: 1; }
+    .toast.juicy {
+      font-size: 15px;
+      background: linear-gradient(135deg, rgba(88,204,2,.92), rgba(255,183,3,.88));
+      color: #052800;
+      box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    }
     #hint {
       position: absolute; left: 10px; right: 10px; top: 52px;
       text-align: center; font-size: 11px; color: var(--muted);
@@ -183,8 +268,15 @@
   </style>
 </head>
 <body>
-  <div id="stage-wrap">
+  <div id="stage-wrap" data-scene="pachinko">
+    <div id="bg-layer"></div>
     <canvas id="c"></canvas>
+    <div id="fx-layer"></div>
+    <div id="wave-bar">
+      <span id="wave-label">波 0/5</span>
+      <div id="wave-fill"><i id="wave-fill-in"></i></div>
+      <span id="enemy-count">👾 0</span>
+    </div>
     <div id="hint"></div>
     <div id="hud">
       <div class="topbar">
