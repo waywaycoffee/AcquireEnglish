@@ -44,8 +44,7 @@ class EarGrindFloatingCd extends ConsumerWidget {
           child: CdBallWidget(
             state: ballState,
             progress: progress,
-            // Tap = play/pause in place; long-press opens the full player.
-            onTap: () => ref.read(earGrindProvider.notifier).togglePlay(),
+            onTap: () => context.push('/ear-grind/play'),
           ),
         ),
       ),

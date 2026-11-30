@@ -20,8 +20,8 @@ class EarGrindForeground {
         channelId: 'ear_grind_media',
         channelName: '磨耳朵播放',
         channelDescription: '息屏或锁屏时继续播放导入的音频/视频声音',
-        channelImportance: NotificationChannelImportance.LOW,
-        priority: NotificationPriority.LOW,
+        channelImportance: NotificationChannelImportance.DEFAULT,
+        priority: NotificationPriority.DEFAULT,
         onlyAlertOnce: true,
         showWhen: true,
         playSound: false,
@@ -108,6 +108,10 @@ class EarGrindForeground {
     await FlutterForegroundTask.updateService(
       notificationTitle: title,
       notificationText: body,
+      notificationButtons: const <NotificationButton>[
+        NotificationButton(id: 'toggle', text: '播放/暂停'),
+        NotificationButton(id: 'open', text: '打开'),
+      ],
     );
   }
 

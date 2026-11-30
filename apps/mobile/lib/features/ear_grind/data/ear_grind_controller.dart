@@ -27,7 +27,7 @@ class EarGrindState {
     this.session,
     this.playing = false,
     this.loop = true,
-    this.speed = 1.0,
+    this.speed = 0.9,
     this.position = Duration.zero,
     this.duration = Duration.zero,
     this.audioOnly = false,
@@ -217,8 +217,10 @@ class EarGrindController extends Notifier<EarGrindState> {
     final EarGrindSession? s = state.session;
     if (s == null) return;
     final String body = state.playing
-        ? (state.audioOnly ? '仅声音播放中（息屏友好）' : '播放中')
-        : '已暂停';
+        ? (state.audioOnly
+            ? '仅声音播放中 · 锁屏可继续听'
+            : '播放中 · 锁屏可继续听')
+        : '已暂停 · 通知栏可继续';
     await EarGrindForeground.update(
       title: '磨耳朵 · ${s.title}',
       body: body,

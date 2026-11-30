@@ -1,3 +1,5 @@
+import '../../ear_grind/data/ear_grind_controller.dart';
+import '../../ear_grind/data/ear_grind_foreground.dart';
 import '../../daily_path/presentation/today_path_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'dart:async';
@@ -7110,10 +7112,52 @@ class PadPortraitPlayerScreenState
   }
 
   Future<void> _toggleEarPolish() async {
-    if (!_earPolishOn && !await _allowVideoMemberFeature()) return;
+    final bool turningOn = !_earPolishOn;
+    if (turningOn && !await _allowVideoMemberFeature()) return;
     if (!mounted) return;
-    setState(() => _earPolishOn = !_earPolishOn);
-    _showMessage(_earPolishOn ? '磨耳朵已开启' : '磨耳朵已关闭');
+
+    if (!turningOn) {
+      setState(() => _earPolishOn = false);
+      await ref.read(earGrindProvider.notifier).stopAndClose();
+      _showMessage('磨耳朵已关闭');
+      return;
+    }
+
+    final String? asset = _videoAsset?.trim();
+    if (asset == null || asset.isEmpty) {
+      _showMessage('请先等待视频加载完成');
+      return;
+    }
+
+    await EarGrindForeground.requestPermissions();
+    final PlayerCourseLookupResult courseContext =
+        resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
+    final String courseTitle = (courseContext.course?.title ?? '').trim();
+    final String epTitle = (courseContext.episode?.title ?? '').trim();
+    final String displayTitle = epTitle.isNotEmpty
+        ? (courseTitle.isNotEmpty ? '$courseTitle · $epTitle' : epTitle)
+        : (courseTitle.isNotEmpty ? courseTitle : '本集');
+
+    await ref.read(earGrindProvider.notifier).open(
+          EarGrindSession(
+            title: displayTitle,
+            mediaPath: asset,
+            isVideo: true,
+          ),
+        );
+    await ref.read(earGrindProvider.notifier).setSpeed(0.9);
+    await ref.read(earGrindProvider.notifier).setAudioOnly(true);
+    try {
+      await _videoPlayer?.pause();
+    } catch (_) {}
+
+    if (!mounted) return;
+    setState(() => _earPolishOn = true);
+    _showMessage('磨耳朵已开启 · 锁屏可继续听');
+    context.push('/ear-grind/play');
   }
 
   Future<void> _toggleDictationPractice() async {
