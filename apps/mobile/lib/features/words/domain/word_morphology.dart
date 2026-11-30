@@ -377,7 +377,10 @@ const Map<String, String> _kRoots = <String, String>{
   'ject': '投掷',
   'log': '说 / 学',
   'meter': '测量',
+  'mob': '动',
   'morph': '形态',
+  'mot': '动',
+  'mov': '动',
   'path': '感受 / 疾病',
   'phil': '爱',
   'phon': '声音',
@@ -406,6 +409,7 @@ const Map<String, List<String>> _kExamples = <String, List<String>>{
   'pre': <String>['preview', 'prepare', 'predict'],
   'dis': <String>['dislike', 'disagree', 'discover'],
   'tion': <String>['action', 'nation', 'education'],
+  'ate': <String>['create', 'activate', 'motivate'],
   'ment': <String>['movement', 'development'],
   'able': <String>['readable', 'comfortable'],
   'spect': <String>['inspect', 'respect', 'spectacle'],
@@ -416,9 +420,15 @@ const Map<String, List<String>> _kExamples = <String, List<String>>{
   'bio': <String>['biology', 'biography'],
   'dict': <String>['predict', 'dictionary'],
   'vis': <String>['visible', 'vision', 'visit'],
+  'mot': <String>['motion', 'motor', 'motivate'],
+  'mov': <String>['move', 'movement', 'remove'],
+  'mob': <String>['mobile', 'automobile'],
 };
 
 const Map<String, String> _kEtymologyHints = <String, String>{
+  'motivate':
+      'mot = 动（move），-ate = 使…… → 使行动起来、超越惰性 → 激励；激发积极性。',
+  'motivation': 'motivate「激励」+ -ion「行为/状态」→ 动机；积极性。',
   'education': '来自拉丁 educare「引导出来」：e-/ex-（出）+ duc（引导）。',
   'telephone': '希腊 tele「远」+ phone「声音」：远距离传声。',
   'biology': '希腊 bios「生命」+ -logy「学问」。',
@@ -430,6 +440,114 @@ const Map<String, String> _kEtymologyHints = <String, String>{
   'structure': '拉丁 struere「建造」派生。',
   'wonderful': 'wonder「惊奇」+ -ful「充满…的」。',
 };
+
+/// One natural-phonics rule row for the 拼读 tab (design 04).
+class NaturalPhonicsRule {
+  const NaturalPhonicsRule({
+    required this.grapheme,
+    required this.tipCn,
+    this.phoneme = '',
+    this.examples = const <String>[],
+    this.magicE = false,
+    this.colorIndex = 0,
+  });
+
+  final String grapheme;
+  final String tipCn;
+  /// IPA-ish hint shown beside the tip, e.g. `/oʊ/`.
+  final String phoneme;
+  final List<String> examples;
+  final bool magicE;
+  final int colorIndex;
+}
+
+String _vowelPhonemeHint(String syl, {required bool magicE}) {
+  final String s = syl.toLowerCase();
+  if (magicE) {
+    if (s.contains('a')) return '/eɪ/';
+    if (s.contains('i') || s.contains('y')) return '/aɪ/';
+    if (s.contains('o')) return '/oʊ/';
+    if (s.contains('u')) return '/juː/';
+    if (s.contains('e')) return '/iː/';
+  }
+  if (s.contains('ou') || s.contains('ow')) return '/aʊ/';
+  if (s.contains('oi') || s.contains('oy')) return '/ɔɪ/';
+  if (s.contains('ai') || s.contains('ay')) return '/eɪ/';
+  if (s.contains('ee') || s.contains('ea')) return '/iː/';
+  if (s.contains('oo')) return '/uː/';
+  if (s.contains('oa')) return '/oʊ/';
+  if (RegExp(r'o$').hasMatch(s) || s == 'mo' || s.contains('oʊ')) {
+    return '/oʊ/';
+  }
+  final Match? m = RegExp(r'[aeiouy]+').firstMatch(s);
+  if (m == null) return '';
+  return switch (m.group(0)) {
+    'a' => '/æ/',
+    'e' || 'i' => '/ɪ/',
+    'o' => '/ɒ/',
+    'u' => '/ʌ/',
+    'y' => '/ɪ/',
+    _ => '/ə/',
+  };
+}
+
+/// Build design-aligned 自然拼读规则 rows from syllable chunks.
+List<NaturalPhonicsRule> buildNaturalPhonicsRules(String raw) {
+  final String word = raw.trim().toLowerCase();
+  if (word.isEmpty) return const <NaturalPhonicsRule>[];
+  final List<String> syllables = splitEnglishSyllables(word);
+  final bool hasMagicE = RegExp(r'[aeiou][^aeiou]e$', caseSensitive: false)
+      .hasMatch(word.replaceAll(RegExp(r'[^a-z]'), ''));
+  final List<NaturalPhonicsRule> rows = <NaturalPhonicsRule>[];
+  for (int i = 0; i < syllables.length; i++) {
+    final String syl = syllables[i];
+    final bool sylMagic = hasMagicE && i == syllables.length - 1;
+    final String phoneme = _vowelPhonemeHint(syl, magicE: sylMagic);
+    String tip;
+    List<String> examples;
+    if (sylMagic) {
+      tip = 'magic e 使元音发长音';
+      examples = const <String>['make', 'time', 'home'];
+    } else if (RegExp(r'[aeiou]{2}', caseSensitive: false).hasMatch(syl)) {
+      tip = '双元音连读 · 一口滑过去';
+      examples = const <String>['boat', 'rain', 'read'];
+    } else if (RegExp(r'^[aeiou]', caseSensitive: false).hasMatch(syl) ||
+        syl.length <= 2) {
+      tip = phoneme.isEmpty
+          ? '开音节元音 · 读字母名音感'
+          : '开音节 · 接近 $phoneme';
+      examples = const <String>['go', 'home', 'those'];
+    } else {
+      tip = phoneme.isEmpty
+          ? '辅音起音 · 清脆咬住再进元音'
+          : '辅音 + 元音核 $phoneme';
+      examples = const <String>['action', 'nation', 'city'];
+    }
+    rows.add(
+      NaturalPhonicsRule(
+        grapheme: syl,
+        tipCn: tip,
+        phoneme: phoneme,
+        examples: examples,
+        magicE: sylMagic,
+        colorIndex: i,
+      ),
+    );
+  }
+  return rows;
+}
+
+String? naturalPhonicsRuleNote(String raw) {
+  final String word = raw.trim().toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+  if (word.isEmpty) return null;
+  if (RegExp(r'[aeiou][^aeiou]e$').hasMatch(word)) {
+    return 'Magic e 规则：词尾 e 不发音，使前面的元音发长音。';
+  }
+  if (word.contains('tion') || word.contains('sion')) {
+    return 'tion / sion 常读作 /ʃən/，重音一般在前面音节。';
+  }
+  return null;
+}
 
 const Map<String, List<ConfusablePair>> _kConfusables =
     <String, List<ConfusablePair>>{

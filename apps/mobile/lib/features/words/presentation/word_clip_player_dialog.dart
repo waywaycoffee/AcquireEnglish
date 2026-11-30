@@ -51,12 +51,16 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
   Player? _player;
   VideoController? _controller;
   StreamSubscription<Duration>? _posSub;
+  StreamSubscription<bool>? _playingSub;
   bool _degraded = false;
   bool _completed = false;
   /// True after first complete→FSRS path ran (strategy A: no re-score on replay).
   bool _fsrsHandled = false;
   bool _loading = true;
   bool _seeking = false;
+  bool _playing = false;
+  bool _loop = true;
+  bool _loopRestarting = false;
   String? _error;
   double _rate = 1.0;
   /// Position within [clipStart, clipEnd], seconds.
@@ -99,6 +103,10 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
       await player.seek(start);
       await player.setRate(_rate);
       await player.play();
+      _playingSub = player.stream.playing.listen((bool playing) {
+        if (!mounted) return;
+        if (_playing != playing) setState(() => _playing = playing);
+      });
       _posSub = player.stream.position.listen((Duration pos) {
         if (!mounted) return;
         final double sec = pos.inMilliseconds / 1000.0;
@@ -109,10 +117,19 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
           }
         }
         if (pos >= end) {
-          unawaited(player.pause());
           if (!_completed) {
             _completed = true;
             unawaited(_onComplete());
+          }
+          if (_loop) {
+            if (!_loopRestarting) {
+              _loopRestarting = true;
+              unawaited(_replay().whenComplete(() {
+                _loopRestarting = false;
+              }));
+            }
+          } else {
+            unawaited(player.pause());
             if (mounted) setState(() {});
           }
         }
@@ -125,6 +142,7 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
         _player = player;
         _controller = controller;
         _loading = false;
+        _playing = true;
         _posSec = _clipStart;
       });
     } catch (_) {
@@ -223,9 +241,31 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _togglePlay() async {
+    final Player? player = _player;
+    if (player == null || _degraded) return;
+    if (_playing) {
+      await player.pause();
+    } else {
+      if (_posSec >= _clipEnd - 0.05) {
+        await _replay();
+      } else {
+        await player.play();
+      }
+    }
+  }
+
+  String _fmt(double sec) {
+    final int total = sec.round().clamp(0, 24 * 3600);
+    final int m = total ~/ 60;
+    final int s = total % 60;
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
   @override
   void dispose() {
     unawaited(_posSub?.cancel());
+    unawaited(_playingSub?.cancel());
     final Player? player = _player;
     _player = null;
     if (player != null) {
@@ -240,6 +280,14 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
     final Size size = MediaQuery.sizeOf(context);
     final double width = (size.width * 0.92).clamp(280.0, 520.0);
     final double videoH = width * 9 / 16;
+    final String lemma = widget.word.trim().isEmpty
+        ? clip.targetWord
+        : widget.word.trim();
+    final String sourceLine = <String>[
+      if (clip.videoTitle.trim().isNotEmpty) clip.videoTitle.trim(),
+      if (clip.sourceType.trim().isNotEmpty) clip.sourceType.trim(),
+      if (clip.cefr.trim().isNotEmpty) clip.cefr.trim(),
+    ].join(' · ');
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -263,16 +311,33 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(14, 12, 6, 8),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Expanded(
-                          child: Text(
-                            clip.videoTitle,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppDesignTokens.textPrimary,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                lemma.isEmpty ? clip.videoTitle : lemma,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppDesignTokens.textPrimary,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                clip.videoTitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppDesignTokens.textSecondary,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         IconButton(
@@ -291,74 +356,156 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
                       color: AppDesignTokens.isDark
                           ? const Color(0xFF0B0D12)
                           : const Color(0xFF12141A),
-                      child: _loading
-                          ? Center(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          if (_loading)
+                            Center(
                               child: CircularProgressIndicator(
                                 color: AppDesignTokens.brandGreen,
                                 strokeWidth: 2.5,
                               ),
                             )
-                          : (_degraded || _controller == null)
-                              ? _StaticClipPane(
-                                  clip: clip,
-                                  error: _error,
-                                  emptyUrl: !clip.hasStream,
-                                )
-                              : Video(controller: _controller!),
+                          else if (_degraded || _controller == null)
+                            _StaticClipPane(
+                              clip: clip,
+                              error: _error,
+                              emptyUrl: !clip.hasStream,
+                            )
+                          else
+                            Video(controller: _controller!),
+                          if (!_loading && !_degraded)
+                            Positioned(
+                              left: 10,
+                              top: 10,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _playing
+                                      ? AppDesignTokens.brandGreen
+                                      : const Color(0xCC000000),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  _playing ? '播放中' : '已暂停',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppDesignTokens.onAccent,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (!_loading && !_degraded)
+                            Positioned(
+                              left: 12,
+                              right: 12,
+                              bottom: 10,
+                              child: Text(
+                                clip.targetSentence.isEmpty
+                                    ? lemma
+                                    : clip.targetSentence,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Color(0xFFF8FAFC),
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  shadows: <Shadow>[
+                                    Shadow(
+                                      blurRadius: 8,
+                                      color: Color(0xE6000000),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                   if (!_degraded && !_loading)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
-                      child: SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          trackHeight: 3,
-                          thumbShape: const RoundSliderThumbShape(
-                            enabledThumbRadius: 7,
+                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+                      child: Row(
+                        children: <Widget>[
+                          Text(
+                            '${_fmt(_posSec)} / ${_fmt(_clipEnd)}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppDesignTokens.textSecondary,
+                            ),
                           ),
-                          overlayShape: const RoundSliderOverlayShape(
-                            overlayRadius: 14,
+                          Expanded(
+                            child: SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                trackHeight: 3,
+                                thumbShape: const RoundSliderThumbShape(
+                                  enabledThumbRadius: 7,
+                                ),
+                                overlayShape: const RoundSliderOverlayShape(
+                                  overlayRadius: 14,
+                                ),
+                              ),
+                              child: Slider(
+                                min: _clipStart,
+                                max: _clipEnd,
+                                value: _posSec.clamp(_clipStart, _clipEnd),
+                                onChanged: (double v) {
+                                  setState(() {
+                                    _seeking = true;
+                                    _posSec = v;
+                                  });
+                                },
+                                onChangeEnd: (double v) {
+                                  unawaited(_seekWithinClip(v));
+                                },
+                              ),
+                            ),
                           ),
-                        ),
-                        child: Slider(
-                          min: _clipStart,
-                          max: _clipEnd,
-                          value: _posSec.clamp(_clipStart, _clipEnd),
-                          onChanged: (double v) {
-                            setState(() {
-                              _seeking = true;
-                              _posSec = v;
-                            });
-                          },
-                          onChangeEnd: (double v) {
-                            unawaited(_seekWithinClip(v));
-                          },
-                        ),
+                        ],
                       ),
                     ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
-                    child: _SubtitleBlock(clip: clip),
-                  ),
-                  if (_completed || _fsrsHandled)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Text(
-                        _degraded ? '已查看语境（静态）' : '已加入复习',
-                        style: TextStyle(
-                          color: AppDesignTokens.brandGreen,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+                    padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
                     child: Row(
                       children: <Widget>[
-                        TextButton.icon(
+                        IconButton(
+                          tooltip: _playing ? '暂停' : '播放',
+                          onPressed: _degraded ? null : _togglePlay,
+                          icon: Icon(
+                            _playing
+                                ? Icons.pause_circle_filled_rounded
+                                : Icons.play_circle_filled_rounded,
+                            color: AppDesignTokens.brandGreen,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: '重播',
                           onPressed: _degraded ? null : _replay,
-                          icon: const Icon(Icons.replay),
-                          label: const Text('重播'),
+                          icon: Icon(
+                            Icons.replay_rounded,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                        FilterChip(
+                          label: const Text('循环'),
+                          selected: _loop,
+                          onSelected: _degraded
+                              ? null
+                              : (bool v) => setState(() => _loop = v),
+                          selectedColor: AppDesignTokens.successSoft,
+                          checkmarkColor: AppDesignTokens.brandGreen,
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textPrimary,
+                            fontSize: 12,
+                          ),
                         ),
                         const Spacer(),
                         for (final double r in <double>[0.75, 1.0, 1.25])
@@ -378,6 +525,49 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
                       ],
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+                    child: _SubtitleBlock(clip: clip),
+                  ),
+                  if (sourceLine.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+                      child: Row(
+                        children: <Widget>[
+                          Icon(
+                            Icons.menu_book_outlined,
+                            size: 14,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              '来源：$sourceLine',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppDesignTokens.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (_completed || _fsrsHandled)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                      child: Text(
+                        _degraded ? '已查看语境（静态）' : '已加入复习 · FSRS 已记录',
+                        style: TextStyle(
+                          color: AppDesignTokens.brandGreen,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    )
+                  else
+                    const SizedBox(height: 8),
                 ],
               ),
             ),

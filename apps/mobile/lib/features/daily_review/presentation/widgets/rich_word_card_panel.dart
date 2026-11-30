@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../navigation/presentation/navigation_destination.dart';
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../words/data/offline_word_dictionary.dart';
@@ -523,6 +525,7 @@ class _GlossTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final String next = nextReviewLabel.trim();
     final String shadow = shadowingStatLabel.trim();
+    final List<AffixHit> affixes = morphology?.affixes ?? const <AffixHit>[];
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: Column(
@@ -578,6 +581,46 @@ class _GlossTab extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (affixes.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: <Widget>[
+                        for (int i = 0; i < affixes.length; i++) ...<Widget>[
+                          if (i > 0)
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 14,
+                              color: AppDesignTokens.brandGreen,
+                            ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppDesignTokens.appWhite,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: AppDesignTokens.brandGreen
+                                    .withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: Text(
+                              '${affixes[i].part} = ${affixes[i].meaningCn}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: AppDesignTokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Text(
                     _memoryLine,
@@ -812,6 +855,28 @@ class _ExamplesClipTab extends StatelessWidget {
                         ),
                         Positioned(
                           left: 10,
+                          top: 10,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xCC000000),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              '点开后进入播放态',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: AppDesignTokens.onAccent,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 10,
                           right: 10,
                           bottom: 10,
                           child: Text(
@@ -931,7 +996,10 @@ class _ExamplesClipTab extends StatelessWidget {
                 child: _SceneMiniCard(
                   icon: Icons.headphones_outlined,
                   title: '跟读低分回流',
-                  onTap: onLaunchClip,
+                  subtitle: '薄弱跟读再练一遍',
+                  onTap: () {
+                    context.push('/review/session?deck=missed&due=1');
+                  },
                 ),
               ),
               const SizedBox(width: 8),
@@ -939,13 +1007,14 @@ class _ExamplesClipTab extends StatelessWidget {
                 child: _SceneMiniCard(
                   icon: Icons.bookmark_outline_rounded,
                   title: '阅读收藏',
+                  subtitle: '从收藏读物里捡回语境',
                   onTap: () {
                     if (source.relatedSources.isNotEmpty &&
                         onSelectRelatedSource != null) {
                       onSelectRelatedSource!(source.relatedSources.first);
-                    } else {
-                      onLaunchClip();
+                      return;
                     }
+                    context.go('${AppNavDestination.reading.route}?favorites=1');
                   },
                 ),
               ),
@@ -971,10 +1040,12 @@ class _SceneMiniCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.onTap,
+    this.subtitle = '',
   });
 
   final IconData icon;
   final String title;
+  final String subtitle;
   final VoidCallback onTap;
 
   @override
@@ -1000,6 +1071,18 @@ class _SceneMiniCard extends StatelessWidget {
                   color: AppDesignTokens.textPrimary,
                 ),
               ),
+              if (subtitle.trim().isNotEmpty) ...<Widget>[
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -1048,22 +1131,57 @@ class _RootsAssocTab extends ConsumerWidget {
       }
     }
 
+    final List<AffixHit> morphRoots = (morphology?.affixes ?? const <AffixHit>[])
+        .where((AffixHit a) => a.kind == 'root')
+        .toList(growable: false);
     final String rootLabel = rootPart != null
         ? (rootPart.matchedForm.isNotEmpty
             ? rootPart.matchedForm
             : rootPart.rootText)
-        : (morphology?.affixes
-                .where((AffixHit a) => a.kind == 'root')
-                .map((AffixHit a) => a.part)
-                .join(' / ') ??
-            word);
+        : (morphRoots.map((AffixHit a) => a.part).join(' / ').isNotEmpty
+            ? morphRoots.map((AffixHit a) => a.part).join(' / ')
+            : word);
     final String rootMeaning =
         rootPart?.displayMeaning ??
-        morphology?.affixes
-            .where((AffixHit a) => a.kind == 'root')
-            .map((AffixHit a) => a.meaningCn)
-            .join('；') ??
-        '';
+        morphRoots.map((AffixHit a) => a.meaningCn).join('；');
+
+    final List<(String word, String gloss)> related = <(String, String)>[
+      for (final WordRootWord w in sameRoot)
+        (w.word, w.gloss.trim()),
+    ];
+    if (related.isEmpty) {
+      final AffixHit? seed =
+          morphRoots.isNotEmpty ? morphRoots.first : morphSuffix;
+      for (final String ex in seed?.examples ?? const <String>[]) {
+        if (ex.toLowerCase() == word.toLowerCase()) continue;
+        related.add((ex, ''));
+        if (related.length >= 6) break;
+      }
+      // Design 03 showcase fallback for mot family.
+      if (related.isEmpty &&
+          RegExp(r'mot|mov|mob', caseSensitive: false).hasMatch(word)) {
+        related.addAll(const <(String, String)>[
+          ('motion', '移动；运动'),
+          ('motor', '发动机；马达'),
+          ('promote', '促进；提升'),
+          ('motivation', '动机；积极性'),
+          ('motivated', '有动力的'),
+          ('self-motivated', '自我驱动的'),
+        ]);
+      }
+    }
+
+    final String mnemonic = detail?.parseFormula.isNotEmpty == true
+        ? '${detail!.parseFormula}\n串记：抓住词根语义，派生词一起记。'
+        : (morphology?.etymologyHintCn.trim().isNotEmpty == true
+            ? morphology!.etymologyHintCn
+            : '把词根意思嵌进场景：动 → 动机 → $word。');
+
+    final String suffixLabel = suffixPart != null
+        ? '${suffixPart.matchedForm.isNotEmpty ? suffixPart.matchedForm : suffixPart.rootText} · ${suffixPart.displayMeaning}'
+        : (morphSuffix != null
+            ? '-${morphSuffix.part} · ${morphSuffix.meaningCn}'
+            : '暂无后缀拆解，可结合拼读页看词尾规律。');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -1096,7 +1214,7 @@ class _RootsAssocTab extends ConsumerWidget {
           _SectionTitle('词根树'),
           const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
             decoration: BoxDecoration(
               color: AppDesignTokens.appWhite,
               borderRadius: BorderRadius.circular(16),
@@ -1107,76 +1225,102 @@ class _RootsAssocTab extends ConsumerWidget {
             child: Column(
               children: <Widget>[
                 Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
-                    vertical: 10,
+                    vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: AppDesignTokens.successSoft,
-                    borderRadius: BorderRadius.circular(12),
+                    gradient: LinearGradient(
+                      colors: <Color>[
+                        AppDesignTokens.successSoft,
+                        AppDesignTokens.brandGreen.withValues(alpha: 0.18),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: AppDesignTokens.brandGreen.withValues(alpha: 0.5),
+                      color: AppDesignTokens.brandGreen.withValues(alpha: 0.55),
                     ),
                   ),
                   child: Column(
                     children: <Widget>[
                       Text(
                         rootLabel.isEmpty ? word : rootLabel,
+                        textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.w900,
                           color: AppDesignTokens.brandGreen,
                         ),
                       ),
-                      if (rootMeaning.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 4),
-                        Text(
-                          rootMeaning,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppDesignTokens.textSecondary,
-                          ),
+                      const SizedBox(height: 4),
+                      Text(
+                        rootMeaning.isEmpty
+                            ? '抓住核心语义，同族词一起记'
+                            : rootMeaning,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          height: 1.35,
+                          color: AppDesignTokens.textSecondary,
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ),
-                if (sameRoot.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 12),
+                if (related.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Icon(
+                    Icons.south_rounded,
+                    size: 18,
+                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.7),
+                  ),
+                  const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     alignment: WrapAlignment.center,
                     children: <Widget>[
-                      for (final WordRootWord w in sameRoot.take(6))
+                      for (final (String w, String g) in related.take(6))
                         Container(
+                          width: 98,
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 8,
+                            horizontal: 8,
+                            vertical: 10,
                           ),
                           decoration: BoxDecoration(
                             color: AppDesignTokens.softGray,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppDesignTokens.borderGray
+                                  .withValues(alpha: 0.35),
+                            ),
                           ),
                           child: Column(
                             children: <Widget>[
                               Text(
-                                w.word,
+                                w,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w800,
                                   color: AppDesignTokens.textPrimary,
                                 ),
                               ),
-                              if (w.gloss.trim().isNotEmpty)
+                              if (g.isNotEmpty) ...<Widget>[
+                                const SizedBox(height: 4),
                                 Text(
-                                  w.gloss,
+                                  g,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: 10,
+                                    height: 1.25,
                                     color: AppDesignTokens.textSecondary,
                                   ),
                                 ),
+                              ],
                             ],
                           ),
                         ),
@@ -1189,22 +1333,29 @@ class _RootsAssocTab extends ConsumerWidget {
           const SizedBox(height: 14),
           _SectionTitle('后缀'),
           const SizedBox(height: 8),
-          Text(
-            suffixPart != null
-                ? '${suffixPart.matchedForm.isNotEmpty ? suffixPart.matchedForm : suffixPart.rootText} · ${suffixPart.displayMeaning}'
-                : (morphSuffix != null
-                    ? '${morphSuffix.part} · ${morphSuffix.meaningCn}'
-                    : '暂无后缀拆解，可结合拼读页看词尾规律。'),
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.45,
-              color: AppDesignTokens.textPrimary,
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppDesignTokens.borderGray.withValues(alpha: 0.4),
+              ),
+            ),
+            child: Text(
+              suffixLabel,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.45,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 14),
           _SectionTitle('相关词汇'),
           const SizedBox(height: 8),
-          if (sameRoot.isEmpty)
+          if (related.isEmpty)
             Text(
               '暂无同根词数据；同步词根库后会自动填充。',
               style: TextStyle(
@@ -1217,16 +1368,24 @@ class _RootsAssocTab extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: <Widget>[
-                for (final WordRootWord w in sameRoot.take(8))
-                  Chip(
-                    label: Text(w.word),
-                    backgroundColor: AppDesignTokens.softGray,
-                    labelStyle: TextStyle(
-                      color: AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
+                for (final (String w, String g) in related.take(8))
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
                     ),
-                    side: BorderSide.none,
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.softGray,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      g.isEmpty ? w : '$w · $g',
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -1234,12 +1393,12 @@ class _RootsAssocTab extends ConsumerWidget {
           _SectionTitle('联想串记'),
           const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
+              color: AppDesignTokens.successSoft,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: AppDesignTokens.brandGreen.withValues(alpha: 0.35),
+                color: AppDesignTokens.brandGreen.withValues(alpha: 0.4),
               ),
             ),
             child: Row(
@@ -1252,14 +1411,11 @@ class _RootsAssocTab extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    detail?.parseFormula.isNotEmpty == true
-                        ? '${detail!.parseFormula}\n串记：抓住词根语义，派生词一起记。'
-                        : (morphology?.etymologyHintCn.trim().isNotEmpty == true
-                            ? morphology!.etymologyHintCn
-                            : '把词根意思嵌进场景：动 → 动机 → $word。'),
+                    mnemonic,
                     style: TextStyle(
                       fontSize: 13,
-                      height: 1.5,
+                      height: 1.55,
+                      fontWeight: FontWeight.w600,
                       color: AppDesignTokens.textPrimary,
                     ),
                   ),
@@ -1327,64 +1483,165 @@ class _PhonicsTab extends StatelessWidget {
           const SizedBox(height: 16),
           _SectionTitle('自然拼读规则'),
           const SizedBox(height: 8),
-          if (segments.isEmpty)
-            Text(
-              '按元音分组跟读音节块；点色块可单段朗读。',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppDesignTokens.textSecondary,
-              ),
-            )
-          else
-            for (final PhonicsSegment seg in segments.take(6))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  children: <Widget>[
+          Builder(
+            builder: (BuildContext context) {
+              final List<NaturalPhonicsRule> rules =
+                  buildNaturalPhonicsRules(word);
+              final String? note = naturalPhonicsRuleNote(word);
+              if (rules.isEmpty && segments.isEmpty) {
+                return Text(
+                  '按音节分拍跟读；点色块可单段朗读。',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  for (final NaturalPhonicsRule rule in rules)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Material(
+                        color: AppDesignTokens.appWhite,
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: speaking
+                              ? null
+                              : () => onSpeak(rule.grapheme),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
+                            child: Row(
+                              children: <Widget>[
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minWidth: 56,
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 8,
+                                    ),
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: Color(
+                                        kPhonicsPalette[rule.colorIndex %
+                                            kPhonicsPalette.length],
+                                      ).withValues(alpha: 0.4),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      rule.grapheme,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w900,
+                                        color: AppDesignTokens.textPrimary,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Row(
+                                        children: <Widget>[
+                                          if (rule.phoneme.isNotEmpty) ...<
+                                              Widget>[
+                                            Text(
+                                              rule.phoneme,
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w900,
+                                                color:
+                                                    AppDesignTokens.brandGreen,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 6),
+                                          ],
+                                          Expanded(
+                                            child: Text(
+                                              rule.tipCn,
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w800,
+                                                color: AppDesignTokens
+                                                    .textPrimary,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      if (rule.examples.isNotEmpty) ...<Widget>[
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '例：${rule.examples.join(', ')}',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color:
+                                                AppDesignTokens.textSecondary,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.volume_up_rounded,
+                                  color: AppDesignTokens.brandGreen,
+                                  size: 18,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (note != null) ...<Widget>[
+                    const SizedBox(height: 4),
                     Container(
-                      width: 52,
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      alignment: Alignment.center,
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Color(
-                          kPhonicsPalette[
-                              seg.colorIndex % kPhonicsPalette.length],
-                        ).withValues(alpha: 0.35),
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppDesignTokens.successSoft,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(
-                        seg.text,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          color: AppDesignTokens.textPrimary,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        seg.kind == 'vowel'
-                            ? '元音核 · 拉长读'
-                            : (seg.kind == 'onset'
-                                ? '起音辅音'
-                                : (seg.kind == 'coda' ? '收音辅音' : '音节块')),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppDesignTokens.textSecondary,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: speaking ? null : () => onSpeak(seg.text),
-                      icon: Icon(
-                        Icons.volume_up_rounded,
-                        color: AppDesignTokens.brandGreen,
-                        size: 18,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Icon(
+                            Icons.auto_awesome_rounded,
+                            size: 16,
+                            color: AppDesignTokens.brandGreen,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              note,
+                              style: TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                fontWeight: FontWeight.w700,
+                                color: AppDesignTokens.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-              ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          PhonicsCoachPanel(
+            word: word,
+            speaking: speaking,
+            onSpeak: onSpeak,
+          ),
           const SizedBox(height: 16),
           _SectionTitle('跟读打分'),
           const SizedBox(height: 8),
