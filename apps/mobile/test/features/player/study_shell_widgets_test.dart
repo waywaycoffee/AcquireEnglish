@@ -251,6 +251,35 @@ void main() {
     expect(backTaps, 1);
   });
 
+  testWidgets('StudyTopBar search icon and course mode in more menu', (
+    WidgetTester tester,
+  ) async {
+    int searchTaps = 0;
+    int courseTaps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StudyTopBar(
+            title: '慢速英语',
+            onBack: () {},
+            onOpenSubtitleSearch: () => searchTaps += 1,
+            onEnableCourseMode: () => courseTaps += 1,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('搜索句子或关键词…'), findsNothing);
+    expect(find.byTooltip('开启课程学习模式'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey<String>('player-subtitle-search')));
+    expect(searchTaps, 1);
+    await tester.tap(find.byKey(const ValueKey<String>('player-top-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('开启课程学习模式'), findsOneWidget);
+    await tester.tap(find.text('开启课程学习模式'));
+    await tester.pumpAndSettle();
+    expect(courseTaps, 1);
+  });
+
   testWidgets('shadow controls overlay the video edge on a small screen', (
     WidgetTester tester,
   ) async {

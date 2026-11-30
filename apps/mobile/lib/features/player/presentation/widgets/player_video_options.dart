@@ -11,7 +11,7 @@ import '../../../import_course/data/bilibili_multipage.dart';
 import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
 
-enum _VideoAction { rename, refreshCover }
+enum _VideoAction { rename, refreshCover, courseMode }
 
 class PlayerVideoOptions extends StatefulWidget {
   const PlayerVideoOptions({
@@ -21,6 +21,7 @@ class PlayerVideoOptions extends StatefulWidget {
     required this.episode,
     required this.player,
     required this.cookie,
+    this.onEnableCourseMode,
   });
 
   final LibraryCatalogNotifier catalog;
@@ -28,6 +29,9 @@ class PlayerVideoOptions extends StatefulWidget {
   final LibraryEpisodeItem episode;
   final Player? player;
   final String cookie;
+
+  /// Immature course-plan entry — kept in ⋯ more, not a primary top-bar icon.
+  final VoidCallback? onEnableCourseMode;
 
   @override
   State<PlayerVideoOptions> createState() => _PlayerVideoOptionsState();
@@ -37,6 +41,10 @@ class _PlayerVideoOptionsState extends State<PlayerVideoOptions> {
   bool _busy = false;
 
   Future<void> _select(_VideoAction action) async {
+    if (action == _VideoAction.courseMode) {
+      widget.onEnableCourseMode?.call();
+      return;
+    }
     final LibraryEpisodeItem episode = widget.episode;
     final LibraryCourseData course = widget.course;
     final LibraryCatalogNotifier catalog = widget.catalog;
@@ -146,12 +154,26 @@ class _PlayerVideoOptionsState extends State<PlayerVideoOptions> {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<_VideoAction>(
-    tooltip: '视频选项',
+    key: const ValueKey<String>('player-top-more'),
+    tooltip: '更多',
     enabled: !_busy,
+    icon: const Icon(Icons.more_vert_rounded, size: 22),
     onSelected: _select,
-    itemBuilder: (_) => const [
-      PopupMenuItem(value: _VideoAction.rename, child: Text('修改视频标题')),
-      PopupMenuItem(value: _VideoAction.refreshCover, child: Text('重新获取封面')),
+    itemBuilder: (_) => <PopupMenuEntry<_VideoAction>>[
+      if (widget.onEnableCourseMode != null)
+        const PopupMenuItem<_VideoAction>(
+          value: _VideoAction.courseMode,
+          child: Text('开启课程学习模式'),
+        ),
+      if (widget.onEnableCourseMode != null) const PopupMenuDivider(),
+      const PopupMenuItem<_VideoAction>(
+        value: _VideoAction.rename,
+        child: Text('修改视频标题'),
+      ),
+      const PopupMenuItem<_VideoAction>(
+        value: _VideoAction.refreshCover,
+        child: Text('重新获取封面'),
+      ),
     ],
   );
 }

@@ -3975,6 +3975,21 @@ class PadPortraitPlayerScreenState
                             episode: episode,
                             player: _videoPlayer,
                             cookie: settings.resolvedBilibiliCookieHeader,
+                            onEnableCourseMode: () {
+                              unawaited(
+                                showEnableCourseModeSheet(
+                                  context: context,
+                                  ref: ref,
+                                  type: CoursePlanType.video,
+                                  sourceId: widget.episodeId,
+                                  title:
+                                      course?.title ??
+                                      episode?.title ??
+                                      '视频课程',
+                                  subtitleLines: state.lines,
+                                ),
+                              );
+                            },
                           ),
                     title: episode?.customTitle == true
                         ? episode!.title
@@ -3994,6 +4009,7 @@ class PadPortraitPlayerScreenState
                         _isLineBookmarked(state.activeLineIndex),
                     onFavorite: () =>
                         _handleToggleEpisodeFavorite(courseContext),
+                    onOpenSubtitleSearch: _openSubtitleSearch,
                     onEnableCourseMode: () {
                       unawaited(
                         showEnableCourseModeSheet(
@@ -4295,7 +4311,7 @@ class PadPortraitPlayerScreenState
                     hardsubMosaicEnabled: _hardsubMosaicEnabled,
                     position: _videoPosition,
                     duration: _videoDuration,
-                    onOpenSubtitleSearch: _openSubtitleSearch,
+                    showSearch: false,
                     onSelectSubtitleMode: _handleSetSubtitleMode,
                     onCycleSpeed: _handleCycleSpeed,
                     onSpeedSelected: _handleSpeedSelected,
@@ -7120,7 +7136,9 @@ class PadPortraitPlayerScreenState
     setState(() {
       state.selectLine(index);
       _studyTab = StudyModeTab.practice;
+      state.isPlaying = false;
     });
+    _applyPlaybackMode();
     _seekToActiveLine();
     _showMessage('已进入本句练习');
   }
