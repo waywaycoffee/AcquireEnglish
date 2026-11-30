@@ -887,22 +887,70 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                   ),
                 ),
                 const SizedBox(height: 6),
-                TextButton(
-                  onPressed: _chooseStudyMaterial,
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    foregroundColor: AppDesignTokens.textPrimary,
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text('今日学习', style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 24,
-                      )),
-                      Icon(Icons.arrow_drop_down_rounded, size: 28),
-                    ],
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    TextButton(
+                      onPressed: _chooseStudyMaterial,
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        foregroundColor: AppDesignTokens.textPrimary,
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            '今日学习',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 24,
+                            ),
+                          ),
+                          Icon(Icons.arrow_drop_down_rounded, size: 28),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Builder(
+                          builder: (BuildContext context) {
+                            final String bookTitle = (ref
+                                        .watch(syllabusBooksProvider)
+                                        .activeBook
+                                        ?.title ??
+                                    '')
+                                .trim();
+                            return ActionChip(
+                              avatar: Icon(
+                                Icons.menu_book_outlined,
+                                size: 16,
+                                color: AppDesignTokens.navAccent,
+                              ),
+                              label: Text(
+                                bookTitle.isEmpty ? '选择词书' : bookTitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: AppDesignTokens.textPrimary,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              backgroundColor: AppDesignTokens.appWhite,
+                              side: BorderSide(
+                                color: AppDesignTokens.borderGray,
+                              ),
+                              onPressed: () => context.push(
+                                '/words/syllabus?selectForStudy=1',
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 if (todayVideos.isEmpty && todayReadings.isEmpty)
                   Text(
@@ -918,10 +966,53 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                   icon: const Icon(Icons.photo_camera_outlined),
                   label: const Text('拍照识词'),
                 ),
-                if (todayVideos.isNotEmpty)
+                if (todayVideos.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
                   Text(
-                    '今日视频 · ${todayVideos.map((JourneyActivity e) => e.title).join(' · ')}',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                    '今日视频',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final JourneyActivity video in todayVideos.take(3))
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                        Icons.play_circle_outline,
+                        color: AppDesignTokens.navAccent,
+                      ),
+                      title: Text(
+                        video.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      onTap: () {
+                        final String route = video.route.trim();
+                        if (route.isEmpty) {
+                          context.go('/library?v=home');
+                          return;
+                        }
+                        context.push(route);
+                      },
+                    ),
+                ] else
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: TextButton(
+                      onPressed: () => context.push(
+                        '/library?selectForStudy=1&v=home',
+                      ),
+                      child: const Text('选择今日视频'),
+                    ),
                   ),
                 if (todayReadings.isNotEmpty)
                   Text(

@@ -20,7 +20,6 @@ import '../../learn_loop/data/learn_loop_client.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../reading/domain/reading_chapter_anchors.dart';
 import '../../reading/domain/reading_doc.dart';
@@ -166,22 +165,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() => _paintReady = true);
-      // Confirmed tutor home shows the left rail; expand if previously hidden.
-      unawaited(_ensureSidebarExpanded());
+      // Non-home destinations auto-collapse the rail (PadScaffold).
       unawaited(_boot());
     });
-  }
-
-  /// Expand rail and re-assert after SharedPreferences may load a saved collapse.
-  Future<void> _ensureSidebarExpanded() async {
-    final SidebarCollapsedNotifier notifier = ref.read(
-      sidebarCollapsedProvider.notifier,
-    );
-    await notifier.setCollapsed(false);
-    // Prefs load is async; a second pass wins the race without touching PadScaffold.
-    await Future<void>.delayed(const Duration(milliseconds: 120));
-    if (!mounted) return;
-    await notifier.setCollapsed(false);
   }
 
   Future<void> _boot() async {

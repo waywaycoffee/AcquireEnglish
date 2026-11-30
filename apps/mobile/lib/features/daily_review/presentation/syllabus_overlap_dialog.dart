@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -80,8 +82,9 @@ Future<SyllabusImportOverlap?> startSyllabusBookSession(
     );
     return null;
   }
-  if (ref.read(authSessionProvider).isLoggedIn && context.mounted) {
-    await showSharedNovelGenreSheet(context, ref, book: book);
+  if (ref.read(authSessionProvider).isLoggedIn) {
+    // Fire-and-forget: campus novel on 5060/ECS; hub should not block on a sheet.
+    unawaited(ensureSharedNovelsForBook(ref, book: book));
   }
   if (!context.mounted) return overlap;
   if (openSession) await context.push(syllabusBookSessionRoute(book.id));

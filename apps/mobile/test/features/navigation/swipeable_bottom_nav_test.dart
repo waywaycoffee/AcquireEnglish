@@ -4,23 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('sidebar rail order includes community as primary', () {
+  test('sidebar rail order matches product IA', () {
     expect(
       AppNavDestination.sidebarRailDestinations.map(
         (AppNavDestination d) => d.label,
       ),
       <String>[
         '学习',
-        '推荐',
-        '配置',
-        '词汇',
         '视频',
-        '导师',
         '阅读',
-        '互动点读',
+        '背词',
         '漫剧',
+        '绘本',
+        '应试',
+        '游戏',
         '社区',
-        '收藏',
         '成长',
       ],
     );
@@ -35,7 +33,15 @@ void main() {
           .contains(AppNavDestination.battle),
       isTrue,
     );
-    expect(AppNavDestination.exam.showInNav, isFalse);
+    expect(AppNavDestination.exam.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.exam),
+      isTrue,
+    );
+    expect(AppNavDestination.homeRecommend.showInNav, isFalse);
+    expect(AppNavDestination.homeConfig.showInNav, isFalse);
+    expect(AppNavDestination.aiTutor.showInNav, isFalse);
   });
 
   testWidgets('phone icon rail shows primary entries without bottom bar', (
@@ -57,8 +63,10 @@ void main() {
     expect(find.byType(AppNavRail), findsOneWidget);
     expect(find.byType(BottomNavigationBar), findsNothing);
     expect(find.text('学习'), findsOneWidget);
+    expect(find.text('视频'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
-    expect(find.text('互动点读'), findsOneWidget);
+    expect(find.text('绘本'), findsOneWidget);
+    expect(find.text('应试'), findsOneWidget);
     expect(find.text('社区'), findsOneWidget);
     expect(find.text('我的'), findsOneWidget);
   });

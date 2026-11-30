@@ -912,6 +912,15 @@ GoRouter goRouter(Ref ref) {
           const LearningGoalScreen(),
     ).fade(),
     GoRoute(
+      path: AppNavDestination.aiTutor.route,
+      builder: (BuildContext context, GoRouterState state) {
+        return AiTutorScreen(
+          materialId: state.uri.queryParameters['material']?.trim() ?? '',
+          materialType: state.uri.queryParameters['type']?.trim() ?? '',
+        );
+      },
+    ).fade(),
+    GoRoute(
       path: '/ai-tutor/session',
       builder: (BuildContext context, GoRouterState state) {
         return AiTutorSessionScreen(
@@ -1167,23 +1176,6 @@ StatefulShellRoute _primaryRailShell() {
                 VocabHubScreen(
                   initialTab: tab,
                   initialListFilter: listFilter,
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: <RouteBase>[
-          GoRoute(
-            path: AppNavDestination.aiTutor.route,
-            pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(
-                state,
-                AiTutorScreen(
-                  materialId:
-                      state.uri.queryParameters['material']?.trim() ?? '',
-                  materialType: state.uri.queryParameters['type']?.trim() ?? '',
                 ),
               );
             },

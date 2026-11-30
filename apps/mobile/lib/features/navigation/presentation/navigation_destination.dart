@@ -17,6 +17,8 @@ enum AppNavDestination {
     subtitle: '按你的水平推荐 i+1 视频、书籍与课程。',
     icon: Icons.auto_awesome_outlined,
     activeIcon: Icons.auto_awesome,
+    showInNav: false,
+    showInBottomNav: false,
   ),
   homeConfig(
     route: '/home/config',
@@ -25,11 +27,13 @@ enum AppNavDestination {
     subtitle: '词书、学习目标、水平测试与数字人。',
     icon: Icons.tune_outlined,
     activeIcon: Icons.tune,
+    showInNav: false,
+    showInBottomNav: false,
   ),
   words(
     route: '/vocab',
-    label: '词汇',
-    title: '词汇',
+    label: '背词',
+    title: '背词',
     subtitle: '今日背单词 · 单词图谱 · 单词列表；词书入口仍保留。',
     icon: Icons.hub_outlined,
     activeIcon: Icons.hub_rounded,
@@ -59,6 +63,8 @@ enum AppNavDestination {
     subtitle: '同一素材：精讲跟读 + 文字答疑；数字人形象与答疑同表面。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
+    showInNav: false,
+    showInBottomNav: false,
   ),
   reading(
     route: '/reading',
@@ -70,9 +76,9 @@ enum AppNavDestination {
   ),
   tapReading(
     route: '/tapbooks',
-    label: '互动点读',
-    title: '互动点读',
-    subtitle: '点单词听发音，按页听双语朗读。',
+    label: '绘本',
+    title: '绘本点读',
+    subtitle: '卡拉OK字幕跟读；点句听双语。',
     icon: Icons.touch_app_outlined,
     activeIcon: Icons.touch_app_rounded,
   ),
@@ -99,6 +105,7 @@ enum AppNavDestination {
     subtitle: '情景记忆：词句带回现场。',
     icon: Icons.bookmark_border_rounded,
     activeIcon: Icons.bookmark_rounded,
+    showInNav: false,
     showInBottomNav: false,
   ),
   growth(
@@ -121,8 +128,8 @@ enum AppNavDestination {
   ),
   battle(
     route: '/battle',
-    label: 'Battle',
-    title: 'Battle',
+    label: '游戏',
+    title: '游戏',
     subtitle: '单词守卫森林 — 听音辨词守住屏障。',
     icon: Icons.sports_esports_outlined,
     activeIcon: Icons.sports_esports_rounded,
@@ -134,8 +141,6 @@ enum AppNavDestination {
     subtitle: '专项、模考、错题本与社区真题；可链 K12 教材书架。',
     icon: Icons.school_outlined,
     activeIcon: Icons.school_rounded,
-    showInNav: false,
-    showInBottomNav: false,
   ),
   review(
     route: '/review',
@@ -196,24 +201,20 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习·推荐·配置·词汇·视频·导师·阅读·漫剧·社区·Battle·收藏·成长.
-  /// Home 学习/推荐/配置 stay as rail columns (in-page tab strip retired).
-  /// 数字人改为内容页唤起；口语陪练仍可深链。应试 stay under 我的.
-  /// Battle is primary (2026-11-30); 语法 remains reachable via deep link / 我的.
+  /// Primary left-rail: 学习、视频、阅读、背词、漫剧、绘本、应试、游戏、社区、成长.
+  /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
+  /// 导师 / 收藏 / 语法: deep link or 我的. Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
-        homeRecommend,
-        homeConfig,
-        words,
         library,
-        aiTutor,
         reading,
-        tapReading,
+        words,
         serialManga,
-        discover,
+        tapReading,
+        exam,
         battle,
-        phrases,
+        discover,
         growth,
       ];
 

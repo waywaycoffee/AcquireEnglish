@@ -1662,12 +1662,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ? VideoHomeCategoriesView(
               courses: courses,
               onOpenCourse: (LibraryCourseData course) {
-                setState(() {
-                  selectedCourse = course;
-                  selectedEpisodeId =
-                      course.episodes.isEmpty ? '' : course.episodes.first.id;
-                  showDetail = true;
-                });
+                if (course.episodes.isEmpty) {
+                  setState(() {
+                    selectedCourse = course;
+                    selectedEpisodeId = '';
+                    showDetail = true;
+                  });
+                  return;
+                }
+                // Keep the new video home; open the first episode in player
+                // instead of swapping to the legacy course-detail chrome.
+                unawaited(
+                  _openEpisodeForLearning(course, course.episodes.first),
+                );
               },
               onMore: (VideoHomeCategory cat) {
                 if (cat.id == 'ted') {
