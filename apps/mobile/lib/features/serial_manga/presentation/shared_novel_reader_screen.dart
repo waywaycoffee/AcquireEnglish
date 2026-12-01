@@ -84,7 +84,13 @@ class _SharedNovelReaderScreenState
       genre: widget.genre,
     );
     if (!mounted) return;
-    if (detail == null || !detail.canRead || detail.chapters.isEmpty) {
+    final int available = detail == null
+        ? 0
+        : (detail.chapters.isNotEmpty
+            ? detail.chapters.last.chapterNum
+            : detail.chapterCount);
+    // Allow reading as soon as any chapter exists, even while status=generating.
+    if (detail == null || available < 1) {
       setState(() {
         _loading = false;
         _error = detail?.isGenerating == true
@@ -96,8 +102,7 @@ class _SharedNovelReaderScreenState
       }
       return;
     }
-    final int maxN = detail.chapters.last.chapterNum;
-    final int n = _chapterNum.clamp(1, maxN);
+    final int n = _chapterNum.clamp(1, available);
     final SharedNovelChapterContent? chapter = await api.fetchSharedNovelChapter(
       bookId: widget.bookId,
       genre: widget.genre,

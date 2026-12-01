@@ -210,7 +210,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
                 itemCount: _items.length,
                 itemBuilder: (BuildContext context, int i) {
                   final SharedNovelGenreItem item = _items[i];
-                  final Color edge = item.ready
+                  final Color edge = item.canRead
                       ? glow
                       : item.isGenerating
                       ? accent
@@ -226,9 +226,9 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: edge,
-                            width: item.ready ? 1.5 : 1,
+                            width: item.canRead ? 1.5 : 1,
                           ),
-                          boxShadow: item.ready
+                          boxShadow: item.canRead
                               ? <BoxShadow>[
                                   BoxShadow(
                                     color: glow.withValues(alpha: 0.28),
@@ -246,7 +246,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: item.ready ? glow : ink,
+                                color: item.canRead ? glow : ink,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 15,
                               ),

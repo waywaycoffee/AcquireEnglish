@@ -380,6 +380,8 @@ async def _call_deepseek(system: str, user_msg: str) -> dict | str:
 
 def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
     status = novel.get("status") or store.STATUS_PENDING
+    chapter_count = int(novel.get("chapter_count") or 0)
+    has_chapters = chapter_count > 0
     catalog_status = status
     if status == store.STATUS_PENDING:
         catalog_status = "generating"
@@ -389,14 +391,22 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
         catalog_status = "ready"
     elif status == store.STATUS_GENERATING:
         catalog_status = "generating"
+    # ready=has chapters so older App builds can open the reader mid-generation
+    # (they gated on ready==true). complete=full plan finished.
+    complete = status == store.STATUS_READY and chapter_count >= max(
+        int(novel.get("target_chapters") or 0),
+        int(novel.get("planned_chapters") or 0),
+        1,
+    )
     return {
         "novel_id": novel["novel_id"],
         "book_id": novel["book_id"],
         "genre": novel["genre"],
         "status": catalog_status,
-        "ready": status == store.STATUS_READY,
+        "ready": has_chapters,
+        "complete": complete,
         "title": novel.get("title") or "",
-        "chapter_count": int(novel.get("chapter_count") or 0),
+        "chapter_count": chapter_count,
         "target_chapters": int(novel.get("target_chapters") or 6),
         "planned_chapters": int(novel.get("planned_chapters") or novel.get("target_chapters") or 6),
         "density_tier": int(novel.get("density_tier") or 3),
@@ -405,7 +415,7 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
         "provider": novel.get("provider") or "deepseek",
         "error_message": novel.get("error_message") or "",
         # Chapters already written are readable while the worker continues.
-        "readable": int(novel.get("chapter_count") or 0) > 0,
+        "readable": has_chapters,
     }
 
 
