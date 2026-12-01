@@ -54,11 +54,13 @@ def test_vault_k12_books_are_in_the_catalog():
     assert book["examTag"] == "ZK"
     assert book["title"] == "初中英语大纲词汇"
     assert len(book["words"]) > 100
-    pep = "1.全国各大教材版本中小学同步/人教版/人教版三年级起点三年级上.xlsx"
-    pep_id = "lilinji_" + hashlib.sha1(pep.encode("utf-8")).hexdigest()[:16]
-    pep_book = sb.load_book_json(pep_id)
-    assert pep_book["examTag"] == "PEP"
-    assert any(item["word"] == "ruler" for item in pep_book["words"])
+    # 小学段样本：人教版 PEP 系列已于 2026-12 全量下架，改用保留的新概念英语青少版
+    nce = "8.新概念英语/新概念英语青少版1A.xlsx"
+    nce_id = "lilinji_" + hashlib.sha1(nce.encode("utf-8")).hexdigest()[:16]
+    nce_book = sb.load_book_json(nce_id)
+    assert nce_book["examTag"] == "NCE-YLE"
+    assert nce_id in ids
+    assert nce_book["words"]
 
     def lid(source_path: str) -> str:
         return "lilinji_" + hashlib.sha1(source_path.encode("utf-8")).hexdigest()[:16]
