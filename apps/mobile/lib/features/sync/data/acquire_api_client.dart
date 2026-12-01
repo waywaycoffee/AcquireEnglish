@@ -4650,6 +4650,37 @@ class AcquireApiClient {
     }
   }
 
+  /// Scan a shared novel for every inline hit of [lemma] (for word-card jump list).
+  Future<SharedNovelLemmaIndex?> fetchSharedNovelLemmaIndex({
+    required String bookId,
+    required String genre,
+    required String lemma,
+  }) async {
+    final String bid = bookId.trim();
+    final String g = genre.trim();
+    final String word = lemma.trim().toLowerCase();
+    if (bid.isEmpty || g.isEmpty || word.isEmpty) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        '${Endpoints.learningSharedNovels}/'
+        '${Uri.encodeComponent(bid)}/${Uri.encodeComponent(g)}'
+        '/lemmas/${Uri.encodeComponent(word)}',
+        options: Options(
+          extra: _noCache.extra,
+          receiveTimeout: const Duration(seconds: 35),
+        ),
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      return SharedNovelLemmaIndex.fromJson(Map<String, dynamic>.from(data));
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 404) return null;
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// 词书固定单词连载漫剧：当日章节（ECS DeepSeek + SQLite snapshot）。
   Future<SerialMangaChapter?> fetchOrGenerateSerialChapter({
     required String bookId,

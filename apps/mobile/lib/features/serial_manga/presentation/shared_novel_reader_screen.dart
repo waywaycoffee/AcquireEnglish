@@ -4,13 +4,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/presentation/word_book_provider.dart';
-import '../../words/presentation/word_detail_screen.dart';
 import '../domain/novel_reader_prefs.dart';
 import '../domain/shared_vocab_novel.dart';
+import 'novel_lemma_card_sheet.dart';
 import 'shared_novel_chapter_drill_screen.dart';
 
 /// Read one shared vocab-novel chapter (book × genre).
@@ -47,6 +46,10 @@ class _SharedNovelReaderScreenState
   Set<String> _clozeLemmas = <String>{};
   final Map<String, TextEditingController> _clozeCtrls =
       <String, TextEditingController>{};
+  final ScrollController _bodyScroll = ScrollController();
+  final GlobalKey _focusHitKey = GlobalKey();
+  String? _focusLemma;
+  int? _focusOffset;
 
   static final RegExp _chipRe = RegExp(
     r"【\s*([A-Za-z][A-Za-z']*)\s+([^】]+?)\s*】",
@@ -64,10 +67,27 @@ class _SharedNovelReaderScreenState
   void dispose() {
     _progressPoll?.cancel();
     _searchCtrl.dispose();
+    _bodyScroll.dispose();
     for (final TextEditingController c in _clozeCtrls.values) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  void _scheduleFocusScroll() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final BuildContext? target = _focusHitKey.currentContext;
+      if (target == null) return;
+      unawaited(
+        Scrollable.ensureVisible(
+          target,
+          alignment: 0.28,
+          duration: const Duration(milliseconds: 380),
+          curve: Curves.easeOutCubic,
+        ),
+      );
+    });
   }
 
   void _armProgressPoll(SharedNovelDetail detail) {
@@ -174,21 +194,56 @@ class _SharedNovelReaderScreenState
     });
   }
 
-  Future<void> _speakLemma(String lemma) async {
-    try {
-      await ref.read(wordPronunciationServiceProvider).speak(lemma);
-    } catch (_) {}
-  }
-
   Future<void> _onTapWord(String word) async {
     final String lemma = word.trim().toLowerCase();
     if (lemma.isEmpty) return;
-    unawaited(_speakLemma(lemma));
     if (!mounted) return;
-    await showDialog<void>(
+    final SharedNovelLemmaOccurrence? jump = await showNovelLemmaCardSheet(
       context: context,
-      builder: (BuildContext context) => WordDetailDialog(word: lemma),
+      ref: ref,
+      bookId: widget.bookId,
+      genre: widget.genre,
+      lemma: lemma,
+      storyTitle: _detail?.title ?? '',
+      fallbackMeaning: _chapter?.meaningFor(lemma) ?? '',
+      initiallyStarred: _starred.contains(lemma),
+      onStarChanged: (String key, bool starred) {
+        setState(() {
+          if (starred) {
+            _starred.add(key);
+          } else {
+            _starred.remove(key);
+          }
+        });
+      },
     );
+    if (!mounted || jump == null) return;
+    await _jumpToOccurrence(jump, lemma: lemma);
+  }
+
+  Future<void> _jumpToOccurrence(
+    SharedNovelLemmaOccurrence hit, {
+    required String lemma,
+  }) async {
+    if (_chapterNum != hit.chapterNum) {
+      await _goChapter(hit.chapterNum);
+      if (!mounted || _chapter == null) return;
+    }
+    setState(() {
+      _focusLemma = lemma.toLowerCase();
+      _focusOffset = hit.offset;
+    });
+    _scheduleFocusScroll();
+    // Clear flash highlight after a short review window.
+    Future<void>.delayed(const Duration(seconds: 4), () {
+      if (!mounted) return;
+      if (_focusLemma == lemma.toLowerCase() && _focusOffset == hit.offset) {
+        setState(() {
+          _focusLemma = null;
+          _focusOffset = null;
+        });
+      }
+    });
   }
 
   void _toggleStar(String lemma) {
@@ -290,12 +345,15 @@ class _SharedNovelReaderScreenState
     );
 
     // Canonical store format is bare English; strip legacy chips if present.
+    // Keep offsets aligned with API lemma scan (same strip).
     String text = chapter.content;
     text = text.replaceAllMapped(_chipRe, (Match m) => m.group(1) ?? '');
     final Set<String> lemmas = chapter.highlightLemmas;
     final List<InlineSpan> spans = <InlineSpan>[];
     int cursor = 0;
     int clozeOcc = 0;
+    final bool focusActive =
+        _focusLemma != null && _focusOffset != null;
     for (final RegExpMatch m in _bareRe.allMatches(text)) {
       if (m.start > cursor) {
         spans.add(
@@ -304,6 +362,9 @@ class _SharedNovelReaderScreenState
       }
       final String word = m.group(0)!;
       final String key = word.toLowerCase();
+      final bool isFocusHit = focusActive &&
+          key == _focusLemma &&
+          m.start == _focusOffset;
       if (lemmas.contains(key)) {
         if (_clozeLemmas.contains(key)) {
           final String ctrlKey = '$key#${clozeOcc++}';
@@ -316,6 +377,7 @@ class _SharedNovelReaderScreenState
               alignment: PlaceholderAlignment.baseline,
               baseline: TextBaseline.alphabetic,
               child: SizedBox(
+                key: isFocusHit ? _focusHitKey : null,
                 width: 92,
                 child: TextField(
                   controller: ctrl,
@@ -340,6 +402,32 @@ class _SharedNovelReaderScreenState
               ),
             ),
           );
+        } else if (isFocusHit) {
+          spans.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: Container(
+                key: _focusHitKey,
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.28),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: accent, width: 1.4),
+                ),
+                child: GestureDetector(
+                  onTap: () => unawaited(_onTapWord(word)),
+                  child: Text(word, style: enStyle.copyWith(height: 1.2)),
+                ),
+              ),
+            ),
+          );
+          if (showGloss) {
+            final String meaning = chapter.meaningFor(key);
+            if (meaning.isNotEmpty) {
+              spans.add(TextSpan(text: ' $meaning', style: zhStyle));
+            }
+          }
         } else {
           spans.add(
             TextSpan(
@@ -612,6 +700,7 @@ class _SharedNovelReaderScreenState
         ),
         Expanded(
           child: ListView(
+            controller: _bodyScroll,
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: <Widget>[
               if (chapter != null)

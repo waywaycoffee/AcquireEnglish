@@ -243,3 +243,86 @@ class SharedNovelVocabItem {
   final int chapterCount;
   final int exposureCount;
 }
+
+/// One inline hit of a lemma inside a shared vocab novel.
+class SharedNovelLemmaOccurrence {
+  const SharedNovelLemmaOccurrence({
+    required this.chapterNum,
+    required this.chapterTitle,
+    required this.offset,
+    required this.snippet,
+    this.endOffset = 0,
+    this.matched = '',
+  });
+
+  factory SharedNovelLemmaOccurrence.fromJson(Map<String, dynamic> json) {
+    return SharedNovelLemmaOccurrence(
+      chapterNum: (json['chapter_num'] as num?)?.toInt() ?? 1,
+      chapterTitle: '${json['chapter_title'] ?? ''}'.trim(),
+      offset: (json['offset'] as num?)?.toInt() ?? 0,
+      endOffset: (json['end_offset'] as num?)?.toInt() ?? 0,
+      snippet: '${json['snippet'] ?? ''}'.trim(),
+      matched: '${json['matched'] ?? ''}'.trim(),
+    );
+  }
+
+  final int chapterNum;
+  final String chapterTitle;
+  final int offset;
+  final int endOffset;
+  final String snippet;
+  final String matched;
+}
+
+/// Word-card payload: counts + jumpable locations across the novel.
+class SharedNovelLemmaIndex {
+  const SharedNovelLemmaIndex({
+    required this.word,
+    required this.occurrences,
+    this.meaning = '',
+    this.pos = '',
+    this.occurrenceCount = 0,
+    this.chapterCount = 0,
+    this.exposureCount = 0,
+    this.storyTitle = '',
+  });
+
+  factory SharedNovelLemmaIndex.fromJson(Map<String, dynamic> json) {
+    final List<SharedNovelLemmaOccurrence> hits =
+        <SharedNovelLemmaOccurrence>[];
+    final Object? raw = json['occurrences'];
+    if (raw is List) {
+      for (final Object? row in raw) {
+        if (row is Map) {
+          hits.add(
+            SharedNovelLemmaOccurrence.fromJson(
+              Map<String, dynamic>.from(row),
+            ),
+          );
+        }
+      }
+    }
+    final int occurrenceCount =
+        (json['occurrence_count'] as num?)?.toInt() ?? hits.length;
+    return SharedNovelLemmaIndex(
+      word: '${json['word'] ?? ''}'.trim().toLowerCase(),
+      meaning: '${json['meaning'] ?? ''}'.trim(),
+      pos: '${json['pos'] ?? ''}'.trim(),
+      occurrenceCount: occurrenceCount,
+      chapterCount: (json['chapter_count'] as num?)?.toInt() ?? 0,
+      exposureCount: (json['exposure_count'] as num?)?.toInt() ??
+          occurrenceCount,
+      storyTitle: '${json['story_title'] ?? ''}'.trim(),
+      occurrences: hits,
+    );
+  }
+
+  final String word;
+  final String meaning;
+  final String pos;
+  final int occurrenceCount;
+  final int chapterCount;
+  final int exposureCount;
+  final String storyTitle;
+  final List<SharedNovelLemmaOccurrence> occurrences;
+}

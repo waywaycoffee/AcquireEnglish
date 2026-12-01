@@ -92,6 +92,9 @@ class WordOccurrence {
     final String id = episodeId.trim();
     final String c = course.trim();
     if (id.startsWith('scene:') || c == '数字人识物') return '拍照';
+    if (id.startsWith('novel:') || c.startsWith('漫剧')) {
+      return '漫剧';
+    }
     if (id.startsWith('reading:') || c.startsWith('阅读')) {
       return '文章';
     }

@@ -276,3 +276,55 @@ ambition / n. / 野心 / 1 / 3
     assert len(parsed["vocab_list"]) == 2
     assert parsed["vocab_list"][0]["exposure_count"] == 2
     assert "忽然笑了" in parsed["cliffhanger"]
+
+
+def test_lemma_occurrences_span_chapters(tmp_path: Path, monkeypatch):
+    db = tmp_path / "lemma_occ.sqlite3"
+    monkeypatch.setattr(store, "_db_path", lambda: db)
+    novel, _ = store.enqueue_novel(
+        book_id="gaokao-lemma",
+        genre="都市",
+        book_title="出现位置",
+        created_by_user_id=1,
+        target_chapters=3,
+        density_tier=2,
+    )
+    store.save_chapter(
+        novel_id=novel["novel_id"],
+        chapter_num=1,
+        chapter_title="第1章",
+        highlight="",
+        story_synopsis="",
+        content="清晨的 ambition 把他叫醒，窗外仍下着雨。",
+        vocab_list=[{"word": "ambition", "meaning": "野心", "pos": "n."}],
+        target_words=[{"word": "ambition", "meaning": "野心"}],
+        validation={"passed": True},
+        used_vocab=["ambition"],
+        exposure={"ambition": 1},
+        first_seen={"ambition": 1},
+    )
+    store.save_chapter(
+        novel_id=novel["novel_id"],
+        chapter_num=2,
+        chapter_title="第2章",
+        highlight="",
+        story_synopsis="",
+        content="谈判桌上，ambition 再次抬头，合同却仍未签下。",
+        vocab_list=[{"word": "ambition", "meaning": "野心", "pos": "n."}],
+        target_words=[{"word": "ambition", "meaning": "野心"}],
+        validation={"passed": True},
+        used_vocab=["ambition"],
+        exposure={"ambition": 2},
+        first_seen={"ambition": 1},
+    )
+    payload = router._lemma_occurrences_in_novel(
+        novel["novel_id"],
+        "ambition",
+        exposure={"ambition": 2},
+    )
+    assert payload["occurrence_count"] == 2
+    assert payload["chapter_count"] == 2
+    assert payload["meaning"] == "野心"
+    assert payload["occurrences"][0]["chapter_num"] == 1
+    assert "ambition" in payload["occurrences"][0]["snippet"].lower()
+    assert payload["occurrences"][1]["chapter_num"] == 2

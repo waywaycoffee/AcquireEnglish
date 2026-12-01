@@ -130,6 +130,97 @@ def _missing_target_lemmas(content: str, target_words: list[dict[str, str]]) -> 
     return missing
 
 
+def _snippet_around(text: str, start: int, end: int, *, radius: int = 36) -> str:
+    """Compact bilingual context window around a lemma hit."""
+    left = max(0, start - radius)
+    right = min(len(text), end + radius)
+    chunk = text[left:right].replace("\n", " ").strip()
+    if left > 0:
+        chunk = "…" + chunk
+    if right < len(text):
+        chunk = chunk + "…"
+    return chunk[:180]
+
+
+def _lemma_occurrences_in_novel(
+    novel_id: str,
+    lemma: str,
+    *,
+    exposure: dict[str, int] | None = None,
+    max_per_chapter: int = 6,
+    max_total: int = 80,
+) -> dict[str, Any]:
+    """Scan chapter bodies for word-boundary hits of one lemma."""
+    word = re.sub(r"[^a-z'-]+", "", (lemma or "").strip().lower())
+    empty = {
+        "word": word,
+        "meaning": "",
+        "pos": "",
+        "occurrence_count": 0,
+        "chapter_count": 0,
+        "exposure_count": int((exposure or {}).get(word, 0)),
+        "occurrences": [],
+    }
+    if len(word) < 2:
+        return empty
+    pattern = re.compile(rf"(?i)\b{re.escape(word)}\b")
+    chapters = store.list_chapters(novel_id)
+    hits: list[dict[str, Any]] = []
+    chapter_ids: set[int] = set()
+    meaning = ""
+    pos = ""
+    for ch in chapters:
+        content = _strip_inline_glosses(str(ch.get("content") or ""))
+        if not content:
+            continue
+        ch_num = int(ch.get("chapter_num") or 0)
+        ch_title = str(ch.get("chapter_title") or f"第{ch_num}章").strip()
+        # Prefer latest vocab gloss for this lemma.
+        for bucket_key in ("vocab_list", "target_words"):
+            for item in ch.get(bucket_key) or []:
+                if not isinstance(item, dict):
+                    continue
+                w = str(item.get("word") or "").strip().lower()
+                if w != word:
+                    continue
+                m = str(item.get("meaning") or item.get("gloss") or "").strip()
+                p = str(item.get("pos") or "").strip()
+                if m:
+                    meaning = m[:120]
+                if p:
+                    pos = p[:20]
+        local = 0
+        for m in pattern.finditer(content):
+            if local >= max_per_chapter or len(hits) >= max_total:
+                break
+            start = m.start()
+            end = m.end()
+            hits.append(
+                {
+                    "chapter_num": ch_num,
+                    "chapter_title": ch_title,
+                    "offset": start,
+                    "end_offset": end,
+                    "snippet": _snippet_around(content, start, end),
+                    "matched": content[start:end],
+                }
+            )
+            chapter_ids.add(ch_num)
+            local += 1
+        if len(hits) >= max_total:
+            break
+    expo = int((exposure or {}).get(word, 0))
+    return {
+        "word": word,
+        "meaning": meaning,
+        "pos": pos,
+        "occurrence_count": len(hits),
+        "chapter_count": len(chapter_ids),
+        "exposure_count": max(expo, len(hits)),
+        "occurrences": hits,
+    }
+
+
 def _slice_new_targets(
     words: list[dict[str, str]],
     *,
@@ -932,4 +1023,33 @@ async def get_shared_chapter(
         "validation": chapter.get("validation") or {},
         "density_tier": novel.get("density_tier"),
         "plot_structure": novel.get("plot_structure"),
+    }
+
+
+@router.get("/shared-novels/{book_id}/{genre}/lemmas/{lemma}")
+async def get_shared_lemma_occurrences(
+    book_id: str,
+    genre: str,
+    lemma: str,
+    user: User = Depends(get_current_user),
+) -> dict:
+    """Word-card payload: how many times / where this lemma appears in the novel."""
+    _ = user
+    bid = unquote(book_id).strip()
+    g = unquote(genre).strip()
+    word = unquote(lemma).strip()
+    novel = store.get_novel(bid, g)
+    if novel is None:
+        raise HTTPException(404, "该题材小说尚未生成")
+    payload = _lemma_occurrences_in_novel(
+        novel["novel_id"],
+        word,
+        exposure=novel.get("exposure") or {},
+    )
+    return {
+        "novel_id": novel["novel_id"],
+        "book_id": bid,
+        "genre": g,
+        "story_title": novel.get("title") or "",
+        **payload,
     }
