@@ -72,8 +72,10 @@ addEventListener('resize', fit);
 fit();
 
 function sprite(i, x, y, w, h, alpha = 1) {
+  // art[] is intentionally empty (OpenGame LFS sprites not shipped).
+  // Must null-check before .complete or the whole draw() aborts and ally/塔塔 never paints.
   const im = art[i];
-  if (!im.complete || !im.naturalWidth) return false;
+  if (!im || !im.complete || !im.naturalWidth) return false;
   c.save();
   c.globalAlpha = alpha;
   c.imageSmoothingEnabled = false;
@@ -83,7 +85,7 @@ function sprite(i, x, y, w, h, alpha = 1) {
 }
 function tile(i, x, y, w, h, size = 96, offset = 0) {
   const im = art[i];
-  if (!im.complete || !im.naturalWidth) return false;
+  if (!im || !im.complete || !im.naturalWidth) return false;
   c.save();
   c.beginPath();
   c.rect(x, y, w, h);
