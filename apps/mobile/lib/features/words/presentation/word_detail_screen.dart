@@ -428,11 +428,26 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                       OutlinedButton.icon(
                         onPressed: () {
                           final String lemma = entry.word.trim().toLowerCase();
+                          final String example = (entry.aiExampleEn ?? '')
+                                  .trim()
+                                  .isNotEmpty
+                              ? entry.aiExampleEn!.trim()
+                              : (cardSource.exampleEn.trim().isNotEmpty
+                                    ? cardSource.exampleEn.trim()
+                                    : cardSource.english.trim());
                           unawaited(
                             showGuidedLessonLayer(
                               context,
                               materialType: 'word',
                               materialId: lemma.isEmpty ? 'library' : lemma,
+                              words: lemma.isEmpty
+                                  ? const <String>[]
+                                  : <String>[lemma],
+                              extraContext:
+                                  '单词精讲：$lemma'
+                                  '${gloss.isEmpty ? '' : ' · $gloss'}'
+                                  '${example.isEmpty ? '' : '\n例句：$example'}'
+                                  '\n请围绕该词生成讲解→跟读→造句练习，避免无关通用稿。',
                             ),
                           );
                         },

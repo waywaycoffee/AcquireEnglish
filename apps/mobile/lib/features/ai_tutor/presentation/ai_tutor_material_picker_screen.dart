@@ -341,6 +341,11 @@ class _AiTutorMaterialPickerScreenState
                           context,
                           materialType: item.materialType,
                           materialId: item.materialId,
+                          words: item.materialType == 'word'
+                              ? <String>[item.materialId]
+                              : const <String>[],
+                          extraContext:
+                              '素材预览精讲：${item.focusLine}\n${item.subtitle}',
                         ),
                       ),
                     );
@@ -392,6 +397,12 @@ class _AiTutorMaterialPickerScreenState
                               context,
                               materialType: _selected.materialType,
                               materialId: _selected.materialId,
+                              words: _selected.materialType == 'word'
+                                  ? <String>[_selected.materialId]
+                                  : const <String>[],
+                              extraContext:
+                                  '素材预览精讲：${_selected.focusLine}\n'
+                                  '${_selected.subtitle}',
                             ),
                           ),
                           child: Text(

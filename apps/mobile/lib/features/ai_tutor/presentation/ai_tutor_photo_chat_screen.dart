@@ -160,6 +160,8 @@ class _AiTutorPhotoChatScreenState
       context,
       materialType: 'word',
       materialId: word,
+      words: <String>[word],
+      extraContext: '拍照识物词精讲：$word。结合眼前场景讲解词源/用法，并给一句可跟读例句。',
     );
   }
 

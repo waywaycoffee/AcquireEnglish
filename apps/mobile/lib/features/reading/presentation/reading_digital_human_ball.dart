@@ -130,10 +130,19 @@ class _ReadingDigitalHumanBallHostState
     );
     if (!mounted || action == null) return;
     if (action == 'guided') {
+      final String passage = widget.doc.plainText.trim();
+      final String focus = widget.focusedSentence.trim();
+      final String excerpt = focus.isNotEmpty
+          ? focus
+          : (passage.length > 1200 ? '${passage.substring(0, 1200)}…' : passage);
       await showGuidedLessonLayer(
         context,
         materialType: 'reading',
         materialId: widget.doc.id,
+        extraContext:
+            '阅读精讲《${widget.doc.displayTitle}》。\n'
+            '请根据下面原文生成讲解→跟读→轻提问→小结，不要用与本文无关的通用套话。\n'
+            '$excerpt',
       );
       return;
     }

@@ -4,23 +4,103 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
+import '../../learn_loop/data/learn_loop_client.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
+import '../domain/liveclass_sample_lesson.dart';
 import '../domain/tutor_focus_material.dart';
 import 'ai_tutor_liveclass_screen.dart';
 
 /// 私教 · AI 口语课堂首页（与「伴读」素材状态机分离）。
-class PrivateTutorHomeScreen extends ConsumerWidget {
+class PrivateTutorHomeScreen extends ConsumerStatefulWidget {
   const PrivateTutorHomeScreen({super.key});
 
   static const String route = '/private-tutor';
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PrivateTutorHomeScreen> createState() =>
+      _PrivateTutorHomeScreenState();
+}
+
+class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen> {
+  bool _busy = false;
+
+  LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  Future<void> _openGeneratedClass({bool allowSampleFallback = true}) async {
+    if (_busy) return;
+    final String token = ref.read(authSessionProvider).accessToken.trim();
+    if (token.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('请先登录后再开始私教课')),
+      );
+      if (allowSampleFallback) {
+        await context.push(
+          AiTutorLiveclassScreen.route,
+          extra: const TutorLiveclassArgs(),
+        );
+      }
+      return;
+    }
+
+    setState(() => _busy = true);
+    try {
+      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
+        materialType: 'private_tutor',
+        materialId: 'daily_oral',
+        words: const <String>['borrow', 'return', 'recommend'],
+        extraContext:
+            '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
+            '主题可以是日常借还/推荐，但旁白与例句必须每次重新组织， '
+            '禁止复述固定样例台词「Can I borrow this?」作为唯一内容。 '
+            '场景要口语化，适合数字人课堂板书。',
+      );
+      if (!mounted) return;
+      final LiveclassLesson live = LiveclassLesson.fromGeneratedPayload(lesson);
+      final bool usedSample = live.id == sampleFilmBorrowLesson.id;
+      if (usedSample && !allowSampleFallback) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('私教课件生成失败，请稍后重试')),
+        );
+        return;
+      }
+      await context.push(
+        AiTutorLiveclassScreen.route,
+        extra: TutorLiveclassArgs(lesson: live),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            allowSampleFallback
+                ? '云端私教暂不可用，先打开样例课体验课堂布局'
+                : '评测服务暂未开通或网络异常，请稍后重试',
+          ),
+        ),
+      );
+      if (allowSampleFallback) {
+        await context.push(
+          AiTutorLiveclassScreen.route,
+          extra: const TutorLiveclassArgs(),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final DigitalHumanPersona persona =
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String personaName =
@@ -147,12 +227,9 @@ class PrivateTutorHomeScreen extends ConsumerWidget {
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                            onPressed: () => unawaited(
-                              context.push(
-                                AiTutorLiveclassScreen.route,
-                                extra: const TutorLiveclassArgs(),
-                              ),
-                            ),
+                            onPressed: _busy
+                                ? null
+                                : () => unawaited(_openGeneratedClass()),
                             style: FilledButton.styleFrom(
                               backgroundColor: AppDesignTokens.navAccent,
                               foregroundColor: AppDesignTokens.onAccent,
@@ -161,9 +238,9 @@ class PrivateTutorHomeScreen extends ConsumerWidget {
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),
-                            child: const Text(
-                              '试听一节私教课（样例）',
-                              style: TextStyle(
+                            child: Text(
+                              _busy ? '正在生成今日私教课…' : '开始今日私教课',
+                              style: const TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 15,
                               ),
@@ -172,11 +249,31 @@ class PrivateTutorHomeScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '样例不扣额度 · 横屏上课体验最佳',
+                          '登录后走云端 AI 生成（DeepTutor / DeepSeek）；失败时回退样例布局',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: _busy
+                                ? null
+                                : () => unawaited(
+                                      context.push(
+                                        AiTutorLiveclassScreen.route,
+                                        extra: const TutorLiveclassArgs(),
+                                      ),
+                                    ),
+                            child: Text(
+                              '仅看样例布局',
+                              style: TextStyle(
+                                color: AppDesignTokens.navAccent,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -194,7 +291,7 @@ class PrivateTutorHomeScreen extends ConsumerWidget {
                 border: Border.all(color: AppDesignTokens.borderGray),
               ),
               child: Text(
-                '之后「每天一节私教课」会走 AI 生成 + 商业额度；'
+                '「每天一节私教课」现已接 learn-loop 基础课生成；'
                 '伴读仍只服务你正在看的视频 / 正在读的小说。',
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,

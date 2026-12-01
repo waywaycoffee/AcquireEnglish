@@ -1,4 +1,4 @@
-/// One-off sample lesson for the live-class player (design-confirmed layout).
+/// Live-class player model (design-confirmed layout).
 ///
 /// Board images are treated as classroom blackboard stills — never deep-link
 /// back into the original film/novel player.
@@ -20,6 +20,153 @@ class LiveclassLesson {
   /// `film` | `novel`
   final String boardKind;
   final List<LiveclassScene> scenes;
+
+  /// Project ECS basic-lesson / papermorph JSON into the live-class player.
+  factory LiveclassLesson.fromGeneratedPayload(
+    Map<String, dynamic> payload, {
+    String fallbackTitle = '今日私教课',
+  }) {
+    final Map<String, dynamic> papermorph = payload['papermorph'] is Map
+        ? Map<String, dynamic>.from(payload['papermorph'] as Map)
+        : const <String, dynamic>{};
+    final Object? sceneRaw = papermorph['scenes'] ??
+        payload['scene_list'] ??
+        (payload['script'] is Map
+            ? (payload['script'] as Map)['scene_list']
+            : null) ??
+        (payload['script'] is Map
+            ? (payload['script'] as Map)['segments']
+            : null);
+    final List<dynamic> rows =
+        sceneRaw is List ? List<dynamic>.from(sceneRaw) : const <dynamic>[];
+    final List<String> words = (payload['words'] is List)
+        ? (payload['words'] as List)
+            .map((dynamic e) => '$e'.trim())
+            .where((String w) => w.isNotEmpty)
+            .take(6)
+            .toList(growable: false)
+        : const <String>[];
+    final String id =
+        '${payload['lesson_id'] ?? payload['script_id'] ?? papermorph['lesson_id'] ?? 'generated'}'
+            .trim();
+    final String title =
+        '${payload['title'] ?? papermorph['title'] ?? fallbackTitle}'.trim();
+    final String source = '${payload['source'] ?? ''}'.trim();
+    final List<LiveclassScene> scenes = <LiveclassScene>[];
+    for (int i = 0; i < rows.length; i++) {
+      final Object? row = rows[i];
+      if (row is! Map) continue;
+      final Map<String, dynamic> m = Map<String, dynamic>.from(row);
+      final String rawKind =
+          '${m['kind'] ?? m['type'] ?? 'explain'}'.trim().toLowerCase();
+      final String kind = switch (rawKind) {
+        'quiz_spoken' || 'shadow' => 'shadow',
+        'quiz_choice' || 'quiz' => 'quiz',
+        'summary' => 'summary',
+        _ => 'explain',
+      };
+      final String sceneTitle =
+          '${m['title'] ?? '环节 ${i + 1}'}'.trim();
+      final String narration =
+          '${m['narration'] ?? m['text'] ?? sceneTitle}'.trim();
+      final String demo =
+          '${m['demo_text'] ?? m['example'] ?? ''}'.trim();
+      final Object? q = m['question'];
+      final Map<String, dynamic>? question =
+          q is Map ? Map<String, dynamic>.from(q) : null;
+      final String quizPrompt =
+          '${question?['prompt'] ?? (kind == 'quiz' ? demo : '')}'.trim();
+      final List<LiveclassWordCard> cards = <LiveclassWordCard>[];
+      final Object? board = m['board'];
+      if (board is List) {
+        for (final Object? item in board.take(4)) {
+          final String label = '$item'.trim();
+          if (label.isEmpty) continue;
+          cards.add(LiveclassWordCard(word: label, gloss: ''));
+        }
+      }
+      if (cards.isEmpty && demo.isNotEmpty) {
+        for (final String token in demo
+            .split(RegExp(r"\s+"))
+            .where((String t) => RegExp(r"[A-Za-z]").hasMatch(t))
+            .take(4)) {
+          cards.add(LiveclassWordCard(word: token, gloss: ''));
+        }
+      }
+      scenes.add(
+        LiveclassScene(
+          kind: kind,
+          title: sceneTitle.isEmpty ? '环节 ${i + 1}' : sceneTitle,
+          narration: narration.isEmpty ? sceneTitle : narration,
+          demoText: demo,
+          boardCaption: demo.isNotEmpty ? demo : sceneTitle,
+          wordCards: cards,
+          quizPrompt: quizPrompt,
+          quizOptions: kind == 'quiz'
+              ? _syntheticQuizOptions(
+                  focus: demo.isNotEmpty
+                      ? demo
+                      : (words.isNotEmpty ? words.first : 'practice'),
+                )
+              : const <LiveclassQuizOption>[],
+        ),
+      );
+    }
+    if (scenes.isEmpty) {
+      return sampleFilmBorrowLesson;
+    }
+    if (scenes.last.kind != 'summary' && words.isNotEmpty) {
+      scenes.add(
+        LiveclassScene(
+          kind: 'summary',
+          title: '今天学会了',
+          narration: '带走这些表达，下节课继续练。',
+          boardCaption: '本课完成',
+          wordCards: words
+              .map((String w) => LiveclassWordCard(word: w, gloss: ''))
+              .toList(growable: false),
+        ),
+      );
+    }
+    return LiveclassLesson(
+      id: id.isEmpty ? 'generated_lesson' : id,
+      title: title.isEmpty ? fallbackTitle : title,
+      sourceLabel: source.isEmpty ? 'AI 私教生成' : 'AI 私教 · $source',
+      boardKind: 'novel',
+      scenes: List<LiveclassScene>.unmodifiable(scenes),
+    );
+  }
+}
+
+List<LiveclassQuizOption> _syntheticQuizOptions({required String focus}) {
+  final String clean = focus
+      .replaceAll(RegExp(r'[^\w\s\-]'), ' ')
+      .split(RegExp(r'\s+'))
+      .where((String t) => t.length >= 3)
+      .take(1)
+      .join();
+  final String answer = clean.isEmpty ? 'practice' : clean;
+  return <LiveclassQuizOption>[
+    LiveclassQuizOption(letter: 'A', word: answer, gloss: '本课焦点', correct: true),
+    const LiveclassQuizOption(
+      letter: 'B',
+      word: 'borrow',
+      gloss: '借入',
+      correct: false,
+    ),
+    const LiveclassQuizOption(
+      letter: 'C',
+      word: 'return',
+      gloss: '归还',
+      correct: false,
+    ),
+    const LiveclassQuizOption(
+      letter: 'D',
+      word: 'recommend',
+      gloss: '推荐',
+      correct: false,
+    ),
+  ];
 }
 
 class LiveclassScene {

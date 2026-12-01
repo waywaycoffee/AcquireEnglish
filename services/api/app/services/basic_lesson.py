@@ -1,4 +1,4 @@
-"""每天一节课基础课：一次 DeepSeek → scene JSON → 数字人节点脚本."""
+"""每天一节课基础课：DeepTutor / DeepSeek / local → scene JSON → 数字人节点脚本."""
 
 from __future__ import annotations
 
@@ -425,6 +425,50 @@ def _normalize_llm_payload(payload: object) -> dict[str, Any] | None:
     return {"title": title, "goal": goal, "scene_list": cleaned}
 
 
+async def _generate_via_deeptutor(user_msg: str) -> dict[str, Any] | None:
+    """Prefer DeepTutor sidecar when DEEPTUTOR_WS_URL is configured."""
+    from app.services import deeptutor
+
+    url = deeptutor.endpoint()
+    if not url:
+        return None
+    try:
+        turn = await deeptutor.ask(
+            url,
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        _PROMPT
+                        + "\nOutput ONE JSON object only (title, goal, scene_list). "
+                        "No markdown fences unless necessary."
+                    ),
+                },
+                {"role": "user", "content": user_msg},
+            ],
+            capability="chat",
+        )
+        raw = (turn.text or "").strip()
+        payload: Any = None
+        fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", raw, re.IGNORECASE)
+        if fence:
+            raw = fence.group(1).strip()
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            start = raw.find("{")
+            end = raw.rfind("}")
+            if start >= 0 and end > start:
+                try:
+                    payload = json.loads(raw[start : end + 1])
+                except json.JSONDecodeError:
+                    payload = None
+        return _normalize_llm_payload(payload)
+    except Exception as exc:  # noqa: BLE001
+        log.info("basic_lesson DeepTutor skipped: %s", exc)
+        return None
+
+
 async def _generate_content(
     *,
     material_type: str,
@@ -438,9 +482,14 @@ async def _generate_content(
         f"material_id={material_id}\n"
         f"level={level or 'zhongkao'}\n"
         f"target_words={json.dumps(words, ensure_ascii=False)}\n"
-        f"extra={extra_context[:800]}\n"
+        f"extra={extra_context[:1600]}\n"
         "请生成今日基础课 scene_list。"
+        "内容必须紧扣 extra / target_words，禁止输出与素材无关的通用套话。"
     )
+    deeptutor_lesson = await _generate_via_deeptutor(user_msg)
+    if deeptutor_lesson is not None:
+        return deeptutor_lesson, "deeptutor"
+
     if settings.tutor_ollama_base_url:
         local_prompt = (
             _PROMPT

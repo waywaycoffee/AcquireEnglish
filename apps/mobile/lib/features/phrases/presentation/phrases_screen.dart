@@ -182,18 +182,24 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
                       onOpenSource: () =>
                           _jumpToSource(context, catalog, phrase),
                       onGuidedLesson: () {
-                        // Demo anchor: sample script uses it_turns_out; fall
-                        // back to phrase id so API can 404 with clear UX.
-                        final String materialId = phrase.english
-                                .toLowerCase()
-                                .contains('turns out')
-                            ? 'it_turns_out'
-                            : phrase.id;
+                        final String en = phrase.english.trim();
+                        final String zh = phrase.chinese.trim();
                         unawaited(
                           showGuidedLessonLayer(
                             context,
                             materialType: 'chunk',
-                            materialId: materialId,
+                            materialId: phrase.id,
+                            words: en.isEmpty
+                                ? const <String>[]
+                                : en
+                                    .split(RegExp(r'\s+'))
+                                    .where((String w) => w.length >= 2)
+                                    .take(6)
+                                    .toList(growable: false),
+                            extraContext:
+                                '语块精讲：$en'
+                                '${zh.isEmpty ? '' : '（$zh）'}'
+                                '\n请围绕该语块生成讲解→跟读→替换练习，不要用无关通用套话。',
                           ),
                         );
                       },

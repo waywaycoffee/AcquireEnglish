@@ -24,6 +24,10 @@ import 'widgets/coach_avatar_stage.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
 ///
+/// When [scriptId] is omitted, the layer first asks ECS to generate a
+/// material-specific basic lesson (`/api/learn-loop/lessons/basic`) so callers
+/// do not fall through to the same seed script (`reading_generic_v1` etc.).
+///
 /// Product default is press-and-hold / simplex; full-duplex is gated by
 /// [digitalHumanFullDuplexEnabled].
 Future<void> showGuidedLessonLayer(
@@ -32,6 +36,9 @@ Future<void> showGuidedLessonLayer(
   required String materialId,
   String mode = 'simplex',
   String? scriptId,
+  String extraContext = '',
+  List<String> words = const <String>[],
+  bool preferGenerated = true,
 }) {
   final String resolvedMode =
       digitalHumanFullDuplexEnabled && mode == 'duplex' ? 'duplex' : 'simplex';
@@ -48,6 +55,9 @@ Future<void> showGuidedLessonLayer(
         materialId: materialId,
         mode: resolvedMode,
         scriptId: scriptId,
+        extraContext: extraContext,
+        words: words,
+        preferGenerated: preferGenerated,
       );
     },
   );
@@ -59,6 +69,9 @@ class GuidedLessonLayer extends ConsumerStatefulWidget {
     required this.materialId,
     this.mode = 'simplex',
     this.scriptId,
+    this.extraContext = '',
+    this.words = const <String>[],
+    this.preferGenerated = true,
     super.key,
   });
 
@@ -66,6 +79,13 @@ class GuidedLessonLayer extends ConsumerStatefulWidget {
   final String materialId;
   final String mode;
   final String? scriptId;
+
+  /// Passage / gloss / phrase text so ECS can generate a non-generic script.
+  final String extraContext;
+  final List<String> words;
+
+  /// When true and [scriptId] is empty, generate via learn-loop basic lesson.
+  final bool preferGenerated;
 
   @override
   ConsumerState<GuidedLessonLayer> createState() => _GuidedLessonLayerState();
@@ -174,17 +194,67 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     );
   }
 
+  LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  /// Prefer a freshly generated (or cached-for-today) basic lesson so every
+  /// content entry does not speak the same seed narration.
+  Future<String?> _resolveGeneratedScriptId() async {
+    if (!widget.preferGenerated) return null;
+    final String explicit = (widget.scriptId ?? '').trim();
+    if (explicit.isNotEmpty) return explicit;
+    final String token = ref.read(authSessionProvider).accessToken.trim();
+    if (token.isEmpty) return null;
+
+    final String mid = widget.materialId.trim();
+    final String mtype =
+        widget.materialType.trim().isEmpty ? 'chunk' : widget.materialType.trim();
+    final List<String> words = widget.words
+        .map((String w) => w.trim())
+        .where((String w) => w.isNotEmpty)
+        .take(8)
+        .toList(growable: false);
+    final String context = widget.extraContext.trim();
+    try {
+      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
+        materialType: mtype,
+        materialId: mid.isEmpty ? 'guided' : mid,
+        words: words.isNotEmpty
+            ? words
+            : (mtype == 'word' && mid.isNotEmpty
+                ? <String>[mid]
+                : const <String>[]),
+        extraContext: context.isEmpty
+            ? '素材 $mtype/$mid 的数字人精讲；请围绕真实学习内容出课，不要用与素材无关的通用套话。'
+            : context,
+        forceRegenerate: false,
+        withTts: true,
+        startSession: false,
+      );
+      final String sid =
+          '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
+      return sid.isEmpty ? null : sid;
+    } catch (_) {
+      // Fall through to published seed scripts.
+      return null;
+    }
+  }
+
   Future<void> _boot() async {
     setState(() {
       _state = DhGuideState.loading;
       _error = null;
     });
     try {
+      final String? generatedId = await _resolveGeneratedScriptId();
+      if (!mounted) return;
       final GuidedLessonStartResult result = await _client().startSession(
         materialType: widget.materialType,
         materialId: widget.materialId,
         mode: widget.mode,
-        scriptId: widget.scriptId,
+        scriptId: generatedId ?? widget.scriptId,
       );
       if (!mounted) return;
       setState(() {
@@ -625,7 +695,24 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
   Widget _buildBody() {
     if (_state == DhGuideState.loading) {
-      return const Center(child: CircularProgressIndicator());
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text(
+              widget.preferGenerated && (widget.scriptId ?? '').trim().isEmpty
+                  ? '正在生成专属精讲课件…'
+                  : '数字人准备中…',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      );
     }
     if (_state == DhGuideState.pendingAnchor) {
       final bool quota = (_error ?? '').contains('次数') ||

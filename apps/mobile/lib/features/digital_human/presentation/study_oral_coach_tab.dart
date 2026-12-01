@@ -1919,9 +1919,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       unawaited(_runTutorStep());
       return;
     }
-    final String? opening = _podcastPausedForQuestion || _podcastPlaying
-        ? null
-        : _openingCoachPrompt(settings.selectedDigitalHuman.displayName);
     setState(() {
       _started = true;
       _roundStartBubble = _bubbles.length;
@@ -1931,10 +1928,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _roundPronScores.clear();
       _error = null;
       // Digital-human oral coach is half-duplex hold-to-talk only (no open-mic).
-      _status = _holdMicStatus;
-      if (opening != null) {
-        _bubbles.add(_ChatBubble(role: 'coach', text: opening));
-      }
+      _status = _podcastPausedForQuestion || _podcastPlaying
+          ? _holdMicStatus
+          : '正在连接伴学开场…';
     });
     _armSessionClock();
     _idlePromptCount = 0;
@@ -1953,9 +1949,47 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       unawaited(_liveKit.disconnect());
       _duplexLive = false;
     }
-    if (opening != null) {
-      unawaited(_speakCoach(opening, settings));
+    if (_podcastPausedForQuestion || _podcastPlaying) {
+      return;
     }
+    unawaited(_deliverFreechatOpening(settings));
+  }
+
+  /// Prefer ECS tutor/ask (DeepTutor when configured) so freechat is not the
+  /// same local template every time; fall back to [_openingCoachPrompt].
+  Future<void> _deliverFreechatOpening(LearningSettingsState settings) async {
+    final String coachName = settings.selectedDigitalHuman.displayName;
+    String opening = _openingCoachPrompt(coachName);
+    final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
+    if (loggedIn) {
+      try {
+        final Map<String, dynamic> res = await LearnLoopClient(
+          apiBaseUrl: settings.resolvedCloudApiBaseUrl,
+          authToken: ref.read(authSessionProvider).accessToken,
+        ).askTutor(
+          message:
+              '请为数字人口语陪练写一句新鲜开场（中英夹杂均可）。 '
+              '点名教练 $coachName，邀请学员按住麦克风开口，并给一个具体小问题。 '
+              '不要每次都用同一句 Hi / Let’s practise English together 套话。',
+          materialId: _activeScenario?.id ?? 'freechat',
+          materialType: 'oral_coach',
+          withTts: false,
+        );
+        final String reply = '${res['reply'] ?? ''}'.trim();
+        if (reply.isNotEmpty) {
+          opening = reply;
+        }
+      } catch (_) {
+        // Keep local template.
+      }
+    }
+    if (!mounted || !_started) return;
+    setState(() {
+      _bubbles.add(_ChatBubble(role: 'coach', text: opening));
+      _status = _holdMicStatus;
+    });
+    _scrollChatToEnd();
+    await _speakCoach(opening, settings);
   }
 
   Map<String, dynamic> _liveKitContextPayload() {
