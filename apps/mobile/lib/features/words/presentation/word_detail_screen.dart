@@ -308,12 +308,7 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
         child: Padding(padding: EdgeInsets.all(24), child: Text('该单词已不在单词本中。')),
       );
     }
-  return Consumer(
-    builder: (BuildContext context, WidgetRef ref, Widget? child) {
       final OfflineWordDefinition? offline = _offlineDefinition;
-      final WordEntry entry = ref
-          .watch(wordBookProvider)
-          .firstWhere((WordEntry item) => item.word == widget.word);
       final String letterCase = ref.watch(learningSettingsProvider).subtitleLetterCase;
       final String gloss = entry.primaryGloss.isNotEmpty
           ? entry.primaryGloss
@@ -563,8 +558,6 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
         ),
       ),
       );
-    },
-  );
   }
 }
 

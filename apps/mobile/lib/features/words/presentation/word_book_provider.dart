@@ -1676,6 +1676,9 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   /// Replace-or-insert entries (used by demo seed). Does not push cloud sync.
   Future<void> upsertEntries(List<WordEntry> entries) async {
     if (entries.isEmpty) return;
+    // Wait for large-book hydrate first — otherwise hydrate's `state = loaded`
+    // can wipe this upsert and star-map WordDetailDialog opens on a missing lemma.
+    await _waitUntilWordBookHydrated();
     final Map<String, WordEntry> byWord = <String, WordEntry>{
       for (final WordEntry e in state) e.word: e,
     };

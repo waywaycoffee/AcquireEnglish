@@ -21,6 +21,11 @@ class _Words extends WordBookNotifier {
       ];
 }
 
+class _EmptyWords extends WordBookNotifier {
+  @override
+  List<WordEntry> build() => const <WordEntry>[];
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -77,5 +82,58 @@ void main() {
     expect(find.text('单词详情'), findsOneWidget);
     expect(find.text('揭晓释义'), findsNothing);
     expect(find.textContaining('自由练习'), findsNothing);
+  });
+
+  testWidgets('star map upserts missing lemma then opens WordDetailDialog', (
+    WidgetTester tester,
+  ) async {
+    final SyllabusBook book = SyllabusBook(
+      id: 'demo',
+      title: '情景插画词书',
+      examTag: 'A1',
+      words: const <SyllabusWord>[
+        SyllabusWord(
+          word: 'Aurora',
+          gloss: '极光',
+          cefr: 'B2',
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[
+          wordBookProvider.overrideWith(_EmptyWords.new),
+          atlasImageIndexProvider.overrideWithValue(const <String, String>{}),
+        ],
+        child: MaterialApp(
+          home: Consumer(
+            builder: (BuildContext context, WidgetRef ref, _) {
+              return Scaffold(
+                body: TextButton(
+                  onPressed: () {
+                    openVocabStarWordCard(
+                      context: context,
+                      ref: ref,
+                      rawWord: 'Aurora',
+                      book: book,
+                    );
+                  },
+                  child: const Text('open-star'),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('open-star'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(WordDetailDialog), findsOneWidget);
+    expect(find.text('单词详情'), findsOneWidget);
   });
 }

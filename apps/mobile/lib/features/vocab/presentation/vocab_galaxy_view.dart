@@ -102,7 +102,12 @@ class _VocabGalaxyViewState extends State<VocabGalaxyView>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final Size size = Size(constraints.maxWidth, constraints.maxHeight);
+        final double w = constraints.maxWidth;
+        final double h = constraints.maxHeight;
+        if (!w.isFinite || !h.isFinite || w <= 0 || h <= 0) {
+          return const SizedBox.expand();
+        }
+        final Size size = Size(w, h);
         return Stack(
           children: <Widget>[
             Positioned.fill(
@@ -447,7 +452,9 @@ class _GalaxyPainter extends CustomPainter {
     );
     canvas.drawRect(rect, Paint()..shader = bg);
 
-    // Soft plum / teal nebula blobs.
+    // Soft plum / teal nebula blobs. Skip heavy MaskFilter blurs on large
+    // maps — blur + 800 stars was a SIGKILL hotspot on mid-range phones.
+    if (layout.stars.length > 400) return;
     canvas.drawCircle(
       Offset(size.width * 0.35, size.height * 0.42),
       size.shortestSide * 0.34,

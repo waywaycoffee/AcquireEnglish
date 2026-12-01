@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_detail_screen.dart';
@@ -18,26 +19,50 @@ Future<void> openVocabStarWordCard({
   final String lemma = normalizeLexeme(rawWord);
   if (lemma.isEmpty) return;
 
-  SyllabusWord? syllabus;
-  for (final SyllabusWord item in book.words) {
-    if (item.word == lemma) {
-      syllabus = item;
-      break;
+  try {
+    SyllabusWord? syllabus;
+    for (final SyllabusWord item in book.words) {
+      if (normalizeLexeme(item.word) == lemma) {
+        syllabus = item;
+        break;
+      }
     }
+
+    await _ensureLookupEntry(
+      ref: ref,
+      lemma: lemma,
+      syllabus: syllabus,
+      bookTitle: book.title,
+    );
+    if (!context.mounted) return;
+
+    final bool present = ref
+        .read(wordBookProvider)
+        .any((WordEntry e) => e.word == lemma);
+    if (!present) {
+      _showStarCardMessage(context, '暂时无法打开该词卡，请稍后重试。');
+      return;
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => WordDetailDialog(word: lemma),
+    );
+  } catch (_) {
+    if (!context.mounted) return;
+    _showStarCardMessage(context, '打开词卡失败，请稍后重试。');
   }
+}
 
-  await _ensureLookupEntry(
-    ref: ref,
-    lemma: lemma,
-    syllabus: syllabus,
-    bookTitle: book.title,
-  );
-  if (!context.mounted) return;
-
-  await showDialog<void>(
-    context: context,
-    builder: (BuildContext context) => WordDetailDialog(word: lemma),
-  );
+void _showStarCardMessage(BuildContext context, String message) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: AppDesignTokens.appWhite,
+      ),
+    );
 }
 
 List<VocabSense> _sensesFromGloss(String gloss) {
@@ -64,8 +89,9 @@ Future<void> _ensureLookupEntry({
   required SyllabusWord? syllabus,
   required String bookTitle,
 }) async {
-  final List<WordEntry> book = ref.read(wordBookProvider);
-  final WordEntry? existing = book
+  final WordBookNotifier notifier = ref.read(wordBookProvider.notifier);
+  final WordEntry? existing = ref
+      .read(wordBookProvider)
       .where((WordEntry e) => e.word == lemma)
       .firstOrNull;
   if (existing != null) return;
@@ -82,7 +108,7 @@ Future<void> _ensureLookupEntry({
   final String exampleZh = (syllabus?.exampleZh ?? '').trim();
   final String tag = bookTitle.trim();
 
-  await ref.read(wordBookProvider.notifier).upsertEntries(<WordEntry>[
+  await notifier.upsertEntries(<WordEntry>[
     WordEntry(
       word: lemma,
       favorite: false,

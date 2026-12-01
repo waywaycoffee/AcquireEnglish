@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +8,9 @@ import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../words/domain/syllabus_book.dart';
+import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../data/vocab_goal_store.dart';
 import 'vocab_galaxy_layout.dart';
 import 'vocab_galaxy_view.dart';
@@ -24,15 +28,27 @@ class VocabGraphTab extends ConsumerStatefulWidget {
 class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
   String? _layoutBookId;
   VocabGalaxyLayout? _layout;
+  bool _layoutQueued = false;
 
-  VocabGalaxyLayout _layoutFor(SyllabusBook book) {
-    if (_layout != null && _layoutBookId == book.id) {
-      return _layout!;
+  void _queueLayout(SyllabusBook book) {
+    if (_layout != null && _layoutBookId == book.id) return;
+    if (_layoutQueued && _layoutBookId == book.id) return;
+    if (_layoutBookId != book.id) {
+      _layout = null;
     }
-    final VocabGalaxyLayout built = layoutVocabGalaxy(book);
     _layoutBookId = book.id;
-    _layout = built;
-    return built;
+    _layoutQueued = true;
+    // Build spiral off the first paint frame so opening 图谱 cannot SIGKILL
+    // the hub while layout + star states run on a large exam book.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_layoutBookId != book.id) return;
+      final VocabGalaxyLayout built = layoutVocabGalaxy(book);
+      setState(() {
+        _layout = built;
+        _layoutQueued = false;
+      });
+    });
   }
 
   @override
@@ -80,10 +96,34 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
       );
     }
 
-    final VocabGalaxyLayout layout = _layoutFor(book);
+    _queueLayout(book);
+    final VocabGalaxyLayout? layout = (_layoutBookId == book.id) ? _layout : null;
+    if (layout == null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '正在绘制星图…',
+              style: TextStyle(
+                color: VocabTheme.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     final List<VocabStarState> states = <VocabStarState>[
       for (final VocabGalaxyStar star in layout.stars)
-        _starState(star.word, review.records, now),
+        starStateForGalaxy(star.word, review.records, now),
     ];
     final int lit = states.where((VocabStarState s) => s >= 1).length;
 
@@ -138,11 +178,13 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
                 states: states,
                 litCount: lit,
                 onTapWord: (String word) {
-                  openVocabStarWordCard(
-                    context: context,
-                    ref: ref,
-                    rawWord: word,
-                    book: book,
+                  unawaited(
+                    openVocabStarWordCard(
+                      context: context,
+                      ref: ref,
+                      rawWord: word,
+                      book: book,
+                    ),
                   );
                 },
               ),
@@ -154,7 +196,11 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
   }
 }
 
-VocabStarState _starState(
+/// Galaxy star tint — keyed FSRS lookups only (never scan all review rows).
+///
+/// Calling [reviewRecordsForLemma] per star is O(stars × records) and was
+/// SIGKILLing `/vocab` 图谱 on large exam books + dense review maps.
+VocabStarState starStateForGalaxy(
   String word,
   Map<String, ReviewRecord> records,
   DateTime now,
@@ -162,8 +208,21 @@ VocabStarState _starState(
   if (isKnownLemma(word, records: records, now: now)) {
     return 2;
   }
-  if (reviewRecordsForLemma(word, records).isNotEmpty) {
+  if (_hasKeyedReviewForLemma(word, records)) {
     return 1;
   }
   return 0;
+}
+
+bool _hasKeyedReviewForLemma(
+  String rawLemma,
+  Map<String, ReviewRecord> records,
+) {
+  final String lemma = normalizeWord(rawLemma);
+  if (lemma.isEmpty) return false;
+  if (records.containsKey(legacyWordFsrsKey(lemma))) return true;
+  for (final WordPracticeMode mode in WordPracticeMode.values) {
+    if (records.containsKey(vocabFsrsKey(lemma, mode))) return true;
+  }
+  return false;
 }
