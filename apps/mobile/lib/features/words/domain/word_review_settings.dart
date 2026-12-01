@@ -1,4 +1,4 @@
-/// Daily Ebbinghaus-style word plan + which practice modes run in a session.
+﻿/// Daily Ebbinghaus-style word plan + which practice modes run in a session.
 enum WordPracticeMode {
   /// Flip card + self grade (认记).
   recognize,
@@ -60,7 +60,8 @@ extension WordPracticeModeX on WordPracticeMode {
 
 enum WordRecallStyle { flashcard, multipleChoice }
 
-/// Pipeline steps inside 「今日新学」NewWordSession (刷→选→拼→句→扩).
+/// Pipeline steps inside 「今日新学」NewWordSession (认→选→拼→句→扩).
+/// Enum name `browse` is kept for settings migration; legacy 刷/browse both parse.
 enum NewWordPipelineStep {
   browse,
   select,
@@ -71,7 +72,7 @@ enum NewWordPipelineStep {
 
 extension NewWordPipelineStepX on NewWordPipelineStep {
   String get label => switch (this) {
-        NewWordPipelineStep.browse => '刷',
+        NewWordPipelineStep.browse => '认',
         NewWordPipelineStep.select => '选',
         NewWordPipelineStep.spell => '拼',
         NewWordPipelineStep.sentence => '句',
@@ -79,7 +80,7 @@ extension NewWordPipelineStepX on NewWordPipelineStep {
       };
 
   String get hint => switch (this) {
-        NewWordPipelineStep.browse => '浏览词卡，熟悉形音义',
+        NewWordPipelineStep.browse => '精讲词卡认词，FSRS 自评后自动下一词',
         NewWordPipelineStep.select => '释义四选一，巩固词义',
         NewWordPipelineStep.spell => '横线填空拼写',
         NewWordPipelineStep.sentence => '原句挖空 / 跟读',
@@ -93,6 +94,7 @@ extension NewWordPipelineStepX on NewWordPipelineStep {
     switch (raw) {
       case 'browse':
       case '刷':
+      case '认':
         return NewWordPipelineStep.browse;
       case 'select':
       case '选':
@@ -141,7 +143,7 @@ class WordReviewSettings {
   final bool showWordRoots;
   final List<WordPracticeMode> enabledModes;
 
-  /// Which 刷选拼句扩 steps run in the new-word pipeline.
+  /// Which 认选拼句扩 steps run in the new-word pipeline.
   final List<NewWordPipelineStep> enabledNewWordSteps;
 
   static const WordReviewSettings defaults = WordReviewSettings();

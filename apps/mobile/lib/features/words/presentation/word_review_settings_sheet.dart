@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -232,7 +232,7 @@ class _NewWordPipelineOptions extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          '新学五步（刷选拼句扩）',
+          '新学五步（认选拼句扩）',
           style: TextStyle(
             color: AppDesignTokens.textPrimary,
             fontWeight: FontWeight.w800,

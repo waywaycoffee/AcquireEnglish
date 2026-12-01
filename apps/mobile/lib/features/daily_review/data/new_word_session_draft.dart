@@ -1,9 +1,9 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:hive_ce/hive.dart';
 
-/// In-progress 「今日新学」pipeline (刷选拼句扩). Cleared when the batch finishes.
+/// In-progress 「今日新学」pipeline (认选拼句扩). Cleared when the batch finishes.
 class NewWordSessionDraft {
   const NewWordSessionDraft({
     required this.wordKeys,

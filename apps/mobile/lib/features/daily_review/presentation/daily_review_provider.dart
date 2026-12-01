@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -28,6 +28,7 @@ import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
+import '../../words/presentation/widgets/atlas/atlas_media_index.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../data/memory_item_store.dart';
 import '../data/missed_review_book.dart';
@@ -147,8 +148,9 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
     return books;
   }();
   final Map<String, String> bookLabelByLemma = <String, String>{};
-  final Map<String, SyllabusWord> atlasByLemma = <String, SyllabusWord>{};
-  final Map<String, String> atlasBadgeByLemma = <String, String>{};
+  final _AtlasVariantMap<SyllabusWord> atlasByLemma =
+      _AtlasVariantMap<SyllabusWord>();
+  final _AtlasVariantMap<String> atlasBadgeByLemma = _AtlasVariantMap<String>();
   // Labels come from books in today's review set…
   for (final SyllabusBook book in syllabusBooksForReview) {
     final String label = '${book.title} · ${book.examTag}';
@@ -1434,4 +1436,25 @@ DailyReviewState? _mergeReviewBackup(
     nextOrder: nextOrder,
     dueReviewsSinceNew: local.dueReviewsSinceNew,
   );
+}
+
+
+/// Atlas / illustrated-book lookup that also tries inflection + hyphen variants
+/// so every book shares the same lemma→art enrichment as [resolveAtlasImageUrl].
+class _AtlasVariantMap<V> {
+  final Map<String, V> _exact = <String, V>{};
+
+  V? operator [](String lemma) {
+    final V? direct = _exact[lemma];
+    if (direct != null) return direct;
+    for (final String variant in atlasLemmaVariants(lemma)) {
+      final V? hit = _exact[normalizeWord(variant)];
+      if (hit != null) return hit;
+    }
+    return null;
+  }
+
+  void operator []=(String lemma, V value) => _exact[lemma] = value;
+
+  bool containsKey(String lemma) => this[lemma] != null;
 }

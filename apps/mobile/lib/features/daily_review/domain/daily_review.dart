@@ -159,6 +159,40 @@ class ReviewSource {
     }).toList(growable: false);
   }
 
+  /// Same card with a (re-)resolved shared illustration URL.
+  ReviewSource withImageUrl(String url) {
+    final String next = url.trim();
+    if (next == imageUrl.trim()) return this;
+    return ReviewSource(
+      key: key,
+      kind: kind,
+      question: question,
+      answer: answer,
+      english: english,
+      chinese: chinese,
+      sourceLabel: sourceLabel,
+      episodeId: episodeId,
+      time: time,
+      startMs: startMs,
+      endMs: endMs,
+      skillChapter: skillChapter,
+      skillLevel: skillLevel,
+      origin: origin,
+      cardType: cardType,
+      relatedSources: relatedSources,
+      legacyLastReview: legacyLastReview,
+      legacyDue: legacyDue,
+      legacyReviewCount: legacyReviewCount,
+      engagementScore: engagementScore,
+      imageUrl: next,
+      exampleEn: exampleEn,
+      exampleZh: exampleZh,
+      audioUrl: audioUrl,
+      levelLabel: levelLabel,
+      bookBadgeTitle: bookBadgeTitle,
+    );
+  }
+
   ReviewSource forContext({String? label, String? episode}) {
     final ReviewSourceLink? link = relatedSources
         .where(

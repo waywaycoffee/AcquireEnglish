@@ -27,8 +27,14 @@ import '../data/new_word_session_draft.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
 import 'review_spelling_screen.dart';
+import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
+import 'widgets/new_word_expand_step.dart';
+import 'widgets/new_word_fsrs_bar.dart';
+import 'widgets/new_word_sentence_step.dart';
 import 'widgets/rich_word_card_panel.dart';
 import 'widgets/select_meaning_quiz.dart';
+import '../../vocab/data/vocab_goal_store.dart';
+import '../../words/presentation/widgets/atlas/atlas_media_index.dart';
 
 class NewWordSession extends ConsumerStatefulWidget {
   const NewWordSession({required this.words, this.initialDraft, super.key});
@@ -69,6 +75,13 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   /// Words that already got one extra select pass after a wrong pick.
   final Set<String> _selectExtraDone = <String>{};
   final List<String> _selectExtraQueue = <String>[];
+
+  /// 认 step FSRS self-grade (applied at finish, never better than later slips).
+  final Map<String, fsrs.Rating> recognizeRatings = <String, fsrs.Rating>{};
+
+  /// Words whose 拼 screen was already auto-opened this pass.
+  final Set<String> _spellOpened = <String>{};
+  final Map<(String, int), List<String>> _clozeOptions = {};
   int stage = 0;
   int index = 0;
   int round = 0;
@@ -84,7 +97,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   String? feedback;
   bool _speaking = false;
   bool _restored = false;
-  late final PageController _browsePage = PageController();
 
   ReviewSource get word => words[index.clamp(0, words.length - 1)];
 
@@ -109,23 +121,41 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   void initState() {
     super.initState();
     _restoreProgress();
-    // Prefetch first few lookups so the 刷 PageView is not jammed on first paint.
+    // Prefetch first few lookups so 认 is not jammed on first paint.
     for (int i = 0; i < words.length && i < 3; i++) {
       unawaited(_lookup(words[i].question));
     }
+    _reresolveIllustrations(ref.read(atlasImageIndexProvider));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (stage == 0 && index > 0 && _browsePage.hasClients) {
-        _browsePage.jumpToPage(index);
-      }
+      // Pull the illustrated companion pack so every 认选拼句扩 card has art.
+      unawaited(
+        ref
+            .read(vocabGoalProvider.notifier)
+            .ensureIllustratedAtlasBookDownloaded()
+            .catchError((Object _) => null),
+      );
       unawaited(_play(word.question));
       unawaited(_persistProgress());
     });
   }
 
+  /// Shared lemma→image: fill gaps from every downloaded atlas / illustrated book.
+  bool _reresolveIllustrations(Map<String, String> index) {
+    bool changed = false;
+    for (int i = 0; i < words.length; i++) {
+      final ReviewSource source = words[i];
+      if (source.imageUrl.trim().isNotEmpty) continue;
+      final String hit = lookupAtlasImageInIndex(source.question, index);
+      if (hit.isEmpty) continue;
+      words[i] = source.withImageUrl(hit);
+      changed = true;
+    }
+    return changed;
+  }
+
   @override
   void dispose() {
-    _browsePage.dispose();
     unawaited(speech.stop());
     super.dispose();
   }
@@ -212,18 +242,41 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     unawaited(_persistProgress());
   }
 
-  Future<void> _goBrowsePage(int page) async {
-    if (page < 0 || page >= words.length) return;
-    if (!_browsePage.hasClients) {
-      setState(() => index = page);
-      unawaited(_play(words[page].question));
-      return;
+  /// 认: FSRS self-grade → remember → auto next word (no vertical swipe).
+  void _rateRecognize(fsrs.Rating rating) {
+    final ReviewSource source = word;
+    _setProgress(() {
+      recognizeRatings[source.key] = rating;
+      if (rating == fsrs.Rating.again) {
+        _noteWrongPick(source.key);
+      }
+    });
+    if (index + 1 < words.length) {
+      unawaited(_lookup(words[index + 1].question));
     }
-    await _browsePage.animateToPage(
-      page,
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-    );
+    _advance();
+  }
+
+  Map<fsrs.Rating, String> _fsrsHints(ReviewSource source) {
+    final ReviewRecord? record = ref.read(dailyReviewProvider).records[source.key];
+    if (record == null) return const <fsrs.Rating, String>{};
+    final DateTime now = ref.read(reviewClockProvider)();
+    return <fsrs.Rating, String>{
+      for (final fsrs.Rating r in <fsrs.Rating>[
+        fsrs.Rating.hard,
+        fsrs.Rating.good,
+        fsrs.Rating.easy,
+      ])
+        r: formatFsrsDelay(record.scheduledCard(r, now).due, now),
+    };
+  }
+
+  /// Interrupting speaker for 拼 (syllable / word / assemble sequence).
+  Future<void> _spellSpeak(String text) async {
+    try {
+      await speech.stop();
+      await speech.speak(text, language: 'en-US');
+    } catch (_) {}
   }
 
   Future<void> _play(String text, {String language = 'en-US'}) async {
@@ -474,7 +527,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             phone.accuracy != null && phone.accuracy! >= 60,
       );
 
-  Future<void> _spell(String meaning) async {
+  Future<void> _spell(String meaning, {bool advanceOnPass = false}) async {
     final bool full = ref.read(wordReviewSettingsProvider).requireSpelling;
     final ReviewSource source = word;
     final SpellStageResult? result = await Navigator.of(context).push(
@@ -490,7 +543,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               : (source.exampleEn.isNotEmpty ? source.exampleEn : ''),
           showPhonics: true,
           onListen: () => unawaited(_play(source.question)),
-          onSpeakSegment: (String text) => _play(text),
+          onSpeakSegment: _spellSpeak,
           onLaunchClip: () => unawaited(
             launchWordClipForCard(
               context,
@@ -507,7 +560,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       phonicsOpen = result.rating != fsrs.Rating.again;
       if (result.hadMistake) _noteWrongPick(word.key);
     });
-    if (phonicsOpen) unawaited(_play(word.question));
+    if (advanceOnPass && phonicsOpen) {
+      // Reveal + phonics assemble already ran inside the spelling screen.
+      _advance();
+    }
   }
 
   Future<void> _finish() async {
@@ -531,7 +587,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             ? fsrs.Rating.easy
             : mistakes.contains(source.key)
                 ? fsrs.Rating.again
-                : fsrs.Rating.good;
+                : (recognizeRatings[source.key] ?? fsrs.Rating.good);
         await ref
             .read(dailyReviewProvider.notifier)
             .grade(
@@ -554,6 +610,9 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<Map<String, String>>(atlasImageIndexProvider, (_, Map<String, String> next) {
+      if (_reresolveIllustrations(next) && mounted) setState(() {});
+    });
     final List<String> labels = _stageLabels;
     final int routeIndex = _routeIndex;
     // Keep stage aligned if user toggled steps mid-session.
@@ -606,45 +665,24 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
               ? Column(
                   children: <Widget>[
                     Expanded(
-                      child: PageView.builder(
-                        controller: _browsePage,
-                        scrollDirection: Axis.vertical,
-                        itemCount: words.length,
-                        allowImplicitScrolling: true,
-                        onPageChanged: (int page) {
-                          _setProgress(() => index = page);
-                          unawaited(_play(words[page].question));
-                          if (page + 1 < words.length) {
-                            unawaited(_lookup(words[page + 1].question));
-                          }
-                          if (page > 0) {
-                            unawaited(_lookup(words[page - 1].question));
-                          }
-                        },
-                        itemBuilder: (_, int page) =>
-                            FutureBuilder<WordLookupEntry>(
-                          future: _lookup(words[page].question),
+                      child: KeyedSubtree(
+                        key: ValueKey<String>('recognize-${word.key}'),
+                        child: FutureBuilder<WordLookupEntry>(
+                          future: _lookup(word.question),
                           builder: (_, snapshot) =>
-                              _wordCard(words[page], snapshot.data),
+                              _wordCard(word, snapshot.data),
                         ),
                       ),
                     ),
-                    _BrowseNavBar(
-                      current: index,
-                      total: words.length,
-                      onPrevious: index > 0
-                          ? () => unawaited(_goBrowsePage(index - 1))
-                          : null,
-                      onNext: index < words.length - 1
-                          ? () => unawaited(_goBrowsePage(index + 1))
-                          : null,
-                      onStartSelect: index >= words.length - 1
-                          ? _advance
-                          : null,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                      child: NewWordFsrsBar(
+                        hints: _fsrsHints(word),
+                        onRate: _rateRecognize,
+                      ),
                     ),
                   ],
-                )
-              : ListView(
+                )              : ListView(
                   key: ValueKey((stage, index, round, sentenceIndex)),
                   padding: const EdgeInsets.all(20),
                   children: [
@@ -675,7 +713,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       child: Column(
         children: <Widget>[
           Text(
-            '${words.indexOf(source) + 1} / ${words.length} · 滑动或点按钮切换',
+            '认 · ${words.indexOf(source) + 1} / ${words.length} · 自评后自动下一词',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -687,7 +725,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
           Expanded(
             child: LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
-                // Hero + tab bar ≈ 120; keep PageView gesture free (no nested ListView).
+                // Hero + tab bar ≈ 120; FSRS bar sits below the card.
                 final double tabH =
                     (constraints.maxHeight - 120).clamp(200.0, 440.0);
                 return RichWordCardPanel(
@@ -776,126 +814,87 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         },
       );
     }
+    if (stage == 2) return _spellStage(entry, meaning);
+    if (stage == 3) return _sentences(entry);
+    return NewWordExpandStep(
+      word: word.question,
+      imageUrl: word.imageUrl,
+      onDone: _advance,
+      onSpeak: (String text) => unawaited(_play(text)),
+    );
+  }
+
+  /// 拼: opens the inline-blank spelling screen (03a → 03b) per word.
+  Widget _spellStage(WordLookupEntry? entry, String meaning) {
+    final String spellKey = '${word.key}#spell';
+    final bool ready = meaning.isNotEmpty || entry != null;
+    if (ready && !_spellOpened.contains(spellKey)) {
+      _spellOpened.add(spellKey);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || stage != 2) return;
+        unawaited(_spell(meaning, advanceOnPass: true));
+      });
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (stage == 2) ...[
+      children: <Widget>[
+        Text(
+          '拼 · 听音拼写',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        AtlasIllustrationCard(
+          word: word.question,
+          imageUrl: word.imageUrl,
+          gloss: '',
+          showWord: false,
+          showScenarioChrome: true,
+          height: 148,
+        ),
+        const SizedBox(height: 12),
+        if (meaning.isNotEmpty)
           Text(
-            '拼 · 自然拼读 → 拼写',
+            meaning,
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w900,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
               color: AppDesignTokens.textPrimary,
             ),
           ),
-          const SizedBox(height: 10),
-          ColoredVowelHeadword(
-            word: word.question,
-            enableSyllableToggle: true,
-            showLegend: true,
-          ),
-          if (entry?.phonetic.trim().isNotEmpty ?? false) ...[
-            const SizedBox(height: 6),
-            Text(
-              entry!.phonetic.trim(),
+        const SizedBox(height: 14),
+        if (phonicsOpen)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.successSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              '拼写过关',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w800,
+                color: AppDesignTokens.brandGreenDark,
               ),
             ),
-          ],
-          if (meaning.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(
-              meaning,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppDesignTokens.textSecondary,
-              ),
-            ),
-          ],
-          const SizedBox(height: 12),
-          PhonicsCoachPanel(
-            word: word.question,
-            speaking: _speaking,
-            onSpeak: (String text) => _play(text),
           ),
-          const SizedBox(height: 14),
-          if (!phonicsOpen)
-            FilledButton.icon(
-              onPressed: () => unawaited(_spell(meaning)),
-              icon: const Icon(Icons.edit_rounded),
-              label: const Text('开始拼写练习'),
-            )
-          else ...[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.successSoft,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '拼写过关 · 再跟读巩固自然拼读',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: AppDesignTokens.brandGreenDark,
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            for (final PronunciationPhoneResult sound in phones ?? const [])
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: ActionChip(
-                  label: Text(
-                    '${sound.referencePhone} · ${sound.accuracy?.round() ?? '未评分'}',
-                  ),
-                  backgroundColor: (sound.accuracy ?? 0) < 60
-                      ? AppDesignTokens.dangerSoft
-                      : AppDesignTokens.softGray,
-                  onPressed: (sound.accuracy ?? 0) < 60
-                      ? () => _openSoundVideo(sound)
-                      : null,
-                ),
-              ),
-            TextButton.icon(
-              onPressed: () => unawaited(_play(word.question)),
-              icon: const Icon(Icons.volume_up_rounded),
-              label: const Text('听整词示范'),
-            ),
-            FilledButton.icon(
-              onPressed: () =>
-                  unawaited(_assess(word.question, spelling: true)),
-              icon: const Icon(Icons.mic_rounded),
-              label: const Text('跟读整词'),
-            ),
-            if (_pronunciationPassed) ...[
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: _advance,
-                child: const Text('下一词'),
-              ),
-            ],
-          ],
-        ],
-        if (stage == 3) _sentences(entry),
-        if (stage == 4) ...[
-          ColoredVowelHeadword(
-            word: word.question,
-            enableSyllableToggle: true,
+        FilledButton.icon(
+          onPressed: () =>
+              unawaited(_spell(meaning, advanceOnPass: true)),
+          icon: const Icon(Icons.edit_rounded),
+          label: Text(phonicsOpen ? '再拼一次' : '开始拼写'),
+        ),
+        TextButton(
+          onPressed: _advance,
+          child: Text(
+            phonicsOpen ? '下一词' : '跳过本词',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
           ),
-          for (final AffixHit part in analyzeWordMorphology(
-            word.question,
-          ).affixes)
-            Text('${part.part} · ${part.meaningCn}'),
-          const Text('同根词资料待导入。'),
-          FilledButton(onPressed: _advance, child: const Text('下一词')),
-        ],
+        ),
       ],
     );
   }
@@ -905,174 +904,103 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       '\\b${RegExp.escape(word.question)}\\b',
       caseSensitive: false,
     );
-    final List<String> sentences = <String>{
-      word.english,
-      for (final ReviewSourceLink link in word.relatedSources) link.english,
-      if (entry != null) entry.exampleSentenceEn,
-    }.where(target.hasMatch).take(5).toList();
-    if (sentences.isEmpty) {
-      return TextButton(onPressed: _advance, child: const Text('暂无可练原句，继续'));
+    final List<(String, String)> sentences = <(String, String)>[];
+    final Set<String> seen = <String>{};
+    void add(String en, String zh) {
+      final String text = en.trim();
+      if (text.isEmpty || !target.hasMatch(text) || !seen.add(text)) return;
+      sentences.add((text, zh.trim()));
     }
-    final String sentence = sentences[sentenceIndex];
-    final List<String> candidates = <String>{
-      word.question,
-      for (final ReviewSource source in words) source.question,
-      'study',
-      'notice',
-      'remember',
-    }.take(4).toList()..shuffle();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('例句 ${sentenceIndex + 1} / ${sentences.length}'),
-        Text(sentenceFilled ? sentence : sentence.replaceAll(target, '_____')),
-        if (!sentenceFilled)
-          for (final String candidate in candidates)
-            OutlinedButton(
-              onPressed: () => _setProgress(() {
-                sentenceFilled = candidate == word.question;
-                if (!sentenceFilled) {
-                  _noteWrongPick(word.key);
-                  feedback = '选错了，答对后还会再练一次。';
-                } else {
-                  feedback = null;
-                }
-              }),
-              child: Text(candidate),
-            ),
-        if (sentenceFilled)
-          FilledButton(
-            onPressed: () => _assess(sentence, spelling: false),
-            child: const Text('跟读原句'),
-          ),
-        if (sentenceFilled && score != null) ...[
-          Text('跟读评分 ${score!}'),
-          FilledButton(
-            onPressed: () {
-              if (sentenceIndex + 1 == sentences.length) {
-                _advance();
-              } else {
-                setState(() {
-                  sentenceIndex++;
-                  sentenceFilled = false;
-                  score = null;
-                });
-              }
-            },
-            child: const Text('继续'),
-          ),
-        ],
-      ],
-    );
-  }
-}
 
-class _BrowseNavBar extends StatelessWidget {
-  const _BrowseNavBar({
-    required this.current,
-    required this.total,
-    this.onPrevious,
-    this.onNext,
-    this.onStartSelect,
-  });
-
-  final int current;
-  final int total;
-  final VoidCallback? onPrevious;
-  final VoidCallback? onNext;
-  final VoidCallback? onStartSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
-      child: Column(
+    add(word.english, word.chinese);
+    add(word.exampleEn, word.exampleZh);
+    for (final ReviewSourceLink link in word.relatedSources) {
+      add(link.english, link.chinese);
+    }
+    if (entry != null) add(entry.exampleSentenceEn, entry.exampleSentenceCn);
+    if (sentences.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onPrevious,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppDesignTokens.textPrimary,
-                    side: BorderSide(
-                      color: AppDesignTokens.borderGray.withValues(alpha: 0.7),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  icon: const Icon(Icons.keyboard_arrow_up_rounded, size: 20),
-                  label: const Text(
-                    '上一个',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(
-                  '${current + 1}/$total',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: onNext,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: onNext == null
-                        ? AppDesignTokens.softGray
-                        : AppDesignTokens.brandGreenDark,
-                    foregroundColor: onNext == null
-                        ? AppDesignTokens.textSecondary
-                        : AppDesignTokens.onAccent,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-                  label: const Text(
-                    '下一个',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-              ),
-            ],
+          AtlasIllustrationCard(
+            word: word.question,
+            imageUrl: word.imageUrl,
+            gloss: '',
+            showWord: false,
+            showScenarioChrome: true,
+            height: 148,
           ),
-          if (onStartSelect != null) ...<Widget>[
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: onStartSelect,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.brandGreen,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  '开始释义四选一',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-          ],
+          const SizedBox(height: 14),
+          Text(
+            '暂无可练原句',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          ),
+          TextButton(onPressed: _advance, child: const Text('继续')),
         ],
+      );
+    }
+    final List<(String, String)> picked = sentences.take(5).toList();
+    final int at = sentenceIndex.clamp(0, picked.length - 1);
+    final (String, String) current = picked[at];
+    final List<String> options = _clozeOptions.putIfAbsent(
+      (word.key, at),
+      () => buildClozeOptions(
+        word.question,
+        pool: <String>[for (final ReviewSource s in words) s.question],
+        seed: at + index,
       ),
     );
+    void next() {
+      if (at + 1 >= picked.length) {
+        _advance();
+      } else {
+        _setProgress(() {
+          sentenceIndex = at + 1;
+          sentenceFilled = false;
+          score = null;
+          _pickedWrongOption = null;
+          feedback = null;
+        });
+      }
+    }
+
+    return NewWordSentenceStep(
+      word: word.question,
+      imageUrl: word.imageUrl,
+      sentenceEn: current.$1,
+      sentenceZh: current.$2,
+      targetPattern: target,
+      options: options,
+      filled: sentenceFilled,
+      wrongPick: _pickedWrongOption,
+      sentenceIndex: at,
+      sentenceCount: picked.length,
+      score: score,
+      onSpeak: () => unawaited(_play(current.$1)),
+      onShadow: () => unawaited(_assess(current.$1, spelling: false)),
+      onConfirm: (String option) {
+        if (option.toLowerCase() == word.question.toLowerCase()) {
+          _setProgress(() {
+            sentenceFilled = true;
+            _pickedWrongOption = null;
+            feedback = null;
+          });
+          unawaited(_play(current.$1));
+        } else {
+          _setProgress(() {
+            _noteWrongPick(word.key);
+            _pickedWrongOption = option;
+            feedback = '选错了，再想想语境。';
+          });
+        }
+      },
+      onContinue: next,
+      onSkip: next,
+    );
   }
 }
-
-/// Visual route for 刷→选→拼→句→扩 (done / current / locked) — no status text.
+/// Visual route for 认→选→拼→句→扩 (done / current / locked) — no status text.
 class _StageRouteBar extends StatelessWidget {
   const _StageRouteBar({
     required this.stages,
