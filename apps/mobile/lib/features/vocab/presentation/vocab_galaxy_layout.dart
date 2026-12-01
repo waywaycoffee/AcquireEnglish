@@ -179,15 +179,26 @@ List<String> _topicsForBook(SyllabusBook book) {
   return ordered;
 }
 
+/// Cap painted stars so exam books (高考/四级 3k–8k) cannot SIGKILL the hub.
+const int kVocabGalaxyMaxStars = 800;
+
 /// Build spiral galaxy layout from a syllabus book (Word Atlas fields preferred).
 VocabGalaxyLayout layoutVocabGalaxy(SyllabusBook book) {
-  final List<String> topics = _topicsForBook(book);
+  final List<SyllabusWord> source = book.words;
+  final List<SyllabusWord> words = source.length <= kVocabGalaxyMaxStars
+      ? source
+      : <SyllabusWord>[
+          for (int i = 0; i < kVocabGalaxyMaxStars; i++)
+            source[((i * source.length) / kVocabGalaxyMaxStars).floor()],
+        ];
+  final SyllabusBook layoutBook =
+      identical(words, source) ? book : book.copyWith(words: words);
+  final List<String> topics = _topicsForBook(layoutBook);
   final Map<String, int> topicIndex = <String, int>{
     for (int i = 0; i < topics.length; i++) topics[i]: i,
   };
   final int arms = math.max(topics.length, 1);
   final List<int> counts = List<int>.filled(arms, 0);
-  final List<SyllabusWord> words = book.words;
   for (final SyllabusWord w in words) {
     final String tid = w.topic.trim().isNotEmpty
         ? w.topic.trim().toLowerCase()

@@ -39,7 +39,23 @@ class _VocabGalaxyViewState extends State<VocabGalaxyView>
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
-    )..repeat();
+    );
+    // Continuous repaint of thousands of stars was SIGKILLing `/vocab`.
+    if (widget.layout.n <= 400) {
+      _pulse.repeat();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant VocabGalaxyView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.layout.n == widget.layout.n) return;
+    if (widget.layout.n <= 400) {
+      if (!_pulse.isAnimating) _pulse.repeat();
+    } else if (_pulse.isAnimating) {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
   }
 
   @override
@@ -300,13 +316,18 @@ class _GalaxyPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     _paintNebula(canvas, size);
     final List<VocabGalaxyStar> stars = layout.stars;
-    // Draw dim stars first, bright later for glow layering.
-    final List<int> order = List<int>.generate(stars.length, (int i) => i);
-    order.sort((int a, int b) {
-      final int sa = a < states.length ? states[a] : 0;
-      final int sb = b < states.length ? states[b] : 0;
-      return sa.compareTo(sb);
-    });
+    // Avoid O(n log n) sort every frame on large maps.
+    final List<int> order;
+    if (stars.length > 500) {
+      order = List<int>.generate(stars.length, (int i) => i);
+    } else {
+      order = List<int>.generate(stars.length, (int i) => i);
+      order.sort((int a, int b) {
+        final int sa = a < states.length ? states[a] : 0;
+        final int sb = b < states.length ? states[b] : 0;
+        return sa.compareTo(sb);
+      });
+    }
 
     for (final int i in order) {
       final VocabGalaxyStar s = stars[i];
@@ -355,7 +376,7 @@ class _GalaxyPainter extends CustomPainter {
         alpha *= twinkle;
       }
 
-      if (st >= 2 || isHover) {
+      if ((st >= 2 || isHover) && stars.length <= 500) {
         canvas.drawCircle(
           p,
           radius * 2.8,

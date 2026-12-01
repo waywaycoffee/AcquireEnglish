@@ -31,18 +31,29 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
   late int _tab;
   VocabStudyMethod _method = VocabStudyMethod.sequential;
   VocabListFilter? _listFilter;
+  /// Lazy-mount tabs — IndexedStack used to build the 图谱 for the whole
+  /// active book (e.g. 高考核心 4k+) on first open and SIGKILL the process.
+  final Set<int> _mountedTabs = <int>{0};
 
   @override
   void initState() {
     super.initState();
     _tab = widget.initialTab.clamp(0, 2);
     _listFilter = widget.initialListFilter;
+    _mountedTabs.add(_tab);
     Future<void>.microtask(() async {
       final VocabGoalNotifier goals = ref.read(vocabGoalProvider.notifier);
       await goals.ensureGoalBookDownloaded();
       // Install companion 情景插画词书 for card art (OSS-backed media).
       await goals.ensureIllustratedAtlasBookDownloaded();
       if (mounted) setState(() {});
+    });
+  }
+
+  void _selectTab(int i) {
+    setState(() {
+      _tab = i;
+      _mountedTabs.add(i);
     });
   }
 
@@ -70,34 +81,40 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
             child: IndexedStack(
               index: _tab,
               children: <Widget>[
-                VocabTodayTab(
-                  selectedMethod: _method,
-                  onSelectMethod: (VocabStudyMethod m) {
-                    setState(() => _method = m);
-                  },
-                  onOpenGraph: () => setState(() => _tab = 1),
-                  onOpenList: (String kind) {
-                    setState(() {
-                      _tab = 2;
-                      _listFilter = switch (kind) {
-                        'scene' => VocabListFilter.scenes,
-                        'chunk' => VocabListFilter.chunks,
-                        _ => VocabListFilter.roots,
-                      };
-                    });
-                  },
-                ),
-                const VocabGraphTab(),
-                VocabListTab(
-                  key: ValueKey<VocabListFilter?>(_listFilter),
-                  initialFilter: _listFilter,
-                ),
+                _mountedTabs.contains(0)
+                    ? VocabTodayTab(
+                        selectedMethod: _method,
+                        onSelectMethod: (VocabStudyMethod m) {
+                          setState(() => _method = m);
+                        },
+                        onOpenGraph: () => _selectTab(1),
+                        onOpenList: (String kind) {
+                          setState(() {
+                            _listFilter = switch (kind) {
+                              'scene' => VocabListFilter.scenes,
+                              'chunk' => VocabListFilter.chunks,
+                              _ => VocabListFilter.roots,
+                            };
+                          });
+                          _selectTab(2);
+                        },
+                      )
+                    : const SizedBox.shrink(),
+                _mountedTabs.contains(1)
+                    ? const VocabGraphTab()
+                    : const SizedBox.shrink(),
+                _mountedTabs.contains(2)
+                    ? VocabListTab(
+                        key: ValueKey<VocabListFilter?>(_listFilter),
+                        initialFilter: _listFilter,
+                      )
+                    : const SizedBox.shrink(),
               ],
             ),
           ),
           _VocabBottomTabs(
             index: _tab,
-            onChanged: (int i) => setState(() => _tab = i),
+            onChanged: _selectTab,
           ),
         ],
       ),
