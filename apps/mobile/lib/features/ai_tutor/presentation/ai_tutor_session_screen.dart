@@ -10,7 +10,6 @@ import 'package:record/record.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
-import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
@@ -25,6 +24,7 @@ import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
 import 'immersive_tutor_launch.dart';
 import 'tutor_audio_overview_sheet.dart';
+import 'tutor_papermorph_screen.dart';
 import 'tutor_quiz_sheet.dart';
 
 class _ChatTurn {
@@ -483,9 +483,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   }
 
   Future<void> _openGuided({bool announce = true}) async {
-    // Guided DH lesson needs a published/generated script. Prefer generating
-    // today's basic lesson first (DeepSeek on ECS), then open with script_id.
-    String? scriptId;
+    // Generate basic lesson → open paid Papermorph WebBook (quota on /play).
+    String scriptId = '';
+    Map<String, dynamic>? papermorph;
     try {
       final Map<String, dynamic> lesson = await _loop().createBasicLesson(
         materialType: _focus.materialType.isNotEmpty
@@ -507,7 +507,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         startSession: false,
       );
       scriptId = '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
-      if (scriptId.isEmpty) scriptId = null;
+      final Object? pm = lesson['papermorph'];
+      if (pm is Map) {
+        papermorph = Map<String, dynamic>.from(pm);
+      }
       if (!mounted) return;
       final bool cached = lesson['cached'] == true;
       final String source = '${lesson['source'] ?? ''}'.trim();
@@ -516,27 +519,34 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
           _ChatTurn(
             role: 'system',
             text: cached
-                ? '已加载今日伴学课脚本（缓存）'
+                ? '已加载今日伴学课件（缓存）· 打开 Papermorph'
                 : (source == 'fallback'
-                    ? 'AI 课生成降级为本地脚本 · 可继续语音练'
-                    : '已生成今日伴学课脚本'),
+                    ? '课件降级生成 · 仍可播放'
+                    : '已生成今日伴学课件 · 打开 Papermorph'),
           ),
         );
       });
     } catch (_) {
-      // Fall through: layer may still resolve a catalog script, or show 暂无脚本.
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '课件暂时生成不了。请确认已登录，稍后在伴学首页再点「每天一节课」。',
+          ),
+        );
+      });
+      _scrollToEnd();
+      return;
     }
 
-    if (!mounted) return;
-    await showGuidedLessonLayer(
-      context,
-      materialType: _focus.materialType.isNotEmpty
-          ? _focus.materialType
-          : 'chunk',
-      materialId: _focus.materialId.isNotEmpty
-          ? _focus.materialId
-          : 'daily_lesson',
-      scriptId: scriptId,
+    if (!mounted || scriptId.isEmpty) return;
+    await context.push(
+      '/ai-tutor/papermorph',
+      extra: TutorPapermorphArgs(
+        lessonId: scriptId,
+        lesson: papermorph,
+      ),
     );
     if (!mounted) return;
     setState(() {
@@ -546,7 +556,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           const _ChatTurn(
             role: 'system',
-            text: '刚才是一轮语音互动课 · 可以继续开口聊，或让我再带你练一句',
+            text: '课件播放结束 · 可以继续开口聊，或让我再带你练一句',
           ),
         );
       }

@@ -14,7 +14,6 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
-import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -35,6 +34,7 @@ import 'level_probe_screen.dart';
 import 'tutor_audio_overview_sheet.dart';
 import 'tutor_more_sheet.dart';
 import 'tutor_mastery_path_sheet.dart';
+import 'tutor_papermorph_screen.dart';
 
 /// Fused 伴学 · 数字人 home (Pencil confirm-ai-tutor-home).
 ///
@@ -316,11 +316,20 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
         ).showSnackBar(const SnackBar(content: Text('基础课生成失败，请稍后重试')));
         return;
       }
-      await showGuidedLessonLayer(
-        context,
-        materialType: _focus.materialType,
-        materialId: materialId,
-        scriptId: scriptId,
+      // Paid course surface: Papermorph WebBook (quota on /play).
+      Object? pm = lesson['papermorph'];
+      if (pm is! Map) {
+        pm = <String, dynamic>{
+          'title': lesson['title'] ?? '今日伴学课',
+          'scenes': lesson['scene_list'] ?? const <dynamic>[],
+        };
+      }
+      await context.push(
+        '/ai-tutor/papermorph',
+        extra: TutorPapermorphArgs(
+          lessonId: scriptId,
+          lesson: Map<String, dynamic>.from(pm as Map),
+        ),
       );
       if (!mounted) return;
       await _refreshToday();

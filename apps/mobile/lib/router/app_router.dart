@@ -990,8 +990,18 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: '/ai-tutor/papermorph',
-      builder: (BuildContext context, GoRouterState state) =>
-          const TutorPapermorphScreen(),
+      builder: (BuildContext context, GoRouterState state) {
+        final Object? extra = state.extra;
+        final TutorPapermorphArgs args = extra is TutorPapermorphArgs
+            ? extra
+            : TutorPapermorphArgs(
+                lessonId: state.uri.queryParameters['lessonId'] ?? '',
+                debugSample: (state.uri.queryParameters['lessonId'] ?? '')
+                    .trim()
+                    .isEmpty,
+              );
+        return TutorPapermorphScreen(args: args);
+      },
     ).fade(),
     GoRoute(
       path: '/peer-oral',

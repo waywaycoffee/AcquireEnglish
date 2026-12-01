@@ -263,6 +263,59 @@ def adapt_scenes_to_dh_script(
     }
 
 
+def to_papermorph_lesson(
+    *,
+    title: str,
+    scene_list: list[dict[str, Any]] | None = None,
+    script: dict[str, Any] | None = None,
+    lesson_id: str = "",
+) -> dict[str, Any]:
+    """Project basic-lesson / DH script into Papermorph WebBook scenes."""
+    scenes_out: list[dict[str, Any]] = []
+    raw_scenes: list[dict[str, Any]] = []
+    if isinstance(scene_list, list):
+        raw_scenes = [s for s in scene_list if isinstance(s, dict)]
+    if not raw_scenes and isinstance(script, dict):
+        segs = script.get("segments") or script.get("scene_list") or []
+        if isinstance(segs, list):
+            raw_scenes = [s for s in segs if isinstance(s, dict)]
+
+    for i, raw in enumerate(raw_scenes):
+        stype = str(raw.get("type") or raw.get("kind") or "explain").strip().lower()
+        if stype in {"lecture", "explain"}:
+            kind = "explain"
+        elif stype in {"quiz_spoken", "shadow"}:
+            kind = "shadow"
+        elif stype in {"quiz_choice", "quiz"}:
+            kind = "quiz"
+        elif stype == "summary":
+            kind = "summary"
+        else:
+            kind = "explain"
+        title_s = str(raw.get("title") or f"场景 {i + 1}").strip()[:80]
+        narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
+        demo = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
+        if not narration:
+            narration = title_s
+        scenes_out.append(
+            {
+                "kind": kind,
+                "title": title_s,
+                "narration": narration,
+                "demo_text": demo,
+            }
+        )
+
+    heading = (title or "").strip() or str((script or {}).get("title") or "今日伴学课")
+    return {
+        "lesson_id": (lesson_id or str((script or {}).get("lesson_id") or "")).strip(),
+        "title": heading[:120],
+        "chapter": 1,
+        "scenes": scenes_out,
+        "player": "papermorph",
+    }
+
+
 def _fallback_scenes(
     *,
     material_type: str,

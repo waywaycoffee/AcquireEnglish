@@ -445,6 +445,23 @@ class LearnLoopClient {
     return _asMap(response.data);
   }
 
+  /// Consume guided quota and return Papermorph WebBook JSON for [lessonId].
+  Future<Map<String, dynamic>> playBasicLessonPapermorph({
+    required String lessonId,
+  }) async {
+    final String id = lessonId.trim();
+    if (id.isEmpty) throw StateError('missing lessonId');
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      Uri.parse(_apiBaseUrl)
+          .resolve(
+            'api/learn-loop/lessons/basic/${Uri.encodeComponent(id)}/play',
+          )
+          .toString(),
+      options: Options(headers: _headers),
+    );
+    return _asMap(response.data);
+  }
+
   Future<Map<String, dynamic>> todayBasicLesson({
     String materialType = '',
     String materialId = '',

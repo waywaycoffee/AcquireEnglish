@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>伴学课件</title>
+<link rel="stylesheet" href="engine.css">
+<body>
+<script src="engine.js"></script>
+<script>
+'use strict';
+const labels = { explain: '讲解', shadow: '跟读', quiz: '练习', summary: '小结', lecture: '讲解' };
+const themes = { explain: '#8ee6d0', shadow: '#a4e5a0', quiz: '#ffd58c', summary: '#d2bbff', lecture: '#8ee6d0' };
+
+function wrap(input, limit) {
+  const rows = [];
+  let line = '';
+  for (const part of input.match(/[\u3400-\u9fff]|[a-zA-Z]+(?:['’-][a-zA-Z]+)*|\s+|[^\s]/gu) || []) {
+    if (line.length + part.length > limit && line.trim()) {
+      rows.push(line.trim());
+      line = '';
+    }
+    if (line || part.trim()) line += part;
+  }
+  if (line.trim()) rows.push(line.trim());
+  return rows;
+}
+
+function normalizeKind(raw) {
+  const k = String(raw || 'explain').toLowerCase();
+  if (k === 'lecture') return 'explain';
+  if (k === 'quiz_spoken' || k === 'shadow') return 'shadow';
+  if (k === 'quiz_choice' || k === 'quiz') return 'quiz';
+  if (k === 'summary') return 'summary';
+  return 'explain';
+}
+
+window.__acquireLessonReady = false;
+window.loadAcquireLesson = function (lesson) {
+  try {
+    const data = typeof lesson === 'string' ? JSON.parse(lesson) : lesson;
+    const title = String((data && data.title) || '今日伴学课');
+    const scenes = Array.isArray(data && data.scenes) ? data.scenes : [];
+    if (!scenes.length) {
+      document.body.innerHTML = '<p style="padding:24px;font:16px/1.5 sans-serif;color:#ccc">课件场景为空</p>';
+      return false;
+    }
+    window.CHAPTER = {
+      number: Number(data.chapter || 1) || 1,
+      title: title,
+      minutes: Math.max(1, Math.ceil(scenes.length * 0.75)),
+      language: 'zh-CN',
+    };
+    window.BEATS = scenes.map((item, i) => {
+      const kind = normalizeKind(item.kind || item.type);
+      const color = themes[kind] || themes.explain;
+      const sceneTitle = String(item.title || ('场景 ' + (i + 1)));
+      const narration = String(item.narration || '');
+      const demo = String(item.demo_text || item.demoText || '');
+      return [
+        'scene-' + (i + 1),
+        sceneTitle,
+        () => {
+          const group = G(panel(0), { o: 0, y: 25 });
+          T(group, labels[kind] || '讲解', { x: 125, y: 153, size: 26, fill: color });
+          T(group, sceneTitle, { x: 125, y: 245, size: 48, weight: 700 });
+          wrap(narration, 35).slice(0, 5).forEach((line, index) =>
+            T(group, line, { x: 128, y: 338 + index * 45, size: 33 }));
+          if (demo) {
+            const demoG = G(group, { o: 0 });
+            wrap(demo, 52).slice(0, 3).forEach((line, index) =>
+              T(demoG, line, { x: 125, y: 625 + index * 59, size: 47, fill: color }));
+            tw(demoG, { o: 1 }, .7, .6);
+          }
+          tw(group, { o: 1, y: 0 }, .12, .7);
+        },
+        { dur: Math.max(5, Math.min(12, 4 + Math.ceil(narration.length / 28))) },
+      ];
+    });
+    window.__acquireLessonReady = true;
+    if (typeof boot === 'function') boot();
+    return true;
+  } catch (err) {
+    document.body.innerHTML = '<p style="padding:24px;font:16px/1.5 sans-serif;color:#f88">课件加载失败</p>';
+    return false;
+  }
+};
+
+document.body.insertAdjacentHTML(
+  'afterbegin',
+  '<p id="acquire-wait" style="padding:24px;font:15px/1.5 sans-serif;color:#9aa">正在装载课件…</p>'
+);
+</script>
+</body>
+</html>

@@ -1377,6 +1377,75 @@ async def get_basic_lesson(
         "words": row.get("words") or [],
         "source": row.get("source") or "",
         "cached": True,
+        "papermorph": basic_lesson_svc.to_papermorph_lesson(
+            title=str(row.get("title") or script.get("title") or ""),
+            scene_list=list(row.get("scene_list") or []),
+            script=script if isinstance(script, dict) else None,
+            lesson_id=str(row["lesson_id"]),
+        ),
+    }
+
+
+@router.post("/lessons/basic/{lesson_id}/play")
+async def play_basic_lesson_papermorph(
+    lesson_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Consume digital-human guided quota and return Papermorph WebBook JSON."""
+    sid = (lesson_id or "").strip()
+    if not sid:
+        raise HTTPException(400, "缺少 lesson_id")
+    row = basic_lesson_store.get_lesson(sid)
+    if row is None or int(row.get("user_id") or 0) not in {0, int(user.id)}:
+        raise HTTPException(404, "基础课不存在")
+    script = row.get("script") if isinstance(row.get("script"), dict) else {}
+    papermorph = basic_lesson_svc.to_papermorph_lesson(
+        title=str(row.get("title") or (script or {}).get("title") or ""),
+        scene_list=list(row.get("scene_list") or []),
+        script=script,
+        lesson_id=sid,
+    )
+    if not papermorph.get("scenes"):
+        raise HTTPException(400, "课件场景为空，请重新生成")
+    try:
+        quota = await consume_quota(
+            db,
+            int(user.id),
+            "dh_guided_lesson",
+            module_code="digital_human",
+        )
+    except QuotaExhausted as exc:
+        raise HTTPException(
+            status_code=402,
+            detail={
+                "code": "quota_exhausted",
+                "message": "评测服务暂未开通或今日次数已用完，请稍后重试",
+                "quota": exc.status,
+            },
+        ) from exc
+    await loop.ingest_event(
+        db,
+        user_id=int(user.id),
+        module="tutor",
+        event_type="papermorph_play",
+        payload={
+            "lesson_id": sid,
+            "title": papermorph.get("title"),
+            "scenes": len(papermorph.get("scenes") or []),
+        },
+        event_id=f"papermorph_play_{sid}_{int(user.id)}",
+    )
+    return {
+        "lesson_id": sid,
+        "script_id": sid,
+        "title": papermorph.get("title"),
+        "papermorph": papermorph,
+        "quota": {
+            "remaining": quota.get("remaining"),
+            "limit": quota.get("limit"),
+            "tier": quota.get("tier"),
+        },
     }
 
 
@@ -1424,6 +1493,7 @@ async def create_basic_lesson(
         event_id=f"basic_gen_{result.get('lesson_id')}",
     )
 
+    script = result.get("script") if isinstance(result.get("script"), dict) else {}
     out: dict[str, Any] = {
         "lesson_id": result["lesson_id"],
         "script_id": result["lesson_id"],
@@ -1437,6 +1507,12 @@ async def create_basic_lesson(
         "source": result.get("source"),
         "cached": bool(result.get("cached")),
         "goal": result.get("goal") or "",
+        "papermorph": basic_lesson_svc.to_papermorph_lesson(
+            title=str(result.get("title") or ""),
+            scene_list=list(result.get("scene_list") or []),
+            script=script,
+            lesson_id=str(result["lesson_id"]),
+        ),
     }
 
     if not body.start_session:
