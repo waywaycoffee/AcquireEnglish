@@ -1,0 +1,1817 @@
+{
+  "novels": [
+    {
+      "file": "01_末世_停课第七天.md",
+      "genre": "末世",
+      "book_id": "gaokao_core",
+      "book": "高考核心（4,208 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "末世",
+          "book_id": "gaokao_core",
+          "book": "高考核心（4,208 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 停电第一天",
+          "highlight": "全城停电断网，学校成了避难所，周珩用一张排班表压住了抢水的人",
+          "content": "停电是早上第二节开始的。\n\n先是灯闪了两下，然后风扇停转，投影黑掉。走廊里有人笑，说又跳闸了。等到中午，手机陆续没电，笑声就没了。\n\n周珩站在四楼窗口，看见街上的车堵成一条线，红绿灯全部熄灭。远处的 hospital 顶楼亮着一点光，是备用电。\n\n「水房开了。」小满从楼梯口跑上来，气还没匀，「只开一个小时。」\n\n周珩下楼时，水房门口已经排了三十多人。有人插队，有人把桶摞起来占位。一个高个子男生站在最前面，是郑铎。\n\n「一人两瓶。」郑铎说，「我说了算。」\n\n「你凭什么说了算。」有人喊。\n\n「凭我站在这儿。」\n\n周珩没喊。他走到水房门口，把一张纸贴在墙上，是刚才在教导处找到的班级名单。\n\n「四个班，每班十分钟。」他说，「按班来，不是按人。谁想多拿，先让全班都拿完。」\n\n郑铎看着他：「你谁啊？」\n\n「高三七班，周珩。」\n\n「凭什么听你的。」\n\n「因为你不听，就得有人动手。」周珩把手插在兜里，「动手之后，水还是会分完，只是会有人受伤。你要当那个人？」\n\n郑铎盯了他三秒，往旁边让了半步。\n\n水按班分完，剩下七箱。周珩让人搬到医务室，登记在册。他知道这点水撑不过三天，但三天够做很多事。\n\n「今天算 luck。」小满说。\n\n「不算。」周珩把名单折起来，「只是先讲规矩的人多。」\n\n下午有人 drive 着一辆面包车想从后门进来，被守门的人拦下。车主说他是来接孩子的，周珩让他把车停在外面，走路进来接。车主骂了两句，还是停了。\n\n整个 evening 都有人来问水什么时候再开。周珩一遍遍说同一句话，说到后来嗓子发哑。\n\n七点，他在小黑板上写了一行字：meeting，教室后排。\n\n晚上，教室成了宿舍。有人哭，有人打牌，有人趴在桌上写作业，好像明天还要上课。周珩坐在窗边，用铅笔在本子上记：人数、药品、手电、能用的车。\n\n小满凑过来看：「你写得像账本。」\n\n「本来就是账本。」他抬头，「你跑得快，明天跟我出去一趟。」\n\n「去哪儿？」\n\n「街对面的药店。」他把铅笔夹在指间，「趁现在还有人愿意讲规矩。」\n\n半夜，外面下起 cold 的雨。周珩把窗关了一半，留下一条缝给 air。他听见楼下有人在撬自行车锁，声音很轻，像怕吵醒谁。\n\n他没下去。他只是把名单又看了一遍，在「郑铎」两个字后面画了个圈，旁边写：可用，需盯。\n\n他不 content 于这样的夜晚，但也没有别的办法。能做的只有把明天写在纸上。",
+          "vocab_list": [
+            {
+              "word": "hospital",
+              "pos": "n.",
+              "meaning": "医院",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "cold",
+              "pos": "adj.",
+              "meaning": "冷的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "air",
+              "pos": "n.",
+              "meaning": "空气",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "luck",
+              "pos": "n.",
+              "meaning": "运气",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "drive",
+              "pos": "v.",
+              "meaning": "开车",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "evening",
+              "pos": "n.",
+              "meaning": "傍晚、晚上",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "meeting",
+              "pos": "n.",
+              "meaning": "会、碰头",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "content",
+              "pos": "adj.",
+              "meaning": "满足的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "广播室里出现新的指印，有人在用学校的名义召集南门集合。",
+          "story_synopsis": "周珩独自去南门，见到那个借他们名义的人，也第一次看清这座城还剩多少人。",
+          "gap_report": "",
+          "source_md": "01_末世_停课第七天.md"
+        },
+        {
+          "genre": "末世",
+          "book_id": "gaokao_core",
+          "book": "高考核心（4,208 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 广播里的第二种声音",
+          "highlight": "出城找药失败，夜里收到一段不属于任何电台的广播",
+          "content": "第二天清早，周珩带着小满和两个人出了校门。\n\n他站在街角，先把整条街的 sight 收进眼里：卷帘门、空货架、停在路中间的车。街上比想象中安静。店铺的卷帘门全拉着，有几家被撬开，货架空了。他们沿着 street 走，靠墙，避开玻璃渣。\n\n他们 arrive 药店时，门开着。里面已经被人翻过两遍。周珩没急着进去，先在外面站了一会儿。\n\n「为什么不动？」小满问。\n\n「看有没有人 follow 我们。」\n\n他数到六十，才推门。柜台后面有个人影，缩着，抱着一个纸箱。是个老太太，手在抖。\n\n「我不抢。」她说，「我只拿止痛药，我孙子发烧。」\n\n她说得很 ease，像在讲别人的事。\n\n周珩蹲下来，把她的纸箱看了一眼：退烧药、纱布、两瓶碘伏。\n\n「这些我们不要。」他说，「我们要别的。您知道哪儿还有抗生素吗？」\n\n「这不是 charity。」他补了一句，「是交换。您指路，我们留两盒退烧药给您。」\n\n老太太指了指后门。后巷尽头有个小 cabin，门上贴着纸条：已转移。\n\n他们白跑一趟。「成功的 odds 不高。」同伴说。\n\n「本来就不高。」周珩说，「但总得知道没有。」\n\n回程时下起雨，四个人挤在公交站台下。小满忽然说：「那边有人。」\n\n街角站着一个人，举着一张硬纸板，上面写着两个字：换药。\n\n周珩走过去。那人二十来岁，脸很白，脚边放着一个箱子。他开口第一句是：「我有 catch 到你们的广播。」\n\n「我们没有广播。」\n\n「有。」那人说，「昨晚十一点，短波。有人在念名单，念完说『明天早上，南门见』。」\n\n周珩的手指凉了一下。他 sense 到不对——昨晚十一点，他正在窗边记名单，学校没有任何人在播音。\n\n「你确定是南门？」\n\n「确定。我还听见一句，说带水的人先上。」\n\n周珩问他为什么不去南门看看。那人说他脚上有伤，走不快。\n\n「再说，」他把箱子往前推了推，「这点药是我全部的东西，算我自己的 insurance。」\n\n回学校后，周珩直接去了广播室。门锁着，锁是好的。他让人把锁撬开，进去看设备：电源线是断的，机器上落着灰。\n\n「多久没用过了？」他问管理员。\n\n「从停电那天就没用过。」\n\n周珩蹲下去，把灰抹开一条缝。机器侧面有一个很浅的指印，新的。\n\n他站起来，忽然觉得这件事比断水更难办：城里有一个他们不知道的人，正在用他们的名义说话。\n\n晚上他把小满叫到走廊。\n\n「明天你留在学校。」他说。\n\n「为什么？」\n\n「因为我要去南门。」他把手电递给她，「如果我中午没回来，你就把这张纸交给郑铎。」\n\n纸上是四行字：水怎么分、药怎么管、谁守门、谁记账。\n\n小满捏着纸，没说话。窗外的雨还在下。周珩忽然想起医院走廊里那种 grief，长久的、发不出声的，像墙皮底下渗出来的水。\n\n广播室的喇叭忽然响了一下，很短，像有人在试音。\n\n周珩抬头。他数着，等了十秒，喇叭没有再响。",
+          "vocab_list": [
+            {
+              "word": "sight",
+              "pos": "n.",
+              "meaning": "视野、景象",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "street",
+              "pos": "n.",
+              "meaning": "街道",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "arrive",
+              "pos": "v.",
+              "meaning": "到达",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "follow",
+              "pos": "v.",
+              "meaning": "跟着、跟踪",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "ease",
+              "pos": "n.",
+              "meaning": "从容、不费力",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "cabin",
+              "pos": "n.",
+              "meaning": "小屋",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "odds",
+              "pos": "n.",
+              "meaning": "可能性",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "charity",
+              "pos": "n.",
+              "meaning": "施舍、慈善",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "insurance",
+              "pos": "n.",
+              "meaning": "保障、保险",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "grief",
+              "pos": "n.",
+              "meaning": "悲伤",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "catch",
+              "pos": "v.",
+              "meaning": "接收到、捕捉到",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "sense",
+              "pos": "v.",
+              "meaning": "察觉到",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "广播室里出现新的指印，有人在用学校的名义召集南门集合。",
+          "story_synopsis": "周珩独自去南门，见到那个借他们名义的人，也第一次看清这座城还剩多少人。",
+          "gap_report": "",
+          "source_md": "01_末世_停课第七天.md"
+        }
+      ]
+    },
+    {
+      "file": "02_穿越_别人的房间.md",
+      "genre": "穿越",
+      "book_id": "word_atlas",
+      "book": "爱快情景插画词书（7,298 词）",
+      "structure": "全局埋底反转",
+      "chapters": [
+        {
+          "genre": "穿越",
+          "book_id": "word_atlas",
+          "book": "爱快情景插画词书（7,298 词）",
+          "plot_structure": "全局埋底反转",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 醒在别人的房间",
+          "highlight": "沈青禾在一间不属于自己的卧室醒来，镇上所有人都认识她",
+          "content": "沈青禾是被一阵钟声吵醒的。\n\n她 wake 的时候，先看见天花板——木梁，刷过白灰，缝里嵌着干草。这不是她租的那间公寓。\n\n她坐起来，看自己的手：一样的茧，右手虎口那块是搬书磨的。再看床头的镜子，镜子里的人也长着她。\n\n但房里的东西不对，那是一间从没见过的 bedroom：木床、粗布被、窗下一张矮桌，桌上放着一只粗瓷碗和半块干饼。\n\n她下床找 clothes。柜子里有三套，都是宽袖的素色长衫，叠得整整齐齐，像有人提前替她准备好。\n\n她花了整整一 minute 才把衣带系对。\n\n门被敲响。外面是个小姑娘，端着热水，看见她就笑：「沈先生醒了？镇长说您醒了就去前厅。」\n\n「沈先生？」\n\n「您啊。」小姑娘把水盆放下，「您不是昨天到的吗？还说要在镇上办学堂。」\n\n沈青禾想说自己不是。话到嘴边，她先问了一句：「这镇子叫什么？」\n\n「青溪。」\n\n她 remember 这个地方。她编过一本地方志，青溪镇在三十年前的一场水灾里被淹，档案上写着「已废弃」。\n\n她 quickly 穿好外衣，跟着小姑娘出门。\n\n这个 town 不大。一条主街，两边是铺面，磨刀的手艺人在门口坐着，米铺的旗子垂着。街上的人见了她都点头，喊她沈先生。\n\n走到街口，她看见一块石碑，上面刻着「青溪镇」，旁边一行小字，是她熟悉的字体——她自己的字。\n\n「这块碑，」她问，「谁写的？」\n\n「您写的呀。」小姑娘说，「您去年路过，替我们刻的。」\n\n沈青禾站在碑前没动。她 born 在城里，二十六岁没离开过那条街，去年她甚至没请过一天假。\n\n「我怎么不记得。」\n\n「您是不是又头疼了？」小姑娘拉她的袖子，「镇长说您这毛病，一累就忘事。」\n\n她被人领着往镇公所走。路过一条巷子时她停了一下：巷子深处有个院子，院墙上爬着藤，门楣上挂着一块旧木牌，字被磨掉了一半，只剩下一个「馆」。\n\n她指着那块牌子，问了一句自己都觉得奇怪的话：「那里面，是不是有书？」\n\n小姑娘愣了一下：「都空了，二十年没人进去。」\n\n沈青禾往前走了两步。院门锁着，锁是新的。",
+          "vocab_list": [
+            {
+              "word": "wake",
+              "pos": "v.",
+              "meaning": "醒来",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "bedroom",
+              "pos": "n.",
+              "meaning": "卧室",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "clothes",
+              "pos": "n.",
+              "meaning": "衣服",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "minute",
+              "pos": "n.",
+              "meaning": "分钟",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "remember",
+              "pos": "v.",
+              "meaning": "记得",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "quickly",
+              "pos": "adv.",
+              "meaning": "迅速地",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "born",
+              "pos": "v.",
+              "meaning": "出生",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "town",
+              "pos": "n.",
+              "meaning": "镇、城镇",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "书架上缺的那本书，是上一次「她」带走的，也是这一次破局的关键。",
+          "story_synopsis": "曹砚夜里来敲门，要求她别再进那座馆；她却发现他手上也有一把同款钥匙。",
+          "gap_report": "",
+          "source_md": "02_穿越_别人的房间.md"
+        },
+        {
+          "genre": "穿越",
+          "book_id": "word_atlas",
+          "book": "爱快情景插画词书（7,298 词）",
+          "plot_structure": "全局埋底反转",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 空馆",
+          "highlight": "沈青禾打开那座空馆，发现书架上摆着她编过的书",
+          "content": "镇公所的前厅摆着一张长桌，桌后坐着一个年轻人，穿得很整洁。\n\n「沈先生。」他起身，很客气，「我是曹砚。」\n\n「你找我办学堂？」\n\n「是。镇上孩子多，没人教。」他倒了茶，「您要什么，我们尽力。」\n\n沈青禾没喝茶。她问：「东巷那个院子，是谁的？」\n\n曹砚的手停在茶壶上，停了一秒。\n\n「祖上留下的。」他说，「空了多年，里面潮。」\n\n「我想进去看看。」\n\n「不必了吧。」他笑了笑，「都是些烂纸。」\n\n她没再问，把话头转回学堂：几个孩子、几间屋子、每月多少钱。谈完她起身告辞，走到门口又回头。\n\n「曹少爷，」她说，「我昨天到的时候，行李里有一本馆藏目录。上面写着青溪有藏书三千册。」\n\n曹砚没接话。他只是把茶壶往桌心推了推。\n\n当天傍晚，她一个人去了东巷。\n\n锁没换。她试了三把钥匙——她不知道自己哪来的钥匙，是从袖袋里摸出来的，像本来就该在那儿。\n\n门开的瞬间，一股纸和霉混在一起的味道涌出来，里面还带着一点 heat，像不久前有人生过火。\n\n里面确实是一座 library。\n\n三面墙都是书架，书摆得很 tidy，一本本立着，没有烂。书的种类很 diverse，从农书到星图，连账册都编了号。她抽出一本，先往回推了一 inch 才抽出来，封皮上的编号她认得——那是她自己编目时用的格式，数字后面加一个点，点后是年份。\n\n她又在架子上看到一沓稿纸，摊开是一份 bibliography，字是她写的，末尾署着日期：二十年前。\n\n「你果然来了。」\n\n白婆婆从书架后面走出来，手里抱着一个搪瓷盆。\n\n「婆婆，这些书……」\n\n「都在。」白婆婆把盆放下，「一本没少。这些书现在归镇上 possess，钥匙却在我手里。二十年前你走的时候说，等有人来问，就让他看。」\n\n「我二十年前来过？」\n\n「来过。」白婆婆看着她，眼睛很平静，「你也问过一样的话。」\n\n沈青禾的手有点凉。她低头看那沓稿纸，最上面一页写着一行字：**若你读到这里，说明第二次也开始了。**\n\n她把稿纸最上面那页折好，slip 进袖袋。抬头时，看见书架最高一层缺了一块，空位正好一本书宽。那个位置落着灰，灰上有一个方方正正的印子。\n\n「缺的那本是什么？」她问。\n\n白婆婆摇头：「你上次带走了。走之前说，下次回来，就靠它。」",
+          "vocab_list": [
+            {
+              "word": "library",
+              "pos": "n.",
+              "meaning": "图书馆、藏书室",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "bibliography",
+              "pos": "n.",
+              "meaning": "书目、参考书目",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "tidy",
+              "pos": "adj.",
+              "meaning": "整齐的、干净的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "possess",
+              "pos": "v.",
+              "meaning": "拥有、持有",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "diverse",
+              "pos": "adj.",
+              "meaning": "多样的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "inch",
+              "pos": "n.",
+              "meaning": "英寸（指一点点）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "heat",
+              "pos": "n.",
+              "meaning": "热气、热度",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "slip",
+              "pos": "v.",
+              "meaning": "悄悄塞入、滑过",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "书架上缺的那本书，是上一次「她」带走的，也是这一次破局的关键。",
+          "story_synopsis": "曹砚夜里来敲门，要求她别再进那座馆；她却发现他手上也有一把同款钥匙。",
+          "gap_report": "",
+          "source_md": "02_穿越_别人的房间.md"
+        }
+      ]
+    },
+    {
+      "file": "03_都市_夜班三点.md",
+      "genre": "都市",
+      "book_id": "highfreq_2000",
+      "book": "常用 2000 词（1,764 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "都市",
+          "book_id": "highfreq_2000",
+          "book": "常用 2000 词（1,764 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 凌晨两点",
+          "highlight": "房东要涨租，店里只有她和一台老收银机",
+          "content": "苏晚在这家 shop 值夜班，第三年了。\n\n凌晨两点，店里只有冰柜的嗡嗡声。她坐在收银台后面，把当天的单据一张张理平，按时间顺序叠好，动作很熟。\n\n门开了。老陈进来，身上带着夜里的凉气，径直走到货架最里面拿了一瓶水。\n\n「还是这个？」她问。\n\n「还是这个。」\n\n扫码，三块五。老陈从兜里摸出一把零钱，摊在台面上数。数到一半，他抬头笑了笑：「今天零钱多，你别嫌 change 麻烦。」\n\n「不麻烦。」\n\n她一枚一枚收，收完把找零推回去。老陈没立刻走，靠在台边喝水。\n\n「房东今天来过了。」她说。\n\n「又要涨？」\n\n「下个月 rent 加两百。」\n\n老陈咂了一下嘴：「你这店一天卖多少，他算过吗？」\n\n「他不用算。」\n\n下午老聂来的时候，站在门口没进来，说这片地段现在值钱，说隔壁奶茶店一个月付多少，说他也不容易。苏晚听着，没接话。她 decide 不吵，吵也没用。\n\n「你要是嫌贵，可以搬。」老聂最后说，「想租的人排着队。」\n\n他走了以后，她蹲下去擦地。地砖 dirty，怎么擦都有一层灰，像从缝里长出来的。\n\n这个月 spent 得比上个月多：电费涨了，冰柜修了一次，她妈的药又换了新的。她在手机备忘录里记着每一笔，记到最后一栏写着「余：四百二」。\n\n四点半，她把快要过期的三明治下架，装进袋子。这是店里允许的，扔掉算损耗，带走算员工餐。\n\n老陈又来了，这次是来还她落在台边的零钱。\n\n「你天天这么熬，身体扛得住？」\n\n「还行。」她把袋子递给他，「拿两个，明天早上热一下。」\n\n「你自己呢？」\n\n「我不饿。」\n\n其实她饿。她只是不想在店里吃，吃了就像承认自己要在这儿待很久。\n\n六点差一刻，天开始灰。她站在门口看了一会儿街：清洁车过去，早点摊支起来，有人骑车经过，车筐里装着菜。\n\n她还活着，还算 alive，只是这三年像被谁按了暂停。\n\n收银机上显示 05:57。还有三 minute 到交班。\n\n她把账本合上，忽然觉得今天必须做点什么，不然明天还是这样。",
+          "vocab_list": [
+            {
+              "word": "shop",
+              "pos": "n.",
+              "meaning": "店、店铺",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "rent",
+              "pos": "n.",
+              "meaning": "房租",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "change",
+              "pos": "n.",
+              "meaning": "零钱",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "dirty",
+              "pos": "adj.",
+              "meaning": "脏的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "decide",
+              "pos": "v.",
+              "meaning": "决定",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "spent",
+              "pos": "v.",
+              "meaning": "花掉（spend 的过去式）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "alive",
+              "pos": "adj.",
+              "meaning": "活着的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "minute",
+              "pos": "n.",
+              "meaning": "分钟",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "她在巷口认出了那双鞋，电话打出去之后，对方问了一句「你确定是他吗」。",
+          "story_synopsis": "老聂突然提出可以「帮她」压下这件事，条件是店里的经营权转给他一半。",
+          "gap_report": "",
+          "source_md": "03_都市_夜班三点.md"
+        },
+        {
+          "genre": "都市",
+          "book_id": "highfreq_2000",
+          "book": "常用 2000 词（1,764 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 监控里的那双鞋",
+          "highlight": "店里被抢，苏晚从监控里认出一双鞋，也第一次主动出手",
+          "content": "那天夜里两点四十，进来两个人。\n\n一个戴着口罩，另一个把帽檐压得很低。口罩那个走到台前，把一只塑料袋放在台面上。\n\n「都装进去。」\n\n苏晚看了他一眼，又看了一眼角落的摄像头。红灯亮着。\n\n她打开收银机，把现金一把一把装进袋子。手很稳，稳得自己都意外。\n\n「快点。」\n\n「快完了。」\n\n帽檐那个在后面翻货架，把两排烟扫进背包。玻璃门被撞得响了一声。\n\n他们走的时候，帽檐那个回头 laugh 了一声，说「谢了啊」。\n\n苏晚站在原地，等门外的脚步声远了，才按下报警键。\n\n警察来了两个，做笔录，登记损失。货架的 damage 不算大，丢的是现金和烟。\n\n「有监控吗？」年轻的警察问。\n\n「有。」她把硬盘递过去，「后台要密码，只有店长有 access。」\n\n「那你等店长来调。」\n\n他们走了。苏晚坐在台后，忽然不想等。她给店长打电话，打到第三遍才通。\n\n「密码。」她说，「我要看监控。」\n\n「明天再说。」\n\n「现在。」\n\n店长沉默了一会儿，报了一串数字。\n\n她 check 了三遍才输对。画面很糊，但有一帧清楚：帽檐那个弯腰时，鞋露了出来——左脚鞋帮上有一道白色的划痕，像被什么刮过。\n\n她盯着那双鞋看了很久。她见过。Actually，前天夜里，同一个人还来买过烟，站在台前掏钱，掏了很久。当时她还提醒了一句「慢点」。\n\n画面是唯一的 witness。她把那一帧截下来，存进手机，又拷了一份到自己的 U 盘。\n\n出门时系统弹出一条 warning：后台登录异常，建议修改密码。她点掉，把手机塞进兜里。\n\n天亮后她没回家。她沿着这条街走，一家一家看过去：修车的、卖早点的、开棋牌室的。走到第三条巷子口，她停住了。\n\n墙根下靠着一辆电动车，车踏板上放着一双鞋，鞋帮上有一道白色的划痕。\n\n她没有那个 strength 去冲进去。她退到巷口，站在早点摊的蒸汽里，把手机拿出来。\n\n「你好，」她说，「我昨天报过案。」",
+          "vocab_list": [
+            {
+              "word": "laugh",
+              "pos": "v.",
+              "meaning": "笑",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "damage",
+              "pos": "n.",
+              "meaning": "损坏",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "access",
+              "pos": "n.",
+              "meaning": "访问权限",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "check",
+              "pos": "v.",
+              "meaning": "核对",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "witness",
+              "pos": "n.",
+              "meaning": "见证、证据",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "warning",
+              "pos": "n.",
+              "meaning": "警告提示",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "strength",
+              "pos": "n.",
+              "meaning": "力气、勇气",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "actually",
+              "pos": "adv.",
+              "meaning": "实际上",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "她在巷口认出了那双鞋，电话打出去之后，对方问了一句「你确定是他吗」。",
+          "story_synopsis": "老聂突然提出可以「帮她」压下这件事，条件是店里的经营权转给他一半。",
+          "gap_report": "",
+          "source_md": "03_都市_夜班三点.md"
+        }
+      ]
+    },
+    {
+      "file": "04_职场_前台第一课.md",
+      "genre": "职场",
+      "book_id": "chunks_conversational_1000",
+      "book": "口语常用语块 1000（1,018 条）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "职场",
+          "book_id": "chunks_conversational_1000",
+          "book": "口语常用语块 1000（1,018 条）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 第一个电话",
+          "highlight": "上岗第一天，赵一鸣接了一个打到总经理桌上的电话",
+          "content": "赵一鸣上班第一天，工牌还没打孔，被胶带粘在衬衫上。\n\n前台的位置在电梯口，桌子很窄，一台电话、一本留言簿、一盆快死的绿萝。韩姐站在旁边，只给他十分钟。\n\n「接电话，先说公司名，再说您好。」她说，「别说别的。」\n\n「记住了。」\n\n「重复一遍。」\n\n「先说公司名，再说您好。」\n\n韩姐走了。八点五十，电话响第一声，他手一抖，把笔碰掉了。\n\n「Hello，您好，这里是……」他念到一半忘了公司全称，卡住了。\n\n对方是个女声，很客气：「没问题，慢慢来。我想问一下，你们还招人吗？Do you have any vacancies?」\n\n「我帮您转人事部。」\n\n「Did you get my email? 我上周发过一封。」\n\n赵一鸣翻留言簿，没有。他不敢说没有，就说：「我帮您查一下，稍后回复您。」\n\n「Thank you.」\n\n挂了电话他手心全是汗。小韦从旁边探过头来：「怎么样？」\n\n「没搞砸。」\n\n「那就行。」小韦说，「第一天不搞砸就是 good luck。」\n\n十点半，韩姐过来收留言簿。她翻了两页，抬头：「刚才那个电话，你转给谁了？」\n\n「人事部。」\n\n「人事部今天没人。」\n\n赵一鸣愣住。\n\n「Next time 记住。」韩姐把本子放下，「问清楚对方要什么，再决定转给谁。别一开口就把球踢出去。Of course 你听不懂的时候可以说『我帮您确认一下』，但说完要真去确认。」\n\n「明白。」\n\n「还有，」她指了指他的工牌，「胶带撕了，去打孔。看着像来面试的。」\n\n中午小韦问他吃了没有。「Not yet。」他说。\n\n「一起？」\n\n「Why not。」\n\n他没去，把上午的三个电话重新打了一遍。第二个没人接，第三个对方说事情已经解决了。第一个是他自己没查的邮件。\n\n他在系统里搜了那个名字，真的有一封，压在招聘邮箱最底下，标着「未读」。\n\n他回了邮件，写完盯着屏幕看了半分钟，删掉最后一句客套话，只留一行：我们收到了，明天给您答复。\n\n下班前，他把留言簿翻到新的一页，写上明天的日期。写完抬头，看见韩姐站在玻璃门外面，正看着他。\n\n她没说话，点了点头，走了。",
+          "vocab_list": [
+            {
+              "word": "hello",
+              "pos": "phr.",
+              "meaning": "喂、你好（接电话）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "do you have any vacancies",
+              "pos": "phr.",
+              "meaning": "你们还招人吗",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "did you get my email",
+              "pos": "phr.",
+              "meaning": "你收到我的邮件了吗",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "thank you",
+              "pos": "phr.",
+              "meaning": "谢谢",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "good luck",
+              "pos": "phr.",
+              "meaning": "祝好运",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "of course",
+              "pos": "phr.",
+              "meaning": "当然",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "next time",
+              "pos": "phr.",
+              "meaning": "下次",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "not yet",
+              "pos": "phr.",
+              "meaning": "还没有",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "why not",
+              "pos": "phr.",
+              "meaning": "为什么不（表示同意）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "岗位调整文件签下去，赵一鸣才发现「订单调度」这岗位上一个离职的人，走得很不体面。",
+          "story_synopsis": "他接手的第一批订单里，有一单从头到尾都不该存在。",
+          "gap_report": "",
+          "source_md": "04_职场_前台第一课.md"
+        },
+        {
+          "genre": "职场",
+          "book_id": "chunks_conversational_1000",
+          "book": "口语常用语块 1000（1,018 条）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 投诉",
+          "highlight": "客户在电话里发火，赵一鸣第一次把话说到了位",
+          "content": "第二天上午，电话响了六次，第五次是个火气很大的男声。\n\n「你们送来的东西是坏的！我打了三次没人接！」\n\n赵一鸣等他停下来，才开口：「I know，您先别急。您说一下订单号。」\n\n「我凭什么给你订单号？」\n\n「因为我要查，查到了才能给您换。」\n\n那边沉默了两秒，报了号码。\n\n他敲键盘，屏幕上跳出来：三天前签收，签收人是隔壁公司。也就是说，东西送错了门。\n\n「找到了。」他说，「送到您隔壁了。」\n\n「什么？」\n\n「三零二，隔壁那家。」\n\n「你们怎么搞的！」\n\n「是我们弄错了。」赵一鸣说，「That's too bad，我知道这话没用。您现在方便的话，我十分钟后到您楼下，把东西取回来重新送。」\n\n「十分钟？」\n\n「对。」\n\n那边又沉默了两秒，说：「行吧。」\n\n挂了电话，他抓起外套往外走。韩姐从工位抬头：「去哪儿？」\n\n「客户那边，送错货了。」\n\n「你一个前台去送？」\n\n「只有我熟这单。」\n\n韩姐看了他三秒，把车钥匙推过来：「借你。别蹭。」\n\n他把货取回来，重新送到三零二。楼下的保安替他刷了门禁：「Follow me，三零二往里走。」\n\n电梯停在六楼，他按了三遍才下来。「Hurry，还有五分钟。」保安在楼下喊。开门的是个中年男人，脸色不好看，接过箱子先拆开看。\n\n「Try it。」赵一鸣说，「您当面试，坏了算我的。」\n\n男人把东西插上电，指示灯亮了。他的表情松了一点。\n\n「Would you like water or milk?」男人忽然问。\n\n「不用。」\n\n「下次注意。」\n\n「一定。」赵一鸣把名片递过去，「以后您有事，直接打我分机。」\n\n回公司时已经过了午饭时间。小韦给他留了一份盖饭，凉了。\n\n「你这一天，」小韦说，「干了三个人的活。」\n\n「我不干，就没人干。」\n\n「Certainly 你干得对。」小韦笑了，「不过下次别自己开车，公司不给报销油钱。」\n\n「See you later。」他下楼时说，声音很轻，谁也没听见。\n\n下午韩姐把他叫进小会议室。\n\n「今天那单，」她说，「处理得不好。」\n\n赵一鸣心里一沉。\n\n「你不该自己去。」她把一份文件推过来，「你应该先跟我说，我派车派人。前台离开岗位二十分钟，这期间来了六个电话，没人接。」\n\n「我知道错了。」\n\n「但有一点做对了。」她敲了敲桌面，「你把话说清楚了。客户要的不是道歉，是下一步。」\n\n她把文件翻到最后一页：「签个字。下个月开始，你跟着小韦学订单调度。」\n\n赵一鸣低头看，文件最上面一行写着岗位调整申请。\n\n他拿起笔，忽然想起第一天粘在衬衫上的那块胶带。",
+          "vocab_list": [
+            {
+              "word": "i know",
+              "pos": "phr.",
+              "meaning": "我知道（先接住对方情绪）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "that's too bad",
+              "pos": "phr.",
+              "meaning": "那太糟了",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "try it",
+              "pos": "phr.",
+              "meaning": "试一下",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "certainly",
+              "pos": "adv.",
+              "meaning": "当然、确实",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "follow me",
+              "pos": "phr.",
+              "meaning": "跟我来",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "hurry",
+              "pos": "v.",
+              "meaning": "赶快",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "would you like water or milk",
+              "pos": "phr.",
+              "meaning": "您要水还是牛奶",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "see you later",
+              "pos": "phr.",
+              "meaning": "回头见",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "岗位调整文件签下去，赵一鸣才发现「订单调度」这岗位上一个离职的人，走得很不体面。",
+          "story_synopsis": "他接手的第一批订单里，有一单从头到尾都不该存在。",
+          "gap_report": "",
+          "source_md": "04_职场_前台第一课.md"
+        }
+      ]
+    },
+    {
+      "file": "05_校园_失物招领角的广播.md",
+      "genre": "校园",
+      "book_id": "curriculum_k12",
+      "book": "义务教育课标适配（3,055 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "校园",
+          "book_id": "curriculum_k12",
+          "book": "义务教育课标适配（3,055 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 麦克风坏了",
+          "highlight": "第一次直播麦克风失声，小满在雨声里念完了第一条失物招领",
+          "content": "周一早上七点四十，雨下得很急。小满抱着那台旧麦克风跑过走廊，鞋底在水泥地上滑了一下，她没摔倒，只是把麦克风举得更高，好像那东西一碰就会碎。\n\n广播站的门开着，值周老师不在。桌上摊着节目单，最上面一行写着「失物招领角」，后面是空的。\n\n「今天你播。」站长郑一鸣把稿纸推过来，「五分钟，不多不少。」\n\n小满的 voice 卡在喉咙里。她数过，全校八百多人，广播一开，每个教室都会听见。during 早读的那五分钟，走廊里连脚步声都没有。她昨晚把稿子念了很多遍，念到嘴里发干，念到同桌阿禾说「你别念了，我都能背了」。\n\n「能不能换人？」\n\n「换谁？」郑一鸣指了指窗外，「楼下那位在哭。」\n\n雨里站着个一年级的小男孩，校服湿透了，两只手攥着一个空笔袋。他在找一支笔，姐姐送的。笔帽上本该有颗星星，现在只剩一个 penny 大小的圆印，笔袋上还有几道洗不掉的 marks。\n\n小满把稿纸翻到背面，那里本来是空白的。她坐下，推上开关。\n\n没有声音。\n\n红灯亮着，喇叭里只有一片沙沙的 rain。郑一鸣伸手去拍机器，被她拦住。老师说过，这台机器一受潮就闹脾气，要等两分钟。\n\n两分钟很长。楼下的小男孩抬起头，往广播室的方向看。\n\n小满把嘴凑近麦克风，先说了句「喂」。声音出来了，比她想的大。\n\n「今天失物招领角，第一条。」她念得很慢，一个字一个字往外放，「有一支笔，笔帽上原本有一颗星星。捡到的同学，请送到广播站。丢笔的同学，请到门厅等，那儿 safe。不要站在雨里。」\n\n念完这一条，她补了一句稿子上没有的话：「rest 的同学，请回教室，别挤在走廊。」\n\n郑一鸣没吭声。过了一会儿，他把窗子推开一条缝。楼下的小男孩往门厅挪了两步，站到了淋不到雨的地方。\n\n中午，笔被送回来了。隔壁班一个女生在花坛 bottom 捡到的，她以为是自己掉的。小男孩接过笔，先在衣服上擦了擦，才放进笔袋。\n\n「你早上为什么加那句？」郑一鸣问。\n\n「他站在雨里会感冒。」\n\n「稿子上没这句。」\n\n「稿子上也没说麦克风会坏。」\n\n郑一鸣看了她一会儿，把节目单上「失物招领角」后面那行空白写上了她的名字。写完又 insist 了一句：「明天还是五分钟。」\n\n「明天麦克风还会坏吗？」\n\n「坏了你就照今天这样念。」\n\n小满回教室时雨小了。桌肚里多了一张纸，是阿禾画的：一台麦克风，旁边站着个张嘴的小人，嘴张得很大，大得有点 obvious。她把纸折好，塞进课本。课本封面上有一道很旧的折痕，她忘了是什么时候弄的。",
+          "vocab_list": [
+            {
+              "word": "voice",
+              "pos": "n.",
+              "meaning": "嗓音",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "during",
+              "pos": "prep.",
+              "meaning": "在……期间",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "penny",
+              "pos": "n.",
+              "meaning": "便士（指硬币大小的圆印）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "marks",
+              "pos": "n.",
+              "meaning": "痕迹、印子",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "rain",
+              "pos": "n.",
+              "meaning": "雨",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "safe",
+              "pos": "adj.",
+              "meaning": "安全的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "rest",
+              "pos": "n.",
+              "meaning": "其余的人",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "bottom",
+              "pos": "n.",
+              "meaning": "底部",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "insist",
+              "pos": "v.",
+              "meaning": "坚持说",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "obvious",
+              "pos": "adj.",
+              "meaning": "明显的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "广播站要改版，郑一鸣把节目单上「失物招领角」划掉了。",
+          "story_synopsis": "小满被调去做早间新闻，新节目第一期就遇到一件没人认领的东西。",
+          "gap_report": "",
+          "source_md": "05_校园_失物招领角的广播.md"
+        },
+        {
+          "genre": "校园",
+          "book_id": "curriculum_k12",
+          "book": "义务教育课标适配（3,055 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 怀表里的照片",
+          "highlight": "失物招领角收到一只旧怀表，表盖里藏着一张旧图书馆前的合照",
+          "content": "第二天，失物招领角收到三样东西：一把伞、一只手套、一个铁盒子。\n\n铁盒子是校工老周送来的。他说在花坛边捡的，不知道是谁的，放这儿等人来认。盒子的 state 很糟，边角锈了一圈。\n\n小满打开盒子，里面是一只怀表。表壳磨得发亮，边缘有一圈细细的 line，像被人用指甲描过很多遍。她按了一下侧面的小钮，表盖弹开，里面不是表盘，是一张折起来的照片。\n\n照片上有两个人。年轻的男人穿着旧工装，站在一栋楼前；旁边是个女人，抱着一盆花，笑得眼睛都眯了。楼是学校的旧图书馆，现在改成了仓库，门口那棵梧桐还在。\n\n「这不算 stealing。」阿禾说，「这是有人特意收着的。」\n\n「那就是丢了。」小满把照片放回表盖，「丢了才要招领。」\n\n她们在广播里念了三遍。没有人来。\n\n下午放学，小满把怀表带去问老周。老周正在修走廊的灯，听完，手上的动作停了一下，又继续拧螺丝。\n\n「不认识。」他说。\n\n「您都没看。」\n\n「不用看。」他把螺丝刀插回工具袋，「小孩子别乱翻别人的东西。」\n\n小满抱着盒子往回走，走到楼梯口又回头。老周还站在灯下，肩膀有点塌。\n\n晚上她写日记，写到一半，decided 明天再问一次。她想了个理由，很 serious 的那种：不是好奇，是想把东西还回去。\n\n第三天早读，她把怀表带到广播站。郑一鸣看了一眼：「这表有年头了。」\n\n「你认识？」\n\n「我家有一块差不多的。」他把表翻过来，指着背面，「这种表后面能刻字。」\n\n背面真有一行小字，磨得快看不清。小满凑到窗边一个字一个字认：anniversary。\n\n她念出这个词，郑一鸣愣了一下。\n\n「这是结婚纪念的意思。」\n\n小满抬头看他。他耳朵有点红，转过身去调设备。\n\n「我去问老周。」她说。\n\n「他不会说的。」\n\n「那我就一直问。总有人 telling 我实话。」\n\n仓库那片 zone 平时没人去。小满站在门口，听见里面有翻东西的声音。她敲了敲门。\n\n声音停了。过了一会儿，门开了一条缝。\n\n老周站在门后，看见她手里的铁盒，眼睛先亮了一下，又暗下去。\n\n「这个，」他说，「是我的。」",
+          "vocab_list": [
+            {
+              "word": "state",
+              "pos": "n.",
+              "meaning": "状况",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "line",
+              "pos": "n.",
+              "meaning": "细纹",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "stealing",
+              "pos": "n.",
+              "meaning": "偷窃",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "decided",
+              "pos": "v.",
+              "meaning": "决定（过去式）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "serious",
+              "pos": "adj.",
+              "meaning": "认真的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "anniversary",
+              "pos": "n.",
+              "meaning": "周年纪念",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "telling",
+              "pos": "v.",
+              "meaning": "告诉",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "zone",
+              "pos": "n.",
+              "meaning": "区域",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "广播站要改版，郑一鸣把节目单上「失物招领角」划掉了。",
+          "story_synopsis": "小满被调去做早间新闻，新节目第一期就遇到一件没人认领的东西。",
+          "gap_report": "",
+          "source_md": "05_校园_失物招领角的广播.md"
+        },
+        {
+          "genre": "校园",
+          "book_id": "curriculum_k12",
+          "book": "义务教育课标适配（3,055 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 3,
+          "chapter_title": "第3章 还回去的东西",
+          "highlight": "怀表归还原主，小满第一次明白「招领」也是「送还」",
+          "content": "小满跟着老周进了仓库。里面堆着旧桌椅，靠墙一排书柜，柜门上贴着很旧的编号。\n\n「你坐。」他指了指一张凳子，「地上滑，别 slipped。」\n\n老周把铁盒打开，用拇指擦了一下表壳上那圈 line，动作很慢，像在擦一件很 sacred 的东西。\n\n「我老伴。」他说，「那年她来学校给我送饭，站在门口非要拍一张。她说这楼好看。」\n\n「后来呢？」\n\n「后来楼成了仓库，她走了。」他把表盖打开看了一眼照片，又合上，「这块表我戴了三十多年。上个月摔了一跤，表就找不着了。我以为是掉在哪个角落，让人扫走了。」\n\n「您为什么不说？」\n\n「说了能怎么样？」他笑了一下，笑得很轻，「你们都忙。再说，丢了就是丢了。」\n\n「那不一样。」小满说，「丢了和没人要，不一样。」\n\n老周没接话。他起身进屋，端出一杯水，放在她面前。\n\n「你们那个广播，」他忽然说，「我每天都听。修灯的时候听，扫院子的时候也听。」\n\n「您听得出是我吗？」\n\n「听得出。你念得慢。」他端起自己的杯子喝了一口，「慢好。慢的话，人才听得进去。」\n\n小满低下头，眼睛有点热。她想起自己 frightened 过的那些时刻：怕麦克风坏，怕念错字，怕八百多人同时听见她的声音。现在这些怕还在，只是没那么大了。\n\n临走时她问：「旧图书馆下面真有个 underground 书库吗？阿禾说里面有一本很老的画册。」\n\n「有。」老周把铁盒放进抽屉，「钥匙在我这儿。你要看，明天来。」\n\n第二天，她去了。书库不大，灯泡昏黄，书架上的书脊落了一层灰。老周从最里面抽出一本硬壳画册，封面上印着一行英文书名，下面一行小字：for the professor who taught us to look。\n\n「这是当年一位 professor 留下的。」老周说，「他退休前说，书要放在学生找得到的地方。」\n\n小满翻开第一页，是一张手绘的图书馆，门口有梧桐，窗里亮着灯。她抬头看老周。\n\n「这些话，」她说，「我能不能在广播里念？」\n\n「念吧。」老周把钥匙放在她手心，「不过先说好，别提我名字。」\n\n那天下午的广播，小满在结尾多说了一句，稿子上仍然没有：「失物招领角，这周收到的三样东西，都回家了。」\n\n郑一鸣在门外听见了，没推门，只是站着，等她把那句说完。\n\n回教室的路上她绕到旧图书馆。梧桐掉了一地叶子，被风卷着在台阶上 dancing，转两圈又落下去，像谁在数拍子。",
+          "vocab_list": [
+            {
+              "word": "slipped",
+              "pos": "v.",
+              "meaning": "滑倒",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "sacred",
+              "pos": "adj.",
+              "meaning": "神圣的、珍贵的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "frightened",
+              "pos": "adj.",
+              "meaning": "害怕的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "underground",
+              "pos": "adj.",
+              "meaning": "地下的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "professor",
+              "pos": "n.",
+              "meaning": "教授",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "dancing",
+              "pos": "v.",
+              "meaning": "跳动、舞动",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "广播站要改版，郑一鸣把节目单上「失物招领角」划掉了。",
+          "story_synopsis": "小满被调去做早间新闻，新节目第一期就遇到一件没人认领的东西。",
+          "gap_report": "",
+          "source_md": "05_校园_失物招领角的广播.md"
+        }
+      ]
+    },
+    {
+      "file": "06_商战_慢销.md",
+      "genre": "商战",
+      "book_id": "lilinji_190655d4fb16db9f",
+      "book": "BEC 词汇乱序版（3,633 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "商战",
+          "book_id": "lilinji_190655d4fb16db9f",
+          "book": "BEC 词汇乱序版（3,633 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 账上没钱了",
+          "highlight": "仓库堆满卖不动的货，老板说下个月发不出工资",
+          "content": "陈默的 employer 是港口边上这家公司，他在这里做了四年，salary 一次没涨过。\n\n公司在港口边上，六楼，从窗口的 view 能看到吊机和堆场。他每天早上先看船期，再看库存表，两样都不太好看。\n\n这个月的报表上写着 improve 6%，后面用铅笔补了一行小字：出货量降了四成。\n\n「这 6% 是怎么来的？」他问财务。\n\n「汇率。」财务没抬头，「按上个月的价重算了一遍。」\n\n陈默没说话。他知道这 6% 是算出来的，不是挣出来的。\n\n下午开会，会议室里坐了九个人。周立德站在投影前，讲得很稳：行业在调整，客户在观望，我们要有信心。\n\n「这批货不是资产，是 burden。」陈默把库龄那一列指给财务看，「压一天，就多一天的利息。」\n\n「库存现在有多少？」他转回头问。\n\n「三千七百万。」\n\n「卖得动吗？」\n\n「慢销。」周立德说，「但不是死货。」\n\n陈默把库存表翻到最后一页，那里有一列是他自己加的：库龄。超过 180 天的，占了一半。\n\n散会后他被单独留下。\n\n「小陈，你是学会计的。」周立德给他倒了杯水，「公司现在什么情况，你看得出来。」\n\n「您说。」\n\n「I must admit，账上现金撑不到下个月。」他把杯子推过来，「工资，很可能 very likely 要晚发。所以我在想，能不能 hold 住供应商那边，先拖三十天。」\n\n「拖三十天，人家就不供货了。」\n\n「所以才要你去谈。」周立德看着他，「你谈得下来，我记你一功。」\n\n陈默回工位坐了很久。他打开抽屉，里面有一张工资条，是三年前的，数字比现在多两百。\n\n他把工资条折好，塞回去。\n\n晚上八点，仓库的灯还亮着。他去盘货，走到最里面那排，看见一批纸箱上落着灰，标签上的日期是去年。\n\n阿良蹲在箱子旁边抽烟。\n\n「这批，」陈默问，「谁的？」\n\n「周总的。」阿良弹了弹烟灰，「走的是另一本账。」\n\n「另一本？」\n\n「你别问我。」阿良站起来，把烟踩灭，「这种事，我们这行有个词，叫 bribery。我只报关，不碰钱。」",
+          "vocab_list": [
+            {
+              "word": "salary",
+              "pos": "n.",
+              "meaning": "工资",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "view",
+              "pos": "n.",
+              "meaning": "视野、景色",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "improve",
+              "pos": "v.",
+              "meaning": "提升、改善",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "admit",
+              "pos": "v.",
+              "meaning": "承认",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "likely",
+              "pos": "adj.",
+              "meaning": "可能的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "hold",
+              "pos": "v.",
+              "meaning": "稳住、撑住",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "employer",
+              "pos": "n.",
+              "meaning": "雇主",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "burden",
+              "pos": "n.",
+              "meaning": "负担",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "bribery",
+              "pos": "n.",
+              "meaning": "行贿",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "第十份报关单上的审批人写着陈默的名字，而他从没签过。",
+          "story_synopsis": "他拿着那张表去找周立德对质，对方却先一步拿出了一份「升职通知」。",
+          "gap_report": "",
+          "source_md": "06_商战_慢销.md"
+        },
+        {
+          "genre": "商战",
+          "book_id": "lilinji_190655d4fb16db9f",
+          "book": "BEC 词汇乱序版（3,633 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 两本账",
+          "highlight": "陈默在报关单副本里发现一笔说不通的支出，也知道自己踩到了什么",
+          "content": "第二天，陈默要了这批货的报关单副本。\n\n阿良犹豫了半天，最后把一叠 dossier 放在他桌上：「看完还我。别复印。」\n\n一共十一份。前九份正常，第十份不对：品名是塑料制品，金额却是十八万美元，比同类高出三倍。\n\n更奇怪的是付款方——不是客户，是公司自己在香港注册的一个壳。\n\n「这笔钱，」陈默问财务，「怎么走的账？」\n\n「咨询费。」\n\n「咨询什么？」\n\n「没说。」\n\n他把这句话记下来，又去找周立德。\n\n「周总，香港那笔咨询费，有没有合同？」\n\n周立德正在打电话，抬手示意他等。等他打完，才慢慢开口：「小陈，你最近很勤快。」\n\n「我只是想弄明白。」\n\n「弄明白是好事。」周立德把椅子往后靠，「但你得 justify 你的问题。你问这笔钱，是想帮我，还是想查我？」\n\n「我想知道公司还有多少钱。」\n\n「那我告诉你：不多。」他站起来，走到窗边，「所以我才让你去拖供应商。你把这件做成，比查十份报关单都有用。」\n\n陈默没接话。他看见周立德桌上的一个细节：烟灰缸里有两根烟头，一根是他的，另一根不是。\n\n当天下午，供应商老赵打来电话，说有人跟他 conspire，想让他先断货，等公司撑不住再低价接盘。\n\n「谁？」\n\n「你自己想。」老赵说，「我只提醒你一句，你们公司里有人盼着你谈不成。」\n\n挂了电话，陈默坐在仓库门口的台阶上。他感到一层看不见的 resistance：不是有人拦他，是所有人都在绕开他。\n\n他忽然明白：周立德要的不是拖三十天，是拖到他把自己摘干净。\n\n晚上他把十一份 dossier 重新看了一遍，做了张表：日期、金额、经办人、审批人。表做完，只有一行对不上——第十份的审批人是他自己的名字。\n\n他没签过。\n\n他把表打印出来，折成四折，放进内袋。公司现在最缺的不是订单，是 vitality。这一点周立德比他清楚，所以他才会一边拖供应商，一边准备后路。\n\n然后他拿出手机，翻到一个很久没联系的号码。\n\n「喂，」他说，「是我。你们那边还招人吗？」\n\n对方笑了：「怎么，撑不住了？」\n\n「不是。」陈默看着仓库里那批落灰的纸箱，「我想问你们要不要一批货，价格好谈。」\n\n他知道明天会有一份 promotion，或者一份辞退。无论哪一样，都不会有 compensation 以外的解释。",
+          "vocab_list": [
+            {
+              "word": "dossier",
+              "pos": "n.",
+              "meaning": "档案、卷宗",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "justify",
+              "pos": "v.",
+              "meaning": "说明理由、证明正当",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "conspire",
+              "pos": "v.",
+              "meaning": "串通、密谋",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "compensation",
+              "pos": "n.",
+              "meaning": "补偿、赔偿",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "promotion",
+              "pos": "n.",
+              "meaning": "升职",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "vitality",
+              "pos": "n.",
+              "meaning": "活力",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "resistance",
+              "pos": "n.",
+              "meaning": "阻力、抵触",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "第十份报关单上的审批人写着陈默的名字，而他从没签过。",
+          "story_synopsis": "他拿着那张表去找周立德对质，对方却先一步拿出了一份「升职通知」。",
+          "gap_report": "",
+          "source_md": "06_商战_慢销.md"
+        }
+      ]
+    },
+    {
+      "file": "07_修仙_守药园的第七年.md",
+      "genre": "修仙",
+      "book_id": "lilinji_5e1a2323de65ffc9",
+      "book": "新概念英语第四册（新版）（784 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "修仙",
+          "book_id": "lilinji_5e1a2323de65ffc9",
+          "book": "新概念英语第四册（新版）（784 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 后山的路",
+          "highlight": "灵根测出上等偏下，叶九被分去守后山药园",
+          "content": "测灵根那天，叶九排在第一百二十七位。\n\n执事把手按在他额上，停了一下，眉头动了动。\n\n「上等偏下。」执事说，「可惜，也就这样了。」\n\n后面有人笑了一声。叶九没回头，他知道那是姜越。\n\n他早知道自己的根骨 inadequate，只是没想到会被人当众说出来。\n\n山门前的石阶很 steep，从下往上看，像一条被谁掰直的绳子。他顺着人潮往下走，走到一半被叫住。\n\n「叶九。」\n\n是传功堂的老执事。\n\n「内门的名额，今年没你的。」老执事说，「后山药园缺人，你去守三年。」\n\n「三年之后呢？」\n\n「三年之后再说。」\n\n叶九 adopt 了这个差事。他没有别的选择——外门弟子的月例只够换两瓶粗丹，守药园至少管饭。\n\n上山要走两个时辰。路到一半，灵气开始 recede，像水退潮一样，越往上越薄。他不得不坐下来，靠一块石头当 cushion，缓一缓。\n\n药园在云雾里，一圈矮墙，两扇木门。开门的是个驼背老仆，姓阿崇。\n\n「新来的？」\n\n「叶九。」\n\n「规矩三条。」阿崇伸出三根手指，「一，不许动最里面那三畦。二，日落之后不许出屋。三，看见什么，都当没看见。」\n\n「最里面那三畦种的是什么？」\n\n阿崇没答。他只是把钥匙丢过来，转身去挑水。\n\n药园的日子很慢。叶九每天浇水、除草、翻土、记档。他把每畦药的生长日子都写在木牌上，写得很细，细到阿崇都嫌烦。\n\n「记这些做什么？」\n\n「记了才知道哪一株长得不对。」\n\n「长不对又怎样？」\n\n「长不对，说明土不对，或者水不对。」\n\n阿崇看了他一眼，没再说。\n\n半年后，执事上山查账。叶九把木牌一块块摆出来，三年的记录整整齐齐。执事翻了半个时辰，抬头时神色有点怪。\n\n「你这记法，比内门的药堂还细。」\n\n「我只是怕记错。」\n\n「记性不够的人，才靠笔记。」执事把木牌放下，「不过话说回来，你这身子骨倒是 tough，后山这么薄的气，你居然没瘦。」\n\n叶九笑了笑。他没说自己每天夜里偷偷跑到山脊上打坐——那里气更薄，但更纯。他也没说，自己已经把后山三百多级台阶数了三遍，每一级都记得。\n\n他只是个 positive 的人，至少阿崇这么说。\n\n「你这人心气还在。」阿崇有一晚说，「在这山上待久了，气会散。你的没散。」\n\n「因为我不甘心。」\n\n「不甘心是好事。」阿崇把火拨了一下，「但别让它变成别的。」\n\n那晚叶九回屋，站在窗前看药园。最里面那三畦，在月光下泛着一层很淡的 vitality，像有东西在土下呼吸。\n\n他看了很久，把窗关上了。规矩第二条：日落之后不许出屋。",
+          "vocab_list": [
+            {
+              "word": "steep",
+              "pos": "adj.",
+              "meaning": "陡的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "adopt",
+              "pos": "v.",
+              "meaning": "接受、采用",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "recede",
+              "pos": "v.",
+              "meaning": "退去、减弱",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "cushion",
+              "pos": "n.",
+              "meaning": "垫子、缓冲",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "tough",
+              "pos": "adj.",
+              "meaning": "结实的、能吃苦的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "positive",
+              "pos": "adj.",
+              "meaning": "积极的、正向的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "vitality",
+              "pos": "n.",
+              "meaning": "生机、活力",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "inadequate",
+              "pos": "adj.",
+              "meaning": "不足的、不够格的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "三畦土下透出光，阿崇说「规矩第三条从今天起不算了」。",
+          "story_synopsis": "叶九夜里下到畦底，看见的不是灵药，是一座被封了三十年的旧殿基。",
+          "gap_report": "",
+          "source_md": "07_修仙_守药园的第七年.md"
+        },
+        {
+          "genre": "修仙",
+          "book_id": "lilinji_5e1a2323de65ffc9",
+          "book": "新概念英语第四册（新版）（784 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 三畦",
+          "highlight": "内门弟子来药园取药，叶九第一次正面顶上",
+          "content": "入冬前，姜越带人上山了。从药园往下看，能看见山门那座 edifice，殿角的铁铃被风推着，一声一声。\n\n一行五个，穿着内门的青袍，走在药园的窄路上，把两边的药踩倒了好几株。\n\n叶九站在门口，没让开。\n\n「取药。」姜越把一张单子递过来，「长老要的。」\n\n单子上列了七味，最后一味写着：三畦。\n\n「三畦不行。」叶九说。\n\n「你说不行？」\n\n「阿崇说，最里面那三畦不许动。」\n\n姜越笑了。他回头对同门说：「你们听见没有，守园子的说不许。」\n\n几个人都笑了。那笑声里有种很清楚的 indignity，像有人当众把你按低一寸。\n\n「叶九，」姜越把声音放低，「你知道你为什么七年进不了内门吗？不是你灵根差，是你这人不懂 manoeuvre。」\n\n「我只懂看账。」\n\n「账？」姜越抬脚要往里走，「这园子有什么账可看。」\n\n叶九侧身让开半步，又把他挡住。\n\n「有。」他从怀里掏出一本册子，「去年药园入库四十七味，出库六十一味。差十四味，都记在您名下。」\n\n姜越的脚步停住了。\n\n「我在山上七年，做的就是 scavenger 的活。」他把册子举起来，「别人不要的账，我捡着记。」\n\n「您要是现在取三畦，我就在这本子后面再添一笔。」叶九把册子翻开，「添完，我送到执事堂。」\n\n空气僵了一会儿。山风从药园上方下来，把晒着的药材吹得翻页。\n\n「你威胁我？」姜越的声音变了，「你以为这样能 gratify 你自己？」\n\n「我在报账。」\n\n姜越盯着他，最后把手收回去，单子揉成一团。「七味里，其余六味我今天要带走。三畦，我回去请长老的亲笔。」\n\n「可以。」叶九让开，「六味我这就配。」\n\n他配药的时候，姜越没走，站在旁边看。看到一半忽然说：「你这药，怎么分得这么细？」\n\n「因为长在不同畦，药性不一样。」\n\n「书上不是这么写的。」\n\n「书上写的是大概。」叶九把最后一包系好，「这园子里的东西，得自己看。」\n\n姜越接过药，转身要走，走到门口又停下。\n\n「叶九。」\n\n「嗯。」\n\n「后山夜里，你有没有听见过声音？」\n\n叶九的手停了一下。\n\n「什么声音？」\n\n「像有人在念经，又像有人哭。」姜越说，「这种声音，夜里听着很 alarming。内门有传言，circulate 得很快，说这园子底下埋着东西。」\n\n他没等回答就走了。五个人下山的背影，被雾一层层吞掉。\n\n那晚叶九没睡。他坐在窗前，看着最里面那三畦。月亮很好，土面上有一道细细的裂口，从畦头一直裂到畦尾。\n\n裂口里透出一点光，不亮，但很稳。风从裂口里上来，带着一股土腥气，像有 demon 在下面翻身。\n\n阿崇不知什么时候站在他身后。\n\n「看见了？」\n\n「看见了。」\n\n「那就别装没看见。」阿崇把一盏灯放在桌上，「规矩第三条，从今天起不算了。」",
+          "vocab_list": [
+            {
+              "word": "indignity",
+              "pos": "n.",
+              "meaning": "屈辱、失尊严",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "manoeuvre",
+              "pos": "n.",
+              "meaning": "周旋、手段",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "edifice",
+              "pos": "n.",
+              "meaning": "宏伟建筑（指山门殿宇）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "circulate",
+              "pos": "v.",
+              "meaning": "流传、传播",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "scavenger",
+              "pos": "n.",
+              "meaning": "拾荒者、捡废料的人",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "gratify",
+              "pos": "v.",
+              "meaning": "使满足",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "alarming",
+              "pos": "adj.",
+              "meaning": "令人警觉的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "demon",
+              "pos": "n.",
+              "meaning": "魔、恶灵",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "三畦土下透出光，阿崇说「规矩第三条从今天起不算了」。",
+          "story_synopsis": "叶九夜里下到畦底，看见的不是灵药，是一座被封了三十年的旧殿基。",
+          "gap_report": "",
+          "source_md": "07_修仙_守药园的第七年.md"
+        }
+      ]
+    },
+    {
+      "file": "08_逆袭_慢班的最后一页.md",
+      "genre": "逆袭",
+      "book_id": "junior_high_core",
+      "book": "初中核心（1,929 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "逆袭",
+          "book_id": "junior_high_core",
+          "book": "初中核心（1,929 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 名单贴出来了",
+          "highlight": "分班名单贴出来，林一被分到二班，第一次听见「慢班」这个词",
+          "content": "分班名单是中午贴出来的，贴在公告栏最下面那一格。\n\n林一挤在人群外面，从别人肩膀的缝里看。他 barely reach 到那一行，只看见自己的名字——二班，最后一行。\n\n「二班啊。」有人在后面说，语气像在说天气，「慢班。」\n\n这话听着有点 funny，林一笑不出来。given 这次分班，学校说是「均衡师资」。\n\n林一没回头。他知道说话的是谁。陈叙站在公告栏另一侧，抱着一摞练习册，笑得很有礼貌。\n\n「我 suppose 你早就知道了。」陈叙说，「上学期期末，你差十二分。」\n\n「我知道差多少。」\n\n「那就好。」陈叙把练习册往怀里紧了紧，「二班也挺好，老师讲得慢。」\n\nalarm 铃响了，走廊上的人往教室散。胖子从后面挤过来，一把勾住林一的脖子：「走，二班就二班，反正你也不听讲。」\n\n「我听的。」\n\n「你听，你听还考那样？」\n\n林一没接话。他确实听，只是听的时候脑子会跑。老师在讲语法，他在数窗外的树影什么时候移过第三格。\n\n二班在四楼最东头，教室小，窗户朝着操场。班主任姓方，教数学，进来第一句是：「我知道你们怎么想这个班。」\n\n没人说话。\n\n「我不这么想。」他把粉笔盒放下，「但从今天起，谁想调班，拿分数来说话。」\n\n林一把这句话抄在笔记本第一页。抄完才发觉自己抄得很慢，字也歪，像刚学写字的人。\n\n放学后他留下来擦黑板。陈叙从门口经过，停了一下。\n\n「林一。」\n\n「嗯。」\n\n「你其实不笨。」陈叙说，「你只是 sort of 不想赢。」\n\n林一捏着抹布，没动。等人走了，他才发现自己把黑板擦出了一道很长的白印，从左上角一直划到右下角，像一条不想停下来的线。\n\n回家路上他绕了个远。巷子口那家 local 小卖部还开着，老板娘在收摊。他买了一支笔，五块钱的那种，塑料壳，写着「考试专用」。\n\n「换笔了？」老板娘问。\n\n「旧的没水了。」\n\n「旧的那支你用了三年。」她把零钱推过来，「新的能考好吗？」\n\n「不知道。」\n\n「那就当能。」\n\n林一笑了笑，把笔揣进兜里。走到楼下，他摸到口袋里还有一样东西：一本巴掌大的笔记本，封皮磨得发白，不是他的。\n\n他想不起来什么时候拿的。翻开第一页，上面写着一行字：**二班不慢，慢的是方法。**",
+          "vocab_list": [
+            {
+              "word": "barely",
+              "pos": "adv.",
+              "meaning": "勉强、几乎不能",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "suppose",
+              "pos": "v.",
+              "meaning": "猜想、认为",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "alarm",
+              "pos": "n.",
+              "meaning": "铃声、警报",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "sort",
+              "pos": "n.",
+              "meaning": "种类（sort of：有点）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "reach",
+              "pos": "v.",
+              "meaning": "够到、达到",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "given",
+              "pos": "adj.",
+              "meaning": "给定的（be given：被给予）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "funny",
+              "pos": "adj.",
+              "meaning": "奇怪的、好笑的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "local",
+              "pos": "adj.",
+              "meaning": "本地的（local shop 小卖部）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "笔记最后一页写着「别信第三题」，林一不知道这是提醒还是陷阱。",
+          "story_synopsis": "月考临近，林一按笔记的方法复习，却在考前发现这本笔记可能属于方老师多年前的学生。",
+          "gap_report": "",
+          "source_md": "08_逆袭_慢班的最后一页.md"
+        },
+        {
+          "genre": "逆袭",
+          "book_id": "junior_high_core",
+          "book": "初中核心（1,929 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 别信第三题",
+          "highlight": "旧笔记里的方法让林一第一次摸到门道，最后一页却留着一句警告",
+          "content": "那本笔记没有名字，字迹很旧，蓝色，墨已经淡了。lately 他每天睡前都翻两页。\n\n前半本是错题，抄得很整齐，每道题下面写着三行：错在哪、为什么错、下次怎么防。后半本是「规律」——不是知识点，是出题习惯。\n\n「同一份卷子里，第三题从来不难。」笔记上写着，「难的在第七题，它藏在第四题后面，看着像送分。」\n\n下面还有一行更小的字：先看 data，再看 style。写这本子的人，把每次考试的错题都按出题 style 归了类，哪一类错得多，哪一类就是他的 weak property。\n\n林一把这句抄下来，抄在自己的本子上，抄完盯了很久。\n\n第二天数学课，方老师发了一张小测。林一做到第三题时停住了。他 energy 不够用，昨晚只睡了五个小时。他想起那行字，往后翻了一页，先做第四题，再做第七题，最后才回头补第三题。\n\n交卷时他 barely 写完最后一个数字。铃响，笔掉在地上。\n\n「最后一题你怎么直接跳了？」胖子从后面探过头。\n\n「因为第三题不难。」\n\n「不难你还跳过？」\n\n「不难，但费时间。」\n\n两天后成绩出来，林一七十二分，比上次 rise 了十九分。二班平均六十三。他第一次觉得，二班不是天花板，beyond 二班还有别的地方可以去。方老师念分的时候多看了他一眼，没说话。\n\n放学后他被留在办公室。\n\n「你最近在干什么？」方老师问。\n\n「做题。」\n\n「怎么做的？」\n\n林一犹豫了一下，把笔记掏出来。方老师翻了两页，翻到某一页时停住，抬头看他：「这本子哪来的？」\n\n「口袋里。不知道谁的。」\n\n方老师把本子合上，还给他，动作很慢。「拿着。别丢了。」\n\n「老师，您认识这笔迹吗？」\n\n「不认识。」方老师说，「但写这字的人，很懂题。」\n\n林一点头。他心里有 faith——一种说不清的相信：这本笔记不会害他。\n\n那天晚上，林一把笔记从头抄到尾。抄到最后一页，他停住了。\n\n最后一页只有一行字，写得很用力，几乎划破纸：\n\n**别信第三题。**\n\n林一盯着这五个字，背后有点发凉。他翻开自己那张小测——第三题不难，他做对了。可如果第三题不是「不难」，而是「看起来不难」呢？\n\n他把两张纸并排放在桌上，看了很久，然后拿起那支五块钱的新笔，在笔记最后一页下面写了一行小字：\n\n**为什么？**\n\n写完他合上本子。窗外有人在放烟花，一声一声，像谁在很远的地方敲门。",
+          "vocab_list": [
+            {
+              "word": "data",
+              "pos": "n.",
+              "meaning": "数据",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "style",
+              "pos": "n.",
+              "meaning": "风格、做法",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "energy",
+              "pos": "n.",
+              "meaning": "精力",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "faith",
+              "pos": "n.",
+              "meaning": "信心、信任",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "rise",
+              "pos": "v.",
+              "meaning": "上升",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "beyond",
+              "pos": "prep.",
+              "meaning": "超出",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "lately",
+              "pos": "adv.",
+              "meaning": "最近",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "property",
+              "pos": "n.",
+              "meaning": "属性、特性",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "笔记最后一页写着「别信第三题」，林一不知道这是提醒还是陷阱。",
+          "story_synopsis": "月考临近，林一按笔记的方法复习，却在考前发现这本笔记可能属于方老师多年前的学生。",
+          "gap_report": "",
+          "source_md": "08_逆袭_慢班的最后一页.md"
+        }
+      ]
+    },
+    {
+      "file": "09_重生_回到考试前一晚.md",
+      "genre": "重生",
+      "book_id": "fce_core",
+      "book": "剑桥 FCE 适配（2,954 词）",
+      "structure": "全局埋底反转",
+      "chapters": [
+        {
+          "genre": "重生",
+          "book_id": "fce_core",
+          "book": "剑桥 FCE 适配（2,954 词）",
+          "plot_structure": "全局埋底反转",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 十一点四十七分",
+          "highlight": "沈砚睁眼回到考前那晚，手机上的日期让他手心发凉",
+          "content": "沈砚是被心跳吵醒的。\n\n不是梦里的心跳，是真的——他的 heart 撞得很快，快到耳朵里全是声音。他睁开眼，天花板是宿舍那种白，右边墙上有一块水印，形状像一只鸟。\n\n他坐起来，摸到床头的手机。屏幕亮起：十一点四十七分。\n\n日期是三年前的。\n\n他盯着那行数字，手指有点抖。他记得这一晚——他记得自己在考场里写错了一道大题，记得出分那天在楼道里站了很久，记得后来那两年怎么过的。\n\n现在他又回到了这一晚。窗外什么都没 change，连楼下那只猫都还在同一个位置。\n\n「你还不睡？」下铺翻了个身。\n\n「马上。」\n\n他躺回去，闭上眼睛，worry 像水一样从脚底往上漫。他怕的不是考不过，是 forget 那些错——同样的地方，再错一次。明天八点半进考场，他什么都还没来得及复习。上一次他考了 172，离 B2 差 3 分。\n\n这一次呢？probably 还是那样。\n\n他睁开眼，坐起来，打开台灯。\n\n离天亮还有九小时零十三 minute。书包里有三样东西：准考证、两支笔、一本翻烂了的真题。他把真题翻到中间的写作部分，用铅笔在页边写了一个字：慢。\n\n上一次他写得太快，第一个任务写了四十分钟，第二个任务只剩十五分钟。他知道自己会犯什么错，现在他知道了。\n\n第二天早上他六点起。洗漱、吃早饭、检查证件，每一步都比记忆里慢半拍。室友问他紧不紧张，他说不紧张。\n\n「你上次也这么说。」\n\n「上次是上次。」\n\n出门时他回头看了一眼宿舍。这个房间后来被改成自习室，他再没住过。这一眼他想看得久一点，但时间不等人。\n\n公交车上人很多。他站在后门，看窗外。街角的早点摊还在，卖豆浆的阿姨还在，一切都和记忆里一样，只有他知道接下来会发生什么。\n\n到考场门口七点五十。他排队，验身份，进楼。\n\n上到三楼时他停了一下。走廊尽头有一扇窗，窗台上放着一盆绿萝。上一次考试结束后，他在这扇窗前站了很久，看着楼下的人一个个走出去。\n\n这一次他不想再站在这里。\n\n「同学，让一下。」后面的人说。\n\n他侧身，让人过去。就在那一刻，他看见了林未。\n\n前排那个女生，穿灰色卫衣，抱着一本单词书。上一次考完试，他听说她在考场里出了事，救护车来得很 late，人抬出来时脸是白的。\n\n他记得那一天。他也记得，当时自己只是站在窗边看着，什么都没做。后来消息传过来，那个词他听了很多遍——death，冷冰冰的一个名词，落在一个十九岁的人身上。\n\n这一次，second 机会来了。",
+          "vocab_list": [
+            {
+              "word": "heart",
+              "pos": "n.",
+              "meaning": "心跳、心",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "worry",
+              "pos": "n.",
+              "meaning": "担忧",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "probably",
+              "pos": "adv.",
+              "meaning": "大概、很可能",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "late",
+              "pos": "adv.",
+              "meaning": "迟、晚",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "second",
+              "pos": "adj.",
+              "meaning": "第二次的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "forget",
+              "pos": "v.",
+              "meaning": "忘记",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "change",
+              "pos": "v.",
+              "meaning": "改变",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "minute",
+              "pos": "n.",
+              "meaning": "分钟",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "death",
+              "pos": "n.",
+              "meaning": "死亡",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "他拨通了那个上一世删掉的号码，对面第一句话是「你怎么会有这个号」。",
+          "story_synopsis": "林未醒来后找到他，说那张桌下的纸条，她也见过一次。",
+          "gap_report": "",
+          "source_md": "09_重生_回到考试前一晚.md"
+        },
+        {
+          "genre": "重生",
+          "book_id": "fce_core",
+          "book": "剑桥 FCE 适配（2,954 词）",
+          "plot_structure": "全局埋底反转",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 九点整",
+          "highlight": "开考十分钟，前排女生倒下，沈砚做了上一世没做的事",
+          "content": "考场在五楼，三十个座位，四列。\n\n沈砚坐在第三列第五排。林未就在他前一排。\n\n监考老师念完规则，八点五十五发卷。他 watch 了一下墙上的钟，秒针走得很稳。\n\n九点整，开考。\n\n第一部分是阅读。他按计划做：先看题干，再回原文，不在生词上停。做到第二篇时，他听见前面有轻微的响动。\n\n林未的笔掉了。\n\n她弯腰去捡，起来时扶了一下桌沿。沈砚看见她的手在抖，不是紧张的那种抖。\n\n九点十分，她趴下了。\n\n监考老师走过来，低声问了几句。她没抬头。老师直起身，脸色变了。\n\n「有没有同学是学医的？」\n\n没人应。考场里 everybody 都停笔了。\n\n沈砚举手。\n\n「老师，她可能是低血糖。」他说，「我看她进来时没吃东西。」\n\n「你怎么知道？」\n\n「她手里拿着面包，一直没拆。」\n\n老师愣了一下，转身去叫巡考。走廊里响起脚步声，有人打电话，说考场有人晕倒，需要 doctor。\n\n沈砚低头继续做题。他知道自己不该分心，但他也知道，上一世没有这一步。\n\n十分钟后，医生来了。担架推进来，又推出去。林未被抬走时眼睛是睁着的，看见了他。\n\n他点了点头。\n\n考试继续。他抬头看钟，九点二十五。写作还有一小时零五分钟。\n\n他按前一天晚上写的那个字来：慢。第一个任务写二十分钟，第二个任务写四十分钟。每写完一段，他数一遍字数，exactly 到区间中值才往下写。\n\n写到一半，他感觉脚底下有东西。低头看，是一张折起来的纸，在桌子 under 的地方。他捡起来，展开。\n\n纸上是一行打印的字：**第三题的答案，在第四篇第二段。**\n\n沈砚的手停住了。他抬头看四周，没有人看他。监考老师在讲台边站着，正在看窗外。\n\n他把纸折好，放进笔袋。\n\n他知道这张纸不是给他的。上一个坐这个位子的人，或者下一个，会需要它。但现在是他在这个位子上。\n\n最后二十分钟，他检查了一遍答题卡，确认没有漏涂。铃响时他放下笔，手心全是汗。\n\n出考场时，走廊里有人在哭。他知道这些事还会 happen，只是这一次，他提前了一步。有人说这次阅读 crazy 难，有人说听力第二篇根本跟不上。\n\n沈砚没说话。他走到三楼那扇窗前，站了一会儿。\n\n楼下，救护车还停着。\n\n他拿出手机，翻到通讯录，找到一个从没拨过的号码。那是上一世他存下又删掉的号码。\n\n他按下拨号键。",
+          "vocab_list": [
+            {
+              "word": "watch",
+              "pos": "v.",
+              "meaning": "注视、看",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "everybody",
+              "pos": "pron.",
+              "meaning": "每个人",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "doctor",
+              "pos": "n.",
+              "meaning": "医生",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "exactly",
+              "pos": "adv.",
+              "meaning": "正好、精确地",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "under",
+              "pos": "prep.",
+              "meaning": "在……下面",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "crazy",
+              "pos": "adj.",
+              "meaning": "疯狂的、离谱的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "happen",
+              "pos": "v.",
+              "meaning": "发生",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "他拨通了那个上一世删掉的号码，对面第一句话是「你怎么会有这个号」。",
+          "story_synopsis": "林未醒来后找到他，说那张桌下的纸条，她也见过一次。",
+          "gap_report": "",
+          "source_md": "09_重生_回到考试前一晚.md"
+        }
+      ]
+    },
+    {
+      "file": "10_悬疑_十三号考场的空白卷.md",
+      "genre": "悬疑",
+      "book_id": "lilinji_97ac867933839f29",
+      "book": "2016 雅思词汇胜经（6,803 词）",
+      "structure": "多层连环反转",
+      "chapters": [
+        {
+          "genre": "悬疑",
+          "book_id": "lilinji_97ac867933839f29",
+          "book": "2016 雅思词汇胜经（6,803 词）",
+          "plot_structure": "多层连环反转",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 一张空白答题卡",
+          "highlight": "收卷时多出一张全空白答题卡，座位号却对应一个空位",
+          "content": "周六上午，雅思笔试。\n\n顾清在十三号考场做助理，负责核对证件、发卷、收卷。这个考点主要 cater for 纸笔考生，今年也开了一个机考小间。这个考场三十个座位，实到二十九人，七号座空着。多数是本城 resident，坐地铁来，考完就回。\n\n空位是允许的，缺考而已。她在名单上画了一道。\n\n上午的时间看上去很 ample，但真正能查的窗口只有两小时。考试从九点开始，十一点五十收卷。收卷时她按座位顺序走，一列一列收，收到第七列时，手上多了一张答题卡。\n\n全空白。姓名栏填了，考号填了，其余一个字都没有。\n\n她翻到正面看座位号：七号。\n\n「七号没人。」老周说。\n\n「卡在这儿。」\n\n老周走过来看了一眼，眉头皱起来：「是不是有人拿错了？」\n\n「拿错也得有卡。」顾清把卡对着光看了看，「这张卡是真的，有防伪码。」\n\n她把卡放进回收袋，没声张。她手上的 information 太少：一个空位、一张卡、一个穿马甲的人。收完卷，考生散了，她才去监控室。\n\n监控能 detect 到走廊里每一个进出的人。她把时间调到八点四十到九点十分，一帧一帧看。\n\n七号座确实没人坐。但八点五十二分，有个人在七号桌前停了两秒，手在桌面上放了一下，然后走开。\n\n那人穿着考务马甲。\n\n「这是谁？」她问保安。\n\n「不知道，马甲都一样的。」\n\n顾清把画面放大，截了图。她需要 confirm 一件事：这个人是不是在名单上。\n\n考务名单在洪主任那里。她去找他，洪主任正在办公室泡茶，听完她的话，先笑了。\n\n「小顾，你想多了。」他把茶推过来，「缺考的卡，我们统一作废，不用查。」\n\n「可是有人在他桌上放了东西。」\n\n「放什么？」\n\n「看不清。」\n\n洪主任把杯子放下，语气还是很温和：「今天下午还有一场，你先去准备。这件事我来处理。」\n\n顾清没走。她站在门口，说了一句：「主任，我想看今天的考务签到表。」\n\n洪主任看了她三秒，从抽屉里拿出一张纸。\n\n表上有十一个名字。她一个一个对，对到最后一个，停住了。\n\n第十一个名字后面没有签到时间。\n\n「这个人没来？」\n\n「来了，可能忘了签。」\n\n「他负责哪个考场？」\n\n「十三号。」\n\n顾清抬起头。十三号是她的考场。\n\n下午那场考试，气氛不太一样。巡考来了两次，inspection 比平时细，连考生的水瓶都要检查。\n\n顾清站在讲台边，把整个考场看了一遍。她忽然觉得这考场并不像看上去那么 secure——门有两扇，监控有死角，人有一半是临时雇的。她注意到三件事：七号座的桌面比别的桌子干净；靠窗第二排那个考生的 behavior 有点怪，一直在看表；最后一排的女生，笔袋上挂着一枚很旧的钥匙扣。\n\n考完收卷，她在七号桌的抽屉里摸到一张纸。\n\n纸上是手写的一段英文，字很小，写得很密。她认得这种字——起笔重，收笔轻，横画末尾有一个习惯性的上挑。\n\n她见过这种字。三年前，她在鉴定室做学徒时，见过一模一样的。\n\n写这字的人，是她的师父。",
+          "vocab_list": [
+            {
+              "word": "detect",
+              "pos": "v.",
+              "meaning": "察觉、探测到",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "confirm",
+              "pos": "v.",
+              "meaning": "确认",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "inspection",
+              "pos": "n.",
+              "meaning": "检查、巡查",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "behavior",
+              "pos": "n.",
+              "meaning": "行为、举止",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "resident",
+              "pos": "n.",
+              "meaning": "居民（指本城考生）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "ample",
+              "pos": "adj.",
+              "meaning": "充足的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "information",
+              "pos": "n.",
+              "meaning": "信息",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "secure",
+              "pos": "adj.",
+              "meaning": "安全的、严密的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "cater for",
+              "pos": "phr.",
+              "meaning": "为……提供服务",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "师父承认那张纸是他留的，并说「你明天不该在十三号」。",
+          "story_synopsis": "顾清被调去做机动，却因此在另一间考场看见了那个姓宋的人。",
+          "gap_report": "",
+          "source_md": "10_悬疑_十三号考场的空白卷.md"
+        },
+        {
+          "genre": "悬疑",
+          "book_id": "lilinji_97ac867933839f29",
+          "book": "2016 雅思词汇胜经（6,803 词）",
+          "plot_structure": "多层连环反转",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 柱子后面",
+          "highlight": "她发现监控死角在柱子后，而那个「没签到」的人一直在场",
+          "content": "鉴定室三年前解散，师父退休，回了老家。\n\n顾清把那张纸折好，放进内袋。她没有立刻上报，先去了监控室，要求调下午那场的全部录像。\n\n保安不太愿意：「要主任签字。」\n\n「那我等他签。」\n\n她在大厅坐了四十分钟。洪主任来的时候，脸上还是那种周到的笑。\n\n「还没走？」\n\n「主任，我想看下午的录像。」\n\n「看出了什么？」\n\n「七号桌的抽屉里，多了一张纸。」\n\n洪主任的笑淡了一点。他拿出手机，走到一边说了几句话，回来时点头：「看吧。我陪你。」\n\n录像从两点开始放。她盯着 screen，一帧一帧往前推。两点十七分，有个穿马甲的人从后门进来，沿着墙走，走到一根 pillar 后面，停住了。\n\n那根柱子正好挡住摄像头。\n\n「这里看不到。」保安说。\n\n「看不到多久？」\n\n「四分钟。」\n\n四分钟足够放一张纸。\n\n顾清把画面倒回去，看那个人进门前的一秒。他的鞋是深色的，鞋跟有一道很浅的白痕。\n\n她想起上午那个「忘了签到」的人。签到表上没有他的时间，但考务室门口的监控应该有。\n\n她要求调那段。洪主任这次没拦，只是站在她身后，很近。\n\n画面里，八点三十五分，一个人走进考务室，领了马甲，出来时手里多了一个信封。\n\n脸很清楚。\n\n「这是谁？」顾清问。\n\n洪主任沉默了一会儿：「外聘的。姓宋。」\n\n「他今天在哪个考场？」\n\n「十三号。」\n\n「他一直在？」\n\n「应该一直在。」\n\n顾清忽然觉得脚下有点 sink 的感觉，像踩在一块不实的地板上。她 stress 得指尖发麻——如果这个人一直在十三号，那她收卷时、发卷时、甚至站在讲台边时，他都可能在她身后。\n\n她把两段录像都拷了出来，又去了一趟十三号考场。\n\n教室里空着，桌椅归位。她走到那根 pillar 后面，蹲下去看地面。\n\n地砖缝里有一小片白色碎屑，很像 porcelain。她用手指捻了一下，硬，细，不是粉笔。\n\n窗外的天忽然暗了。一道 lightning 划过，把整间教室照得发白。\n\n她站起来，看见后门上贴着一张新的排班表。表上，明天十三号的助理换了人，他们 nominate 了另一个人顶她。\n\n她的名字被挪到了「机动」。\n\n顾清把排班表撕下来，折好，和那张纸放在一起。然后她拿出手机，翻出一个号码，那是师父老家的座机。\n\n响了七声，有人接。\n\n「喂？」\n\n「师父，是我，顾清。」\n\n那边静了两秒。\n\n「我知道你会打来。」老人说，「那张纸，是我留的。你 recognition 出我的字了吧。」",
+          "vocab_list": [
+            {
+              "word": "pillar",
+              "pos": "n.",
+              "meaning": "柱子",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "sink",
+              "pos": "v.",
+              "meaning": "下沉",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "stress",
+              "pos": "n.",
+              "meaning": "压力",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "porcelain",
+              "pos": "n.",
+              "meaning": "瓷器",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "lightning",
+              "pos": "n.",
+              "meaning": "闪电",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "recognition",
+              "pos": "n.",
+              "meaning": "认出、识别",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "nominate",
+              "pos": "v.",
+              "meaning": "提名、指派",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "师父承认那张纸是他留的，并说「你明天不该在十三号」。",
+          "story_synopsis": "顾清被调去做机动，却因此在另一间考场看见了那个姓宋的人。",
+          "gap_report": "",
+          "source_md": "10_悬疑_十三号考场的空白卷.md"
+        }
+      ]
+    },
+    {
+      "file": "11_豪门_第三顺位.md",
+      "genre": "豪门",
+      "book_id": "highfreq_3000",
+      "book": "常用 3000 词（2,617 词）",
+      "structure": "常规连载",
+      "chapters": [
+        {
+          "genre": "豪门",
+          "book_id": "highfreq_3000",
+          "book": "常用 3000 词（2,617 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 1,
+          "chapter_title": "第1章 宣读",
+          "highlight": "律师念到第三顺位时，满屋子的掌声停了一拍",
+          "content": "律师事务所在二十八楼，会议室很大，长桌坐了十几个人。\n\n陆昭坐在最末一位。他穿的西装是前天买的，袖口还带着折痕。\n\n他不该在这里。三个月前他还在城郊的仓库里给旧机床贴标，接到一个电话，说陆家的老爷子要做亲子鉴定。鉴定做完，他被写进了族谱。\n\n今天宣读遗嘱。\n\n律师把文件翻开，先念了一段套话，然后念到股权分配。\n\n「陆氏控股，stock 百分之三十二，由长房陆承宇继承。」\n\n桌边有人点头。陆承宇坐着没动，手指在桌面上轻轻敲了两下。\n\n「百分之十八，由二房陆明远继承。」\n\n「百分之九，设立家族信托。」\n\n律师停了一下，翻过一页。\n\n「余下百分之五，由陆昭继承，列为第三顺位。」\n\n会议室安静了两秒。然后有人鼓掌，applause 很整齐，像排练过。陆昭抬头，看见二房的太太在笑，笑得很客气。\n\n「恭喜。」她说，「弟弟回来了，家里就完整了。」\n\n陆昭点了点头。他不知道该说什么。他手里那份文件还没翻到第二页，手心已经出汗。\n\n散会后是家宴。\n\n餐厅在楼下，一整层，水晶灯低得几乎碰到头。陆昭被安排在长桌的中段，两边都是他叫不出名字的人。\n\n「喝一点？」有人给他倒酒，「家里的规矩，第一次上桌要喝三杯。」\n\n「我不太能喝 alcohol。」\n\n「这不算 excuse。」对方把杯子往他面前一推，「在这儿，不喝就是不给面子。」\n\n「那就一杯。」\n\n他端起杯子，抿了一口。酒很烈，从喉咙一路烧下去。他听见有人在旁边低声笑，笑完又换上一副关心的脸。\n\n「听说你以前做设备生意？」陆承宇在长桌另一头开口，声音不大，但所有人都停下来听。\n\n「二手设备。」\n\n「那也算 industry。」陆承宇切着盘里的肉，「不过跟我们做的不是一回事。我们做的是资本，你做的是搬货。」\n\n桌上有人笑。\n\n「承宇。」吴伯在旁边咳了一声。\n\n「我说错了吗？」陆承宇抬眼，「我没有看不起的意思。搬货也是本事，只是 taste 不一样。」\n\n陆昭把叉子放下。\n\n「陆总，」他说，「您说得对，我搬货。我搬的第一台机床，是您厂里淘汰的。二手的，带伤，我修了四十天才转手。」\n\n「所以呢？」\n\n「所以我知道那台机器值多少，也知道您当年是亏着卖的。」他停了停，「这些事，账上不会写。」\n\n桌上安静下来。有人低头喝水，有人看手机。\n\n陆昭知道自己说错了话。past 的事翻出来，在这样的场合，本身就是一种错。though 他并不后悔。\n\n「有意思。」陆承宇笑了一下，笑意没到眼睛，「你倒是不 embarrassed。」\n\n「我只是不习惯装。」\n\n「装？」陆承宇把刀叉并在一起，「在这个家里，装是礼貌。慢慢学。」\n\n饭吃到一半，陆昭起身去洗手间。走廊很长，墙上挂着一排旧照片，都是黑白的。\n\n他站在一张照片前看。照片里是个年轻人，站在工厂门口，身后是一排刚装好的机器。\n\n「那是老爷子二十五岁。」吴伯不知什么时候站在他身边。\n\n「跟我一样大。」\n\n「对。」吴伯说，「他那时候也被人叫『外面的孩子』。」\n\n陆昭转过头。\n\n「您什么意思？」\n\n「没什么意思。」吴伯往前走了两步，又停下，「第三顺位，不是最小的意思。老爷子写这一条的时候，跟我说过一句话。」\n\n「什么话？」\n\n「他说，前两位要是撑不住，第三位得上。」",
+          "vocab_list": [
+            {
+              "word": "alcohol",
+              "pos": "n.",
+              "meaning": "酒、酒精",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "stock",
+              "pos": "n.",
+              "meaning": "股份、股权",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "applause",
+              "pos": "n.",
+              "meaning": "掌声",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "taste",
+              "pos": "n.",
+              "meaning": "品味、格调",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "embarrassed",
+              "pos": "adj.",
+              "meaning": "尴尬的、难为情的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "excuse",
+              "pos": "n.",
+              "meaning": "借口",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "past",
+              "pos": "n.",
+              "meaning": "过去、往事",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "though",
+              "pos": "adv.",
+              "meaning": "不过、然而",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "吴伯说老爷子需要一个「敢念数字的人」，但没说他准备让这个人付出什么。",
+          "story_synopsis": "重组案被搁置，陆承宇转而从陆昭的旧生意下手，一封举报信送到了税务所。",
+          "gap_report": "",
+          "source_md": "11_豪门_第三顺位.md"
+        },
+        {
+          "genre": "豪门",
+          "book_id": "highfreq_3000",
+          "book": "常用 3000 词（2,617 词）",
+          "plot_structure": "常规连载",
+          "density_tier": 1,
+          "chapter_num": 2,
+          "chapter_title": "第2章 生日宴",
+          "highlight": "陆承宇在生日宴上宣布重组，陆昭当场拿出了另一份数字",
+          "content": "老爷子的 birthday 宴办在郊区老宅，来的都是族里的人。\n\n陆昭到得早。他在院子里站了一会儿，看见花房的门开着，里面摆着一排兰花，标签上写着年份和名字。\n\n「这些是老爷子种的。」吴伯递给他一杯茶，「每年生日，他都要看一遍。」\n\n「他今年看不了。」\n\n「所以今天这顿饭，是给别人看的。」\n\n陆昭明白了。他端着茶，看院子里的人：穿西装的、戴表的、互相递名片的。没有一个人是来给老爷子过生日的。\n\n开席前，陆承宇站起来，说要讲两句。\n\n「爷爷身体不好，家里的事，我先担一部分。」他把杯子举起来，「第一件事，集团要重组。三个厂，两个亏，我打算把亏损的砍掉。」\n\n有人鼓掌。这次是真的，稀稀拉拉但有力。\n\n这顿饭很 boring，直到陆承宇站起来。\n\n「哪两个厂？」陆昭问。\n\n所有人都看过来。陆承宇脸上的笑没变：「城南的老厂，和东边的装配厂。」\n\n「城南那个厂，去年是赚的。」\n\n「账面上是亏的。」\n\n「账面上亏损，是因为集团内部按高价结算。」陆昭从口袋里拿出一张纸，「这是我按市场价重算的：城南厂去年毛利 11 percent，装配厂 4 percent。真正亏的只有装配厂。」\n\n「你这数据哪来的？」\n\n「您上个季度给供应商的对账单，」陆昭说，「我搬货搬了五年，这些厂我都送过东西。」\n\n陆承宇的笑终于收了。他脸色的 color 一点点沉下去，像水结冰。\n\n「陆昭，」他说，「今天是爷爷生日。」\n\n「我知道。」陆昭把纸放在桌上，「所以我没在会上说。我现在说，是因为您要砍的那个厂，里面有一千二百个人。」\n\n桌上没有人动筷子。花房那边的兰花开得很好，风一吹，香气往这边飘。\n\n「一千二百个人，」陆承宇慢慢开口，「不是理由。生意就是生意。」\n\n「对。」陆昭点头，「所以我把数字摆出来。您要砍，砍得对，我不拦。但您不能用错账去砍。」\n\n「你在教我做事？」他往前走了一步，directly 站到陆昭面前，像头 bull 顶过来。\n\n「我在把话说清楚。」陆昭看着他，「这个家里，装是礼貌。但账不能装。」\n\n陆承宇站起来，椅子在地上划了一声。他 grab 住桌沿，走到陆昭身边，声音压得很低。\n\n「你以为你抓住了什么？」\n\n「我抓住了您没算过的东西。」\n\n「那你最好算得准。」陆承宇拍了拍他的肩，转身走了。\n\n院子里的人陆续散了。陆昭原本以为会有人来劝，结果正好 opposite——没有一个人过来。陆昭一个人坐在长桌边，桌上的菜几乎没动。\n\n吴伯过来收盘子。\n\n「你今天得罪了半个家族。」\n\n「我知道。」\n\n「后悔吗？」\n\n陆昭看着那张纸，纸角被酒浸了一片。\n\n「不后悔。」他说，「我只是不知道，老爷子为什么把我写进来。」\n\n吴伯停下动作。\n\n「因为他需要一个人，」老人说，「敢在饭桌上把数字念出来。」",
+          "vocab_list": [
+            {
+              "word": "percent",
+              "pos": "n.",
+              "meaning": "百分比",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "opposite",
+              "pos": "adj.",
+              "meaning": "相反的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "boring",
+              "pos": "adj.",
+              "meaning": "无聊的",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "grab",
+              "pos": "v.",
+              "meaning": "抓住",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "bull",
+              "pos": "n.",
+              "meaning": "公牛（引申为强硬手段）",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "birthday",
+              "pos": "n.",
+              "meaning": "生日",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "directly",
+              "pos": "adv.",
+              "meaning": "直接地",
+              "chapter_count": 1,
+              "exposure_count": 1
+            },
+            {
+              "word": "color",
+              "pos": "n.",
+              "meaning": "颜色、色彩",
+              "chapter_count": 1,
+              "exposure_count": 1
+            }
+          ],
+          "cliffhanger": "吴伯说老爷子需要一个「敢念数字的人」，但没说他准备让这个人付出什么。",
+          "story_synopsis": "重组案被搁置，陆承宇转而从陆昭的旧生意下手，一封举报信送到了税务所。",
+          "gap_report": "",
+          "source_md": "11_豪门_第三顺位.md"
+        }
+      ]
+    }
+  ]
+}
