@@ -15,8 +15,25 @@ function Stop-PortListeners([int[]]$Ports) {
   }
 }
 
-Write-Host 'Stopping LiveTalking (:8010) and LiveKit agent (:8081)...'
-Stop-PortListeners @(8010, 8081)
+Write-Host 'Stopping LiveTalking (:8010) and LiveKit (:8081 / :7880)...'
+Stop-PortListeners @(8010, 8081, 7880, 7881)
+
+# Scheduled tasks often keep LiveKit Agent alive
+$tasks = @(
+  'LiveKit Agent',
+  'LiveKitAgent',
+  'AcquireEnglish LiveKit',
+  'AcquireEnglish-LiveTalking',
+  'LiveTalking'
+)
+foreach ($name in $tasks) {
+  $t = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+  if ($t) {
+    Write-Host "Disabling scheduled task: $name"
+    Disable-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue | Out-Null
+    Stop-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue | Out-Null
+  }
+}
 
 # Common process name hints
 Get-Process | Where-Object {
@@ -25,6 +42,12 @@ Get-Process | Where-Object {
   Write-Host "Stopping process $($_.ProcessName) PID $($_.Id)"
   Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
 }
+
+Start-Sleep -Seconds 1
+Write-Host ''
+Write-Host 'Listening check (should be empty for 8010/8081):'
+Get-NetTCPConnection -LocalPort 8010,8081,7880 -State Listen -ErrorAction SilentlyContinue |
+  Format-Table LocalPort, OwningProcess -AutoSize
 
 Write-Host ''
 Write-Host 'nvidia-smi after cleanup:'

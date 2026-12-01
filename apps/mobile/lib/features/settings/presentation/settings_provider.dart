@@ -112,7 +112,6 @@ const List<String> localWhisperModelOptions = <String>[
 ];
 const List<String> oralCoachBackendOptions = <String>[
   '视频陪练管线',
-  'LiveTalking',
   '本地 TTS',
 ];
 
@@ -777,11 +776,12 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       if (!coerced.cartoonDigitalHuman) {
         coerced = coerced.copyWith(cartoonDigitalHuman: true);
       }
-      // Oral coach is hold-to-talk; drop the old prod LiveKit default so the
-      // app no longer advertises full-duplex for the digital-human tab.
-      const String legacyDefaultLiveKit =
-          'wss://acquireenglish-e5la1koz.livekit.cloud';
-      if (coerced.liveKitUrl.trim() == legacyDefaultLiveKit) {
+      // Drop LiveTalking / LiveKit: digital human is avatar + voice only.
+      if (coerced.oralCoachBackend == 'LiveTalking' ||
+          !oralCoachBackendOptions.contains(coerced.oralCoachBackend)) {
+        coerced = coerced.copyWith(oralCoachBackend: '本地 TTS');
+      }
+      if (coerced.liveKitUrl.trim().isNotEmpty) {
         coerced = coerced.copyWith(liveKitUrl: '');
       }
       // Digital-human URL: empty → public HTTPS; migrate Tailscale / LAN saves.

@@ -513,9 +513,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _SelectRow(
                 title: '陪练引擎',
                 description:
-                    '视频陪练管线=主题对话 + 本地卡通 atlas 口型（默认）；'
-                    '默认「本地 TTS」= 头像+语音；LiveTalking 真人唇形占 5060 Ti，未默认开启；'
-                    '本地 TTS=仅语音。对话仍是按住说话（半双工）。',
+                    '本地 TTS=头像+语音（推荐，不占 5060 Ti 动态人像）；'
+                    '视频陪练管线=主题对话 + 本地卡通口型。'
+                    '已去掉 LiveTalking / LiveKit。对话为按住说话（半双工）。',
                 value: oralCoachBackendOptions.contains(settings.oralCoachBackend)
                     ? settings.oralCoachBackend
                     : '本地 TTS',
@@ -543,45 +543,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         .setOralCoachPipelineUrl(value);
                   },
                 ),
-              if (settings.oralCoachBackend == '视频陪练管线' ||
-                  settings.oralCoachBackend == 'LiveTalking')
-                _InputRow(
-                  title: 'LiveTalking / 数字人地址',
-                  description:
-                      '虚拟外教画面（WebRTC）。手机走公网 HTTPS：'
-                      '$defaultLiveTalkingUrlPublic（无需 Tailscale；'
-                      '信令走 HTTPS，媒体走 ECS TURN）。'
-                      '留空则自动使用该地址。',
-                  value: settings.oralCoachServerUrl,
-                  hintText: defaultLiveTalkingUrlPublic,
-                  onChanged: (String value) {
-                    ref
-                        .read(learningSettingsProvider.notifier)
-                        .setOralCoachServerUrl(value);
-                  },
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: Text(
+                  'LiveTalking / LiveKit 已下线：数字人只用静态/卡通头像 + 语音，按住麦克风单工。',
+                  style: TextStyle(fontSize: 13, height: 1.4),
                 ),
-              if (digitalHumanFullDuplexEnabled)
-                _InputRow(
-                  title: 'LiveKit 房间地址（可选）',
-                  description:
-                      '仅在开启全双工实验时使用。数字人会话默认仍是按住麦克风（单工）。'
-                      '例如 wss://xxx.livekit.cloud。留空即可。',
-                  value: settings.liveKitUrl,
-                  hintText: '留空（推荐）',
-                  onChanged: (String value) {
-                    ref
-                        .read(learningSettingsProvider.notifier)
-                        .setLiveKitUrl(value);
-                  },
-                )
-              else
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: Text(
-                    '数字人会话当前为按住麦克风单工；全双工入口已关闭。',
-                    style: TextStyle(fontSize: 13, height: 1.4),
-                  ),
-                ),
+              ),
             ],
           ),
           SizedBox(height: compact ? 20 : 24),
