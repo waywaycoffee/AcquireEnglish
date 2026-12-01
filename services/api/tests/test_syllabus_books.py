@@ -17,24 +17,24 @@ def test_catalog_lists_packaged_books():
     assert "pep3_start_band" in ids
     assert "curriculum_k12" in ids
     assert "gaokao_core" in ids
-    assert "foundation_ipa_48" in ids
     assert "chunks_conversational_1000" in ids
 
 
 def test_catalog_filters_by_kind():
     words = sb.build_catalog(kind="word", refresh=True)
     assert all(item["kind"] == "word" for item in words["items"])
-    foundation = sb.build_catalog(kind="foundation", refresh=True)
-    assert all(item["kind"] == "foundation" for item in foundation["items"])
-    assert foundation["count"] >= 5
+    # 2026-12 拼读（foundation）词书已全量下架，改以 pattern 验证 kind 过滤
+    pattern = sb.build_catalog(kind="pattern", refresh=True)
+    assert all(item["kind"] == "pattern" for item in pattern["items"])
+    assert pattern["count"] >= 1
 
 
 def test_load_book_json():
-    payload = sb.load_book_json("foundation_ipa_48")
-    assert payload["id"] == "foundation_ipa_48"
+    payload = sb.load_book_json("highfreq_2000")
+    assert payload["id"] == "highfreq_2000"
     assert isinstance(payload.get("words"), list)
     assert len(payload["words"]) > 0
-    assert sb.book_path("foundation_ipa_48").is_file()
+    assert sb.book_path("highfreq_2000").is_file()
     assert isinstance(sb.syllabus_data_root(), Path)
 
 
