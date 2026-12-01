@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../onboarding/presentation/feature_tour_keys.dart';
+import '../../shared/presentation/app_brand_mark.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'navigation_destination.dart';
 
@@ -35,30 +36,9 @@ class AppNavRail extends StatelessWidget {
         child: Column(
           children: <Widget>[
             SizedBox(height: topInset + 10),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(
-                children: <Widget>[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      'assets/img/app_icon.png',
-                      width: 32,
-                      height: 32,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '爱快',
-                    style: TextStyle(
-                      color: AppDesignTokens.brandTeal,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
+            const Padding(
+              padding: EdgeInsets.only(bottom: 10),
+              child: AppBrandMark(compact: true),
             ),
             Expanded(
               child: ListView.builder(

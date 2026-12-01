@@ -7,6 +7,7 @@ import '../../../growth/presentation/growth_provider.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
 import '../../data/daily_english_service.dart';
 import '../../data/word_pronunciation_service.dart';
+import '../app_brand_mark.dart';
 import 'app_design_tokens.dart';
 
 class PadSidebar extends ConsumerStatefulWidget {
@@ -148,47 +149,8 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
                   compact ? 18 : 24,
                   14,
                 ),
-                child: Row(
-                  children: <Widget>[
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.skyLight,
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(compact ? 16 : 18),
-                        ),
-                        boxShadow: AppDesignTokens.toyCardShadow,
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(compact ? 16 : 18),
-                        ),
-                        child: SizedBox(
-                          width: compact ? 44 : 50,
-                          height: compact ? 44 : 50,
-                          child: Image.asset(
-                            'assets/img/app_icon.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: compact ? 10 : 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            '爱快英语',
-                            style: TextStyle(
-                              fontSize: compact ? 16 : 18,
-                              fontWeight: FontWeight.w900,
-                              color: AppDesignTokens.brandGreenDark,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                child: AppBrandMark(
+                  iconSize: compact ? 44 : 50,
                 ),
               ),
               Expanded(
