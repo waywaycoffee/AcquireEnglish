@@ -94,6 +94,7 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
 
   late final List<int> _blankIndexes = _selectBlankIndexes();
   late final List<String> _syllables = _buildSyllables();
+  late final List<String> _syllableSpeak = _buildSyllableSpeak();
   late final List<int> _blankSyllable = _mapBlanksToSyllables();
 
   List<int> _selectBlankIndexes() {
@@ -126,7 +127,8 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
   List<String> _buildSyllables() {
     final String letters =
         widget.word.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
-    final List<String> raw = splitEnglishSyllables(widget.word);
+    final SyllabifyResult result = syllabifyEnglish(widget.word);
+    final List<String> raw = result.syllables;
     final int total = raw.fold<int>(
       0,
       (int sum, String s) => sum + s.replaceAll(RegExp(r'[^a-z]'), '').length,
@@ -137,6 +139,26 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
     return <String>[
       for (final String s in raw) s.replaceAll(RegExp(r'[^a-z]'), ''),
     ];
+  }
+
+  List<String> _buildSyllableSpeak() {
+    final SyllabifyResult result = syllabifyEnglish(widget.word);
+    if (result.speakTexts.length == _syllables.length) {
+      return result.speakTexts;
+    }
+    return <String>[
+      for (final String s in _syllables) phonicsSpeakText(s),
+    ];
+  }
+
+  String _speakForm(String syllableOrWord) {
+    final String key = syllableOrWord.toLowerCase();
+    for (int i = 0; i < _syllables.length; i++) {
+      if (_syllables[i] == key) {
+        return i < _syllableSpeak.length ? _syllableSpeak[i] : syllableOrWord;
+      }
+    }
+    return syllableOrWord;
   }
 
   List<int> _mapBlanksToSyllables() {
@@ -194,10 +216,11 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
 
   Future<void> _speak(String text) async {
     if (_disposed || text.trim().isEmpty) return;
+    final String utterance = _speakForm(text);
     final Future<void> Function(String text)? speaker = widget.onSpeakSegment;
     try {
       if (speaker != null) {
-        await speaker(text);
+        await speaker(utterance);
       } else {
         widget.onListen?.call();
       }

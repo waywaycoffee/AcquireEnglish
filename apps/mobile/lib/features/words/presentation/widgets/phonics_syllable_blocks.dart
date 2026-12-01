@@ -361,7 +361,9 @@ class _PhonicsCoachPanelState extends State<PhonicsCoachPanel> {
     if (steps.isEmpty) return;
     setState(() => _busy = true);
     try {
-      await widget.onSpeak(steps[_step.clamp(0, steps.length - 1)].text);
+      await widget.onSpeak(
+        steps[_step.clamp(0, steps.length - 1)].speakText,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -376,7 +378,7 @@ class _PhonicsCoachPanelState extends State<PhonicsCoachPanel> {
       for (int i = 0; i < steps.length; i++) {
         if (!mounted) return;
         setState(() => _step = i);
-        await widget.onSpeak(steps[i].text);
+        await widget.onSpeak(steps[i].speakText);
         await Future<void>.delayed(const Duration(milliseconds: 280));
       }
     } finally {
@@ -434,7 +436,7 @@ class _PhonicsCoachPanelState extends State<PhonicsCoachPanel> {
             surfaceBrightness: panelBrightness,
             onSegmentTap: (PhonicsSegment seg) {
               if (_busy || widget.speaking) return;
-              widget.onSpeak(seg.text);
+              widget.onSpeak(phonicsSpeakText(seg.text));
             },
           ),
           const SizedBox(height: 10),

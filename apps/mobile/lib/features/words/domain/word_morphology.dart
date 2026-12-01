@@ -1,5 +1,18 @@
 /// Local morphology helpers: syllable/phonics blocks, roots/affixes, etymology hints.
 
+import 'english_syllabify.dart';
+
+export 'english_syllabify.dart'
+    show
+        SyllabifyResult,
+        SyllableUnit,
+        phonicsSpeakText,
+        syllabifyEnglish,
+        splitEnglishSyllables,
+        syllableType,
+        cleanEnglishWord,
+        englishIsVowelAt;
+
 class PhonicsSegment {
   const PhonicsSegment({
     required this.text,
@@ -48,48 +61,6 @@ const List<int> kPhonicsPalette = <int>[
   0xFFE0E7FF, // indigo
   0xFFFFEDD5, // orange
 ];
-
-/// Split an English word into syllable-ish chunks for colored blocks.
-List<String> splitEnglishSyllables(String raw) {
-  final String word = raw.trim().toLowerCase().replaceAll(RegExp(r"[^a-z']"), '');
-  if (word.isEmpty) {
-    return const <String>[];
-  }
-  if (word.length <= 3) {
-    return <String>[word];
-  }
-
-  // Prefer vowel-group boundaries: ba-na-na, teach-er, won-der-ful.
-  final List<int> vowelStarts = <int>[];
-  for (int i = 0; i < word.length; i++) {
-    if (_isVowel(word[i], prev: i > 0 ? word[i - 1] : null)) {
-      if (i == 0 || !_isVowel(word[i - 1], prev: i > 1 ? word[i - 2] : null)) {
-        vowelStarts.add(i);
-      }
-    }
-  }
-  if (vowelStarts.length <= 1) {
-    return <String>[word];
-  }
-
-  final List<String> parts = <String>[];
-  int start = 0;
-  for (int v = 1; v < vowelStarts.length; v++) {
-    final int vowelIndex = vowelStarts[v];
-    // Keep at least one consonant with the next syllable when possible (CVC-CV).
-    int cut = vowelIndex;
-    if (cut - 1 > start && !_isVowel(word[cut - 1], prev: word[cut - 2])) {
-      cut = vowelIndex - 1;
-    }
-    if (cut <= start) {
-      continue;
-    }
-    parts.add(word.substring(start, cut));
-    start = cut;
-  }
-  parts.add(word.substring(start));
-  return parts.where((String p) => p.isNotEmpty).toList(growable: false);
-}
 
 List<PhonicsSegment> buildPhonicsSegments(String raw) {
   final List<String> syllables = splitEnglishSyllables(raw);
@@ -249,9 +220,14 @@ class PhonicsGuideStep {
     required this.text,
     required this.labelCn,
     required this.isWholeWord,
-  });
+    String? speakText,
+  }) : speakText = speakText ?? text;
 
+  /// Display orthography for the step.
   final String text;
+
+  /// TTS utterance (may be a respelling of [text]).
+  final String speakText;
   final String labelCn;
   final bool isWholeWord;
 }
@@ -259,23 +235,26 @@ class PhonicsGuideStep {
 List<PhonicsGuideStep> buildPhonicsGuideSteps(String raw) {
   final String word = raw.trim();
   if (word.isEmpty) return const <PhonicsGuideStep>[];
-  final List<String> syllables = splitEnglishSyllables(word);
+  final SyllabifyResult result = syllabifyEnglish(word);
+  final List<SyllableUnit> units = result.units;
   final List<PhonicsGuideStep> steps = <PhonicsGuideStep>[];
-  for (int i = 0; i < syllables.length; i++) {
+  for (int i = 0; i < units.length; i++) {
     steps.add(
       PhonicsGuideStep(
-        text: syllables[i],
-        labelCn: syllables.length == 1
+        text: units[i].text,
+        speakText: units[i].speakText,
+        labelCn: units.length == 1
             ? '整词拼读'
-            : '第 ${i + 1} 拍 · 按自然拼读读出',
+            : '第 ${i + 1} 拍 · ${units[i].type} · 按自然拼读读出',
         isWholeWord: false,
       ),
     );
   }
-  if (syllables.length > 1) {
+  if (units.length > 1) {
     steps.add(
       PhonicsGuideStep(
         text: word,
+        speakText: word,
         labelCn: '连起来 · 读完整单词',
         isWholeWord: true,
       ),
@@ -284,18 +263,12 @@ List<PhonicsGuideStep> buildPhonicsGuideSteps(String raw) {
   return steps;
 }
 
-bool isVowelLetter(String ch, {String? prev}) => _isVowel(ch, prev: prev);
-
-bool _isVowel(String ch, {String? prev}) {
+bool isVowelLetter(String ch, {String? prev}) {
   final String c = ch.toLowerCase();
-  if ('aeiou'.contains(c)) {
-    return true;
-  }
-  // Treat 'y' as vowel except at word start (yellow).
-  if (c == 'y' && prev != null) {
-    return true;
-  }
-  return false;
+  if (c.length != 1) return false;
+  // Match teaching colouring: y after a letter counts as vowel.
+  if (c == 'y') return prev != null && prev.isNotEmpty;
+  return englishIsVowelAt(c, 0);
 }
 
 List<String> _examplesFor(String part) =>

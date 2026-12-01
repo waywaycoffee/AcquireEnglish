@@ -1,0 +1,272 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-01",
+  "scope": "English orthographic + phonological syllable division for TTS / 点读 alignment",
+  "pipeline": [
+    {"stage": "L0", "name": "normalize", "desc": "strip punctuation, lowercase, handle hyphen/apostrophe"},
+    {"stage": "L1", "name": "exception_lexicon", "desc": "exact match against curated exception table"},
+    {"stage": "L2", "name": "morphology", "desc": "compound / prefix / cluster-suffix / inflection / consonant-le"},
+    {"stage": "L3", "name": "orthographic_rules", "desc": "VV, VCCV, VCV, cluster-legality"},
+    {"stage": "L4", "name": "phonotactic_check", "desc": "if phoneme string available, run Legality Principle and override spelling rules"},
+    {"stage": "L5", "name": "lexicon_lookup", "desc": "CMUdict / Moby / CELEX；未命中则回落 L3 并标 review_required"}
+  ],
+  "priority_note": "priority 数值越大越先执行；同层冲突时取 priority 高者，冲突必须写入 notes",
+
+  "rules": [
+    {
+      "id": "R01",
+      "stage": "orthographic",
+      "priority": 100,
+      "name_zh": "例外词典优先",
+      "condition": {"type": "exact_match", "table": "exception_lexicon"},
+      "action": {"emit": "syllables_from_table", "confidence": 0.99},
+      "examples": ["choc-o-late", "veg-e-ta-ble", "busi-ness", "ev-ery"],
+      "requires_lexicon": true,
+      "notes": "规则与词典冲突时一律以人工校对过的词典为准"
+    },
+    {
+      "id": "R02",
+      "stage": "morphology",
+      "priority": 90,
+      "name_zh": "复合词按语素边界切分",
+      "condition": {"type": "compound_detected", "method": "split_point_where_both_parts_are_free_morphemes"},
+      "action": {"cut": "at_morpheme_boundary"},
+      "examples": ["sun-flower", "book-shelf", "black-board", "home-work"],
+      "counterexamples": ["breakfast(非复合，勿切 break-fast 作语素)"],
+      "requires_lexicon": true,
+      "confidence": 0.95
+    },
+    {
+      "id": "R03",
+      "stage": "morphology",
+      "priority": 80,
+      "name_zh": "前缀边界切分",
+      "condition": {
+        "type": "prefix_match",
+        "whitelist": ["un", "re", "dis", "mis", "in", "im", "sub", "inter", "trans", "under", "over", "out", "super", "semi", "anti", "auto", "multi", "non", "post", "fore", "counter"],
+        "min_remainder_len": 4,
+        "remainder_must_start_with_consonant": true
+      },
+      "action": {"cut": "after_prefix", "emit_prefix_as_syllables": true},
+      "examples": ["un-happy", "re-mem-ber", "dis-like", "in-stead", "under-stand"],
+      "counterexamples": ["pretty", "problem", "president", "interest", "uncle"],
+      "requires_lexicon": "部分（伪前缀需词典否决）",
+      "confidence": 0.75,
+      "notes": "pro/pre/co/de/be 不作为强制前缀，交给正字法规则，否则 problem→pro-blem 类误切"
+    },
+    {
+      "id": "R04",
+      "stage": "morphology",
+      "priority": 78,
+      "name_zh": "整体音节后缀",
+      "condition": {"type": "suffix_match", "list": ["tion", "sion", "tial", "cial", "cious", "tious", "ture", "sure", "cian"]},
+      "action": {"cut": "before_suffix", "emit_suffix_as_one_syllable": true},
+      "examples": ["na-tion", "ques-tion", "ac-tion", "pic-ture", "na-ture", "de-li-cious", "par-tial"],
+      "requires_lexicon": false,
+      "confidence": 0.95,
+      "notes": "-tion/-sion 恒为 1 音节；-ture 英式 /tʃə/、美式 /tʃər/ 均为 1 音节"
+    },
+    {
+      "id": "R05",
+      "stage": "morphology",
+      "priority": 76,
+      "name_zh": "屈折后缀音节性判定",
+      "condition": {
+        "type": "inflection",
+        "suffixes": {
+          "-ing": "always_syllabic",
+          "-ed": "syllabic_iff_stem_ends_with_t_or_d",
+          "-es": "syllabic_iff_stem_ends_with_s,x,z,c,g,ch,sh,ss"
+        }
+      },
+      "action": {"emit": "suffix_as_syllable_or_attach_to_previous"},
+      "examples": ["want-ed", "need-ed", "walked(1)", "play-ed(1)", "box-es", "wish-es", "chang-es", "walk-ed"],
+      "requires_lexicon": false,
+      "confidence": 0.95,
+      "notes": "点读场景此项直接影响发音正确率：-ed 三读 /t/ /d/ /ɪd/ 需与音节性判定同源"
+    },
+    {
+      "id": "R06",
+      "stage": "morphology",
+      "priority": 74,
+      "name_zh": "辅音+le 规则",
+      "condition": {"type": "ends_with", "pattern": "C-le", "left_stem_contains_vowel": true},
+      "action": {"cut": "longest_legal_onset_goes_to_le_syllable"},
+      "examples": ["ta-ble", "ap-ple", "un-cle", "spar-kle", "sim-ple", "cir-cle", "mid-dle"],
+      "counterexamples": ["isle(1 音节，需例外表)"],
+      "requires_lexicon": false,
+      "confidence": 0.9,
+      "notes": "三辅音情形按合法性取 onset：tric-kle（合法性）vs trick-le（Merriam-Webster 断行），二者冲突属正常"
+    },
+    {
+      "id": "R07",
+      "stage": "orthographic",
+      "priority": 70,
+      "name_zh": "V/V 相邻元音切分",
+      "condition": {"type": "adjacent_vowel_groups", "not_a_vowel_team": true},
+      "action": {"cut": "between_vowels"},
+      "examples": ["li-on", "cha-os", "ne-on", "po-et", "qui-et(qu 为整体 onset)"],
+      "counterexamples": ["cre-ate / re-act（实为语素边界，非 V/V）"],
+      "requires_lexicon": "部分",
+      "confidence": 0.85
+    },
+    {
+      "id": "R08",
+      "stage": "orthographic",
+      "priority": 66,
+      "name_zh": "双辅音二合字母整体归属前音节",
+      "condition": {"between_vowels": {"consonants": 2, "in_set": ["sh", "ch", "th", "ph", "wh", "ck", "gh", "ng"]}},
+      "action": {"cut": "after_digraph"},
+      "examples": ["wash-er", "teach-er", "moth-er", "pock-et", "chick-en", "fing-er"],
+      "requires_lexicon": false,
+      "confidence": 0.9,
+      "notes": "fing-er 与 M-W 的 fin-ger 冲突：点读场景以语音音节为准"
+    },
+    {
+      "id": "R09",
+      "stage": "orthographic",
+      "priority": 64,
+      "name_zh": "相同辅音双写切分",
+      "condition": {"between_vowels": {"consonants": 2, "identical": true}},
+      "action": {"cut": "between_consonants"},
+      "examples": ["rab-bit", "hap-py", "les-son", "yel-low"],
+      "requires_lexicon": false,
+      "confidence": 0.95
+    },
+    {
+      "id": "R10",
+      "stage": "orthographic",
+      "priority": 62,
+      "name_zh": "双辅音丛 VC/CV 切分",
+      "condition": {"between_vowels": {"consonants": 2, "digraph": false}},
+      "action": {"cut": "between_consonants"},
+      "examples": ["nap-kin", "bas-ket", "mis-ty", "win-dow", "mon-ster(三辅音见 R13)"],
+      "counterexamples": ["se-cret", "ap-ron（塞音+流音，词典多取开音节）"],
+      "requires_lexicon": "部分",
+      "confidence": 0.8,
+      "notes": "塞音+l/r/w 组合为高风险歧义，默认切中间并置 review_required"
+    },
+    {
+      "id": "R11",
+      "stage": "orthographic",
+      "priority": 55,
+      "name_zh": "单辅音 VCV 切分",
+      "condition": {"between_vowels": {"consonants": 1}},
+      "action": {"cut": "open_default_else_closed", "decision_source": ["phoneme_if_available", "lexicon", "heuristic"]},
+      "examples": {
+        "open(V|CV)": ["ti-ger", "pa-per", "ba-na-na", "po-ta-to"],
+        "closed(VC|V)": ["cam-el", "riv-er", "sev-en", "el-e-phant"]
+      },
+      "requires_lexicon": true,
+      "confidence": 0.55,
+      "notes": "唯一无法用规则裁决的主类：取决于首元音长短，必须音素或词典。默认开音节 + 低置信度标记"
+    },
+    {
+      "id": "R12",
+      "stage": "orthographic",
+      "priority": 58,
+      "name_zh": "x / r 单辅音归前",
+      "condition": {"between_vowels": {"consonants": 1, "in_set": ["x", "r"]}},
+      "action": {"cut": "after_consonant"},
+      "examples": ["ox-y-gen", "ex-it", "tax-i", "gar-den", "car-rot"],
+      "requires_lexicon": false,
+      "confidence": 0.85
+    },
+    {
+      "id": "R13",
+      "stage": "orthographic",
+      "priority": 60,
+      "name_zh": "三辅音及以上按合法性取最长 onset",
+      "condition": {"between_vowels": {"consonants_gte": 3}},
+      "action": {"cut": "before_longest_legal_onset_suffix"},
+      "examples": ["mon-ster", "chil-dren", "in-struct", "ex-tra", "um-brel-la", "hun-gry"],
+      "counterexamples": ["sand-wich（合法性取 dw 得 san-dwich，与实际发音 /ˈsænd.wɪtʃ/ 不符）"],
+      "requires_lexicon": "部分",
+      "confidence": 0.78
+    },
+    {
+      "id": "R14",
+      "stage": "orthographic",
+      "priority": 50,
+      "name_zh": "魔法 e（VCE）识别",
+      "condition": {"type": "word_ends_with_silent_e", "prev_char_consonant": true},
+      "action": {"mark": "vce", "vowel_is_long": true, "drop_final_e_from_grouping": true},
+      "examples": ["make", "hope", "cube", "dance", "large"],
+      "requires_lexicon": false,
+      "confidence": 0.9,
+      "notes": "还原屈折时须把被删的 e 补回：hoping ← hope+ing，判断元音长短依赖此步"
+    },
+    {
+      "id": "R15",
+      "stage": "phonotactic",
+      "priority": 45,
+      "name_zh": "元音字母组合整体化",
+      "condition": {"type": "vowel_run_in_set", "set": ["ai", "ay", "au", "aw", "ea", "ee", "ei", "ey", "eu", "ew", "ie", "oa", "oe", "oi", "oo", "ou", "ow", "oy", "ue", "ui", "eau"]},
+      "action": {"merge": "into_single_nucleus"},
+      "examples": ["rain", "boat", "book", "moun-tain", "beau-ti-ful"],
+      "counterexamples": ["cre-ate", "li-on", "sci-ence（组合被语素/音节边界打破）"],
+      "requires_lexicon": "部分",
+      "confidence": 0.7,
+      "notes": "组合是否真为一个音，靠读音而非拼写，故必须词典裁决"
+    },
+    {
+      "id": "R16",
+      "stage": "orthographic",
+      "priority": 40,
+      "name_zh": "r 控制音节",
+      "condition": {"type": "vowel_followed_by_r_in_syllable"},
+      "action": {"mark": "r_controlled", "vowel_sound": "r-coloured"},
+      "examples": ["car", "her", "bird", "for", "turn"],
+      "requires_lexicon": false,
+      "confidence": 0.85
+    },
+    {
+      "id": "R17",
+      "stage": "orthographic",
+      "priority": 35,
+      "name_zh": "不发音字母",
+      "condition": {"type": "silent_letter_pattern"},
+      "action": {"ignore_in_nucleus_detection": true},
+      "examples": ["knife(k)", "write(w)", "lamb(b)", "sign(g)", "psalm(l)", "hour(h)"],
+      "requires_lexicon": false,
+      "confidence": 0.85
+    },
+    {
+      "id": "R18",
+      "stage": "phonotactic",
+      "priority": 30,
+      "name_zh": "音素层合法性切分（Legality Principle）",
+      "condition": {"type": "phoneme_string_available"},
+      "action": {"cut": "assign_longest_legal_onset_suffix_to_next_syllable", "fallback": "coda_to_previous"},
+      "examples": ["ad-mit(dm 非合法 onset)", "in-struct", "mon-ster"],
+      "requires_lexicon": "合法 onset 集合须由词典统计生成",
+      "confidence": 0.9,
+      "notes": "文献报告：朴素合法性实现词准确率约 54%；响度+SVM 方法英语可达 98% 以上，故语音层应做模型/混合，不做纯规则"
+    }
+  ],
+
+  "stress_rules": [
+    {"id": "S01", "name_zh": "双音节名词/形容词", "rule": "首音节重读", "examples": ["RE-cord(n)", "PRE-sent(n)", "TA-ble", "HAP-py"]},
+    {"id": "S02", "name_zh": "双音节动词", "rule": "末音节重读", "examples": ["re-CORD(v)", "pre-SENT(v)", "de-CIDE"]},
+    {"id": "S03", "name_zh": "重音牵引后缀", "rule": "重音落在后缀前一音节", "suffixes": ["-tion", "-sion", "-ic", "-ical", "-ity", "-ify", "-ial", "-ious", "-eous", "-graphy", "-logy", "-meter"], "examples": ["in-for-MA-tion", "eco-NOM-ic", "a-BIL-i-ty"]},
+    {"id": "S04", "name_zh": "中性后缀", "rule": "不移动词干重音", "suffixes": ["-ed", "-ing", "-ly", "-ness", "-ment", "-ful", "-less", "-ous", "-er", "-or", "-ist", "-ism", "-able", "-ible", "-ive", "-al", "-ize", "-ise"]},
+    {"id": "S05", "name_zh": "弱化", "rule": "非重读音节元音弱化为 /ə/", "examples": ["ba-NA-na → /bə-ˈnɑː-nə/", "pho-TO-graph-y"]}
+  ],
+
+  "output_schema": {
+    "word": "string",
+    "normalized": "string (lowercase, letters only)",
+    "strategy": "exception_lexicon | morphology_rule | orthographic_rule | lexicon | phoneme",
+    "confidence": "float 0-1",
+    "ortho_syllables": "string[]",
+    "ortho_display": "string (hyphen-joined)",
+    "phonetic_syllables": "string[] | null (IPA, syllable-segmented)",
+    "ipa_brE": "string | null",
+    "ipa_amE": "string | null",
+    "stress_syllable_index": "int | null (0-based)",
+    "syllable_types": "string[] (closed|open|vce|vowel_team|r_controlled|consonant_le)",
+    "review_required": "bool (confidence < 0.85)",
+    "notes": "string[] (rule ids fired, ambiguity flags)",
+    "source": "dict | rule | manual"
+  }
+}
