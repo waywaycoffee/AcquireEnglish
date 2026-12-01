@@ -40,6 +40,10 @@ _resume_lock = asyncio.Lock()
 _GLOSS_INLINE_RE = re.compile(
     r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\([^)]*\))?"
 )
+# Canonical inline gloss chip: 【dizzy 晕眩的】
+_GLOSS_CHIP_RE = re.compile(
+    r"【\s*([A-Za-z][A-Za-z']*)\s+([^】]+?)\s*】"
+)
 _FORMAT_B_HEADER_RE = re.compile(
     r"第\s*(\d+)\s*章\s*[｜|]\s*本章亮点[：:]\s*【?([^】\n]*)】?",
     re.MULTILINE,
@@ -100,9 +104,58 @@ def _book_words(book: dict) -> list[dict[str, str]]:
     return out
 
 
-def _strip_inline_glosses(content: str) -> str:
-    """Remove legacy **word** (释义) wrappers; keep bare lemma."""
+def _strip_markdown_glosses(content: str) -> str:
+    """Convert legacy **word** (释义) into bare lemma before chip enrichment."""
     return _GLOSS_INLINE_RE.sub(r"\1", content or "")
+
+
+def _ensure_inline_gloss_chips(
+    content: str,
+    *,
+    vocab_list: list[dict[str, Any]],
+    target_words: list[dict[str, str]],
+) -> str:
+    """Guarantee target lemmas appear as 【lemma 释义】 chips in the body."""
+    text = _strip_markdown_glosses(content or "")
+    meaning: dict[str, str] = {}
+    for item in list(vocab_list) + list(target_words):
+        w = str(item.get("word") or "").strip().lower()
+        w = re.sub(r"[^a-z'-]+", "", w)
+        if len(w) < 2:
+            continue
+        m = str(item.get("meaning") or item.get("gloss") or "").strip()
+        if m and w not in meaning:
+            meaning[w] = m[:40]
+    if not meaning:
+        return text
+
+    chipped = {m.group(1).lower() for m in _GLOSS_CHIP_RE.finditer(text)}
+    for lemma in sorted(meaning.keys(), key=len, reverse=True):
+        if lemma in chipped:
+            continue
+        gloss = meaning[lemma]
+        pattern = re.compile(rf"\b({re.escape(lemma)})\b", re.IGNORECASE)
+
+        def _repl(match: re.Match[str], gloss: str = gloss) -> str:
+            return f"【{match.group(1)} {gloss}】"
+
+        text, n = pattern.subn(_repl, text, count=1)
+        if n:
+            chipped.add(lemma)
+    return text
+
+
+def _missing_target_lemmas(content: str, target_words: list[dict[str, str]]) -> list[str]:
+    body = (content or "").lower()
+    missing: list[str] = []
+    for item in target_words:
+        w = str(item.get("word") or "").strip().lower()
+        w = re.sub(r"[^a-z'-]+", "", w)
+        if len(w) < 2:
+            continue
+        if w not in body:
+            missing.append(w)
+    return missing
 
 
 def _slice_new_targets(
@@ -274,7 +327,7 @@ def _normalize_payload(
     synopsis = str(data.get("story_synopsis") or "").strip()[:800]
     highlight = str(data.get("highlight") or "").strip()[:200]
     cliffhanger = str(data.get("cliffhanger") or data.get("悬念") or "").strip()[:400]
-    content = _strip_inline_glosses(str(data.get("content") or "").strip())
+    content = str(data.get("content") or "").strip()
     gap_report = str(data.get("gap_report") or "").strip()[:400]
     vocab_raw = data.get("vocab_list")
     vocab_list: list[dict[str, Any]] = []
@@ -299,6 +352,11 @@ def _normalize_payload(
                     "exposure_count": int(expo.get(w, 0)) + 1,
                 }
             )
+    content = _ensure_inline_gloss_chips(
+        content,
+        vocab_list=vocab_list,
+        target_words=target_words,
+    )
     if not content or len(content) < 40:
         return None
     if not title:
@@ -578,14 +636,7 @@ async def _generate_novel(novel_id: str) -> None:
                     if normalized is None:
                         last_err = "模型输出无效"
                         continue
-                    if "**" in normalized["content"] and "(" in normalized["content"]:
-                        # Soft strip again if model ignored rule.
-                        normalized["content"] = _strip_inline_glosses(
-                            normalized["content"]
-                        )
                     target_lemmas = [t["word"] for t in targets]
-                    # Recurrence / known lemmas are allowed in body; Format B
-                    # vocab_list may include them — skip strict list equality.
                     allow_used = used + [r["word"] for r in recurrence] + known_hint
                     validation = validate_chapter(
                         content=normalized["content"],
@@ -593,7 +644,22 @@ async def _generate_novel(novel_id: str) -> None:
                         used_vocab=allow_used,
                         vocab_list=None,
                     )
-                    ok = bool(validation.get("passed"))
+                    missing = _missing_target_lemmas(
+                        normalized["content"], targets
+                    )
+                    ok = bool(validation.get("passed")) and not missing
+                    if missing:
+                        validation = {
+                            **validation,
+                            "passed": False,
+                            "missing_targets": missing,
+                        }
+                        last_err = f"缺词未植入: {', '.join(missing[:8])}"
+                        user_msg += (
+                            "\n以下新词必须写成【lemma 中文释义】并写入正文："
+                            + ", ".join(missing)
+                            + "。"
+                        )
                     if ok or attempt == 2:
                         payload = normalized
                         if not ok:
@@ -604,10 +670,9 @@ async def _generate_novel(novel_id: str) -> None:
                                 validation,
                             )
                         break
-                    last_err = "词汇校验未通过"
+                    last_err = last_err or "词汇校验未通过"
                     user_msg += (
-                        "\n请确保本轮新词均在正文中出现，"
-                        "正文内不要写释义或 **word** 标注，"
+                        "\n请确保本轮新词均以【lemma 释义】出现在正文中，"
                         "且不要引入未授权英文生词。"
                     )
                 if payload is None:

@@ -228,7 +228,7 @@ def test_save_chapter_exposure_and_cliffhanger(tmp_path: Path, monkeypatch):
     assert refreshed["last_cliffhanger"].startswith("合同")
 
 
-def test_normalize_payload_strips_inline_gloss():
+def test_normalize_payload_builds_gloss_chips():
     payload = {
         "chapter_title": "第1章",
         "highlight": "亮点",
@@ -250,10 +250,12 @@ def test_normalize_payload_strips_inline_gloss():
     )
     assert out is not None
     assert "**" not in out["content"]
-    assert "(野心)" not in out["content"]
-    assert "ambition" in out["content"]
+    assert "【ambition 野心】" in out["content"]
     assert out["cliffhanger"] == "门外有人敲门"
     assert out["vocab_list"][0]["pos"] == "n."
+    assert router._missing_target_lemmas(
+        out["content"], [{"word": "ambition", "meaning": "野心"}]
+    ) == []
 
 
 def test_parse_format_b_text():
