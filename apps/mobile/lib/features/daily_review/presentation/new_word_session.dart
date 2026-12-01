@@ -36,6 +36,7 @@ class NewWordSession extends ConsumerStatefulWidget {
     required this.words,
     this.initialDraft,
     this.bookId = '',
+    this.draftMode = '',
     super.key,
   });
 
@@ -44,6 +45,9 @@ class NewWordSession extends ConsumerStatefulWidget {
 
   /// Syllabus book id for draft isolation when learning from one book.
   final String bookId;
+
+  /// Method scope (`sequential` / `shuffle`) for draft isolation.
+  final String draftMode;
 
   @override
   ConsumerState<NewWordSession> createState() => _NewWordSessionState();
@@ -67,6 +71,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   late final NewWordSessionDraftStore _draftStore = NewWordSessionDraftStore(
     account: ref.read(studyAccountProvider),
     bookId: widget.bookId,
+    mode: widget.draftMode,
   );
   final Map<String, Future<WordLookupEntry>> lookups = {};
   final Set<String> saved = {};

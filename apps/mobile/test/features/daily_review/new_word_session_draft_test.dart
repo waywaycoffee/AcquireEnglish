@@ -80,4 +80,43 @@ void main() {
     );
     expect(store.load(now), isNull);
   });
+
+  test('draft store isolates sequential vs shuffle modes', () async {
+    final DateTime now = DateTime.now();
+    final NewWordSessionDraftStore sequential = NewWordSessionDraftStore(
+      account: 'u1',
+      bookId: 'gaokao_core',
+      mode: 'sequential',
+    );
+    final NewWordSessionDraftStore shuffle = NewWordSessionDraftStore(
+      account: 'u1',
+      bookId: 'gaokao_core',
+      mode: 'shuffle',
+    );
+
+    await sequential.save(
+      NewWordSessionDraft(
+        wordKeys: const <String>['syllabus:gaokao_core:zebra'],
+        stage: 0,
+        index: 0,
+        round: 0,
+        updatedAt: now,
+      ),
+    );
+    expect(sequential.load(now)?.wordKeys.first, 'syllabus:gaokao_core:zebra');
+    expect(shuffle.load(now), isNull);
+
+    await shuffle.save(
+      NewWordSessionDraft(
+        wordKeys: const <String>['syllabus:gaokao_core:apple'],
+        stage: 1,
+        index: 0,
+        round: 0,
+        updatedAt: now,
+      ),
+    );
+    expect(shuffle.load(now)?.wordKeys.first, 'syllabus:gaokao_core:apple');
+    expect(sequential.load(now)?.wordKeys.first, 'syllabus:gaokao_core:zebra');
+    expect(sequential.storageKey, isNot(shuffle.storageKey));
+  });
 }

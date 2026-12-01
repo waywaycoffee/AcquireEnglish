@@ -66,6 +66,7 @@ import '../data/review_session_draft.dart';
 import '../data/word_encounter_store.dart';
 import '../domain/cloze_sentence.dart';
 import '../domain/daily_review.dart';
+import '../domain/syllabus_new_word_order.dart';
 import '../domain/weakest_rating.dart';
 import 'daily_review_provider.dart';
 import 'foundation_media_video_sheet.dart';
@@ -96,6 +97,7 @@ class DailyReviewScreen extends ConsumerStatefulWidget {
     this.todayTaskId,
     this.syllabusOnly = false,
     this.syllabusBookId,
+    this.shuffleNewWords = false,
   });
   final bool session;
   final bool recommended;
@@ -125,6 +127,9 @@ class DailyReviewScreen extends ConsumerStatefulWidget {
 
   /// When set with [syllabusOnly], restrict to one book id.
   final String? syllabusBookId;
+
+  /// 「打乱顺序」: permute remaining book new words with a stable day seed.
+  final bool shuffleNewWords;
   @override
   ConsumerState<DailyReviewScreen> createState() => _DailyReviewScreenState();
 }
@@ -212,12 +217,18 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.syllabusBookId != widget.syllabusBookId ||
         oldWidget.learnNewOnly != widget.learnNewOnly ||
-        oldWidget.syllabusOnly != widget.syllabusOnly) {
+        oldWidget.syllabusOnly != widget.syllabusOnly ||
+        oldWidget.shuffleNewWords != widget.shuffleNewWords) {
       _newWordBatch = null;
       _deckKeys = null;
       _currentKey = null;
       _completedKeys.clear();
     }
+  }
+
+  String get _newWordDraftMode {
+    if (!widget.syllabusOnly || !widget.learnNewOnly) return '';
+    return widget.shuffleNewWords ? 'shuffle' : 'sequential';
   }
 
   @override
@@ -280,17 +291,33 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         return false;
       });
       if (widget.learnNewOnly && bookOrder.isNotEmpty) {
-        final List<ReviewSource> ordered = sources.toList(growable: false)
-          ..sort((ReviewSource a, ReviewSource b) {
-            final String? la = lemmaFromReviewKey(a.key);
-            final String? lb = lemmaFromReviewKey(b.key);
-            final int ia = bookOrder[la] ?? 1 << 30;
-            final int ib = bookOrder[lb] ?? 1 << 30;
-            final int byBook = ia.compareTo(ib);
-            if (byBook != 0) return byBook;
-            return a.key.compareTo(b.key);
-          });
-        sources = ordered;
+        final List<ReviewSource> listed = sources.toList(growable: false);
+        String lemmaOf(ReviewSource s) =>
+            lemmaFromReviewKey(s.key) ?? s.question;
+        if (widget.shuffleNewWords && bookId != null && bookId.isNotEmpty) {
+          final List<String> tableLemmas = bookOrder.keys.toList(growable: false)
+            ..sort((String a, String b) => bookOrder[a]!.compareTo(bookOrder[b]!));
+          final DateTime local = DateTime.now();
+          final Map<String, int> ranks = syllabusDailyShuffleRanks(
+            tableLemmas: tableLemmas,
+            bookId: bookId,
+            day: DateTime(local.year, local.month, local.day),
+          );
+          sources = orderByDailyShuffle<ReviewSource>(
+            items: listed,
+            lemmaOf: lemmaOf,
+            keyOf: (ReviewSource s) => s.key,
+            shuffleRanks: ranks,
+          );
+        } else {
+          // 「按顺序背」: SyllabusBook.words ingest/table order — never A→Z.
+          sources = orderBySyllabusTable<ReviewSource>(
+            items: listed,
+            lemmaOf: lemmaOf,
+            keyOf: (ReviewSource s) => s.key,
+            bookOrder: bookOrder,
+          );
+        }
       }
     } else {
       sources = sources.where(
@@ -538,6 +565,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       widget.syllabusBookId,
       widget.learnNewOnly,
       widget.dueOnly,
+      widget.shuffleNewWords,
       if (widget.journeyReview) true,
     ]),
   );
@@ -847,18 +875,20 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       final Set<String> waiting = plan.waiting.map((record) => record.key).toSet();
       final Set<String> seenWords = <String>{};
       final String draftBookId = (widget.syllabusBookId ?? '').trim();
+      final String draftMode = _newWordDraftMode;
       final NewWordSessionDraft? newWordDraft = NewWordSessionDraftStore(
         account: ref.read(studyAccountProvider),
         bookId: draftBookId,
+        mode: draftMode,
       ).load(now);
       _newWordBatch ??= () {
-        // Book「按顺序背」: walk [sources] (already book-ordered). Unified
-        // daily queue still follows plan.waiting (favorites / i+1).
-        final bool sequentialBook = widget.syllabusOnly &&
+        // Book「按顺序背」/「打乱顺序」: walk [sources] (table- or day-shuffle-
+        // ordered). Unified daily queue still follows plan.waiting.
+        final bool bookOrderedLearn = widget.syllabusOnly &&
             draftBookId.isNotEmpty &&
             widget.learnNewOnly;
         final List<ReviewSource> candidates = <ReviewSource>[];
-        if (sequentialBook) {
+        if (bookOrderedLearn) {
           for (final ReviewSource source in sources) {
             if (source.kind != ReviewKind.word) continue;
             if (!waiting.contains(source.key)) continue;
@@ -925,10 +955,11 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         }
         return NewWordSession(
           key: ValueKey(
-            '${ref.read(studyAccountProvider)}:$draftBookId:${_newWordBatch!.map((ReviewSource w) => w.key).join('|')}',
+            '${ref.read(studyAccountProvider)}:$draftBookId:$draftMode:${_newWordBatch!.map((ReviewSource w) => w.key).join('|')}',
           ),
           words: _newWordBatch!,
           bookId: draftBookId,
+          draftMode: draftMode,
           initialDraft: draftForSession,
         );
       }

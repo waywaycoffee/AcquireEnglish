@@ -77,6 +77,7 @@ class NewWordSessionDraftStore {
   const NewWordSessionDraftStore({
     required this.account,
     this.bookId = '',
+    this.mode = '',
   });
 
   final String account;
@@ -85,8 +86,16 @@ class NewWordSessionDraftStore {
   /// keep replaying the previous batch (e.g. always starting at ability).
   final String bookId;
 
+  /// Study method scope (`sequential` / `shuffle` / …) so drafts do not leak
+  /// across 「按顺序背」vs「打乱顺序」.
+  final String mode;
+
   String get storageKey {
-    final String scope = bookId.trim().isEmpty ? account : '$account|$bookId';
+    final String book = bookId.trim();
+    final String method = mode.trim();
+    final String scope = book.isEmpty
+        ? (method.isEmpty ? account : '$account||$method')
+        : (method.isEmpty ? '$account|$book' : '$account|$book|$method');
     return 'new-word-session-v1:${sha256.convert(utf8.encode(scope))}';
   }
 
