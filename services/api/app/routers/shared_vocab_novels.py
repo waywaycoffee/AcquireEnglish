@@ -35,6 +35,8 @@ from app.services.vocab_novel_prompts import (
 router = APIRouter(prefix="/learning", tags=["learning"])
 log = logging.getLogger(__name__)
 _slots = asyncio.Semaphore(2)
+_active_workers: set[str] = set()
+_resume_lock = asyncio.Lock()
 
 _GLOSS_INLINE_RE = re.compile(
     r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\([^)]*\))?"
@@ -405,6 +407,49 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def kick_generate(novel_id: str) -> bool:
+    """Schedule background generation if this process is not already running it."""
+    nid = (novel_id or "").strip()
+    if not nid or nid in _active_workers:
+        return False
+
+    async def _run() -> None:
+        _active_workers.add(nid)
+        try:
+            await _generate_novel(nid)
+        finally:
+            _active_workers.discard(nid)
+
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return False
+    loop.create_task(_run())
+    return True
+
+
+async def resume_stale_shared_novels() -> int:
+    """Reclaim stuck generating/pending novels after API restart or worker death."""
+    async with _resume_lock:
+        novels = store.list_resumable_novels()
+        kicked = 0
+        for novel in novels:
+            nid = str(novel.get("novel_id") or "")
+            if not nid:
+                continue
+            if kick_generate(nid):
+                kicked += 1
+                log.info(
+                    "shared novel resume queued novel=%s book=%s genre=%s ch=%s/%s",
+                    nid,
+                    novel.get("book_id"),
+                    novel.get("genre"),
+                    novel.get("chapter_count"),
+                    novel.get("target_chapters"),
+                )
+        return kicked
+
+
 async def _generate_novel(novel_id: str) -> None:
     claimed = store.claim_for_generation(novel_id)
     if claimed is None:
@@ -421,6 +466,10 @@ async def _generate_novel(novel_id: str) -> None:
                 or str(book.get("title") or claimed["book_id"])
             )
             total = int(claimed.get("target_chapters") or 6)
+            start_num = max(1, int(claimed.get("chapter_count") or 0) + 1)
+            if start_num > total:
+                store.mark_ready(novel_id)
+                return
             density_tier = int(claimed.get("density_tier") or 3)
             plan = resolve_density_plan(
                 len(words), density_tier=density_tier
@@ -440,7 +489,8 @@ async def _generate_novel(novel_id: str) -> None:
             last_synopsis = claimed.get("last_synopsis") or ""
             last_cliffhanger = claimed.get("last_cliffhanger") or ""
 
-            for chapter_num in range(1, total + 1):
+            for chapter_num in range(start_num, total + 1):
+                store.touch_generating(novel_id)
                 used_set = set(used)
                 targets, gap = _slice_new_targets(
                     words,
@@ -477,8 +527,8 @@ async def _generate_novel(novel_id: str) -> None:
                     exposure=exposure,
                     recurrence_words=recurrence,
                     last_cliffhanger=last_cliffhanger,
-                    start_chapter=1,
-                    output_chapters=total,
+                    start_chapter=start_num,
+                    output_chapters=total - start_num + 1,
                 )
                 if gap > 0:
                     user_msg += f"\n词表缺口：本轮新词不足 {gap} 个，请按档位下限出量并在 gap_report 说明。"
@@ -489,6 +539,7 @@ async def _generate_novel(novel_id: str) -> None:
                 validation: dict[str, Any] = {}
                 last_err = ""
                 for attempt in range(3):
+                    store.touch_generating(novel_id)
                     try:
                         raw = await _call_deepseek(system, user_msg)
                     except Exception as exc:  # noqa: BLE001
@@ -612,6 +663,8 @@ async def catalog_for_book(
     bid = (book_id or "").strip()
     if not bid:
         raise HTTPException(422, "需要 book_id")
+    # Polling clients heal stuck workers after API restarts.
+    await resume_stale_shared_novels()
     existing = {n["genre"]: n for n in store.list_novels_for_book(bid)}
     items: list[dict[str, Any]] = []
     for g in GENRES:
@@ -654,9 +707,10 @@ async def catalog_for_book(
 @router.post("/shared-novels/enqueue")
 async def enqueue_shared_novels(
     body: EnqueueBody,
-    background: BackgroundTasks,
+    background: BackgroundTasks,  # kept for FastAPI DI compatibility
     user: User = Depends(get_current_user),
 ) -> dict:
+    _ = background
     bid = body.book_id.strip()
     if not bid:
         raise HTTPException(422, "需要 book_id")
@@ -728,10 +782,17 @@ async def enqueue_shared_novels(
             "daily_chapters": plan["daily_chapters"],
         }
         results.append(pub)
-        if novel["status"] == store.STATUS_PENDING:
-            background.add_task(_generate_novel, novel["novel_id"])
-        elif novel["status"] == store.STATUS_FAILED and created:
-            background.add_task(_generate_novel, novel["novel_id"])
+        status = novel["status"]
+        need_worker = status in {
+            store.STATUS_PENDING,
+            store.STATUS_FAILED,
+            store.STATUS_GENERATING,
+        } and int(novel.get("chapter_count") or 0) < int(
+            novel.get("target_chapters") or 6
+        )
+        if need_worker:
+            # Single tracked worker path (survives via startup/catalog resume).
+            kick_generate(novel["novel_id"])
 
     return {"book_id": bid, "items": results}
 

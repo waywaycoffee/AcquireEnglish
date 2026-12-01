@@ -51,6 +51,44 @@ def test_words_per_chapter_needed():
     assert words_per_chapter_needed(1000, daily_chapters=3, target_days=25) == 1000 / 75
 
 
+def test_claim_reclaims_stale_generating(tmp_path: Path, monkeypatch):
+    db = tmp_path / "shared_stale.sqlite3"
+    monkeypatch.setattr(store, "_db_path", lambda: db)
+    novel, _ = store.enqueue_novel(
+        book_id="gaokao_core",
+        genre="职场",
+        book_title="高考核心",
+        created_by_user_id=1,
+        target_chapters=6,
+    )
+    claimed = store.claim_for_generation(novel["novel_id"])
+    assert claimed is not None
+    # Fresh generating cannot be double-claimed.
+    assert store.claim_for_generation(novel["novel_id"]) is None
+    # Make it stale, then reclaim and continue from saved chapter progress.
+    with store._LOCK:
+        conn = store._connect()
+        try:
+            conn.execute(
+                "UPDATE shared_novels SET updated_at=?, chapter_count=? WHERE novel_id=?",
+                (0.0, 4, novel["novel_id"]),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    resumable = store.list_resumable_novels(stale_after=30)
+    assert any(n["novel_id"] == novel["novel_id"] for n in resumable)
+    resumed = store.claim_for_generation(novel["novel_id"], stale_after=30)
+    assert resumed is not None
+    assert resumed["status"] == store.STATUS_GENERATING
+    assert resumed["chapter_count"] == 4
+    # Fresh heartbeat after reclaim → not listed as stale anymore.
+    assert not any(
+        n["novel_id"] == novel["novel_id"]
+        for n in store.list_resumable_novels(stale_after=30)
+    )
+
+
 def test_enqueue_idempotent_ready(tmp_path: Path, monkeypatch):
     db = tmp_path / "shared.sqlite3"
     monkeypatch.setattr(store, "_db_path", lambda: db)

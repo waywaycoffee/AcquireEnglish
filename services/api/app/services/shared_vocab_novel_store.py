@@ -19,6 +19,9 @@ STATUS_GENERATING = "generating"
 STATUS_READY = "ready"
 STATUS_FAILED = "failed"
 
+# Generating jobs with no heartbeat/chapter write for this long are reclaimable.
+STALE_GENERATING_SECONDS = 120.0
+
 
 def _db_path() -> Path:
     root = Path(settings.media_cache_dir).expanduser()
@@ -371,9 +374,33 @@ def enqueue_novel(
             conn.close()
 
 
-def claim_for_generation(novel_id: str) -> dict[str, Any] | None:
-    """Atomically move pending → generating. Returns novel or None if not claimable."""
+def touch_generating(novel_id: str) -> None:
+    """Heartbeat so active workers are not treated as stale."""
     now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET updated_at=?
+                WHERE novel_id=? AND status=?
+                """,
+                (now, novel_id, STATUS_GENERATING),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def claim_for_generation(
+    novel_id: str,
+    *,
+    stale_after: float = STALE_GENERATING_SECONDS,
+) -> dict[str, Any] | None:
+    """Claim pending/failed, or reclaim stale generating. Returns novel or None."""
+    now = time.time()
+    stale_before = now - max(30.0, float(stale_after))
     with _LOCK:
         conn = _connect()
         try:
@@ -383,13 +410,25 @@ def claim_for_generation(novel_id: str) -> dict[str, Any] | None:
             ).fetchone()
             if row is None:
                 return None
-            if row["status"] not in {STATUS_PENDING, STATUS_FAILED}:
+            status = row["status"] or ""
+            updated = float(row["updated_at"] or 0)
+            if status == STATUS_GENERATING and updated >= stale_before:
+                # Another worker is still heartbeating.
+                return None
+            if status not in {
+                STATUS_PENDING,
+                STATUS_FAILED,
+                STATUS_GENERATING,
+            }:
                 return None
             conn.execute(
                 """
                 UPDATE shared_novels
                 SET status=?, error_message='', updated_at=?
-                WHERE novel_id=? AND status IN (?, ?)
+                WHERE novel_id=? AND (
+                    status IN (?, ?)
+                    OR (status=? AND updated_at < ?)
+                )
                 """,
                 (
                     STATUS_GENERATING,
@@ -397,6 +436,8 @@ def claim_for_generation(novel_id: str) -> dict[str, Any] | None:
                     novel_id,
                     STATUS_PENDING,
                     STATUS_FAILED,
+                    STATUS_GENERATING,
+                    stale_before,
                 ),
             )
             if conn.total_changes == 0:
@@ -407,6 +448,38 @@ def claim_for_generation(novel_id: str) -> dict[str, Any] | None:
                 (novel_id,),
             ).fetchone()
             return _row_novel(refreshed) if refreshed else None
+        finally:
+            conn.close()
+
+
+def list_resumable_novels(
+    *,
+    stale_after: float = STALE_GENERATING_SECONDS,
+) -> list[dict[str, Any]]:
+    """Novels that still need chapters and are pending/failed/stale generating."""
+    now = time.time()
+    stale_before = now - max(30.0, float(stale_after))
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT * FROM shared_novels
+                WHERE chapter_count < target_chapters
+                  AND (
+                    status IN (?, ?)
+                    OR (status=? AND updated_at < ?)
+                  )
+                ORDER BY updated_at ASC
+                """,
+                (
+                    STATUS_PENDING,
+                    STATUS_FAILED,
+                    STATUS_GENERATING,
+                    stale_before,
+                ),
+            ).fetchall()
+            return [_row_novel(r) for r in rows]
         finally:
             conn.close()
 

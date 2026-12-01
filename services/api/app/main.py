@@ -115,6 +115,12 @@ async def lifespan(_: FastAPI):
         await ensure_default_pro_users(session)
     start_background_worker()
     try:
+        from app.routers.shared_vocab_novels import resume_stale_shared_novels
+
+        await resume_stale_shared_novels()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         yield
     finally:
         await stop_background_worker()
