@@ -651,8 +651,9 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
         return '本机与云端复习进度一致。';
       }
       final bool localUnchanged = lastDigest == localDigest;
+      // Quota alone is not progress — WordReviewSettings may sync a non-default
+      // dailyNewLimit onto a blank device before cloud restore runs.
       final bool localHasProgress =
-          state.dailyNewLimit != const DailyReviewState().dailyNewLimit ||
           state.days.isNotEmpty ||
           state.records.values.any((ReviewRecord record) => record.reviews > 0);
       if (remote != null && (localUnchanged || !localHasProgress)) {
@@ -734,7 +735,17 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
 
   Future<void> setDailyNewLimit(int limit) async {
     final int generation = _generation;
-    await _transaction((DailyReviewState current) => current.withLimit(limit));
+    final int next = limit.clamp(0, 150);
+    // Keep WordReviewSettings as the shared quota source so rebuild/syncQuota
+    // does not overwrite an explicit review-limit change with the settings default.
+    final WordReviewSettings wordSettings = ref.read(wordReviewSettingsProvider);
+    if (wordSettings.dailyNewLimit != next) {
+      await ref
+          .read(wordReviewSettingsProvider.notifier)
+          .setDailyNewLimit(next);
+    }
+    if (_disposed || generation != _generation) return;
+    await _transaction((DailyReviewState current) => current.withLimit(next));
     if (!_disposed && generation == _generation) scheduleCloudBackup();
   }
 

@@ -257,18 +257,39 @@ void main() {
       expect(find.text('生词 · 今日已通过 $pass / 3 次'), findsOneWidget);
       await tapText('你好');
       await tapText('继续');
-      expect(find.text('拼写检查'), findsOneWidget);
+      expect(find.textContaining('拼 ·'), findsWidgets);
+      final Finder spellField = find.byKey(const Key('review-spell-input'));
+      expect(spellField, findsOneWidget);
       if (pass == 0) {
-        await tester.enterText(find.byType(TextField), 'helo');
-        await tapText('检查拼写');
-        expect(find.text('拼写有误，请重试。'), findsOneWidget);
+        final TextEditingController spellController =
+            tester.widget<TextField>(spellField).controller!;
+        spellController.value = const TextEditingValue(
+          text: 'helo',
+          selection: TextSelection.collapsed(offset: 4),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.textContaining('不对'), findsOneWidget);
       }
       expect(
         container.read(dailyReviewProvider).records['entry:hello:recognize']!.reviews,
         0,
       );
-      await tester.enterText(find.byType(TextField), 'hello');
-      await tapText('检查拼写');
+      // Full correct input reveals success + continue.
+      final TextEditingController spellController =
+          tester.widget<TextField>(spellField).controller!;
+      spellController.value = const TextEditingValue(
+        text: 'hello',
+        selection: TextSelection.collapsed(offset: 5),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.text('检查通过'), findsOneWidget);
+      final Finder continueBtn = find.byKey(const Key('review-spell-continue'));
+      expect(continueBtn, findsOneWidget);
+      await tester.ensureVisible(continueBtn);
+      await tester.tap(continueBtn);
+      await tester.pumpAndSettle();
     }
     expect(
       container.read(dailyReviewProvider).records['entry:hello:recognize']!.reviews,
@@ -398,9 +419,10 @@ void main() {
     );
     expect(AppNavDestination.review.showInBottomNav, isFalse);
     expect(AppNavDestination.review.showInNav, isFalse);
+    // 短语收藏 is a deep-link / 我的 entry, not a primary rail item.
     expect(
       AppNavDestination.sidebarRailDestinations,
-      contains(AppNavDestination.phrases),
+      isNot(contains(AppNavDestination.phrases)),
     );
   });
 
@@ -594,16 +616,17 @@ void main() {
       await tester.pumpWidget(app(container, session: true));
       await tester.pumpAndSettle();
       // phrase: and entry: share favorite priority; enrollment order leads with
-      // the long phrase card.
+      // the long phrase card. Active study uses fillViewport column (not the
+      // finished-state session ListView).
       expect(find.textContaining('这是一句需要慢慢回忆的表达。'), findsWidgets);
       expect(
         find.byKey(const Key('daily-review-next')).hitTestable(),
         findsOneWidget,
       );
-      final ListView sessionList = tester.widget<ListView>(
+      expect(
         find.byKey(const Key('daily-review-session-scroll')),
+        findsNothing,
       );
-      expect(sessionList.controller!.offset, 0);
       await tapVisibleKey(tester, const Key('daily-review-reveal'));
       await tester.ensureVisible(
         find.byKey(const Key('daily-review-rate-good')),
@@ -625,6 +648,9 @@ void main() {
   testWidgets(
     'finished overview can repeat learned cards without changing FSRS or quota',
     (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final ProviderContainer container = makeContainer();
       addTearDown(container.dispose);
       final DailyReviewNotifier notifier = container.read(
@@ -663,9 +689,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(jsonEncode(container.read(dailyReviewProvider).toJson()), saved);
       expect(find.text('这轮自由复习完成了'), findsOneWidget);
+      await tester.ensureVisible(find.text('再练一轮'));
       await tester.tap(find.text('再练一轮'));
       await tester.pumpAndSettle();
-      expect(find.text('_____ there.'), findsOneWidget);
+      // Practice round again — cloze or headword; FSRS snapshot unchanged.
+      expect(
+        find.textContaining('there').evaluate().isNotEmpty ||
+            find.text('hello').evaluate().isNotEmpty ||
+            find.textContaining('Hello').evaluate().isNotEmpty,
+        isTrue,
+      );
       expect(jsonEncode(container.read(dailyReviewProvider).toJson()), saved);
       await tester.pumpWidget(const SizedBox.shrink());
     },

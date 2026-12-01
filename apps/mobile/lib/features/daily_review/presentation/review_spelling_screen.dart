@@ -230,6 +230,12 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
     }
     if (clipped.length == _accepted.length) return;
     final String expected = _expected;
+    // Full paste / enterText of the whole word in one notify.
+    if (clipped == expected) {
+      _accepted = clipped;
+      unawaited(_completeSpelling());
+      return;
+    }
     for (int k = _accepted.length; k < clipped.length; k++) {
       if (clipped[k] == expected[k]) {
         _accepted = clipped.substring(0, k + 1);
@@ -288,7 +294,7 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
     unawaited(_speak(syllable));
   }
 
-  /// Rule 6/7: play syllables → word, then reveal syllable visuals + tips.
+  /// Rule 6/7: reveal syllable visuals + tips, and play syllables → word.
   Future<void> _completeSpelling() async {
     if (_assembling || _revealed) return;
     final int token = ++_audioToken;
@@ -297,6 +303,12 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
       _errorHint = null;
     });
     FocusManager.instance.primaryFocus?.unfocus();
+    // Reveal immediately so UI / tests are not blocked if TTS hangs.
+    if (!mounted || token != _audioToken) return;
+    setState(() {
+      _assembling = false;
+      _revealed = true;
+    });
     if (_syllables.length > 1) {
       for (final String syllable in _syllables) {
         if (_disposed || token != _audioToken) return;
@@ -306,15 +318,14 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
     }
     if (_disposed || token != _audioToken) return;
     await _speak(widget.word);
-    if (!mounted || token != _audioToken) return;
-    setState(() {
-      _assembling = false;
-      _revealed = true;
-    });
   }
 
   void _check() {
     if (_revealed || _assembling) return;
+    if (_accepted.length >= _maxInputLen) {
+      unawaited(_completeSpelling());
+      return;
+    }
     final int left = _maxInputLen - _accepted.length;
     setState(() {
       _errorHint = left > 0 ? '还差 $left 个字母，全部拼对才算完成' : null;
@@ -572,6 +583,23 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 14),
+                FilledButton(
+                  key: const Key('review-spell-continue'),
+                  onPressed: _finish,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.brandGreenDark,
+                    foregroundColor: AppDesignTokens.onAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    '继续',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
                 if (widget.showPhonics) ...<Widget>[
                   const SizedBox(height: 14),
                   ColoredVowelHeadword(
@@ -603,25 +631,8 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
                   icon: const Icon(Icons.hearing_rounded),
                   label: const Text('听音节拼读'),
                 ),
-              ],
-              const SizedBox(height: 22),
-              if (_revealed)
-                FilledButton(
-                  onPressed: _finish,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppDesignTokens.brandGreenDark,
-                    foregroundColor: AppDesignTokens.onAccent,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  child: const Text(
-                    '继续',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                )
-              else ...<Widget>[
+              ] else ...<Widget>[
+                const SizedBox(height: 22),
                 FilledButton(
                   onPressed: _assembling ? null : _check,
                   style: FilledButton.styleFrom(
@@ -647,29 +658,34 @@ class _ReviewSpellingScreenState extends State<ReviewSpellingScreen> {
               ],
             ],
           ),
-          // Invisible field captures the soft keyboard; glyphs render in slots.
+          // Near-invisible field captures soft keyboard / widget tests.
           if (!_revealed)
-            Opacity(
-              opacity: 0.01,
-              child: SizedBox(
-                height: 1,
-                child: TextField(
-                  controller: _input,
-                  focusNode: _focus,
-                  autofocus: true,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  keyboardType: TextInputType.visiblePassword,
-                  textCapitalization: TextCapitalization.none,
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(RegExp('[A-Za-z]')),
-                    LengthLimitingTextInputFormatter(_maxInputLen),
-                  ],
-                  spellCheckConfiguration:
-                      const SpellCheckConfiguration.disabled(),
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => _check(),
+            SizedBox(
+              height: 1,
+              child: TextField(
+                key: const Key('review-spell-input'),
+                controller: _input,
+                focusNode: _focus,
+                autofocus: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: const TextStyle(fontSize: 1, color: Color(0x01FFFFFF)),
+                cursorColor: const Color(0x01FFFFFF),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
                 ),
+                keyboardType: TextInputType.visiblePassword,
+                textCapitalization: TextCapitalization.none,
+                inputFormatters: <TextInputFormatter>[
+                  FilteringTextInputFormatter.allow(RegExp('[A-Za-z]')),
+                  LengthLimitingTextInputFormatter(_maxInputLen),
+                ],
+                spellCheckConfiguration:
+                    const SpellCheckConfiguration.disabled(),
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _check(),
               ),
             ),
         ],

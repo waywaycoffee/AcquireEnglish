@@ -338,7 +338,7 @@ class DailyReviewState {
   const DailyReviewState({
     this.records = const <String, ReviewRecord>{},
     this.days = const <String, ReviewDay>{},
-    this.dailyNewLimit = 5,
+    this.dailyNewLimit = 20,
     this.nextOrder = 1,
     this.dueReviewsSinceNew = 0,
     this.storageError,

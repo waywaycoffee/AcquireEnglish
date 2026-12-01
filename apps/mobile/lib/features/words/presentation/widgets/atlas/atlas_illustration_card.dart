@@ -61,10 +61,16 @@ class _AtlasIllustrationCardState
   }
 
   void _rebuildCandidates() {
+    Map<String, String> index = const <String, String>{};
+    try {
+      index = ref.read(atlasImageIndexProvider);
+    } catch (_) {
+      // Widget tests / rare hosts without ProviderScope still render a plate.
+    }
     final String resolved = resolveAtlasImageUrl(
       lemma: widget.word,
       fallback: widget.imageUrl,
-      index: ref.read(atlasImageIndexProvider),
+      index: index,
     );
     _candidates = atlasMediaUrlCandidates(resolved);
     _index = 0;
