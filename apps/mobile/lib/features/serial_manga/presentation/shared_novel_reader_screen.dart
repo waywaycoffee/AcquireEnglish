@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -72,6 +73,14 @@ class _SharedNovelReaderScreenState
       c.dispose();
     }
     super.dispose();
+  }
+
+  Future<void> _speakLemma(String word) async {
+    final String lemma = word.trim();
+    if (lemma.isEmpty) return;
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(lemma);
+    } catch (_) {}
   }
 
   void _scheduleFocusScroll() {

@@ -24,6 +24,7 @@ import 'word_book_provider.dart';
 import 'word_clip_launch.dart';
 import 'word_context_progress.dart';
 import 'word_video_relink.dart';
+import 'widgets/atlas/atlas_media_index.dart';
 import 'widgets/phonics_syllable_blocks.dart';
 import 'widgets/word_root_breakdown_panel.dart';
 
@@ -320,7 +321,17 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                 entry.definitionCn?.trim() ??
                 entry.offlineDefinitionCn ??
                 '');
-      final ReviewSource cardSource = reviewSourceForWordCard(entry);
+      final String bookLabel =
+          entry.tags.where((String t) => t.trim().isNotEmpty).firstOrNull ??
+              '';
+      final String atlasImage = resolveAtlasImageUrl(
+        lemma: entry.word,
+        index: ref.watch(atlasImageIndexProvider),
+      );
+      final ReviewSource cardSource = reviewSourceForWordCard(
+        entry,
+        bookLabel: bookLabel.isEmpty ? null : bookLabel,
+      ).withImageUrl(atlasImage);
       return Dialog(
       insetPadding: const EdgeInsets.all(20),
       child: ConstrainedBox(

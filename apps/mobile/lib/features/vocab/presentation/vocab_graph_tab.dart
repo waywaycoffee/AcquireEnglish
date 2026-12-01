@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../router/app_router.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -11,6 +10,7 @@ import '../../words/presentation/syllabus_books_provider.dart';
 import '../data/vocab_goal_store.dart';
 import 'vocab_galaxy_layout.dart';
 import 'vocab_galaxy_view.dart';
+import 'vocab_star_word_card.dart';
 import 'vocab_theme.dart';
 
 /// 02 单词图谱 — Word-Atlas-style spiral star map of the active word book.
@@ -138,8 +138,11 @@ class _VocabGraphTabState extends ConsumerState<VocabGraphTab> {
                 states: states,
                 litCount: lit,
                 onTapWord: (String word) {
-                  context.push(
-                    '${SGRoute.reviewSession.route}?practice=1&kind=word&focus=${Uri.encodeComponent(word)}',
+                  openVocabStarWordCard(
+                    context: context,
+                    ref: ref,
+                    rawWord: word,
+                    book: book,
                   );
                 },
               ),

@@ -39,11 +39,16 @@ class VocabGoalNotifier extends Notifier<VocabGoal> {
   }
 
   /// Download exam core book when missing (progress card needs local words).
+  ///
+  /// Also refreshes a local copy that still lacks scene `topic` tags (older
+  /// downloads dumped most lemmas into「其他常用」).
   Future<SyllabusBook?> ensureGoalBookDownloaded([VocabGoal? goal]) async {
     final VocabGoal g = goal ?? state;
     final SyllabusBooksState books = ref.read(syllabusBooksProvider);
     final SyllabusBook? existing = books.bookById(g.syllabusBookId);
-    if (existing != null) return existing;
+    if (existing != null && !_needsSceneTopicRefresh(existing)) {
+      return existing;
+    }
     try {
       final SyllabusBook book = await ref
           .read(acquireApiClientProvider)
@@ -52,8 +57,17 @@ class VocabGoalNotifier extends Notifier<VocabGoal> {
             book.copyWith(builtin: false),
           );
     } catch (_) {
-      return null;
+      return existing;
     }
+  }
+
+  /// True when fewer than half the lemmas carry a scene/topic tag.
+  static bool _needsSceneTopicRefresh(SyllabusBook book) {
+    if (book.words.isEmpty) return true;
+    final int tagged = book.words
+        .where((SyllabusWord w) => w.topic.trim().isNotEmpty)
+        .length;
+    return tagged * 2 < book.words.length;
   }
 
   /// Ensure the illustrated companion lexicon is on device for word-card art.
