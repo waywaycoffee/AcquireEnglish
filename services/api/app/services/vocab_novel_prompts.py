@@ -5,6 +5,11 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from app.services.vocab_sense_policy import (
+    POLYSEMY_CONSTRAINT_PROMPT,
+    format_target_words_for_prompt,
+)
+
 # ---------------------------------------------------------------------------
 # Genres (ch.6) — keep Chinese ids stable for the App
 # ---------------------------------------------------------------------------
@@ -296,6 +301,8 @@ _TW1_SYSTEM = """你是单词记忆连载小说编剧，只输出纯文字剧情
    错误例：剧烈的【dizzy 晕眩的】… / dizzy（晕眩的）… / **dizzy** …
    禁止在正文里写中文释义、音标、词性、括号注释或【】标注；释义只写在 vocab_list，供侧边栏展示。
 11. 本轮词表每一个新词、以及应复现词，都必须在正文中至少出现 1 次英文形式（可屈折，词表仍登记原形）。
+12. 多义词释义必须遵守下列规则（最高优先级之一，不得为凑剧情改用列表外义项）。正文不写释义，但 vocab_list.meaning 必须是本句语境义，且只能选自该词 core_senses；卡片侧可展示全部核心义并高亮本章语境义：
+{polysemy_rules}
 
 只输出 JSON（不要 markdown 围栏、不要闲聊），字段与格式 B 一一对应：
 {{
@@ -304,13 +311,13 @@ _TW1_SYSTEM = """你是单词记忆连载小说编剧，只输出纯文字剧情
   "highlight": "一句话概括本章亮点",
   "content": "完整中文剧情（叙述+对白），生词处用英文替换中文，正文不写释义",
   "vocab_list": [
-    {{"word": "lemma", "pos": "n.", "meaning": "中文释义", "chapter_count": 2, "exposure_count": 3}}
+    {{"word": "lemma", "pos": "n.", "meaning": "本句语境义（必须∈core_senses）", "chapter_count": 2, "exposure_count": 3, "sense_freq_rank": 1}}
   ],
   "cliffhanger": "本章悬念断点内容",
   "story_synopsis": "本章梗概，供下一章续写",
   "gap_report": "词表不足时的缺口说明，无缺口则空字符串"
 }}
-vocab_list 每行对应格式 B「原形 / 词性 / 中文释义 / 本章出现次数 / 累计曝光次数」。
+vocab_list 每行对应格式 B「原形 / 词性 / 中文释义 / 本章出现次数 / 累计曝光次数」；meaning 必须落在该词 core_senses 内，拿不准用 freq_rank=1；可选填 sense_freq_rank。
 """
 
 
@@ -350,6 +357,7 @@ def build_chapter_system(
         body_hi=int(bhi),
         lemma_capacity=max(40, int(lemma_capacity or CHAPTER_LEMMA_CAPACITY)),
         chapter_num_hint=int(chapter_num_hint),
+        polysemy_rules=POLYSEMY_CONSTRAINT_PROMPT,
     )
 
 
@@ -358,7 +366,7 @@ def build_chapter_user(
     book_title: str,
     chapter_num: int,
     total_chapters: int,
-    target_words: list[dict[str, str]],
+    target_words: list[dict[str, Any]],
     used_vocab: list[str],
     last_synopsis: str,
     density_tier: int = 3,
@@ -380,11 +388,7 @@ def build_chapter_user(
     blo, bhi = body_chars or DENSE_BODY_CHARS
     capacity = max(40, int(lemma_capacity or CHAPTER_LEMMA_CAPACITY))
     exposure_target = max(1, int(min_exposure or MIN_EXPOSURE_TARGET))
-    words_line = ", ".join(
-        f"{w['word']}"
-        + (f"({w['meaning']})" if w.get("meaning") else "")
-        for w in target_words
-    )
+    words_line = format_target_words_for_prompt(target_words)
     used = ", ".join(used_vocab[:120]) if used_vocab else "（无）"
     known = ", ".join((known_words or [])[:80]) if known_words else "（无）"
     expo_parts: list[str] = []
@@ -423,5 +427,5 @@ def build_chapter_user(
         f"已掌握熟词：{known}\n"
         f"{continue_note}\n"
         "请输出符合 system 约束的 JSON。正文里每个本轮新词与应复现词都必须用英文直接替换中文位置，"
-        "不要在正文附加中文释义或【】标注。"
+        "不要在正文附加中文释义或【】标注；vocab_list.meaning 只能选自各词 core_senses，拿不准用默认(freq_rank=1)。"
     )

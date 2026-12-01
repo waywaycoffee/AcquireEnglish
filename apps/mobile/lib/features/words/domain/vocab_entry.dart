@@ -75,6 +75,19 @@ String vocabFsrsKey(String lemma, WordPracticeMode mode) {
   return 'entry:${vocabEntryIdForLemma(lemma)}:${mode.name}';
 }
 
+/// Sense-linked FSRS key (same lemma, not a separate word).
+///
+/// Priority: freq_rank1 first; rank2/3 join only after rank1 is stable, or when
+/// a serial-manga chapter introduces that contextual sense.
+String vocabSenseFsrsKey(
+  String lemma,
+  WordPracticeMode mode, {
+  required int freqRank,
+}) {
+  final int rank = freqRank < 1 ? 1 : freqRank;
+  return 'entry:${vocabEntryIdForLemma(lemma)}:s$rank:${mode.name}';
+}
+
 String legacyWordFsrsKey(String lemma) => 'word:${vocabEntryIdForLemma(lemma)}';
 
 /// Parse lemma from review keys used in the daily queue.
@@ -85,6 +98,11 @@ String legacyWordFsrsKey(String lemma) => 'word:${vocabEntryIdForLemma(lemma)}';
 String? lemmaFromReviewKey(String key) {
   if (key.startsWith('entry:')) {
     final List<String> parts = key.split(':');
+    // entry:{lemma}:{mode}
+    // entry:{lemma}:s{rank}:{mode}
+    if (parts.length >= 4 && parts[parts.length - 2].startsWith('s')) {
+      return parts.sublist(1, parts.length - 2).join(':');
+    }
     if (parts.length >= 3) {
       return parts.sublist(1, parts.length - 1).join(':');
     }
@@ -109,6 +127,16 @@ WordPracticeMode? modeFromReviewKey(String key) {
   final int idx = key.lastIndexOf(':');
   if (idx <= 0) return null;
   return WordPracticeModeX.tryParse(key.substring(idx + 1));
+}
+
+/// Sense freq_rank from `entry:{lemma}:s{n}:{mode}`; null if legacy key.
+int? senseRankFromReviewKey(String key) {
+  if (!key.startsWith('entry:')) return null;
+  final List<String> parts = key.split(':');
+  if (parts.length < 4) return null;
+  final String maybe = parts[parts.length - 2];
+  if (!maybe.startsWith('s')) return null;
+  return int.tryParse(maybe.substring(1));
 }
 
 /// Rough CEFR from SUBTLEX-style frequency rank (1 = most common).

@@ -24,6 +24,11 @@ from app.services.curriculum_vocab import get_index
 from app.services.llm_env import resolve_deepseek
 from app.services.serial_chapter_validator import validate_chapter
 from app.services.syllabus_books import load_book_json
+from app.services.vocab_sense_policy import (
+    POLYSEMY_CONSTRAINT_PROMPT,
+    clamp_meaning_to_core,
+    enrich_word_row,
+)
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 log = logging.getLogger(__name__)
@@ -41,24 +46,26 @@ _PROMPT = """# 角色
 - last_synopsis：{last_synopsis}
 - used_vocab：{used_vocab}
 - target_words：{target_words}
+  （每项含 word / meaning / core_senses；core_senses 为 1–3 个最高频核心释义，带 freq_rank）
 
 # 硬性约束
 1. 本章只能使用 target_words 中的英文生词；除此之外出现的英文单词，必须来自 used_vocab 或对应学段的已学基础词，禁止引入其他未授权生词。
-2. target_words 每个词在本章自然出现 2–3 次，释义只在第一次出现时以「**word** (释义)」形式标注，后续复现不再重复标注。
+2. target_words 每个词在本章自然出现 2–3 次，释义只在第一次出现时以「**word** (本句语境义)」形式标注，后续复现不再重复标注。
 3. 剧情与上一章 last_synopsis 衔接，保持 characters 人设一致；本章完成一个独立小事件，同时推进 main_plot。
 4. 题材：K12 学段以校园、友情、成长、日常探索为主，不写过度恋爱情节；高中及以上可使用青春校园题材。
 5. 正文为中文叙事主线，英文生词嵌入句中；句式难度匹配 level，不使用超纲长难句。
 6. 单章篇幅控制在 3–5 分钟阅读量；对话口语化，便于后续 TTS 朗读与数字人配音。
 7. 你不得替换、删减 target_words 中的任何单词，也不得自行补充生词。
+8. {polysemy_rules}
 
 # 输出格式（JSON，不要多余闲聊）
 {{
   "chapter_title": "本章标题",
   "story_synopsis": "本章梗概，供下一章续写",
-  "content": "带高亮单词的中文连载正文，生词格式：**word** (释义)",
+  "content": "带高亮单词的中文连载正文，生词格式：**word** (本句语境义)",
   "en_script": "对应英文剧本，用于数字人短剧配音",
   "srt_subtitle": [],
-  "vocab_list": [{{"word": "word", "meaning": "释义"}}]
+  "vocab_list": [{{"word": "word", "meaning": "本句语境义（必须∈core_senses）", "sense_freq_rank": 1}}]
 }}
 """
 
@@ -130,36 +137,48 @@ def _infer_level(book: dict, explicit: str | None) -> str:
     return "zhongkao"
 
 
-def _book_words(book: dict) -> list[dict[str, str]]:
+def _book_words(book: dict) -> list[dict[str, Any]]:
     raw = book.get("words")
     if not isinstance(raw, list):
         return []
-    out: list[dict[str, str]] = []
+    out: list[dict[str, Any]] = []
     seen: set[str] = set()
     for item in raw:
         if isinstance(item, dict):
             w = str(item.get("word") or "").strip().lower()
             gloss = str(item.get("gloss") or item.get("meaning") or "").strip()
+            row: dict[str, Any] = {
+                "word": w,
+                "meaning": gloss[:120],
+                "gloss": gloss[:120],
+            }
+            if item.get("senses") is not None:
+                row["senses"] = item.get("senses")
+            if item.get("core_senses") is not None:
+                row["core_senses"] = item.get("core_senses")
+            if item.get("pos_list") is not None:
+                row["pos_list"] = item.get("pos_list")
         elif isinstance(item, str):
             w = item.strip().lower()
-            gloss = ""
+            row = {"word": w, "meaning": "", "gloss": ""}
         else:
             continue
-        w = re.sub(r"[^a-z'-]+", "", w)
+        w = re.sub(r"[^a-z'-]+", "", str(row.get("word") or ""))
         if len(w) < 2 or w in seen:
             continue
         seen.add(w)
-        out.append({"word": w, "meaning": gloss[:120]})
+        row["word"] = w
+        out.append(enrich_word_row(row))
     return out
 
 
 def _pick_target_words(
-    words: list[dict[str, str]],
+    words: list[dict[str, Any]],
     learned: set[str],
     *,
     level: str,
     daily_new_count: int | None,
-) -> list[dict[str, str]]:
+) -> list[dict[str, Any]]:
     lo, hi = _LEVEL_QUOTA.get(level, (5, 8))
     # Client quota wins when provided (clamped 3–10); else use level default hi.
     if daily_new_count is not None:
@@ -177,7 +196,7 @@ def _pick_target_words(
     return picked
 
 
-def _normalize_payload(payload: object, target_words: list[dict[str, str]]) -> dict | None:
+def _normalize_payload(payload: object, target_words: list[dict[str, Any]]) -> dict | None:
     if not isinstance(payload, dict):
         return None
     title = str(payload.get("chapter_title") or "").strip()[:80]
@@ -187,8 +206,11 @@ def _normalize_payload(payload: object, target_words: list[dict[str, str]]) -> d
     srt = payload.get("srt_subtitle")
     if srt is None:
         srt = []
+    by_lemma = {
+        str(t.get("word") or "").strip().lower(): t for t in target_words if t.get("word")
+    }
     vocab_raw = payload.get("vocab_list")
-    vocab_list: list[dict[str, str]] = []
+    vocab_list: list[dict[str, Any]] = []
     if isinstance(vocab_raw, list):
         for item in vocab_raw:
             if isinstance(item, dict):
@@ -197,13 +219,33 @@ def _normalize_payload(payload: object, target_words: list[dict[str, str]]) -> d
                     item.get("meaning") or item.get(w) or item.get("gloss") or ""
                 ).strip()
                 if w:
-                    vocab_list.append({"word": w, "meaning": meaning[:120]})
+                    core = by_lemma.get(w, {}).get("core_senses") or []
+                    if isinstance(core, list) and core:
+                        meaning = clamp_meaning_to_core(
+                            meaning,
+                            core,
+                            context=content,
+                        )
+                    row: dict[str, Any] = {"word": w, "meaning": meaning[:120]}
+                    rank = item.get("sense_freq_rank")
+                    if rank is not None:
+                        try:
+                            row["sense_freq_rank"] = int(rank)
+                        except (TypeError, ValueError):
+                            pass
+                    vocab_list.append(row)
             elif isinstance(item, str):
                 # tolerate {"word": "meaning"} flattened oddly
                 pass
     if not vocab_list:
         vocab_list = [
-            {"word": t["word"], "meaning": t.get("meaning") or ""} for t in target_words
+            {
+                "word": t["word"],
+                "meaning": t.get("meaning") or "",
+                "sense_freq_rank": 1,
+                "core_senses": t.get("core_senses") or [],
+            }
+            for t in target_words
         ]
     if not content or len(content) < 40:
         return None
@@ -246,24 +288,72 @@ async def _call_deepseek(system: str, user_msg: str) -> dict:
 
 
 def _public_chapter(chapter: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    patched = store.apply_gloss_overrides_to_chapter(chapter)
     return {
-        "chapter_id": chapter["chapter_id"],
-        "story_id": chapter["story_id"],
-        "book_id": chapter["book_id"],
-        "chapter_num": chapter["chapter_num"],
-        "assign_date": chapter["assign_date"],
-        "chapter_title": chapter["chapter_title"],
+        "chapter_id": patched["chapter_id"],
+        "story_id": patched["story_id"],
+        "book_id": patched["book_id"],
+        "chapter_num": patched["chapter_num"],
+        "assign_date": patched["assign_date"],
+        "chapter_title": patched["chapter_title"],
         "story_title": snapshot.get("story_title") or "",
-        "story_synopsis": chapter["story_synopsis"],
-        "content": chapter["content"],
-        "en_script": chapter.get("en_script") or "",
-        "srt_subtitle": chapter.get("srt_subtitle") or [],
-        "vocab_list": chapter.get("vocab_list") or [],
-        "target_words": chapter.get("target_words") or [],
-        "validation": chapter.get("validation") or {},
+        "story_synopsis": patched["story_synopsis"],
+        "content": patched["content"],
+        "en_script": patched.get("en_script") or "",
+        "srt_subtitle": patched.get("srt_subtitle") or [],
+        "vocab_list": patched.get("vocab_list") or [],
+        "target_words": patched.get("target_words") or [],
+        "validation": patched.get("validation") or {},
+        "gloss_overrides": patched.get("gloss_overrides") or [],
         "level": snapshot.get("level_key") or "zhongkao",
         "cached": True,
     }
+
+
+class GlossOverrideBody(BaseModel):
+    book_id: str = Field(..., min_length=1, max_length=128)
+    chapter_num: int = Field(..., ge=1, le=100000)
+    lemma: str = Field(..., min_length=1, max_length=64)
+    meaning: str = Field(..., min_length=1, max_length=120)
+    sentence_id: str = Field(default="*", max_length=64)
+    sense_freq_rank: int = Field(default=1, ge=1, le=3)
+    note: str = Field(default="", max_length=200)
+
+
+@router.put("/serial-chapters/gloss-override")
+async def put_serial_gloss_override(
+    body: GlossOverrideBody,
+    user: User = Depends(get_current_user),
+) -> dict:
+    """校对兜底：强制指定某章/某句目标词释义，覆盖自动消歧结果。"""
+    try:
+        row = store.upsert_gloss_override(
+            book_id=body.book_id.strip(),
+            chapter_num=body.chapter_num,
+            lemma=body.lemma,
+            meaning=body.meaning,
+            sentence_id=body.sentence_id,
+            sense_freq_rank=body.sense_freq_rank,
+            note=body.note,
+            updated_by=int(user.id),
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"ok": True, "override": row}
+
+
+@router.get("/serial-chapters/gloss-overrides")
+async def get_serial_gloss_overrides(
+    book_id: str,
+    chapter_num: int,
+    user: User = Depends(get_current_user),
+) -> dict:
+    del user  # auth gate only
+    bid = (book_id or "").strip()
+    if not bid:
+        raise HTTPException(422, "需要 book_id")
+    items = store.list_gloss_overrides(book_id=bid, chapter_num=int(chapter_num))
+    return {"book_id": bid, "chapter_num": int(chapter_num), "overrides": items}
 
 
 @router.get("/serial-chapters/today")
@@ -354,6 +444,7 @@ async def generate_serial_chapter(
         last_synopsis=snap.get("last_chapter_synopsis") or "（首章，请开启主线）",
         used_vocab=", ".join(used[:120]) or "(none)",
         target_words=target_blob,
+        polysemy_rules=POLYSEMY_CONSTRAINT_PROMPT,
     )
     user_msg = (
         f"main_plot: {snap.get('main_plot') or ''}\n"

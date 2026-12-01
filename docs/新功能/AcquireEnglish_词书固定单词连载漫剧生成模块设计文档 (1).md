@@ -142,29 +142,36 @@ CREATE TABLE `ik_daily_word_assignment` (
 - characters：{{characters}}
 - last_synopsis：{{last_chapter_synopsis}}
 - used_vocab：{{used_vocab}}（已学旧词，可复用）
-- target_words：{{target_words}}（本章固定新词，含英文与中文释义）
+- target_words：{{target_words}}（本章固定新词；含 word / meaning / core_senses，core_senses 为 1–3 个最高频核心释义）
 
 # 硬性约束
 1. 本章只能使用 target_words 中的英文生词；除此之外出现的英文单词，必须来自 used_vocab 或对应学段的已学基础词，禁止引入其他未授权生词。
-2. target_words 每个词在本章自然出现 2–3 次，释义只在第一次出现时以「**word** (释义)」形式标注，后续复现不再重复标注。
+2. target_words 每个词在本章自然出现 2–3 次，释义只在第一次出现时以「**word** (本句语境义)」形式标注，后续复现不再重复标注。
 3. 剧情与上一章 last_synopsis 衔接，保持 characters 人设一致；本章完成一个独立小事件，同时推进 main_plot。
 4. 题材：K12 学段以校园、友情、成长、日常探索为主，不写过度恋爱情节；高中及以上可使用青春校园题材。
 5. 正文为中文叙事主线，英文生词嵌入句中；句式难度匹配 level，不使用超纲长难句。
 6. 单章篇幅控制在 3–5 分钟阅读量；对话口语化，便于后续 TTS 朗读与数字人配音。
 7. 你不得替换、删减 target_words 中的任何单词，也不得自行补充生词。
+8. 【多义词释义约束规则】每个目标词只使用词库绑定的 1–3 个最高频核心释义；优先匹配剧情上下文，无法区分时固定用 freq_rank=1；正文只标本句语境义；可跨章自然轮换核心义，但不强行切换；禁止优先选用顺位靠后的释义（如 air 无神态剧情时不得直接选「态度」）。
 
 # 输出格式（JSON，不要多余闲聊）
 {
   "chapter_title": "本章标题",
   "story_synopsis": "本章梗概，供下一章续写",
-  "content": "带高亮单词的中文连载正文，生词格式：**word** (释义)",
+  "content": "带高亮单词的中文连载正文，生词格式：**word** (本句语境义)",
   "en_script": "对应英文剧本，用于数字人短剧配音",
   "srt_subtitle": "按句切分的字幕文本，含起止时间占位",
   "vocab_list": [
-    { "word": "释义", "meaning": "..." }
+    { "word": "word", "meaning": "本句语境义（必须∈core_senses）", "sense_freq_rank": 1 }
   ]
 }
 ```
+
+### 5.0 多义消歧与校对 / FSRS 配套
+
+- **消歧**：服务端 `vocab_sense_policy.disambiguate_word` 仅在 `is_core` 义项中选；相似度不足时回退 `freq_rank=1`（当前为词面重叠近似，后续可换 embedding）。
+- **校对覆盖**：`PUT /api/learning/serial-chapters/gloss-override` 可按 `book_id + chapter_num + lemma (+ sentence_id)` 强制指定释义；读章时自动覆盖正文与 `vocab_list`。
+- **FSRS**：记忆优先级 `freq_rank1 > 2 > 3`；新词先考 rank1；剧情出现第 2/3 义时追加同 lemma 的义项复习键 `entry:{lemma}:s{n}:{mode}`，不新建独立单词。
 
 ### 5.1 输出 Schema 字段说明
 

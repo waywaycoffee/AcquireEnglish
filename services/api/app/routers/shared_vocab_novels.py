@@ -32,6 +32,7 @@ from app.services.vocab_novel_prompts import (
     genre_hook,
     resolve_density_plan,
 )
+from app.services.vocab_sense_policy import clamp_meaning_to_core, enrich_word_row
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 log = logging.getLogger(__name__)
@@ -78,31 +79,38 @@ class EnqueueBody(BaseModel):
     known_words: list[str] = Field(default_factory=list, max_length=5000)
 
 
-def _book_words(book: dict) -> list[dict[str, str]]:
+def _book_words(book: dict) -> list[dict[str, Any]]:
     raw = book.get("words")
     if not isinstance(raw, list):
         return []
-    out: list[dict[str, str]] = []
+    out: list[dict[str, Any]] = []
     seen: set[str] = set()
     for item in raw:
         if isinstance(item, dict):
             w = str(item.get("word") or "").strip().lower()
             gloss = str(item.get("gloss") or item.get("meaning") or "").strip()
             pos = str(item.get("pos") or item.get("part_of_speech") or "").strip()
+            row: dict[str, Any] = {
+                "word": w,
+                "meaning": gloss[:120],
+                "gloss": gloss[:120],
+            }
+            if pos:
+                row["pos"] = pos[:20]
+            for key in ("senses", "core_senses", "pos_list"):
+                if item.get(key) is not None:
+                    row[key] = item.get(key)
         elif isinstance(item, str):
             w = item.strip().lower()
-            gloss = ""
-            pos = ""
+            row = {"word": w, "meaning": "", "gloss": ""}
         else:
             continue
-        w = re.sub(r"[^a-z'-]+", "", w)
+        w = re.sub(r"[^a-z'-]+", "", str(row.get("word") or ""))
         if len(w) < 2 or w in seen:
             continue
         seen.add(w)
-        row: dict[str, str] = {"word": w, "meaning": gloss[:120]}
-        if pos:
-            row["pos"] = pos[:20]
-        out.append(row)
+        row["word"] = w
+        out.append(enrich_word_row(row))
     return out
 
 
@@ -349,12 +357,19 @@ def _parse_format_b_text(text: str) -> dict[str, Any] | None:
     }
 
 
-def _normalize_vocab_item(item: dict[str, Any]) -> dict[str, Any] | None:
+def _normalize_vocab_item(
+    item: dict[str, Any],
+    *,
+    core_senses: list[dict[str, Any]] | None = None,
+    context: str = "",
+) -> dict[str, Any] | None:
     w = str(item.get("word") or "").strip().lower()
     w = re.sub(r"[^a-z'-]+", "", w)
     if len(w) < 2:
         return None
     meaning = str(item.get("meaning") or item.get("gloss") or "").strip()[:120]
+    if core_senses:
+        meaning = clamp_meaning_to_core(meaning, core_senses, context=context)
     pos = str(item.get("pos") or item.get("part_of_speech") or "").strip()[:20]
     try:
         chapter_count = int(item.get("chapter_count") or item.get("count") or 1)
@@ -364,18 +379,27 @@ def _normalize_vocab_item(item: dict[str, Any]) -> dict[str, Any] | None:
         exposure_count = int(item.get("exposure_count") or item.get("exposure") or chapter_count)
     except (TypeError, ValueError):
         exposure_count = chapter_count
-    return {
+    out: dict[str, Any] = {
         "word": w,
         "pos": pos,
         "meaning": meaning,
         "chapter_count": max(1, chapter_count),
         "exposure_count": max(1, exposure_count),
     }
+    if core_senses:
+        out["core_senses"] = core_senses
+    rank = item.get("sense_freq_rank")
+    if rank is not None:
+        try:
+            out["sense_freq_rank"] = int(rank)
+        except (TypeError, ValueError):
+            pass
+    return out
 
 
 def _normalize_payload(
     payload: object,
-    target_words: list[dict[str, str]],
+    target_words: list[dict[str, Any]],
     *,
     exposure: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
@@ -400,13 +424,25 @@ def _normalize_payload(
     cliffhanger = str(data.get("cliffhanger") or data.get("悬念") or "").strip()[:400]
     content = str(data.get("content") or "").strip()
     gap_report = str(data.get("gap_report") or "").strip()[:400]
+    by_lemma = {
+        str(t.get("word") or "").strip().lower(): t for t in target_words if t.get("word")
+    }
     vocab_raw = data.get("vocab_list")
     vocab_list: list[dict[str, Any]] = []
     if isinstance(vocab_raw, list):
         for item in vocab_raw:
             if not isinstance(item, dict):
                 continue
-            norm = _normalize_vocab_item(item)
+            lemma = str(item.get("word") or "").strip().lower()
+            core = by_lemma.get(lemma, {}).get("core_senses")
+            core_list = (
+                [s for s in core if isinstance(s, dict)] if isinstance(core, list) else None
+            )
+            norm = _normalize_vocab_item(
+                item,
+                core_senses=core_list,
+                context=content,
+            )
             if norm:
                 vocab_list.append(norm)
     if not vocab_list:
@@ -421,6 +457,8 @@ def _normalize_payload(
                     "meaning": t.get("meaning") or "",
                     "chapter_count": 1,
                     "exposure_count": int(expo.get(w, 0)) + 1,
+                    "core_senses": t.get("core_senses") or [],
+                    "sense_freq_rank": 1,
                 }
             )
     content = _strip_inline_glosses(content)

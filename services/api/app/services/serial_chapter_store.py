@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from app.config import settings
+from app.services.vocab_sense_policy import sense_override_key
 
 _LOCK = threading.Lock()
 
@@ -61,6 +63,20 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
         );
         CREATE INDEX IF NOT EXISTS ix_chapters_story
             ON chapters (story_id, chapter_num);
+        CREATE TABLE IF NOT EXISTS gloss_overrides (
+            override_key TEXT PRIMARY KEY,
+            book_id TEXT NOT NULL,
+            chapter_num INTEGER NOT NULL,
+            lemma TEXT NOT NULL,
+            sentence_id TEXT NOT NULL DEFAULT '*',
+            meaning TEXT NOT NULL,
+            sense_freq_rank INTEGER NOT NULL DEFAULT 1,
+            note TEXT NOT NULL DEFAULT '',
+            updated_by INTEGER NOT NULL DEFAULT 0,
+            updated_at REAL NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS ix_gloss_overrides_chapter
+            ON gloss_overrides (book_id, chapter_num);
         """
     )
     conn.commit()
@@ -318,3 +334,139 @@ def _row_to_chapter(row: sqlite3.Row) -> dict[str, Any]:
         "validation": json.loads(row["validation_json"] or "{}"),
         "created_at": float(row["created_at"] or 0),
     }
+
+
+def upsert_gloss_override(
+    *,
+    book_id: str,
+    chapter_num: int,
+    lemma: str,
+    meaning: str,
+    sentence_id: str = "*",
+    sense_freq_rank: int = 1,
+    note: str = "",
+    updated_by: int = 0,
+) -> dict[str, Any]:
+    """Manual sense override for a chapter (or single sentence_id)."""
+    lemma_n = re.sub(r"[^a-z'-]+", "", (lemma or "").strip().lower())
+    if len(lemma_n) < 2:
+        raise ValueError("lemma required")
+    meaning_n = (meaning or "").strip()[:120]
+    if not meaning_n:
+        raise ValueError("meaning required")
+    key = sense_override_key(
+        book_id=book_id,
+        chapter_num=chapter_num,
+        lemma=lemma_n,
+        sentence_id=sentence_id,
+    )
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                INSERT INTO gloss_overrides (
+                    override_key, book_id, chapter_num, lemma, sentence_id,
+                    meaning, sense_freq_rank, note, updated_by, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(override_key) DO UPDATE SET
+                    meaning=excluded.meaning,
+                    sense_freq_rank=excluded.sense_freq_rank,
+                    note=excluded.note,
+                    updated_by=excluded.updated_by,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    key,
+                    (book_id or "").strip(),
+                    int(chapter_num),
+                    lemma_n,
+                    (sentence_id or "*").strip() or "*",
+                    meaning_n,
+                    max(1, int(sense_freq_rank or 1)),
+                    (note or "").strip()[:200],
+                    int(updated_by or 0),
+                    now,
+                ),
+            )
+            conn.commit()
+            row = conn.execute(
+                "SELECT * FROM gloss_overrides WHERE override_key=?",
+                (key,),
+            ).fetchone()
+            assert row is not None
+            return dict(row)
+        finally:
+            conn.close()
+
+
+def list_gloss_overrides(*, book_id: str, chapter_num: int) -> list[dict[str, Any]]:
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT * FROM gloss_overrides
+                WHERE book_id=? AND chapter_num=?
+                ORDER BY lemma, sentence_id
+                """,
+                ((book_id or "").strip(), int(chapter_num)),
+            ).fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()
+
+
+def apply_gloss_overrides_to_chapter(chapter: dict[str, Any]) -> dict[str, Any]:
+    """Rewrite vocab_list + inline glosses using chapter-level overrides."""
+    overrides = list_gloss_overrides(
+        book_id=str(chapter.get("book_id") or ""),
+        chapter_num=int(chapter.get("chapter_num") or 0),
+    )
+    if not overrides:
+        return chapter
+    # Chapter-wide ("*") first; sentence-specific keys reserved for later UI.
+    by_lemma: dict[str, str] = {}
+    for item in overrides:
+        lemma = str(item.get("lemma") or "").strip().lower()
+        meaning = str(item.get("meaning") or "").strip()
+        sid = str(item.get("sentence_id") or "*").strip() or "*"
+        if not lemma or not meaning:
+            continue
+        if sid == "*" or lemma not in by_lemma:
+            by_lemma[lemma] = meaning
+
+    if not by_lemma:
+        return chapter
+
+    out = dict(chapter)
+    vocab = []
+    for item in list(chapter.get("vocab_list") or []):
+        if not isinstance(item, dict):
+            continue
+        row = dict(item)
+        w = str(row.get("word") or "").strip().lower()
+        if w in by_lemma:
+            row["meaning"] = by_lemma[w]
+            row["sense_override"] = True
+        vocab.append(row)
+    out["vocab_list"] = vocab
+
+    content = str(chapter.get("content") or "")
+    for lemma, meaning in by_lemma.items():
+        content = re.sub(
+            rf"(\*\*{re.escape(lemma)}\*\*)\s*\([^)]*\)",
+            rf"\1 ({meaning})",
+            content,
+            flags=re.IGNORECASE,
+        )
+        content = re.sub(
+            rf"【\s*({re.escape(lemma)})\s+[^】]+?】",
+            rf"【\1 {meaning}】",
+            content,
+            flags=re.IGNORECASE,
+        )
+    out["content"] = content
+    out["gloss_overrides"] = overrides
+    return out
