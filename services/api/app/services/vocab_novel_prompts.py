@@ -88,13 +88,20 @@ DENSITY_TIERS: dict[int, dict[str, Any]] = {
     },
 }
 
-DEFAULT_DAILY_CHAPTERS = 3
+# Learner reading pace (UI): about 10 chapters / day.
+DEFAULT_DAILY_CHAPTERS = 10
+# Dense immersion: ~100 English lemmas/chapter (new + recurrence).
+CHAPTER_LEMMA_CAPACITY = 100
+# Soft lifelong target inside the novel (user stars unknowns into FSRS).
+MIN_EXPOSURE_TARGET = 7
 BATCH_CHAPTERS = 6  # first-batch generation size (T-1 style)
 MAX_BATCH_CHAPTERS = 12
+# Longer bodies so ~100 inline lemmas stay readable.
+DENSE_BODY_CHARS = (2400, 3200)
 
 
 def default_target_days(book_total: int) -> int:
-    """Experience defaults by book size (ch.2 B / D)."""
+    """Fallback calendar days when pace cannot be derived from chapter plan."""
     n = max(0, int(book_total))
     if n <= 1500:
         return 25
@@ -134,47 +141,55 @@ def resolve_density_plan(
     daily_chapters: int = DEFAULT_DAILY_CHAPTERS,
     target_days: int | None = None,
     density_tier: int | None = None,
+    lemma_capacity: int = CHAPTER_LEMMA_CAPACITY,
+    min_exposure: int = MIN_EXPOSURE_TARGET,
 ) -> dict[str, Any]:
-    """Compute tier + words/chapter mid + planned chapter count."""
-    days = int(target_days) if target_days and target_days > 0 else default_target_days(book_total)
-    daily = max(1, int(daily_chapters or DEFAULT_DAILY_CHAPTERS))
-    needed = words_per_chapter_needed(
-        book_total, daily_chapters=daily, target_days=days
+    """Plan a readable novel length from dense chapters + 7× exposures.
+
+    planned ≈ ceil(book_total × 7 / 100). Example: 高考核心 ~4208 → ~295 章,
+    ~10 章/天 → 约 30 天。每章约 100 个英文词位（新词 + 复现），用户自行收藏生词进 FSRS。
+    """
+    n = max(1, int(book_total))
+    capacity = max(40, int(lemma_capacity or CHAPTER_LEMMA_CAPACITY))
+    exposure = max(1, int(min_exposure or MIN_EXPOSURE_TARGET))
+    read_daily = max(1, int(daily_chapters or DEFAULT_DAILY_CHAPTERS))
+
+    planned = max(1, int(math.ceil((n * exposure) / float(capacity))))
+    # Spread first-seen lemmas evenly; remainder of the 100 slots = recurrence.
+    new_mid = max(6, min(40, int(round(n / float(planned)))))
+    recurrence_slots = max(0, capacity - new_mid)
+    needed = n / float(planned)
+
+    tier = (
+        int(density_tier)
+        if density_tier in DENSITY_TIERS
+        else pick_density_tier(needed)
     )
-    # If needed > 65, extend days until ≤65 (never exceed tier 5).
-    extended = False
-    while needed > 65 and days < 3650:
-        days += 1
-        needed = words_per_chapter_needed(
-            book_total, daily_chapters=daily, target_days=days
-        )
-        extended = True
-    tier = int(density_tier) if density_tier in DENSITY_TIERS else pick_density_tier(needed)
     tier = max(1, min(5, tier))
     meta = DENSITY_TIERS[tier]
-    lo, hi = meta["new_words"]
-    mid = int(round(meta["mid"]))
-    # Cover every lemma once as "new", then keep recurring toward ≥10 exposures.
-    intro_chapters = max(1, int(math.ceil(book_total / max(1.0, meta["mid"]))))
-    # ~mid new + ~15 recurrence slots/chapter → capacity for long-tail revisits.
-    capacity = max(1.0, mid + 15.0)
-    exposure_chapters = max(
-        1, int(math.ceil((book_total * 10) / capacity))
-    )
-    planned = max(intro_chapters, exposure_chapters)
+    # Prefer denser body than legacy tier tables so ~100 lemmas fit naturally.
+    body_lo, body_hi = DENSE_BODY_CHARS
+    lo = max(6, new_mid - 3)
+    hi = min(45, new_mid + 4)
+    if target_days and target_days > 0:
+        pace_days = max(1, int(target_days))
+    else:
+        pace_days = max(1, int(math.ceil(planned / float(read_daily))))
     return {
         "density_tier": tier,
-        "tier_label": meta["label"],
+        "tier_label": f"{meta['label']}·密植",
         "new_words_range": (lo, hi),
-        "words_per_chapter": mid,
-        "body_chars": meta["body_chars"],
+        "words_per_chapter": new_mid,
+        "chapter_lemma_capacity": capacity,
+        "recurrence_slots": recurrence_slots,
+        "body_chars": (body_lo, body_hi),
         "check_per_k": meta["check_per_k"],
-        "daily_chapters": daily,
-        "target_days": days,
+        "daily_chapters": read_daily,
+        "target_days": pace_days,
         "words_needed": round(needed, 2),
         "planned_chapters": planned,
-        "days_extended": extended,
-        "min_exposure_target": 10,
+        "days_extended": False,
+        "min_exposure_target": exposure,
     }
 
 
@@ -264,22 +279,23 @@ _TW1_SYSTEM = """你是单词记忆连载小说编剧，只输出纯文字剧情
 
 人物：主角{protagonist}，主要反派{antagonist}，关键配角{support}
 
-密度档位：{density_tier}（{tier_label}），单章新词 {new_lo}–{new_hi} 个，正文字数 {body_lo}–{body_hi} 字。
+密度档位：{density_tier}（{tier_label}），单章新词 {new_lo}–{new_hi} 个，本章英文词位约 {lemma_capacity} 个（新词+复现），正文字数 {body_lo}–{body_hi} 字。
 
 执行要求：
 1. 新词只从本轮词表选取，数量取档位区间中值附近，整章均匀分布，不集中堆在同一段落，也不空挂在无关句子上。
 2. 同一条目全书只计一次新词，之后按复现处理；词条按原形登记，屈折形式归并计次。
-3. 复现（硬指标）：每个生词在全书累计曝光必须达到至少 10 次；未满 10 次的词优先进入「应复现词」。两次复现间隔不少于 1 章；同一词单章内出现不超过 2 次；每次复现必须更换语境、说话人与句式。不要让一个词全书只出现一次。
-4. 已标熟词不占新词配额，频次降至每 8 章不超过 1 次，且不作为本章记忆重点。
-5. 植入必须贴合语义与情节；同一段落连续出现的英文词不超过 3 个；禁止为凑词改写剧情逻辑。
-6. 行文为连载网文节奏：有冲突、有推进、有悬念，人设稳定，无逻辑漏洞。
-7. 每章结尾停在未闭合悬念（信息缺口）；下一章开头 300 字内接续该断点，不用倒叙/补叙开场。
-8. 合规：无血腥细节、无封建迷信宣扬、无违法引导，三观正向；灵异题材最终落点为人为阴谋。正文不出现「付费」「解锁」「积分」等字样。
-9. 正文是「中文叙述为主，生词位置直接用英文原形/屈折替换」：
+3. 复现目标：每个生词在全书累计曝光尽量达到至少 7 次；未满 7 次的词优先进入「应复现词」。两次复现间隔不少于 1 章；同一词单章内出现不超过 2 次；每次复现必须更换语境、说话人与句式。不要让一个词全书只出现一次。
+4. 本章总英文词位（新词+复现）控制在约 {lemma_capacity} 个上下，密度要够，方便读者边读边点收藏生词。
+5. 已标熟词不占新词配额，频次降至每 8 章不超过 1 次，且不作为本章记忆重点。
+6. 植入必须贴合语义与情节；同一段落连续出现的英文词不超过 3 个；禁止为凑词改写剧情逻辑。
+7. 行文为连载网文节奏：有冲突、有推进、有悬念，人设稳定，无逻辑漏洞。
+8. 每章结尾停在未闭合悬念（信息缺口）；下一章开头 300 字内接续该断点，不用倒叙/补叙开场。
+9. 合规：无血腥细节、无封建迷信宣扬、无违法引导，三观正向；灵异题材最终落点为人为阴谋。正文不出现「付费」「解锁」「积分」等字样。
+10. 正文是「中文叙述为主，生词位置直接用英文原形/屈折替换」：
    正确例：剧烈的 dizzy 感觉如一场无法醒来的 nightmare。
    错误例：剧烈的【dizzy 晕眩的】… / dizzy（晕眩的）… / **dizzy** …
    禁止在正文里写中文释义、音标、词性、括号注释或【】标注；释义只写在 vocab_list，供侧边栏展示。
-10. 本轮词表每一个新词、以及应复现词，都必须在正文中至少出现 1 次英文形式（可屈折，词表仍登记原形）。
+11. 本轮词表每一个新词、以及应复现词，都必须在正文中至少出现 1 次英文形式（可屈折，词表仍登记原形）。
 
 只输出 JSON（不要 markdown 围栏、不要闲聊），字段与格式 B 一一对应：
 {{
@@ -308,11 +324,15 @@ def build_chapter_system(
     density_tier: int = 3,
     plot_structure: str = "常规连载",
     chapter_num_hint: int = 1,
+    new_words_range: tuple[int, int] | None = None,
+    body_chars: tuple[int, int] | None = None,
+    lemma_capacity: int = CHAPTER_LEMMA_CAPACITY,
+    tier_label: str = "",
 ) -> str:
     tier = max(1, min(5, int(density_tier or 3)))
     meta = DENSITY_TIERS[tier]
-    lo, hi = meta["new_words"]
-    blo, bhi = meta["body_chars"]
+    lo, hi = new_words_range or meta["new_words"]
+    blo, bhi = body_chars or DENSE_BODY_CHARS
     structure = (plot_structure or "常规连载").strip()
     return _TW1_SYSTEM.format(
         genre=(genre or "校园").strip(),
@@ -323,11 +343,12 @@ def build_chapter_system(
         antagonist=(antagonist or DEFAULT_CHARACTERS["antagonist"]).strip(),
         support=(support or DEFAULT_CHARACTERS["support"]).strip(),
         density_tier=tier,
-        tier_label=meta["label"],
-        new_lo=lo,
-        new_hi=hi,
-        body_lo=blo,
-        body_hi=bhi,
+        tier_label=(tier_label or f"{meta['label']}·密植").strip(),
+        new_lo=int(lo),
+        new_hi=int(hi),
+        body_lo=int(blo),
+        body_hi=int(bhi),
+        lemma_capacity=max(40, int(lemma_capacity or CHAPTER_LEMMA_CAPACITY)),
         chapter_num_hint=int(chapter_num_hint),
     )
 
@@ -347,12 +368,18 @@ def build_chapter_user(
     last_cliffhanger: str = "",
     start_chapter: int | None = None,
     output_chapters: int | None = None,
+    new_words_range: tuple[int, int] | None = None,
+    body_chars: tuple[int, int] | None = None,
+    lemma_capacity: int = CHAPTER_LEMMA_CAPACITY,
+    min_exposure: int = MIN_EXPOSURE_TARGET,
 ) -> str:
     """T-W1 user message with Format B variables."""
     tier = max(1, min(5, int(density_tier or 3)))
     meta = DENSITY_TIERS[tier]
-    lo, hi = meta["new_words"]
-    blo, bhi = meta["body_chars"]
+    lo, hi = new_words_range or meta["new_words"]
+    blo, bhi = body_chars or DENSE_BODY_CHARS
+    capacity = max(40, int(lemma_capacity or CHAPTER_LEMMA_CAPACITY))
+    exposure_target = max(1, int(min_exposure or MIN_EXPOSURE_TARGET))
     words_line = ", ".join(
         f"{w['word']}"
         + (f"({w['meaning']})" if w.get("meaning") else "")
@@ -368,7 +395,7 @@ def build_chapter_user(
     if recurrence_words:
         recur_line = ", ".join(
             f"{r.get('word')}(曝光{r.get('exposure', 0)},首现第{r.get('first_chapter', '?')}章)"
-            for r in recurrence_words[:40]
+            for r in recurrence_words[:80]
         )
     cliff = (last_cliffhanger or "").strip()
     syn = (last_synopsis or "").strip()
@@ -387,7 +414,8 @@ def build_chapter_user(
     return (
         f"词书：{book_title}\n"
         f"起始章号：{start}，本次输出 {out_n} 章（当前请只写第 {chapter_num}/{total_chapters} 章）。\n"
-        f"密度档位：{tier}（{meta['label']}），新词 {lo}–{hi}，正文 {blo}–{bhi} 字。\n"
+        f"密度：新词 {lo}–{hi}，本章英文词位约 {capacity}，正文 {blo}–{bhi} 字；"
+        f"全书复现目标 ≥{exposure_target} 次/词。\n"
         f"本轮词表（本章新词，仅从中选取）：{words_line or '（词表不足，按档位下限出量并填写 gap_report）'}\n"
         f"应复现词（须换语境植入）：{recur_line}\n"
         f"已覆盖词 used_vocab：{used}\n"

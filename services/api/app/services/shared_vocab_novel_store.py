@@ -465,11 +465,13 @@ def expand_target_if_needed(
     *,
     target_chapters: int,
     planned_chapters: int | None = None,
+    allow_shrink: bool = False,
 ) -> dict[str, Any] | None:
-    """If a ready/short novel is below the full plan, reopen it for continuation."""
+    """Align novel goal with the current density plan; reopen if more chapters needed."""
     now = time.time()
     goal = max(1, int(target_chapters or 1))
-    planned = max(goal, int(planned_chapters or goal))
+    planned = max(1, int(planned_chapters or goal))
+    desired = max(goal, planned)
     with _LOCK:
         conn = _connect()
         try:
@@ -482,12 +484,55 @@ def expand_target_if_needed(
             current = _row_novel(row)
             have = int(current.get("chapter_count") or 0)
             old_goal = goal_chapter_count(current)
-            new_goal = max(old_goal, goal, planned)
-            if have >= new_goal and current["status"] == STATUS_READY:
-                return current
+            # Default keeps historical expansion; enqueue corrections may shrink
+            # inflated 10× plans back to a one-pass chapter count.
+            new_goal = desired if allow_shrink else max(old_goal, desired)
+            new_planned = planned if allow_shrink else max(
+                int(current.get("planned_chapters") or 0), planned
+            )
             if have >= new_goal:
-                return current
-            # Reopen ready incomplete (or raise target while pending/generating/failed).
+                # Already past (or at) goal — mark ready if still generating.
+                if current["status"] in {STATUS_PENDING, STATUS_GENERATING, STATUS_FAILED}:
+                    conn.execute(
+                        """
+                        UPDATE shared_novels
+                        SET target_chapters=?,
+                            planned_chapters=?,
+                            status=?,
+                            error_message='',
+                            updated_at=?
+                        WHERE novel_id=?
+                        """,
+                        (new_goal, new_planned, STATUS_READY, now, novel_id),
+                    )
+                    conn.commit()
+                    refreshed = conn.execute(
+                        "SELECT * FROM shared_novels WHERE novel_id=?",
+                        (novel_id,),
+                    ).fetchone()
+                    return _row_novel(refreshed) if refreshed else current
+                if (
+                    int(current.get("target_chapters") or 0) == new_goal
+                    and int(current.get("planned_chapters") or 0) == new_planned
+                ):
+                    return current
+                conn.execute(
+                    """
+                    UPDATE shared_novels
+                    SET target_chapters=?,
+                        planned_chapters=?,
+                        updated_at=?
+                    WHERE novel_id=?
+                    """,
+                    (new_goal, new_planned, now, novel_id),
+                )
+                conn.commit()
+                refreshed = conn.execute(
+                    "SELECT * FROM shared_novels WHERE novel_id=?",
+                    (novel_id,),
+                ).fetchone()
+                return _row_novel(refreshed) if refreshed else current
+            # Reopen ready incomplete (or raise/correct target while pending/generating/failed).
             next_status = current["status"]
             if next_status == STATUS_READY:
                 next_status = STATUS_PENDING
@@ -501,7 +546,7 @@ def expand_target_if_needed(
                     updated_at=?
                 WHERE novel_id=?
                 """,
-                (new_goal, planned, next_status, now, novel_id),
+                (new_goal, new_planned, next_status, now, novel_id),
             )
             conn.commit()
             refreshed = conn.execute(

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 from app.routers import shared_vocab_novels as router
@@ -38,17 +39,31 @@ def test_density_tier_mapping():
 
 
 def test_resolve_density_plan_small_book():
-    plan = resolve_density_plan(1000, daily_chapters=3, target_days=25)
-    assert plan["density_tier"] in {1, 2, 3}
-    assert plan["words_per_chapter"] >= 8
-    assert plan["planned_chapters"] >= 1
+    plan = resolve_density_plan(1000, daily_chapters=10)
+    assert plan["chapter_lemma_capacity"] == 100
+    assert plan["min_exposure_target"] == 7
+    # 1000×7/100 = 70 chapters
+    assert plan["planned_chapters"] == 70
+    assert plan["daily_chapters"] == 10
     batch = batch_chapter_count(plan["planned_chapters"])
     assert 1 <= batch <= 6
 
 
+def test_gaokao_plan_dense_7x_not_thousands():
+    # 高考核心 ≈ 4208 lemmas → ceil(4208×7/100)=295 章，不是 1000+/2000+。
+    plan = resolve_density_plan(4208, daily_chapters=10)
+    assert plan["planned_chapters"] == math.ceil(4208 * 7 / 100)
+    assert plan["planned_chapters"] == 295
+    assert plan["chapter_lemma_capacity"] == 100
+    assert plan["min_exposure_target"] == 7
+    assert plan["words_per_chapter"] == round(4208 / 295)
+    assert plan["recurrence_slots"] == 100 - plan["words_per_chapter"]
+    assert plan["daily_chapters"] == 10
+    assert plan["target_days"] == math.ceil(295 / 10)
+
+
 def test_words_per_chapter_needed():
-    # 1000 / (3*25) ≈ 13.3 → tier 2
-    assert words_per_chapter_needed(1000, daily_chapters=3, target_days=25) == 1000 / 75
+    assert words_per_chapter_needed(1000, daily_chapters=10, target_days=25) == 1000 / 250
 
 
 def test_claim_reclaims_stale_generating(tmp_path: Path, monkeypatch):

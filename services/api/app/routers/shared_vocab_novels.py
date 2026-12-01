@@ -20,9 +20,11 @@ from app.services.llm_env import resolve_deepseek
 from app.services.serial_chapter_validator import validate_chapter
 from app.services.syllabus_books import load_book_json
 from app.services.vocab_novel_prompts import (
+    CHAPTER_LEMMA_CAPACITY,
     DENSITY_TIERS,
     GENRE_IDS,
     GENRES,
+    MIN_EXPOSURE_TARGET,
     PLOT_STRUCTURE_IDS,
     build_chapter_system,
     build_chapter_user,
@@ -243,19 +245,20 @@ def _slice_new_targets(
     return picked, gap
 
 
-_MIN_EXPOSURE_TARGET = 10
-
-
 def _recurrence_candidates(
     *,
     chapter_num: int,
     exposure: dict[str, int],
     first_seen: dict[str, int],
     known: set[str],
-    limit: int = 18,
-    min_exposure: int = _MIN_EXPOSURE_TARGET,
+    limit: int = 80,
+    min_exposure: int = MIN_EXPOSURE_TARGET,
 ) -> list[dict[str, Any]]:
-    """Prefer lemmas still below the lifelong exposure target (default ≥10)."""
+    """Prefer lemmas still below the soft exposure target (default ≥7).
+
+    Dense chapters (~100 lemma slots) pack recurrence without inflating
+    total chapter count into the thousands.
+    """
     out: list[dict[str, Any]] = []
     for word, count in exposure.items():
         if word in known:
@@ -613,6 +616,20 @@ async def _generate_novel(novel_id: str) -> None:
                 len(words), density_tier=density_tier
             )
             per_chapter = int(plan["words_per_chapter"])
+            recur_limit = int(
+                plan.get("recurrence_slots")
+                or max(0, CHAPTER_LEMMA_CAPACITY - per_chapter)
+            )
+            new_range = tuple(
+                plan.get("new_words_range") or (per_chapter, per_chapter)
+            )
+            body_chars = tuple(plan.get("body_chars") or (2400, 3200))
+            lemma_capacity = int(
+                plan.get("chapter_lemma_capacity") or CHAPTER_LEMMA_CAPACITY
+            )
+            exposure_target = int(
+                plan.get("min_exposure_target") or MIN_EXPOSURE_TARGET
+            )
             plot_structure = claimed.get("plot_structure") or default_plot_structure(
                 claimed["genre"]
             )
@@ -641,6 +658,8 @@ async def _generate_novel(novel_id: str) -> None:
                     exposure=exposure,
                     first_seen=first_seen,
                     known=known,
+                    limit=max(20, recur_limit),
+                    min_exposure=exposure_target,
                 )
                 known_hint = _allow_known_this_chapter(chapter_num, known)
                 if not targets and not recurrence:
@@ -656,6 +675,10 @@ async def _generate_novel(novel_id: str) -> None:
                     density_tier=density_tier,
                     plot_structure=plot_structure,
                     chapter_num_hint=chapter_num,
+                    new_words_range=new_range,  # type: ignore[arg-type]
+                    body_chars=body_chars,  # type: ignore[arg-type]
+                    lemma_capacity=lemma_capacity,
+                    tier_label=str(plan.get("tier_label") or ""),
                 )
                 user_msg = build_chapter_user(
                     book_title=book_title,
@@ -671,6 +694,10 @@ async def _generate_novel(novel_id: str) -> None:
                     last_cliffhanger=last_cliffhanger,
                     start_chapter=start_num,
                     output_chapters=total - start_num + 1,
+                    new_words_range=new_range,  # type: ignore[arg-type]
+                    body_chars=body_chars,  # type: ignore[arg-type]
+                    lemma_capacity=lemma_capacity,
+                    min_exposure=exposure_target,
                 )
                 if gap > 0:
                     user_msg += f"\n词表缺口：本轮新词不足 {gap} 个，请按档位下限出量并在 gap_report 说明。"
@@ -888,11 +915,11 @@ async def enqueue_shared_novels(
     words = _book_words(book)
     plan = resolve_density_plan(
         len(words),
-        daily_chapters=body.daily_chapters or 3,
+        daily_chapters=body.daily_chapters or 10,
         target_days=body.target_days,
         density_tier=body.density_tier,
     )
-    # Backend generates the full plan in one worker; readers consume chapter-by-chapter.
+    # Backend generates the full one-pass plan; readers consume ~10 chapters/day.
     full_target = int(plan["planned_chapters"])
     if body.target_chapters is not None and body.target_chapters > 0:
         full_target = max(1, int(body.target_chapters))
@@ -921,11 +948,12 @@ async def enqueue_shared_novels(
             plot_structure=structure,
             known_words=known_words,
         )
-        # READY but short of plan → reopen and keep generating.
+        # Align/correct goal (incl. shrink inflated 10× plans) and reopen if short.
         novel = store.expand_target_if_needed(
             novel["novel_id"],
             target_chapters=full_target,
             planned_chapters=plan["planned_chapters"],
+            allow_shrink=True,
         ) or novel
         pub = _public_novel(novel)
         pub["enqueued"] = created and novel["status"] in {
