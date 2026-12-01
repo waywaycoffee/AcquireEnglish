@@ -97,6 +97,7 @@ import '../features/ai_tutor/presentation/ai_tutor_curriculum_screen.dart';
 import '../features/ai_tutor/presentation/level_probe_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
+import '../features/ai_tutor/presentation/ai_tutor_liveclass_screen.dart';
 import '../features/ai_tutor/presentation/tutor_papermorph_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
@@ -1001,6 +1002,16 @@ GoRouter goRouter(Ref ref) {
                     .isEmpty,
               );
         return TutorPapermorphScreen(args: args);
+      },
+    ).fade(),
+    GoRoute(
+      path: AiTutorLiveclassScreen.route,
+      builder: (BuildContext context, GoRouterState state) {
+        final Object? extra = state.extra;
+        final TutorLiveclassArgs args = extra is TutorLiveclassArgs
+            ? extra
+            : const TutorLiveclassArgs();
+        return AiTutorLiveclassScreen(args: args);
       },
     ).fade(),
     GoRoute(

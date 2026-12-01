@@ -34,6 +34,7 @@ import 'level_probe_screen.dart';
 import 'tutor_audio_overview_sheet.dart';
 import 'tutor_more_sheet.dart';
 import 'tutor_mastery_path_sheet.dart';
+import 'ai_tutor_liveclass_screen.dart';
 import 'tutor_papermorph_screen.dart';
 
 /// Fused 伴学 · 数字人 home (Pencil confirm-ai-tutor-home).
@@ -873,6 +874,29 @@ class _FocusPanel extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => unawaited(
+                context.push(
+                  AiTutorLiveclassScreen.route,
+                  extra: const TutorLiveclassArgs(),
+                ),
+              ),
+              icon: Icon(
+                Icons.live_tv_rounded,
+                color: AppDesignTokens.navAccent,
+                size: 20,
+              ),
+              label: const Text('试听直播课（样例）'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppDesignTokens.textPrimary,
+                side: BorderSide(color: AppDesignTokens.borderGray),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             onStartAsk == null

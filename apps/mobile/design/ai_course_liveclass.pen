@@ -1,0 +1,250 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "01_lobby",
+      "name": "01 进房 · 配图来源说明",
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "01_lobby_label",
+          "x": 20,
+          "y": 20,
+          "content": "01 进房 · 配图来源说明",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "01_lobby_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/01_lobby.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "02_explain_film",
+      "name": "02 讲解 · 影视截图大屏",
+      "x": 1064,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "02_explain_film_label",
+          "x": 20,
+          "y": 20,
+          "content": "02 讲解 · 影视截图大屏",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "02_explain_film_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/02_explain_film.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "02b_explain_novel",
+      "name": "02b 讲解 · 小说插图大屏",
+      "x": 2128,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "02b_explain_novel_label",
+          "x": 20,
+          "y": 20,
+          "content": "02b 讲解 · 小说插图大屏",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "02b_explain_novel_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/02b_explain_novel.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "03_shadow_live",
+      "name": "03 跟读 · 截图+字幕",
+      "x": 3192,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "03_shadow_live_label",
+          "x": 20,
+          "y": 20,
+          "content": "03 跟读 · 截图+字幕",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "03_shadow_live_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/03_shadow_live.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "04_quiz_live",
+      "name": "04 练习 · 截图出题",
+      "x": 4256,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "04_quiz_live_label",
+          "x": 20,
+          "y": 20,
+          "content": "04 练习 · 截图出题",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "04_quiz_live_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/04_quiz_live.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "05_summary_live",
+      "name": "05 小结 · 词卡带走",
+      "x": 5320,
+      "y": 0,
+      "width": 1024,
+      "height": 640,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "05_summary_live_label",
+          "x": 20,
+          "y": 20,
+          "content": "05 小结 · 词卡带走",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "05_summary_live_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/05_summary_live.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "06_phone_rotate",
+      "name": "06 竖屏提示",
+      "x": 6384,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#12141A",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "06_phone_rotate_label",
+          "x": 20,
+          "y": 20,
+          "content": "06 竖屏提示",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "06_phone_rotate_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-liveclass/06_phone_rotate.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    }
+  ]
+}
