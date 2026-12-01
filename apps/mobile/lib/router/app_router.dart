@@ -58,6 +58,7 @@ import '../features/authentication/presentation/register/register_screen.dart';
 import '../features/daily_review/presentation/daily_review_screen.dart';
 import '../features/growth/presentation/growth_badge_wall_screen.dart';
 import '../features/growth/presentation/growth_screen.dart';
+import '../features/growth/presentation/learning_journey_screen.dart';
 import '../features/guide/presentation/guide_screen.dart';
 import '../features/home/presentation/home_inpage_tabs.dart';
 import '../features/home/presentation/learning_home_screen.dart';
@@ -1282,6 +1283,12 @@ StatefulShellRoute _primaryRailShell() {
                 path: 'badges',
                 pageBuilder: (BuildContext context, GoRouterState state) {
                   return _railPage(state, const GrowthBadgeWallScreen());
+                },
+              ),
+              GoRoute(
+                path: 'milestones',
+                pageBuilder: (BuildContext context, GoRouterState state) {
+                  return _railPage(state, const LearningJourneyScreen());
                 },
               ),
             ],

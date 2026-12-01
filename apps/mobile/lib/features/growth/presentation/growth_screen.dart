@@ -8,8 +8,10 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../domain/growth_badge_catalog.dart';
+import '../domain/learning_milestone_progress.dart';
 import 'growth_badge_controller.dart';
 import 'growth_provider.dart';
+import 'learning_milestone_provider.dart';
 
 class GrowthScreen extends ConsumerStatefulWidget {
   const GrowthScreen({super.key});
@@ -99,6 +101,10 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
                     children: <Widget>[
                       _WeekHero(growth: growth),
                       const SizedBox(height: 14),
+                      _JourneyEntryCard(
+                        onOpen: () => context.push('/growth/milestones'),
+                      ),
+                      const SizedBox(height: 14),
                       _PreferenceCard(shares: growth.moduleShares),
                       const SizedBox(height: 14),
                       _HarvestCard(growth: growth),
@@ -137,6 +143,82 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _JourneyEntryCard extends ConsumerWidget {
+  const _JourneyEntryCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final LearningJourneySnapshot journey = ref.watch(learningJourneyProvider);
+    final LearningMilestoneProgress? next = journey.nextMilestone;
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onOpen,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.softWhite,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppDesignTokens.borderGray),
+                ),
+                child: Icon(
+                  Icons.flag_rounded,
+                  color: AppDesignTokens.brandGreen,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      '学习征程 · 千小时目标',
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      next == null
+                          ? '已累计 ${journey.totalStudyHoursFloor}h · ${journey.totalStudyDays} 天'
+                          : '下一站：${next.def.title}（${journey.totalStudyHoursFloor}h · ${journey.totalStudyDays} 天）',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

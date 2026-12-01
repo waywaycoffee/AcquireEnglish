@@ -434,7 +434,27 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
         checkedIn: true,
       );
     }
-    state = LearningActivityState(records: records);
+    state = state.copyWith(
+      records: records,
+      lifetimeStudyMilliseconds: max(
+        state.lifetimeStudyMilliseconds,
+        records.values.fold<int>(
+          0,
+          (int t, LearningDailyRecord r) => t + r.studyMilliseconds,
+        ),
+      ),
+      lifetimeVideoStudyMilliseconds: max(
+        state.lifetimeVideoStudyMilliseconds,
+        records.values.fold<int>(
+          0,
+          (int t, LearningDailyRecord r) => t + r.videoStudyMilliseconds,
+        ),
+      ),
+      lifetimeCheckedInDays: max(
+        state.lifetimeCheckedInDays,
+        records.values.where((LearningDailyRecord r) => r.checkedIn).length,
+      ),
+    );
     if (Hive.isBoxOpen('prefs')) {
       await Hive.box<String>(
         'prefs',
@@ -451,7 +471,7 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
         (String s) => s.startsWith('demo_'),
       );
     });
-    state = LearningActivityState(records: records);
+    state = state.copyWith(records: records);
     if (Hive.isBoxOpen('prefs')) {
       await Hive.box<String>(
         'prefs',
@@ -473,6 +493,11 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
       return;
     }
     final bool justCheckedIn = !previous.checkedIn && next.checkedIn;
+    final int studyDelta =
+        (next.studyMilliseconds - previous.studyMilliseconds).clamp(0, 1 << 62);
+    final int videoDelta =
+        (next.videoStudyMilliseconds - previous.videoStudyMilliseconds)
+            .clamp(0, 1 << 62);
     final Map<String, LearningDailyRecord> records =
         <String, LearningDailyRecord>{...state.records, dayKey: next};
     final DateTime oldestDay = DateTime.now().subtract(
@@ -481,7 +506,15 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
     records.removeWhere(
       (String key, _) => DateTime.tryParse(key)?.isBefore(oldestDay) ?? true,
     );
-    state = LearningActivityState(records: records);
+    state = state.copyWith(
+      records: records,
+      lifetimeStudyMilliseconds:
+          state.lifetimeStudyMilliseconds + studyDelta,
+      lifetimeVideoStudyMilliseconds:
+          state.lifetimeVideoStudyMilliseconds + videoDelta,
+      lifetimeCheckedInDays:
+          state.lifetimeCheckedInDays + (justCheckedIn ? 1 : 0),
+    );
     _schedulePersist();
     _scheduleStudyStatsSync();
     if (justCheckedIn) {
@@ -618,7 +651,12 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
 }
 
 class LearningActivityState {
-  const LearningActivityState({required this.records});
+  const LearningActivityState({
+    required this.records,
+    this.lifetimeStudyMilliseconds = 0,
+    this.lifetimeVideoStudyMilliseconds = 0,
+    this.lifetimeCheckedInDays = 0,
+  });
 
   factory LearningActivityState.fromJson(String? raw) {
     if (raw == null || raw.isEmpty) {
@@ -628,24 +666,47 @@ class LearningActivityState {
     }
     try {
       final Object? decoded = jsonDecode(raw);
-      if (decoded is! Map<String, Object?> || decoded['records'] is! Map) {
+      if (decoded is! Map || decoded['records'] is! Map) {
         return const LearningActivityState(
           records: <String, LearningDailyRecord>{},
         );
       }
       final Map<Object?, Object?> values =
           decoded['records']! as Map<Object?, Object?>;
-      return LearningActivityState(
-        records: <String, LearningDailyRecord>{
-          for (final MapEntry<Object?, Object?> entry in values.entries)
-            if (entry.key is String && entry.value is Map)
-              entry.key! as String: LearningDailyRecord.fromJson(
-                entry.key! as String,
-                Map<String, Object?>.from(
-                  entry.value! as Map<Object?, Object?>,
+      final Map<String, LearningDailyRecord> records =
+          <String, LearningDailyRecord>{
+            for (final MapEntry<Object?, Object?> entry in values.entries)
+              if (entry.key is String && entry.value is Map)
+                entry.key! as String: LearningDailyRecord.fromJson(
+                  entry.key! as String,
+                  Map<String, Object?>.from(
+                    entry.value! as Map<Object?, Object?>,
+                  ),
                 ),
-              ),
-        },
+          };
+      final int windowStudy = records.values.fold<int>(
+        0,
+        (int t, LearningDailyRecord r) => t + r.studyMilliseconds,
+      );
+      final int windowVideo = records.values.fold<int>(
+        0,
+        (int t, LearningDailyRecord r) => t + r.videoStudyMilliseconds,
+      );
+      final int windowDays = records.values
+          .where((LearningDailyRecord r) => r.checkedIn)
+          .length;
+      final int storedStudy =
+          (decoded['lifetimeStudyMilliseconds'] as num?)?.toInt() ?? 0;
+      final int storedVideo =
+          (decoded['lifetimeVideoStudyMilliseconds'] as num?)?.toInt() ?? 0;
+      final int storedDays =
+          (decoded['lifetimeCheckedInDays'] as num?)?.toInt() ?? 0;
+      return LearningActivityState(
+        records: records,
+        // Bootstrap from the rolling window when lifetime fields are absent.
+        lifetimeStudyMilliseconds: max(storedStudy, windowStudy),
+        lifetimeVideoStudyMilliseconds: max(storedVideo, windowVideo),
+        lifetimeCheckedInDays: max(storedDays, windowDays),
       );
     } catch (_) {
       return const LearningActivityState(
@@ -655,6 +716,10 @@ class LearningActivityState {
   }
 
   final Map<String, LearningDailyRecord> records;
+  /// Monotonic totals that survive the ~365-day rolling window prune.
+  final int lifetimeStudyMilliseconds;
+  final int lifetimeVideoStudyMilliseconds;
+  final int lifetimeCheckedInDays;
 
   LearningDailyRecord get today =>
       records[_dayKey(DateTime.now())] ??
@@ -698,14 +763,27 @@ class LearningActivityState {
     );
   }
 
-  int get totalStudyDays => records.values
-      .where((LearningDailyRecord record) => record.checkedIn)
-      .length;
+  int get totalStudyDays => max(
+    lifetimeCheckedInDays,
+    records.values.where((LearningDailyRecord record) => record.checkedIn).length,
+  );
 
-  int get totalStudyMinutes => records.values.fold<int>(
-    0,
-    (int total, LearningDailyRecord record) =>
-        total + record.studyMilliseconds ~/ 60000,
+  int get totalStudyMinutes => max(
+    lifetimeStudyMilliseconds ~/ 60000,
+    records.values.fold<int>(
+      0,
+      (int total, LearningDailyRecord record) =>
+          total + record.studyMilliseconds ~/ 60000,
+    ),
+  );
+
+  int get totalVideoStudyMinutes => max(
+    lifetimeVideoStudyMilliseconds ~/ 60000,
+    records.values.fold<int>(
+      0,
+      (int total, LearningDailyRecord record) =>
+          total + record.videoStudyMilliseconds ~/ 60000,
+    ),
   );
 
   int get streakDays {
@@ -767,7 +845,27 @@ class LearningActivityState {
         (String key, LearningDailyRecord value) =>
             MapEntry<String, Object?>(key, value.toJson()),
       ),
+      'lifetimeStudyMilliseconds': lifetimeStudyMilliseconds,
+      'lifetimeVideoStudyMilliseconds': lifetimeVideoStudyMilliseconds,
+      'lifetimeCheckedInDays': lifetimeCheckedInDays,
     });
+  }
+
+  LearningActivityState copyWith({
+    Map<String, LearningDailyRecord>? records,
+    int? lifetimeStudyMilliseconds,
+    int? lifetimeVideoStudyMilliseconds,
+    int? lifetimeCheckedInDays,
+  }) {
+    return LearningActivityState(
+      records: records ?? this.records,
+      lifetimeStudyMilliseconds:
+          lifetimeStudyMilliseconds ?? this.lifetimeStudyMilliseconds,
+      lifetimeVideoStudyMilliseconds: lifetimeVideoStudyMilliseconds ??
+          this.lifetimeVideoStudyMilliseconds,
+      lifetimeCheckedInDays:
+          lifetimeCheckedInDays ?? this.lifetimeCheckedInDays,
+    );
   }
 }
 
