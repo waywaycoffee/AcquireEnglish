@@ -9,37 +9,34 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../domain/shared_vocab_novel.dart';
 
-/// After word-book activate: silently ensure campus (or first) genre is
-/// generating/ready. No modal — hub should open cached chapters instantly.
-Future<void> ensureSharedNovelsForBook(
-  WidgetRef ref, {
-  required SyllabusBook book,
-}) async {
-  if (!ref.read(authSessionProvider).isLoggedIn) return;
-  final AcquireApiClient api = ref.read(acquireApiClientProvider);
-  final List<SharedNovelGenreItem> items = await api.fetchSharedNovelCatalog(
-    bookId: book.id,
+/// True when activate should show the genre sheet (no ready/generating yet).
+bool sharedNovelNeedsGenrePrompt(List<SharedNovelGenreItem> items) {
+  if (items.isEmpty) return false;
+  return !items.any(
+    (SharedNovelGenreItem i) => i.ready || i.isGenerating,
   );
-  if (items.isEmpty) return;
-  if (items.any((SharedNovelGenreItem i) => i.ready || i.isGenerating)) {
-    return;
-  }
-  final SharedNovelGenreItem? campus = items
-      .where((SharedNovelGenreItem i) => i.genre == '校园')
-      .firstOrNull;
-  final String genre = campus?.genre ?? items.first.genre;
-  await api.enqueueSharedNovels(bookId: book.id, genres: <String>[genre]);
 }
 
-/// Optional multi-select sheet (hub «换题材»); prefer [ensureSharedNovelsForBook]
-/// on book activate so 漫剧 opens without a blocking prompt.
+/// Multi-select genres after word-book import/activate; enqueue silent generation.
+///
+/// Pass [onlyIfNoSelection] from activate flows so books that already have a
+/// ready/generating genre skip the prompt (user already chose). Hub «换题材»
+/// should call with [onlyIfNoSelection] false.
 Future<void> showSharedNovelGenreSheet(
   BuildContext context,
   WidgetRef ref, {
   required SyllabusBook book,
+  bool onlyIfNoSelection = false,
 }) async {
   if (!ref.read(authSessionProvider).isLoggedIn) return;
   if (!context.mounted) return;
+  if (onlyIfNoSelection) {
+    final List<SharedNovelGenreItem> items = await ref
+        .read(acquireApiClientProvider)
+        .fetchSharedNovelCatalog(bookId: book.id);
+    if (!context.mounted) return;
+    if (!sharedNovelNeedsGenrePrompt(items)) return;
+  }
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -92,6 +89,8 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
       });
       return;
     }
+    // Pre-check only genres the user (or prior enqueue) already started —
+    // never auto-pick 校园 / first genre for a fresh book.
     _selected
       ..clear()
       ..addAll(
@@ -99,16 +98,6 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
             .where((SharedNovelGenreItem i) => i.ready || i.isGenerating)
             .map((SharedNovelGenreItem i) => i.genre),
       );
-    if (_selected.isEmpty) {
-      final SharedNovelGenreItem? campus = items
-          .where((SharedNovelGenreItem i) => i.genre == '校园')
-          .firstOrNull;
-      if (campus != null) {
-        _selected.add(campus.genre);
-      } else {
-        _selected.add(items.first.genre);
-      }
-    }
     setState(() {
       _items = items;
       _loading = false;
@@ -154,6 +143,18 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
     final Color card = AppDesignTokens.softWhite;
     final Color border = AppDesignTokens.borderGray;
     final Color glow = const Color(0xFF3DDB7A);
+    final bool hasNewPick = _selected.any((String g) {
+      final SharedNovelGenreItem? hit = _items
+          .where((SharedNovelGenreItem i) => i.genre == g)
+          .firstOrNull;
+      if (hit == null) return true;
+      return !hit.ready && !hit.isGenerating;
+    });
+    final String confirmLabel = _submitting
+        ? '提交中…'
+        : hasNewPick
+            ? '确认并后台生成'
+            : (_selected.isEmpty ? '稍后再选' : '完成');
 
     return SafeArea(
       child: Padding(
@@ -189,7 +190,7 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
               ),
               const SizedBox(height: 4),
               Text(
-                '「${widget.book.title}」· 一书一题材只生成一次，已生成可立即看',
+                '「${widget.book.title}」· 想生成哪类漫剧小说？一书一题材只生成一次，已生成可立即看',
                 style: TextStyle(color: muted, fontSize: 12, height: 1.35),
               ),
               const SizedBox(height: 12),
@@ -329,7 +330,7 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
                   ),
                 ),
                 child: Text(
-                  _submitting ? '提交中…' : '确认并后台生成',
+                  confirmLabel,
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
