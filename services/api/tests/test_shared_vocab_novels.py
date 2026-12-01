@@ -19,14 +19,27 @@ from app.services.vocab_novel_prompts import (
 
 
 def test_genre_catalog_matches_doc():
-    assert len(GENRES) == 7
-    for gid in ("末世", "穿越", "都市", "职场", "校园", "商战", "修仙"):
+    assert len(GENRES) == 11
+    for gid in (
+        "末世",
+        "穿越",
+        "都市",
+        "职场",
+        "校园",
+        "商战",
+        "修仙",
+        "逆袭",
+        "重生",
+        "悬疑",
+        "豪门",
+    ):
         assert gid in GENRE_IDS
     assert "种田" not in GENRE_IDS
     assert "法医刑侦" not in GENRE_IDS  # 2026-12 收敛
     assert "古言宅斗" not in GENRE_IDS  # removed; use 古风古言
     assert "常规连载" in PLOT_STRUCTURE_IDS
     assert "全局埋底反转" in PLOT_STRUCTURE_IDS
+    assert "多层连环反转" in PLOT_STRUCTURE_IDS
 
 
 def test_density_tier_mapping():
