@@ -3,10 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
-import 'package:go_router/go_router.dart';
 
-import '../../learning_modules/british_ipa_course.dart';
-import '../../library/presentation/library_catalog_provider.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -15,10 +12,8 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/domain/word_lookup_entry.dart';
 import '../../words/domain/vocab_entry.dart';
-import '../../words/domain/word_morphology.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
-import '../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
@@ -442,51 +437,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       word.key,
       round,
     ), () => <String>[answer, ...foils.skip(round * 3).take(3)]..shuffle());
-  }
-
-  Future<void> _openSoundVideo(PronunciationPhoneResult sound) async {
-    const Map<String, String> symbols = {
-      'iy': 'iː',
-      'ih': 'ɪ',
-      'eh': 'e',
-      'ae': 'æ',
-      'uh': 'ʊ',
-      'uw': 'uː',
-      'sh': 'ʃ',
-      'zh': 'ʒ',
-      'ch': 'tʃ',
-      'jh': 'dʒ',
-      'th': 'θ',
-      'dh': 'ð',
-      'ng': 'ŋ',
-      'hh': 'h',
-      'ey': 'eɪ',
-      'ay': 'aɪ',
-      'oy': 'ɔɪ',
-      'aw': 'aʊ',
-      'ow': 'əʊ',
-    };
-    final String phone = sound.referencePhone.trim().toLowerCase().replaceAll(
-      RegExp(r'[/\[\]0-2]'),
-      '',
-    );
-    final BritishIpaLesson? lesson = BritishIpaCourse.lessons
-        .where((lesson) => lesson.symbol == (symbols[phone] ?? phone))
-        .firstOrNull;
-    if (lesson == null || phone.isEmpty) {
-      setState(() => feedback = '这个音素暂无对应视频，可先听整词示范。');
-      return;
-    }
-    try {
-      await speech.stop();
-      if (!mounted) return;
-      await ref.read(libraryCatalogProvider.notifier).ensureBritishIpaCourse();
-      if (!mounted) return;
-      final String id = BritishIpaCourse.episodeIdForPage(lesson.page);
-      await context.push('/episodes/${Uri.encodeComponent(id)}?autoplay=1');
-    } catch (_) {
-      if (mounted) setState(() => feedback = '音标视频暂不可用，请重试。');
-    }
   }
 
   Future<void> _assess(String text, {required bool spelling}) async {
@@ -917,7 +867,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     for (final ReviewSourceLink link in word.relatedSources) {
       add(link.english, link.chinese);
     }
-    if (entry != null) add(entry.exampleSentenceEn, entry.exampleSentenceCn);
+    if (entry != null) add(entry.exampleSentenceEn, '');
     if (sentences.isEmpty) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

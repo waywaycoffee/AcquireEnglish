@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 
-import '../../../shared/presentation/pad/app_design_tokens.dart';
 
 /// FSRS self-grade row shared by 认 (new-word pipeline) and 锁屏背词.
 ///
