@@ -30,6 +30,7 @@ def match_pdfs(books, folder):
             "slug": book["slug"],
             "title": book["title"],
             "category": book["category"],
+            "series": book["series"],
             "status": status,
             "paths": paths,
         })

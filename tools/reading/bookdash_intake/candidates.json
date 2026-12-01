@@ -22,7 +22,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-house-for-mouse/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "a-house-for-mouse.pdf"
+    "suggested_pdf_name": "a-house-for-mouse.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "amazing-daisy",
@@ -47,7 +48,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/amazing-daisy/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "amazing-daisy.pdf"
+    "suggested_pdf_name": "amazing-daisy.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "bathtub-safari",
@@ -72,7 +74,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/bathtub-safari/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "bathtub-safari.pdf"
+    "suggested_pdf_name": "bathtub-safari.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "come-back-cat",
@@ -97,7 +100,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/come-back-cat/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "come-back-cat.pdf"
+    "suggested_pdf_name": "come-back-cat.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "hippo-wants-to-dance",
@@ -122,7 +126,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/hippo-wants-to-dance/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "hippo-wants-to-dance.pdf"
+    "suggested_pdf_name": "hippo-wants-to-dance.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "little-ants-big-plan",
@@ -147,7 +152,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/little-ants-big-plan/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "little-ants-big-plan.pdf"
+    "suggested_pdf_name": "little-ants-big-plan.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "little-sock",
@@ -172,7 +178,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/little-sock/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "little-sock.pdf"
+    "suggested_pdf_name": "little-sock.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "lory-dory",
@@ -197,7 +204,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/lory-dory/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "lory-dory.pdf"
+    "suggested_pdf_name": "lory-dory.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "maddy-moona",
@@ -222,7 +230,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/maddy-moona/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "maddy-moona.pdf"
+    "suggested_pdf_name": "maddy-moona.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "shongololos-shoes",
@@ -247,7 +256,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/shongololos-shoes/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "shongololos-shoes.pdf"
+    "suggested_pdf_name": "shongololos-shoes.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sleepy-mr-sloth",
@@ -272,7 +282,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sleepy-mr-sloth/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "sleepy-mr-sloth.pdf"
+    "suggested_pdf_name": "sleepy-mr-sloth.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "the-elephant-in-the-room",
@@ -297,7 +308,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/the-elephant-in-the-room/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "the-elephant-in-the-room.pdf"
+    "suggested_pdf_name": "the-elephant-in-the-room.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "tortoise-finds-his-home",
@@ -322,7 +334,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/tortoise-finds-his-home/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "tortoise-finds-his-home.pdf"
+    "suggested_pdf_name": "tortoise-finds-his-home.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "who-is-our-friend",
@@ -347,7 +360,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/who-is-our-friend/en/index.md",
     "category": "动物与冒险",
-    "suggested_pdf_name": "who-is-our-friend.pdf"
+    "suggested_pdf_name": "who-is-our-friend.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "who-ate-my-hat",
@@ -371,7 +385,8 @@
       }
     ],
     "category": "动物与冒险",
-    "suggested_pdf_name": "who-ate-my-hat.pdf"
+    "suggested_pdf_name": "who-ate-my-hat.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "a-beautiful-day",
@@ -396,7 +411,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-beautiful-day/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "a-beautiful-day.pdf"
+    "suggested_pdf_name": "a-beautiful-day.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "a-tiny-seed",
@@ -421,7 +437,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-tiny-seed/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "a-tiny-seed.pdf"
+    "suggested_pdf_name": "a-tiny-seed.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "searching-for-the-spirit-of-spring",
@@ -446,7 +463,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/searching-for-the-spirit-of-spring/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "searching-for-the-spirit-of-spring.pdf"
+    "suggested_pdf_name": "searching-for-the-spirit-of-spring.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sindi-and-the-moon",
@@ -471,7 +489,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sindi-and-the-moon/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "sindi-and-the-moon.pdf"
+    "suggested_pdf_name": "sindi-and-the-moon.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "there-must-be-a-rainbow",
@@ -496,7 +515,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/there-must-be-a-rainbow/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "there-must-be-a-rainbow.pdf"
+    "suggested_pdf_name": "there-must-be-a-rainbow.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "what-is-it",
@@ -521,7 +541,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/what-is-it/en/index.md",
     "category": "自然与探索",
-    "suggested_pdf_name": "what-is-it.pdf"
+    "suggested_pdf_name": "what-is-it.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "how-about-you",
@@ -546,7 +567,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/how-about-you/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "how-about-you.pdf"
+    "suggested_pdf_name": "how-about-you.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "i-will-help-you",
@@ -571,7 +593,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/i-will-help-you/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "i-will-help-you.pdf"
+    "suggested_pdf_name": "i-will-help-you.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "is-there-anyone-like-me",
@@ -596,7 +619,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/is-there-anyone-like-me/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "is-there-anyone-like-me.pdf"
+    "suggested_pdf_name": "is-there-anyone-like-me.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "karabos-question",
@@ -621,7 +645,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/karabos-question/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "karabos-question.pdf"
+    "suggested_pdf_name": "karabos-question.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "lara-the-yellow-ladybird",
@@ -646,7 +671,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/lara-the-yellow-ladybird/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "lara-the-yellow-ladybird.pdf"
+    "suggested_pdf_name": "lara-the-yellow-ladybird.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "play-with-me",
@@ -670,7 +696,8 @@
       }
     ],
     "category": "友情与成长",
-    "suggested_pdf_name": "play-with-me.pdf"
+    "suggested_pdf_name": "play-with-me.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sima-and-siza",
@@ -695,7 +722,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sima-and-siza/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "sima-and-siza.pdf"
+    "suggested_pdf_name": "sima-and-siza.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sizwes-smile",
@@ -720,7 +748,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sizwes-smile/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "sizwes-smile.pdf"
+    "suggested_pdf_name": "sizwes-smile.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "together-were-strong",
@@ -745,7 +774,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/together-were-strong/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "together-were-strong.pdf"
+    "suggested_pdf_name": "together-were-strong.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "walking-together",
@@ -770,7 +800,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/walking-together/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "walking-together.pdf"
+    "suggested_pdf_name": "walking-together.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "what-if",
@@ -795,7 +826,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/what-if/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "what-if.pdf"
+    "suggested_pdf_name": "what-if.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "why-is-nita-upside-down",
@@ -820,7 +852,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/why-is-nita-upside-down/en/index.md",
     "category": "友情与成长",
-    "suggested_pdf_name": "why-is-nita-upside-down.pdf"
+    "suggested_pdf_name": "why-is-nita-upside-down.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "a-fish-and-a-gift",
@@ -845,7 +878,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-fish-and-a-gift/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "a-fish-and-a-gift.pdf"
+    "suggested_pdf_name": "a-fish-and-a-gift.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "grandpas-gold",
@@ -870,7 +904,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/grandpas-gold/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "grandpas-gold.pdf"
+    "suggested_pdf_name": "grandpas-gold.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sbus-special-shoes",
@@ -895,7 +930,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sbus-special-shoes/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "sbus-special-shoes.pdf"
+    "suggested_pdf_name": "sbus-special-shoes.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "thatos-birthday-surprise",
@@ -920,7 +956,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/thatos-birthday-surprise/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "thatos-birthday-surprise.pdf"
+    "suggested_pdf_name": "thatos-birthday-surprise.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "the-best-thing-ever",
@@ -945,7 +982,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/the-best-thing-ever/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "the-best-thing-ever.pdf"
+    "suggested_pdf_name": "the-best-thing-ever.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "whose-button-is-this",
@@ -970,7 +1008,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/whose-button-is-this/en/index.md",
     "category": "家庭与日常",
-    "suggested_pdf_name": "whose-button-is-this.pdf"
+    "suggested_pdf_name": "whose-button-is-this.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "a-day-out",
@@ -994,7 +1033,8 @@
       }
     ],
     "category": "家庭与日常",
-    "suggested_pdf_name": "a-day-out.pdf"
+    "suggested_pdf_name": "a-day-out.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "a-dancers-tale",
@@ -1019,7 +1059,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-dancers-tale/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "a-dancers-tale.pdf"
+    "suggested_pdf_name": "a-dancers-tale.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "gracas-dream",
@@ -1044,7 +1085,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/gracas-dream/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "gracas-dream.pdf"
+    "suggested_pdf_name": "gracas-dream.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "londi-the-dreaming-girl",
@@ -1069,7 +1111,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/londi-the-dreaming-girl/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "londi-the-dreaming-girl.pdf"
+    "suggested_pdf_name": "londi-the-dreaming-girl.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "miss-helens-magical-world",
@@ -1094,7 +1137,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/miss-helens-magical-world/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "miss-helens-magical-world.pdf"
+    "suggested_pdf_name": "miss-helens-magical-world.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "queen-of-soweto",
@@ -1119,7 +1163,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/queen-of-soweto/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "queen-of-soweto.pdf"
+    "suggested_pdf_name": "queen-of-soweto.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "rafikis-style",
@@ -1144,7 +1189,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/rafikis-style/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "rafikis-style.pdf"
+    "suggested_pdf_name": "rafikis-style.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "sindiwe-and-the-fireflies",
@@ -1169,7 +1215,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sindiwe-and-the-fireflies/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "sindiwe-and-the-fireflies.pdf"
+    "suggested_pdf_name": "sindiwe-and-the-fireflies.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "singing-the-truth",
@@ -1194,7 +1241,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/singing-the-truth/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "singing-the-truth.pdf"
+    "suggested_pdf_name": "singing-the-truth.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "when-i-grow-up",
@@ -1219,7 +1267,8 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/when-i-grow-up/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "when-i-grow-up.pdf"
+    "suggested_pdf_name": "when-i-grow-up.pdf",
+    "series": "book-dash"
   },
   {
     "slug": "zanele-situ-my-story",
@@ -1244,6 +1293,7 @@
     ],
     "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/zanele-situ-my-story/en/index.md",
     "category": "梦想与艺术",
-    "suggested_pdf_name": "zanele-situ-my-story.pdf"
+    "suggested_pdf_name": "zanele-situ-my-story.pdf",
+    "series": "book-dash"
   }
 ]

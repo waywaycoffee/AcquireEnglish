@@ -29,6 +29,7 @@ def export_package(
     level: str = "A1",
     license_note: str = "",
     category: str = "",
+    series: str = "",
 ) -> dict:
     source_dir = source_dir.resolve()
     book_json_path = source_dir / "book.json"
@@ -53,6 +54,8 @@ def export_package(
     book["level"] = level
     book["built_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     book["pipeline"] = "tapbook"
+    if series.strip():
+        book["series"] = series.strip()
     if category.strip():
         book["category"] = category.strip()
     if license_note.strip():
@@ -86,6 +89,8 @@ def export_package(
         "pipeline": "tapbook",
         "license_note": book.get("license_note"),
     }
+    if book.get("series"):
+        catalog_entry["series"] = book["series"]
     if book.get("category"):
         catalog_entry["category"] = book["category"]
     sidecar = {
@@ -117,6 +122,11 @@ def main() -> None:
     parser.add_argument("--level", type=str, default="A1")
     parser.add_argument("--license-note", type=str, default="")
     parser.add_argument("--category", type=str, default="")
+    parser.add_argument(
+        "--series",
+        default="",
+        help="Series ID (book-dash, oxford-reading-tree, heinemann, raz) or display name",
+    )
     args = parser.parse_args()
     result = export_package(
         args.source_dir,
@@ -125,6 +135,7 @@ def main() -> None:
         level=args.level,
         license_note=args.license_note,
         category=args.category,
+        series=args.series,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

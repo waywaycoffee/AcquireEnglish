@@ -123,10 +123,16 @@ class _TapPictureBookShelfScreenState
     final Map<String, List<Map<String, dynamic>>> groups =
         <String, List<Map<String, dynamic>>>{};
     for (final Map<String, dynamic> book in _books) {
-      final String category = (book['category'] as String?)?.trim() ?? '';
-      (groups[category.isEmpty ? '其他绘本' : category] ??=
-              <Map<String, dynamic>>[])
-          .add(book);
+      final String series = (book['series'] as String?)?.trim() ?? '';
+      final String label = switch (series) {
+        'oxford-reading-tree' => '牛津树',
+        'heinemann' => '海尼曼',
+        'raz' => 'RAZ',
+        'book-dash' => 'Book Dash',
+        '' => '其他绘本',
+        _ => series,
+      };
+      (groups[label] ??= <Map<String, dynamic>>[]).add(book);
     }
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
