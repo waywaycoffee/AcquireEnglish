@@ -1,3 +1,9 @@
+# App entry points referenced from AndroidManifest / FlutterEmbedding.
+# Concurrent/corrupt release builds have shipped APKs without these classes
+# and crashed on cold start with ClassNotFoundException.
+-keep class com.acquire.english.AcquireEnglishApplication { *; }
+-keep class com.acquire.english.MainActivity { *; }
+
 # Flutter / Play Core
 -keep class io.flutter.app.** { *; }
 -keep class io.flutter.plugin.** { *; }
