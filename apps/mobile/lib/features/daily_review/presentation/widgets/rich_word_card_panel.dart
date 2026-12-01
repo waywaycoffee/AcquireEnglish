@@ -10,7 +10,6 @@ import '../../../words/domain/word_morphology.dart';
 import '../../../words/domain/word_root_models.dart';
 import '../../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
 import '../../../words/presentation/widgets/atlas/atlas_network_image.dart';
-import '../../../words/presentation/widgets/phonics_syllable_blocks.dart';
 import '../../../words/presentation/word_root_provider.dart';
 import '../../../words/data/word_root_catalog.dart';
 import '../../domain/daily_review.dart';
@@ -225,8 +224,10 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 _RootsAssocTab(word: lemma),
                 _PhonicsTab(
                   word: lemma,
-                  morphology: morphology,
+                  gloss: gloss,
+                  ipa: ipa,
                   speaking: widget.speaking,
+                  lastScoreLabel: widget.shadowingStatLabel,
                   onSpeak: widget.onSpeakText,
                   onAssess: widget.onAssessPronunciation,
                   onSpell: widget.onSpellPractice,
@@ -1429,278 +1430,501 @@ class _RootsAssocTab extends ConsumerWidget {
   }
 }
 
+/// Design `04_tab_phonics` syllable chip fills (dark-first).
+const List<Color> _kSyllableChipColors = <Color>[
+  Color(0xFF7C3AED), // purple
+  Color(0xFF2563EB), // blue
+  Color(0xFF16A34A), // green
+  Color(0xFFD97706), // amber
+  Color(0xFFDB2777), // pink
+  Color(0xFF0D9488), // teal
+];
+
 class _PhonicsTab extends StatelessWidget {
   const _PhonicsTab({
     required this.word,
-    required this.morphology,
+    required this.gloss,
+    required this.ipa,
     required this.speaking,
     required this.onSpeak,
+    this.lastScoreLabel = '',
     this.onAssess,
     this.onSpell,
   });
 
   final String word;
-  final MorphologyInsight? morphology;
+  final String gloss;
+  final String ipa;
   final bool speaking;
+  final String lastScoreLabel;
   final Future<void> Function(String text) onSpeak;
   final VoidCallback? onAssess;
   final VoidCallback? onSpell;
 
+  static String _ipaDisplay(String raw) {
+    final String t = raw.trim();
+    if (t.isEmpty) return '';
+    if (t.startsWith('/') && t.endsWith('/')) return t;
+    return '/$t/';
+  }
+
+  static (String scoreText, String? badge)? _parseScore(String raw) {
+    final String t = raw.trim();
+    if (t.isEmpty) return null;
+    final Match? m = RegExp(r'(\d{1,3})\s*分?').firstMatch(t);
+    if (m == null) return null;
+    final int score = int.tryParse(m.group(1)!) ?? 0;
+    final String badge = score >= 90
+        ? '优秀'
+        : score >= 75
+            ? '良好'
+            : score >= 60
+                ? '及格'
+                : '加油';
+    return ('上次得分 ${score}分', badge);
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<String> syllables = splitEnglishSyllables(word);
-    final List<PhonicsSegment> segments =
-        morphology?.segments ?? const <PhonicsSegment>[];
+    final List<NaturalPhonicsRule> rules = buildNaturalPhonicsRules(word);
+    final String? note = naturalPhonicsRuleNote(word);
+    final String ipaLine = _ipaDisplay(ipa);
+    final (String, String?)? score = _parseScore(lastScoreLabel);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _SectionTitle('音节拼读'),
-          const SizedBox(height: 10),
-          ColoredVowelHeadword(
-            word: word,
-            showLegend: true,
-            enableSyllableToggle: true,
-          ),
-          const SizedBox(height: 10),
-          PhonicsSyllableBlocks(
-            word: word,
-            compact: false,
-            onSegmentTap: (PhonicsSegment seg) => onSpeak(seg.text),
-          ),
-          if (syllables.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 8),
-            Text(
-              '重音提示：先读准第 1 音节，再串完整词。',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppDesignTokens.textSecondary,
-              ),
-            ),
-          ],
-          const SizedBox(height: 16),
-          _SectionTitle('自然拼读规则'),
-          const SizedBox(height: 8),
-          Builder(
-            builder: (BuildContext context) {
-              final List<NaturalPhonicsRule> rules =
-                  buildNaturalPhonicsRules(word);
-              final String? note = naturalPhonicsRuleNote(word);
-              if (rules.isEmpty && segments.isEmpty) {
-                return Text(
-                  '按音节分拍跟读；点色块可单段朗读。',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  for (final NaturalPhonicsRule rule in rules)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Material(
-                        color: AppDesignTokens.appWhite,
+          // —— 音节拼读 ——
+          _PhonicsCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.menu_book_rounded,
+                      size: 18,
+                      color: _kSyllableChipColors.first,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '音节拼读',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    for (int i = 0; i < syllables.length; i++)
+                      Material(
+                        color: _kSyllableChipColors[
+                            i % _kSyllableChipColors.length],
                         borderRadius: BorderRadius.circular(12),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(12),
                           onTap: speaking
                               ? null
-                              : () => onSpeak(rule.grapheme),
+                              : () => onSpeak(syllables[i]),
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
-                            child: Row(
-                              children: <Widget>[
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minWidth: 56,
-                                  ),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 8,
-                                    ),
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: Color(
-                                        kPhonicsPalette[rule.colorIndex %
-                                            kPhonicsPalette.length],
-                                      ).withValues(alpha: 0.4),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Text(
-                                      rule.grapheme,
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w900,
-                                        color: AppDesignTokens.textPrimary,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Row(
-                                        children: <Widget>[
-                                          if (rule.phoneme.isNotEmpty) ...<
-                                              Widget>[
-                                            Text(
-                                              rule.phoneme,
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w900,
-                                                color:
-                                                    AppDesignTokens.brandGreen,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 6),
-                                          ],
-                                          Expanded(
-                                            child: Text(
-                                              rule.tipCn,
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w800,
-                                                color: AppDesignTokens
-                                                    .textPrimary,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      if (rule.examples.isNotEmpty) ...<Widget>[
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          '例：${rule.examples.join(', ')}',
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color:
-                                                AppDesignTokens.textSecondary,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                                Icon(
-                                  Icons.volume_up_rounded,
-                                  color: AppDesignTokens.brandGreen,
-                                  size: 18,
-                                ),
-                              ],
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            child: Text(
+                              syllables[i],
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 20,
+                                letterSpacing: 0.4,
+                              ),
                             ),
                           ),
                         ),
                       ),
+                  ],
+                ),
+                if (ipaLine.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 12),
+                  Text(
+                    ipaLine,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textSecondary,
                     ),
-                  if (note != null) ...<Widget>[
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.successSoft,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                  ),
+                ],
+                if (gloss.trim().isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text(
+                    gloss.trim(),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+                if (syllables.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 10),
+                  InkWell(
+                    onTap: speaking ? null : () => onSpeak(word),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
                           Icon(
-                            Icons.auto_awesome_rounded,
-                            size: 16,
+                            Icons.volume_up_rounded,
+                            size: 18,
                             color: AppDesignTokens.brandGreen,
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              note,
-                              style: TextStyle(
-                                fontSize: 12,
-                                height: 1.4,
-                                fontWeight: FontWeight.w700,
-                                color: AppDesignTokens.textPrimary,
-                              ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '重音在第1音节',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: AppDesignTokens.brandGreen,
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              );
-            },
-          ),
-          const SizedBox(height: 16),
-          PhonicsCoachPanel(
-            word: word,
-            speaking: speaking,
-            onSpeak: onSpeak,
-          ),
-          const SizedBox(height: 16),
-          _SectionTitle('跟读打分'),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: AppDesignTokens.borderGray.withValues(alpha: 0.4),
-              ),
+              ],
             ),
+          ),
+          const SizedBox(height: 12),
+          // —— 自然拼读规则 ——
+          _PhonicsCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.eco_rounded,
+                      size: 18,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '自然拼读规则',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (rules.isEmpty)
+                  Text(
+                    '按音节分拍跟读；点色块可单段朗读。',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  )
+                else
+                  for (final NaturalPhonicsRule rule in rules)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: speaking
+                            ? null
+                            : () => onSpeak(rule.grapheme),
+                        child: Row(
+                          children: <Widget>[
+                            Container(
+                              constraints: const BoxConstraints(minWidth: 52),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 8,
+                              ),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: _kSyllableChipColors[
+                                    rule.colorIndex %
+                                        _kSyllableChipColors.length],
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                rule.grapheme,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 15,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            if (rule.phoneme.isNotEmpty) ...<Widget>[
+                              Text(
+                                rule.phoneme,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppDesignTokens.brandGreen,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            Expanded(
+                              child: Text(
+                                rule.examples.isNotEmpty
+                                    ? '如 ${rule.examples.join(', ')}'
+                                    : rule.tipCn,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppDesignTokens.textSecondary,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              Icons.volume_up_rounded,
+                              size: 18,
+                              color: _kSyllableChipColors[
+                                  rule.colorIndex %
+                                      _kSyllableChipColors.length],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                if (note != null) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.successSoft,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Icon(
+                          Icons.star_rounded,
+                          size: 16,
+                          color: AppDesignTokens.brandGreen,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            note,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              fontWeight: FontWeight.w700,
+                              color: AppDesignTokens.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // —— 跟读打分 ——
+          _PhonicsCard(
+            accentBorder: true,
             child: Column(
               children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.graphic_eq_rounded,
+                      size: 18,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '跟读打分',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 Text(
-                  '点击麦克风开始朗读，爱快英语云端评分',
+                  '点击麦克风开始朗读，AI 实时评分',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
                     color: AppDesignTokens.textSecondary,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
+                Material(
+                  color: AppDesignTokens.brandGreenDark,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: onAssess,
+                    child: const SizedBox(
+                      width: 72,
+                      height: 72,
+                      child: Icon(
+                        Icons.mic_rounded,
+                        color: Colors.white,
+                        size: 34,
+                      ),
+                    ),
+                  ),
+                ),
+                if (score != null) ...<Widget>[
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        score.$1,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: AppDesignTokens.brandGreen,
+                        ),
+                      ),
+                      if (score.$2 != null) ...<Widget>[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppDesignTokens.successSoft,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                Icons.star_rounded,
+                                size: 14,
+                                color: AppDesignTokens.brandGreen,
+                              ),
+                              const SizedBox(width: 2),
+                              Text(
+                                score.$2!,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppDesignTokens.brandGreen,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 14),
                 Row(
                   children: <Widget>[
                     Expanded(
-                      child: FilledButton.icon(
-                        onPressed: onAssess,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppDesignTokens.brandGreenDark,
-                          foregroundColor: AppDesignTokens.onAccent,
-                        ),
-                        icon: const Icon(Icons.mic_rounded),
-                        label: const Text('跟读打分'),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: () => onSpeak(word),
-                        icon: const Icon(Icons.slow_motion_video_rounded),
-                        label: const Text('慢速示范'),
+                        onPressed: speaking ? null : () => onSpeak(word),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppDesignTokens.textPrimary,
+                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        icon: const Icon(Icons.pest_control_rounded, size: 18),
+                        label: const Text(
+                          '慢速朗读',
+                          style: TextStyle(fontWeight: FontWeight.w800),
+                        ),
                       ),
                     ),
+                    if (onSpell != null) ...<Widget>[
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: onSpell,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppDesignTokens.brandGreen,
+                            foregroundColor: AppDesignTokens.onAccent,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          icon: const Icon(Icons.edit_rounded, size: 18),
+                          label: const Text(
+                            '拼写练习',
+                            style: TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
-                if (onSpell != null) ...<Widget>[
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    onPressed: onSpell,
-                    icon: const Icon(Icons.edit_rounded),
-                    label: const Text('拼写练习'),
-                  ),
-                ],
               ],
             ),
           ),
+          const SizedBox(height: 8),
         ],
       ),
+    );
+  }
+}
+
+class _PhonicsCard extends StatelessWidget {
+  const _PhonicsCard({required this.child, this.accentBorder = false});
+
+  final Widget child;
+  final bool accentBorder;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: accentBorder
+              ? AppDesignTokens.brandGreen.withValues(alpha: 0.55)
+              : AppDesignTokens.borderGray.withValues(alpha: 0.45),
+          width: accentBorder ? 1.4 : 1,
+        ),
+      ),
+      child: child,
     );
   }
 }

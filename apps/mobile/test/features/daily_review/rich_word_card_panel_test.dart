@@ -138,4 +138,56 @@ void main() {
     expect(find.textContaining('来源'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('拼读 tab matches design modules', (WidgetTester tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 1800);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const ReviewSource source = ReviewSource(
+      key: 'entry:motivate:recognize',
+      kind: ReviewKind.word,
+      question: 'motivate',
+      answer: 'v. 激励；激发；促进',
+      english: 'Teachers motivate students.',
+      chinese: '老师激励学生。',
+      sourceLabel: '词书 · 高考核心',
+    );
+
+    await tester.pumpWidget(
+      _wrap(
+        RichWordCardPanel(
+          source: source,
+          revealed: true,
+          answer: source.answer,
+          speaking: false,
+          ipa: "ˈməʊ.tɪ.veɪt",
+          onReveal: () {},
+          onSpeakWord: () async {},
+          onSpeakSentence: () async {},
+          onSpeakText: (_) async {},
+          onLaunchClip: () {},
+          onAssessPronunciation: () {},
+          onSpellPractice: () {},
+          letterCase: 'sentence',
+          shadowingStatLabel: '上次得分 86分',
+        ),
+        overrides: _baseOverrides(),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('rich-word-tab-拼读')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('音节拼读'), findsOneWidget);
+    expect(find.text('自然拼读规则'), findsOneWidget);
+    expect(find.text('跟读打分'), findsOneWidget);
+    expect(find.text('慢速朗读'), findsOneWidget);
+    expect(find.text('拼写练习'), findsOneWidget);
+    expect(find.textContaining('上次得分 86分'), findsOneWidget);
+    expect(find.text('重音在第1音节'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
