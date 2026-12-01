@@ -104,6 +104,7 @@ import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
 import '../features/learn_loop/presentation/learning_goal_screen.dart';
 import '../features/digital_human/presentation/digital_human_coach_screen.dart';
+import '../features/digital_human/presentation/oral_hub_screen.dart';
 import '../features/digital_human/presentation/peer_oral_practice_screen.dart';
 import '../features/words/presentation/server_syllabus_catalog_screen.dart';
 import '../features/words/presentation/syllabus_books_screen.dart';
@@ -916,8 +917,9 @@ GoRouter goRouter(Ref ref) {
         );
       },
     ).fade(),
+    // Deep-link coach surface (rail 口语 hub lives at /oral).
     GoRoute(
-      path: AppNavDestination.oralCoach.route,
+      path: '/digital-human',
       builder: (BuildContext context, GoRouterState state) {
         final String? scenario = state.uri.queryParameters['scenario']?.trim();
         return PadScaffold(
@@ -936,20 +938,6 @@ GoRouter goRouter(Ref ref) {
       path: '/learning-goal',
       builder: (BuildContext context, GoRouterState state) =>
           const LearningGoalScreen(),
-    ).fade(),
-    GoRoute(
-      path: AppNavDestination.aiTutor.route,
-      builder: (BuildContext context, GoRouterState state) {
-        return AiTutorScreen(
-          materialId: state.uri.queryParameters['material']?.trim() ?? '',
-          materialType: state.uri.queryParameters['type']?.trim() ?? '',
-        );
-      },
-    ).fade(),
-    GoRoute(
-      path: AppNavDestination.privateTutor.route,
-      builder: (BuildContext context, GoRouterState state) =>
-          const PrivateTutorHomeScreen(),
     ).fade(),
     GoRoute(
       path: '/ai-tutor/session',
@@ -1207,6 +1195,16 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
+            path: AppNavDestination.oralCoach.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const OralHubScreen());
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
             path: '/reading',
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(
@@ -1244,6 +1242,34 @@ StatefulShellRoute _primaryRailShell() {
                   initialListFilter: listFilter,
                 ),
               );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.aiTutor.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(
+                state,
+                AiTutorScreen(
+                  materialId:
+                      state.uri.queryParameters['material']?.trim() ?? '',
+                  materialType:
+                      state.uri.queryParameters['type']?.trim() ?? '',
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppNavDestination.privateTutor.route,
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return _railPage(state, const PrivateTutorHomeScreen());
             },
           ),
         ],

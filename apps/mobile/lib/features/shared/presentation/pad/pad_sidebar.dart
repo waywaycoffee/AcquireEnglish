@@ -165,13 +165,24 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
                     final AppNavDestination destination = items[index];
                     final bool selected = destination == widget.current ||
                         (destination == AppNavDestination.discover &&
-                            widget.current.route.startsWith('/discover'));
+                            widget.current.route.startsWith('/discover')) ||
+                        (destination == AppNavDestination.oralCoach &&
+                            (widget.current.route.startsWith('/oral') ||
+                                widget.current.route
+                                    .startsWith('/digital-human') ||
+                                widget.current.route.startsWith('/peer-oral') ||
+                                widget.current.route
+                                    .startsWith('/courses/oral-core')));
 
                     return InkWell(
                       borderRadius: BorderRadius.circular(24),
                       onTap: () {
                         if (!selected) {
-                          context.go(destination.route);
+                          context.go(
+                            destination == AppNavDestination.library
+                                ? kLibraryVideoHomeRoute
+                                : destination.route,
+                          );
                         }
                       },
                       child: DecoratedBox(

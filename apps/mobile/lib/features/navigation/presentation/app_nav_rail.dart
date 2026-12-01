@@ -106,6 +106,13 @@ class AppNavRail extends StatelessWidget {
             current.route.startsWith('/vocab'))) {
       return true;
     }
+    if (item == AppNavDestination.oralCoach &&
+        (current.route.startsWith('/oral') ||
+            current.route.startsWith('/digital-human') ||
+            current.route.startsWith('/peer-oral') ||
+            current.route.startsWith('/courses/oral-core'))) {
+      return true;
+    }
     if (item == AppNavDestination.reading &&
         current.route.startsWith('/reading') &&
         !current.route.startsWith('/reading/serial-manga')) {

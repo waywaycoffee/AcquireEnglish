@@ -47,14 +47,12 @@ enum AppNavDestination {
     activeIcon: LucideIcons.clapperboard,
   ),
   oralCoach(
-    route: '/digital-human',
+    route: '/oral',
     label: '口语',
-    title: '数字人口语陪练',
-    subtitle: '自由陪练入口已收敛；请从内容页唤起「数字人精讲」。',
+    title: '口语',
+    subtitle: '数字人陪练 · 核心句库 · 双人对练。',
     icon: Icons.record_voice_over_outlined,
     activeIcon: Icons.record_voice_over_rounded,
-    showInNav: false,
-    showInBottomNav: false,
   ),
   aiTutor(
     route: '/ai-tutor',
@@ -209,13 +207,14 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、口语、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
   /// Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
         library,
+        oralCoach,
         reading,
         words,
         aiTutor,

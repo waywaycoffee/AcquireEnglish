@@ -12,9 +12,11 @@ void main() {
       <String>[
         '学习',
         '视频',
+        '口语',
         '阅读',
         '背词',
-        '伴学',
+        '伴读',
+        '私教',
         '漫剧',
         '绘本',
         '应试',
@@ -31,6 +33,13 @@ void main() {
     expect(AppNavDestination.settings.label, '我的');
     expect(AppNavDestination.reading.title, '阅读');
     expect(AppNavDestination.library.label, '视频');
+    expect(AppNavDestination.oralCoach.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.oralCoach),
+      isTrue,
+    );
+    expect(AppNavDestination.oralCoach.route, '/oral');
     expect(AppNavDestination.discover.showInNav, isTrue);
     expect(AppNavDestination.discover.showInBottomNav, isFalse);
     expect(AppNavDestination.battle.showInNav, isTrue);
@@ -51,6 +60,12 @@ void main() {
     expect(
       AppNavDestination.sidebarRailDestinations
           .contains(AppNavDestination.aiTutor),
+      isTrue,
+    );
+    expect(AppNavDestination.privateTutor.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.privateTutor),
       isTrue,
     );
   });
@@ -75,6 +90,7 @@ void main() {
     expect(find.byType(BottomNavigationBar), findsNothing);
     expect(find.text('学习'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
+    expect(find.text('口语'), findsOneWidget);
     expect(find.text('阅读'), findsOneWidget);
     expect(find.text('绘本'), findsOneWidget);
     expect(find.text('应试'), findsOneWidget);
