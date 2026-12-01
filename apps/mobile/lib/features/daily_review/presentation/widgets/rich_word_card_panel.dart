@@ -42,6 +42,7 @@ class RichWordCardPanel extends ConsumerStatefulWidget {
     this.onSpellPractice,
     this.showRevealControls = true,
     this.tabViewHeight = 420,
+    this.progressLabel = '',
     super.key,
   });
 
@@ -65,6 +66,9 @@ class RichWordCardPanel extends ConsumerStatefulWidget {
   final VoidCallback? onSpellPractice;
   final bool showRevealControls;
   final double tabViewHeight;
+
+  /// Optional stage progress for the book badge, e.g. `认 · 3/8`.
+  final String progressLabel;
 
   static const List<String> tabLabels = <String>[
     '精讲',
@@ -186,6 +190,7 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
             speaking: widget.speaking,
             cefr: cefr,
             bookBadgeTitle: bookBadgeTitle,
+            progressLabel: widget.progressLabel,
             onSpeakUs: widget.onSpeakWord,
             onSpeakUk: widget.onSpeakWordLocale != null
                 ? () => widget.onSpeakWordLocale!('en-GB')
@@ -294,6 +299,7 @@ class _WordHeroHeader extends StatelessWidget {
     required this.onSpeakUk,
     this.cefr = '',
     this.bookBadgeTitle = '',
+    this.progressLabel = '',
   });
 
   final String word;
@@ -301,6 +307,7 @@ class _WordHeroHeader extends StatelessWidget {
   final bool speaking;
   final String cefr;
   final String bookBadgeTitle;
+  final String progressLabel;
   final Future<void> Function() onSpeakUs;
   final Future<void> Function() onSpeakUk;
 
@@ -353,18 +360,29 @@ class _WordHeroHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        if (bookBadgeTitle.isNotEmpty || cefr.isNotEmpty)
-          _BookBadge(title: bookBadgeTitle, cefr: cefr),
+        if (bookBadgeTitle.isNotEmpty ||
+            cefr.isNotEmpty ||
+            progressLabel.trim().isNotEmpty)
+          _BookBadge(
+            title: bookBadgeTitle,
+            cefr: cefr,
+            progressLabel: progressLabel,
+          ),
       ],
     );
   }
 }
 
 class _BookBadge extends StatelessWidget {
-  const _BookBadge({this.title = '', this.cefr = ''});
+  const _BookBadge({
+    this.title = '',
+    this.cefr = '',
+    this.progressLabel = '',
+  });
 
   final String title;
   final String cefr;
+  final String progressLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -373,6 +391,7 @@ class _BookBadge extends StatelessWidget {
         : (_isFrequencyBand(cefr)
             ? '词频'
             : (cefr.isNotEmpty ? 'CEFR' : '词书'));
+    final String progress = progressLabel.trim();
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
@@ -383,6 +402,7 @@ class _BookBadge extends StatelessWidget {
         color: AppDesignTokens.appWhite,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: <Widget>[
           Text(
             heading,
@@ -393,37 +413,58 @@ class _BookBadge extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              if (cefr.isNotEmpty) ...<Widget>[
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.softGray,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    cefr,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      color: AppDesignTokens.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Icon(
-                Icons.menu_book_rounded,
-                size: 18,
+          if (progress.isNotEmpty)
+            Text(
+              progress,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
                 color: AppDesignTokens.brandGreen,
               ),
-            ],
-          ),
+            )
+          else
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (cefr.isNotEmpty) ...<Widget>[
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppDesignTokens.softGray,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      cefr,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Icon(
+                  Icons.menu_book_rounded,
+                  size: 18,
+                  color: AppDesignTokens.brandGreen,
+                ),
+              ],
+            ),
+          if (progress.isNotEmpty && cefr.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(
+              cefr,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ],
         ],
       ),
     );

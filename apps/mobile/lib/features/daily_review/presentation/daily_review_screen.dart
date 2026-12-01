@@ -367,75 +367,90 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
     final bool recallChrome = widget.session;
+    final bool newWordChrome = widget.session && widget.learnNewOnly;
+    final bool showWordSettings = widget.session &&
+        sources.any(
+          (ReviewSource source) => source.kind == ReviewKind.word,
+        );
     return PadScaffold(
       currentDestination: AppNavDestination.home,
       showContinueLearning: false,
       showNavigation: !widget.session,
       backgroundColor: recallChrome ? ReviewRecallTheme.bg : null,
-      topBar: PadTopBar(
-        title: widget.syllabusOnly
-            ? '学习书库'
-            : widget.recommended
-            ? '推荐背词'
-            : widget.missedOnly
-            ? '错词本'
-            : widget.session
-            ? (widget.practice
-                  ? (widget.focusWord != null && widget.focusWord!.isNotEmpty
-                        ? '复习此词'
-                        : '自由复习')
-                  : (_revealed ? '核对与评分' : '主动回忆'))
-            : '每日复习',
-        description: widget.session
-            ? (widget.learnNewOnly
-                  ? '点词书封面开背 · 背过的词会进入复习'
-                  : widget.dueOnly
-                  ? '复习已学过的词 · 新词请去词书架点封面'
-                  : widget.syllabusOnly
-                  ? '自建考纲核心词 / 导入词书，走同一套 FSRS。'
+      // 今日新学：去掉「学习书库」标题块 / 副标题 /「稍后继续」，仅保留返回 + 设置。
+      topBar: newWordChrome
+          ? _NewWordSessionTopBar(
+              onBack: _leaveSession,
+              onSettings: showWordSettings
+                  ? () => showWordReviewSettingsSheet(context)
+                  : null,
+              settingsEnabled: !_saving,
+            )
+          : PadTopBar(
+              title: widget.syllabusOnly
+                  ? '学习书库'
+                  : widget.recommended
+                  ? '推荐背词'
                   : widget.missedOnly
-                  ? '优先重练标记为「忘记」的词。'
-                  : widget.practice
-                  ? '随时再练，不改变复习计划。'
-                  : null)
-            : '复习单词、短语和收藏句子。',
-        leading: widget.session
-            ? PadBackButton(onPressed: _leaveSession, tooltip: '返回复习首页')
-            : null,
-        actions: <Widget>[
-          if (widget.session &&
-              sources.any(
-                (ReviewSource source) => source.kind == ReviewKind.word,
-              ))
-            IconButton(
-              tooltip: '让计划适合你',
-              onPressed: _saving
-                  ? null
-                  : () => showWordReviewSettingsSheet(context),
-              icon: Icon(
-                Icons.tune_rounded,
-                color: recallChrome ? ReviewRecallTheme.textSecondary : null,
-              ),
+                  ? '错词本'
+                  : widget.session
+                  ? (widget.practice
+                        ? (widget.focusWord != null &&
+                                  widget.focusWord!.isNotEmpty
+                              ? '复习此词'
+                              : '自由复习')
+                        : (_revealed ? '核对与评分' : '主动回忆'))
+                  : '每日复习',
+              description: widget.session
+                  ? (widget.dueOnly
+                        ? '复习已学过的词 · 新词请去词书架点封面'
+                        : widget.syllabusOnly
+                        ? '自建考纲核心词 / 导入词书，走同一套 FSRS。'
+                        : widget.missedOnly
+                        ? '优先重练标记为「忘记」的词。'
+                        : widget.practice
+                        ? '随时再练，不改变复习计划。'
+                        : null)
+                  : '复习单词、短语和收藏句子。',
+              leading: widget.session
+                  ? PadBackButton(
+                      onPressed: _leaveSession,
+                      tooltip: '返回复习首页',
+                    )
+                  : null,
+              actions: <Widget>[
+                if (showWordSettings)
+                  IconButton(
+                    tooltip: '让计划适合你',
+                    onPressed: _saving
+                        ? null
+                        : () => showWordReviewSettingsSheet(context),
+                    icon: Icon(
+                      Icons.tune_rounded,
+                      color: recallChrome
+                          ? ReviewRecallTheme.textSecondary
+                          : null,
+                    ),
+                  ),
+              ],
+              trailing: widget.session
+                  ? TextButton(
+                      onPressed: _saving ? null : _leaveSession,
+                      style: TextButton.styleFrom(
+                        foregroundColor: recallChrome
+                            ? ReviewRecallTheme.lime
+                            : null,
+                      ),
+                      child: const Text('稍后继续'),
+                    )
+                  : IconButton(
+                      tooltip: '复习设置',
+                      onPressed: _saving || state.storageError != null
+                          ? null
+                          : () => _showSettings(state.dailyNewLimit),
+                      icon: const Icon(Icons.tune_rounded),
+                    ),
             ),
-        ],
-        trailing: widget.session
-            ? TextButton(
-                onPressed: _saving ? null : _leaveSession,
-                style: TextButton.styleFrom(
-                  foregroundColor: recallChrome
-                      ? ReviewRecallTheme.lime
-                      : null,
-                ),
-                child: const Text('稍后继续'),
-              )
-            : IconButton(
-                tooltip: '复习设置',
-                onPressed: _saving || state.storageError != null
-                    ? null
-                    : () => _showSettings(state.dailyNewLimit),
-                icon: const Icon(Icons.tune_rounded),
-              ),
-      ),
       body: widget.session && state.storageError == null
           ? Listener(
               onPointerDown: (_) => _lastInteraction = DateTime.now(),
@@ -3890,6 +3905,42 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
 }
 
 final ButtonStyle _primaryButtonStyle = ReviewRecallTheme.primaryButton;
+
+/// Minimal chrome for 「今日新学」: back + settings only (no title / 稍后继续).
+class _NewWordSessionTopBar extends StatelessWidget {
+  const _NewWordSessionTopBar({
+    required this.onBack,
+    required this.onSettings,
+    required this.settingsEnabled,
+  });
+
+  final VoidCallback onBack;
+  final VoidCallback? onSettings;
+  final bool settingsEnabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final double topInset = MediaQuery.paddingOf(context).top;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, topInset + 6, 16, 4),
+      child: Row(
+        children: <Widget>[
+          PadBackButton(onPressed: onBack, tooltip: '返回'),
+          const Spacer(),
+          if (onSettings != null)
+            IconButton(
+              tooltip: '让计划适合你',
+              onPressed: settingsEnabled ? onSettings : null,
+              icon: Icon(
+                Icons.tune_rounded,
+                color: ReviewRecallTheme.textSecondary,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class _ReviewSurface extends StatelessWidget {
   const _ReviewSurface({required this.child, this.compact = false});

@@ -91,7 +91,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   List<PronunciationPhoneResult>? phones;
   String? feedback;
   bool _speaking = false;
-  bool _restored = false;
 
   ReviewSource get word => words[index.clamp(0, words.length - 1)];
 
@@ -172,7 +171,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         return;
       }
     }
-    _restored = true;
     stage = draft.stage;
     index = draft.index.clamp(0, words.length - 1);
     round = draft.round.clamp(0, 1);
@@ -582,18 +580,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
             complete: complete || stage >= 5,
           ),
         ),
-        if (_restored)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Text(
-              '已恢复上次进度',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppDesignTokens.brandGreen,
-              ),
-            ),
-          ),
         Expanded(
           child: complete || stage >= 5
               ? Center(
@@ -625,7 +611,12 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                      padding: EdgeInsets.fromLTRB(
+                        12,
+                        4,
+                        12,
+                        12 + MediaQuery.paddingOf(context).bottom,
+                      ),
                       child: NewWordFsrsBar(
                         hints: _fsrsHints(word),
                         onRate: _rateRecognize,
@@ -658,65 +649,53 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     final String level = source.levelLabel.trim().isNotEmpty
         ? source.levelLabel.trim()
         : (entry?.level?.trim() ?? '');
+    final String stageLabel = NewWordPipelineStep.values[stage.clamp(0, 4)].label;
+    final String progressLabel =
+        '$stageLabel · ${words.indexOf(source) + 1}/${words.length}';
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-      child: Column(
-        children: <Widget>[
-          Text(
-            '认 · ${words.indexOf(source) + 1} / ${words.length} · 自评后自动下一词',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: AppDesignTokens.textSecondary,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          // Hero + tab bar ≈ 120; FSRS bar sits below the card.
+          final double tabH =
+              (constraints.maxHeight - 120).clamp(200.0, 440.0);
+          return RichWordCardPanel(
+            source: source,
+            revealed: true,
+            answer: meaning.isEmpty ? source.answer : meaning,
+            speaking: _speaking,
+            onReveal: () {},
+            showRevealControls: false,
+            tabViewHeight: tabH,
+            ipa: entry?.phonetic.trim() ?? '',
+            cefr: level,
+            progressLabel: progressLabel,
+            shadowingStatLabel: source.hasLearnedEncounter
+                ? '跟读场景 · ${source.sourceLabel}'
+                : '',
+            onSpeakWord: () => _play(source.question),
+            onSpeakWordLocale: (String locale) =>
+                _play(source.question, language: locale),
+            onSpeakSentence: () => _play(
+              source.english.isNotEmpty
+                  ? source.english
+                  : (entry?.exampleSentenceEn ?? source.question),
             ),
-          ),
-          const SizedBox(height: 6),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                // Hero + tab bar ≈ 120; FSRS bar sits below the card.
-                final double tabH =
-                    (constraints.maxHeight - 120).clamp(200.0, 440.0);
-                return RichWordCardPanel(
-                  source: source,
-                  revealed: true,
-                  answer: meaning.isEmpty ? source.answer : meaning,
-                  speaking: _speaking,
-                  onReveal: () {},
-                  showRevealControls: false,
-                  tabViewHeight: tabH,
-                  ipa: entry?.phonetic.trim() ?? '',
-                  cefr: level,
-                  shadowingStatLabel: source.hasLearnedEncounter
-                      ? '跟读场景 · ${source.sourceLabel}'
-                      : '',
-                  onSpeakWord: () => _play(source.question),
-                  onSpeakWordLocale: (String locale) =>
-                      _play(source.question, language: locale),
-                  onSpeakSentence: () => _play(
-                    source.english.isNotEmpty
-                        ? source.english
-                        : (entry?.exampleSentenceEn ?? source.question),
-                  ),
-                  onSpeakText: (String text) => _play(text),
-                  onLaunchClip: () => unawaited(
-                    launchWordClipForCard(
-                      context,
-                      ref,
-                      word: source.question,
-                      source: source,
-                    ),
-                  ),
-                  onAssessPronunciation: () =>
-                      unawaited(_assess(source.question, spelling: false)),
-                  onSpellPractice: () => unawaited(_spell(meaning)),
-                  letterCase: letterCase,
-                );
-              },
+            onSpeakText: (String text) => _play(text),
+            onLaunchClip: () => unawaited(
+              launchWordClipForCard(
+                context,
+                ref,
+                word: source.question,
+                source: source,
+              ),
             ),
-          ),
-        ],
+            onAssessPronunciation: () =>
+                unawaited(_assess(source.question, spelling: false)),
+            onSpellPractice: () => unawaited(_spell(meaning)),
+            letterCase: letterCase,
+          );
+        },
       ),
     );
   }
@@ -950,7 +929,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     );
   }
 }
-/// Visual route for 认→选→拼→句→扩 (done / current / locked) — no status text.
+/// Visual route for 认→选→拼→句→扩 — stage glyph lives inside each circle.
 class _StageRouteBar extends StatelessWidget {
   const _StageRouteBar({
     required this.stages,
@@ -976,7 +955,6 @@ class _StageRouteBar extends StatelessWidget {
               Expanded(
                 child: Container(
                   height: 3,
-                  margin: const EdgeInsets.only(bottom: 18),
                   decoration: BoxDecoration(
                     color: complete || i <= current ? accent : line,
                     borderRadius: BorderRadius.circular(99),
@@ -1022,54 +1000,40 @@ class _StageNode extends StatelessWidget {
         : (done
             ? AppDesignTokens.successSoft
             : AppDesignTokens.appWhite);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          width: active ? 34 : 28,
-          height: active ? 34 : 28,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: fill,
-            border: Border.all(color: ring, width: active ? 2.5 : 1.5),
-            boxShadow: active
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.28),
-                      blurRadius: 10,
-                      spreadRadius: 1,
-                    ),
-                  ]
-                : null,
-          ),
-          child: Center(
-            child: done && !active
-                ? Icon(Icons.check_rounded, size: 16, color: accent)
-                : Container(
-                    width: active ? 10 : 8,
-                    height: active ? 10 : 8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: active ? accent : muted,
-                    ),
-                  ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
+    final Color glyph = active
+        ? accent
+        : (done
+            ? AppDesignTokens.textPrimary
+            : AppDesignTokens.textSecondary);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      width: active ? 34 : 28,
+      height: active ? 34 : 28,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: fill,
+        border: Border.all(color: ring, width: active ? 2.5 : 1.5),
+        boxShadow: active
+            ? <BoxShadow>[
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.28),
+                  blurRadius: 10,
+                  spreadRadius: 1,
+                ),
+              ]
+            : null,
+      ),
+      child: Center(
+        child: Text(
           label,
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: active ? FontWeight.w800 : FontWeight.w700,
-            color: active
-                ? accent
-                : (done
-                    ? AppDesignTokens.textPrimary
-                    : AppDesignTokens.textSecondary),
+            fontSize: active ? 14 : 12,
+            fontWeight: FontWeight.w800,
+            height: 1,
+            color: glyph,
           ),
         ),
-      ],
+      ),
     );
   }
 }
