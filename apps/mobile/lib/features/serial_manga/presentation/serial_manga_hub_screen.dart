@@ -95,7 +95,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
   Future<void> _openGenre(SharedNovelGenreItem item) async {
     final SyllabusBook? book = ref.read(syllabusBooksProvider).activeBook;
     if (book == null) return;
-    if (item.ready) {
+    if (item.canRead) {
       if (!mounted) return;
       await Navigator.of(context).push<void>(
         MaterialPageRoute<void>(
@@ -109,7 +109,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
     }
     if (item.isGenerating) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('该题材正在后台生成，请稍候')),
+        const SnackBar(content: Text('第一章生成中，稍候即可开读')),
       );
       return;
     }
@@ -264,15 +264,18 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
                             ),
                             const Spacer(),
                             Text(
-                              item.ready
-                                  ? '立即可看 · ${item.chapterCount} 章'
+                              item.canRead
+                                  ? (item.isGenerating
+                                      ? '已可看 ${item.chapterCount}'
+                                          '${item.plannedChapters > 0 ? '/${item.plannedChapters}' : ''} 章 · 续写中'
+                                      : '立即可看 · ${item.chapterCount} 章')
                                   : item.isGenerating
                                   ? '生成中…'
                                   : item.status == 'failed'
                                   ? '生成失败 · 点此重试'
                                   : '点此生成',
                               style: TextStyle(
-                                color: item.ready
+                                color: item.canRead
                                     ? glow
                                     : item.isGenerating
                                     ? accent

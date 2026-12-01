@@ -89,6 +89,58 @@ def test_claim_reclaims_stale_generating(tmp_path: Path, monkeypatch):
     )
 
 
+def test_expand_ready_short_of_plan(tmp_path: Path, monkeypatch):
+    db = tmp_path / "shared_expand.sqlite3"
+    monkeypatch.setattr(store, "_db_path", lambda: db)
+    novel, _ = store.enqueue_novel(
+        book_id="gaokao_core",
+        genre="职场",
+        book_title="高考核心",
+        created_by_user_id=1,
+        target_chapters=6,
+        planned_chapters=241,
+    )
+    store.claim_for_generation(novel["novel_id"])
+    store.save_chapter(
+        novel_id=novel["novel_id"],
+        chapter_num=1,
+        chapter_title="第1章",
+        highlight="",
+        story_synopsis="s",
+        content="hello world ambition contract something longer text here ok.",
+        vocab_list=[{"word": "ambition", "meaning": "野心"}],
+        target_words=[{"word": "ambition", "meaning": "野心"}],
+        validation={"passed": True},
+        used_vocab=["ambition"],
+        exposure={"ambition": 1},
+        first_seen={"ambition": 1},
+    )
+    # Pretend first batch finished at 6/6 while plan is 241.
+    with store._LOCK:
+        conn = store._connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, chapter_count=6, target_chapters=6, planned_chapters=241
+                WHERE novel_id=?
+                """,
+                (store.STATUS_READY, novel["novel_id"]),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    expanded = store.expand_target_if_needed(
+        novel["novel_id"],
+        target_chapters=241,
+        planned_chapters=241,
+    )
+    assert expanded is not None
+    assert expanded["status"] == store.STATUS_PENDING
+    assert expanded["target_chapters"] == 241
+    assert store.goal_chapter_count(expanded) == 241
+
+
 def test_enqueue_idempotent_ready(tmp_path: Path, monkeypatch):
     db = tmp_path / "shared.sqlite3"
     monkeypatch.setattr(store, "_db_path", lambda: db)

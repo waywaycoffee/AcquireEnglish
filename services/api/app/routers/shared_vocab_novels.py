@@ -24,7 +24,6 @@ from app.services.vocab_novel_prompts import (
     GENRE_IDS,
     GENRES,
     PLOT_STRUCTURE_IDS,
-    batch_chapter_count,
     build_chapter_system,
     build_chapter_user,
     default_plot_structure,
@@ -64,7 +63,8 @@ _VOCAB_LINE_RE = re.compile(
 class EnqueueBody(BaseModel):
     book_id: str = Field(..., min_length=1, max_length=128)
     genres: list[str] = Field(default_factory=list, max_length=40)
-    target_chapters: int | None = Field(default=None, ge=1, le=12)
+    # Optional debug cap; omit to generate the full planned_chapters once.
+    target_chapters: int | None = Field(default=None, ge=1, le=5000)
     density_tier: int | None = Field(default=None, ge=1, le=5)
     daily_chapters: int | None = Field(default=None, ge=1, le=10)
     target_days: int | None = Field(default=None, ge=1, le=3650)
@@ -404,6 +404,8 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
         "book_title": novel.get("book_title") or "",
         "provider": novel.get("provider") or "deepseek",
         "error_message": novel.get("error_message") or "",
+        # Chapters already written are readable while the worker continues.
+        "readable": int(novel.get("chapter_count") or 0) > 0,
     }
 
 
@@ -465,7 +467,11 @@ async def _generate_novel(novel_id: str) -> None:
                 claimed.get("book_title")
                 or str(book.get("title") or claimed["book_id"])
             )
-            total = int(claimed.get("target_chapters") or 6)
+            total = max(
+                int(claimed.get("target_chapters") or 6),
+                int(claimed.get("planned_chapters") or 0),
+                1,
+            )
             start_num = max(1, int(claimed.get("chapter_count") or 0) + 1)
             if start_num > total:
                 store.mark_ready(novel_id)
@@ -506,6 +512,10 @@ async def _generate_novel(novel_id: str) -> None:
                 )
                 known_hint = _allow_known_this_chapter(chapter_num, known)
                 if not targets and not recurrence:
+                    # Vocab exhausted — finish whatever chapters we already have.
+                    if chapter_num > 1:
+                        store.mark_ready(novel_id)
+                        return
                     store.mark_failed(novel_id, "无法分配目标词")
                     return
                 system = build_chapter_system(
@@ -698,6 +708,8 @@ async def catalog_for_book(
                     "density_tier": pub.get("density_tier"),
                     "plot_structure": pub.get("plot_structure"),
                     "planned_chapters": pub.get("planned_chapters"),
+                    "target_chapters": pub.get("target_chapters"),
+                    "readable": pub.get("readable") is True,
                     "error_message": pub.get("error_message") or "",
                 }
             )
@@ -741,7 +753,10 @@ async def enqueue_shared_novels(
         target_days=body.target_days,
         density_tier=body.density_tier,
     )
-    batch = batch_chapter_count(plan["planned_chapters"], body.target_chapters)
+    # Backend generates the full plan in one worker; readers consume chapter-by-chapter.
+    full_target = int(plan["planned_chapters"])
+    if body.target_chapters is not None and body.target_chapters > 0:
+        full_target = max(1, int(body.target_chapters))
     known_words = [
         re.sub(r"[^a-z'-]+", "", str(w).strip().lower())
         for w in body.known_words
@@ -761,37 +776,55 @@ async def enqueue_shared_novels(
             genre=genre,
             book_title=book_title,
             created_by_user_id=user.id,
-            target_chapters=batch,
+            target_chapters=full_target,
             planned_chapters=plan["planned_chapters"],
             density_tier=plan["density_tier"],
             plot_structure=structure,
             known_words=known_words,
         )
+        # READY but short of plan → reopen and keep generating.
+        novel = store.expand_target_if_needed(
+            novel["novel_id"],
+            target_chapters=full_target,
+            planned_chapters=plan["planned_chapters"],
+        ) or novel
         pub = _public_novel(novel)
         pub["enqueued"] = created and novel["status"] in {
             store.STATUS_PENDING,
             store.STATUS_GENERATING,
         }
-        pub["skipped"] = not created and novel["status"] == store.STATUS_READY
+        pub["skipped"] = (
+            not created
+            and novel["status"] == store.STATUS_READY
+            and int(novel.get("chapter_count") or 0)
+            >= max(
+                int(novel.get("target_chapters") or 0),
+                int(novel.get("planned_chapters") or 0),
+                1,
+            )
+        )
         pub["density_plan"] = {
             "density_tier": plan["density_tier"],
             "words_per_chapter": plan["words_per_chapter"],
             "planned_chapters": plan["planned_chapters"],
-            "batch_chapters": batch,
+            "batch_chapters": full_target,
             "target_days": plan["target_days"],
             "daily_chapters": plan["daily_chapters"],
         }
         results.append(pub)
-        status = novel["status"]
-        need_worker = status in {
+        goal = max(
+            int(novel.get("target_chapters") or 6),
+            int(novel.get("planned_chapters") or 0),
+            1,
+        )
+        need_worker = int(novel.get("chapter_count") or 0) < goal and novel[
+            "status"
+        ] in {
             store.STATUS_PENDING,
             store.STATUS_FAILED,
             store.STATUS_GENERATING,
-        } and int(novel.get("chapter_count") or 0) < int(
-            novel.get("target_chapters") or 6
-        )
+        }
         if need_worker:
-            # Single tracked worker path (survives via startup/catalog resume).
             kick_generate(novel["novel_id"])
 
     return {"book_id": bid, "items": results}

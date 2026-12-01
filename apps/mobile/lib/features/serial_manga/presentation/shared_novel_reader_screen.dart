@@ -34,12 +34,43 @@ class _SharedNovelReaderScreenState
   int _chapterNum = 1;
   bool _loading = true;
   String? _error;
+  Timer? _progressPoll;
 
   @override
   void initState() {
     super.initState();
     _chapterNum = widget.initialChapter < 1 ? 1 : widget.initialChapter;
     unawaited(_load());
+  }
+
+  @override
+  void dispose() {
+    _progressPoll?.cancel();
+    super.dispose();
+  }
+
+  void _armProgressPoll(SharedNovelDetail detail) {
+    _progressPoll?.cancel();
+    if (!detail.isGenerating) return;
+    _progressPoll = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (!mounted) return;
+      unawaited(_refreshProgress());
+    });
+  }
+
+  Future<void> _refreshProgress() async {
+    final SharedNovelDetail? detail = await ref
+        .read(acquireApiClientProvider)
+        .fetchSharedNovelDetail(
+          bookId: widget.bookId,
+          genre: widget.genre,
+        );
+    if (!mounted || detail == null) return;
+    setState(() => _detail = detail);
+    if (!detail.isGenerating) {
+      _progressPoll?.cancel();
+      _progressPoll = null;
+    }
   }
 
   Future<void> _load() async {
@@ -53,13 +84,16 @@ class _SharedNovelReaderScreenState
       genre: widget.genre,
     );
     if (!mounted) return;
-    if (detail == null || !detail.ready || detail.chapters.isEmpty) {
+    if (detail == null || !detail.canRead || detail.chapters.isEmpty) {
       setState(() {
         _loading = false;
         _error = detail?.isGenerating == true
-            ? '小说还在生成中，请稍后回来'
+            ? '第一章还在生成，稍等片刻即可开读'
             : '章节暂未就绪，请稍后重试';
       });
+      if (detail?.isGenerating == true) {
+        _armProgressPoll(detail!);
+      }
       return;
     }
     final int maxN = detail.chapters.last.chapterNum;
@@ -76,6 +110,7 @@ class _SharedNovelReaderScreenState
         _error = '请稍后重试';
         _detail = detail;
       });
+      _armProgressPoll(detail);
       return;
     }
     setState(() {
@@ -84,6 +119,7 @@ class _SharedNovelReaderScreenState
       _chapterNum = n;
       _loading = false;
     });
+    _armProgressPoll(detail);
   }
 
   Future<void> _goChapter(int n) async {
@@ -241,6 +277,20 @@ class _SharedNovelReaderScreenState
                     fontWeight: FontWeight.w900,
                   ),
                 ),
+                if (detail != null) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    detail.isGenerating
+                        ? '后台续写中 · 已可看 ${detail.chapters.length}'
+                            '${detail.plannedChapters > 0 ? '/${detail.plannedChapters}' : ''} 章'
+                        : '共 ${detail.chapters.length} 章',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
                 if ((chapter?.highlight ?? '').isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text(
@@ -304,17 +354,33 @@ class _SharedNovelReaderScreenState
                     const SizedBox(width: 12),
                     Expanded(
                       child: FilledButton(
-                        onPressed:
-                            detail == null ||
-                                _chapterNum >=
-                                    (detail.chapters.isEmpty
-                                        ? 1
-                                        : detail.chapters.last.chapterNum) ||
-                                _loading
-                            ? null
-                            : () => unawaited(_goChapter(_chapterNum + 1)),
+                        onPressed: () {
+                          if (detail == null || _loading) return;
+                          final int maxN = detail.chapters.isEmpty
+                              ? 1
+                              : detail.chapters.last.chapterNum;
+                          if (_chapterNum < maxN) {
+                            unawaited(_goChapter(_chapterNum + 1));
+                            return;
+                          }
+                          if (detail.isGenerating) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('下一章还在生成，稍后再翻')),
+                            );
+                            unawaited(_refreshProgress());
+                          }
+                        },
                         style: FilledButton.styleFrom(backgroundColor: accent),
-                        child: const Text('下一章'),
+                        child: Text(
+                          detail != null &&
+                                  _chapterNum >=
+                                      (detail.chapters.isEmpty
+                                          ? 1
+                                          : detail.chapters.last.chapterNum) &&
+                                  detail.isGenerating
+                              ? '生成中…'
+                              : '下一章',
+                        ),
                       ),
                     ),
                   ],
@@ -323,8 +389,4 @@ class _SharedNovelReaderScreenState
             ),
     );
   }
-}
-
-extension on SharedNovelDetail {
-  bool get isGenerating => status == 'generating' || status == 'pending';
 }

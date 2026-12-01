@@ -289,9 +289,11 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
                                       ),
                                     ),
                                     const Spacer(),
-                                    if (item.ready)
+                                    if (item.canRead)
                                       Text(
-                                        '立即可看',
+                                        item.isGenerating
+                                            ? '已可看 ${item.chapterCount} 章'
+                                            : '立即可看',
                                         style: TextStyle(
                                           color: glow,
                                           fontSize: 11,

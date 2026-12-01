@@ -12,7 +12,7 @@ from typing import Any
 
 from app.config import settings
 
-_LOCK = threading.Lock()
+_LOCK = threading.RLock()
 
 STATUS_PENDING = "pending"
 STATUS_GENERATING = "generating"
@@ -452,6 +452,67 @@ def claim_for_generation(
             conn.close()
 
 
+def goal_chapter_count(novel: dict[str, Any]) -> int:
+    return max(
+        int(novel.get("target_chapters") or 6),
+        int(novel.get("planned_chapters") or 0),
+        1,
+    )
+
+
+def expand_target_if_needed(
+    novel_id: str,
+    *,
+    target_chapters: int,
+    planned_chapters: int | None = None,
+) -> dict[str, Any] | None:
+    """If a ready/short novel is below the full plan, reopen it for continuation."""
+    now = time.time()
+    goal = max(1, int(target_chapters or 1))
+    planned = max(goal, int(planned_chapters or goal))
+    with _LOCK:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            if row is None:
+                return None
+            current = _row_novel(row)
+            have = int(current.get("chapter_count") or 0)
+            old_goal = goal_chapter_count(current)
+            new_goal = max(old_goal, goal, planned)
+            if have >= new_goal and current["status"] == STATUS_READY:
+                return current
+            if have >= new_goal:
+                return current
+            # Reopen ready incomplete (or raise target while pending/generating/failed).
+            next_status = current["status"]
+            if next_status == STATUS_READY:
+                next_status = STATUS_PENDING
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET target_chapters=?,
+                    planned_chapters=?,
+                    status=?,
+                    error_message='',
+                    updated_at=?
+                WHERE novel_id=?
+                """,
+                (new_goal, planned, next_status, now, novel_id),
+            )
+            conn.commit()
+            refreshed = conn.execute(
+                "SELECT * FROM shared_novels WHERE novel_id=?",
+                (novel_id,),
+            ).fetchone()
+            return _row_novel(refreshed) if refreshed else current
+        finally:
+            conn.close()
+
+
 def list_resumable_novels(
     *,
     stale_after: float = STALE_GENERATING_SECONDS,
@@ -465,10 +526,11 @@ def list_resumable_novels(
             rows = conn.execute(
                 """
                 SELECT * FROM shared_novels
-                WHERE chapter_count < target_chapters
+                WHERE chapter_count < MAX(target_chapters, planned_chapters)
                   AND (
                     status IN (?, ?)
                     OR (status=? AND updated_at < ?)
+                    OR (status=? AND chapter_count < MAX(target_chapters, planned_chapters))
                   )
                 ORDER BY updated_at ASC
                 """,
@@ -477,9 +539,30 @@ def list_resumable_novels(
                     STATUS_FAILED,
                     STATUS_GENERATING,
                     stale_before,
+                    STATUS_READY,
                 ),
             ).fetchall()
-            return [_row_novel(r) for r in rows]
+            # READY incomplete rows need reopen before claim (claim ignores READY).
+            out: list[dict[str, Any]] = []
+            for r in rows:
+                novel = _row_novel(r)
+                if novel["status"] == STATUS_READY:
+                    expanded = expand_target_if_needed(
+                        novel["novel_id"],
+                        target_chapters=goal_chapter_count(novel),
+                        planned_chapters=int(novel.get("planned_chapters") or 0),
+                    )
+                    if expanded is not None:
+                        novel = expanded
+                if novel["status"] in {
+                    STATUS_PENDING,
+                    STATUS_FAILED,
+                    STATUS_GENERATING,
+                } and int(novel.get("chapter_count") or 0) < goal_chapter_count(
+                    novel
+                ):
+                    out.append(novel)
+            return out
         finally:
             conn.close()
 

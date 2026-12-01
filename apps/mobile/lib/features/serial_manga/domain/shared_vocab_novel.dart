@@ -8,11 +8,14 @@ class SharedNovelGenreItem {
     required this.ready,
     this.novelId,
     this.chapterCount = 0,
+    this.plannedChapters = 0,
     this.title = '',
     this.errorMessage = '',
+    this.readable = false,
   });
 
   factory SharedNovelGenreItem.fromJson(Map<String, dynamic> json) {
+    final int chapterCount = (json['chapter_count'] as num?)?.toInt() ?? 0;
     return SharedNovelGenreItem(
       genre: '${json['genre'] ?? ''}'.trim(),
       label: '${json['label'] ?? json['genre'] ?? ''}'.trim(),
@@ -22,9 +25,13 @@ class SharedNovelGenreItem {
       novelId: ('${json['novel_id'] ?? ''}').trim().isEmpty
           ? null
           : '${json['novel_id']}'.trim(),
-      chapterCount: (json['chapter_count'] as num?)?.toInt() ?? 0,
+      chapterCount: chapterCount,
+      plannedChapters: (json['planned_chapters'] as num?)?.toInt() ??
+          (json['target_chapters'] as num?)?.toInt() ??
+          0,
       title: '${json['title'] ?? ''}'.trim(),
       errorMessage: '${json['error_message'] ?? ''}'.trim(),
+      readable: json['readable'] == true || chapterCount > 0,
     );
   }
 
@@ -35,13 +42,17 @@ class SharedNovelGenreItem {
   final bool ready;
   final String? novelId;
   final int chapterCount;
+  final int plannedChapters;
   final String title;
   final String errorMessage;
+  final bool readable;
 
   bool get isGenerating =>
       status == 'generating' || status == 'pending';
 
   bool get isMissing => status == 'missing' || status.isEmpty;
+
+  bool get canRead => readable || ready || chapterCount > 0;
 }
 
 class SharedNovelChapterSummary {
@@ -74,6 +85,7 @@ class SharedNovelDetail {
     required this.title,
     required this.chapters,
     this.chapterCount = 0,
+    this.plannedChapters = 0,
   });
 
   factory SharedNovelDetail.fromJson(Map<String, dynamic> json) {
@@ -89,6 +101,8 @@ class SharedNovelDetail {
         }
       }
     }
+    final int chapterCount =
+        (json['chapter_count'] as num?)?.toInt() ?? chapters.length;
     return SharedNovelDetail(
       novelId: '${json['novel_id'] ?? ''}'.trim(),
       bookId: '${json['book_id'] ?? ''}'.trim(),
@@ -96,7 +110,10 @@ class SharedNovelDetail {
       status: '${json['status'] ?? ''}'.trim(),
       ready: json['ready'] == true || '${json['status']}' == 'ready',
       title: '${json['title'] ?? ''}'.trim(),
-      chapterCount: (json['chapter_count'] as num?)?.toInt() ?? chapters.length,
+      chapterCount: chapterCount,
+      plannedChapters: (json['planned_chapters'] as num?)?.toInt() ??
+          (json['target_chapters'] as num?)?.toInt() ??
+          0,
       chapters: chapters,
     );
   }
@@ -108,7 +125,13 @@ class SharedNovelDetail {
   final bool ready;
   final String title;
   final int chapterCount;
+  final int plannedChapters;
   final List<SharedNovelChapterSummary> chapters;
+
+  bool get isGenerating =>
+      status == 'generating' || status == 'pending';
+
+  bool get canRead => ready || chapters.isNotEmpty || chapterCount > 0;
 }
 
 class SharedNovelChapterContent {
