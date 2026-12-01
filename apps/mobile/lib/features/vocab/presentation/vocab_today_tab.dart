@@ -8,6 +8,7 @@ import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../daily_review/presentation/syllabus_overlap_dialog.dart';
 import '../../reading/data/reading_gloss.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/learner_level_provider.dart';
@@ -18,6 +19,114 @@ import '../../words/presentation/word_review_settings_provider.dart';
 import '../data/vocab_goal_store.dart';
 import '../domain/vocab_goal.dart';
 import 'vocab_theme.dart';
+
+/// Presets for daily new-word quota (matches word review settings sheet).
+const List<int> kVocabDailyNewPresets = <int>[
+  0,
+  5,
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  125,
+  150,
+];
+
+/// Persist daily new-word quota to settings + FSRS review state.
+Future<void> applyVocabDailyNewLimit(
+  ProviderContainer container,
+  int newLimit,
+) async {
+  final int clamped = newLimit.clamp(0, 150);
+  final WordReviewSettings settings =
+      container.read(wordReviewSettingsProvider);
+  await container
+      .read(wordReviewSettingsProvider.notifier)
+      .update(settings.copyWith(dailyNewLimit: clamped));
+  if (container.read(dailyReviewProvider).dailyNewLimit != clamped) {
+    await container
+        .read(dailyReviewProvider.notifier)
+        .setDailyNewLimit(clamped);
+  }
+}
+
+Future<void> showVocabDailyNewLimitSheet(
+  BuildContext context, {
+  required int currentLimit,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppDesignTokens.appWhite,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (BuildContext sheetContext) {
+      return SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                '每日新学数量',
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '点选即生效。设为「暂停新学」时只复习已学内容。',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 13,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: <Widget>[
+                  for (final int n in kVocabDailyNewPresets)
+                    ChoiceChip(
+                      key: Key('vocab-daily-new-preset-$n'),
+                      label: Text(n == 0 ? '暂停新学' : '$n 词'),
+                      selected: currentLimit == n,
+                      onSelected: (_) async {
+                        await applyVocabDailyNewLimit(
+                          ProviderScope.containerOf(sheetContext),
+                          n,
+                        );
+                        if (sheetContext.mounted) {
+                          Navigator.pop(sheetContext);
+                        }
+                      },
+                      selectedColor: AppDesignTokens.brandGreen,
+                      labelStyle: TextStyle(
+                        color: currentLimit == n
+                            ? Colors.black
+                            : AppDesignTokens.textPrimary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                      backgroundColor: AppDesignTokens.softWhite,
+                      side: BorderSide(color: AppDesignTokens.borderGray),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
 
 enum VocabStudyMethod {
   sequential,
@@ -202,7 +311,15 @@ class VocabTodayTab extends ConsumerWidget {
                   backgroundColor: VocabTheme.border,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
+              _DailyNewLimitRow(
+                dailyNewLimit: newQuota,
+                onTap: () => showVocabDailyNewLimitSheet(
+                  context,
+                  currentLimit: newQuota,
+                ),
+              ),
+              const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
                 height: 52,
@@ -393,6 +510,68 @@ class VocabTodayTab extends ConsumerWidget {
       case VocabStudyMethod.recent:
         await context.push('${SGRoute.reviewSession.route}?due=1&kind=word');
     }
+  }
+}
+
+class _DailyNewLimitRow extends StatelessWidget {
+  const _DailyNewLimitRow({
+    required this.dailyNewLimit,
+    required this.onTap,
+  });
+
+  final int dailyNewLimit;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final String valueLabel =
+        dailyNewLimit <= 0 ? '暂停新学' : '每天 $dailyNewLimit 词';
+    return Material(
+      color: VocabTheme.accentSoft,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        key: const Key('vocab-daily-new-limit'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            children: <Widget>[
+              Icon(
+                Icons.flag_outlined,
+                size: 18,
+                color: VocabTheme.accent,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '每日新学',
+                  style: TextStyle(
+                    color: VocabTheme.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+              Text(
+                valueLabel,
+                style: TextStyle(
+                  color: VocabTheme.accent,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(width: 2),
+              Icon(
+                Icons.edit_outlined,
+                size: 16,
+                color: VocabTheme.accent,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
