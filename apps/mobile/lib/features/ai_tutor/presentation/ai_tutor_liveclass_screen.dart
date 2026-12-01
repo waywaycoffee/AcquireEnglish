@@ -8,22 +8,29 @@ import 'package:go_router/go_router.dart';
 
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/live_scene_camera.dart';
-import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/app_orientation.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/liveclass_sample_lesson.dart';
 import '../domain/tutor_focus_material.dart';
 
-/// Args for the live-class player (left board · right DH · right self cam).
+/// Args for the live-class player (left dialogue · right DH · right self cam).
 class TutorLiveclassArgs {
-  const TutorLiveclassArgs({this.lesson});
+  const TutorLiveclassArgs({
+    this.lesson,
+    this.preferNovelSample = false,
+  });
 
-  /// When null, uses [sampleFilmBorrowLesson].
+  /// When null, uses film or novel sample based on [preferNovelSample].
   final LiveclassLesson? lesson;
+  final bool preferNovelSample;
 }
 
-/// Design-confirmed AI 直播课: landscape classroom, no jump-back to source media.
+/// Design-confirmed 数字人精讲: dialogue stream + embedded blackboard cards.
+///
+/// Canonical layouts only:
+/// - film still board (`boardKind == film`)
+/// - novel illustration board (`boardKind == novel`)
 class AiTutorLiveclassScreen extends ConsumerStatefulWidget {
   const AiTutorLiveclassScreen({
     this.args = const TutorLiveclassArgs(),
@@ -41,18 +48,23 @@ class AiTutorLiveclassScreen extends ConsumerStatefulWidget {
 
 class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
     with SingleTickerProviderStateMixin {
-  late final LiveclassLesson _lesson =
-      widget.args.lesson ?? sampleFilmBorrowLesson;
+  late final LiveclassLesson _lesson = widget.args.lesson ??
+      (widget.args.preferNovelSample
+          ? sampleNovelPrinceLesson
+          : sampleFilmBorrowLesson);
   late final AnimationController _pulse;
   final LiveSceneCamera _cam = LiveSceneCamera();
+  final ScrollController _chatScroll = ScrollController();
 
-  /// -1 lobby · 0..n-1 scenes · n done
-  int _index = -1;
+  /// Start in class (lobby frame deprecated).
+  int _index = 0;
   bool _camReady = false;
   String? _camError;
   bool _micHeld = false;
   int? _quizPick;
   bool _quizRevealed = false;
+  int _boardVariant = 0;
+  String? _userReply;
 
   @override
   void initState() {
@@ -76,7 +88,7 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
         _camReady = _cam.isReady;
         _camError = _cam.isReady ? null : '摄像头未就绪';
       });
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _camReady = false;
@@ -89,59 +101,49 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
   void dispose() {
     unawaited(_cam.stop());
     _pulse.dispose();
+    _chatScroll.dispose();
     unawaited(lockPortraitOrientation());
     super.dispose();
   }
 
-  bool get _inClass => _index >= 0 && _index < _lesson.scenes.length;
   bool get _done => _index >= _lesson.scenes.length;
   LiveclassScene? get _scene =>
-      _inClass ? _lesson.scenes[_index] : null;
-
-  void _enterClass() {
-    setState(() {
-      _index = 0;
-      _quizPick = null;
-      _quizRevealed = false;
-      _micHeld = false;
-    });
-  }
-
-  void _prev() {
-    if (_index <= 0) return;
-    setState(() {
-      _index -= 1;
-      _quizPick = null;
-      _quizRevealed = false;
-      _micHeld = false;
-    });
-  }
+      _done ? null : _lesson.scenes[_index.clamp(0, _lesson.scenes.length - 1)];
 
   void _next() {
-    if (_index < 0) {
-      _enterClass();
-      return;
-    }
     if (_index >= _lesson.scenes.length) return;
     setState(() {
       _index += 1;
       _quizPick = null;
       _quizRevealed = false;
       _micHeld = false;
+      _userReply = null;
     });
+    _scrollChatToEnd();
   }
 
-  Color _kindColor(String kind) {
-    switch (kind) {
-      case 'shadow':
-        return AppDesignTokens.brandGreen;
-      case 'quiz':
-        return AppDesignTokens.yellow;
-      case 'summary':
-        return const Color(0xFFD2BBFF);
-      default:
-        return AppDesignTokens.brandTeal;
-    }
+  void _replay() {
+    setState(() {
+      _quizPick = null;
+      _quizRevealed = false;
+      _micHeld = false;
+      _userReply = null;
+      if (_lesson.isNovelBoard) {
+        _boardVariant = (_boardVariant + 1) % 3;
+      }
+    });
+    _scrollChatToEnd();
+  }
+
+  void _scrollChatToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_chatScroll.hasClients) return;
+      _chatScroll.animateTo(
+        _chatScroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   String _kindLabel(String kind) {
@@ -192,68 +194,38 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
                 ),
               ),
               Text(
-                'AI 直播课',
+                '数字人精讲',
                 style: TextStyle(
                   color: AppDesignTokens.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              const Spacer(),
-              Text(
-                '竖屏提示',
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
             ],
           ),
           const Spacer(),
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppDesignTokens.borderGray),
+          Icon(
+            Icons.screen_rotation_rounded,
+            size: 64,
+            color: AppDesignTokens.navAccent,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '请横屏进入对话课堂',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
             ),
-            child: Column(
-              children: <Widget>[
-                Icon(
-                  Icons.screen_rotation_rounded,
-                  size: 48,
-                  color: AppDesignTokens.navAccent,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  '请横屏上课',
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '左：图文课程大屏\n右上数字人 · 右下你的摄像头',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 14,
-                    height: 1.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  'Pad / 横屏为正式上课形态',
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '左对话问答 · 右数字人与摄像头',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const Spacer(),
@@ -269,12 +241,10 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
         children: <Widget>[
           _TopBar(
             title: _lesson.title,
-            step: _index < 0
-                ? '准备中'
-                : _done
-                    ? '${_lesson.scenes.length} / ${_lesson.scenes.length}'
-                    : '${_index + 1} / ${_lesson.scenes.length}',
-            live: _inClass,
+            step: _done
+                ? '${_lesson.scenes.length} / ${_lesson.scenes.length}'
+                : '${_index + 1} / ${_lesson.scenes.length}',
+            live: !_done,
             onBack: () => context.pop(),
           ),
           const SizedBox(height: 8),
@@ -282,7 +252,7 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Expanded(flex: 7, child: _buildBoard()),
+                Expanded(flex: 7, child: _buildDialoguePane()),
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 3,
@@ -293,7 +263,7 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
                         child: _DhPane(
                           persona: persona,
                           personaName: personaName,
-                          speaking: _inClass &&
+                          speaking: !_done &&
                               (_scene?.kind == 'explain' ||
                                   _scene?.kind == 'summary'),
                           pulse: _pulse,
@@ -308,12 +278,6 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
                           controller: _cam.controller,
                           micActive: _micHeld,
                           hint: _selfHint(),
-                          onMicDown: _scene?.kind == 'shadow'
-                              ? () => setState(() => _micHeld = true)
-                              : null,
-                          onMicUp: _scene?.kind == 'shadow'
-                              ? () => setState(() => _micHeld = false)
-                              : null,
                         ),
                       ),
                     ],
@@ -328,16 +292,19 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
             onSecondary: () {
               if (_done) {
                 setState(() {
-                  _index = -1;
+                  _index = 0;
                   _quizPick = null;
                   _quizRevealed = false;
+                  _userReply = null;
                 });
                 return;
               }
               context.pop();
             },
-            tertiary: _inClass ? '上一幕' : null,
-            onTertiary: _inClass && _index > 0 ? _prev : null,
+            tertiary: _done
+                ? null
+                : (_lesson.isNovelBoard ? '换一张插图' : '重播本段'),
+            onTertiary: _done ? null : _replay,
             primary: _primaryLabel(),
             onPrimary: _onPrimary,
           ),
@@ -348,23 +315,22 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
 
   String _selfHint() {
     if (_micHeld) return '出镜跟读中';
-    if (_scene?.kind == 'shadow') return '按住麦克风跟读';
+    if (_scene?.kind == 'shadow') return '按住说话跟读';
     if (_scene?.kind == 'quiz') return '答题中';
     if (_done) return '本课完成';
-    if (_index < 0) return '检查摄像头与麦克风';
     return '听讲中 · 摄像头待命';
   }
 
   String _primaryLabel() {
-    if (_index < 0) return '进入直播课堂';
     if (_done) return '结束直播课';
     final LiveclassScene s = _scene!;
     if (s.kind == 'summary') return '完成今日一节课';
-    if (s.kind == 'shadow') return '下一幕';
+    if (s.kind == 'shadow') return '下一幕 · 跟读完成';
     if (s.kind == 'quiz') {
       return _quizRevealed ? '下一幕 · 小结' : '下一幕';
     }
-    return '下一幕 · ${_kindLabel(_lesson.scenes[math.min(_index + 1, _lesson.scenes.length - 1)].kind)}';
+    final int next = math.min(_index + 1, _lesson.scenes.length - 1);
+    return '下一幕 · ${_kindLabel(_lesson.scenes[next].kind)}';
   }
 
   void _onPrimary() {
@@ -375,10 +341,10 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
     _next();
   }
 
-  Widget _buildBoard() {
+  Widget _buildDialoguePane() {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF0B0E14),
+        color: AppDesignTokens.appWhite,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppDesignTokens.borderGray),
       ),
@@ -387,48 +353,211 @@ class _AiTutorLiveclassScreenState extends ConsumerState<AiTutorLiveclassScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            _BoardChrome(
-              kindLabel: _index < 0
-                  ? '预告'
-                  : _done
-                      ? '小结'
-                      : _kindLabel(_scene!.kind),
-              kindColor: _index < 0
-                  ? AppDesignTokens.brandTeal
-                  : _done
-                      ? const Color(0xFFD2BBFF)
-                      : _kindColor(_scene!.kind),
-              subtitle: _lesson.boardKind == 'novel'
-                  ? '课程大屏 · 小说插图'
-                  : '课程大屏 · 影视截图',
+            _DialogueChrome(
+              kindLabel: _done ? '小结' : _kindLabel(_scene!.kind),
+              kindColor: _done
+                  ? const Color(0xFFD2BBFF)
+                  : (_scene!.kind == 'shadow'
+                      ? AppDesignTokens.brandGreen
+                      : AppDesignTokens.brandTeal),
+              subtitle: _lesson.isNovelBoard
+                  ? '对话精讲 · 小说插图穿插'
+                  : '对话精讲 · 影视截图穿插',
             ),
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
-                child: _index < 0
-                    ? _LobbyBoard(lesson: _lesson)
-                    : _done
-                        ? _DoneBoard(lesson: _lesson)
-                        : _SceneBoard(
-                            lesson: _lesson,
-                            scene: _scene!,
-                            sceneIndex: _index,
-                            quizPick: _quizPick,
-                            quizRevealed: _quizRevealed,
-                            onQuizPick: (int i) {
-                              setState(() {
-                                _quizPick = i;
-                                _quizRevealed = true;
-                              });
-                            },
-                          ),
+              child: ListView(
+                controller: _chatScroll,
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+                children: _buildChatItems(),
               ),
             ),
-            if (_inClass) _TransportBar(onPrev: _prev, onNext: _next),
+            _HoldToSpeakBar(
+              active: _micHeld,
+              hint: _lesson.isNovelBoard
+                  ? '可以说中文，老师会帮你落到英文'
+                  : '按住说话，老师在听',
+              enabled: !_done &&
+                  (_scene?.kind == 'shadow' || _scene?.kind == 'quiz'),
+              onDown: () => setState(() {
+                _micHeld = true;
+                if (_lesson.isNovelBoard) {
+                  _userReply = '所以 tame 是建立羁绊？';
+                } else if (_scene?.demoText.isNotEmpty ?? false) {
+                  _userReply = 'Sure, you can borrow it.';
+                } else {
+                  _userReply = 'I see.';
+                }
+              }),
+              onUp: () => setState(() => _micHeld = false),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  List<Widget> _buildChatItems() {
+    if (_done) {
+      final LiveclassScene? last = _lesson.scenes.isEmpty
+          ? null
+          : _lesson.scenes.last;
+      return <Widget>[
+        _AiBubble(
+          text: last?.narration ?? '今天先到这里。带走词卡，下节课继续。',
+          accent: const Color(0xFFD2BBFF),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: (last?.wordCards ?? const <LiveclassWordCard>[])
+              .map(
+                (LiveclassWordCard c) => Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppDesignTokens.purpleLight,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFD2BBFF)),
+                  ),
+                  child: Text(
+                    '${c.word}  ${c.gloss}',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      ];
+    }
+
+    final LiveclassScene scene = _scene!;
+    final List<Widget> items = <Widget>[
+      _AiBubble(text: scene.narration),
+      const SizedBox(height: 10),
+      _BlackboardCard(
+        boardKind: _lesson.boardKind,
+        sourceLabel: _lesson.sourceLabel,
+        caption: scene.boardCaption.isEmpty
+            ? scene.demoText
+            : scene.boardCaption,
+        variant: _boardVariant,
+      ),
+      const SizedBox(height: 6),
+      Text(
+        _lesson.isNovelBoard ? '插图作板书，点不进原书' : '截图作板书，点不进原片',
+        style: TextStyle(
+          color: AppDesignTokens.textSecondary,
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ];
+
+    if (scene.demoText.isNotEmpty && scene.kind != 'quiz') {
+      items.addAll(<Widget>[
+        const SizedBox(height: 10),
+        _AiBubble(
+          text: scene.kind == 'shadow'
+              ? '跟读这句：${scene.demoText}'
+              : (scene.wordCards.isNotEmpty
+                  ? '${scene.wordCards.first.word}：${scene.wordCards.first.gloss.isEmpty ? scene.demoText : scene.wordCards.first.gloss}'
+                  : scene.demoText),
+          accent: scene.kind == 'shadow'
+              ? AppDesignTokens.brandGreen
+              : AppDesignTokens.brandTeal,
+        ),
+      ]);
+    }
+
+    if (scene.kind == 'quiz') {
+      items.addAll(<Widget>[
+        const SizedBox(height: 10),
+        _AiBubble(
+          text: scene.quizPrompt.isEmpty ? scene.narration : scene.quizPrompt,
+          accent: AppDesignTokens.yellow,
+        ),
+        const SizedBox(height: 10),
+        ...List<Widget>.generate(scene.quizOptions.length, (int i) {
+          final LiveclassQuizOption o = scene.quizOptions[i];
+          final bool picked = _quizPick == i;
+          final bool showOk = _quizRevealed && o.correct;
+          final bool showBad = _quizRevealed && picked && !o.correct;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: InkWell(
+              onTap: _quizRevealed
+                  ? null
+                  : () => setState(() {
+                        _quizPick = i;
+                        _quizRevealed = true;
+                        _userReply = '${o.letter}. ${o.word}';
+                      }),
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: showOk
+                      ? AppDesignTokens.successSoft
+                      : AppDesignTokens.softGray,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: showOk
+                        ? AppDesignTokens.brandGreen
+                        : showBad
+                            ? AppDesignTokens.dangerText
+                            : AppDesignTokens.borderGray,
+                  ),
+                ),
+                child: Text(
+                  '${o.letter}. ${o.word}  ·  ${o.gloss}',
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+      ]);
+    }
+
+    if (_userReply != null && _userReply!.isNotEmpty) {
+      items.addAll(<Widget>[
+        const SizedBox(height: 10),
+        _UserBubble(text: _userReply!),
+        const SizedBox(height: 10),
+        _AiBubble(
+          text: scene.kind == 'shadow'
+              ? '很好。继续下一幕，我们把用法练扎实。'
+              : (_quizRevealed
+                  ? ((_quizPick != null &&
+                          scene.quizOptions[_quizPick!].correct)
+                      ? '答对了，下一幕进入小结。'
+                      : '再看板书想一想，然后下一幕。')
+                  : '收到。我们继续。'),
+          accent: AppDesignTokens.brandGreen,
+        ),
+      ]);
+    } else if (scene.kind == 'shadow') {
+      items.addAll(<Widget>[
+        const SizedBox(height: 10),
+        _AiBubble(
+          text: '按住下方「按住」开口跟读，右下摄像头会出镜。',
+          accent: AppDesignTokens.brandGreen,
+        ),
+      ]);
+    }
+
+    return items;
   }
 }
 
@@ -571,6 +700,9 @@ class _BottomDock extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppDesignTokens.textPrimary,
                 side: BorderSide(color: AppDesignTokens.borderGray),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
               ),
               child: Text(tertiary!),
             ),
@@ -583,7 +715,7 @@ class _BottomDock extends StatelessWidget {
               foregroundColor: AppDesignTokens.onAccent,
               padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(20),
               ),
             ),
             child: Text(
@@ -597,8 +729,8 @@ class _BottomDock extends StatelessWidget {
   }
 }
 
-class _BoardChrome extends StatelessWidget {
-  const _BoardChrome({
+class _DialogueChrome extends StatelessWidget {
+  const _DialogueChrome({
     required this.kindLabel,
     required this.kindColor,
     required this.subtitle,
@@ -611,9 +743,14 @@ class _BoardChrome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 36,
+      height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      color: AppDesignTokens.appWhite,
+      decoration: BoxDecoration(
+        color: AppDesignTokens.softGray.withValues(alpha: 0.55),
+        border: Border(
+          bottom: BorderSide(color: AppDesignTokens.borderGray),
+        ),
+      ),
       child: Row(
         children: <Widget>[
           Text(
@@ -625,17 +762,20 @@ class _BoardChrome extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            subtitle,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          Expanded(
+            child: Text(
+              subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          const Spacer(),
           Text(
-            '共享画面',
+            '对话流',
             style: TextStyle(
               color: AppDesignTokens.brandTeal,
               fontWeight: FontWeight.w700,
@@ -648,53 +788,68 @@ class _BoardChrome extends StatelessWidget {
   }
 }
 
-class _TransportBar extends StatelessWidget {
-  const _TransportBar({required this.onPrev, required this.onNext});
+class _HoldToSpeakBar extends StatelessWidget {
+  const _HoldToSpeakBar({
+    required this.active,
+    required this.hint,
+    required this.enabled,
+    required this.onDown,
+    required this.onUp,
+  });
 
-  final VoidCallback onPrev;
-  final VoidCallback onNext;
+  final bool active;
+  final String hint;
+  final bool enabled;
+  final VoidCallback onDown;
+  final VoidCallback onUp;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 40,
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+      height: 52,
+      margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: AppDesignTokens.softGray,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
       ),
       child: Row(
         children: <Widget>[
-          TextButton(
-            onPressed: onPrev,
+          Expanded(
             child: Text(
-              '◀  上一幕',
+              hint,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 fontSize: 12,
               ),
             ),
           ),
-          const Spacer(),
-          Text(
-            '课堂推进',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-            ),
-          ),
-          const Spacer(),
-          TextButton(
-            onPressed: onNext,
-            child: Text(
-              '下一幕  ▶',
-              style: TextStyle(
-                color: AppDesignTokens.navAccent,
-                fontWeight: FontWeight.w800,
-                fontSize: 12,
+          GestureDetector(
+            onTapDown: enabled ? (_) => onDown() : null,
+            onTapUp: enabled ? (_) => onUp() : null,
+            onTapCancel: enabled ? onUp : null,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              decoration: BoxDecoration(
+                color: enabled
+                    ? (active
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.navAccent)
+                    : AppDesignTokens.borderGray,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                active ? '松开' : '按住',
+                style: TextStyle(
+                  color: AppDesignTokens.onAccent,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
               ),
             ),
           ),
@@ -704,711 +859,124 @@ class _TransportBar extends StatelessWidget {
   }
 }
 
-// ── Board bodies ───────────────────────────────────────────────────────
+// ── Dialogue bubbles + blackboard ──────────────────────────────────────
 
-class _LobbyBoard extends StatelessWidget {
-  const _LobbyBoard({required this.lesson});
+class _AiBubble extends StatelessWidget {
+  const _AiBubble({
+    required this.text,
+    this.accent,
+  });
 
-  final LiveclassLesson lesson;
+  final String text;
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final Color edge = accent ?? AppDesignTokens.brandTeal;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          '配图从哪来？',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '看过的片取截图当板书 · 上课中不跳回原片',
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Expanded(
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: _FilmStillCard(
-                  sourceLabel: lesson.sourceLabel,
-                  caption: "I'd like to borrow…",
-                  badge: '影视截图',
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.appWhite,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppDesignTokens.borderGray),
-                  ),
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        lesson.title,
-                        style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '样例课 · ${lesson.scenes.length} 幕',
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontSize: 12,
-                        ),
-                      ),
-                      const Spacer(),
-                      ...lesson.scenes.take(4).map(
-                            (LiveclassScene s) => Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: Text(
-                                '· ${_kindLabelStatic(s.kind)}  ${s.title}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppDesignTokens.textPrimary,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
+        CircleAvatar(
+          radius: 14,
+          backgroundColor: AppDesignTokens.navAccentSoft,
           child: Text(
-            '真正上课：只按幕推进（讲解 / 跟读 / 练习 / 小结），截图不作播放器。',
+            '爱',
             style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+              color: AppDesignTokens.navAccent,
+              fontWeight: FontWeight.w800,
+              fontSize: 11,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.softGray.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: edge.withValues(alpha: 0.55)),
+            ),
+            child: Text(
+              text,
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontSize: 13,
+                height: 1.45,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),
       ],
     );
   }
-
-  static String _kindLabelStatic(String kind) {
-    switch (kind) {
-      case 'shadow':
-        return '跟读';
-      case 'quiz':
-        return '练习';
-      case 'summary':
-        return '小结';
-      default:
-        return '讲解';
-    }
-  }
 }
 
-class _DoneBoard extends StatelessWidget {
-  const _DoneBoard({required this.lesson});
+class _UserBubble extends StatelessWidget {
+  const _UserBubble({required this.text});
 
-  final LiveclassLesson lesson;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    final List<LiveclassWordCard> cards = lesson.scenes
-        .where((LiveclassScene s) => s.kind == 'summary')
-        .expand((LiveclassScene s) => s.wordCards)
-        .toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          '今天带走词卡',
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 420),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(
+          color: AppDesignTokens.navAccentSoft,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppDesignTokens.navAccent),
+        ),
+        child: Text(
+          text,
           style: TextStyle(
             color: AppDesignTokens.textPrimary,
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '配图仍挂回片源截图当板书 · 不跳原片',
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
-            fontSize: 12,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Expanded(
-          child: Row(
-            children: <Widget>[
-              for (int i = 0; i < cards.length; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(child: _WordPoster(card: cards[i])),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          '样例课完成 · 不扣额度',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
+            fontSize: 13,
+            height: 1.4,
             fontWeight: FontWeight.w700,
           ),
         ),
-      ],
-    );
-  }
-}
-
-class _SceneBoard extends StatelessWidget {
-  const _SceneBoard({
-    required this.lesson,
-    required this.scene,
-    required this.sceneIndex,
-    required this.quizPick,
-    required this.quizRevealed,
-    required this.onQuizPick,
-  });
-
-  final LiveclassLesson lesson;
-  final LiveclassScene scene;
-  final int sceneIndex;
-  final int? quizPick;
-  final bool quizRevealed;
-  final ValueChanged<int> onQuizPick;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        _PhasePills(scenes: lesson.scenes, active: sceneIndex),
-        const SizedBox(height: 10),
-        Expanded(
-          child: switch (scene.kind) {
-            'quiz' => _QuizBody(
-                lesson: lesson,
-                scene: scene,
-                quizPick: quizPick,
-                quizRevealed: quizRevealed,
-                onQuizPick: onQuizPick,
-              ),
-            'summary' => _SummaryBody(scene: scene),
-            'shadow' => _ShadowBody(lesson: lesson, scene: scene),
-            _ => _ExplainBody(lesson: lesson, scene: scene),
-          },
-        ),
-      ],
-    );
-  }
-}
-
-class _PhasePills extends StatelessWidget {
-  const _PhasePills({required this.scenes, required this.active});
-
-  final List<LiveclassScene> scenes;
-  final int active;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: <Widget>[
-          for (int i = 0; i < scenes.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: i == active
-                    ? AppDesignTokens.selectedSurface
-                    : AppDesignTokens.softGray,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: i <= active
-                      ? AppDesignTokens.brandTeal
-                      : AppDesignTokens.borderGray,
-                ),
-              ),
-              child: Text(
-                _label(scenes[i].kind),
-                style: TextStyle(
-                  color: i <= active
-                      ? AppDesignTokens.brandTeal
-                      : AppDesignTokens.textSecondary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 11,
-                ),
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }
-
-  String _label(String kind) {
-    switch (kind) {
-      case 'shadow':
-        return '跟读';
-      case 'quiz':
-        return '练习';
-      case 'summary':
-        return '小结';
-      default:
-        return '讲解';
-    }
-  }
 }
 
-class _ExplainBody extends StatelessWidget {
-  const _ExplainBody({required this.lesson, required this.scene});
-
-  final LiveclassLesson lesson;
-  final LiveclassScene scene;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Expanded(
-          flex: 5,
-          child: Column(
-            children: <Widget>[
-              Expanded(
-                child: _FilmStillCard(
-                  sourceLabel: lesson.sourceLabel,
-                  caption: scene.boardCaption.isEmpty
-                      ? scene.demoText
-                      : scene.boardCaption,
-                  badge: '课堂板书 · 影视截图',
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '截图只作课堂板书 · 不能点进原片',
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          flex: 5,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                scene.title,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                scene.narration,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 13,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 10),
-              ...scene.wordCards.map(
-                (LiveclassWordCard c) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: _InlineWordCard(card: c),
-                ),
-              ),
-              const Spacer(),
-              if (scene.demoText.isNotEmpty)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.infoSoft,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppDesignTokens.brandTeal),
-                  ),
-                  child: Text(
-                    scene.demoText,
-                    style: TextStyle(
-                      color: AppDesignTokens.brandTeal,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ShadowBody extends StatelessWidget {
-  const _ShadowBody({required this.lesson, required this.scene});
-
-  final LiveclassLesson lesson;
-  final LiveclassScene scene;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Expanded(
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                flex: 4,
-                child: _FilmStillCard(
-                  sourceLabel: lesson.sourceLabel,
-                  caption: scene.demoText,
-                  badge: '课堂板书',
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 5,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      '跟片中这句',
-                      style: TextStyle(
-                        color: AppDesignTokens.brandGreen,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      scene.demoText,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '看截图口型 · 右下出镜\n截图当板书 · 不跳原片',
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 12,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: scene.wordCards
-              .map(
-                (LiveclassWordCard c) => Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppDesignTokens.appWhite,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: c.gloss == '重点'
-                          ? AppDesignTokens.navAccent
-                          : AppDesignTokens.borderGray,
-                    ),
-                  ),
-                  child: Text(
-                    c.word,
-                    style: TextStyle(
-                      color: c.gloss == '重点'
-                          ? AppDesignTokens.navAccent
-                          : AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppDesignTokens.successSoft,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppDesignTokens.brandGreen),
-          ),
-          child: Text(
-            '按住右下麦克风跟读 · 松手结束（样例课本地示意，暂不送评）',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _QuizBody extends StatelessWidget {
-  const _QuizBody({
-    required this.lesson,
-    required this.scene,
-    required this.quizPick,
-    required this.quizRevealed,
-    required this.onQuizPick,
-  });
-
-  final LiveclassLesson lesson;
-  final LiveclassScene scene;
-  final int? quizPick;
-  final bool quizRevealed;
-  final ValueChanged<int> onQuizPick;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Expanded(
-          flex: 4,
-          child: _FilmStillCard(
-            sourceLabel: lesson.sourceLabel,
-            caption: scene.boardCaption,
-            badge: '影视截图出题',
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          flex: 6,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text(
-                scene.title,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                scene.quizPrompt,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Expanded(
-                child: GridView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 2.6,
-                  ),
-                  itemCount: scene.quizOptions.length,
-                  itemBuilder: (BuildContext context, int i) {
-                    final LiveclassQuizOption o = scene.quizOptions[i];
-                    final bool picked = quizPick == i;
-                    final bool showOk = quizRevealed && o.correct;
-                    final bool showBad = quizRevealed && picked && !o.correct;
-                    final Color border = showOk
-                        ? AppDesignTokens.brandGreen
-                        : showBad
-                            ? AppDesignTokens.dangerText
-                            : AppDesignTokens.borderGray;
-                    return InkWell(
-                      onTap: quizRevealed ? null : () => onQuizPick(i),
-                      borderRadius: BorderRadius.circular(12),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          color: showOk
-                              ? AppDesignTokens.successSoft
-                              : AppDesignTokens.appWhite,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: border, width: 1.5),
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            CircleAvatar(
-                              radius: 14,
-                              backgroundColor: showOk
-                                  ? AppDesignTokens.brandGreen
-                                  : AppDesignTokens.softGray,
-                              child: Text(
-                                showOk ? '✓' : o.letter,
-                                style: TextStyle(
-                                  color: showOk
-                                      ? Colors.black
-                                      : AppDesignTokens.textPrimary,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    o.word,
-                                    style: TextStyle(
-                                      color: AppDesignTokens.textPrimary,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  Text(
-                                    o.gloss,
-                                    style: TextStyle(
-                                      color: AppDesignTokens.textSecondary,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              if (quizRevealed)
-                Text(
-                  (quizPick != null &&
-                          scene.quizOptions[quizPick!].correct)
-                      ? '答对了 · 下一幕进入小结'
-                      : '再看一眼板书再选',
-                  style: TextStyle(
-                    color: AppDesignTokens.brandGreen,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SummaryBody extends StatelessWidget {
-  const _SummaryBody({required this.scene});
-
-  final LiveclassScene scene;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          scene.title,
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: Row(
-            children: <Widget>[
-              for (int i = 0; i < scene.wordCards.length; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(child: _WordPoster(card: scene.wordCards[i])),
-              ],
-            ],
-          ),
-        ),
-        Text(
-          scene.narration,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ── Shared visual bits ─────────────────────────────────────────────────
-
-class _FilmStillCard extends StatelessWidget {
-  const _FilmStillCard({
+class _BlackboardCard extends StatelessWidget {
+  const _BlackboardCard({
+    required this.boardKind,
     required this.sourceLabel,
     required this.caption,
-    required this.badge,
+    required this.variant,
   });
 
+  final String boardKind;
   final String sourceLabel;
   final String caption;
-  final String badge;
+  final int variant;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: CustomPaint(
-        painter: _FilmStillPainter(
-          sourceLabel: sourceLabel,
-          caption: caption,
-          badge: badge,
+    final bool novel = boardKind == 'novel';
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: CustomPaint(
+          painter: novel
+              ? _NovelStillPainter(
+                  sourceLabel: sourceLabel,
+                  caption: caption,
+                  variant: variant,
+                )
+              : _FilmStillPainter(
+                  sourceLabel: sourceLabel,
+                  caption: caption,
+                ),
+          child: const SizedBox.expand(),
         ),
-        child: const SizedBox.expand(),
       ),
     );
   }
@@ -1418,12 +986,10 @@ class _FilmStillPainter extends CustomPainter {
   _FilmStillPainter({
     required this.sourceLabel,
     required this.caption,
-    required this.badge,
   });
 
   final String sourceLabel;
   final String caption;
-  final String badge;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1433,7 +999,10 @@ class _FilmStillPainter extends CustomPainter {
       Paint()..color = const Color(0xFF0A0A0A),
     );
     final double band = math.max(16, size.height * 0.1);
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, band), Paint()..color = Colors.black);
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, band),
+      Paint()..color = Colors.black,
+    );
     canvas.drawRect(
       Rect.fromLTWH(0, size.height - band, size.width, band),
       Paint()..color = Colors.black,
@@ -1442,13 +1011,11 @@ class _FilmStillPainter extends CustomPainter {
       Rect.fromLTWH(0, band, size.width, size.height - 2 * band),
       Paint()..color = const Color(0xFF2A2430),
     );
-    // warm lamp
     canvas.drawCircle(
       Offset(size.width * 0.22, band + 28),
       28,
       Paint()..color = const Color(0xFF5A4030),
     );
-    // two people
     final double cy = size.height * 0.52;
     canvas.drawCircle(
       Offset(size.width * 0.38, cy - 28),
@@ -1476,7 +1043,6 @@ class _FilmStillPainter extends CustomPainter {
       ),
       Paint()..color = const Color(0xFF6B3A4A),
     );
-    // book prop
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -1490,9 +1056,9 @@ class _FilmStillPainter extends CustomPainter {
     );
 
     final TextPainter badgeTp = TextPainter(
-      text: TextSpan(
-        text: badge,
-        style: const TextStyle(
+      text: const TextSpan(
+        text: '来自你看过的影视截图',
+        style: TextStyle(
           color: Color(0xFF4DBAF0),
           fontSize: 10,
           fontWeight: FontWeight.w700,
@@ -1509,7 +1075,7 @@ class _FilmStillPainter extends CustomPainter {
 
     final TextPainter titleTp = TextPainter(
       text: TextSpan(
-        text: '课堂画面 · $sourceLabel',
+        text: sourceLabel,
         style: const TextStyle(
           color: Color(0xFF9AA0AE),
           fontSize: 10,
@@ -1547,119 +1113,114 @@ class _FilmStillPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FilmStillPainter oldDelegate) =>
+      oldDelegate.caption != caption || oldDelegate.sourceLabel != sourceLabel;
+}
+
+class _NovelStillPainter extends CustomPainter {
+  _NovelStillPainter({
+    required this.sourceLabel,
+    required this.caption,
+    required this.variant,
+  });
+
+  final String sourceLabel;
+  final String caption;
+  final int variant;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect rect = Offset.zero & size;
+    final List<Color> skies = <Color>[
+      const Color(0xFF1B3A4B),
+      const Color(0xFF2A3348),
+      const Color(0xFF243628),
+    ];
+    canvas.drawRect(rect, Paint()..color = skies[variant % skies.length]);
+    // wheat field
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height * 0.55, size.width, size.height * 0.45),
+      Paint()..color = const Color(0xFFC4A35A),
+    );
+    for (int i = 0; i < 18; i++) {
+      final double x = size.width * (0.05 + i * 0.05);
+      canvas.drawLine(
+        Offset(x, size.height * 0.58),
+        Offset(x + 4, size.height * 0.92),
+        Paint()
+          ..color = const Color(0xFF8B6914)
+          ..strokeWidth = 2,
+      );
+    }
+    // little prince
+    final Offset prince = Offset(size.width * 0.35, size.height * 0.48);
+    canvas.drawCircle(prince.translate(0, -22), 14, Paint()..color = const Color(0xFFE8C4A0));
+    canvas.drawOval(
+      Rect.fromCenter(center: prince, width: 28, height: 40),
+      Paint()..color = const Color(0xFF3D6B8A),
+    );
+    // fox
+    final Offset fox = Offset(size.width * 0.62, size.height * 0.58);
+    canvas.drawOval(
+      Rect.fromCenter(center: fox, width: 46, height: 28),
+      Paint()..color = const Color(0xFFD2691E),
+    );
+    canvas.drawCircle(fox.translate(-14, -8), 10, Paint()..color = const Color(0xFFE07A2F));
+    canvas.drawCircle(fox.translate(16, 2), 6, Paint()..color = const Color(0xFFD2691E));
+
+    final TextPainter badgeTp = TextPainter(
+      text: const TextSpan(
+        text: '来自小说插图检索',
+        style: TextStyle(
+          color: Color(0xFFD2BBFF),
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final RRect badgeBg = RRect.fromRectAndRadius(
+      Rect.fromLTWH(10, 10, badgeTp.width + 16, 22),
+      const Radius.circular(8),
+    );
+    canvas.drawRRect(badgeBg, Paint()..color = const Color(0xFF2A2438));
+    badgeTp.paint(canvas, const Offset(18, 14));
+
+    final TextPainter foot = TextPainter(
+      text: TextSpan(
+        text: sourceLabel.isEmpty ? caption : sourceLabel,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
+    )..layout(maxWidth: size.width - 24);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          10,
+          size.height - 34,
+          foot.width + 16,
+          24,
+        ),
+        const Radius.circular(8),
+      ),
+      Paint()..color = const Color(0x99000000),
+    );
+    foot.paint(canvas, Offset(18, size.height - 28));
+  }
+
+  @override
+  bool shouldRepaint(covariant _NovelStillPainter oldDelegate) =>
       oldDelegate.caption != caption ||
       oldDelegate.sourceLabel != sourceLabel ||
-      oldDelegate.badge != badge;
+      oldDelegate.variant != variant;
 }
 
-class _InlineWordCard extends StatelessWidget {
-  const _InlineWordCard({required this.card});
-
-  final LiveclassWordCard card;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.infoSoft,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppDesignTokens.brandTeal),
-      ),
-      child: Row(
-        children: <Widget>[
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: AppDesignTokens.appWhite,
-            child: Text(
-              card.glyph.isEmpty
-                  ? (card.word.isEmpty ? '·' : card.word[0])
-                  : card.glyph,
-              style: TextStyle(
-                color: AppDesignTokens.brandTeal,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  card.word,
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                Text(
-                  card.gloss,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WordPoster extends StatelessWidget {
-  const _WordPoster({required this.card});
-
-  final LiveclassWordCard card;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.purpleLight,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFD2BBFF)),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: AppDesignTokens.appWhite,
-            child: Text(
-              card.glyph.isEmpty ? '·' : card.glyph,
-              style: const TextStyle(
-                color: Color(0xFFD2BBFF),
-                fontWeight: FontWeight.w800,
-                fontSize: 22,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            card.word,
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            card.gloss,
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 12,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// ── Right panes: DH circle + cam 3:4 ───────────────────────────────────
 
 class _DhPane extends StatelessWidget {
   const _DhPane({
@@ -1677,58 +1238,106 @@ class _DhPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
         color: AppDesignTokens.navAccentSoft,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppDesignTokens.borderGray),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        fit: StackFit.expand,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          CoachAvatarStage(
-            pulse: pulse,
-            speaking: speaking,
-            listening: !speaking,
-            label: '数字人 · $personaName',
-            displayName: personaName,
-            imageAsset: persona.assetPath,
-            spriteAsset:
-                persona.hasCartoonAtlas ? persona.cartoonAssetPath : null,
-          ),
-          Positioned(
-            left: 10,
-            top: 10,
-            child: Text(
-              '数字人 · $personaName',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-                fontSize: 12,
-                shadows: <Shadow>[Shadow(blurRadius: 6, color: Colors.black54)],
-              ),
-            ),
-          ),
-          if (speaking)
-            Positioned(
-              right: 10,
-              top: 10,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppDesignTokens.navAccent,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text(
-                  '讲解中',
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '数字人 · $personaName',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
+                    color: AppDesignTokens.textPrimary,
                     fontWeight: FontWeight.w800,
+                    fontSize: 12,
                   ),
                 ),
               ),
+              if (speaking)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppDesignTokens.navAccent,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    '讲解中',
+                    style: TextStyle(
+                      color: AppDesignTokens.onAccent,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          Expanded(
+            child: Center(
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints c) {
+                  final double side = math
+                      .min(c.maxWidth, c.maxHeight)
+                      .clamp(72.0, 220.0);
+                  return AnimatedBuilder(
+                    animation: pulse,
+                    builder: (BuildContext context, Widget? child) {
+                      final double scale =
+                          speaking ? 1.0 + pulse.value * 0.02 : 1.0;
+                      return Transform.scale(scale: scale, child: child);
+                    },
+                    child: SizedBox.square(
+                      dimension: side,
+                      // Contract: 1:1 → ClipOval → BoxFit.cover (never stretch).
+                      child: ClipOval(
+                        child: Image.asset(
+                          persona.assetPath,
+                          fit: BoxFit.cover,
+                          alignment: const Alignment(0, -0.15),
+                          errorBuilder: (
+                            BuildContext context,
+                            Object error,
+                            StackTrace? st,
+                          ) {
+                            return ColoredBox(
+                              color: AppDesignTokens.appWhite,
+                              child: Center(
+                                child: Text(
+                                  personaName,
+                                  style: TextStyle(
+                                    color: AppDesignTokens.navAccent,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
+          ),
+          Text(
+            '中文老师 · 可换形象',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
@@ -1742,8 +1351,6 @@ class _SelfCamPane extends StatelessWidget {
     required this.controller,
     required this.micActive,
     required this.hint,
-    this.onMicDown,
-    this.onMicUp,
   });
 
   final bool ready;
@@ -1751,123 +1358,114 @@ class _SelfCamPane extends StatelessWidget {
   final CameraController? controller;
   final bool micActive;
   final String hint;
-  final VoidCallback? onMicDown;
-  final VoidCallback? onMicUp;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A2230),
+        color: AppDesignTokens.appWhite,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppDesignTokens.borderGray),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        fit: StackFit.expand,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (ready && controller != null)
-            FittedBox(
-              fit: BoxFit.cover,
-              child: SizedBox(
-                width: controller!.value.previewSize?.height ?? 240,
-                height: controller!.value.previewSize?.width ?? 320,
-                child: CameraPreview(controller!),
-              ),
-            )
-          else
-            Center(
-              child: Text(
-                error ?? '正在打开摄像头…',
-                textAlign: TextAlign.center,
+          Row(
+            children: <Widget>[
+              Text(
+                '我',
                 style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          Positioned(
-            left: 10,
-            top: 10,
-            child: Text(
-              '我',
-              style: TextStyle(
-                color: AppDesignTokens.primaryBlue,
-                fontWeight: FontWeight.w800,
-                fontSize: 12,
-                shadows: const <Shadow>[
-                  Shadow(blurRadius: 6, color: Colors.black54),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            right: 10,
-            top: 10,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: micActive
-                    ? AppDesignTokens.successSoft
-                    : AppDesignTokens.softGray.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: micActive
-                      ? AppDesignTokens.brandGreen
-                      : AppDesignTokens.borderGray,
-                ),
-              ),
-              child: Text(
-                micActive ? '跟读中' : (ready ? '摄像头开' : '摄像头'),
-                style: TextStyle(
-                  color: micActive
-                      ? AppDesignTokens.brandGreen
-                      : AppDesignTokens.textSecondary,
-                  fontSize: 10,
+                  color: AppDesignTokens.textPrimary,
                   fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: micActive
+                      ? AppDesignTokens.successSoft
+                      : AppDesignTokens.softGray,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: micActive
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.borderGray,
+                  ),
+                ),
+                child: Text(
+                  micActive ? '跟读中' : (ready ? '摄像头开' : '摄像头'),
+                  style: TextStyle(
+                    color: micActive
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.textSecondary,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: Center(
+              child: AspectRatio(
+                // Contract: fixed 3:4 → ClipRRect → BoxFit.cover (never stretch).
+                aspectRatio: 3 / 4,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: ColoredBox(
+                    color: const Color(0xFF1A2230),
+                    child: ready && controller != null
+                        ? LayoutBuilder(
+                            builder:
+                                (BuildContext context, BoxConstraints c) {
+                              final Size? preview =
+                                  controller!.value.previewSize;
+                              final double pw = preview?.height ?? 240;
+                              final double ph = preview?.width ?? 320;
+                              return FittedBox(
+                                fit: BoxFit.cover,
+                                clipBehavior: Clip.hardEdge,
+                                child: SizedBox(
+                                  width: pw,
+                                  height: ph,
+                                  child: CameraPreview(controller!),
+                                ),
+                              );
+                            },
+                          )
+                        : Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                error ?? '正在打开摄像头…',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: AppDesignTokens.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
                 ),
               ),
             ),
           ),
-          Positioned(
-            left: 10,
-            right: 10,
-            bottom: 10,
-            child: Column(
-              children: <Widget>[
-                if (onMicDown != null)
-                  GestureDetector(
-                    onTapDown: (_) => onMicDown?.call(),
-                    onTapUp: (_) => onMicUp?.call(),
-                    onTapCancel: onMicUp,
-                    child: Container(
-                      width: 54,
-                      height: 54,
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.navAccent,
-                        shape: BoxShape.circle,
-                        boxShadow: AppDesignTokens.toyCardShadow,
-                      ),
-                      child: const Icon(
-                        Icons.mic_rounded,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 6),
-                Text(
-                  hint,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 11,
-                    shadows: <Shadow>[
-                      Shadow(blurRadius: 6, color: Colors.black54),
-                    ],
-                  ),
-                ),
-              ],
+          const SizedBox(height: 6),
+          Text(
+            hint,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
             ),
           ),
         ],

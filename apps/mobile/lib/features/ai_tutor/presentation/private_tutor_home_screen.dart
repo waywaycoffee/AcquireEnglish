@@ -129,7 +129,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
             ),
             const SizedBox(height: 6),
             Text(
-              'AI 生成的真实口语课堂 · 左大屏板书 · 右数字人与出镜',
+              'AI 生成的真实口语课堂 · 左对话问答 · 右数字人与出镜',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontSize: 14,
@@ -215,7 +215,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                         Text(
                           '与「伴读」不同：这里不是围着当前视频/小说闲聊出题，'
                           '而是一节完整的 AI 口语课（讲解 → 跟读 → 练习 → 小结）。'
-                          '板书截图不跳回原片。',
+                          '配图嵌在对话流里当板书，不跳回原片 / 原书。',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 13,
@@ -256,25 +256,46 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: _busy
-                                ? null
-                                : () => unawaited(
-                                      context.push(
-                                        AiTutorLiveclassScreen.route,
-                                        extra: const TutorLiveclassArgs(),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: <Widget>[
+                            TextButton(
+                              onPressed: _busy
+                                  ? null
+                                  : () => unawaited(
+                                        context.push(
+                                          AiTutorLiveclassScreen.route,
+                                          extra: const TutorLiveclassArgs(),
+                                        ),
                                       ),
-                                    ),
-                            child: Text(
-                              '仅看样例布局',
-                              style: TextStyle(
-                                color: AppDesignTokens.navAccent,
-                                fontWeight: FontWeight.w700,
+                              child: Text(
+                                '影视样例',
+                                style: TextStyle(
+                                  color: AppDesignTokens.navAccent,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
-                          ),
+                            TextButton(
+                              onPressed: _busy
+                                  ? null
+                                  : () => unawaited(
+                                        context.push(
+                                          AiTutorLiveclassScreen.route,
+                                          extra: const TutorLiveclassArgs(
+                                            preferNovelSample: true,
+                                          ),
+                                        ),
+                                      ),
+                              child: Text(
+                                '小说样例',
+                                style: TextStyle(
+                                  color: AppDesignTokens.brandTeal,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

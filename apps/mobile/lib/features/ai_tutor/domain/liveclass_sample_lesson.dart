@@ -1,7 +1,7 @@
-/// Live-class player model (design-confirmed layout).
+/// Live-class player model (design-confirmed dialogue classroom).
 ///
-/// Board images are treated as classroom blackboard stills — never deep-link
-/// back into the original film/novel player.
+/// Board images are classroom blackboard stills inside the chat stream —
+/// never deep-link back into the original film/novel player.
 class LiveclassLesson {
   const LiveclassLesson({
     required this.id,
@@ -20,6 +20,8 @@ class LiveclassLesson {
   /// `film` | `novel`
   final String boardKind;
   final List<LiveclassScene> scenes;
+
+  bool get isNovelBoard => boardKind == 'novel';
 
   /// Project ECS basic-lesson / papermorph JSON into the live-class player.
   factory LiveclassLesson.fromGeneratedPayload(
@@ -52,6 +54,20 @@ class LiveclassLesson {
     final String title =
         '${payload['title'] ?? papermorph['title'] ?? fallbackTitle}'.trim();
     final String source = '${payload['source'] ?? ''}'.trim();
+    final String materialType =
+        '${payload['material_type'] ?? payload['source_type'] ?? ''}'
+            .trim()
+            .toLowerCase();
+    final String boardHint =
+        '${payload['board_kind'] ?? papermorph['board_kind'] ?? ''}'
+            .trim()
+            .toLowerCase();
+    final String boardKind = _resolveBoardKind(
+      boardHint: boardHint,
+      materialType: materialType,
+      title: title,
+      source: source,
+    );
     final List<LiveclassScene> scenes = <LiveclassScene>[];
     for (int i = 0; i < rows.length; i++) {
       final Object? row = rows[i];
@@ -87,8 +103,8 @@ class LiveclassLesson {
       }
       if (cards.isEmpty && demo.isNotEmpty) {
         for (final String token in demo
-            .split(RegExp(r"\s+"))
-            .where((String t) => RegExp(r"[A-Za-z]").hasMatch(t))
+            .split(RegExp(r'\s+'))
+            .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
             .take(4)) {
           cards.add(LiveclassWordCard(word: token, gloss: ''));
         }
@@ -113,7 +129,9 @@ class LiveclassLesson {
       );
     }
     if (scenes.isEmpty) {
-      return sampleFilmBorrowLesson;
+      return boardKind == 'novel'
+          ? sampleNovelPrinceLesson
+          : sampleFilmBorrowLesson;
     }
     if (scenes.last.kind != 'summary' && words.isNotEmpty) {
       scenes.add(
@@ -132,10 +150,46 @@ class LiveclassLesson {
       id: id.isEmpty ? 'generated_lesson' : id,
       title: title.isEmpty ? fallbackTitle : title,
       sourceLabel: source.isEmpty ? 'AI 私教生成' : 'AI 私教 · $source',
-      boardKind: 'novel',
+      boardKind: boardKind,
       scenes: List<LiveclassScene>.unmodifiable(scenes),
     );
   }
+}
+
+String _resolveBoardKind({
+  required String boardHint,
+  required String materialType,
+  required String title,
+  required String source,
+}) {
+  if (boardHint == 'film' || boardHint == 'novel') return boardHint;
+  if (materialType.contains('novel') ||
+      materialType.contains('reading') ||
+      materialType.contains('book')) {
+    return 'novel';
+  }
+  if (materialType.contains('film') ||
+      materialType.contains('video') ||
+      materialType.contains('episode') ||
+      materialType.contains('movie')) {
+    return 'film';
+  }
+  final String blob = '$title $source'.toLowerCase();
+  if (blob.contains('小说') ||
+      blob.contains('阅读') ||
+      blob.contains('novel') ||
+      blob.contains('prince') ||
+      blob.contains('小王子')) {
+    return 'novel';
+  }
+  if (blob.contains('影视') ||
+      blob.contains('friends') ||
+      blob.contains('film') ||
+      blob.contains('剧')) {
+    return 'film';
+  }
+  // Private oral default leans film-still board (sample borrow lesson).
+  return 'film';
 }
 
 List<LiveclassQuizOption> _syntheticQuizOptions({required String focus}) {
@@ -218,7 +272,7 @@ class LiveclassQuizOption {
   final bool correct;
 }
 
-/// Borrow / return sample — film-still board, 5 beats.
+/// Borrow / return sample — film-still board in dialogue stream.
 LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
       id: 'sample_film_borrow_v1',
       title: '基础课 · 借还书',
@@ -229,7 +283,7 @@ LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
           kind: 'explain',
           title: '认识 borrow 和 return',
           narration:
-              '截图只作课堂板书。我们用片中情景学 borrow（借入）和 return（归还）。',
+              '这一幕里，Monica 想从 Joey 那儿借这本书。我们先学这句：Can I borrow this?',
           demoText: 'Can I borrow this?',
           boardCaption: 'Can I borrow this?',
           wordCards: <LiveclassWordCard>[
@@ -240,7 +294,7 @@ LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
         LiveclassScene(
           kind: 'shadow',
           title: '跟读 borrow 的用法',
-          narration: '看大屏口型，右下出镜跟读。截图当板书，不跳原片。',
+          narration: '很好。borrow 是「借入」。你来跟读这句，右下出镜即可。',
           demoText: 'Can I borrow this?',
           boardCaption: 'Can I borrow this?',
           wordCards: <LiveclassWordCard>[
@@ -267,7 +321,7 @@ LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
         LiveclassScene(
           kind: 'quiz',
           title: '选对用法',
-          narration: '看左帧：角色伸手拿书。选对填空词。',
+          narration: '看板书截图：角色伸手拿书。选对填空词。',
           demoText: 'Can I ____ this book?',
           boardCaption: '____ this book?',
           quizPrompt: 'Can I ____ this book?',
@@ -307,6 +361,92 @@ LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
             LiveclassWordCard(word: 'borrow', gloss: '借入', glyph: '借'),
             LiveclassWordCard(word: 'return', gloss: '归还', glyph: '还'),
             LiveclassWordCard(word: 'recommend', gloss: '推荐', glyph: '荐'),
+          ],
+        ),
+      ],
+    );
+
+/// Little Prince sample — novel illustration board in dialogue stream.
+LiveclassLesson get sampleNovelPrinceLesson => const LiveclassLesson(
+      id: 'sample_novel_prince_v1',
+      title: '阅读伴学 · 小王子',
+      sourceLabel: '《小王子》· 狐狸与麦田',
+      boardKind: 'novel',
+      scenes: <LiveclassScene>[
+        LiveclassScene(
+          kind: 'explain',
+          title: '认识 tame',
+          narration:
+              '狐狸教小王子：真正重要的东西，眼睛看不见。我们先抓住 tame（驯服 / 建立羁绊）。',
+          demoText:
+              'You become responsible, forever, for what you have tamed.',
+          boardCaption: '狐狸与麦田',
+          wordCards: <LiveclassWordCard>[
+            LiveclassWordCard(word: 'tame', gloss: '驯服；建立羁绊', glyph: '驯'),
+            LiveclassWordCard(
+              word: 'responsible',
+              gloss: '负责任的',
+              glyph: '责',
+            ),
+          ],
+        ),
+        LiveclassScene(
+          kind: 'shadow',
+          title: '跟读关键句',
+          narration: '跟读这句。可以说中文，老师会帮你落到英文。',
+          demoText:
+              'You become responsible, forever, for what you have tamed.',
+          boardCaption: '狐狸与麦田',
+          wordCards: <LiveclassWordCard>[
+            LiveclassWordCard(word: 'tame', gloss: '重点', glyph: '驯'),
+          ],
+        ),
+        LiveclassScene(
+          kind: 'quiz',
+          title: '选对含义',
+          narration: 'tame 在这段里更接近哪个意思？',
+          demoText: 'tame',
+          boardCaption: '狐狸与麦田',
+          quizPrompt: 'tame 在本段的核心意思是？',
+          quizOptions: <LiveclassQuizOption>[
+            LiveclassQuizOption(
+              letter: 'A',
+              word: '建立羁绊',
+              gloss: 'become responsible',
+              correct: true,
+            ),
+            LiveclassQuizOption(
+              letter: 'B',
+              word: '单纯驯服动物',
+              gloss: 'circus only',
+              correct: false,
+            ),
+            LiveclassQuizOption(
+              letter: 'C',
+              word: '匆忙离开',
+              gloss: 'leave fast',
+              correct: false,
+            ),
+            LiveclassQuizOption(
+              letter: 'D',
+              word: '忘记约定',
+              gloss: 'forget',
+              correct: false,
+            ),
+          ],
+        ),
+        LiveclassScene(
+          kind: 'summary',
+          title: '今天学会了',
+          narration: '带走 tame / responsible。插图只作板书，不跳回原书页。',
+          boardCaption: '本课完成',
+          wordCards: <LiveclassWordCard>[
+            LiveclassWordCard(word: 'tame', gloss: '驯服；羁绊', glyph: '驯'),
+            LiveclassWordCard(
+              word: 'responsible',
+              gloss: '负责任的',
+              glyph: '责',
+            ),
           ],
         ),
       ],
