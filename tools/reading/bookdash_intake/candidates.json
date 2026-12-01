@@ -1,0 +1,1249 @@
+[
+  {
+    "slug": "a-house-for-mouse",
+    "source_url": "https://bookdash.org/books/a-house-for-mouse/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A house for Mouse",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Michele Fry",
+        "url": "https://bookdash.org/team-members/michele-fry/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Amy Richards (Uzzell)",
+        "url": "https://bookdash.org/team-members/amy-uzzell/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-house-for-mouse/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "a-house-for-mouse.pdf"
+  },
+  {
+    "slug": "amazing-daisy",
+    "source_url": "https://bookdash.org/books/amazing-daisy/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Amazing Daisy!",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nozizwe Herero",
+        "url": "https://bookdash.org/team-members/nozizwe-herero/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Siya Masuku",
+        "url": "https://bookdash.org/team-members/siya-masuku/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/amazing-daisy/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "amazing-daisy.pdf"
+  },
+  {
+    "slug": "bathtub-safari",
+    "source_url": "https://bookdash.org/books/bathtub-safari/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Bathtub Safari",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Tracy Chemaly",
+        "url": "https://bookdash.org/team-members/tracy-lynn-chemaly/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Robert McEwan",
+        "url": "https://bookdash.org/team-members/robert-mcewan/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/bathtub-safari/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "bathtub-safari.pdf"
+  },
+  {
+    "slug": "come-back-cat",
+    "source_url": "https://bookdash.org/books/come-back-cat/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Come back, cat!",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nicola Rijsdijk",
+        "url": "https://bookdash.org/team-members/nicola-rijsdijk/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Karen Lilje",
+        "url": "https://bookdash.org/team-members/karen-lilje/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/come-back-cat/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "come-back-cat.pdf"
+  },
+  {
+    "slug": "hippo-wants-to-dance",
+    "source_url": "https://bookdash.org/books/hippo-wants-to-dance/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Hippo Wants to Dance",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Sam Beckbessinger",
+        "url": "https://bookdash.org/team-members/sam-beckbessinger/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Megan Andrews",
+        "url": "https://bookdash.org/team-members/megan-andrews/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/hippo-wants-to-dance/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "hippo-wants-to-dance.pdf"
+  },
+  {
+    "slug": "little-ants-big-plan",
+    "source_url": "https://bookdash.org/books/little-ants-big-plan/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Little Ant’s Big Plan",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Candice Dingwall",
+        "url": "https://bookdash.org/team-members/candice-dingwall/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Steven McKimmie",
+        "url": "https://bookdash.org/team-members/steven-mckimmie/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/little-ants-big-plan/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "little-ants-big-plan.pdf"
+  },
+  {
+    "slug": "little-sock",
+    "source_url": "https://bookdash.org/books/little-sock/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Little Sock and the tiny creatures",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jon Keevy",
+        "url": "https://bookdash.org/team-members/jon-keevy/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Lili Probart",
+        "url": "https://bookdash.org/team-members/lili-probart/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/little-sock/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "little-sock.pdf"
+  },
+  {
+    "slug": "lory-dory",
+    "source_url": "https://bookdash.org/books/lory-dory/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Lory Dory",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Brendon O’Neill",
+        "url": "https://bookdash.org/team-members/brendon-oneill/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Sonia Dearling",
+        "url": "https://bookdash.org/team-members/sonia-dearling/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/lory-dory/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "lory-dory.pdf"
+  },
+  {
+    "slug": "maddy-moona",
+    "source_url": "https://bookdash.org/books/maddy-moona/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Maddy Moona’s Menagerie",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Rachel Zadok",
+        "url": "https://bookdash.org/team-members/rachel-zadok/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Candace Di Talamo",
+        "url": "https://bookdash.org/team-members/candace-di-talamo/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/maddy-moona/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "maddy-moona.pdf"
+  },
+  {
+    "slug": "shongololos-shoes",
+    "source_url": "https://bookdash.org/books/shongololos-shoes/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Shongololo’s shoes",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jacqui L’Ange",
+        "url": "https://bookdash.org/team-members/jacqui-lange/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Megan Lötter",
+        "url": "https://bookdash.org/team-members/megan-lotter/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/shongololos-shoes/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "shongololos-shoes.pdf"
+  },
+  {
+    "slug": "sleepy-mr-sloth",
+    "source_url": "https://bookdash.org/books/sleepy-mr-sloth/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sleepy Mr Sloth",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Paul Kennedy",
+        "url": "https://bookdash.org/team-members/paul-kennedy/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Graham Paterson",
+        "url": "https://bookdash.org/team-members/graham-paterson/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sleepy-mr-sloth/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "sleepy-mr-sloth.pdf"
+  },
+  {
+    "slug": "the-elephant-in-the-room",
+    "source_url": "https://bookdash.org/books/the-elephant-in-the-room/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "The Elephant in the Room",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Sam Wilson",
+        "url": "https://bookdash.org/team-members/sam-wilson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Michael .",
+        "url": "https://bookdash.org/team-members/michael/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/the-elephant-in-the-room/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "the-elephant-in-the-room.pdf"
+  },
+  {
+    "slug": "tortoise-finds-his-home",
+    "source_url": "https://bookdash.org/books/tortoise-finds-his-home/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Tortoise finds his home",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Maya Fowler",
+        "url": "https://bookdash.org/team-members/maya-fowler/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Katrin Coetzer",
+        "url": "https://bookdash.org/team-members/katrin-coetzer/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/tortoise-finds-his-home/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "tortoise-finds-his-home.pdf"
+  },
+  {
+    "slug": "who-is-our-friend",
+    "source_url": "https://bookdash.org/books/who-is-our-friend/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Who is our friend?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jade Mathieson Duckitt",
+        "url": "https://bookdash.org/team-members/jade-mathieson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Gerhard van Wyk",
+        "url": "https://bookdash.org/team-members/gerhard-van-wyk/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/who-is-our-friend/en/index.md",
+    "category": "动物与冒险",
+    "suggested_pdf_name": "who-is-our-friend.pdf"
+  },
+  {
+    "slug": "who-ate-my-hat",
+    "source_url": "https://bookdash.org/books/who-ate-my-hat/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Who ate my hat?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Griffin Shea",
+        "url": "https://bookdash.org/team-members/griffin-shea/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "El Marto",
+        "url": "https://bookdash.org/team-members/el-marto/"
+      }
+    ],
+    "category": "动物与冒险",
+    "suggested_pdf_name": "who-ate-my-hat.pdf"
+  },
+  {
+    "slug": "a-beautiful-day",
+    "source_url": "https://bookdash.org/books/a-beautiful-day/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A Beautiful Day",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Elana Bregin",
+        "url": "https://bookdash.org/team-members/elana-bregin/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Lindy Pelzl",
+        "url": "https://bookdash.org/team-members/lindy-pelzl/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-beautiful-day/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "a-beautiful-day.pdf"
+  },
+  {
+    "slug": "a-tiny-seed",
+    "source_url": "https://bookdash.org/books/a-tiny-seed/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A Tiny Seed",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nicola Rijsdijk",
+        "url": "https://bookdash.org/team-members/nicola-rijsdijk/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Maya Marshak",
+        "url": "https://bookdash.org/team-members/maya-marshak/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-tiny-seed/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "a-tiny-seed.pdf"
+  },
+  {
+    "slug": "searching-for-the-spirit-of-spring",
+    "source_url": "https://bookdash.org/books/searching-for-the-spirit-of-spring/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Searching for the Spirit of Spring",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Mosa Mahlaba",
+        "url": "https://bookdash.org/team-members/mosa-mahlaba/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Selina Morulane",
+        "url": "https://bookdash.org/team-members/selina-morulane/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/searching-for-the-spirit-of-spring/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "searching-for-the-spirit-of-spring.pdf"
+  },
+  {
+    "slug": "sindi-and-the-moon",
+    "source_url": "https://bookdash.org/books/sindi-and-the-moon/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sindi and the Moon",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Zanele",
+        "url": "https://bookdash.org/team-members/zanele-dlamini/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Wesley van Eeden",
+        "url": "https://bookdash.org/team-members/wesley-van-eeden/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sindi-and-the-moon/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "sindi-and-the-moon.pdf"
+  },
+  {
+    "slug": "there-must-be-a-rainbow",
+    "source_url": "https://bookdash.org/books/there-must-be-a-rainbow/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "There Must be a Rainbow",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nerissa Govender",
+        "url": "https://bookdash.org/team-members/nerissa-govender/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Sinomonde Ngwane",
+        "url": "https://bookdash.org/team-members/sinomonde-ngwane/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/there-must-be-a-rainbow/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "there-must-be-a-rainbow.pdf"
+  },
+  {
+    "slug": "what-is-it",
+    "source_url": "https://bookdash.org/books/what-is-it/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "What is it?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Kate Sidley",
+        "url": "https://bookdash.org/team-members/kate-sidley/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Robyn Penn",
+        "url": "https://bookdash.org/team-members/robyn-penn/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/what-is-it/en/index.md",
+    "category": "自然与探索",
+    "suggested_pdf_name": "what-is-it.pdf"
+  },
+  {
+    "slug": "how-about-you",
+    "source_url": "https://bookdash.org/books/how-about-you/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "How About You?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Margot Bertelsmann",
+        "url": "https://bookdash.org/team-members/margot-bertelsmann/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Renate van Rensburg",
+        "url": "https://bookdash.org/team-members/renate-van-rensburg/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/how-about-you/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "how-about-you.pdf"
+  },
+  {
+    "slug": "i-will-help-you",
+    "source_url": "https://bookdash.org/books/i-will-help-you/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "I Will Help You",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Andrea Abbott",
+        "url": "https://bookdash.org/team-members/andrea-abbott/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Olivia Villet",
+        "url": "https://bookdash.org/team-members/olivia-villet/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/i-will-help-you/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "i-will-help-you.pdf"
+  },
+  {
+    "slug": "is-there-anyone-like-me",
+    "source_url": "https://bookdash.org/books/is-there-anyone-like-me/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Is There Anyone Like Me?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Fred Strydom",
+        "url": "https://bookdash.org/team-members/fred-strydom/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Jess Jardim-Wedepohl",
+        "url": "https://bookdash.org/team-members/jess-jardim-wedepohl/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/is-there-anyone-like-me/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "is-there-anyone-like-me.pdf"
+  },
+  {
+    "slug": "karabos-question",
+    "source_url": "https://bookdash.org/books/karabos-question/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Karabo’s Question",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Liesl Jobson",
+        "url": "https://bookdash.org/team-members/liesl-jobson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Natalie Propa",
+        "url": "https://bookdash.org/team-members/natalie-propa/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/karabos-question/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "karabos-question.pdf"
+  },
+  {
+    "slug": "lara-the-yellow-ladybird",
+    "source_url": "https://bookdash.org/books/lara-the-yellow-ladybird/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Lara the Yellow Ladybird",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Martha Evans",
+        "url": "https://bookdash.org/team-members/martha-evans/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Catherine Holtzhausen",
+        "url": "https://bookdash.org/team-members/catherine-holtzhausen/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/lara-the-yellow-ladybird/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "lara-the-yellow-ladybird.pdf"
+  },
+  {
+    "slug": "play-with-me",
+    "title": "Play with me",
+    "source_url": "https://bookdash.org/books/play-with-me/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Sabina Mutangadura Seldon",
+        "url": "https://bookdash.org/team-members/sabina-mutangadura-seldon/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Heleen Steyn van der Merwe",
+        "url": "https://bookdash.org/team-members/heleen-steyn-van-der-merwe/"
+      }
+    ],
+    "category": "友情与成长",
+    "suggested_pdf_name": "play-with-me.pdf"
+  },
+  {
+    "slug": "sima-and-siza",
+    "source_url": "https://bookdash.org/books/sima-and-siza/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sima and Siza",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Lwando Xaso",
+        "url": "https://bookdash.org/team-members/lwando-xaso/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Claire Ingram",
+        "url": "https://bookdash.org/team-members/claire-ingram/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sima-and-siza/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "sima-and-siza.pdf"
+  },
+  {
+    "slug": "sizwes-smile",
+    "source_url": "https://bookdash.org/books/sizwes-smile/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sizwe’s Smile",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Vianne Venter",
+        "url": "https://bookdash.org/team-members/vianne-venter/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Genevieve Terblanche",
+        "url": "https://bookdash.org/team-members/genevieve-terblanche/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sizwes-smile/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "sizwes-smile.pdf"
+  },
+  {
+    "slug": "together-were-strong",
+    "source_url": "https://bookdash.org/books/together-were-strong/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Together We’re Strong",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Liesl Jobson",
+        "url": "https://bookdash.org/team-members/liesl-jobson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Alice Toich",
+        "url": "https://bookdash.org/team-members/alice-toich/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/together-were-strong/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "together-were-strong.pdf"
+  },
+  {
+    "slug": "walking-together",
+    "source_url": "https://bookdash.org/books/walking-together/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Walking Together",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jade Mathieson Duckitt",
+        "url": "https://bookdash.org/team-members/jade-mathieson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Louwrisa Blaauw",
+        "url": "https://bookdash.org/team-members/louwrisa-blaauw/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/walking-together/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "walking-together.pdf"
+  },
+  {
+    "slug": "what-if",
+    "source_url": "https://bookdash.org/books/what-if/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "What if…?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Cristy Zinn",
+        "url": "https://bookdash.org/team-members/cristy-zinn/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Mary-Anne Hampton",
+        "url": "https://bookdash.org/team-members/mary-anne-hampton/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/what-if/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "what-if.pdf"
+  },
+  {
+    "slug": "why-is-nita-upside-down",
+    "source_url": "https://bookdash.org/books/why-is-nita-upside-down/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Why is Nita Upside Down?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Roxana Bouwer",
+        "url": "https://bookdash.org/team-members/roxana-bouwer/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Sarah Bouwer",
+        "url": "https://bookdash.org/team-members/sarah-bouwer/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/why-is-nita-upside-down/en/index.md",
+    "category": "友情与成长",
+    "suggested_pdf_name": "why-is-nita-upside-down.pdf"
+  },
+  {
+    "slug": "a-fish-and-a-gift",
+    "source_url": "https://bookdash.org/books/a-fish-and-a-gift/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A Fish and a Gift",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Liesl Jobson",
+        "url": "https://bookdash.org/team-members/liesl-jobson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Jesse Breytenbach",
+        "url": "https://bookdash.org/team-members/jesse-breytenbach/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-fish-and-a-gift/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "a-fish-and-a-gift.pdf"
+  },
+  {
+    "slug": "grandpas-gold",
+    "source_url": "https://bookdash.org/books/grandpas-gold/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Grandpa’s Gold",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Kerry Saadien-Raad",
+        "url": "https://bookdash.org/team-members/kerry-saadien-raad/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Elsabé Milandri",
+        "url": "https://bookdash.org/team-members/elsabe-milandri/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/grandpas-gold/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "grandpas-gold.pdf"
+  },
+  {
+    "slug": "sbus-special-shoes",
+    "source_url": "https://bookdash.org/books/sbus-special-shoes/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sbu’s Special Shoes",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Megan Pirie",
+        "url": "https://bookdash.org/team-members/megan-pirie/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Eidin Griffin",
+        "url": "https://bookdash.org/team-members/eidin-griffin/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sbus-special-shoes/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "sbus-special-shoes.pdf"
+  },
+  {
+    "slug": "thatos-birthday-surprise",
+    "source_url": "https://bookdash.org/books/thatos-birthday-surprise/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Thato’s Birthday Surprise",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Corinne Rosmarin",
+        "url": "https://bookdash.org/team-members/corinne-lamoral-rosmarin/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Brad Cuzen",
+        "url": "https://bookdash.org/team-members/brad-cuzen/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/thatos-birthday-surprise/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "thatos-birthday-surprise.pdf"
+  },
+  {
+    "slug": "the-best-thing-ever",
+    "source_url": "https://bookdash.org/books/the-best-thing-ever/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "The best thing ever",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Melissa Fagan",
+        "url": "https://bookdash.org/team-members/melissa-fagan/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Lauren Nel",
+        "url": "https://bookdash.org/team-members/lauren-nel/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/the-best-thing-ever/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "the-best-thing-ever.pdf"
+  },
+  {
+    "slug": "whose-button-is-this",
+    "source_url": "https://bookdash.org/books/whose-button-is-this/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Whose button is this?",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Paul Kennedy",
+        "url": "https://bookdash.org/team-members/paul-kennedy/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "James Woolley",
+        "url": "https://bookdash.org/team-members/james-woolley/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/whose-button-is-this/en/index.md",
+    "category": "家庭与日常",
+    "suggested_pdf_name": "whose-button-is-this.pdf"
+  },
+  {
+    "slug": "a-day-out",
+    "source_url": "https://bookdash.org/books/a-day-out/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A Day Out",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Helen Brain",
+        "url": "https://bookdash.org/team-members/helen-brain-faulkner/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "El Marto",
+        "url": "https://bookdash.org/team-members/el-marto/"
+      }
+    ],
+    "category": "家庭与日常",
+    "suggested_pdf_name": "a-day-out.pdf"
+  },
+  {
+    "slug": "a-dancers-tale",
+    "source_url": "https://bookdash.org/books/a-dancers-tale/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "A Dancer’s Tale",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Thea de Klerk",
+        "url": "https://bookdash.org/team-members/thea-nicole-de-klerk/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Samantha Cutler",
+        "url": "https://bookdash.org/team-members/samantha-cutler/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/a-dancers-tale/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "a-dancers-tale.pdf"
+  },
+  {
+    "slug": "gracas-dream",
+    "source_url": "https://bookdash.org/books/gracas-dream/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Graca’s Dream",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Melissa Fagan",
+        "url": "https://bookdash.org/team-members/melissa-fagan/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Karlien de Villiers",
+        "url": "https://bookdash.org/team-members/karlien-de-villiers/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/gracas-dream/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "gracas-dream.pdf"
+  },
+  {
+    "slug": "londi-the-dreaming-girl",
+    "source_url": "https://bookdash.org/books/londi-the-dreaming-girl/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Londi the Dreaming Girl",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nathalie Koenig",
+        "url": "https://bookdash.org/team-members/nathalie-koenig/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Lauren Holliday",
+        "url": "https://bookdash.org/team-members/lauren-holliday/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/londi-the-dreaming-girl/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "londi-the-dreaming-girl.pdf"
+  },
+  {
+    "slug": "miss-helens-magical-world",
+    "source_url": "https://bookdash.org/books/miss-helens-magical-world/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Miss Helen’s Magical World",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jacqui L’Ange",
+        "url": "https://bookdash.org/team-members/jacqui-lange/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Wendy Morison",
+        "url": "https://bookdash.org/team-members/wendy-morison/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/miss-helens-magical-world/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "miss-helens-magical-world.pdf"
+  },
+  {
+    "slug": "queen-of-soweto",
+    "source_url": "https://bookdash.org/books/queen-of-soweto/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Queen of Soweto",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jessica Taylor",
+        "url": "https://bookdash.org/team-members/jessica-taylor/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Mia du Plessis",
+        "url": "https://bookdash.org/team-members/mia-du-plessis/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/queen-of-soweto/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "queen-of-soweto.pdf"
+  },
+  {
+    "slug": "rafikis-style",
+    "source_url": "https://bookdash.org/books/rafikis-style/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Rafiki’s Style",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Louis Greenberg",
+        "url": "https://bookdash.org/team-members/louis-greenberg/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Audrey Anderson",
+        "url": "https://bookdash.org/team-members/audrey-anderson/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/rafikis-style/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "rafikis-style.pdf"
+  },
+  {
+    "slug": "sindiwe-and-the-fireflies",
+    "source_url": "https://bookdash.org/books/sindiwe-and-the-fireflies/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Sindiwe and the Fireflies",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Cheréne Pienaar",
+        "url": "https://bookdash.org/team-members/cherene-pienaar/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Jano Strydom",
+        "url": "https://bookdash.org/team-members/jano-strydom/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/sindiwe-and-the-fireflies/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "sindiwe-and-the-fireflies.pdf"
+  },
+  {
+    "slug": "singing-the-truth",
+    "source_url": "https://bookdash.org/books/singing-the-truth/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Singing the Truth",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Jade Mathieson Duckitt",
+        "url": "https://bookdash.org/team-members/jade-mathieson/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Louwrisa Blaauw",
+        "url": "https://bookdash.org/team-members/louwrisa-blaauw/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/singing-the-truth/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "singing-the-truth.pdf"
+  },
+  {
+    "slug": "when-i-grow-up",
+    "source_url": "https://bookdash.org/books/when-i-grow-up/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "When I grow up",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Michele Fry",
+        "url": "https://bookdash.org/team-members/michele-fry/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Simóne van der Spuy",
+        "url": "https://bookdash.org/team-members/simone-van-der-spuy/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/when-i-grow-up/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "when-i-grow-up.pdf"
+  },
+  {
+    "slug": "zanele-situ-my-story",
+    "source_url": "https://bookdash.org/books/zanele-situ-my-story/",
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "status": "source_review",
+    "title": "Zanele Situ: My Story",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Liz Sparg",
+        "url": "https://bookdash.org/team-members/liz-sparg/"
+      }
+    ],
+    "illustrator": [
+      {
+        "@type": "Person",
+        "name": "Jesse Breytenbach",
+        "url": "https://bookdash.org/team-members/jesse-breytenbach/"
+      }
+    ],
+    "text_url": "https://raw.githubusercontent.com/bookdash/bookdash-books/gh-pages/zanele-situ-my-story/en/index.md",
+    "category": "梦想与艺术",
+    "suggested_pdf_name": "zanele-situ-my-story.pdf"
+  }
+]

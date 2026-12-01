@@ -39,8 +39,9 @@ class _TapPictureBookShelfScreenState
       _error = null;
     });
     try {
-      final List<Map<String, dynamic>> rows =
-          await ref.read(acquireApiClientProvider).listReadingTapbooks();
+      final List<Map<String, dynamic>> rows = await ref
+          .read(acquireApiClientProvider)
+          .listReadingTapbooks();
       if (!mounted) return;
       setState(() {
         _books = rows;
@@ -101,7 +102,10 @@ class _TapPictureBookShelfScreenState
     }
     if (_error != null) {
       return Center(
-        child: Text(_error!, style: TextStyle(color: AppDesignTokens.textSecondary)),
+        child: Text(
+          _error!,
+          style: TextStyle(color: AppDesignTokens.textSecondary),
+        ),
       );
     }
     if (_books.isEmpty) {
@@ -116,104 +120,132 @@ class _TapPictureBookShelfScreenState
         ),
       );
     }
-    return RefreshIndicator(
-      color: AppDesignTokens.brandGreen,
-      onRefresh: _load,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
-        itemCount: _books.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
-        itemBuilder: (BuildContext context, int index) {
-          if (index == _books.length) {
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 4, 24),
-              child: Text(
-                '已入库 ${_books.length} 本。下拉刷新；新绘本用本机 TapBook 管线'
-                '（PDF → OCR/词框 → Edge TTS → tapbook_upload_to_ecs）上传后即可出现。',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  height: 1.45,
-                  color: AppDesignTokens.textSecondary,
+    final Map<String, List<Map<String, dynamic>>> groups =
+        <String, List<Map<String, dynamic>>>{};
+    for (final Map<String, dynamic> book in _books) {
+      final String category = (book['category'] as String?)?.trim() ?? '';
+      (groups[category.isEmpty ? '其他绘本' : category] ??=
+              <Map<String, dynamic>>[])
+          .add(book);
+    }
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        const double gap = 12;
+        final double availableWidth = constraints.maxWidth - 32;
+        final int columns = availableWidth >= 840
+            ? 3
+            : (availableWidth >= 510 ? 2 : 1);
+        final double tileWidth =
+            (availableWidth - gap * (columns - 1)) / columns;
+        return RefreshIndicator(
+          color: AppDesignTokens.brandGreen,
+          onRefresh: _load,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
+            children: <Widget>[
+              for (final MapEntry<String, List<Map<String, dynamic>>> group
+                  in groups.entries) ...<Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    group.key,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
-              ),
-            );
-          }
-          final Map<String, dynamic> row = _books[index];
-          final String bookId = '${row['book_id'] ?? ''}'.trim();
-          final String title = '${row['title'] ?? bookId}'.trim();
-          final String cover = '${row['cover_url'] ?? ''}'.trim();
-          final String level = '${row['level'] ?? ''}'.trim();
-          final int pages = (row['page_count'] as num?)?.toInt() ?? 0;
-          return Material(
-            color: AppDesignTokens.appWhite,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: bookId.isEmpty ? null : () => _open(bookId),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
+                Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
                   children: <Widget>[
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: cover.isNotEmpty
-                          ? Image.network(
-                              cover,
-                              width: 64,
-                              height: 84,
-                              fit: BoxFit.cover,
-                            )
-                          : Container(
-                              width: 64,
-                              height: 84,
-                              color: AppDesignTokens.borderGray,
-                              alignment: Alignment.center,
-                              child: Icon(
-                                Icons.menu_book_outlined,
-                                color: AppDesignTokens.textSecondary,
-                              ),
-                            ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            title,
-                            style: TextStyle(
-                              color: AppDesignTokens.textPrimary,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            <String>[
-                              if (level.isNotEmpty) level,
-                              if (pages > 0) '$pages 页',
-                              '字幕卡拉OK',
-                            ].join(' · '),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppDesignTokens.textSecondary,
-                            ),
-                          ),
-                        ],
+                    for (final Map<String, dynamic> book in group.value)
+                      SizedBox(width: tileWidth, child: _buildBook(book)),
+                  ],
+                ),
+                const SizedBox(height: 24),
+              ],
+              Text(
+                '已入库 ${_books.length} 本 · 下拉刷新',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppDesignTokens.textSecondary),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBook(Map<String, dynamic> row) {
+    final String bookId = '${row['book_id'] ?? ''}'.trim();
+    final String title = '${row['title'] ?? bookId}'.trim();
+    final String cover = '${row['cover_url'] ?? ''}'.trim();
+    final String level = '${row['level'] ?? ''}'.trim();
+    final int pages = (row['page_count'] as num?)?.toInt() ?? 0;
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: bookId.isEmpty ? null : () => _open(bookId),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: cover.isNotEmpty
+                    ? Image.network(
+                        cover,
+                        width: 64,
+                        height: 84,
+                        fit: BoxFit.cover,
+                      )
+                    : Container(
+                        width: 64,
+                        height: 84,
+                        color: AppDesignTokens.borderGray,
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.menu_book_outlined,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Icon(
-                      Icons.touch_app_outlined,
-                      color: AppDesignTokens.textSecondary,
+                    const SizedBox(height: 4),
+                    Text(
+                      <String>[
+                        if (level.isNotEmpty) level,
+                        if (pages > 0) '$pages 页',
+                        '字幕卡拉OK',
+                      ].join(' · '),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppDesignTokens.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-          );
-        },
+              Icon(
+                Icons.touch_app_outlined,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
