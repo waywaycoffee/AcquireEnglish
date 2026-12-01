@@ -31,13 +31,13 @@ void main() {
     });
 
     test('labels and wire values stay product-facing', () {
-      expect(CompanionMode.askAnytime.shortLabel, '随时问伴学');
-      expect(CompanionMode.dailyLesson.shortLabel, '每天一节课');
+      expect(CompanionMode.askAnytime.shortLabel, '随时问伴读');
+      expect(CompanionMode.dailyLesson.shortLabel, '素材精讲');
       expect(CompanionMode.askAnytime.apiValue, 'ask_anytime');
       expect(CompanionMode.dailyLesson.apiValue, 'daily_lesson');
       expect(CompanionMode.askAnytime.sessionQueryMode, 'ask');
       expect(CompanionMode.dailyLesson.sessionQueryMode, 'guided');
-      expect(CompanionMode.askAnytime.railTitle, contains('伴学'));
+      expect(CompanionMode.askAnytime.railTitle, '伴读');
     });
   });
 }

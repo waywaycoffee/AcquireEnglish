@@ -1,13 +1,13 @@
-/// Product modes under 伴学 (formerly 导师).
+/// Product modes under **伴读** (material-bound companion FSM).
 ///
-/// Keep `/ai-tutor` route IDs stable; these are display + prompt flags.
+/// Not to be confused with **私教** (`/private-tutor`): AI-generated oral
+/// classroom lessons. Keep `/ai-tutor` route IDs stable.
 enum CompanionMode {
-  /// 随时问伴学 — content-module sidekick (Doubao-like).
-  /// Casual Q&A from video/reading/words; light correction; not a formal lesson.
+  /// 随时问伴读 — Q&A on the video / novel the user is studying.
   askAnytime,
 
-  /// 每天一节课 — formal daily class teacher.
-  /// Structured lesson: greeting → goal → teach → practice → feedback → correct → retry.
+  /// 围着素材精讲跟读 — still material FSM (teach → practice → feedback),
+  /// not a standalone 私教口语课.
   dailyLesson,
 }
 
@@ -25,17 +25,17 @@ extension CompanionModeX on CompanionMode {
       };
 
   String get shortLabel => switch (this) {
-        CompanionMode.askAnytime => '随时问伴学',
-        CompanionMode.dailyLesson => '每天一节课',
+        CompanionMode.askAnytime => '随时问伴读',
+        CompanionMode.dailyLesson => '素材精讲',
       };
 
-  String get railTitle => '伴学 · 数字人';
+  String get railTitle => '伴读';
 
   String get greetingHint => switch (this) {
         CompanionMode.askAnytime =>
-          '随时问：词义、语法、怎么说都行。我会简短答、轻纠错，不打断你学内容。',
+          '随时问：词义、语法、怎么说都行。围绕你正在看的视频 / 读的小说交流与出题。',
         CompanionMode.dailyLesson =>
-          '今天按课堂节奏来：先定目标 → 讲解示范 → 你开口练 → 我反馈纠错 → 再试一次。',
+          '按状态机围着当前素材推进：讲解 → 练习 → 反馈。整节口语私教课请去「私教」。',
       };
 
   bool get isAskAnytime => this == CompanionMode.askAnytime;
@@ -58,7 +58,7 @@ extension CompanionModeX on CompanionMode {
     if (m == 'ask' || m == 'qa' || m == 'anytime') {
       return CompanionMode.askAnytime;
     }
-    // guided / daily / empty → formal lesson (home default)
+    // guided / daily / empty → material guided FSM (not 私教 classroom)
     return CompanionMode.dailyLesson;
   }
 }

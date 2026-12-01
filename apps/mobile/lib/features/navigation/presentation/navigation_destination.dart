@@ -58,11 +58,19 @@ enum AppNavDestination {
   ),
   aiTutor(
     route: '/ai-tutor',
-    label: '伴学',
-    title: '伴学 · 数字人',
-    subtitle: '随时问伴学 + 每天一节课；数字人形象与答疑同表面。',
+    label: '伴读',
+    title: '伴读',
+    subtitle: '针对当前视频 / 小说的交流与出题（状态机），不是整节口语课。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
+  ),
+  privateTutor(
+    route: '/private-tutor',
+    label: '私教',
+    title: '私教 · 口语课',
+    subtitle: 'AI 生成的真实口语课堂；左大屏板书 · 右数字人与出镜。',
+    icon: Icons.school_outlined,
+    activeIcon: Icons.school_rounded,
   ),
   reading(
     route: '/reading',
@@ -201,7 +209,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、阅读、背词、伴学、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、阅读、背词、伴读、私教、漫剧、绘本、应试、游戏、社区、成长.
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
   /// Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
@@ -211,6 +219,7 @@ enum AppNavDestination {
         reading,
         words,
         aiTutor,
+        privateTutor,
         serialManga,
         tapReading,
         exam,

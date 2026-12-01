@@ -34,13 +34,12 @@ import 'level_probe_screen.dart';
 import 'tutor_audio_overview_sheet.dart';
 import 'tutor_more_sheet.dart';
 import 'tutor_mastery_path_sheet.dart';
-import 'ai_tutor_liveclass_screen.dart';
 import 'tutor_papermorph_screen.dart';
 
-/// Fused 伴学 · 数字人 home (Pencil confirm-ai-tutor-home).
+/// 伴读 home — material-bound companion FSM (current video / novel).
 ///
-/// Two modes: 每天一节课 (guided) + 随时问伴学 (ask). Learning goals live only
-/// on Home › 配置 — never on this surface.
+/// Q&A + quiz around what the learner is studying. Formal AI oral classroom
+/// lives under **私教** (`/private-tutor`), not here.
 class AiTutorScreen extends ConsumerStatefulWidget {
   const AiTutorScreen({
     this.materialId = '',
@@ -380,7 +379,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     if (!_paintReady) {
       return const TabSwitchPlaceholder(
         destination: AppNavDestination.aiTutor,
-        title: '伴学',
+        title: '伴读',
       );
     }
 
@@ -423,7 +422,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       filesLabeled: true,
                     ),
                     Text(
-                      '伴学 · 数字人',
+                      '伴读',
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
                         fontSize: 26,
@@ -433,7 +432,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '每天一节课 · 随时问伴学',
+                      '围着当前视频 / 小说交流与出题 · 整节口语课请去「私教」',
                       style: TextStyle(
                         color: AppDesignTokens.textSecondary,
                         fontSize: 14,
@@ -449,7 +448,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                           ? const TutorFocusMaterial(
                               materialId: '',
                               materialType: 'today_journey',
-                              label: '完成一项今日学习或复习后即可生成讲解',
+                              label: '完成一项今日学习或复习后即可围绕素材伴读',
                             )
                           : _focus,
                       preferGuided: _preferGuided,
@@ -463,11 +462,6 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       onStartGuided: _usesToday
                           ? null
                           : () => _openSession(guidedFirst: true),
-                      onStartBasic:
-                          _basicBusy || (material?.context.isEmpty ?? false)
-                          ? null
-                          : () => unawaited(_startTodayBasicLesson(material)),
-                      basicBusy: _basicBusy,
                     ),
                     const SizedBox(height: 14),
                     _TodayLoopStrip(today: _today, onRefresh: _refreshToday),
@@ -583,8 +577,6 @@ class _HeroCard extends StatelessWidget {
     required this.onChangeFocus,
     this.onStartAsk,
     this.onStartGuided,
-    this.onStartBasic,
-    this.basicBusy = false,
   });
 
   final DigitalHumanPersona persona;
@@ -596,8 +588,6 @@ class _HeroCard extends StatelessWidget {
   final VoidCallback? onChangeFocus;
   final VoidCallback? onStartAsk;
   final VoidCallback? onStartGuided;
-  final VoidCallback? onStartBasic;
-  final bool basicBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -617,8 +607,6 @@ class _HeroCard extends StatelessWidget {
       onChangeFocus: onChangeFocus,
       onStartAsk: onStartAsk,
       onStartGuided: onStartGuided,
-      onStartBasic: onStartBasic,
-      basicBusy: basicBusy,
     );
 
     return Container(
@@ -736,8 +724,6 @@ class _FocusPanel extends StatelessWidget {
     required this.onChangeFocus,
     this.onStartAsk,
     this.onStartGuided,
-    this.onStartBasic,
-    this.basicBusy = false,
   });
 
   final TutorFocusMaterial focus;
@@ -746,8 +732,6 @@ class _FocusPanel extends StatelessWidget {
   final VoidCallback? onChangeFocus;
   final VoidCallback? onStartAsk;
   final VoidCallback? onStartGuided;
-  final VoidCallback? onStartBasic;
-  final bool basicBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -766,7 +750,7 @@ class _FocusPanel extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '课堂精讲与随时问答共用同一焦点',
+            '伴读只围着当前视频 / 小说交流与出题',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 12,
@@ -831,7 +815,7 @@ class _FocusPanel extends StatelessWidget {
                   ),
                 ),
                 child: const Text(
-                  '随时问伴学',
+                  '随时问伴读',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                 ),
               ),
@@ -848,60 +832,17 @@ class _FocusPanel extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 child: const Text(
-                  '精讲跟读',
+                  '素材精讲',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
           ],
-          if (onStartBasic != null) ...<Widget>[
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: basicBusy ? null : onStartBasic,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  disabledBackgroundColor:
-                      AppDesignTokens.navAccent.withValues(alpha: 0.45),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: Text(
-                  basicBusy ? '正在生成每天一节课…' : '每天一节课',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-          ],
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => unawaited(
-                context.push(
-                  AiTutorLiveclassScreen.route,
-                  extra: const TutorLiveclassArgs(),
-                ),
-              ),
-              icon: Icon(
-                Icons.live_tv_rounded,
-                color: AppDesignTokens.navAccent,
-                size: 20,
-              ),
-              label: const Text('试听直播课（样例）'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppDesignTokens.textPrimary,
-                side: BorderSide(color: AppDesignTokens.borderGray),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-              ),
-            ),
-          ),
           const SizedBox(height: 8),
           Text(
             onStartAsk == null
-                ? '从今天的学习记录生成课堂讲解与跟读。'
-                : '随时问会带上当前素材与伴学记忆；课堂模式按教学步骤推进。',
+                ? '从今天的学习记录选定焦点，再交流与出题。'
+                : '随时问 / 素材精讲都围着当前焦点；整节口语私教课请去侧栏「私教」。',
             style: TextStyle(
               color: AppDesignTokens.textSecondary,
               fontSize: 11,

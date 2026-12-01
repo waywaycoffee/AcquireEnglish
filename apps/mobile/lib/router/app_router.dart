@@ -98,6 +98,7 @@ import '../features/ai_tutor/presentation/level_probe_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_session_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_liveclass_screen.dart';
+import '../features/ai_tutor/presentation/private_tutor_home_screen.dart';
 import '../features/ai_tutor/presentation/tutor_papermorph_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_material_picker_screen.dart';
 import '../features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
@@ -944,6 +945,11 @@ GoRouter goRouter(Ref ref) {
           materialType: state.uri.queryParameters['type']?.trim() ?? '',
         );
       },
+    ).fade(),
+    GoRoute(
+      path: AppNavDestination.privateTutor.route,
+      builder: (BuildContext context, GoRouterState state) =>
+          const PrivateTutorHomeScreen(),
     ).fade(),
     GoRoute(
       path: '/ai-tutor/session',
