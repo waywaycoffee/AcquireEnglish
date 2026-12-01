@@ -287,7 +287,8 @@ class LearningSettingsState {
     this.preferAliyunTts = true,
     this.cloudTtsVoice = '',
     this.cloudApiBaseUrl = '',
-    this.oralCoachBackend = '视频陪练管线',
+    // Avatar + voice only by default (no LiveTalking / wav2lip GPU load).
+    this.oralCoachBackend = '本地 TTS',
     this.oralCoachServerUrl = defaultLiveTalkingUrlPublic,
     this.oralCoachPipelineUrl = 'https://acquireenglish.curlhairai.com/coach',
     this.voicePracticeServerUrl = '',

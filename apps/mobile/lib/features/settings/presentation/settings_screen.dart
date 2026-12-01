@@ -514,7 +514,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 title: '陪练引擎',
                 description:
                     '视频陪练管线=主题对话 + 本地卡通 atlas 口型（默认）；'
-                    'LiveTalking=可选 GPU 真人唇形（当前未默认开启）；'
+                    '默认「本地 TTS」= 头像+语音；LiveTalking 真人唇形占 5060 Ti，未默认开启；'
                     '本地 TTS=仅语音。对话仍是按住说话（半双工）。',
                 value: oralCoachBackendOptions.contains(settings.oralCoachBackend)
                     ? settings.oralCoachBackend
