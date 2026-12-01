@@ -514,18 +514,24 @@ def _merge_exposure(
     return expo, seen, used_set
 
 
-async def _call_deepseek(system: str, user_msg: str) -> dict | str:
+async def _call_deepseek(
+    system: str,
+    user_msg: str,
+    *,
+    temperature: float = 0.7,
+    max_tokens: int = 8192,
+) -> dict | str:
     llm = resolve_deepseek()
     if not llm.get("key"):
         raise HTTPException(503, "评测服务暂未开通")
-    async with httpx.AsyncClient(timeout=120) as client:
+    async with httpx.AsyncClient(timeout=180) as client:
         response = await client.post(
             f"{llm['base']}/chat/completions",
             headers={"Authorization": f"Bearer {llm['key']}"},
             json={
                 "model": llm["model"],
-                "temperature": 0.7,
-                "max_tokens": 4500,
+                "temperature": float(temperature),
+                "max_tokens": max(2048, int(max_tokens)),
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": system},
@@ -534,7 +540,12 @@ async def _call_deepseek(system: str, user_msg: str) -> dict | str:
             },
         )
         response.raise_for_status()
-    content = response.json()["choices"][0]["message"]["content"]
+    body = response.json()
+    choice = (body.get("choices") or [{}])[0]
+    finish = str((choice.get("finish_reason") or "")).strip()
+    content = (choice.get("message") or {}).get("content") or ""
+    if finish == "length":
+        log.warning("shared novel deepseek truncated finish_reason=length")
     try:
         return json.loads(content)
     except json.JSONDecodeError:
@@ -745,10 +756,19 @@ async def _generate_novel(novel_id: str) -> None:
                 payload = None
                 validation: dict[str, Any] = {}
                 last_err = ""
-                for attempt in range(3):
+                max_attempts = 5
+                for attempt in range(max_attempts):
                     store.touch_generating(novel_id)
+                    # Dense chapters (~100 lemmas) need a higher token budget;
+                    # later retries lower temperature for stabler JSON.
+                    temp = 0.55 if attempt == 0 else max(0.2, 0.7 - 0.1 * attempt)
                     try:
-                        raw = await _call_deepseek(system, user_msg)
+                        raw = await _call_deepseek(
+                            system,
+                            user_msg,
+                            temperature=temp,
+                            max_tokens=8192,
+                        )
                     except Exception as exc:  # noqa: BLE001
                         last_err = str(exc)
                         log.warning(
@@ -757,13 +777,19 @@ async def _generate_novel(novel_id: str) -> None:
                             chapter_num,
                             exc,
                         )
-                        await asyncio.sleep(0.6 * (attempt + 1))
+                        await asyncio.sleep(0.8 * (attempt + 1))
                         continue
                     normalized = _normalize_payload(
                         raw, targets, exposure=exposure
                     )
                     if normalized is None:
                         last_err = "模型输出无效"
+                        user_msg += (
+                            "\n上次输出不是合法 JSON 或缺少 content。"
+                            "请只输出一个完整 JSON 对象，字段齐全，"
+                            "content 不少于 1200 字，vocab_list 覆盖本轮新词与应复现词。"
+                        )
+                        await asyncio.sleep(0.4 * (attempt + 1))
                         continue
                     target_lemmas = [t["word"] for t in targets]
                     allow_used = used + [r["word"] for r in recurrence] + known_hint
@@ -789,7 +815,7 @@ async def _generate_novel(novel_id: str) -> None:
                             + ", ".join(missing)
                             + "。"
                         )
-                    if ok or attempt == 2:
+                    if ok or attempt == max_attempts - 1:
                         payload = normalized
                         if not ok:
                             log.info(
