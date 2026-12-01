@@ -154,7 +154,14 @@ def resolve_density_plan(
     meta = DENSITY_TIERS[tier]
     lo, hi = meta["new_words"]
     mid = int(round(meta["mid"]))
-    planned = max(1, int(math.ceil(book_total / max(1.0, meta["mid"]))))
+    # Cover every lemma once as "new", then keep recurring toward ≥10 exposures.
+    intro_chapters = max(1, int(math.ceil(book_total / max(1.0, meta["mid"]))))
+    # ~mid new + ~15 recurrence slots/chapter → capacity for long-tail revisits.
+    capacity = max(1.0, mid + 15.0)
+    exposure_chapters = max(
+        1, int(math.ceil((book_total * 10) / capacity))
+    )
+    planned = max(intro_chapters, exposure_chapters)
     return {
         "density_tier": tier,
         "tier_label": meta["label"],
@@ -167,6 +174,7 @@ def resolve_density_plan(
         "words_needed": round(needed, 2),
         "planned_chapters": planned,
         "days_extended": extended,
+        "min_exposure_target": 10,
     }
 
 
@@ -261,24 +269,24 @@ _TW1_SYSTEM = """你是单词记忆连载小说编剧，只输出纯文字剧情
 执行要求：
 1. 新词只从本轮词表选取，数量取档位区间中值附近，整章均匀分布，不集中堆在同一段落，也不空挂在无关句子上。
 2. 同一条目全书只计一次新词，之后按复现处理；词条按原形登记，屈折形式归并计次。
-3. 复现：新词首现后在 +1 至 +8 章内再出现至少 2 次（累计曝光≥3）；两次复现间隔不少于 1 章、不多于 4 章；同一词单章内出现不超过 2 次；每次复现必须更换语境、说话人与句式。
+3. 复现（硬指标）：每个生词在全书累计曝光必须达到至少 10 次；未满 10 次的词优先进入「应复现词」。两次复现间隔不少于 1 章；同一词单章内出现不超过 2 次；每次复现必须更换语境、说话人与句式。不要让一个词全书只出现一次。
 4. 已标熟词不占新词配额，频次降至每 8 章不超过 1 次，且不作为本章记忆重点。
 5. 植入必须贴合语义与情节；同一段落连续出现的英文词不超过 3 个；禁止为凑词改写剧情逻辑。
 6. 行文为连载网文节奏：有冲突、有推进、有悬念，人设稳定，无逻辑漏洞。
 7. 每章结尾停在未闭合悬念（信息缺口）；下一章开头 300 字内接续该断点，不用倒叙/补叙开场。
 8. 合规：无血腥细节、无封建迷信宣扬、无违法引导，三观正向；灵异题材最终落点为人为阴谋。正文不出现「付费」「解锁」「积分」等字样。
-9. 正文必须是「中文叙述 + 目标英文词夹杂」。每个目标词（含复现词）在正文中的写法固定为：
-   【lemma 中文释义】
-   例：剧烈的【dizzy 晕眩的】感觉如一场无法醒来的【nightmare 噩梦】。
-   禁止只写纯英文不带释义；禁止 **word** markdown；禁止音标；词性只写在 vocab_list。
-10. 本轮词表中的每一个新词都必须至少以【lemma 释义】形式出现 1 次；应复现词也必须同样格式出现。
+9. 正文是「中文叙述为主，生词位置直接用英文原形/屈折替换」：
+   正确例：剧烈的 dizzy 感觉如一场无法醒来的 nightmare。
+   错误例：剧烈的【dizzy 晕眩的】… / dizzy（晕眩的）… / **dizzy** …
+   禁止在正文里写中文释义、音标、词性、括号注释或【】标注；释义只写在 vocab_list，供侧边栏展示。
+10. 本轮词表每一个新词、以及应复现词，都必须在正文中至少出现 1 次英文形式（可屈折，词表仍登记原形）。
 
 只输出 JSON（不要 markdown 围栏、不要闲聊），字段与格式 B 一一对应：
 {{
   "chapter_num": {chapter_num_hint},
   "chapter_title": "第N章",
   "highlight": "一句话概括本章亮点",
-  "content": "完整中文剧情（叙述+对白），目标词写成【lemma 释义】夹杂",
+  "content": "完整中文剧情（叙述+对白），生词处用英文替换中文，正文不写释义",
   "vocab_list": [
     {{"word": "lemma", "pos": "n.", "meaning": "中文释义", "chapter_count": 2, "exposure_count": 3}}
   ],
@@ -286,7 +294,7 @@ _TW1_SYSTEM = """你是单词记忆连载小说编剧，只输出纯文字剧情
   "story_synopsis": "本章梗概，供下一章续写",
   "gap_report": "词表不足时的缺口说明，无缺口则空字符串"
 }}
-vocab_list 每行对应格式 B「原形 / 词性 / 中文释义 / 本章出现次数 / 累计曝光次数」，且 meaning 必须与正文【】内释义一致。
+vocab_list 每行对应格式 B「原形 / 词性 / 中文释义 / 本章出现次数 / 累计曝光次数」。
 """
 
 
@@ -386,6 +394,6 @@ def build_chapter_user(
         f"累计曝光 exposure：{expo_line}\n"
         f"已掌握熟词：{known}\n"
         f"{continue_note}\n"
-        "请输出符合 system 约束的 JSON。正文里每个本轮新词与应复现词都必须写成【lemma 中文释义】，"
-        "不可省略释义，也不可改用纯英文。"
+        "请输出符合 system 约束的 JSON。正文里每个本轮新词与应复现词都必须用英文直接替换中文位置，"
+        "不要在正文附加中文释义或【】标注。"
     )

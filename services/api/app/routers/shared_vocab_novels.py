@@ -104,44 +104,16 @@ def _book_words(book: dict) -> list[dict[str, str]]:
     return out
 
 
-def _strip_markdown_glosses(content: str) -> str:
-    """Convert legacy **word** (释义) into bare lemma before chip enrichment."""
-    return _GLOSS_INLINE_RE.sub(r"\1", content or "")
-
-
-def _ensure_inline_gloss_chips(
-    content: str,
-    *,
-    vocab_list: list[dict[str, Any]],
-    target_words: list[dict[str, str]],
-) -> str:
-    """Guarantee target lemmas appear as 【lemma 释义】 chips in the body."""
-    text = _strip_markdown_glosses(content or "")
-    meaning: dict[str, str] = {}
-    for item in list(vocab_list) + list(target_words):
-        w = str(item.get("word") or "").strip().lower()
-        w = re.sub(r"[^a-z'-]+", "", w)
-        if len(w) < 2:
-            continue
-        m = str(item.get("meaning") or item.get("gloss") or "").strip()
-        if m and w not in meaning:
-            meaning[w] = m[:40]
-    if not meaning:
-        return text
-
-    chipped = {m.group(1).lower() for m in _GLOSS_CHIP_RE.finditer(text)}
-    for lemma in sorted(meaning.keys(), key=len, reverse=True):
-        if lemma in chipped:
-            continue
-        gloss = meaning[lemma]
-        pattern = re.compile(rf"\b({re.escape(lemma)})\b", re.IGNORECASE)
-
-        def _repl(match: re.Match[str], gloss: str = gloss) -> str:
-            return f"【{match.group(1)} {gloss}】"
-
-        text, n = pattern.subn(_repl, text, count=1)
-        if n:
-            chipped.add(lemma)
+def _strip_inline_glosses(content: str) -> str:
+    """Keep bare English lemmas only: strip **word**, 【word 释义】, word（释义）."""
+    text = content or ""
+    text = _GLOSS_INLINE_RE.sub(r"\1", text)
+    text = _GLOSS_CHIP_RE.sub(r"\1", text)
+    text = re.sub(
+        r"\b([A-Za-z][A-Za-z']+)\s*[（(][^）)]{1,40}[）)]",
+        r"\1",
+        text,
+    )
     return text
 
 
@@ -180,15 +152,19 @@ def _slice_new_targets(
     return picked, gap
 
 
+_MIN_EXPOSURE_TARGET = 10
+
+
 def _recurrence_candidates(
     *,
     chapter_num: int,
     exposure: dict[str, int],
     first_seen: dict[str, int],
     known: set[str],
-    limit: int = 12,
+    limit: int = 18,
+    min_exposure: int = _MIN_EXPOSURE_TARGET,
 ) -> list[dict[str, Any]]:
-    """Words needing revisit within +1..+8 of first appearance (ch.2 C.5)."""
+    """Prefer lemmas still below the lifelong exposure target (default ≥10)."""
     out: list[dict[str, Any]] = []
     for word, count in exposure.items():
         if word in known:
@@ -196,18 +172,19 @@ def _recurrence_candidates(
         first = int(first_seen.get(word) or 0)
         if first <= 0:
             continue
-        delta = chapter_num - first
-        if delta < 1 or delta > 8:
+        # At least one chapter gap after first appearance.
+        if chapter_num - first < 1:
             continue
-        if count >= 3:
+        if int(count) >= int(min_exposure):
             continue
         out.append(
             {
                 "word": word,
-                "exposure": count,
+                "exposure": int(count),
                 "first_chapter": first,
             }
         )
+    # Lowest exposure first, then oldest first-seen.
     out.sort(key=lambda r: (r["exposure"], r["first_chapter"], r["word"]))
     return out[:limit]
 
@@ -352,11 +329,7 @@ def _normalize_payload(
                     "exposure_count": int(expo.get(w, 0)) + 1,
                 }
             )
-    content = _ensure_inline_gloss_chips(
-        content,
-        vocab_list=vocab_list,
-        target_words=target_words,
-    )
+    content = _strip_inline_glosses(content)
     if not content or len(content) < 40:
         return None
     if not title:
@@ -656,7 +629,7 @@ async def _generate_novel(novel_id: str) -> None:
                         }
                         last_err = f"缺词未植入: {', '.join(missing[:8])}"
                         user_msg += (
-                            "\n以下新词必须写成【lemma 中文释义】并写入正文："
+                            "\n以下新词必须用英文直接替换中文位置写入正文（不要加中文释义）："
                             + ", ".join(missing)
                             + "。"
                         )
@@ -672,8 +645,8 @@ async def _generate_novel(novel_id: str) -> None:
                         break
                     last_err = last_err or "词汇校验未通过"
                     user_msg += (
-                        "\n请确保本轮新词均以【lemma 释义】出现在正文中，"
-                        "且不要引入未授权英文生词。"
+                        "\n请确保本轮新词均以英文形式出现在正文中（替换原中文位置，"
+                        "正文不要写释义），且不要引入未授权英文生词。"
                     )
                 if payload is None:
                     store.mark_failed(

@@ -228,11 +228,11 @@ def test_save_chapter_exposure_and_cliffhanger(tmp_path: Path, monkeypatch):
     assert refreshed["last_cliffhanger"].startswith("合同")
 
 
-def test_normalize_payload_builds_gloss_chips():
+def test_normalize_payload_keeps_bare_english_lemmas():
     payload = {
         "chapter_title": "第1章",
         "highlight": "亮点",
-        "content": "他带着 **ambition** (野心) 走进会议室，四周忽然安静下来，所有人都盯着那份尚未签字的文件。",
+        "content": "他带着 【ambition 野心】 走进会议室，四周忽然安静下来，所有人都盯着那份尚未签字的文件。",
         "vocab_list": [
             {
                 "word": "ambition",
@@ -249,8 +249,9 @@ def test_normalize_payload_builds_gloss_chips():
         payload, [{"word": "ambition", "meaning": "野心"}]
     )
     assert out is not None
-    assert "**" not in out["content"]
-    assert "【ambition 野心】" in out["content"]
+    assert "【" not in out["content"]
+    assert "野心" not in out["content"]
+    assert "ambition" in out["content"]
     assert out["cliffhanger"] == "门外有人敲门"
     assert out["vocab_list"][0]["pos"] == "n."
     assert router._missing_target_lemmas(

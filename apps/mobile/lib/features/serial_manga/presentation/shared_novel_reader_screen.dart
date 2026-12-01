@@ -4,10 +4,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_detail_screen.dart';
+import '../domain/novel_reader_prefs.dart';
 import '../domain/shared_vocab_novel.dart';
+import 'shared_novel_chapter_drill_screen.dart';
 
 /// Read one shared vocab-novel chapter (book × genre).
 /// Layout mirrors bilingual vocab novels: word rail + gloss-chip body.
@@ -39,6 +43,10 @@ class _SharedNovelReaderScreenState
   double _fontSize = 17;
   String _wordQuery = '';
   final TextEditingController _searchCtrl = TextEditingController();
+  final Set<String> _starred = <String>{};
+  Set<String> _clozeLemmas = <String>{};
+  final Map<String, TextEditingController> _clozeCtrls =
+      <String, TextEditingController>{};
 
   static final RegExp _chipRe = RegExp(
     r"【\s*([A-Za-z][A-Za-z']*)\s+([^】]+?)\s*】",
@@ -56,6 +64,9 @@ class _SharedNovelReaderScreenState
   void dispose() {
     _progressPoll?.cancel();
     _searchCtrl.dispose();
+    for (final TextEditingController c in _clozeCtrls.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -163,12 +174,74 @@ class _SharedNovelReaderScreenState
     });
   }
 
+  Future<void> _speakLemma(String lemma) async {
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(lemma);
+    } catch (_) {}
+  }
+
   Future<void> _onTapWord(String word) async {
     final String lemma = word.trim().toLowerCase();
     if (lemma.isEmpty) return;
+    unawaited(_speakLemma(lemma));
+    if (!mounted) return;
     await showDialog<void>(
       context: context,
       builder: (BuildContext context) => WordDetailDialog(word: lemma),
+    );
+  }
+
+  void _toggleStar(String lemma) {
+    final String key = lemma.trim().toLowerCase();
+    if (key.isEmpty) return;
+    setState(() {
+      if (!_starred.add(key)) {
+        _starred.remove(key);
+      }
+    });
+    // Persist into 情景记忆 / favorites as soon as user stars.
+    final SharedNovelChapterContent? chapter = _chapter;
+    final String meaning = chapter?.meaningFor(key) ?? '';
+    ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: key,
+          episodeId: 'novel:${widget.bookId}:${widget.genre}',
+          course: _detail?.title.isNotEmpty == true
+              ? _detail!.title
+              : '漫剧 · ${widget.genre}',
+          episode: '第$_chapterNum章',
+          time: '',
+          lineKey: 'novel:${widget.bookId}:${widget.genre}:$key',
+          sentence: key,
+          chinese: meaning,
+          generatedDefinition: meaning.isEmpty ? null : meaning,
+        );
+  }
+
+  Future<void> _finishChapter() async {
+    final SharedNovelChapterContent? chapter = _chapter;
+    if (chapter == null) return;
+    final Set<String>? drilled = await Navigator.of(context).push<Set<String>>(
+      MaterialPageRoute<Set<String>>(
+        builder: (_) => SharedNovelChapterDrillScreen(
+          bookId: widget.bookId,
+          genre: widget.genre,
+          chapterNum: _chapterNum,
+          storyTitle: _detail?.title ?? '',
+          vocab: chapter.vocabList,
+          starredLemmas: <String>{..._starred},
+        ),
+      ),
+    );
+    if (!mounted || drilled == null || drilled.isEmpty) return;
+    for (final TextEditingController c in _clozeCtrls.values) {
+      c.dispose();
+    }
+    setState(() {
+      _clozeCtrls.clear();
+      _clozeLemmas = drilled.map((String e) => e.toLowerCase()).toSet();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('已进入挖空：请填回刚才复习/收藏的单词')),
     );
   }
 
@@ -193,13 +266,16 @@ class _SharedNovelReaderScreenState
     final Color glossColor = AppDesignTokens.isDark
         ? const Color(0xFFE0B46A)
         : const Color(0xFF8A5A1C);
+    final Color accent = AppDesignTokens.navAccent;
+    final bool showGloss = ref.watch(novelReaderPrefsProvider).glossMode ==
+        NovelInlineGlossMode.englishWithGloss;
     final TextStyle bodyStyle = TextStyle(
       color: ink,
       fontSize: _fontSize,
       height: 1.7,
     );
     final TextStyle enStyle = TextStyle(
-      color: ink,
+      color: accent,
       fontSize: _fontSize,
       height: 1.7,
       fontWeight: FontWeight.w900,
@@ -207,51 +283,64 @@ class _SharedNovelReaderScreenState
     );
     final TextStyle zhStyle = TextStyle(
       color: glossColor,
-      fontSize: _fontSize * 0.88,
+      fontSize: _fontSize * 0.86,
       height: 1.7,
       fontWeight: FontWeight.w700,
       backgroundColor: chipBg,
     );
 
-    final String text = chapter.content;
+    // Canonical store format is bare English; strip legacy chips if present.
+    String text = chapter.content;
+    text = text.replaceAllMapped(_chipRe, (Match m) => m.group(1) ?? '');
     final Set<String> lemmas = chapter.highlightLemmas;
-    final bool hasChips = _chipRe.hasMatch(text);
     final List<InlineSpan> spans = <InlineSpan>[];
     int cursor = 0;
-
-    if (hasChips) {
-      for (final RegExpMatch m in _chipRe.allMatches(text)) {
-        if (m.start > cursor) {
-          spans.add(
-            TextSpan(text: text.substring(cursor, m.start), style: bodyStyle),
-          );
-        }
-        final String word = m.group(1)!;
-        final String meaning = (m.group(2) ?? '').trim();
+    int clozeOcc = 0;
+    for (final RegExpMatch m in _bareRe.allMatches(text)) {
+      if (m.start > cursor) {
         spans.add(
-          TextSpan(
-            text: word,
-            style: enStyle,
-            recognizer: TapGestureRecognizer()
-              ..onTap = () => unawaited(_onTapWord(word)),
-          ),
+          TextSpan(text: text.substring(cursor, m.start), style: bodyStyle),
         );
-        if (meaning.isNotEmpty) {
-          spans.add(TextSpan(text: ' $meaning', style: zhStyle));
-        }
-        cursor = m.end;
       }
-    } else {
-      for (final RegExpMatch m in _bareRe.allMatches(text)) {
-        if (m.start > cursor) {
-          spans.add(
-            TextSpan(text: text.substring(cursor, m.start), style: bodyStyle),
+      final String word = m.group(0)!;
+      final String key = word.toLowerCase();
+      if (lemmas.contains(key)) {
+        if (_clozeLemmas.contains(key)) {
+          final String ctrlKey = '$key#${clozeOcc++}';
+          final TextEditingController ctrl = _clozeCtrls.putIfAbsent(
+            ctrlKey,
+            () => TextEditingController(),
           );
-        }
-        final String word = m.group(0)!;
-        final String key = word.toLowerCase();
-        if (lemmas.contains(key)) {
-          final String meaning = chapter.meaningFor(key);
+          spans.add(
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: SizedBox(
+                width: 92,
+                child: TextField(
+                  controller: ctrl,
+                  style: TextStyle(
+                    color: accent,
+                    fontWeight: FontWeight.w800,
+                    fontSize: _fontSize * 0.92,
+                  ),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    hintText: '____',
+                    hintStyle: TextStyle(color: glossColor),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 2),
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: accent),
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: accent, width: 2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        } else {
           spans.add(
             TextSpan(
               text: word,
@@ -260,14 +349,17 @@ class _SharedNovelReaderScreenState
                 ..onTap = () => unawaited(_onTapWord(word)),
             ),
           );
-          if (meaning.isNotEmpty) {
-            spans.add(TextSpan(text: ' $meaning', style: zhStyle));
+          if (showGloss) {
+            final String meaning = chapter.meaningFor(key);
+            if (meaning.isNotEmpty) {
+              spans.add(TextSpan(text: ' $meaning', style: zhStyle));
+            }
           }
-        } else {
-          spans.add(TextSpan(text: word, style: bodyStyle));
         }
-        cursor = m.end;
+      } else {
+        spans.add(TextSpan(text: word, style: bodyStyle));
       }
+      cursor = m.end;
     }
     if (cursor < text.length) {
       spans.add(TextSpan(text: text.substring(cursor), style: bodyStyle));
@@ -329,6 +421,7 @@ class _SharedNovelReaderScreenState
               separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (BuildContext context, int i) {
                 final SharedNovelVocabItem v = words[i];
+                final bool starred = _starred.contains(v.word);
                 return Material(
                   color: AppDesignTokens.softWhite,
                   borderRadius: BorderRadius.circular(12),
@@ -352,10 +445,37 @@ class _SharedNovelReaderScreenState
                                   ),
                                 ),
                               ),
-                              Icon(
-                                Icons.volume_up_rounded,
-                                size: 18,
-                                color: accent,
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(
+                                  minWidth: 28,
+                                  minHeight: 28,
+                                ),
+                                tooltip: '朗读',
+                                onPressed: () => unawaited(_speakLemma(v.word)),
+                                icon: Icon(
+                                  Icons.volume_up_rounded,
+                                  size: 18,
+                                  color: accent,
+                                ),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(
+                                  minWidth: 28,
+                                  minHeight: 28,
+                                ),
+                                tooltip: starred ? '已收藏' : '收藏并进入复习',
+                                onPressed: () => _toggleStar(v.word),
+                                icon: Icon(
+                                  starred
+                                      ? Icons.star_rounded
+                                      : Icons.star_border_rounded,
+                                  size: 18,
+                                  color: starred ? accent : muted,
+                                ),
                               ),
                             ],
                           ),
@@ -582,6 +702,46 @@ class _SharedNovelReaderScreenState
               : '${widget.genre} · 漫剧',
           style: TextStyle(color: ink, fontWeight: FontWeight.w800),
         ),
+        actions: <Widget>[
+          PopupMenuButton<NovelInlineGlossMode>(
+            tooltip: '生词显示',
+            initialValue: ref.watch(novelReaderPrefsProvider).glossMode,
+            onSelected: (NovelInlineGlossMode mode) {
+              unawaited(
+                ref.read(novelReaderPrefsProvider.notifier).setGlossMode(mode),
+              );
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<NovelInlineGlossMode>>[
+              for (final NovelInlineGlossMode mode in NovelInlineGlossMode.values)
+                PopupMenuItem<NovelInlineGlossMode>(
+                  value: mode,
+                  child: Text(mode.label),
+                ),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Icon(Icons.translate_rounded, color: ink),
+            ),
+          ),
+          if (chapter != null && _clozeLemmas.isEmpty)
+            TextButton(
+              onPressed: () => unawaited(_finishChapter()),
+              child: Text('学完本章', style: TextStyle(color: accent)),
+            ),
+          if (_clozeLemmas.isNotEmpty)
+            TextButton(
+              onPressed: () {
+                setState(() {
+                  for (final TextEditingController c in _clozeCtrls.values) {
+                    c.dispose();
+                  }
+                  _clozeCtrls.clear();
+                  _clozeLemmas = <String>{};
+                });
+              },
+              child: Text('完成挖空', style: TextStyle(color: accent)),
+            ),
+        ],
       ),
       body: _loading && chapter == null
           ? const Center(child: CircularProgressIndicator())
