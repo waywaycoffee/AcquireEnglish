@@ -32,22 +32,10 @@ import '../../vocab/data/vocab_goal_store.dart';
 import '../../words/presentation/widgets/atlas/atlas_media_index.dart';
 
 class NewWordSession extends ConsumerStatefulWidget {
-  const NewWordSession({
-    required this.words,
-    this.initialDraft,
-    this.bookId = '',
-    this.draftMode = '',
-    super.key,
-  });
+  const NewWordSession({required this.words, this.initialDraft, super.key});
 
   final List<ReviewSource> words;
   final NewWordSessionDraft? initialDraft;
-
-  /// Syllabus book id for draft isolation when learning from one book.
-  final String bookId;
-
-  /// Method scope (`sequential` / `shuffle`) for draft isolation.
-  final String draftMode;
 
   @override
   ConsumerState<NewWordSession> createState() => _NewWordSessionState();
@@ -70,8 +58,6 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   );
   late final NewWordSessionDraftStore _draftStore = NewWordSessionDraftStore(
     account: ref.read(studyAccountProvider),
-    bookId: widget.bookId,
-    mode: widget.draftMode,
   );
   final Map<String, Future<WordLookupEntry>> lookups = {};
   final Set<String> saved = {};

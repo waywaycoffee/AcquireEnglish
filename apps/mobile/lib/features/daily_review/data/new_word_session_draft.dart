@@ -74,30 +74,12 @@ class NewWordSessionDraft {
 }
 
 class NewWordSessionDraftStore {
-  const NewWordSessionDraftStore({
-    required this.account,
-    this.bookId = '',
-    this.mode = '',
-  });
+  const NewWordSessionDraftStore({required this.account});
 
   final String account;
 
-  /// When set, draft is isolated per syllabus book so switching books cannot
-  /// keep replaying the previous batch (e.g. always starting at ability).
-  final String bookId;
-
-  /// Study method scope (`sequential` / `shuffle` / …) so drafts do not leak
-  /// across 「按顺序背」vs「打乱顺序」.
-  final String mode;
-
-  String get storageKey {
-    final String book = bookId.trim();
-    final String method = mode.trim();
-    final String scope = book.isEmpty
-        ? (method.isEmpty ? account : '$account||$method')
-        : (method.isEmpty ? '$account|$book' : '$account|$book|$method');
-    return 'new-word-session-v1:${sha256.convert(utf8.encode(scope))}';
-  }
+  String get storageKey =>
+      'new-word-session-v1:${sha256.convert(utf8.encode(account))}';
 
   NewWordSessionDraft? load(DateTime now) {
     if (!Hive.isBoxOpen('prefs')) return null;
@@ -113,13 +95,6 @@ class NewWordSessionDraftStore {
       }
       if (draft.updatedAt.isAfter(now.add(const Duration(minutes: 5)))) {
         return null;
-      }
-      final String expectedBook = bookId.trim();
-      if (expectedBook.isNotEmpty) {
-        final String prefix = 'syllabus:$expectedBook:';
-        for (final String key in draft.wordKeys) {
-          if (!key.startsWith(prefix)) return null;
-        }
       }
       return draft;
     } catch (_) {

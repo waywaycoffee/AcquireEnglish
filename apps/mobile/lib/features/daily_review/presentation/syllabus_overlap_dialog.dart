@@ -16,11 +16,9 @@ import 'daily_review_provider.dart';
 /// Session route that **learns new words** from [bookId] (cover-tap flow).
 ///
 /// Due reviews stay on the 复习 tab (`due=1`); book covers open new-learn only.
-/// Pass [shuffle] for 「打乱顺序」 (`shuffle=1`); default is table/ingest order.
-String syllabusBookSessionRoute(String bookId, {bool shuffle = false}) {
+String syllabusBookSessionRoute(String bookId) {
   return '${SGRoute.reviewSession.route}'
-      '?deck=syllabus&book=${Uri.encodeComponent(bookId)}&learn=1'
-      '${shuffle ? '&shuffle=1' : ''}';
+      '?deck=syllabus&book=${Uri.encodeComponent(bookId)}&learn=1';
 }
 
 /// Activate [book] for the unified 背单词 queue and ingest FSRS cards.

@@ -21,7 +21,6 @@ import 'vocab_theme.dart';
 
 enum VocabStudyMethod {
   sequential,
-  shuffle,
   roots,
   scenes,
   chunks,
@@ -31,7 +30,6 @@ enum VocabStudyMethod {
 extension VocabStudyMethodX on VocabStudyMethod {
   String get label => switch (this) {
         VocabStudyMethod.sequential => '按顺序背',
-        VocabStudyMethod.shuffle => '打乱顺序',
         VocabStudyMethod.roots => '词根词缀',
         VocabStudyMethod.scenes => '场景分类',
         VocabStudyMethod.chunks => '语块背诵',
@@ -40,7 +38,6 @@ extension VocabStudyMethodX on VocabStudyMethod {
 
   IconData get icon => switch (this) {
         VocabStudyMethod.sequential => Icons.format_list_numbered_rounded,
-        VocabStudyMethod.shuffle => Icons.shuffle_rounded,
         VocabStudyMethod.roots => Icons.hub_outlined,
         VocabStudyMethod.scenes => Icons.place_outlined,
         VocabStudyMethod.chunks => Icons.chat_bubble_outline_rounded,
@@ -48,7 +45,7 @@ extension VocabStudyMethodX on VocabStudyMethod {
       };
 }
 
-/// 01 今日背单词 — book picker · progress · CTA · study methods.
+/// 01 今日背单词 — book picker · progress · CTA · five methods.
 class VocabTodayTab extends ConsumerWidget {
   const VocabTodayTab({
     required this.selectedMethod,
@@ -268,7 +265,6 @@ class VocabTodayTab extends ConsumerWidget {
                     case VocabStudyMethod.chunks:
                       onOpenList('chunk');
                     case VocabStudyMethod.sequential:
-                    case VocabStudyMethod.shuffle:
                     case VocabStudyMethod.recent:
                       break;
                   }
@@ -385,12 +381,6 @@ class VocabTodayTab extends ConsumerWidget {
       case VocabStudyMethod.sequential:
         if (book != null && book.id.trim().isNotEmpty) {
           await context.push(syllabusBookSessionRoute(book.id));
-        } else {
-          await context.push('${SGRoute.reviewSession.route}?due=1&kind=word');
-        }
-      case VocabStudyMethod.shuffle:
-        if (book != null && book.id.trim().isNotEmpty) {
-          await context.push(syllabusBookSessionRoute(book.id, shuffle: true));
         } else {
           await context.push('${SGRoute.reviewSession.route}?due=1&kind=word');
         }
