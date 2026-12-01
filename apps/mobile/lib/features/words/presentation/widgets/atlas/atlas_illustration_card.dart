@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/presentation/pad/app_design_tokens.dart';
 import 'atlas_media_index.dart';
-import 'atlas_media_urls.dart';
+import 'atlas_media_urls.dart' show kAtlasImageHeaders;
 
 /// Square illustration word card inspired by Word Atlas (词光).
 ///
@@ -67,23 +67,18 @@ class _AtlasIllustrationCardState
     } catch (_) {
       // Widget tests / rare hosts without ProviderScope still render a plate.
     }
-    final String resolved = resolveAtlasImageUrl(
+    _candidates = atlasIllustrationCandidates(
       lemma: widget.word,
       fallback: widget.imageUrl,
       index: index,
     );
-    _candidates = atlasMediaUrlCandidates(resolved);
     _index = 0;
   }
 
   @override
   void initState() {
     super.initState();
-    _candidates = const <String>[];
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      setState(_rebuildCandidates);
-    });
+    _rebuildCandidates();
   }
 
   @override
@@ -102,6 +97,16 @@ class _AtlasIllustrationCardState
 
   @override
   Widget build(BuildContext context) {
+    // Refresh when companion word_atlas* packs finish importing.
+    ref.listen<Map<String, String>>(atlasImageIndexProvider, (
+      Map<String, String>? previous,
+      Map<String, String> next,
+    ) {
+      if (!mounted) return;
+      if (previous == null || previous.length != next.length) {
+        setState(_rebuildCandidates);
+      }
+    });
     final bool hasImg =
         _candidates.isNotEmpty && _index < _candidates.length;
     return Material(

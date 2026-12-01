@@ -2,6 +2,7 @@
 
 import '../../../domain/syllabus_book.dart';
 import '../../syllabus_books_provider.dart';
+import 'atlas_media_urls.dart';
 
 /// Lemma → illustration URL from every downloaded illustrated / Word Atlas book.
 ///
@@ -89,7 +90,22 @@ String lookupAtlasImageInIndex(String lemma, Map<String, String> index) {
   return '';
 }
 
-/// Single entry for 认选拼句扩: own URL → shared lemma index → mirrored path.
+/// Public ECS WebP for a lemma (no local book required). Empty when unusable.
+String atlasPublicImageUrlForLemma(String lemma) {
+  for (final String variant in atlasLemmaVariants(lemma)) {
+    if (RegExp(r'^[a-z][a-z0-9\-]*$').hasMatch(variant)) {
+      return 'https://acquireenglish.curlhairai.com/media/misc/word_atlas/img/$variant.webp';
+    }
+  }
+  final String letters =
+      lemma.trim().toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+  if (letters.length >= 2) {
+    return 'https://acquireenglish.curlhairai.com/media/misc/word_atlas/img/$letters.webp';
+  }
+  return '';
+}
+
+/// Prefer own URL → shared lemma index → public ECS guess.
 String resolveAtlasImageUrl({
   required String lemma,
   String fallback = '',
@@ -102,14 +118,27 @@ String resolveAtlasImageUrl({
   }
   final String hit = lookupAtlasImageInIndex(lemma, index);
   if (hit.isNotEmpty) return hit;
-  final String key = lemma.trim().toLowerCase();
-  if (key.isEmpty) return '';
-  // Last-resort public path used by mirrored Word Atlas assets on ECS.
-  // Image widgets walk CDN mirrors; 404 falls back to typographic plate.
-  if (RegExp(r'^[a-z][a-z0-9\-]*$').hasMatch(key)) {
-    return 'https://acquireenglish.curlhairai.com/media/misc/word_atlas/img/$key.webp';
+  return atlasPublicImageUrlForLemma(lemma);
+}
+
+/// Merge primary + lemma public mirrors so a stale fallback still tries ECS art.
+List<String> atlasIllustrationCandidates({
+  required String lemma,
+  String fallback = '',
+  Map<String, String> index = const <String, String>{},
+}) {
+  final List<String> out = <String>[];
+  void addAll(String raw) {
+    for (final String url in atlasMediaUrlCandidates(raw)) {
+      if (url.isNotEmpty && !out.contains(url)) out.add(url);
+    }
   }
-  return '';
+
+  addAll(
+    resolveAtlasImageUrl(lemma: lemma, fallback: fallback, index: index),
+  );
+  addAll(atlasPublicImageUrlForLemma(lemma));
+  return List<String>.unmodifiable(out);
 }
 
 final atlasImageIndexProvider = Provider<Map<String, String>>((Ref ref) {
