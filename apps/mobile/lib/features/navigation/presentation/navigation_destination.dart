@@ -63,8 +63,6 @@ enum AppNavDestination {
     subtitle: '随时问伴学 + 每天一节课；数字人形象与答疑同表面。',
     icon: Icons.psychology_outlined,
     activeIcon: Icons.psychology_rounded,
-    showInNav: false,
-    showInBottomNav: false,
   ),
   reading(
     route: '/reading',
@@ -203,15 +201,16 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、阅读、背词、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、阅读、背词、伴学、漫剧、绘本、应试、游戏、社区、成长.
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
-  /// 伴学 / 收藏 / 语法: deep link or 我的. Footer 我的 stays outside this list.
+  /// Footer 我的 stays outside this list.
   static const List<AppNavDestination> sidebarRailDestinations =
       <AppNavDestination>[
         home,
         library,
         reading,
         words,
+        aiTutor,
         serialManga,
         tapReading,
         exam,

@@ -14,6 +14,7 @@ void main() {
         '视频',
         '阅读',
         '背词',
+        '伴学',
         '漫剧',
         '绘本',
         '应试',
@@ -46,7 +47,12 @@ void main() {
     );
     expect(AppNavDestination.homeRecommend.showInNav, isFalse);
     expect(AppNavDestination.homeConfig.showInNav, isFalse);
-    expect(AppNavDestination.aiTutor.showInNav, isFalse);
+    expect(AppNavDestination.aiTutor.showInNav, isTrue);
+    expect(
+      AppNavDestination.sidebarRailDestinations
+          .contains(AppNavDestination.aiTutor),
+      isTrue,
+    );
   });
 
   testWidgets('phone icon rail shows primary entries without bottom bar', (

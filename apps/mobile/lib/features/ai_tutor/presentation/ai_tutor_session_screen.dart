@@ -209,7 +209,75 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       await _send('请用中文简要讲解这句，并给一个生活例句。');
     } else if (!_askMode) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
-      if (mounted) await _openGuided(announce: false);
+      if (!mounted) return;
+      // Dynamic opener via ECS tutor (DeepTutor / DeepSeek) — avoids the same
+      // hard-coded greeting every entry when the private tutor is online.
+      await _requestDailyLessonOpener();
+      if (!mounted) return;
+      await _openGuided(announce: false);
+    }
+  }
+
+  /// Ask the cloud companion for a fresh daily-lesson opener (not a template).
+  Future<void> _requestDailyLessonOpener() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final String prompt =
+          '请用中文开场今天的「每天一节课」（素材 ${_focus.materialId} / ${_focus.materialType}）。'
+          '要求：1) 一句个性化寒暄；2) 今天的小目标；3) 一句可跟读英文示范；'
+          '4) 末尾邀请我开口跟读。不要重复千篇一律的固定套话。';
+      final Map<String, dynamic> res = await _loop().askTutor(
+        message: prompt,
+        sessionId: _tutorSessionId ?? '',
+        materialId: _focus.materialId,
+        materialType: _focus.materialType,
+        history: const <Map<String, String>>[],
+        contextExcerpt: _contextExcerpt,
+        contextPassage: _contextPassage.isNotEmpty
+            ? _contextPassage
+            : _contextExcerpt,
+        withTts: _voiceDialogue,
+        tutorVoiceStyle: _tutorVoiceStyle,
+        companionMode: CompanionMode.dailyLesson.apiValue,
+      );
+      if (!mounted) return;
+      final String reply = '${res['reply'] ?? ''}'.trim();
+      final String sid = '${res['session_id'] ?? ''}'.trim();
+      if (sid.isNotEmpty) _tutorSessionId = sid;
+      final String source = '${res['source'] ?? ''}'.trim();
+      if (reply.isEmpty) return;
+      setState(() {
+        if (source == 'deeptutor') {
+          _turns.add(
+            const _ChatTurn(
+              role: 'system',
+              text: '私教引擎已开场 · 可继续语音课或追问',
+            ),
+          );
+        } else if (source == 'fallback' || source.isEmpty) {
+          _turns.add(
+            const _ChatTurn(
+              role: 'system',
+              text: '云端伴学暂未接通，以下为本地开场；登录且服务开通后会换成 AI 生成课',
+            ),
+          );
+        }
+        _turns.add(_ChatTurn(role: 'assistant', text: reply));
+      });
+      if (_voiceDialogue) {
+        unawaited(
+          _playTutorReply(
+            audioBase64: '${res['audio_base64'] ?? ''}',
+            audioUrl: '${res['audio_url'] ?? ''}',
+          ),
+        );
+      }
+      _scrollToEnd();
+    } catch (_) {
+      // Keep the static greeting already shown.
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -415,10 +483,60 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   }
 
   Future<void> _openGuided({bool announce = true}) async {
+    // Guided DH lesson needs a published/generated script. Prefer generating
+    // today's basic lesson first (DeepSeek on ECS), then open with script_id.
+    String? scriptId;
+    try {
+      final Map<String, dynamic> lesson = await _loop().createBasicLesson(
+        materialType: _focus.materialType.isNotEmpty
+            ? _focus.materialType
+            : 'chunk',
+        materialId: _focus.materialId.isNotEmpty
+            ? _focus.materialId
+            : 'daily_lesson',
+        words: _focus.materialType == 'word' && _focus.materialId.isNotEmpty
+            ? <String>[_focus.materialId]
+            : const <String>[],
+        extraContext: _contextPassage.isNotEmpty
+            ? _contextPassage
+            : (_contextExcerpt.isNotEmpty
+                ? _contextExcerpt
+                : _focus.focusLine),
+        forceRegenerate: false,
+        withTts: true,
+        startSession: false,
+      );
+      scriptId = '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
+      if (scriptId.isEmpty) scriptId = null;
+      if (!mounted) return;
+      final bool cached = lesson['cached'] == true;
+      final String source = '${lesson['source'] ?? ''}'.trim();
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'system',
+            text: cached
+                ? '已加载今日伴学课脚本（缓存）'
+                : (source == 'fallback'
+                    ? 'AI 课生成降级为本地脚本 · 可继续语音练'
+                    : '已生成今日伴学课脚本'),
+          ),
+        );
+      });
+    } catch (_) {
+      // Fall through: layer may still resolve a catalog script, or show 暂无脚本.
+    }
+
+    if (!mounted) return;
     await showGuidedLessonLayer(
       context,
-      materialType: _focus.materialType,
-      materialId: _focus.materialId,
+      materialType: _focus.materialType.isNotEmpty
+          ? _focus.materialType
+          : 'chunk',
+      materialId: _focus.materialId.isNotEmpty
+          ? _focus.materialId
+          : 'daily_lesson',
+      scriptId: scriptId,
     );
     if (!mounted) return;
     setState(() {
