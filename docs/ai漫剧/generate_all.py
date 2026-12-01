@@ -550,8 +550,11 @@ def build_chapter(profile, slots, ch, rng, state, ch_num, quota=None):
         ctx = {"s": s, "place": rng.choice(profile["places"]),
                "time": rng.choice(profile["times"]), "prop": rng.choice(profile["props"])}
 
-        pool = sorted(range(len(scenes)), key=lambda x: (s_used[x], rng.random()))
-        si = pool[0]
+        fresh = [x for x in range(len(scenes)) if s_used[x] == 0]
+        if fresh:
+            si = rng.choice(fresh)
+        else:
+            si = min(range(len(scenes)), key=lambda x: (s_used[x], rng.random()))
         s_used[si] += 1
         scene_text = scenes[si].format(**ctx)
         used_keys.add(scene_text)
