@@ -92,11 +92,13 @@
       "examTag": "FCE",
       "genre": "穿越",
       "novel_title": "借来账册",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "007_穿越_借来账册.md"
+      "file": "007_穿越_借来账册.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "gaokao_core",
@@ -118,11 +120,13 @@
       "examTag": "HF1K",
       "genre": "都市",
       "novel_title": "二十四小时地铁",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "009_都市_二十四小时地铁.md"
+      "file": "009_都市_二十四小时地铁.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "highfreq_2000",
@@ -130,11 +134,13 @@
       "examTag": "HF2K",
       "genre": "都市",
       "novel_title": "二十四小时的雨",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "010_都市_二十四小时的雨.md"
+      "file": "010_都市_二十四小时的雨.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "highfreq_3000",
@@ -142,11 +148,13 @@
       "examTag": "HF3K",
       "genre": "都市",
       "novel_title": "三点的人",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "011_都市_三点的人.md"
+      "file": "011_都市_三点的人.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "junior_high_core",
@@ -154,11 +162,13 @@
       "examTag": "JH",
       "genre": "逆袭",
       "novel_title": "重来最后一页",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "012_逆袭_重来最后一页.md"
+      "file": "012_逆袭_重来最后一页.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "ket_core",
@@ -166,11 +176,13 @@
       "examTag": "KET",
       "genre": "穿越",
       "novel_title": "隔世身份",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "013_穿越_隔世身份.md"
+      "file": "013_穿越_隔世身份.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_00785e3e3e4dea29",
@@ -330,11 +342,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "考试前一晚那一年",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "026_重生_考试前一晚那一年.md"
+      "file": "026_重生_考试前一晚那一年.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_2be9ff67c9b62123",
@@ -594,11 +608,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "错过的那一年",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "045_重生_错过的那一年.md"
+      "file": "045_重生_错过的那一年.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_5a8af56e6c252c0d",
@@ -606,11 +622,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "校牌的广播",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "046_校园_校牌的广播.md"
+      "file": "046_校园_校牌的广播.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_5e1a2323de65ffc9",
@@ -618,11 +636,13 @@
       "examTag": "NCE",
       "genre": "都市",
       "novel_title": "夜班第七年",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "047_都市_夜班第七年.md"
+      "file": "047_都市_夜班第七年.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6361912aaf332619",
@@ -630,11 +650,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "第二次之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "048_重生_第二次之后.md"
+      "file": "048_重生_第二次之后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6471c2e329fb6744",
@@ -642,11 +664,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "旧路之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "049_重生_旧路之后.md"
+      "file": "049_重生_旧路之后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_648727b36e3ddea4",
@@ -654,11 +678,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "第二次的雨",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "050_重生_第二次的雨.md"
+      "file": "050_重生_第二次的雨.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_69b7b4e2156bda0e",
@@ -720,11 +746,13 @@
       "examTag": "ZK",
       "genre": "逆袭",
       "novel_title": "第七名最后一页",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 319,
       "min_occurrence": 7,
-      "file": "055_逆袭_第七名最后一页.md"
+      "file": "055_逆袭_第七名最后一页.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6cd5b57c0c199b34",
@@ -732,11 +760,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "回到之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 316,
       "min_occurrence": 7,
-      "file": "056_重生_回到之后.md"
+      "file": "056_重生_回到之后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6e25c1e9c8605fb5",
@@ -744,11 +774,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "考试前一晚以后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "057_重生_考试前一晚以后.md"
+      "file": "057_重生_考试前一晚以后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6e78ff422d9768fd",
@@ -756,11 +788,13 @@
       "examTag": "CET6",
       "genre": "职场",
       "novel_title": "第一课的规则",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "058_职场_第一课的规则.md"
+      "file": "058_职场_第一课的规则.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6e7b2806c090dc47",
@@ -768,11 +802,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "校牌名单",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "059_校园_校牌名单.md"
+      "file": "059_校园_校牌名单.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_6fb2f7d694276fa7",
@@ -780,11 +816,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "同桌之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 315,
       "min_occurrence": 7,
-      "file": "060_校园_同桌之后.md"
+      "file": "060_校园_同桌之后.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_7146829faf66a1d8",
@@ -792,11 +830,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "重来机会",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "061_重生_重来机会.md"
+      "file": "061_重生_重来机会.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_777061c29cf2f4f1",
@@ -804,11 +844,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "校牌之外",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "062_校园_校牌之外.md"
+      "file": "062_校园_校牌之外.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_7fcc8a9fb8450c9f",
@@ -816,11 +858,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "重来时刻",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "063_重生_重来时刻.md"
+      "file": "063_重生_重来时刻.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_808660fdf839ed20",
@@ -884,11 +928,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "十年前的雨",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "068_重生_十年前的雨.md"
+      "file": "068_重生_十年前的雨.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_8f5bbc12e12b1093",
@@ -896,11 +942,13 @@
       "examTag": "OTHER",
       "genre": "职场",
       "novel_title": "试用期三分钟",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "069_职场_试用期三分钟.md"
+      "file": "069_职场_试用期三分钟.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_95736942c66c4d44",
@@ -908,11 +956,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "旧路考试前一晚",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "070_重生_旧路考试前一晚.md"
+      "file": "070_重生_旧路考试前一晚.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_97ac867933839f29",
@@ -920,11 +970,13 @@
       "examTag": "IELTS",
       "genre": "修仙",
       "novel_title": "守药园那一夜",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "071_修仙_守药园那一夜.md"
+      "file": "071_修仙_守药园那一夜.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_98f81e1aa6bff60c",
@@ -932,11 +984,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "错过的的人",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "072_重生_错过的的人.md"
+      "file": "072_重生_错过的的人.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_a16760be93ce59c8",
@@ -944,11 +998,13 @@
       "examTag": "CET4",
       "genre": "商战",
       "novel_title": "合约真相",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "073_商战_合约真相.md"
+      "file": "073_商战_合约真相.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_a6312006bdf55e5e",
@@ -956,11 +1012,13 @@
       "examTag": "NCE",
       "genre": "都市",
       "novel_title": "楼下的雨",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "074_都市_楼下的雨.md"
+      "file": "074_都市_楼下的雨.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_aa4d54ac3db82ee3",
@@ -968,11 +1026,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "错过的之前",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "075_重生_错过的之前.md"
+      "file": "075_重生_错过的之前.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_b1aa8ce2a1543c17",
@@ -1008,11 +1068,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "第二次时刻",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "078_重生_第二次时刻.md"
+      "file": "078_重生_第二次时刻.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_b92ed4b3c879e529",
@@ -1020,11 +1082,13 @@
       "examTag": "ZK",
       "genre": "逆袭",
       "novel_title": "重来之上",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "079_逆袭_重来之上.md"
+      "file": "079_逆袭_重来之上.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_b9ccc960c05564a2",
@@ -1032,11 +1096,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "第二次的人",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "080_重生_第二次的人.md"
+      "file": "080_重生_第二次的人.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_babba8187f01ec64",
@@ -1044,11 +1110,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "那一天机会",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "081_重生_那一天机会.md"
+      "file": "081_重生_那一天机会.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_bb04e5b50860c68c",
@@ -1056,11 +1124,13 @@
       "examTag": "ZK",
       "genre": "逆袭",
       "novel_title": "最后一页之外",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "082_逆袭_最后一页之外.md"
+      "file": "082_逆袭_最后一页之外.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_bbd5e897c52b6f51",
@@ -1068,11 +1138,13 @@
       "examTag": "TEM4",
       "genre": "商战",
       "novel_title": "交货的人",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 57,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "083_商战_交货的人.md"
+      "file": "083_商战_交货的人.md",
+      "level": "C1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_c2cd4459680ba51c",
@@ -1080,11 +1152,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "醒来考试前一晚",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "084_重生_醒来考试前一晚.md"
+      "file": "084_重生_醒来考试前一晚.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_c81ba8de52eeada6",
@@ -1092,11 +1166,13 @@
       "examTag": "FCE",
       "genre": "修仙",
       "novel_title": "灵田之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "085_修仙_灵田之后.md"
+      "file": "085_修仙_灵田之后.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_c8c0651ffb19f364",
@@ -1118,11 +1194,13 @@
       "examTag": "GK",
       "genre": "重生",
       "novel_title": "重来选择",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "087_重生_重来选择.md"
+      "file": "087_重生_重来选择.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_d1945cdd2b446471",
@@ -1186,11 +1264,13 @@
       "examTag": "GK",
       "genre": "悬疑",
       "novel_title": "第七考场那天",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "092_悬疑_第七考场那天.md"
+      "file": "092_悬疑_第七考场那天.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_e1adabb317a89eb4",
@@ -1198,11 +1278,13 @@
       "examTag": "GK",
       "genre": "悬疑",
       "novel_title": "第二遍铃三分钟",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 333,
       "min_occurrence": 7,
-      "file": "093_悬疑_第二遍铃三分钟.md"
+      "file": "093_悬疑_第二遍铃三分钟.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_e267bdea41cd68ca",
@@ -1210,11 +1292,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "失物招领角那天",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "094_校园_失物招领角那天.md"
+      "file": "094_校园_失物招领角那天.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_e27ba52985cc4e85",
@@ -1222,11 +1306,13 @@
       "examTag": "GK",
       "genre": "悬疑",
       "novel_title": "失格之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "095_悬疑_失格之后.md"
+      "file": "095_悬疑_失格之后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_e5c2d3561a7ca18b",
@@ -1234,11 +1320,13 @@
       "examTag": "ZK",
       "genre": "逆袭",
       "novel_title": "错题本最后一页",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "096_逆袭_错题本最后一页.md"
+      "file": "096_逆袭_错题本最后一页.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_ea5d764741ffe141",
@@ -1246,11 +1334,13 @@
       "examTag": "GK",
       "genre": "悬疑",
       "novel_title": "十三号之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "097_悬疑_十三号之后.md"
+      "file": "097_悬疑_十三号之后.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_eaab2c53b4849aef",
@@ -1258,11 +1348,13 @@
       "examTag": "GK",
       "genre": "悬疑",
       "novel_title": "失格那天",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "098_悬疑_失格那天.md"
+      "file": "098_悬疑_失格那天.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_eb1e5edad8516367",
@@ -1270,11 +1362,13 @@
       "examTag": "GK",
       "genre": "末世",
       "novel_title": "静默守夜",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "099_末世_静默守夜.md"
+      "file": "099_末世_静默守夜.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_ecb878e475af979a",
@@ -1324,11 +1418,13 @@
       "examTag": "GMAT",
       "genre": "商战",
       "novel_title": "合约之前",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 57,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "103_商战_合约之前.md"
+      "file": "103_商战_合约之前.md",
+      "level": "C1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_f474b04796a907ac",
@@ -1336,11 +1432,13 @@
       "examTag": "GK",
       "genre": "末世",
       "novel_title": "停课通行证",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "104_末世_停课通行证.md"
+      "file": "104_末世_停课通行证.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_f8dd323ffbc01510",
@@ -1348,11 +1446,13 @@
       "examTag": "NCE-YLE",
       "genre": "校园",
       "novel_title": "操场之后",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "105_校园_操场之后.md"
+      "file": "105_校园_操场之后.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_f9048dcd25f6ec27",
@@ -1360,11 +1460,13 @@
       "examTag": "GK",
       "genre": "末世",
       "novel_title": "长夜余温",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "106_末世_长夜余温.md"
+      "file": "106_末世_长夜余温.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "lilinji_ffdef78f3b9f2ec1",
@@ -1372,11 +1474,13 @@
       "examTag": "GK",
       "genre": "末世",
       "novel_title": "北门名单",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "107_末世_北门名单.md"
+      "file": "107_末世_北门名单.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "nce1_band",
@@ -1384,11 +1488,13 @@
       "examTag": "NCE1",
       "genre": "都市",
       "novel_title": "夜班天桥",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "108_都市_夜班天桥.md"
+      "file": "108_都市_夜班天桥.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "nce2_band",
@@ -1396,11 +1502,13 @@
       "examTag": "NCE2",
       "genre": "都市",
       "novel_title": "凌晨天桥",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "109_都市_凌晨天桥.md"
+      "file": "109_都市_凌晨天桥.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "nce3_band",
@@ -1408,11 +1516,13 @@
       "examTag": "NCE3",
       "genre": "都市",
       "novel_title": "最后一班第七年",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "110_都市_最后一班第七年.md"
+      "file": "110_都市_最后一班第七年.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "nce4_band",
@@ -1420,11 +1530,13 @@
       "examTag": "NCE4",
       "genre": "都市",
       "novel_title": "便利店三点",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 45,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "111_都市_便利店三点.md"
+      "file": "111_都市_便利店三点.md",
+      "level": "B2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "pep3_start_band",
@@ -1488,11 +1600,13 @@
       "examTag": "ATLAS-A1",
       "genre": "豪门",
       "novel_title": "老宅那一夜",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 11,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "116_豪门_老宅那一夜.md"
+      "file": "116_豪门_老宅那一夜.md",
+      "level": "A1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "word_atlas_a2",
@@ -1500,11 +1614,13 @@
       "examTag": "ATLAS-A2",
       "genre": "豪门",
       "novel_title": "股权之外",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 22,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "117_豪门_股权之外.md"
+      "file": "117_豪门_股权之外.md",
+      "level": "A2",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "word_atlas_b1",
@@ -1512,11 +1628,13 @@
       "examTag": "ATLAS-B1",
       "genre": "豪门",
       "novel_title": "第三顺位之上",
-      "chapters": 6,
-      "core_words": 40,
+      "chapters": 8,
+      "core_words": 34,
       "total_occurrences": 310,
       "min_occurrence": 7,
-      "file": "118_豪门_第三顺位之上.md"
+      "file": "118_豪门_第三顺位之上.md",
+      "level": "B1",
+      "cross_chapter_min": 7
     },
     {
       "book_id": "word_atlas_b2",

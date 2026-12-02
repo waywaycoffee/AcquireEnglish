@@ -24,7 +24,7 @@ BAD_EMPTY = re.compile(r"【\s*】")
 BAD_DOUBLE = re.compile(r"】\s*【")
 
 CH_SPLIT = re.compile(r"^## \d+章(?:[ \t]+.*)?$", re.M)
-ROW = re.compile(r"^\| ([a-z][a-z' -]*) \| ([^|]*) \| 第(\d+)章 \| (\d+) \|$")
+ROW = re.compile(r"^\| ([a-z][a-z' -]*) \| ([^|]*) \| 第(\d+)章 \| (\d+) \|$", re.M)
 
 
 def main():
