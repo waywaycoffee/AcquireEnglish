@@ -252,11 +252,19 @@ class VideoHomeCategoriesView extends ConsumerWidget {
               color: AppDesignTokens.textSecondary,
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           _BrowseFreelySection(
             onBilibili: () => onOpenChannel?.call('bilibili'),
             onYoutube: () => onOpenChannel?.call('youtube'),
             onDrama: () => onOpenChannel?.call('drama'),
+            onEnglish: () => onOpenChannel?.call('english'),
+            onDubbing: () {
+              if (onOpenFunDub != null) {
+                onOpenFunDub!();
+              } else {
+                onOpenChannel?.call('dubbing');
+              }
+            },
             onOpenFunDub: onOpenFunDub,
             onOpenVip: onOpenVip,
           ),
@@ -403,12 +411,14 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// 「随便逛」— B站 / YouTube / 美剧 entry tiles (does not replace 精选 rails).
+/// 配音 / 磨耳朵置顶；下方 5 栏可切换（B站 / 油管 / 美剧 / 全英 / 配音）。
 class _BrowseFreelySection extends StatelessWidget {
   const _BrowseFreelySection({
     required this.onBilibili,
     required this.onYoutube,
     required this.onDrama,
+    required this.onEnglish,
+    required this.onDubbing,
     this.onOpenFunDub,
     this.onOpenVip,
   });
@@ -416,6 +426,8 @@ class _BrowseFreelySection extends StatelessWidget {
   final VoidCallback onBilibili;
   final VoidCallback onYoutube;
   final VoidCallback onDrama;
+  final VoidCallback onEnglish;
+  final VoidCallback onDubbing;
   final VoidCallback? onOpenFunDub;
   final VoidCallback? onOpenVip;
 
@@ -424,8 +436,43 @@ class _BrowseFreelySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (onOpenFunDub != null || onOpenVip != null) ...<Widget>[
+          Row(
+            children: <Widget>[
+              if (onOpenFunDub != null)
+                Expanded(
+                  child: _FeatureEntryCard(
+                    title: '趣配音',
+                    subtitle: '1–3 分钟跟读',
+                    icon: Icons.mic_none_rounded,
+                    iconBg: AppDesignTokens.skyLight,
+                    iconColor: AppDesignTokens.primaryBlueDark,
+                    onTap: onOpenFunDub!,
+                    compact: true,
+                  ),
+                ),
+              if (onOpenFunDub != null && onOpenVip != null)
+                const SizedBox(width: 10),
+              if (onOpenVip != null)
+                Expanded(
+                  child: _FeatureEntryCard(
+                    key: const ValueKey<String>('video-home-vip-entry'),
+                    title: '磨耳朵',
+                    subtitle: '循环精听 · VIP',
+                    icon: Icons.headphones_rounded,
+                    iconBg: AppDesignTokens.navAccent.withValues(alpha: 0.18),
+                    iconColor: AppDesignTokens.navAccent,
+                    badge: 'VIP',
+                    onTap: onOpenVip!,
+                    compact: true,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+        ],
         Text(
-          '随便逛',
+          '频道',
           style: TextStyle(
             color: AppDesignTokens.textPrimary,
             fontWeight: FontWeight.w900,
@@ -434,66 +481,74 @@ class _BrowseFreelySection extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '不影响精选片库，打开即可浏览',
+          '点栏目切换浏览，不影响精选推荐',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontWeight: FontWeight.w600,
             fontSize: 12,
           ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: _BrowseTile(
-                label: 'B站',
-                icon: Icons.play_circle_filled_rounded,
-                onTap: onBilibili,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _BrowseTile(
-                label: 'YouTube',
-                icon: Icons.play_circle_outline_rounded,
-                onTap: onYoutube,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _BrowseTile(
-                label: '美剧',
-                icon: Icons.tv_rounded,
-                onTap: onDrama,
-              ),
-            ),
+        const SizedBox(height: 10),
+        _ChannelSwitchBar(
+          tabs: <(String, VoidCallback)>[
+            ('B站', onBilibili),
+            ('油管', onYoutube),
+            ('美剧', onDrama),
+            ('全英', onEnglish),
+            ('配音', onDubbing),
           ],
         ),
-        if (onOpenFunDub != null) ...<Widget>[
-          const SizedBox(height: 12),
-          _FeatureEntryCard(
-            title: '趣配音',
-            subtitle: '1–3 分钟片段跟读 · 完成可分享朋友圈',
-            icon: Icons.mic_none_rounded,
-            iconBg: AppDesignTokens.skyLight,
-            iconColor: AppDesignTokens.primaryBlueDark,
-            onTap: onOpenFunDub!,
-          ),
-        ],
-        if (onOpenVip != null) ...<Widget>[
-          const SizedBox(height: 10),
-          _FeatureEntryCard(
-            key: const ValueKey<String>('video-home-vip-entry'),
-            title: 'VIP 磨耳朵',
-            subtitle: '循环精听 · 后台播放 · 每日更新',
-            icon: Icons.headphones_rounded,
-            iconBg: AppDesignTokens.navAccent.withValues(alpha: 0.18),
-            iconColor: AppDesignTokens.navAccent,
-            badge: 'VIP',
-            onTap: onOpenVip!,
-          ),
-        ],
       ],
+    );
+  }
+}
+
+class _ChannelSwitchBar extends StatelessWidget {
+  const _ChannelSwitchBar({required this.tabs});
+
+  final List<(String, VoidCallback)> tabs;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: Row(
+          children: <Widget>[
+            for (int i = 0; i < tabs.length; i++) ...<Widget>[
+              if (i > 0) const SizedBox(width: 2),
+              Expanded(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: tabs[i].$2,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Text(
+                        tabs[i].$1,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -507,6 +562,7 @@ class _FeatureEntryCard extends StatelessWidget {
     required this.iconColor,
     required this.onTap,
     this.badge,
+    this.compact = false,
     super.key,
   });
 
@@ -517,9 +573,12 @@ class _FeatureEntryCard extends StatelessWidget {
   final Color iconColor;
   final VoidCallback onTap;
   final String? badge;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
+    final double iconBox = compact ? 40 : 48;
+    final double iconSize = compact ? 22 : 26;
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(16),
@@ -528,7 +587,10 @@ class _FeatureEntryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 12 : 14,
+            vertical: compact ? 12 : 14,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -545,12 +607,12 @@ class _FeatureEntryCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Icon(icon, color: iconColor, size: 26),
+                  width: iconBox,
+                  height: iconBox,
+                  child: Icon(icon, color: iconColor, size: iconSize),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,8 +622,8 @@ class _FeatureEntryCard extends StatelessWidget {
                         if (badge != null) ...<Widget>[
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
+                              horizontal: 6,
+                              vertical: 2,
                             ),
                             decoration: BoxDecoration(
                               color: AppDesignTokens.navAccent,
@@ -571,88 +633,40 @@ class _FeatureEntryCard extends StatelessWidget {
                               badge!,
                               style: TextStyle(
                                 color: AppDesignTokens.onAccent,
-                                fontSize: 11,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 6),
                         ],
                         Flexible(
                           child: Text(
                             title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
-                              fontSize: 16,
+                              fontSize: compact ? 15 : 16,
                               color: AppDesignTokens.textPrimary,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      maxLines: 2,
+                      maxLines: compact ? 1 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        height: 1.35,
+                        height: 1.3,
                         color: AppDesignTokens.textSecondary,
                       ),
                     ),
                   ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: AppDesignTokens.navAccent,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BrowseTile extends StatelessWidget {
-  const _BrowseTile({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color fill = Color.alphaBlend(
-      AppDesignTokens.navAccent.withValues(alpha: 0.22),
-      AppDesignTokens.appWhite,
-    );
-    return Material(
-      color: fill,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: SizedBox(
-          height: 78,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, size: 28, color: AppDesignTokens.navAccent),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
                 ),
               ),
             ],

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 
-/// Video-library shelves. Channel catalogs are the three visible tabs.
+/// Video-library shelves. Five visible channel tabs (no overflow menu).
 enum LibraryShelfTab { bilibili, englishBrowse, drama, youtube, dubbing }
 
-/// B站 / 油管 / 美剧. 全英可逛 and 配音 stay in the overflow menu.
+/// B站 / 油管 / 美剧 / 全英 / 配音 — all switchable on one bar.
 class VideoChannelTabs extends StatelessWidget {
   const VideoChannelTabs({
     required this.selected,
@@ -25,17 +25,23 @@ class VideoChannelTabs extends StatelessWidget {
         (LibraryShelfTab.bilibili, 'B站'),
         (LibraryShelfTab.youtube, '油管'),
         (LibraryShelfTab.drama, '美剧'),
+        (LibraryShelfTab.englishBrowse, '全英'),
+        (LibraryShelfTab.dubbing, '配音'),
       ];
 
-  bool get _extraSelected =>
-      selected == LibraryShelfTab.englishBrowse ||
-      selected == LibraryShelfTab.dubbing;
+  List<(LibraryShelfTab, String)> get _visibleChannels {
+    if (showDubbing) return channels;
+    return channels
+        .where(((LibraryShelfTab, String) e) => e.$1 != LibraryShelfTab.dubbing)
+        .toList(growable: false);
+  }
 
   @override
   Widget build(BuildContext context) {
     final Color accent = AppDesignTokens.isDark
         ? AppDesignTokens.brandGreen
         : AppDesignTokens.brandGreenDark;
+    final List<(LibraryShelfTab, String)> tabs = _visibleChannels;
     return Material(
       color: AppDesignTokens.softWhite,
       child: DecoratedBox(
@@ -46,7 +52,7 @@ class VideoChannelTabs extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            for (final (LibraryShelfTab tab, String label) in channels)
+            for (final (LibraryShelfTab tab, String label) in tabs)
               Expanded(
                 child: _ChannelTabButton(
                   key: ValueKey<String>('video-channel-tab-${tab.name}'),
@@ -65,45 +71,7 @@ class VideoChannelTabs extends StatelessWidget {
                   color: AppDesignTokens.textSecondary,
                 ),
               ),
-            PopupMenuButton<LibraryShelfTab>(
-              tooltip: '更多',
-              color: AppDesignTokens.appWhite,
-              icon: Icon(
-                Icons.more_horiz_rounded,
-                color: _extraSelected ? accent : AppDesignTokens.textSecondary,
-              ),
-              onSelected: onSelected,
-              itemBuilder: (BuildContext context) {
-                return <PopupMenuEntry<LibraryShelfTab>>[
-                  _extraItem(
-                    LibraryShelfTab.englishBrowse,
-                    '全英可逛',
-                    accent,
-                  ),
-                  if (showDubbing)
-                    _extraItem(LibraryShelfTab.dubbing, '趣配音', accent),
-                ];
-              },
-            ),
           ],
-        ),
-      ),
-    );
-  }
-
-  PopupMenuItem<LibraryShelfTab> _extraItem(
-    LibraryShelfTab tab,
-    String label,
-    Color accent,
-  ) {
-    final bool on = selected == tab;
-    return PopupMenuItem<LibraryShelfTab>(
-      value: tab,
-      child: Text(
-        label,
-        style: TextStyle(
-          color: on ? accent : AppDesignTokens.textPrimary,
-          fontWeight: on ? FontWeight.w800 : FontWeight.w600,
         ),
       ),
     );
@@ -141,7 +109,7 @@ class _ChannelTabButton extends StatelessWidget {
                 color: selected
                     ? AppDesignTokens.textPrimary
                     : AppDesignTokens.textSecondary,
-                fontSize: 15,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
               ),
             ),
@@ -149,7 +117,7 @@ class _ChannelTabButton extends StatelessWidget {
             AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               height: 3,
-              width: selected ? 28 : 0,
+              width: selected ? 22 : 0,
               decoration: BoxDecoration(
                 color: accent,
                 borderRadius: BorderRadius.circular(99),

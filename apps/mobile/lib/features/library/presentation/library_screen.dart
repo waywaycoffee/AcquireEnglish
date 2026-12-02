@@ -1732,13 +1732,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   : () => context.push(LocalFilesHubScreen.route),
               onOpenVip: () => context.push('/ear-grind'),
               onOpenChannel: (String id) {
-                if (id == 'youtube') {
-                  _pushYoutubeBrowse();
-                } else if (id == 'drama') {
-                  _pushDramaHub();
-                } else {
-                  _pushEnglishBrowse();
+                final LibraryShelfTab? tab = switch (id) {
+                  'youtube' => LibraryShelfTab.youtube,
+                  'drama' => LibraryShelfTab.drama,
+                  'english' => LibraryShelfTab.englishBrowse,
+                  'dubbing' => LibraryShelfTab.dubbing,
+                  'bilibili' => LibraryShelfTab.bilibili,
+                  _ => null,
+                };
+                if (tab == null) return;
+                if (tab == LibraryShelfTab.dubbing && widget.selectForStudy) {
+                  return;
                 }
+                setState(() {
+                  showVideoHome = false;
+                  shelfTab = tab;
+                });
               },
               onOpenFunDub: widget.selectForStudy ? null : _pushDubClipHub,
             )
