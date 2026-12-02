@@ -1199,6 +1199,8 @@ StatefulShellRoute _primaryRailShell() {
                       LibraryShelfTab.englishBrowse,
                     'youtube' || 'yt' => LibraryShelfTab.youtube,
                     'dub' || 'dubbing' || 'shadowing' => LibraryShelfTab.dubbing,
+                    'ear' || 'ear-grind' || 'earGrind' || 'grind' =>
+                      LibraryShelfTab.earGrind,
                     _ => LibraryShelfTab.bilibili,
                   },
                   initialCourseId: state.uri.queryParameters['courseId'],

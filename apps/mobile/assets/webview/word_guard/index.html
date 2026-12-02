@@ -684,6 +684,8 @@ window.__omGame = {
 
 /** Flutter bridge */
 window.AcquireWordGuard = {
+  pause() { if (phase === 'playing') phase = 'paused'; },
+  resume() { if (phase === 'paused') phase = 'playing'; },
   enableHost() {
     hostDriven = true;
     restart();

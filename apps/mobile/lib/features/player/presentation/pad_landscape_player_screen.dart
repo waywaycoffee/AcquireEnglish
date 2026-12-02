@@ -68,6 +68,7 @@ import 'player_ecs_stream.dart';
 import 'player_media_source.dart';
 import 'player_mock_state.dart';
 import 'player_native_subtitles.dart';
+import 'study_playback_coordinator.dart';
 import 'player_subtitle_loader.dart';
 import 'player_system_media_controls.dart';
 import 'player_video_init.dart';
@@ -356,6 +357,10 @@ class PadLandscapePlayerScreenState
 
   @override
   void dispose() {
+    final Player? live = _videoPlayer;
+    if (live != null) {
+      unawaited(live.pause());
+    }
     _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
     _aiSubtitleCancellationToken?.cancel();
@@ -1367,6 +1372,7 @@ class PadLandscapePlayerScreenState
     // Own the player before opening media so leaving during initialization
     // also releases its decoder and native video output.
     _videoPlayer = player;
+    StudyPlaybackCoordinator.claim(player);
     final int initialPositionMs = state.positionMs;
 
     try {
@@ -2542,6 +2548,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
 
     final Player player = _videoPlayer!;
     _videoPlayer = null;
+    StudyPlaybackCoordinator.release(player);
     _videoController = null;
     _videoIsPlaying = false;
     _videoDisposal = () async {

@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../router/rail_branch_stack.dart';
+
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -85,6 +87,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   bool _arenaReady = false;
   bool _useWebArena = true;
   bool _hostEnabled = false;
+  bool _branchActive = true;
   int _arenaWave = 1;
   int _arenaKills = 0;
 
@@ -128,9 +131,32 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool active = RailBranchActive.of(context);
+    if (_branchActive && !active) {
+      unawaited(_runArenaLifecycle('pause()'));
+      try {
+        unawaited(ref.read(wordPronunciationServiceProvider).stop());
+      } catch (_) {}
+    } else if (!_branchActive && active) {
+      unawaited(_runArenaLifecycle('resume()'));
+    }
+    _branchActive = active;
+  }
+
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    try {
+      unawaited(ref.read(wordPronunciationServiceProvider).stop());
+    } catch (_) {}
     unawaited(_runArenaLifecycle('dispose()'));
+    final WebViewController? c = _arenaController;
+    _arenaController = null;
+    if (c != null) {
+      unawaited(c.loadRequest(Uri.parse('about:blank')));
+    }
     super.dispose();
   }
 

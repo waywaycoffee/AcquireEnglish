@@ -23,6 +23,7 @@ import '../../import_course/data/netdisk_drama_reservation.dart';
 import '../../import_course/data/netdisk_local_download.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../../drama/presentation/drama_hub_screen.dart';
+import '../../ear_grind/presentation/ear_grind_hub_screen.dart';
 import '../domain/episode_local_ready.dart';
 import '../../membership/domain/content_access.dart';
 import '../../membership/domain/module_access.dart';
@@ -40,6 +41,8 @@ import '../../player/presentation/manual_subtitle_guard.dart';
 import '../../player/presentation/player_course_lookup.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../../player/presentation/player_subtitle_loader.dart';
+import '../../player/presentation/study_playback_coordinator.dart';
+import '../../ear_grind/data/ear_grind_controller.dart';
 import '../../player/presentation/transcript_reader_session.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
@@ -747,6 +750,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               case LibraryShelfTab.bilibili:
                 return !isDrama && !isYoutube;
               case LibraryShelfTab.englishBrowse:
+              case LibraryShelfTab.earGrind:
               case LibraryShelfTab.dubbing:
                 return false;
             }
@@ -792,7 +796,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 LibraryShelfTab.englishBrowse => '全英可逛',
                 LibraryShelfTab.drama => '美剧',
                 LibraryShelfTab.youtube => '油管',
-                LibraryShelfTab.dubbing => '趣配音',
+                LibraryShelfTab.dubbing => '配音',
+                LibraryShelfTab.earGrind => '磨耳朵',
               },
         subtitle: showImport
             ? '影视库'
@@ -808,7 +813,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             : showDetail || !roomyTopBar
             ? null
             : switch (shelfTab) {
-                LibraryShelfTab.bilibili => 'B 站 / 本地短片 · 搜索或导入练耳朵',
+                LibraryShelfTab.bilibili => '视频频道页 · 精选栏目',
+                LibraryShelfTab.earGrind => '循环精听 · 后台播放 · 片库开听',
                 LibraryShelfTab.englishBrowse =>
                   '点开在线试看 · 喜欢再下载预约 · 记录在「播放记录/我的学习」',
                 LibraryShelfTab.drama => '精选片单 · 预约下载后空闲拉取',
@@ -1730,14 +1736,23 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               onOpenFiles: widget.selectForStudy
                   ? null
                   : () => context.push(LocalFilesHubScreen.route),
-              onOpenVip: () => context.push('/ear-grind'),
               onOpenChannel: (String id) {
+                if (id == 'bilibili') {
+                  // B站页签 = 视频频道页（精选），不再进旧 B站货架。
+                  setState(() {
+                    showVideoHome = true;
+                    shelfTab = LibraryShelfTab.bilibili;
+                    showDetail = false;
+                    showImport = false;
+                  });
+                  return;
+                }
                 final LibraryShelfTab? tab = switch (id) {
                   'youtube' => LibraryShelfTab.youtube,
                   'drama' => LibraryShelfTab.drama,
                   'english' => LibraryShelfTab.englishBrowse,
                   'dubbing' => LibraryShelfTab.dubbing,
-                  'bilibili' => LibraryShelfTab.bilibili,
+                  'ear' || 'ear-grind' || 'earGrind' => LibraryShelfTab.earGrind,
                   _ => null,
                 };
                 if (tab == null) return;
@@ -1749,7 +1764,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   shelfTab = tab;
                 });
               },
-              onOpenFunDub: widget.selectForStudy ? null : _pushDubClipHub,
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1757,6 +1771,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 VideoChannelTabs(
                   selected: shelfTab,
                   onSelected: (LibraryShelfTab tab) {
+                    if (tab == LibraryShelfTab.bilibili) {
+                      setState(() {
+                        shelfTab = tab;
+                        showVideoHome = true;
+                        showDetail = false;
+                        showImport = false;
+                      });
+                      return;
+                    }
                     setState(() => showVideoHome = false);
                     _selectShelf(tab);
                   },
@@ -1799,6 +1822,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           onSelectVideo: _selectRemoteVideo,
                           isInTodayPlan: _isWatchUrlInTodayPlan,
                         )
+                      : shelfTab == LibraryShelfTab.earGrind
+                      ? const EarGrindHubScreen(embedded: true)
                       : shelfTab == LibraryShelfTab.dubbing
                       ? const DubClipHub()
                       : LayoutBuilder(
@@ -2491,6 +2516,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           const SnackBar(content: Text('美剧默认竖屏播放，需要时可横屏或预约下载')),
         );
       }
+      await StudyPlaybackCoordinator.stopActive();
+      try {
+        await ref.read(earGrindProvider.notifier).stopAndClose();
+      } catch (_) {}
       await context.pushNamed<void>(
         SGRoute.player.name,
         pathParameters: <String, String>{'episodeId': item.id},

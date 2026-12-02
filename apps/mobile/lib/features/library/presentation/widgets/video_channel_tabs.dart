@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 
 /// Video-library shelves. Five visible channel tabs (no overflow menu).
-enum LibraryShelfTab { bilibili, englishBrowse, drama, youtube, dubbing }
+enum LibraryShelfTab { bilibili, englishBrowse, drama, youtube, dubbing, earGrind }
 
-/// B站 / 油管 / 美剧 / 全英 / 配音 — all switchable on one bar.
+/// B站 / 油管 / 美剧 / 全英 / 配音 / 磨耳朵 — all switchable on one bar.
 class VideoChannelTabs extends StatelessWidget {
   const VideoChannelTabs({
     required this.selected,
@@ -27,6 +27,7 @@ class VideoChannelTabs extends StatelessWidget {
         (LibraryShelfTab.drama, '美剧'),
         (LibraryShelfTab.englishBrowse, '全英'),
         (LibraryShelfTab.dubbing, '配音'),
+        (LibraryShelfTab.earGrind, '磨耳朵'),
       ];
 
   List<(LibraryShelfTab, String)> get _visibleChannels {

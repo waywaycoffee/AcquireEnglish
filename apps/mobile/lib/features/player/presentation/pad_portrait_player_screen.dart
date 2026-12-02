@@ -1,4 +1,5 @@
 import '../../ear_grind/data/ear_grind_controller.dart';
+import 'study_playback_coordinator.dart';
 import '../../ear_grind/data/ear_grind_foreground.dart';
 import '../../daily_path/presentation/today_path_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
@@ -603,6 +604,13 @@ class PadPortraitPlayerScreenState
       ref.read(companionMediaHostRegistryProvider).clearVideo();
     } catch (_) {}
     ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
+    final Player? live = _videoPlayer;
+    if (live != null) {
+      unawaited(live.pause());
+    }
+    try {
+      unawaited(ref.read(earGrindProvider.notifier).stopAndClose());
+    } catch (_) {}
     _playhead.dispose();
     SubtitleCompletionScheduler.instance.setPlayerActive(false);
     _aiSubtitleCancellationToken?.cancel();
@@ -1828,6 +1836,7 @@ class PadPortraitPlayerScreenState
     // Own the player before opening media so leaving during initialization
     // also releases its decoder and native video output.
     _videoPlayer = player;
+    StudyPlaybackCoordinator.claim(player);
     final int initialPositionMs = state.positionMs;
 
     try {
@@ -3166,9 +3175,16 @@ class PadPortraitPlayerScreenState
 
     final Player player = _videoPlayer!;
     _videoPlayer = null;
+    StudyPlaybackCoordinator.release(player);
     _videoController = null;
     _videoIsPlaying = false;
     _videoDisposal = () async {
+      try {
+        await player.pause();
+      } catch (_) {}
+      try {
+        await player.stop();
+      } catch (_) {}
       try {
         await player.dispose();
       } catch (_) {

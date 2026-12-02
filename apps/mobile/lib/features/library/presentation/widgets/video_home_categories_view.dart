@@ -196,9 +196,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     required this.onMore,
     this.onSearch,
     this.onOpenFiles,
-    this.onOpenVip,
     this.onOpenChannel,
-    this.onOpenFunDub,
     super.key,
   });
 
@@ -207,11 +205,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   final ValueChanged<VideoHomeCategory> onMore;
   final VoidCallback? onSearch;
   final VoidCallback? onOpenFiles;
-  final VoidCallback? onOpenVip;
   final ValueChanged<String>? onOpenChannel;
-
-  /// 趣配音 · DubClip hub.
-  final VoidCallback? onOpenFunDub;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -258,15 +252,8 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             onYoutube: () => onOpenChannel?.call('youtube'),
             onDrama: () => onOpenChannel?.call('drama'),
             onEnglish: () => onOpenChannel?.call('english'),
-            onDubbing: () {
-              if (onOpenFunDub != null) {
-                onOpenFunDub!();
-              } else {
-                onOpenChannel?.call('dubbing');
-              }
-            },
-            onOpenFunDub: onOpenFunDub,
-            onOpenVip: onOpenVip,
+            onDubbing: () => onOpenChannel?.call('dubbing'),
+            onEarGrind: () => onOpenChannel?.call('ear'),
           ),
           if (feed.isEmpty) ...<Widget>[
             const SizedBox(height: 18),
@@ -411,7 +398,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// 配音 / 磨耳朵置顶；下方 5 栏可切换（B站 / 油管 / 美剧 / 全英 / 配音）。
+/// 分栏：B站(=频道页) / 油管 / 美剧 / 全英 / 配音 / 磨耳朵。上方趣配音·磨耳朵入口已撤。
 class _BrowseFreelySection extends StatelessWidget {
   const _BrowseFreelySection({
     required this.onBilibili,
@@ -419,8 +406,7 @@ class _BrowseFreelySection extends StatelessWidget {
     required this.onDrama,
     required this.onEnglish,
     required this.onDubbing,
-    this.onOpenFunDub,
-    this.onOpenVip,
+    required this.onEarGrind,
   });
 
   final VoidCallback onBilibili;
@@ -428,49 +414,13 @@ class _BrowseFreelySection extends StatelessWidget {
   final VoidCallback onDrama;
   final VoidCallback onEnglish;
   final VoidCallback onDubbing;
-  final VoidCallback? onOpenFunDub;
-  final VoidCallback? onOpenVip;
+  final VoidCallback onEarGrind;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        if (onOpenFunDub != null || onOpenVip != null) ...<Widget>[
-          Row(
-            children: <Widget>[
-              if (onOpenFunDub != null)
-                Expanded(
-                  child: _FeatureEntryCard(
-                    title: '趣配音',
-                    subtitle: '1–3 分钟跟读',
-                    icon: Icons.mic_none_rounded,
-                    iconBg: AppDesignTokens.skyLight,
-                    iconColor: AppDesignTokens.primaryBlueDark,
-                    onTap: onOpenFunDub!,
-                    compact: true,
-                  ),
-                ),
-              if (onOpenFunDub != null && onOpenVip != null)
-                const SizedBox(width: 10),
-              if (onOpenVip != null)
-                Expanded(
-                  child: _FeatureEntryCard(
-                    key: const ValueKey<String>('video-home-vip-entry'),
-                    title: '磨耳朵',
-                    subtitle: '循环精听 · VIP',
-                    icon: Icons.headphones_rounded,
-                    iconBg: AppDesignTokens.navAccent.withValues(alpha: 0.18),
-                    iconColor: AppDesignTokens.navAccent,
-                    badge: 'VIP',
-                    onTap: onOpenVip!,
-                    compact: true,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-        ],
         Text(
           '频道',
           style: TextStyle(
@@ -481,7 +431,7 @@ class _BrowseFreelySection extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '点栏目切换浏览，不影响精选推荐',
+          'B站为精选频道页；其余栏目可切换浏览',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontWeight: FontWeight.w600,
@@ -496,12 +446,14 @@ class _BrowseFreelySection extends StatelessWidget {
             ('美剧', onDrama),
             ('全英', onEnglish),
             ('配音', onDubbing),
+            ('磨耳朵', onEarGrind),
           ],
         ),
       ],
     );
   }
 }
+
 
 class _ChannelSwitchBar extends StatelessWidget {
   const _ChannelSwitchBar({required this.tabs});

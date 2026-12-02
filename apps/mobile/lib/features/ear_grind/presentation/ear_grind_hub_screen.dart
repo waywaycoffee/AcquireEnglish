@@ -27,7 +27,14 @@ import 'ear_polish_theme.dart';
 import 'widgets/cd_ball_widget.dart';
 
 class EarGrindHubScreen extends ConsumerStatefulWidget {
-  const EarGrindHubScreen({super.key});
+  const EarGrindHubScreen({
+    super.key,
+    this.embedded = false,
+  });
+
+  /// Inside video channel tabs: skip nested PadScaffold / ModuleGate chrome.
+  final bool embedded;
+
 
   @override
   ConsumerState<EarGrindHubScreen> createState() => _EarGrindHubScreenState();
@@ -210,24 +217,7 @@ class _EarGrindHubScreenState extends ConsumerState<EarGrindHubScreen> {
         ? 0
         : grind.position.inMilliseconds / grind.duration.inMilliseconds;
 
-    return ModuleGate(
-      moduleCode: 'video',
-      title: '视频模块',
-      softBrowse: true,
-      child: PadScaffold(
-        currentDestination: AppNavDestination.library,
-        showContinueLearning: false,
-        backgroundColor: AppDesignTokens.softWhite,
-        topBar: PadTopBar(
-          title: '磨耳朵',
-          description: '云端秒播 · CD 球后台循环',
-          leading: PadBackButton(
-            tooltip: '返回',
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/home'),
-          ),
-        ),
-        body: Stack(
+    final Widget stack = Stack(
           children: <Widget>[
             ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
@@ -373,7 +363,29 @@ class _EarGrindHubScreenState extends ConsumerState<EarGrindHubScreen> {
               ),
             ),
           ],
+        );
+
+    if (widget.embedded) {
+      return ColoredBox(color: AppDesignTokens.softWhite, child: stack);
+    }
+    return ModuleGate(
+      moduleCode: 'video',
+      title: '视频模块',
+      softBrowse: true,
+      child: PadScaffold(
+        currentDestination: AppNavDestination.library,
+        showContinueLearning: false,
+        backgroundColor: AppDesignTokens.softWhite,
+        topBar: PadTopBar(
+          title: '磨耳朵',
+          description: '云端秒播 · CD 球后台循环',
+          leading: PadBackButton(
+            tooltip: '返回',
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/home'),
+          ),
         ),
+        body: stack,
       ),
     );
   }

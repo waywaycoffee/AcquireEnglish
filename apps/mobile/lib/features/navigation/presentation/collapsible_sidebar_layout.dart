@@ -65,6 +65,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
                       left: 0,
                       top: 0,
                       bottom: 0,
+                      width: 44,
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: _SidebarEdgeHandle(
@@ -120,13 +121,13 @@ class _SidebarEdgeHandle extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: SizedBox(
-              width: 22,
-              height: 56,
+              width: 40,
+              height: 72,
               child: Icon(
                 collapsed
                     ? Icons.chevron_right_rounded
                     : Icons.chevron_left_rounded,
-                size: 20,
+                size: 22,
                 color: const Color(0xFFD94838),
               ),
             ),
